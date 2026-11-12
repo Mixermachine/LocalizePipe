@@ -1,0 +1,36 @@
+{
+  "target_tag": "cy",
+  "gemma_code": "cy",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:11:57.123Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from multiple critical UI microcopy mistranslations, non-existent or corrupted words ('Hefnyddwch' for save, 'chântod'), severe semantic missteps ('Gwyliwch am' meaning 'watch out for' on a toggle, 'ail-gynnau' meaning 're-ignite' for retry, and 'cae' as an agricultural field for a form field), a corrupted email hint placeholder ('Enw@e.e.g'), and recurring grammatical failures with Welsh numeral-noun agreement.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "search_loading",
+    "fmt_relative_time",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "btn_retry",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Primary call-to-action buttons and form components contain severe lexical errors, such as non-words and literal false friends. Welsh syntax rules regarding singular nouns following numerals are repeatedly violated. While high-level conversational sentences and XML markup are well preserved, core mobile interaction strings are unidiomatic."
+}

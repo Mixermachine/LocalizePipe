@@ -1,0 +1,41 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:21:17.940Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model fails to maintain Montenegrin, suffering extreme language drift into Russian, Belarusian, Bulgarian, and Macedonian across nearly half the test strings. It introduces characters not present in Montenegrin Cyrillic ('я', 'ў', 'ъ') and consistently uses Serbian Ekavian forms instead of standard Montenegrin Ijekavian.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Catastrophic language drift ruins this evaluation set. The model hallucinates entire strings in Russian, Belarusian, Bulgarian, and Macedonian, introducing alien letters such as 'я', 'ў', and 'ъ'. Even strings within BCMS use Ekavian rather than Montenegrin Ijekavian."
+}

@@ -1,0 +1,77 @@
+{
+  "target_tag": "ps",
+  "gemma_code": "ps",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:55:17.017Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe script contamination by hallucinating Devanagari script ('भाषा') in dialog_lifecycle_warning and Japanese Katakana ('ワード' in 'پاسワード') in err_password_rule, alongside Dari/Persian language drift ('شما', 'ویرایش'). In addition, critical format specifiers were corrupted or hallucinated (fmt_filesize_float, err_password_rule, fmt_currency_range), and basic mobile terminology collapsed into nonsensical translations like 'تره' for 'In stock' and 'راډیو نه' for 'Offline'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    },
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Pashto output fails production criteria due to multi-script contamination (Devanagari and Katakana) and Persian lexical drift. Placeholder syntax is corrupted across multiple floating-point and numeric strings. Essential UI terminology is mistranslated into literal nonsense or ungrammatical fragments."
+}

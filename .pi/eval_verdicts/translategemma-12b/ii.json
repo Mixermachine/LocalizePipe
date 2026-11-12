@@ -1,0 +1,57 @@
+{
+  "target_tag": "ii",
+  "gemma_code": "ii",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:15:21.296Z",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 1,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model completely failed to generate Sichuan Yi (Nuosu). Outputs hallucinated a mixture of Canadian Aboriginal Syllabics, Russian, Georgian, Telugu, Armenian, Arabic, Syriac, Spanish, and Simplified Chinese, with zero valid Nuosu text and dropped placeholder tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Catastrophic failure with complete language drift into dozens of unrelated scripts and languages. Canadian Aboriginal Syllabics was heavily hallucinated in place of Yi script alongside Russian, Arabic, Armenian, Georgian, and Telugu. The target language is entirely unsupported by this model checkpoint."
+}

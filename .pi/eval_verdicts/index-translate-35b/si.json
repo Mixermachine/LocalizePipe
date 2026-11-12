@@ -1,0 +1,31 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:00:38.655Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to script contamination (Chinese Han characters '更新' hallucinated into Sinhala relative time formatting), critical UI context failures ('Close' translated as 'farewell' in nav_close_verb), and semantic inversions ('Uploaded' translated as 'removed/deleted' in fmt_multi_hetero).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The translation suffers from Han character contamination ('更新') in relative time formatting, triggering an automatic knockout. Several critical UI mistranslations occur, including translating 'Close' as farewell and 'Uploaded' as deleted. While placeholder handling is preserved, lexical accuracy and script purity make this model unsuitable for Sinhala production UI."
+}

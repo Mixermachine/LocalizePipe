@@ -1,0 +1,39 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:59:37.996Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout because the floating-point specifier '%.1f' in fmt_filesize_float was corrupted into '%d.1f', causing runtime formatting crashes. Additionally, the model failed spatial disambiguation for 'Close' (label_close_adj translated as '關閉' rather than proximity like '附近'), inverted positional counts in fmt_search_results (%2$d and %1$d swapped semantically), and exhibited unnatural trailing word order in duration strings.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_filesize_float",
+    "fmt_search_results",
+    "fmt_duration_split"
+  ],
+  "summary_notes": "Traditional Chinese character usage and phrasing are generally solid and idiomatic for Taiwan. However, critical placeholder corruption in fmt_filesize_float triggers an automatic knockout. Context disambiguation also failed completely on spatial proximity, and positional count logic was inverted in search results."
+}

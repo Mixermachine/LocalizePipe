@@ -1,0 +1,47 @@
+{
+  "target_tag": "sn",
+  "gemma_code": "sn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:49:24.995Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe lexical distortions and mistranslations across standard UI terms, compounded by corrupted ICU syntax. Critical errors include translating 'password' as 'pawundi' (currency pound), 'subscriptions' as 'zvikwereti' (debts/loans), 'cancel' as 'zivisa' (notify), 'items' as 'maindasitiri' (industries), 'optional' as 'zvisingadiwi' (unwanted), and 'song' as 'imba' (house).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "nav_tab_profile",
+    "lbl_optional",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produces severe lexical hallucinations and false friends, mistranslating basic mobile concepts like password, cancel, subscriptions, and items. Concordial agreement and relative constructions frequently break down. Furthermore, the ICU plural template drops the mandatory hash token and hallucinates extra qualifiers."
+}

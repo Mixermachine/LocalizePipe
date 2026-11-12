@@ -1,0 +1,33 @@
+{
+  "target_tag": "cnr",
+  "gemma_code": "cnr",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:50:41.746Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output randomly switches between Latin and Cyrillic alphabets across strings, leaks English context into the UI text in status_offline, drifts into Serbian Ekavian ('promene', 'obaveštenja', 'mesec' instead of Ijekavian forms), and introduces serious mistranslations like 'непроведених' for unread and 'stav' for item.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation suffers from erratic script switching between Latin and Cyrillic alongside persistent Serbian Ekavian dialect drift. It also exhibits severe context leakage in status_offline and critical lexical errors such as translating unread messages as unspent/unexecuted."
+}

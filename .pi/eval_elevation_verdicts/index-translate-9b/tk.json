@@ -1,0 +1,35 @@
+{
+  "target_tag": "tk",
+  "gemma_code": "tk",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:58:39.865Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 9.4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.43,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Turkmen output exhibits critical semantic mistranslations and morphological breakdowns across multiple UI strings. Key examples include translating 'Optional' as 'Ýeňil' (light/easy), hallucinating 'Ýükläp ýürek' for 'Upload', mistranslating location as 'Ulagyňyň' (vehicle), rendering queue as 'Söýleýiş sanawyna' (speech list), and producing garbled morphology such as 'oka melenişiňiz' and 'belgiziňizi'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_active",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Turkmen Latin orthography and placeholders remain structurally intact, correctly disambiguating navigational and spatial close. However, the model regularly hallucinates nonsensical phrases for common UI actions and suffers from morphological glitches in basic inflections."
+}

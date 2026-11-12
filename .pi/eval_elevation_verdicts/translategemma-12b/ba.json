@@ -1,0 +1,76 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:27:46.157Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model produces severe linguistic breakdown in Bashkir, characterized by heavy Tatar phonetic and grammatical drift ('сезнең', 'тавыш', 'хезмәт', 'йәрдәм'), untranslated Russian phrases ('Редактирование продолжить', 'Поиск', 'из'), bizarre lexical hallucinations ('һатырыласаҡ' [will be sold] for deleted, 'еләкләнде' [sieved] for shipped, 'саҡырыу' [invite] for save), and corrupted format specifiers.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%2$d,%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Bashkir outputs exhibit critical quality failure across multiple dimensions. The model consistently hallucinates Tatar phonology and morphology, inserts raw Russian words, and invents nonsensical terms for standard UI actions. Format tokens are corrupted in multiple strings, triggering a hard knockout."
+}

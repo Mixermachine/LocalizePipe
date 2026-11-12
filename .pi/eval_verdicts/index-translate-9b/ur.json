@@ -1,0 +1,26 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:10:01.518Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "String fmt_plural_unread contains severe script contamination and hallucinated Roman Urdu text ('nephehe pahe messages hain') instead of proper Perso-Arabic Urdu script, triggering a hard knockout. Minor grammatical issues also exist in legal_terms_html ('ہمارے خدمت') and calqued phrasing in fmt_greeting_single.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_greeting_single",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Most UI labels and contextual disambiguations (such as 'بند کریں' vs 'قریب') are translated well into standard Urdu. However, string fmt_plural_unread catastrophically degrades into corrupt Latin-script Roman Urdu gibberish. This severe script contamination forces a NOT_RECOMMENDED rating."
+}

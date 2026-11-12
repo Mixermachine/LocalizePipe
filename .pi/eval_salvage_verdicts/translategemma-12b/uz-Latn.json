@@ -1,0 +1,57 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:38:53.632Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in named tokens and float formats triggered an automatic knockout. Additionally, severe semantic errors render the output unsafe: 'draft' became 'rasm' (image), 'Release' became 'Nishonga' (target/mark), and both 'Upload' and 'Download' were erroneously translated to the same phrase ('Yuklab olish').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_filesize_float",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While Latin script fidelity is intact, the translations suffer from severe functional and lexical defects. Placeholders were altered from named braces and floats to generic format specifiers, and critical action verbs like upload and download were collapsed into identical translations. Frequent orthographic errors such as 'Yukiqlandi' and 'roz bo'laysiz' further degrade output quality."
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:58:41.252Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from several grammatical defects and critical lexical mistranslations. Most notably, 'close your app' is translated as 'ישלח את האפליקציה שלך' ('will send your app'), 'Welcome back' is translated into ungrammatical gibberish ('ברוך השוב'), and smikhut/gender agreements fail in complex strings ('נדרשת סנכרון', 'המאגר הנתונים', 'מיקום הנוכחי').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "dialog_lifecycle_warning",
+    "fmt_greeting_single",
+    "dialog_sync_conflict_long",
+    "dialog_discard_confirm",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "status_active"
+  ],
+  "summary_notes": "While short UI labels and placeholder syntax are preserved correctly, the model introduces severe lexical mistranslations in critical dialogs. Grammatical accuracy degrades on construct states, gender agreements, and button verb forms."
+}

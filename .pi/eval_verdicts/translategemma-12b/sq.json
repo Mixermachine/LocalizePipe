@@ -1,0 +1,34 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:25:14.583Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibits frequent grammatical breakdown, gender agreement errors ('Ky fushë është i detyrueshëm', 'Kjo veprim'), hallucinated or corrupted vocabulary ('pazëgjuara' for unread, 'vendndërtimin' for location), semantic distortions ('Dukej' for 'By continuing', 'përgjithimisht' for 'permanently'), and truncated strings ('Duke…' for 'Searching…').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Nearly half of the translations suffer from severe lexical and grammatical defects. Basic gender agreement fails across core UI validation strings, and several critical words are either fabricated or completely mistranslated. The output is unpolished and unsuitable for production mobile UI."
+}

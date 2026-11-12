@@ -1,0 +1,45 @@
+{
+  "target_tag": "xh",
+  "gemma_code": "xh",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:58:40.745Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.58,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from notable lexical mistranslations, false calques, and occasional Zulu lexical bleeding. Critical terminology errors include using 'izikripthi' (scripts) for subscriptions, 'ngokuphindaphindekayo' (repeatedly) for permanently, and 'imiyalelo' (commands) for messages. Additionally, there are invented/garbled words like 'yoceliko', awkward phrasing such as 'Uyazi ngokucacileyo?' for 'Are you sure?', and ungrammatical concords in relative timestamps and noun prefixes.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "nav_tab_profile",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model successfully handles basic UI actions and disambiguates 'Close' (Vala vs Kufutshane), but degrades on longer strings. Serious semantic errors emerge in account deletion and sync dialogs where words like 'permanently' and 'subscriptions' are mistranslated into unrelated concepts. Minor Zulu contamination (e.g., 'chofoza', 'xhumana') and concord errors further compromise polish.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": null,
+    "previous_score": null,
+    "elevated_score": 6.58,
+    "elevated_tier": "NOT_RECOMMENDED",
+    "baseline_reference": 6.1
+  }
+}

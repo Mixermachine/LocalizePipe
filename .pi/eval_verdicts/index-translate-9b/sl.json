@@ -1,0 +1,30 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:06:30.295Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.58,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibited prompt context leakage in two strings (status_offline and fmt_filesize_float), injecting explanatory metadata directly into UI text. Additionally, several grammatical and morphological errors occur, including a non-word neologism ('Gesolilo' for 'Geslo'), gender agreement failure ('Zadnje posodobitev'), and pronoun case error ('Te dejanja' instead of 'Tega dejanja').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Slovenian output shows competent baseline vocabulary but suffers from critical context leakage into final strings. Morphological precision is inconsistent, producing case agreement errors and a corrupted lexical token for 'password'. UI action verbs also falter, utilizing indicative verb forms instead of standard imperative microcopy."
+}

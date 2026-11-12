@@ -1,0 +1,70 @@
+{
+  "target_tag": "pa-Arab",
+  "gemma_code": "pa-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:07:23.088Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.28,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model completely failed the script requirement for pa-Arab by outputting text in Gurmukhi script instead of Arabic/Shahmukhi, occasionally producing bizarre chimeric tokens mixing Arabic and Gurmukhi characters in the same word (e.g., 'پروفਾਈਲ' in nav_tab_profile). Furthermore, critical placeholders were corrupted, hallucinated, or stripped across multiple strings.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "badge_stock",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%.1f"
+      ],
+      "detail": "Expected placeholders [], found [%.1f]"
+    },
+    {
+      "id": "search_loading",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "btn_retry",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "label_close_adj",
+    "search_loading",
+    "fmt_plural_unread",
+    "nav_tab_profile",
+    "btn_retry",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Catastrophic script breakdown where Punjabi Gurmukhi script was supplied instead of the requested Shahmukhi (pa-Arab), including intra-word script hybridization. Severe placeholder corruption was also present, introducing non-existent placeholders and malformed markup tags."
+}

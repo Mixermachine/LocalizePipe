@@ -1,0 +1,54 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:35:37.578Z",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 1,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model confused the ISO 639-1 language code 'ug' (Uyghur) with Luganda ('lg'/'lug'), outputting Luganda in Latin script across all strings instead of Uyghur in Arabic script. It also suffered an infinite repetition loop on legal_terms_html, stripping all HTML markup.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Total catastrophic failure caused by language code confusion, producing Luganda text instead of Uyghur. Perso-Arabic script was completely absent across all translations. Additionally, degenerate repetition destroyed markup and placeholders in legal_terms_html."
+}

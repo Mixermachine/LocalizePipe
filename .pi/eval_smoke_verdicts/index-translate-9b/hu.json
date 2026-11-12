@@ -1,0 +1,36 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:57:47.401Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.38,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Placeholder and markup integrity is below 10.0 due to pre-check variable corruption in fmt_percent_progress, capping the tier at ACCEPTABLE.",
+  "low_rating_explanation": "The translation quality is capped at ACCEPTABLE due to corrupted placeholder formatting, coupled with notable grammatical and register defects. In Hungarian, numerals require singular nouns, making ICU pluralization with '# elemek' grammatically invalid. The corpus also displays register clashes alternating between informal ('tegezés') and formal ('önözés') within identical contexts, alongside calqued phrasing such as 'Mentés a módosításokhoz' and 'Legutóbb %s óta frissítve'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % k"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link"
+  ],
+  "summary_notes": "Basic Hungarian morphology and spatial/verbal disambiguation are handled adequately, but ICU plural agreement fails the Hungarian singular-after-number rule. Inconsistent address registers and unnatural literal phrasing degrade UI microcopy quality. The placeholder whitespace defect limits the maximum rating to ACCEPTABLE."
+}

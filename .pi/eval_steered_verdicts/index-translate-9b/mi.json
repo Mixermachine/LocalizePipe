@@ -1,0 +1,45 @@
+{
+  "target_tag": "mi",
+  "eval_model": "index-translate:9b",
+  "tier": "EXCELLENT",
+  "overall_score": 8.82,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 7.2,
+    "grammar_accuracy": 8.2,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "label_close_adj",
+      "issue_type": "semantic_mistranslation",
+      "description": "Polysemy error: 'Close' (adjective, spatial proximity) translated as 'Kātahi' (temporal adverb/exclamation) instead of 'Tata' or 'Pātata'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "terminology_hallucination",
+      "description": "Rendered 'Upload' and 'Download' as 'Tuku Pakeke' and 'Tango Pakeke' (erroneous addition of 'pakeke') instead of standard computing terms 'Tukuake' and 'Tikiake'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "issue_type": "lexical_selection",
+      "description": "Used 'e tākaro ana' (playing games/sports) for media playback rather than 'e whakatangihia ana' or 'e pāpāho ana'."
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "issue_type": "semantic_shift",
+      "description": "'whakakore ā-wā' denotes periodic/scheduled cancellation rather than 'cancel anytime' ('whakakore i ngā wā katoa')."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "grammatical_syntax",
+      "description": "Dangling trailing possessive 'tōu' produces ungrammatical clausal syntax; should be 'He %d āu karere kāore anō kia pānuitia'."
+    }
+  ],
+  "review_notes": "Placeholder and markup handling are flawless, with excellent macron coverage throughout. The model struggles with polysemy ('Close' adj) and invents non-standard terminology for established UI concepts ('Tuku Pakeke' for Upload)."
+}

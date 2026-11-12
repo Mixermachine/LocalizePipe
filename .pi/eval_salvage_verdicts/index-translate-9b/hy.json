@@ -1,0 +1,35 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:40:14.769Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.71,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several severe lexical misinterpretations and unnatural mobile UI terminology. Critical buttons and technical actions are mistranslated, such as 'Uploaded by' rendered as 'Մերձեցրել է' (approached), 'Upload' hallucinated as 'Մեծնել', 'Turn on' as 'Կապակցել' (link/correlate), and 'Optional' as 'Ուղարկելը ընտրական է' (sending is elective). Furthermore, it displays Russian grammatical calques ('Ձեզ մոտ կան') and unnatural colloquial dialog phrasing ('Անպայման եք ուզում?').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "lbl_optional",
+    "fmt_search_results",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Armenian script integrity and placeholder structures are well maintained throughout. However, the model exhibits notable terminology breakdowns on core mobile concepts (e.g., upload, toggle, optional) and awkward literal phrasing in system dialogs. While longer narrative explanations are intelligible, production mobile deployment requires targeted steering for microcopy."
+}

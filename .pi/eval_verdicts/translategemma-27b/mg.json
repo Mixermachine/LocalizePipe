@@ -1,0 +1,37 @@
+{
+  "target_tag": "mg",
+  "gemma_code": "mg",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:26:27.619Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.54,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical breakdown, false friends, and hallucinations across critical UI controls: 'Close' is translated as 'Hidiro' (Enter), 'Turn on' as 'Ampio' (Add/Help), 'Save' as a completed past statement, 'Password' as 'loharanon-teny' (word source), 'at least' as 'farafara' (bed), 'cancel' as 'azo hanadino' (can forget), and 'Delete account' as 'Hanefa ny kaonty' (Pay account).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from widespread semantic distortions, false cognates, and hallucinations of critical terminology. Key UI actions like close, save, delete, and cancel convey incorrect or opposite meanings. The output is unsafe for production mobile interfaces."
+}

@@ -1,0 +1,29 @@
+{
+  "target_tag": "tg",
+  "gemma_code": "tg",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:03:00.472Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.08,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Core UI terms suffer from lexical mistranslations and hallucinations: 'status_offline' uses 'Хориҷӣ' (foreign) instead of an offline indicator, 'fmt_filesize_float' introduces the non-existent word 'Дангоҳӣ' for download, 'btn_save' invents 'Сахтани' instead of 'Сабт' or 'Захира', and 'nav_close_verb' uses the past participle/adjective 'Баста' instead of an imperative or infinitive verb.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Tajik syntax and placeholder morphology are handled well, including accurate SOV reordering and ezofe phrasing. However, several critical UI strings contain lexical hallucinations ('Дангоҳӣ', 'Сахтани'), inappropriate Russian loans ('запас'), and mistranslated status labels ('Хориҷӣ' for offline)."
+}

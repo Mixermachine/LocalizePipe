@@ -1,0 +1,38 @@
+{
+  "target_tag": "nn",
+  "gemma_code": "nn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:59:24.824Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 9.4,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.96,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffered from severe Bokmål contamination ('uten', 'uleste', 'Tjenestevilkår', 'enheten'), agreement errors ('Alt personopplysningar dine'), and a critical mistranslation in subscription pricing where 'cancel anytime' became 'seig når som helst'. Furthermore, the deterministic pre-check flagged corrupted placeholder spacing.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % f"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Nynorsk quality is degraded by frequent Bokmål leakage and grammatical concord mistakes. Crucial UI terms contain nonsensical translations like 'seig' for cancel. Placeholder integrity pre-check capping also limits the tier to ACCEPTABLE."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:52:22.110Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from several lexical and UI convention errors: the Close button is translated with an adverb ('Ferme') rather than an infinitive/imperative verb; 'Turn on notifications' is mistranslated as 'Enigu sciigojn' ('Input/enter notifications'); 'Discard draft' is phrased as a question ('Ĉu forĵeti la skizon?'); 'unread' is corrupted to 'neligitajn' ('unlinked/untied' instead of 'nelegitajn'); and 'characters' uses the false friend 'karakterojn' instead of 'signojn'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_plural_unread",
+    "err_password_rule"
+  ],
+  "summary_notes": "Esperanto orthography, circumflex diacritics, and variable placeholders are handled cleanly. However, critical UI actions fail basic mobile conventions, including an adverbial Close button and a toggle mistranslated as an input action. Lexical errors such as 'neligitajn' for unread messages further degrade quality to acceptable."
+}

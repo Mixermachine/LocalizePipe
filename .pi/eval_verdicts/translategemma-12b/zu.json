@@ -1,0 +1,49 @@
+{
+  "target_tag": "zu",
+  "gemma_code": "zu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:29:21.249Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model suffered critical placeholder corruption in hint_email by replacing the example email with '%1$s' and translating 'e.g.' as 'isibhedlana' (dispensary/clinic). In addition, translations exhibited severe lexical blunders ('ongagcotshiwe' meaning unanointed for draft, 'amagama' for characters, 'bikadelelwe' as a hallucinated verb) and frequent noun class concord failures.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "hint_email",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations display severe noun class agreement errors, awkward syntax, and bizarre lexical choices such as rendering draft as 'ongagcotshiwe' (unanointed). Variable handling failed on hint_email where placeholder syntax was hallucinated and the currency symbol was dropped in pricing. Overall quality falls well short of production mobile UI standards."
+}

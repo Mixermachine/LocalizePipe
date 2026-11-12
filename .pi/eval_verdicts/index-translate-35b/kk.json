@@ -1,0 +1,29 @@
+{
+  "target_tag": "kk",
+  "gemma_code": "kk",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:52:12.193Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.6,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.92,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several critical lexical errors and UI terminology mismatches: 'In stock' was translated literally as 'Қапта бар' (in a sack/bag), 'Step' was mistranslated as 'Шақ' (tense/grammatical aspect), 'Discard draft' used 'Қаралауды' (smearing/blackening) instead of 'Қараламаны', and 'Privacy Policy' was bizarrely rendered as 'Жеке өмір сәттерін қорғау саясаты' (policy for protecting moments of personal life). Additionally, 'Close' contains an orthographic typo ('Жабуу'), and government case errors occur with the verb 'келісу'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_onboarding_step",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Grammar and word order in complex templates are handled well, including Kazakh SOV case alignment. However, standard mobile UI terminology fails across key labels, resulting in bizarre literal translations and typos."
+}

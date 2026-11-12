@@ -1,0 +1,37 @@
+{
+  "target_tag": "lt",
+  "gemma_code": "lt",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:26:02.917Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.38,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation failed critical token integrity by corrupting the placeholder '%s' into '%.99' in paywall_subscription_pricing. Additionally, dialog_permission_location introduces a hallucinated introductory particle ('Arba, '), btn_discard contains an obvious typographical error ('Atmetti'), and fmt_relative_time uses incorrect agreement ('Paskutinė atnaujinta').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_relative_time",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Lithuanian localization exhibits solid baseline grammar and correctly handles UI context disambiguation, but suffers from a critical placeholder corruption in pricing. A hallucinated word prefix in permission copy and a spelling error in the discard button further degrade production readiness."
+}

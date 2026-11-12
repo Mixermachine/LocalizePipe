@@ -1,0 +1,32 @@
+{
+  "target_tag": "lb",
+  "gemma_code": "lb",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:25:33.516Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model hallucinates non-existent words ('Eruerot', 'Andeiert'), produces garbled syntactic structures ('Kont säi Kont geléischt?'), introduces German grammatical morphology ('net geliesene'), and uses catastrophic false friends ('Locatioun' for physical/GPS location instead of rental/lease).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Translategemma:27b struggles heavily with Luxembourgish vocabulary and syntax, inventing words and borrowing German inflections directly. Multiple core UI strings suffer from gender mismatches, unidiomatic phrasing, and critical false friends."
+}

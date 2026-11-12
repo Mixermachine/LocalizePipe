@@ -1,0 +1,37 @@
+{
+  "target_tag": "km",
+  "gemma_code": "km",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:29:43.822Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.23,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical primary UI actions and terminology suffer from lexical corruptions: 'Save changes' uses a nonsensical verb ('សន្តរឹត' instead of 'រក្សាទុក'), 'subscriptions' is mistranslated as solidarity ('ការសាមគ្គី'), email placeholder text is broken by translating the local-part into Khmer script, and the long conflict dialog is abruptly truncated mid-word ('ឧបក').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "fmt_plural_unread",
+    "hint_email",
+    "dialog_delete_account",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While baseline Khmer grammar and script formatting are largely accurate, severe terminological errors undermine key flows, including an invalid save button verb and subscription mistranslation. In addition, dialog_sync_conflict_long suffers from an uncompleted string truncation.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": null,
+    "previous_score": null,
+    "elevated_score": 7.23,
+    "elevated_tier": "ACCEPTABLE",
+    "baseline_reference": 6.75
+  }
+}

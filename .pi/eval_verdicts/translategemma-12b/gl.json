@@ -1,0 +1,27 @@
+{
+  "target_tag": "gl",
+  "gemma_code": "gl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:13:48.329Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.22,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from persistent Castilian Spanish interference (using 'cerca' instead of Galician 'preto', 'fai' instead of temporal 'hai', and the Spanish-influenced feminine 'a contrasinal' instead of standard Galician masculine 'o contrasinal'), alongside a token duplication hallucination ('Tes tes') and erratic shifts between formal and informal registers.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule"
+  ],
+  "summary_notes": "UI button actions and placeholder formats are mostly well handled, but frequent Spanish lexical and morphological calques degrade Galician naturalness. String fmt_plural_unread contains an overt duplication bug ('Tes tes'), and address registers oscillate arbitrarily between 'ti' and 'vostede'."
+}

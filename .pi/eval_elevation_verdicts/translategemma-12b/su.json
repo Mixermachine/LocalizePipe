@@ -1,0 +1,50 @@
+{
+  "target_tag": "su",
+  "gemma_code": "su",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:55:33.694Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 8.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.2 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe translation hallucinations and lexical corruptions occur throughout the dataset: 'From' is translated as 'Tilu' (three), 'Welcome back' is rendered with 'kabogoh' (lover/girlfriend), and 'must be' becomes 'kedap-kedip' (flickering/blinking). Proximity 'Close' is conflated with the verb 'Tutup', variable tokens are corrupted (%.1f to %d), and extensive Indonesian language drift replaces native Sundanese phrasing.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_password_rule",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Sundanese outputs exhibit severe hallucinated substitutions, lexical drift into Indonesian, and broken variable placeholders. Critical semantic distortions include translating 'From' as 'Three' and greeting users with romantic terms like 'kabogoh'. UI spatial labels are conflated with verbs, making the translation unsuitable for production use."
+}

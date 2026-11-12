@@ -1,0 +1,41 @@
+{
+  "target_tag": "or",
+  "gemma_code": "or",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:29:29.584Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in paywall_subscription_pricing where '$%s' was omitted and hallucinated as 'ଓଡ଼ିଶା' (Odisha). Additionally, several complex UI strings suffer from severe literal calques, ungrammatical phrasing, and bizarre word choices (e.g., dialog_delete_account and toggle_notif).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Simple UI labels and disambiguated verbs are rendered well, but longer sentences break down into clumsy literalisms and unnatural syntax. The model completely corrupted the pricing string by dropping the numeric placeholder and inserting the state name 'Odisha'. A hard knockout is triggered by placeholder corruption."
+}

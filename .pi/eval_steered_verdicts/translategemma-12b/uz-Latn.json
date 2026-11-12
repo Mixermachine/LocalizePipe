@@ -1,0 +1,48 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:47:46.344Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Named template placeholders in curly braces ({username}, {orderId}) were improperly converted into printf tokens (%s, %d), and an inline HTML anchor tag was corrupted into an unclosed '</a'. Furthermore, severe script contamination and Russian language drift occurred in 'fmt_percent_progress' ('Sинхронизация'), and critical semantic errors were introduced by translating both 'Upload' and 'Download' identically as 'Yuklab olish'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produces acceptable translations for short standard labels, but fails critically on technical markup and placeholder integrity. Cyrillic Russian script contamination appears in the synchronization progress indicator. Severe semantic defects, including identical translations for opposite actions ('Upload' and 'Download'), make the output unsuitable for production."
+}

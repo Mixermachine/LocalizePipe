@@ -1,0 +1,37 @@
+{
+  "target_tag": "fo",
+  "gemma_code": "fo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:48:59.015Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations exhibit critical lexical false friends and widespread gender agreement errors. Severe lexical defects include translating 'song' (music) as 'song' (Faroese for 'bed'), 'draft' as 'drøft' (debate/discussion), 'Need help?' as 'Nærst?' (nearest?), and truncating the verb for 'Close' to 'Lat' (omitting the mandatory directional particle 'aftur'). Additionally, the model struggles consistently with Faroese grammatical gender, assigning wrong inflectional endings to common neuter and feminine nouns (e.g. 'eina tal', 'tíni bílegging', 'telefonnummarin', 'ólasnar boð', 'útgáva tøkur').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "While basic navigational and status strings are well-formed Faroese, the output suffers from severe false friends (e.g. bed for song, debate for draft) and truncated action verbs ('Lat' instead of 'Lat aftur'). Chronic grammatical gender mismatches affect noun phrases across multiple UI components."
+}

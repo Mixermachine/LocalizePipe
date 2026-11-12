@@ -1,0 +1,40 @@
+{
+  "target_tag": "tg",
+  "gemma_code": "tg",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:09:19.451Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical degradation and hallucinations throughout UI strings, including mistranslating 'Close' as 'pledge allegiance' (Байҳат кунед) and 'regime/order' (Низом), 'views' as 'opponents' (мухолиф), and 'items' as 'moons' (моҳтоб). Multiple strings contain garbled machine syntax, invented non-words (итминамед, тазо, болоҳат), and inverted validation logic (requiring less than 8 characters).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "label_close_adj",
+    "badge_stock",
+    "btn_discard",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "btn_retry",
+    "lbl_optional",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model correctly utilizes standard Tajik Cyrillic orthography and preserves technical placeholders intact. However, it suffers from catastrophic semantic hallucinations and garbled sentence structures that break core mobile UI actions and alerts. It is unsuitable for production deployment."
+}

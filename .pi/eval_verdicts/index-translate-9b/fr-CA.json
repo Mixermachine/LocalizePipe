@@ -1,0 +1,29 @@
+{
+  "target_tag": "fr-CA",
+  "gemma_code": "fr-CA",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:53:24.372Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.73,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred across multiple strings where the model prepended translated prompt descriptions (e.g., 'Indicateur d'état...', 'Bouton d'action...', 'Texte :') directly into the UI text. Additionally, lexical choices suffer from calques ('Bienvenue à nouveau') and imprecise UI terminology ('Cette case' instead of 'Ce champ').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "dialog_delete_account",
+    "fmt_greeting_single",
+    "err_required"
+  ],
+  "summary_notes": "Grammar and token preservation are technically accurate, but multiple outputs suffer from catastrophic context leakage where metadata instructions were incorporated directly into the string values. Minor issues include English calques and non-standard mobile terminology like 'case' for an input field."
+}

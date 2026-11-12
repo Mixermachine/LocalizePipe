@@ -1,0 +1,42 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:52:28.434Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translations exhibit script contamination with rogue Cyrillic characters ('и', 'до', 'završenо') mixed into Latin strings. In addition, the corpus suffers from severe grammatical agreement failures ('Ovaj polje', 'Glasovno poruka', 'digitalna identitet'), morphological hallucinations ('Spremi promenite', 'U zalihavi'), and inconsistent mixing of Ekavian forms ('mesec', 'deo', 'promena', 'zameniti') into an sr-ME Ijekavian target.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails basic script consistency by injecting Cyrillic conjunctions and letters into Latin copy. Grammatical concord is severely compromised across multiple gender-marked noun phrases. Lexical choices also inconsistently oscillate between Serbian Ekavian and Montenegrin Ijekavian standards alongside clumsy English loan calques."
+}

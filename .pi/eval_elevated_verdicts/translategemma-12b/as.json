@@ -1,0 +1,36 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:35:34.447Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5,
+    "script_fidelity": 3.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic script contamination and language drift across multiple strings, hallucinating Cyrillic ('продолжуйте'), Perso-Arabic characters ('کي' and 'کان'), and Devanagari glyphs ('लब्ध'). Additionally, it exhibited critical mistranslations, such as rendering 'Welcome back' as 'পুনৰুদ্ধাৰ' (recovery/restoration), failing spatial vs dismissal disambiguation for 'Close', mangling words into gibberish ('ছেণ্ডবস্ক্রিপশ্বন'), and introducing Bengali grammatical forms ('হবে').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The translations suffer from fatal multi-script contamination, including Russian Cyrillic and Perso-Arabic insertions. Crucial mobile UI labels contain severe lexical errors, such as translating 'Welcome back' as database/data recovery and leaving spatial proximity labels as modal closing verbs. Grammatical breakdown and phonetically garbled loanwords make this output unusable for production."
+}

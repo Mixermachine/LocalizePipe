@@ -1,0 +1,33 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:00:54.307Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations exhibit multiple severe lexical errors, hallucinations, and unidiomatic UI microcopy. Notable issues include hallucinated tokens ('ئۇلۇغۇرۇش' in dialog_permission_location), catastrophic mistranslation of core actions ('Contact support' rendered as 'قۇلاقلارغا ئالسىڭىز'), mistranslated terminology ('identity' as 'سىغىنىمى' [capacity/volume], 'available' as 'مەلۇم' [known], 'Are you sure?' as 'ئىشەنچلىكمۇ؟' [is it reliable?]), and grammatical person/voice errors ('خۇش كەلدۇق' instead of second-person welcome, active 'ئىشلەتمەيدۇ' instead of passive).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_greeting_single",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_search_results",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Grammatical syntax, Uyghur Arabic script fidelity, and SOV argument reordering are generally handled well across complex strings. However, multiple UI button labels and critical prompts suffer from mistranslated idioms, hallucinated words, and semantic confusion. These lexical defects compromise standard mobile user experience."
+}

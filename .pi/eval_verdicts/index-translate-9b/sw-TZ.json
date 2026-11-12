@@ -1,0 +1,31 @@
+{
+  "target_tag": "sw-TZ",
+  "gemma_code": "sw-TZ",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:08:09.591Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.36,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model generates severe lexical confusions and non-existent words: 'laupa' instead of 'tupa/futa' for discard, 'imepakwa' (smeared/painted) instead of 'imepakiwa' for uploaded, and the nonsensical 'kujiaribia' along with noun-verb confusion ('ruhusa') in the runtime permission prompt. In addition, status indicators and catalog badges suffer from awkward or literal mistranslations like 'kuna kifaa' for in stock and 'mwenye shughuli sasa' for active now.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "While standard system actions, ICU tokens, and legal strings are handled well, critical mobile UI strings suffer from hallucinated vocabulary and lexical errors. Most notably, 'imepakwa' (smeared) is used for uploaded, and the permission dialog contains fabricated verb forms. Basic mobile UI microcopy requires substantial human post-editing."
+}

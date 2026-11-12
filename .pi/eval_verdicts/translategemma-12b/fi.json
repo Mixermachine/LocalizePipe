@@ -1,0 +1,35 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:12:38.074Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical markup loss occurred in legal_terms_html, where all HTML bold tags were completely stripped. Additionally, several strings suffer from morphological errors: fmt_multi_hetero misuses an active verb instead of a passive agent construction ('Lataa käyttäjä'), dialog_delete_account contains an erroneous verb form ('Poistaako tili?' instead of passive 'Poistetaanko tili?'), fmt_positional_reorder misses required object case marking, and fmt_icu_items uses partitive plural instead of partitive singular.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "status_active"
+  ],
+  "summary_notes": "Basic UI actions and standard form strings are localized accurately. However, the model stripped required HTML formatting tags and produced several ungrammatical verb forms and case declensions. These markup and morphological defects trigger a knockout failure."
+}

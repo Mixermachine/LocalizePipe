@@ -1,0 +1,37 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:22.394Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "ICU syntax keywords were erroneously translated into Azerbaijani, destroying runtime parsing. Additionally, onboarding step numbering was malformed, Turkish abbreviations slipped in ('Örn.'), and several UI status labels were mistranslated ('Hazır' for 'Active now').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "fmt_onboarding_step",
+    "fmt_icu_items",
+    "hint_email",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Script fidelity is flawless and disambiguation of 'Close' succeeded. However, ICU control tokens were completely corrupted, step-indicator placeholders were broken, and several microcopy labels suffered from contextual inaccuracy or Turkish lexical bleed."
+}

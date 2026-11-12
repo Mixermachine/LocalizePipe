@@ -1,0 +1,272 @@
+{
+  "target_tag": "zh-CN",
+  "gemma_code": "zh-CN",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:14:35.235Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe placeholder hallucination, repetition loops, and byte-level encoding corruption throughout strings. Multiple UI elements received hallucinated placeholders and HTML tags, err_required collapsed into a runaway repetition of '%s', and fmt_plural_unread leaked raw UTF-8 byte tokens (<0xE5><0x86><0x85>).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "btn_save",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s,%s]"
+    },
+    {
+      "id": "btn_discard",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "toggle_notif",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s,%s]"
+    },
+    {
+      "id": "badge_stock",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s]"
+    },
+    {
+      "id": "status_offline",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s,%s]"
+    },
+    {
+      "id": "status_active",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "nav_close_verb",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s,%s]"
+    },
+    {
+      "id": "label_close_adj",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%.1f",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%.1f,%s]"
+    },
+    {
+      "id": "search_loading",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s]"
+    },
+    {
+      "id": "err_required",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.1f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_plural_unread",
+    "err_required",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While semantic disambiguation between close-verb and close-adj was handled correctly, the model suffered catastrophic placeholder hallucination and repetition loops. Formatting integrity completely broke down with spurious HTML tags, modified specifiers, and raw UTF-8 byte leaks. Lexical choices also exhibited minor awkwardness such as '正在在线' and '通过继续'."
+}

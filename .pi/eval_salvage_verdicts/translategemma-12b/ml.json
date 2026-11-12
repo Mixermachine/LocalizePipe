@@ -1,0 +1,29 @@
+{
+  "target_tag": "ml",
+  "gemma_code": "ml",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:29:14.949Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Script contamination with Tamil characters ('வெർഷൻ' in fmt_update_release_notes) triggered a hard knockout. Additionally, several critical UI strings contain hallucinations and semantic failures: 'nav_close_verb' translated Close as 'ക്രമശൂലം', 'fmt_plural_unread' hallucinated 'അലങ്കാരാം' (decoration) for unread, and 'dialog_discard_confirm' translated 'Keep editing' as 'തിരഞ്ഞെടുക്കലുകൾ സംരക്ഷിക്കുക' (Save selections).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "fmt_plural_unread",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "err_password_rule",
+    "fmt_onboarding_step"
+  ],
+  "summary_notes": "The model suffered an automatic knockout due to Tamil script contamination ('வெ') in fmt_update_release_notes. It also produced severe lexical hallucinations such as 'ക്രമശൂലം' for Close and 'അലങ്കാരാം' for unread messages, alongside inverted semantic meaning in discard dialogs."
+}

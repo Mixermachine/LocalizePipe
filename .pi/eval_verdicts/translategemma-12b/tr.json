@@ -1,0 +1,28 @@
+{
+  "target_tag": "tr",
+  "gemma_code": "tr",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:46:31.845Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.38,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffered from notable semantic mistranslations and stiff calques. Specifically, 'search_loading' was translated as 'Arama alıyor…' (which erroneously means receiving a phone call rather than 'Aranıyor…'), dialog confirmation intent was corrupted in 'dialog_delete_account' ('Hesap siliniyor mu?' instead of 'Hesap silinsin mi?'), and strings like 'fmt_relative_time' and 'fmt_onboarding_step' display unnatural, word-for-word calquing.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Basic button labels, status indicators, and positional argument suffixes were handled accurately. However, critical UI strings exhibit unnatural phrasings and semantic misinterpretations, such as 'Arama alıyor…' for ongoing search and incorrect interrogative aspect in the account deletion dialog."
+}

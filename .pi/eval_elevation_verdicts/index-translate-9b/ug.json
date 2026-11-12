@@ -1,0 +1,32 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:30:24.370Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model demonstrates strong grasp of Uyghur Arabic orthography, vowel harmony, and agglutinative case markers, but suffers from several critical lexical hallucinations and mistranslations. High-severity defects include translating 'Contact support' into nonsensical copy ('قۇلاقلارغا ئالسىڭىز'), mistranslating digital 'identity' as asylum/refuge ('سىغىنىشى'), introducing an invented token ('ئۇلۇغۇرۇپ'), and confusing intransitive 'enter' ('كىرىڭ') with transitive 'input' ('كىرگۈزۈڭ').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_onboarding_step",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Uyghur Kona Yéziq script and placeholder structures were fully preserved, and the model handled verb/adjective close disambiguation well. However, multiple UI strings suffer from severe lexical blunders, nonsensical idioms, and transitivity errors that undermine production readiness."
+}

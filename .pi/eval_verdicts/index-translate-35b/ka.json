@@ -1,0 +1,29 @@
+{
+  "target_tag": "ka",
+  "gemma_code": "ka",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:51:45.856Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from severe lexical errors, hallucinated vocabulary, and critical semantic inversions. 'Offline' was rendered as an invented non-word ('გარეთქვეშ'), 'In stock' was translated as 'in the spring/source' ('წყაროშია'), and 'Allow' in the permission prompt was translated as 'send word to' ('შეუთვალეთ'). Furthermore, 'unread messages' completely lost its negative prefix, translating instead to 'read messages' ('წაკითხული').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "fmt_plural_unread",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Georgian case morphology and complex positional reordering are handled surprisingly well in longer sentences. However, short UI badges and action prompts exhibit critical lexical hallucinations, such as the fabricated compound 'გარეთქვეშ' and inverted polarity on 'unread messages'. The model requires targeted post-editing for standard mobile microcopy terminology."
+}

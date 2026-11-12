@@ -1,0 +1,34 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:04.269Z",
+  "scores": {
+    "lexical_ui_naturalness": 9.2,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 9.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality and lexical naturalness are high across Arabic UI microcopy, but a critical placeholder hallucination occurred in err_required where an unwanted '%s' token was appended, triggering a mandatory knockout.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "err_required",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "err_required"
+  ],
+  "summary_notes": "Arabic microcopy is idiomatic, handling context disambiguation and gender-neutral phrasing cleanly. However, the model hallucinated a format specifier '%s' in err_required, corrupting placeholder integrity."
+}

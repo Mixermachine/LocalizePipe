@@ -1,0 +1,60 @@
+{
+  "target_tag": "ku-Latn",
+  "gemma_code": "ku-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:53:10.472Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from severe lexical degradation, hallucinated vocabulary, and frequent semantic inversions. Critical actions are completely mistranslated (e.g., 'Save' as 'encrypt', 'Close' as demonstrative pronoun 'these', 'will be removed' as 'was created', 'Release' as 'hiding', and 'song' as 'driving'). Morphosyntax and case alignments in Kurmanji are heavily broken throughout.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Kurmanji output demonstrates catastrophic lexical failure and ungrammatical sentence structure. Critical UI terms invert meaning or introduce hallucinated vocabulary, rendering the interface unintelligible. The translation quality is unsafe for production deployment."
+}

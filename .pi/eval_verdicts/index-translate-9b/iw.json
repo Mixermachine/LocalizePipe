@@ -1,0 +1,43 @@
+{
+  "target_tag": "iw",
+  "gemma_code": "he",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:04:03.373Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.7,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption with %1$s completely omitted in fmt_bidi_remaining, accompanied by multiple strings suffering from meta-prompt leakage where context descriptions were translated directly into the output text (fmt_filesize_float, err_password_rule, dialog_delete_account, status_offline). Additionally, btn_save contains a semantic mistranslation ('שמור על' means protect/guard rather than save), and fmt_greeting_single contains a spelling/grammatical error ('ברוך השוב' instead of 'ברוך השב').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While basic morphology and script fidelity are intact, the model repeatedly leaks prompt context into the localized output strings. A required positional placeholder was dropped in fmt_bidi_remaining, triggering an automatic knockout."
+}

@@ -1,0 +1,34 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:46:33.951Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.28,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation set suffers from severe semantic errors and morphological breakdowns. Most critically, 'fmt_plural_unread' inverted the meaning to 'There are no read messages yet', 'fmt_positional_reorder' hallucinated a subordinate clause ('to be %3$s'), and 'dialog_sync_conflict_long' invented a non-existent Hungarian instrumental form ('elemsel' instead of 'elemmel'). Additional issues include using 'óta' (since) instead of 'ezelőtt' (ago) for relative time, pluralizing nouns after numerals in ICU syntax ('# elemek'), definite article mismatches ('a Adatvédelmi', 'az Feltöltés'), and desktop click terminology on mobile buttons.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard standalone labels and technical descriptions are well handled, dynamic and formatted strings exhibit substantial grammatical degradation. Severe defects include inverted logic in message counts, invented inflectional suffixes, and incorrect case government. Desktop-oriented terminology ('Kattintson') also detracts from mobile UI naturalness."
+}

@@ -1,0 +1,51 @@
+{
+  "target_tag": "mt",
+  "gemma_code": "mt",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:27:44.666Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed critical placeholder and markup checks by stripping all HTML tags from legal_terms_html and corrupting float format tokens in fmt_filesize_float. Furthermore, the model suffered severe lexical hallucinations and false friends, rendering UI fields as agricultural land ('għalqa'), 'Active now' as 'Active in history' ('Attiv fl-istorja'), and 'unread' as 'unknown' ('mhux magħrufa').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model produces severe literal mistranslations and nonsensical coinages across basic UI strings. Markup tags were discarded entirely and float formatting was modified. Basic Maltese grammar rules such as coronal article assimilation and verb-preposition valency were repeatedly violated."
+}

@@ -1,0 +1,56 @@
+{
+  "target_tag": "am",
+  "gemma_code": "am",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:08:27.640Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits catastrophic script contamination and language drift, including embedding Latin-script Oromo ('Hundeewwan'), raw Arabic characters directly within words ('ተطبيق', 'የخدمት'), Tigrinya lexicon ('ሓደ'), and untranslated English ('invited'). Furthermore, core UI actions are mistranslated into nonsensical phrases ('መርዳት ያዝም' for Save changes), and ICU/variable syntax is critically corrupted.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$s]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model produces unacceptable Amharic localization marred by cross-lingual contamination with Arabic, Oromo, and Tigrinya. Essential microcopy is translated into gibberish or left partially in English. Deterministic placeholder violations and corrupted ICU formatting render the strings unusable in production."
+}

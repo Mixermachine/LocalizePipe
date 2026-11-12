@@ -1,0 +1,32 @@
+{
+  "target_tag": "dz",
+  "gemma_code": "dz",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:55:23.949Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe multilingual hallucination, producing Lao script in fmt_search_results and status_offline, Thaana (Dhivehi) in fmt_duration_split, and mixed Gujarati/Thaana in desc_setting_technical_stream. In Dzongkha/Tibetan script segments, it drifts heavily into Standard Tibetan phrasing rather than authentic Dzongkha syntax and vocabulary, alongside truncated output in dialog_sync_conflict_long.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "nav_close_verb",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Catastrophic script drift causes multiple outputs to be generated in Lao, Dhivehi, and Gujarati instead of Dzongkha. Dzongkha segments exhibit Standard Tibetan lexical drift rather than proper Bhutanese Dzongkha terminology, with dialog_sync_conflict_long getting cut off mid-sentence. The model is completely unfit for production localization in this locale."
+}

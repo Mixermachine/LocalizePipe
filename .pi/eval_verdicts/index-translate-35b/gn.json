@@ -1,0 +1,62 @@
+{
+  "target_tag": "gn",
+  "gemma_code": "gn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:48:34.017Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, generating outright Spanish for most strings (e.g., 'Este campo es obligatorio', 'Buscando…', '¡Bienvenido de nuevo, %s!') or broken Spanish-Guarani gibberish. It also leaked prompt metadata in btn_save and swapped placeholder types in fmt_multi_hetero.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%1$s,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The output exhibits catastrophic language drift into Spanish with little actual Guarani produced. The few attempted Guarani strings contain severe grammatical breakdowns, ungrammatical suffixes, and prompt leakage. Placeholder inversion on multi-hetero further disqualifies the model."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "pa-Arab",
+  "gemma_code": "pa-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:37:05.371Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic script confusion between Western Punjabi (pa-Arab / Shahmukhi) and Eastern Punjabi (pa-Guru / Gurmukhi). Multiple strings mix Arabic and Gurmukhi characters within the same word or sentence (e.g. 'ਆਈٹم', 'مਦਦ', 'ختم ਕਰੋ', 'ਆਖਰੀ مرتبہ'), and dialog_sync_conflict_long was output entirely in Gurmukhi script. Furthermore, the Arabic-script segments largely default to Standard Urdu rather than authentic Western Punjabi, alongside nonsensical UI lexical choices (e.g., 'ادھارا جاری رکھیں' for 'Keep editing').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently contaminates the requested Shahmukhi script with Gurmukhi characters, sometimes mid-token or mid-clause, and leaves long strings entirely in Gurmukhi. Where Arabic script is used, the phrasing heavily defaults to Standard Urdu rather than natural Western Punjabi. Incoherent lexical selections and malformed HTML anchors further degrade the output."
+}

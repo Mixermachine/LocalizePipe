@@ -1,0 +1,25 @@
+{
+  "target_tag": "bs",
+  "gemma_code": "bs",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:44:25.568Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 8.18,
+  "tier": "GOOD",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": null,
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "dialog_delete_account",
+    "fmt_greeting_single"
+  ],
+  "summary_notes": "Most UI strings exhibit accurate terminology, excellent case morphology, and clean disambiguation between verb and adjective forms. However, dialog_delete_account suffered severe prompt leakage by echoing and translating the developer context directly into the UI string. Additionally, fmt_greeting_single defaulted to a gender-marked masculine past participle rather than an inclusive neutral welcome."
+}

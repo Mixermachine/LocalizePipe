@@ -1,0 +1,30 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:19:44.427Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.18,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produces severe lexical blunders and syntactic flaws on short UI strings, including mistranslating 'Active now' as 'Gaur eginda' ('Made today'), 'unread' as 'Iragarkirik gabeko' ('ad-free'), and corrupting paywall cancellation into 'bertan be hartu'. It also generated ungrammatical phrasing such as 'Daudan eskuragarri', invalid temporal syntax in 'Azken aldaketa %s du', and an incomplete predicate in the location permission dialog.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "status_active",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Complex sentences, legal copy, and spatial context disambiguation ('Itxi' vs. 'Gertu') were handled well. However, frequent lexical hallucinations, false friends, and incomplete clauses in microcopy prevent a higher rating."
+}

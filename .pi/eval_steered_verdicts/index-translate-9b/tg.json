@@ -1,0 +1,38 @@
+{
+  "target_tag": "tg",
+  "gemma_code": "tg",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:18:32.843Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation model exhibits severe lexical hallucinations ('Корида гирифтан' for download, 'Нерӯ' for close proximity, 'Дафъ кардан' for download), corrupt tokens and typos ('сақд кун', 'Омоз диҳед', 'махза'), grammatical breakdown in case marking and compound verbs ('ба %2$s ба %3$s', 'пӯшид мекунад'), and Perso-Arabic script contamination in 'lbl_optional'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location",
+    "lbl_optional",
+    "btn_retry",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Tajik localization suffers from frequent lexical hallucinations, critical UI typos, and broken case government. A mixed-script corruption in lbl_optional triggers a script fidelity knockout. The overall output is unsuited for production mobile software."
+}

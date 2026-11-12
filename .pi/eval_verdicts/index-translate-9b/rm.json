@@ -1,0 +1,28 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:02.611Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.7,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from recurring prompt and context leakage, prepending translated context descriptions or metadata labels ('Text:') into user-facing output in multiple strings (status_offline, fmt_filesize_float, hint_email, dialog_delete_account). In addition, it generates a false-cognate hallucination in btn_save ('savrar' instead of 'salvar' or 'spartgir').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "status_offline",
+    "fmt_filesize_float",
+    "hint_email",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The underlying Rumantsch Grischun syntax and vocabulary are generally solid, including accurate disambiguation of 'Close' as both verb ('Serrar') and adjective ('Da datiers'). However, the model repeatedly echoes prompt contexts directly into the translation payload and uses an erroneous verb for saving changes. Post-processing or anti-leakage prompting is required before using these outputs in production."
+}

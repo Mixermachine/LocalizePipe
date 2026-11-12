@@ -1,0 +1,37 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:34:10.050Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.3,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.13,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from persistent dialectal drift into Serbian Ekavian (e.g. 'обавештења', 'последња измена', 'месец', 'песме', 'промена') rather than the mandatory Ijekavian norm for Montenegrin. Furthermore, several critical UI mistranslations and grammatical defects appear, including the hallucinated calque 'Уплођено', 'Гласна порука' for voice message, broken status indicator 'Актив сада', and gender agreement clashes ('Дигитална идентитет', 'подразумевана квалитет').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "hint_email",
+    "paywall_subscription_pricing",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Cyrillic script rendering is consistent, but the model frequently defaults to Ekavian Serbian vocabulary instead of Montenegrin Ijekavian. Severe lexical flaws like 'Уплођено' and 'Гласна порука', along with noun-adjective gender agreement errors, hinder production readiness."
+}

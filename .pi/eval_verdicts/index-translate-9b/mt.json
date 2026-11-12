@@ -1,0 +1,33 @@
+{
+  "target_tag": "mt",
+  "gemma_code": "mt",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:01:58.810Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.01,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context prompt-leakage contaminated multiple outputs (status_offline, fmt_filesize_float, hint_email, dialog_delete_account) with raw prompt metadata. The model also produced critical lexical hallucinations, rendering 'Close' as 'Ħaffu' (hurry up/lighten), 'Uploaded' as 'Iġġarraf' (collapsed/demolished), 'Password' as 'Il-kelma għall-kelma' (verbatim), and 'Privacy Policy' as 'Politika tal-Privatizzazzjoni' (economic privatization policy).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation pipeline suffered systematic prompt bleed, echoing contextual descriptors directly into the localized text across four strings. Lexical accuracy collapsed on critical UI actions and core terminology, yielding nonsensical Maltese translations for essential concepts like close, upload, password, and privacy. While Maltese orthography and placeholder tokens remained intact, the copy is completely unusable for production mobile UI."
+}

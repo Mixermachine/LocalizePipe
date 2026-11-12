@@ -1,0 +1,32 @@
+{
+  "target_tag": "nn",
+  "gemma_code": "nn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T15:01:58.861Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.32,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The output suffers from recurring Bokmål drift ('fortsette', 'uleste', 'lydstrøm', 'dataene'), grammatical breakdowns ('kan ikkje angre' lacking passive voice, gender clash in 'Ein fullstendig synkronisering', invalid supine 'har divergera'), and spelling corruptions ('Fortsetj', 'Slet').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_greeting_single",
+    "fmt_plural_unread",
+    "hint_email",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Context disambiguation between verb and adjective forms of 'Close' is handled cleanly. However, the translations exhibit consistent Bokmål leakage and morphological errors in complex prompts, alongside typos like 'Fortsetj' and 'Slet'. Basic mobile labels are readable but require post-editing to meet standard Nynorsk conventions."
+}

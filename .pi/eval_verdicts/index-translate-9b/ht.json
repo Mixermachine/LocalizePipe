@@ -1,0 +1,31 @@
+{
+  "target_tag": "ht",
+  "gemma_code": "ht",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:12:01.068Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.16,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translations exhibit sporadic untranslated English verbs ('Save chanjman yo', 'Kontinye edit'), French orthographic contamination ('Téléchargman', 'Champ', 'Mot de pas'), and a nonsensical verb for deletion ('Vile kont la?'). Furthermore, a critical semantic collision occurs in dialog_sync_conflict_long, where both opposing actions 'Upload' and 'Download' are translated identically as 'Telechaje'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "dialog_discard_confirm",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Basic conversational grammar and formatting placeholders are preserved well. However, UI microcopy suffers from untranslated English stems, French orthographic leakage, and a severe functional failure mapping both Upload and Download to 'Telechaje'."
+}

@@ -1,0 +1,41 @@
+{
+  "target_tag": "bjn-Latn",
+  "gemma_code": "bjn-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:43:46.585Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe cross-lingual drift, generating translations that are predominantly Javanese ('saiki', 'nggolet', 'dening', 'saka', 'sampeyan', 'iki', 'ora bisa', 'kabeh', 'lan', 'siji') or colloquial Indonesian ('bisa dibatalin kapan aja') rather than Banjarese. Several strings also contain nonsensical pseudo-Javanese compounds ('suguh lan', 'pungkung %s kepung', 'sing duru dibaca').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model completely failed to generate Banjarese, defaulting across almost all complex strings to Javanese morphology and vocabulary with occasional colloquial Indonesian. Many generated sentences are either pure Javanese or ungrammatical hybrid fragments. This output is entirely unusable for a Banjarese locale deployment."
+}

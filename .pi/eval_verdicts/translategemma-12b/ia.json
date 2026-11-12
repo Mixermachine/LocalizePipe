@@ -1,0 +1,33 @@
+{
+  "target_tag": "ia",
+  "gemma_code": "ia",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:15:19.565Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered critical language drift, inserting Classical Latin verb inflections ('erunt') and Latin plural agreements ('omnes tuas') where Interlingua requires invariant regular grammar. Additionally, it introduced Spanish verbal inflections ('consentas'), Spanish vocabulary ('borrador'), Italian orthography ('Ricercante'), hallucinated 'donationes' for 'data', and left strings partially untranslated in English (ICU content, 'Privacy').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "btn_discard",
+    "search_loading",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation suffers from pervasive multilingual drift, blending Interlingua with Classical Latin, Spanish, Italian, and English. Critical morphological breakdowns include inflecting verbs for person ('tu consentas') and using Classical Latin future forms ('erunt'). Several UI strings also exhibit severe lexical mistranslations, such as translating 'data' as 'donationes' and inventing 'closer' for 'clauder'."
+}

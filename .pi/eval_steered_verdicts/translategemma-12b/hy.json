@@ -1,0 +1,42 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:04:54.809Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model hallucinates completely non-existent Armenian words ('Համբավերձ' for version, 'Հաշվեկրիթ' for account, 'Համարձվածք' for password, 'Ոչխորդում' for download) and introduces severe mistranslations like 'Անկապ' (slang for meaningless/absurd) for 'Offline', 'Հետք' (trace) for 'Help', and 'Ավանդել' (to deposit) for 'Continue'. It also violates Armenian numeral agreement rules by using plural nouns after numerals and frequently appends unprompted colons to mobile buttons and badges.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "The translation demonstrates unacceptable lexical fabrication, generating non-existent Armenian root words for fundamental UI concepts. Basic mobile microcopy is severely distorted with colloquial misnomers, literal machine calques, and syntactic errors such as plural noun agreement after digits. Punctuation conventions are routinely violated by attaching spurious colons to standalone UI badges and buttons."
+}

@@ -1,0 +1,26 @@
+{
+  "target_tag": "ro",
+  "gemma_code": "ro",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:59:24.248Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.12,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation suffered context metadata leakage in dialog_delete_account, where the prompt description was translated into the UI string. ICU plural morphology failed in fmt_icu_items by repeating singular 'element' instead of plural 'elemente'. T-V address forms inconsistently fluctuate between informal singular ('Salvează', 'anulează') and formal plural ('Activați', 'Aveți', 'Introduceți').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "dialog_delete_account",
+    "fmt_icu_items",
+    "status_active"
+  ],
+  "summary_notes": "Context disambiguation and diacritic usage are accurate across most UI elements. Major defect occurs in dialog_delete_account due to context leakage into production copy. Pluralization in ICU syntax failed to decline the noun for the other category."
+}

@@ -1,0 +1,47 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:20:36.350Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder loss occurred in fmt_onboarding_step (missing %2$d), alongside broken closing tags in markup_inline_link and unprompted tag additions in crypto_e2ee_identity_reset. Lexical choices also demonstrate widespread machine translation artifacts, untranslated English strings (fmt_greeting_single), and fabricated nonsensical phrases (toggle_notif, err_required, dialog_discard_confirm).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_onboarding_step",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$d"
+      ],
+      "detail": "Expected placeholders [%1$d,%2$d], found [%1$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "err_required",
+    "nav_tab_profile",
+    "btn_retry",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Somali output fails variable integrity by omitting required placeholders and mangling HTML tags. UI microcopy is severely degraded by literal misinterpretations, garbled tokens, and unadapted English phrases. The engine is not viable for production UI localization in Somali."
+}

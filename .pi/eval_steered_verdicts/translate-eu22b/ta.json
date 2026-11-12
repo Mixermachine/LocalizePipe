@@ -1,0 +1,123 @@
+{
+  "target_tag": "ta",
+  "gemma_code": "ta",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:52:42.160Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model displays catastrophic translation collapse across Tamil UI strings. It hallucinates nonsensical phrases (e.g., translating 'cancel anytime' into 'can finish in any heart', 'voice message' as 'light book', and 'Close' as 'give'), leaks raw English reasoning tokens, truncates sentences, strips required placeholders, and introduces Armenian script contamination ('ա' in legal_terms_html).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%3$s",
+        "%3$s",
+        "%3$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found [%1$s,%1$s,%1$s,%2$s,%2$s,%3$s,%3$s,%3$s]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%2$s,%2$s]"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s], found []"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Tamil localization failed catastrophically with pervasive semantic hallucinations, word salad, and inverted meanings on fundamental UI controls. Technical placeholders are missing or mangled, explanatory English thought traces leaked into user copy, and an Armenian character was injected into legal text. The output is unusable for production."
+}

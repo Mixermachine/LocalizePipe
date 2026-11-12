@@ -1,0 +1,33 @@
+{
+  "target_tag": "fy",
+  "gemma_code": "fy",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:26.726Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffers from recurring Dutch interference (e.g., 'Wachtwoord', 'Jouw', 'bekeken'), critical semantic inversions on core UI actions ('Wurkje de opset ôf' for discard, 'Sparre' for save), broken terms ('Download folt'), and prompt leakage in the email placeholder string.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "hint_email",
+    "err_password_rule",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Western Frisian output demonstrates baseline grammatical comprehension in long conversational strings, but fails on critical mobile microcopy. The model inverts the discard action into a completion action, invents non-standard forms, leaks prompt metadata into input hints, and exhibits substantial Dutch lexical contamination."
+}

@@ -1,0 +1,26 @@
+{
+  "target_tag": "de",
+  "gemma_code": "de",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:35:29.638Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 8.32,
+  "tier": "GOOD",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": null,
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "dialog_discard_confirm",
+    "fmt_search_results"
+  ],
+  "summary_notes": "German morphology, case declensions, and complex syntax are handled with high precision. However, critical disambiguation failures occur: spatial proximity 'Close' is translated as the verb 'Schließen', and 'Keep editing' is hallucinated as 'Änderungen speichern'. Minor microcopy flaws include extraneous terminal periods on UI toggles and an unnatural 'Anzahl:' prefix for search results."
+}

@@ -1,0 +1,27 @@
+{
+  "target_tag": "bg",
+  "gemma_code": "bg",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:49:23.568Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed quality thresholds due to script contamination in fmt_plural_unread where Latin characters were mixed into a Cyrillic word ('nepрочетени'), severe context leakage in fmt_filesize_float where translation metadata and prompt text were prepended to the string, and a spelling error in dialog_permission_location ('Позволяте' instead of 'Позволявате').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "hint_email"
+  ],
+  "summary_notes": "Bulgarian translations show good terminology for core buttons and status labels, but fail due to Latin script contamination in fmt_plural_unread and severe context leakage in fmt_filesize_float. Additional defects include the misspelled verb 'Позволяте' and verbose placeholder formatting."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "sd",
+  "gemma_code": "sd",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:31:35.950Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.28,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe language drift across multiple strings. Several items lapsed entirely into Urdu grammar and vocabulary (such as 'مہینہ، کسی بھی وقت منسوخ کریں', 'مثال کے طور پر', and Urdu pronouns/postpositions like 'اپنا' and 'کو'), used Urdu-specific letters ('ڈ') instead of standard Sindhi characters ('ڊ'), and even hallucinated a Pashto clause ('په دې وخت کې تازه شو') in the relative timestamp.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translations suffer from catastrophic language drift, heavily mixing Urdu grammatical structures, Urdu orthography, and an outright Pashto clause. Key mobile UI terminology is either calqued poorly or mistranslated, such as rendering 'unread' as 'new'. Because of widespread cross-lingual contamination, the output is unacceptable for production Sindhi localization."
+}

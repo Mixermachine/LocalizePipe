@@ -1,0 +1,42 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:21:31.927Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe language drift, generating standard Turkish (tr-TR) vocabulary, syntax, and orthography rather than Crimean Tatar (e.g., using 'k' instead of 'q', Turkish IT terminology like 'Çevrimdışı', 'görüntüleme', 'iptal edebilirsiniz'). Additionally, it produced broken UI microcopy ('Açıq bildirişler' for an action toggle, 'Yapa' for Close), hallucinated corrupted forms ('Soñkiñkiñki'), and mangled ICU words ('nes'/'nesi').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations heavily collapse into standard Turkish across nearly all prompts, failing Crimean Tatar lexical and orthographic norms. Critical UI errors include mistranslating toggle actions into adjectives and verb hallucinations such as 'Soñkiñkiñki'. The output is unacceptable for production crh-Latn interfaces."
+}

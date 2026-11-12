@@ -1,0 +1,33 @@
+{
+  "target_tag": "lv",
+  "gemma_code": "lv",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:58:15.629Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.91,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from multiple grammatical and morphological errors alongside nonsensical lexical choices. Key issues include debitive case mismatch in err_password_rule ('viens skaitlis' instead of dative 'vienam skaitlim'), agreement errors in fmt_bidi_remaining ('atlikusi vienības') and dialog_delete_account (incorrect feminine 'abonementes' instead of masculine 'abonementi'), a wrong participle form in btn_discard ('Izmesti' instead of infinitive 'Izmest'), and bizarre lexical calques/mistranslations such as 'Lūdzu, atkal!' for 'Welcome back', 'Caurskaitīta' for 'reset', 'attālākie dati' for 'remote data', and hallucinated text in fmt_duration_split.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "fmt_duration_split",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Latvian translations preserve technical tokens and basic UI navigation well, but suffer from significant morphological agreement defects and debitive case errors. Severe semantic hallucinations and calques appear in greeting, crypto reset, and relative time strings. The output requires thorough post-editing before production use."
+}

@@ -1,0 +1,36 @@
+{
+  "target_tag": "tl",
+  "gemma_code": "tl",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:34:38.081Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suite failed deterministic validation because the variable placeholder '%s' was corrupted into '%$s' in paywall_subscription_pricing, breaking runtime string formatting. Additionally, 'Discard draft' was mistranslated into 'I-diskarte ang draft', using the colloquial Tagalog term 'diskarte' (tactic/strategy/hustle) instead of a proper dismissal verb like 'ibalewala' or 'itapon'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "paywall_subscription_pricing",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Tagalog grammatical structures, trigger affixes, and case markers are generally well handled. However, placeholder syntax corruption in the pricing string triggers a mandatory knockout, compounded by a false-friend mistranslation in the discard button."
+}

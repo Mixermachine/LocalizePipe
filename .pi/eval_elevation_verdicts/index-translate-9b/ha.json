@@ -1,0 +1,31 @@
+{
+  "target_tag": "ha",
+  "gemma_code": "ha",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:41:49.516Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.53,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several primary UI actions suffer from severe lexical mistranslations, including 'yanke' (physically cut with a blade) for cancel, 'ɗaga' (lift or raise) for add to queue, 'sake tsara' (re-plan) for discard draft, and 'kyautar' (gift/present) for allow permission. Grammatical breakdowns also occur in verb aspect and syntax, notably missing the possessive particle 'da' in unread messages ('Kuna saƙonnin'), using active voice instead of passive in account deletion ('zai cire'), and mangling completion clauses ('A sauke an kammala').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "state_disabled_parenthetical",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Hausa orthography and hooked consonants are rendered accurately, and disambiguation of close (Rufe vs Kusa) is handled correctly. However, core mobile action verbs suffer from literal and incorrect senses, alongside minor grammatical particle omissions. The output requires post-editing for standard Android mobile UI conventions."
+}

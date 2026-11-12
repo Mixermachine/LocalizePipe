@@ -1,0 +1,30 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:40:39.566Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation set failed due to Cyrillic script contamination in 'status_offline' ('Тордан узилиш') and 'fmt_currency_range' ('дан', 'гача') despite the uz-Latn target. Additionally, it exhibits severe lexical errors including mistranslating 'draft' as 'tasvir' (image), inventing a non-existent word 'retsizga' for 'queue', and applying ungrammatical plural suffixes to counted nouns ('# elementlar').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "fmt_currency_range",
+    "state_disabled_parenthetical"
+  ],
+  "summary_notes": "The translations suffer from script contamination where Uzbek Cyrillic leaked into uz-Latn strings. Critical lexical errors such as mistranslating 'draft' as 'tasvir' (image) and hallucinating 'retsizga' for 'queue' further degrade quality. Grammatical breakdowns include improper plural suffixes following numeric counters."
+}

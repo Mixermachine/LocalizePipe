@@ -1,0 +1,46 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:50:45.527Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.44,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in fmt_plural_unread (%s appended to %d string). Translations also exhibit basic definite article agreement errors ('a értesítéseket', 'a Adatvédelmi'), awkward calques ('Elvetés vázlat', 'Üdvözöllek vissza', 'Szükséges segítség?'), inconsistent grammatical address (mixing T-form 'Engedélyezd' with V-form 'adatát'), and complete context failure on label_close_adj ('Közelít' verb instead of proximity adjective).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%d], found [%d,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "legal_terms_html",
+    "btn_retry",
+    "markup_inline_link"
+  ],
+  "summary_notes": "The batch failed due to variable corruption in fmt_plural_unread, triggering an automatic knockout. Linguistically, several strings suffer from English calquing, phonetic article errors ('a' before vowels), and mistranslation of the proximity adjective 'Close' as an inflected verb. Script fidelity is clean with correct Hungarian diacritics, but UI naturalness requires manual revision."
+}

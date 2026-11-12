@@ -1,0 +1,45 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:56:59.562Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model produced corrupted formatting syntax ('%%.1f' in fmt_filesize_float), egregious lexical mistranslations and false friends ('kornon' [horn] for heart, 'proskribon' [banishment] for draft, 'ordo' for purchase order, and 'aplikaĉo' using the pejorative suffix '-aĉ-'), and Spanish/Romance orthographic drift ('Conservu', 'Sincronado', 'sincronigo', 'lokalaj', and mixed orthography 'ĉangxo').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Esperanto output suffers from corrupted placeholder tokens and recurrent lexical hallucinations, notably mistranslating UI concepts like heart to horn and drafting to banishment. Inappropriate pejorative affixes and Romance orthographic drift further degrade translation reliability. The dataset fails both automated syntax checks and human quality standards."
+}

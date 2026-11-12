@@ -1,0 +1,46 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:56:03.058Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.65,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model failed deterministic placeholder checks by dropping the variable prefix in paywall_subscription_pricing ('$s' instead of '$%s') and corrupting progress tokens. Furthermore, the translation exhibits severe lexical blunders ('btn_retry' translated as 'Dəymək üçün toxunun', 'btn_discard' using 'Tərtib' instead of 'Qaralama', and 'access' translated as 'çıxış' / exit in 'dialog_permission_location') along with Turkish language drift ('İsteğe bağlı', 'Mahremiyyət').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "btn_retry",
+    "lbl_optional",
+    "legal_terms_html",
+    "dialog_permission_location",
+    "fmt_positional_reorder",
+    "paywall_subscription_pricing",
+    "fmt_percent_progress"
+  ],
+  "summary_notes": "The model demonstrates unacceptable placeholder corruption and several nonsensical UI translations such as 'Dəymək üçün toxunun' for 'Tap to retry'. It also repeatedly drifts into Turkish terminology ('İsteğe bağlı', 'Mahremiyyət') rather than standard Azerbaijani. Variable token degradation and lexical errors render this output unfit for production."
+}

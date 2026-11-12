@@ -1,0 +1,42 @@
+{
+  "target_tag": "cy",
+  "gemma_code": "cy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:11:25.064Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 3,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Catastrophic lexical failure across UI strings characterized by severe hallucinations and nonsensical calques. The model generated non-existent words (e.g., 'Ynchlysu' for searching, 'Llaweriad' for download, 'bymheriad' for permanently), absurd semantic mistranslations ('gogleddiadau' [northings] for views, 'Cyllidwch' [finance] for discard, 'heb ddarparu' [unprovided] for unread), and gibberish phrases ('gwna chwiliog' for cancel anytime, 'Ar gynhyrchion sydd ar gynhyrchion' for in stock, 'Yn lle amser' for password requirements).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The Welsh output exhibits near-total breakdown in vocabulary and idiom. While basic placeholders and a couple of stock phrases are intact, crucial interactive UI elements and status copy are rendered with severe hallucinations, invented terminology, and gross mistranslations. It is entirely unfit for production mobile software."
+}

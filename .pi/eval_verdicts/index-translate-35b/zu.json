@@ -1,0 +1,31 @@
+{
+  "target_tag": "zu",
+  "gemma_code": "zu",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:06:18.137Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical blunders degrade the translations, most notably translating 'personal data' as 'amadoda akho siqu' ('your personal men') in dialog_delete_account, 'draft' as 'umdizayini' ('design') in btn_discard, and 'download' as 'ukukhuphula' ('upload') in fmt_filesize_float. In addition, several grammatical agreements and prefixes are missing (e.g. 'nyanga' without the adverbial prefix 'nge-', class 9 concord 'imeme' used for a person name instead of class 1 'umeme', and truncated noun prefix 'zinto' instead of 'izinto').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translations retain intact formatting and correct script, but suffer from catastrophic lexical mistranslations like 'amadoda' (men) for 'data' and 'ukukhuphula' (upload) for 'download'. Morphological errors such as dropped noun prefixes and mismatched subject concords further impair overall UI quality."
+}

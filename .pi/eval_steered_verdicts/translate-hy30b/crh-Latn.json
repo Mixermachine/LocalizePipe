@@ -1,0 +1,73 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:56:52.089Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffers from catastrophic language drift, generating standard Turkish, Azerbaijani, and Gagauz rather than Crimean Tatar. It introduces non-standard graphemes ('ə' and 'ä') not belonging to the Crimean Tatar Latin orthography, corrupts variable placeholders ('% s' and '%%.1f'), and commits fatal semantic errors such as translating 'Close' as 'Yaq' (ignite/burn).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % s"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d]"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "err_password_rule",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long",
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "The translations fail both technical placeholder checks and linguistic authenticity. Most strings default to standard Istanbul Turkish or Azerbaijani with alien letters rather than genuine Crimean Tatar. Severe semantic mistranslations and variable syntax corruptions render the output unsuitable for production."
+}

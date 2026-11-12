@@ -1,0 +1,43 @@
+{
+  "target_tag": "io",
+  "gemma_code": "io",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:15:43.921Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.28,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model fails to maintain pure Ido morphology, heavily contaminating outputs with Esperanto inflections (e.g. plural endings '-aj' and '-oj' in 'aktivaj abonajoi') and Romance loan forms ('cambios', 'votre', 'fermí'). It completely corrupted the ICU plural syntax, truncated the email placeholder, dropped the currency symbol in pricing, and fabricated invalid verb forms.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from severe language drift, mixing Ido with Esperanto, French, and Spanish grammar. Technical tokens and ICU format strings are malformed or missing required variables. The output is unsuited for production mobile UI localization."
+}

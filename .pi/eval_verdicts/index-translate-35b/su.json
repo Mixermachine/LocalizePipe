@@ -1,0 +1,30 @@
+{
+  "target_tag": "su",
+  "gemma_code": "su",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:02:04.612Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.8,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from an invented English-Sundanese hybrid verb ('ngalowokeun' instead of 'ngidinan'), prompt context bleed ('Dék deukeut ka anjeun' for single adjective 'Close'), a corrupted placeholder example ('n@ma@example.com'), and syntactic calquing from English and Indonesian ('Ieu kolom', 'Ieu tindakan', 'buang').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Basic Sundanese strings and ICU format are handled adequately, but UI quality degrades on multi-word instructions. Severe issues include the non-existent hybrid loan 'ngalowokeun', prompt description leakage into label text, and syntax calqued directly from Indonesian and English."
+}

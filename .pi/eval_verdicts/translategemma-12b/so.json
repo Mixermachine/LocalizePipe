@@ -1,0 +1,55 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:24:46.163Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model demonstrates widespread lexical hallucinations, nonsensical neologisms, and severe semantic mistranslations across common UI strings (e.g. inventing non-words like 'Xamelo', translating 'Close' as sound/voice 'Dhawaaq', translating 'Discard draft' as discard picture, and rendering app permissions as voice/audio). Combined with broken syntax and corrupted placeholder tokens, the output is unusable for production.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Somali localization exhibits catastrophic failure in standard mobile terminology, hallucinating non-existent words and misinterpreting essential UI verbs. Grammar is fragmented with missing main verbs and disjointed calques. Placeholder corruption in fmt_filesize_float triggers an automatic knockout."
+}

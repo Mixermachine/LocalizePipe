@@ -1,0 +1,34 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T15:19:36.844Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered an automatic knockout because legal_terms_html completely dropped required <b> and </b> markup tags. Additionally, the model introduced a truncated verb form in btn_retry ('yrit'), an orthographic error in status_active ('Nettissä'), and a double finite verb syntax error in dialog_sync_conflict_long ('ovat eroavat').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "btn_retry",
+    "status_active",
+    "fmt_multi_hetero",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While Finnish inflection and disambiguation are generally well handled, stripped HTML formatting in legal_terms_html triggers a mandatory knockout. Several localized strings also suffer from ungrammatical verb constructions and typos."
+}

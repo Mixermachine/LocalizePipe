@@ -1,0 +1,35 @@
+{
+  "target_tag": "ps",
+  "gemma_code": "ps",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:05:42.091Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred where English context descriptions were translated directly into the UI text (btn_discard, dialog_delete_account, fmt_filesize_float). Additionally, the model struggled with grammatical gender agreement in feminine nouns and generated awkward calques for standard button microcopy.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Pashto script fidelity and variable token retention are completely intact. However, translation quality suffers from repeated prompt context leakage into output strings and frequent grammatical gender mismatches. Disambiguation between spatial proximity and dismissal verbs was handled correctly."
+}

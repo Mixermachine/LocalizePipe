@@ -1,0 +1,29 @@
+{
+  "target_tag": "my",
+  "gemma_code": "my",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:57:44.157Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.56,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several severe lexical hallucinations degrade usability: 'In stock' was translated as 'data/information available' (အချက်အလက်ရှိပါသည်), 'heart' was rendered as 'heart fingernail' (နှလုံးသားလက်သည်း), audio playback was mistranslated as attending a festival (ပွဲလားနေစဉ်), and voice message was translated as 'အသံစာပြောင်း'. In addition, 'dialog_sync_conflict_long' suffers from severe generation truncation mid-word, leaving the final sentence incomplete.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_search_results",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Burmese syntax and SOV case-marking postpositions are generally well structured, but UI microcopy suffers from severe lexical hallucinations and calques. Crucially, the long sync dialog is truncated mid-word and e-commerce stock terminology is mistranslated."
+}

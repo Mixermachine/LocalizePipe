@@ -1,0 +1,32 @@
+{
+  "target_tag": "la",
+  "gemma_code": "la",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:53:26.491Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe prompt context leakage into output strings (fmt_multi_hetero, fmt_filesize_float, dialog_delete_account), left English source text completely untranslated in several keys (badge_stock, fmt_filesize_float), and produced grammatical agreement errors ('Hoc campum', 'Condiciones Nostrae Servitii').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_required",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Multiple translations leak prompt context directly into user-facing copy. Several strings remain partially or fully untranslated in English, alongside notable gender agreement and case declension errors."
+}

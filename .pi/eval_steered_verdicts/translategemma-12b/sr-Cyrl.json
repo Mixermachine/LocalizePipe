@@ -1,0 +1,32 @@
+{
+  "target_tag": "sr-Cyrl",
+  "gemma_code": "sr-Cyrl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:54:06.007Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several critical lexical mistakes ('гласна порука' for voice message, 'Актив сада' for active now, and 'парола' for password), currency handling defects (omitting currency in ranges and inventing 'РС'), gender agreement errors ('Дигитална идентитет'), and incomplete ICU plural definitions missing the Slavic 'few' category.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "btn_discard",
+    "fmt_icu_items",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "fmt_currency_range",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Cyrillic script fidelity and spatial/dismissal disambiguation for 'Close' are solid. However, critical lexical blunders like translating voice message as loud message and basic gender mismatch degrade overall quality. Currency formatting is inconsistent and ICU plurals lack required Slavic plural categories."
+}

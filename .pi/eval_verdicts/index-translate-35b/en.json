@@ -1,0 +1,96 @@
+{
+  "target_tag": "en",
+  "gemma_code": "en",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:46:33.679Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.58,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe chain-of-thought leakage contaminated 8 out of 25 UI strings with multi-paragraph conversational deliberation, breaking UI layout constraints and corrupting variable placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "btn_save",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "toggle_notif",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%s]"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%1$.1f",
+        "%1$s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%1$.1f,%1$s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%2$d",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%1$s,%2$d,%2$d]"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model suffered catastrophic chain-of-thought leakage on eight strings, outputting internal deliberation about same-language translation rather than concise UI microcopy. Valid strings maintained standard English grammar and phrasing, but the leaked monologues heavily corrupted placeholders. Hard knockout triggered by critical placeholder integrity failure."
+}

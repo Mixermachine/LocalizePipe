@@ -1,0 +1,41 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:51:23.471Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder omission in fmt_filesize_float triggered deterministic knockout. In addition, the translations suffer from severe semantic hallucinations and lexical errors, such as translating Privacy Policy as 'Патшалӑх политики' (State Policy), nonsensical greetings ('Калл тав'), garbled morphology ('вулманман', 'Тупсаҫсем тупса татса пыраҫҫĕ'), and mistranslated UI controls.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Chuvash Cyrillic orthography is maintained, but the output exhibits critical defects. Dropped format tokens and serious semantic mistranslations render the copy unsuitable for mobile interfaces."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "ja",
+  "gemma_code": "ja",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:36:27.479Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 8.07,
+  "tier": "GOOD",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": null,
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "btn_retry",
+    "dialog_permission_location",
+    "fmt_relative_time",
+    "hint_empty_favorite"
+  ],
+  "summary_notes": "The model produces fluent, natural Japanese for most standard mobile UI patterns and handles SOV argument reordering properly. However, it fails context disambiguation on spatial 'Close' (rendered as dismiss verb '閉じる'), produces awkward imperative phrasing on 'Tap to retry', and introduces clumsy repetition in permission dialogs."
+}

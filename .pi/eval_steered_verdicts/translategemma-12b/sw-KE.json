@@ -1,0 +1,37 @@
+{
+  "target_tag": "sw-KE",
+  "gemma_code": "sw-KE",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:08:44.998Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from foreign language drift ('Hautomatikatamente'), non-existent hallucinated words ('Ofuoni', 'Matontonzo'), and critical semantic errors such as translating 'Searching' as 'Inasafirishwa' (shipping/transporting) and using 'Pakua' for both 'Upload' and 'Download' in the sync conflict dialog. Additionally, there are frequent noun class concord and grammatical voice errors ('imetuma' instead of passive 'imetumwa').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produces several severe lexical hallucinations ('Ofuoni', 'Matontonzo') and Romance language drift ('Hautomatikatamente'). Critical semantic reversals occur, such as translating 'Searching' as transport/shipping and conflating 'Upload' and 'Download' under 'Pakua'. Widespread noun class agreement mismatches and voice errors make this output unsuitable for production UI."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:20:34.184Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.94,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produced non-existent Esperanto words ('Fermiti', 'Lastatemore'), semantic false friends ('karakterojn' for typographical characters, 'neligitajn' instead of 'nelegitajn'), and an incorrect verb choice for toggling notifications ('Enigu' instead of 'Enŝaltu').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule"
+  ],
+  "summary_notes": "Grammatical agreement and general syntax are solid across longer dialogs, but key UI actions suffer from hallucinated root forms and lexical mix-ups. Critical microcopy flaws like 'Fermiti' for 'Close' and 'neligitajn' for 'unread' make this translation set unfit for direct production use without manual post-editing."
+}

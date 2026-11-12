@@ -1,0 +1,46 @@
+{
+  "target_tag": "ndc-ZW",
+  "gemma_code": "ndc-ZW",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:02:29.060Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The output exhibits severe quality degradation including prompt/context leakage into user strings (status_offline, err_password_rule, dialog_delete_account), critical mistranslations such as 'kuritsa' (vomit) for search, 'nhandare' (sports stadium) for form field, 'mabheseni' (washbasins) for subscriptions, and corrupted ICU syntax.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from extensive context leakage, severe semantic hallucinations, and corrupted ICU variables. Context annotations were translated directly into several UI strings. The output is entirely unsuitable for production mobile interfaces."
+}

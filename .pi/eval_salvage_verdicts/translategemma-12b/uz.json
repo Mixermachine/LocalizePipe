@@ -1,0 +1,57 @@
+{
+  "target_tag": "uz",
+  "gemma_code": "uz",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:33:46.917Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 9.7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.48,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption occurred where named ICU variables and float format specifiers were arbitrarily converted to generic specifiers (%s, %d). Additionally, multiple strings suffer from severe lexical hallucinations, such as translating 'draft' as 'rasm' (picture), 'Release' as 'Nishonga' (target), translating both 'Upload' and 'Download' as 'Yuklab olish' in conflict dialogs, and morphological spelling errors ('roz bo'laysiz', 'joylashingingizga', 'qurangizdagi').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_filesize_float",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "fmt_update_release_notes",
+    "dialog_permission_location",
+    "dialog_discard_confirm",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model suffered critical placeholder regressions on named tokens and currency specifiers, triggering a mandatory knockout. Linguistically, it frequently introduced hallucinations, such as confusing 'draft' with 'image' and conflating 'upload' and 'download' under identical actions. Orthographic typos and awkward Russian-influenced loan calques further degrade UI fluency."
+}

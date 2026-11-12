@@ -1,0 +1,31 @@
+{
+  "target_tag": "st",
+  "gemma_code": "st",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:43.840Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context bleeding occurs across multiple strings (toggle_notif, status_offline, fmt_filesize_float, dialog_delete_account), where UI context descriptions were translated into the target output or replaced the source text entirely. Additionally, toggle_notif inverted the semantic meaning from 'Turn on' to 'Holofatsa' (disable), btn_save used an artificial loanword ('Savetsa'), and legal_terms_html contained unadapted English hybridization ('Li-Term').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model frequently bleeds prompt context directly into user-facing copy, omitting source text entirely in status_offline and reversing instruction semantics in toggle_notif. Crucial UI terminology suffers from clumsy loanwords and unadapted calques like 'Savetsa' and 'Li-Term'. These systematic context leaks and lexical errors make the output unfit for production UI deployment."
+}

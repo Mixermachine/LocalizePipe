@@ -1,0 +1,33 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T05:36:53.118Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and morphological corruptions compromise user comprehension. Critical terminology is mistranslated, including 'app' translated as 'ulagy' (vehicle), 'Privacy Policy' as 'Mahribanlyk Syýasaty' (Affection Policy), and 'In stock' as 'Ähwalda bar'. Additionally, multiple strings contain non-existent or corrupted morphological forms such as 'gözlegýärin', 'okaýylmadyk', 'belgiziňizi', and 'yarylmaly'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model produces frequent morphological malformations and severe semantic errors in core mobile UI strings. Translating 'app' as vehicle and 'privacy' as affection breaks production readiness. Context disambiguation for 'Close' was handled correctly, but overall lexical precision is unacceptable."
+}

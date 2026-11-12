@@ -1,0 +1,31 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T05:34:38.462Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model frequently defaulted to Serbian Ekavian forms (промене, обавештења, последње, пре, пример, месец) rather than Montenegrin Ijekavian standards. Quality was further degraded by prompt metadata leakage in fmt_filesize_float, a severe lexical error in fmt_plural_unread ('непроведених' instead of 'непрочитаних'), an invented participle ('позовио'), and jarring register shifts.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Script fidelity is flawless Cyrillic, but the model produces Serbian Ekavian vocabulary rather than Montenegrin Ijekavian. A hallucinated meta-text label contaminated the file size notification, and unread messages were mistranslated as unspent messages. Several strings suffer from incorrect verb moods, agreement clashes, and abrupt shifts to informal address."
+}

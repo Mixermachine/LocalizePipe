@@ -1,0 +1,27 @@
+{
+  "target_tag": "ne",
+  "gemma_code": "ne",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:28:25.802Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffered from English word-order calques in short UI labels and a severe lexical mistranslation on the primary save button (translating 'changes' as 'sessions' / 'सेसनहरू'). Several strings inverted natural Nepali SOV order into unnatural V-O sequences.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_active",
+    "fmt_multi_hetero"
+  ],
+  "summary_notes": "Complex sentences, ICU plural forms, and modal disambiguation between noun and adjective 'Close' were handled accurately. However, several short UI strings suffer from English-style VO word-order calques and 'Save changes' was mistranslated as 'Save sessions'."
+}

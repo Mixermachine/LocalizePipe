@@ -1,0 +1,39 @@
+{
+  "target_tag": "sd-Deva",
+  "gemma_code": "sd-Deva",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:14:00.340Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic script contamination by mixing Arabic-script Sindhi (including entire words, individual letters like 'ن', and Arabic question marks) into Devanagari text. It also experienced severe language drift toward Standard Hindi and corrupted ICU syntax tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Translation quality is unacceptable due to extensive script pollution where Perso-Arabic Sindhi text is arbitrarily interspersed into Devanagari strings. Several strings drift entirely into Hindi rather than Sindhi in Devanagari, and technical ICU placeholders were translated and corrupted."
+}

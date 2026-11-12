@@ -1,0 +1,58 @@
+{
+  "target_tag": "ha",
+  "gemma_code": "ha",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:39:48.028Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 5,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe semantic drift and hallucination across critical UI strings, including translating 'support' as catering worker ('ma'aikacin abinci'), 'voice message' as speed of sound ('saurin sauti'), 'in stock' as tailoring ('ɗinki'), and 'synchronization' using root for fraud/cheating ('damfarar'). Furthermore, 'Profile' imports the Igbo letter 'ị', and placeholder typing was broken in fmt_currency_range.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produces catastrophic semantic hallucinations, such as translating technical support as a food/catering worker and sync as fraud. It fails basic time units ('dakika' for minutes) and introduces an Igbo character ('ị') into navigation microcopy. Critical placeholder corruption in currency range formatting further prevents production use."
+}

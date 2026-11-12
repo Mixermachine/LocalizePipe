@@ -1,0 +1,37 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:24:24.836Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suffered a critical placeholder knockout by translating programmatic ICU keywords into Slovenian. In addition, there are noticeable grammatical errors ('mora biti dolžino', 'Te dejanja ni mogoče'), an awkward English calque ('%s nazaj' instead of 'pred %s'), and an incorrect prompt register in the system permission modal ('Ali ste pripravljeni, da...').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Slovenian script fidelity and basic UI actions like 'Zapri' vs 'Blizu' were handled cleanly. However, the model broke ICU message formatting syntax by translating keywords, dropped the currency symbol, and produced inflectional errors in validation dialogs. The permission prompt was also translated unnaturally as a readiness query rather than an authorization request."
+}

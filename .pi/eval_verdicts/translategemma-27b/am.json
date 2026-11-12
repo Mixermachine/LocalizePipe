@@ -1,0 +1,33 @@
+{
+  "target_tag": "am",
+  "gemma_code": "am",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:15:08.466Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from multiple critical failure modes: untranslated Latin text ('concurrence') causing script contamination, severe semantic hallucinations (dialog_delete_account outputs nonsensical phrases like 'ቋንቋው በቋንቋው ላይ'), incorrect lexical choices (status_offline rendered as 'አስይዞ', paywall cancellation as deleting data 'መረጃውን መሠረዝ', draft as non-word 'ቅጽልልን'), and case/preposition distortion that reverses argument roles in fmt_positional_reorder.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model displays severe reliability problems in Amharic, including hallucinated lexical forms, Latin script leakage, and broken grammatical relations in social strings. Button and status microcopy frequently miss established Amharic mobile conventions. Production deployment is not recommended without substantial human re-translation."
+}

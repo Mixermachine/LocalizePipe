@@ -1,0 +1,34 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:20:01.890Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.9,
+    "grammar_morphology": 6.3,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.08,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical lexical mistranslations affect core UI terminology: 'Privacy Policy' was translated as 'State policy' (Патшалӑх политики), 'required field' as 'meaningful field' (пӗлтерӗшлӗ), and 'personal data' as 'personnel/staff data' (персоналӑн даннӑйӗсем). Multiple action verbs and constraints also suffer from unnatural Russian calques and broken phrasing.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Chuvash Cyrillic orthography and basic placeholder syntax are preserved correctly, and short labels disambiguate well. However, complex strings suffer from severe semantic drift in legal and validation contexts, alongside unnatural syntactic phrasing. The model requires human post-editing for production UI."
+}

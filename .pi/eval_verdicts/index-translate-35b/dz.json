@@ -1,0 +1,31 @@
+{
+  "target_tag": "dz",
+  "gemma_code": "dz",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:46:18.165Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits catastrophic script and language drift, inserting Chinese Simplified characters into toggle_notif ('通知激活') and leaving several UI strings untranslated in English. Furthermore, the model drifts into Standard Tibetan (bo) rather than Dzongkha (dz), truncates dialog_delete_account mid-syllable, and introduces severe semantic errors like translating 'at least' as 'at most' (མང་མཐའ་ཡང་) in err_password_rule.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_multi_hetero",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Catastrophic failure driven by Hanzi contamination, untranslated English UI labels, and pervasive language drift from Dzongkha into Standard Tibetan. Multiple strings contain severe mistranslations, meaning inversions, or clipped strings."
+}

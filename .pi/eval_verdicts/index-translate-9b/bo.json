@@ -1,0 +1,32 @@
+{
+  "target_tag": "bo",
+  "gemma_code": "bo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:49:53.691Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from severe lexical errors, prompt context leakage, and critical mistranslations across standard UI strings. Core actions are catastrophically mistranslated, such as 'Discard' as 'snatch/rob' (འཕྲོག་པ), 'Save' as 'rescue from danger' (སྐྱོབ་པ), and 'Close' as 'block parcel' (བཀག་འགོག་ཐུམ་པོ). Furthermore, dialog_delete_account leaks developer context instructions into the output and truncates mid-sentence, err_password_rule drops key criteria, and orthographic defects like missing syllable delimiter dots (tseg) appear in multiple strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Tibetan script rendering and placeholder tokens remain technically intact. However, semantic comprehension collapses on basic UI actions, producing nonsensical labels and severe context leakage. This model output is unsuitable for production Tibetan mobile interfaces without extensive manual retranslation."
+}

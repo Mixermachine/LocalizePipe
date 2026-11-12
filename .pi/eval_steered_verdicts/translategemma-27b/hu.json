@@ -1,0 +1,34 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:04:54.051Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.4,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 8.45,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "Tier is capped at ACCEPTABLE due to placeholder corruption in fmt_percent_progress. Linguistic quality is otherwise good, though weakened by an inconsistent mix of formal (magázás) and informal (tegezés) address, mistranslation of retry in btn_retry as renewal ('megújítás'), and definite article errors ('Az' instead of 'A' before consonants) in dialog_sync_conflict_long.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % m"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Grammar and word order adaptation are generally high quality, correctly handling Hungarian postpositional structures and numeral-noun agreement. The tier is held down by variable token degradation along with minor register inconsistency and article assimilation flaws."
+}

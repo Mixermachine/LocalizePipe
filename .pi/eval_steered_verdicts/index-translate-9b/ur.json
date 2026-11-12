@@ -1,0 +1,30 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:00:43.978Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.7,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.52,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The evaluation triggered a hard knock-out because fmt_plural_unread suffered from severe script contamination and language drift into corrupt Roman Urdu ('nephehe pahe messages hain') instead of the proper Perso-Arabic Urdu script. Additionally, multiple strings exhibited gender agreement defects (ہمارے خدمت کی شرائط, دکھائی جا رہے ہیں with masculine plural نتائج), inflection errors (واپس آئے پر), and clumsy literal calques (دوری ڈیٹا for remote data).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "dialog_permission_location",
+    "fmt_search_results",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard UI labels and disambiguations (such as Close as verb vs adjective) were handled well, the model suffered a critical script failure in fmt_plural_unread by hallucinating Latin script. Grammatical agreement errors and unnatural literal calques further degrade localization quality."
+}

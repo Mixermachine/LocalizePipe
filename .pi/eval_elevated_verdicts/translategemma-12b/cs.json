@@ -1,0 +1,38 @@
+{
+  "target_tag": "cs",
+  "gemma_code": "cs",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:35:25.232Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.58,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A critical placeholder corruption occurred in 'fmt_currency_range' where floating-point specifiers '%.2f' were escaped into literal '%%.2f', failing variable interpolation. Furthermore, 'label_close_adj' misidentified proximity as the dismiss verb 'Zavřít', 'fmt_plural_unread' inverted the core meaning by omitting the negative prefix ('přečtených' instead of 'nepřečtených'), and 'dialog_delete_account' exhibited a grammatical case error ('Tato akce nelze vrátit').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "fmt_currency_range"
+  ],
+  "summary_notes": "While standard system microcopy is generally well-formed, the run suffered a critical knockout due to placeholder escaping in fmt_currency_range. Major semantic failures include an inverted message count meaning in fmt_plural_unread and a close verb/adjective homograph error in label_close_adj."
+}

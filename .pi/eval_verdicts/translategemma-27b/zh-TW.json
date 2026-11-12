@@ -1,0 +1,31 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:23:57.878Z",
+  "scores": {
+    "lexical_ui_naturalness": 9.3,
+    "grammar_morphology": 9.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 9.44,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical markup degradation occurred in legal_terms_html where <b> tags were stripped and replaced with Chinese book title marks, violating markup preservation requirements.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "fmt_relative_time"
+  ],
+  "summary_notes": "Linguistic quality, Taiwan Traditional Chinese phrasing, and vocabulary disambiguation (such as verb versus adjective 'Close') are exceptionally high. However, HTML formatting tags were completely stripped from legal terms, triggering a mandatory markup knockout."
+}

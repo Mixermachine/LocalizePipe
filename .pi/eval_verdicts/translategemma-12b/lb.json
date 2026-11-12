@@ -1,0 +1,49 @@
+{
+  "target_tag": "lb",
+  "gemma_code": "lb",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:18:02.030Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model frequently invents non-existent words ('spichteren', 'verluergen', 'nierdräi', 'wéidergeriicht', 'onläise') and drifts into German syntax and vocabulary ('Schalten Sie', 'jederzeit', 'Benutzungsbedingungen'). It also fails basic Luxembourgish grammar, including grammatical gender, the Eifeler Regel, and corrupts variable tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "label_close_adj",
+    "nav_close_verb",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations exhibit widespread lexical hallucination and unidiomatic German loan structures. Syntax breaks down in multi-clause strings, and variable placeholder format was modified. The output is unfit for production UI localization."
+}

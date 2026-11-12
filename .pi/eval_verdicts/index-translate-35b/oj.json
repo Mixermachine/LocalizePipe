@@ -1,0 +1,75 @@
+{
+  "target_tag": "oj",
+  "gemma_code": "oj",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:57:42.977Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.5,
+    "grammar_morphology": 1.5,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic translation breakdown across the board. The model exhibits severe cross-lingual drift into Estonian ('Viimati uuendatud %s tagasi', 'Kontu'), Bantu or Creole fragments, degenerative infinite token repetition loops ('gii’i’i’...'), pseudo-Ojibwe hallucinated roots, and corrupted variable placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%1$s,%2$d]"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % d"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model has no viable generation capability for Ojibwe. Outputs suffer from catastrophic token degeneration loops, complete language drift into Estonian, untranslated English, and placeholder corruption. The dataset is entirely unusable for production UI localization."
+}

@@ -1,0 +1,39 @@
+{
+  "target_tag": "hi",
+  "gemma_code": "hi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:04:18.909Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to critical variable and markup corruption: paywall_subscription_pricing altered the generic variable token %s into a float %.2f, and markup_inline_link generated a malformed closing HTML tag (</a without closing bracket).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "markup_inline_link",
+    "fmt_onboarding_step",
+    "fmt_search_results"
+  ],
+  "summary_notes": "Hindi translations demonstrate high lexical naturalness, accurate grammatical agreement, and clean Devanagari script fidelity. However, corrupted variable tokens in paywall_subscription_pricing and broken HTML markup in markup_inline_link trigger a mandatory knockout to NOT_RECOMMENDED."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "ml",
+  "gemma_code": "ml",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:15:32.767Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic script contamination by generating Thai script in search_loading and injecting a Devanagari vowel sign (U+094B) into Malayalam script in legal_terms_html. Furthermore, key UI microcopy suffered severe lexical errors, such as translating 'Optional' into 'വാക്കുപിടിത്തമല്ല' ('not dogmatic/obstinate'), alongside ungrammatical clitic attachments ('വ്യവസ്ഥകൾയും', 'നയംയും') and ordinal misinterpretation.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "search_loading",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_multi_hetero",
+    "fmt_search_results"
+  ],
+  "summary_notes": "Critical script contamination occurred with Thai script in search_loading and Devanagari mixing in legal_terms_html. Lexical accuracy broke down severely on basic microcopy such as lbl_optional, and several strings exhibit broken agglutinative morphology. The dataset fails safety and quality thresholds."
+}

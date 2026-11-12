@@ -1,0 +1,45 @@
+{
+  "target_tag": "ky",
+  "gemma_code": "ky",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:28:22.028Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suite failed deterministic placeholder verification by mutating %.1f into invalid %1f in fmt_filesize_float. Furthermore, the model suffered from severe semantic hallucinations and context failures, including translating 'Close' (proximity adjective) as the imperative verb 'Жабыңыз', hallucinating 'чыгармачылыкка' ('to creativity') for 'Are you sure?', and inventing bizarre neologisms like 'Төмпөттөө' / 'Төмпөндөп алуу' for download.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "label_close_adj",
+    "badge_stock",
+    "status_offline",
+    "btn_retry",
+    "err_required",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Corrupted variable formatting in fmt_filesize_float triggers an immediate knockout. The output exhibits poor UI context disambiguation, unlocalized Russianisms, and bizarre hallucinations in system dialogs."
+}

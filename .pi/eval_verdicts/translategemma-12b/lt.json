@@ -1,0 +1,30 @@
+{
+  "target_tag": "lt",
+  "gemma_code": "lt",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:18:59.377Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model generates hallucinated and non-existent lexical roots ('Aršinti' for delete, 'Tęsiogindami' for continuing), produces a severe semantic shift on search loading state ('Išsamioji paieška' / advanced search), leaves UI tokens untranslated ('Offline'), and exhibits grammatical errors in case governance and participial constructions.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While standard form validation and basic UI labels are accurate, high-visibility user-facing strings suffer from hallucinated non-words ('Aršinti', 'Tęsiogindami') and mistranslations. Critical dialogs and legal copy contain severe lexical and case governance breakdowns that prevent production readiness without human post-editing."
+}

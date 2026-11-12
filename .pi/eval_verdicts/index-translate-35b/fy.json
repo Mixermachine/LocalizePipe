@@ -1,0 +1,30 @@
+{
+  "target_tag": "fy",
+  "gemma_code": "fy",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:48:09.661Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.91,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is degraded by Dutch orthographic interference ('dichtby' instead of 'tichtby', 'laast' for 'lêst', and Dutch 'wijzigingen' in 'btn_save'), morphological errors ('ûnleste' instead of 'ûnlêzen', unseparated 'útnoeide'), and a hallucinated verb form ('tastimmingje').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "While basic prompts and formatting placeholders are preserved cleanly, the engine shows noticeable Dutch interference and struggles with Frisian morphological inflection. Key UI buttons and permission prompts suffer from hallucinated vocabulary and unidiomatic phrasing."
+}

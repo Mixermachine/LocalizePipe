@@ -1,0 +1,40 @@
+{
+  "target_tag": "fy",
+  "gemma_code": "fy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:13:13.326Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model frequently hallucinates non-existent Frisian words ('Frijogje', 'Fersaach', 'Werkum', 'foltôfend', 'ûntheane'), introduces catastrophic semantic inversions ('noch lêzen' for unread, 'keapjes' [purchases] for views), and defaults to Dutch loans ('Dichtbij') or broken syntactic calques.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Western Frisian generation exhibits severe lexical breakdown with invented vocabulary, mistaken semantic antonyms, and intrusive Dutch calquing. Crucial action buttons and confirmation dialogs are largely unintelligible or misleading for native speakers. This output is completely unsuitable for production UI localization."
+}

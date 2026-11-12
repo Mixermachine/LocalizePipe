@@ -1,0 +1,49 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:03:54.895Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suffered placeholder corruption (destroying named token {orderId} and introducing invalid formatting) and critical lexical failures. Most notably, 'Optional' was inverted to 'Nepra' (mandatory/essential), 'unread' was mistranslated as 'neligitajn' (unbound/unconnected), and gibberish ('Tuu') was generated for action prompts.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % f"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model demonstrates basic Esperanto morphology but suffers critical semantic reversals such as translating 'Optional' as 'Nepra' (compulsory). In addition to severe vocabulary blunders ('neligitajn' for unread, 'Tuu' for tap), it corrupted variable placeholders, triggering a hard knockout."
+}

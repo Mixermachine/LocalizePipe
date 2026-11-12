@@ -1,0 +1,31 @@
+{
+  "target_tag": "gd",
+  "gemma_code": "gd",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:33.569Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.16,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibited prompt-context leakage in fmt_filesize_float and dialog_delete_account, outputting internal instruction text into user-facing copy. It committed a critical antonym inversion by translating 'Offline' as 'Air-loidhne' (Online), mistranslated 'Terms of Service' as 'Teachdaireachdan Seirbheis' (Service Messages), and consistently violated Scottish Gaelic grammar by using plural nouns rather than singulars after numerals.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Scottish Gaelic script and token markup were completely preserved, but output is marred by context leakage into UI strings. Crucial lexical blunders include inverting 'Offline' to 'Online' and mistranslating legal terms. Noun phrases after cardinal numbers systematically fail target numeral syntax."
+}

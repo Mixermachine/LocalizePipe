@@ -1,0 +1,28 @@
+{
+  "target_tag": "km",
+  "gemma_code": "km",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:24:29.859Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.82,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical contextual misinterpretations and lexical errors: 'Close' on a modal was translated literally as 'បិទទ្វារ' (shut the physical door), 'draft' was mistranslated as 'ច្បាប់' (law/rule), 'number' in password requirements was conflated with 'មួយចំនួន' (some/several), and 'account' was misspelled as 'គណក៍' instead of 'គណនី'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "btn_discard",
+    "dialog_delete_account",
+    "err_password_rule",
+    "err_required"
+  ],
+  "summary_notes": "While script rendering and placeholder formatting are completely intact, microcopy naturalness is degraded by severe context failures. Most notably, the modal dismissal button translates to closing a physical door and password validation misconstrues digits as quantity."
+}

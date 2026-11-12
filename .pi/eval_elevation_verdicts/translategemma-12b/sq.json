@@ -1,0 +1,49 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:16:35.169Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.69,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption in fmt_filesize_float (%.1f converted to %d), critical context disambiguation failure on 'Close' (translated as verb 'Mbyll' for proximity), catastrophic semantic errors ('të panjohura' for unread, 'ngritur' for uploaded, 'rikuptuar' for reset), Italian lexical contamination ('durata'), and recurring grammatical gender agreement errors ('Ky fushë është i detyrueshëm', 'Kjo veprim').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "fmt_duration_split",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "The translations suffer from corrupted placeholders, Italian loan drift ('durata'), and frequent grammatical gender disagreements. Crucial UI terminology is frequently mistranslated, including spatial 'Close' translated as an imperative verb and 'unread' translated as 'unknown'."
+}

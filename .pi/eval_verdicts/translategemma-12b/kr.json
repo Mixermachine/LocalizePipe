@@ -1,0 +1,38 @@
+{
+  "target_tag": "kr",
+  "gemma_code": "kr",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:17:10.381Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality is grammatically sound and idiomatic across most UI strings, but a corrupted placeholder token in fmt_filesize_float (expected '%.1f', produced '%1.1f') triggered a critical placeholder integrity failure, forcing the evaluation tier to NOT_RECOMMENDED.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_multi_hetero",
+    "label_close_adj"
+  ],
+  "summary_notes": "Korean linguistic naturalness, particle usage, and SOV reordering are strong throughout. However, fmt_filesize_float corrupted '%.1f' into '%1.1f', and minor phrasing defects appear in video metadata and proximity labeling."
+}

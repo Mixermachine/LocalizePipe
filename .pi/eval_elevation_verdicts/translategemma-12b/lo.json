@@ -1,0 +1,42 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:40:20.280Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation run suffers from placeholder corruption in fmt_icu_items (hallucinated %d token), raw unparsed byte sequence leakage in fmt_duration_split, and spurious angle brackets in fmt_currency_range. In addition, critical UI mistranslations occur across multiple strings, including rendering 'Privacy Policy' with 'ນະຍົກ' (Prime Minister), translating 'Are you sure?' as 'ເປັນຫຍັງແດ່?' (Why?), failing spatial disambiguation on 'Close', and introducing non-existent lexical forms like 'ອະນຸຍາກອນ'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_onboarding_step",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "fmt_duration_split",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Lao output fails quality gates due to corrupted variable formatting and raw byte escapes. Lexical selection contains catastrophic blunders, such as confusing privacy policy with government office terminology and misinterpreting fundamental confirmation prompts. The model requires extensive steering and sanitization before it can be used for Lao UI localization."
+}

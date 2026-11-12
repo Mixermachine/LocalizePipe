@@ -1,0 +1,49 @@
+{
+  "target_tag": "la",
+  "gemma_code": "la",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:59:15.370Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 5,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model repeatedly leaks prompt context metadata into UI strings, hallucinates Italian vocabulary ('visualizzazioni', 'aggiornamento'), drops critical positional placeholders (%1$s), and exhibits fundamental grammatical errors in gender agreement and verbal voice.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Quality is severely degraded by recurring prompt context leakage into user-facing copy. Italian lexical drift occurs in multiple strings alongside dropped format placeholders. Morphosyntactic issues such as gender disagreement and incorrect verb voice render the translations unusable for production."
+}

@@ -1,0 +1,106 @@
+{
+  "target_tag": "ms-Arab",
+  "gemma_code": "ms-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:06:53.802Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.5,
+    "grammar_morphology": 1.5,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model experiences severe generation collapse when generating Malay in Jawi script (ms-Arab). Output across multiple strings degenerates into infinite character repetition loops, alien script hallucinations (Deseret script characters in dialog_sync_conflict_long), intra-word script mixing (e.g. 'ڽالakan', 'تambah'), and fully untranslated Latin-script Malay. Crucial HTML tags and variable placeholders were also dropped or corrupted.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$.2f",
+        "%2$.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$.2f,%2$.2f]"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translations for ms-Arab suffer from catastrophic failure, marked by degenerative repetition loops, Deseret glyph hallucinations, and rampant Latin script contamination. Jawi orthography is largely garbled and unreadable, rendering the interface unusable. Both script fidelity and placeholder integrity fail baseline thresholds by wide margins."
+}

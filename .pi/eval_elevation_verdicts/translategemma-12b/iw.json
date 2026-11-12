@@ -1,0 +1,38 @@
+{
+  "target_tag": "iw",
+  "gemma_code": "iw",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:28:09.616Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.62,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed markup integrity requirements: HTML bold tags were completely dropped in legal_terms_html, markup_inline_link contained an unclosed '</a' tag, and account_delete_xliff_fmt introduced a stray '%' delimiter before the XLIFF element. Additionally, context disambiguation failed on label_close_adj ('סגור' instead of 'קרוב'), alongside several gender and construct-state grammatical errors.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "fmt_search_results",
+    "markup_inline_link",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Hebrew translations are generally fluent and modern in standard UI strings, but markup preservation failed critically across HTML and XLIFF parameters. Notable linguistic flaws include mistranslating proximity 'Close' as an action, missing pronominal suffixes ('ברוך שוב'), and grammatical gender mismatches."
+}

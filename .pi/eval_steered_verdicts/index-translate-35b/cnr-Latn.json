@@ -1,0 +1,33 @@
+{
+  "target_tag": "cnr-Latn",
+  "gemma_code": "cnr-Latn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:10:26.860Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 8.35,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "Tier is capped at ACCEPTABLE due to deterministic placeholder corruption detected in fmt_percent_progress (placeholder score 8.5). Additionally, lexical errors occurred like translating 'Uploaded by' as 'Osnovao' ('Founded by'), alongside Ekavian leakage ('obaveštenja', 'zameniće', 'izmene') violating standard Montenegrin Ijekavian norms.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_multi_hetero",
+    "toggle_notif",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "UI terminology and Latin script usage are generally solid across mobile strings. However, placeholder corruption forces an ACCEPTABLE cap, accompanied by Ekavian dialect slips and a mistranslation of 'Uploaded by'."
+}

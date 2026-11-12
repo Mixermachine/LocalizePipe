@@ -1,0 +1,57 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:37:19.180Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.2,
+    "grammar_morphology": 3.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.38,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic lexical collapse, generating non-existent Somali words ('faganaagga', 'cambeegaan', 'Puntii', 'sagtoo', 'cheegeynayaa') and severe false-friend errors like translating 'Step' as vaccination ('Tallaalka') and 'Allow' as profit ('Faa'idda'). Furthermore, critical placeholder corruption occurred in fmt_greeting_single, spatial 'Close' was confused with the verb 'Xidho', and several strings retained untranslated English fragments.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_permission_location",
+    "nav_tab_profile",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translation output is unusable for production UI due to widespread lexical hallucinations, bizarre semantic mistranslations, and corrupted variable placeholders. Key microcopy fails basic context disambiguation and leaves technical terms untranslated. Somali localization requires a complete re-translation by a native speaker."
+}

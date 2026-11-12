@@ -1,0 +1,30 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:38:28.248Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered a knockout defect due to script contamination, embedding Devanagari unicode characters ('स' and 'ह') directly into Assamese words ('सहমত' instead of Bengali-Assamese 'সহমত'). Furthermore, several strings display noticeable Hindi lexical interference and mistranslations, including 'মসৌদ' (draft), 'চিঠিপত্ৰ' (notifications mistranslated as postal correspondence), 'বাছনিয়ত' (unidiomatic neologism for optional), and 'সংক্ৰিয়া' (Hindi calque for sync).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_onboarding_step",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Assamese grammatical cases and positional argument reordering are handled well in complex strings. However, severe script contamination with Devanagari characters in legal_terms_html forces a knockout to NOT_RECOMMENDED. Key UI terms also suffer from Hindi lexical drift and mistranslations such as 'চিঠিপত্ৰ' for notifications."
+}

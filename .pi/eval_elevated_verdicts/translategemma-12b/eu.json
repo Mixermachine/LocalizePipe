@@ -1,0 +1,41 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:36:00.569Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.6,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.69,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and catastrophic translation errors render the set unusable in production. The model translates 'Add to queue' as 'Hila' ('Dead/Month'), 'In stock' as 'Erosotasun' ('Comfort'), and 'Discard draft' as 'Zaborgailua' ('Trash can'). It completely scrambles grammatical syntax in critical dialogs ('itxialdiez' for application closing), drops essential ergative case markers (-k), inverts parameter numbers in search results, and invents non-existent words like 'berreratu' and 'Baldaketa'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Basque localization suffers from catastrophic lexical hallucinations and grammatical breakdowns. Critical actions are translated into unrelated nouns, syntactic agreement and ergative cases are frequently broken, and several prompts produce garbled or nonsensical output."
+}

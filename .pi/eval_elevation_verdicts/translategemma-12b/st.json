@@ -1,0 +1,62 @@
+{
+  "target_tag": "st",
+  "gemma_code": "st",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:55:11.684Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.38,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translations exhibit severe semantic hallucinations and lexical failure throughout mobile UI strings. Examples include mistranslating 'Close' (verb and adj) as 'Tima' (turn off), 'Welcome back' as 'Haeba u kile u tla' (if you ever came), 'views' as 'bong' (gender/sex), and 'Active now' as 'O naheng hona joale' (he/she is out in the country/field). There is also foreign vocabulary intrusion ('Campo') and placeholder corruption.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%m",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%m,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Sesotho output suffers from catastrophic mistranslations, non-idiomatic UI terminology, and hallucinated meanings for basic interface states. A corrupted variable (%month) and the foreign token 'Campo' demonstrate poor token control and language drift. The model is currently unfit for production mobile software in Sesotho."
+}

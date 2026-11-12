@@ -1,0 +1,63 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:40:46.365Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffers from heavy multilingual drift into Italian, French, and Catalan alongside synthetic non-words and corrupted variable tokens. Crucial UI terms failed completely (French 'Fermer' for close, Italian 'Cercando…' for searching), complex validation strings dissolved into hallucinated gibberish ('al mum prim', 'n'èz omau', 'Sèz varts?'), and markup strings stripped HTML bold tags while injecting spurious '%s' tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "status_active",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "markup_inline_link",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Romansch translations display catastrophic drift into Italian and French with frequent non-word hallucinations. Critical UI navigation labels are either wrong parts of speech, in another language, or truncated. Corrupted markup tags and injected stray placeholders make this model unsuitable for Romansh production UI."
+}

@@ -1,0 +1,41 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:55:09.587Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model corrupted the floating-point placeholder in fmt_filesize_float into a literal '%%.1f'. Furthermore, critical UI navigation failed when 'Close' was translated as 'Yaxınlaşdır' (zoom in / bring closer) instead of 'Bağla', Turkish lexical interference contaminated several keys ('İsteğe bağlı', 'Çevrimdışı', 'sipariş'), and both 'Upload' and 'Download' were translated as the identical term 'Yüklə'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "status_offline",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translation suffers from placeholder corruption in file size formatting and severe UI context confusion on modal dismissal. Noticeable Turkish lexical drift and ungrammatical possessive structures further degrade quality. Crucial technical distinctions like upload versus download are conflated into the same Azerbaijani verb."
+}

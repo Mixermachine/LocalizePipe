@@ -1,0 +1,30 @@
+{
+  "target_tag": "sm",
+  "gemma_code": "sm",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:00:54.495Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical lexical blunders and hallucinated vocabulary. 'Close' is mistranslated as 'Muli' (rear/end) instead of 'Tapuni', 'Delete account' uses 'Otegia' (to scold/rebuke) instead of 'Tape', and 'Privacy Policy' introduces a non-existent word 'Faipolipoga'. Additionally, mobile UI elements like status chips and badges are excessively verbose full clauses rather than concise microcopy.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_onboarding_step",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Samoan translations show proper diacritic and placeholder handling, but quality degrades significantly on UI microcopy and specialized actions. Critical failures include translating 'Close' as 'Muli' and 'Delete' as 'Otegia' (scold). Several strings also exhibit fabricated vocabulary and verbose phrasing unsuited for mobile interfaces."
+}

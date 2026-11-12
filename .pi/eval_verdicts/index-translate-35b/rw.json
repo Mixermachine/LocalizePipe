@@ -1,0 +1,32 @@
+{
+  "target_tag": "rw",
+  "gemma_code": "rw",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:59:29.652Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Kinyarwanda output contains critical lexical mistranslations, grammatical agreement defects, and generation artifacts. The modal action 'Close' was translated as 'Kunga' (meaning to reconcile or heal bones) rather than 'Gufunga', 'Discard draft' was translated as 'Gahana igisubizo' (punish/exchange an answer), and 'btn_save' generated the non-existent word 'Rohamya'. Additionally, 'fmt_filesize_float' hallucinated repeated commentary, 'fmt_plural_unread' applied an animate human-visitation verb ('utarabasuye') to messages, and cardinal syntax in 'fmt_bidi_remaining' violated Bantu noun-numeral order.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining"
+  ],
+  "summary_notes": "Severe lexical disambiguation failures render basic UI controls unusable, most notably translating dialog dismissal as bodily/social reconciliation. The engine also suffers from Bantu noun-phrase syntax errors, animacy mismatches on verbs, and hallucinated repetition in file size formatting."
+}

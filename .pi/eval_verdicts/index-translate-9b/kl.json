@@ -1,0 +1,39 @@
+{
+  "target_tag": "kl",
+  "gemma_code": "kl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:58:04.434Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe linguistic and morphological breakdown across Greenlandic translations. The model hallucinated meta-prompt explanations directly into UI strings (btn_discard, fmt_onboarding_step), produced nonsensical lexical selections ('kontopiluk' [wretched account] for delete account, 'oqaluttuaq' [story] for password, 'matu' [door noun] for close verb, 'ilisimatusarnerit ikinnerit' [fewer scientific researches] for turn on notifications), and failed core polysynthetic morphology and verbal mood inflections (imperative used for past tense in fmt_positional_reorder).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model displays critical deficiencies handling polysynthetic Greenlandic grammar, resulting in broken derivational morphology and incorrect verbal moods. Multiple strings contain hallucinated translation notes and catastrophic lexical errors that render key UI elements unusable or nonsensical. The output is entirely unfit for production mobile software."
+}

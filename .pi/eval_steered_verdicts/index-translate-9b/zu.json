@@ -1,0 +1,40 @@
+{
+  "target_tag": "zu",
+  "gemma_code": "zu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:19:30.695Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality suffered from placeholder corruption in ICU syntax and multiple critical lexical errors. The model hallucinated terms like 'umlutho wesandla' for 'Voice message' and 'emizindayo' for 'messages', mistranslated 'characters' as 'amazwana' (comments), 'privacy' as 'ukuthile' (something), 'queue' as 'esikhwameni' (bag), and generated literal calques such as 'Thumela Phezulu' / 'Thatha Phezulu' for Upload / Download.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "legal_terms_html",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model correctly handled basic navigation and disambiguated 'Close', but ICU placeholder syntax broke completely. It also produced severe lexical hallucinations and crude calques in technical and UI copy."
+}

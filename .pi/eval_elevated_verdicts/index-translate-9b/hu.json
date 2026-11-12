@@ -1,0 +1,30 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:39:11.735Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.66,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model demonstrates severe morphological breakdowns when attaching Hungarian case suffixes to placeholders, producing invalid inflections such as accusative '-%s-t' in greetings, inessive '%dban' on count tokens, and instrumental '%s-tal' on relative timestamps. In addition, it invents a non-word ('Elvetítés'), violates Hungarian counting syntax by pluralizing the ICU 'other' noun ('elemek'), and frequently vacillates between informal (tegezés) and formal (magázás) registers.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "a11y_voice_message_scrub",
+    "desc_setting_technical_stream"
+  ],
+  "summary_notes": "While standard narrative and simple UI strings are translated accurately, the model struggles with Hungarian agglutinative morphology on variable placeholders. It appends inappropriate case suffixes directly to tokens and generates an ungrammatical plural form in the ICU pattern. Address register inconsistency and placeholder suffixation before production deployment."
+}

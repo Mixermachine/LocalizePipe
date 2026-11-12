@@ -1,0 +1,26 @@
+{
+  "target_tag": "mk",
+  "gemma_code": "mk",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:55:09.619Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.9,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation dropped into ACCEPTABLE due to two critical localization flaws: 'dialog_delete_account' suffered severe prompt/context leakage where translated instructions ('Наслов и содржина...') were prepended to the user string, and 'btn_discard' used the hallucinated/Russian-influenced term 'чернашка' instead of the standard Macedonian 'нацрт'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Most UI labels and placeholder patterns are well-formed Macedonian Cyrillic. However, quality is compromised by prompt leakage in dialog_delete_account, a severe lexical error in btn_discard, and a missing dative clitic pronoun in dialog_permission_location."
+}

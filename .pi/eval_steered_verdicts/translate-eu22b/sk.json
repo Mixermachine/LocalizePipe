@@ -1,0 +1,44 @@
+{
+  "target_tag": "sk",
+  "gemma_code": "sk",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:51:59.216Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed deterministic placeholder validation by omitting %1$s in crypto_e2ee_identity_reset and altering the meaning. Additionally, the run exhibits grammatical agreement failures such as 'tvoj objednávka', a severe typo/declension defect 'Učtu', and wrong context disambiguation for proximity 'Close' translated as the verb 'Zavrieť'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%2$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_relative_time",
+    "hint_email",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The model demonstrates adequate standard Slovak vocabulary but fails hard knockout checks due to a dropped placeholder in crypto_e2ee_identity_reset. Several notable grammatical and lexical defects appear, including gender mismatch in fmt_named_tokens ('tvoj objednávka') and faulty declension/typo in account_delete_xliff_fmt ('Učtu'). Spatial proximity 'Close' was also mistranslated as a closing action verb."
+}

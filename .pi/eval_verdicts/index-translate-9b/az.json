@@ -1,0 +1,30 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:02:31.766Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.56,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffered from prompt context leakage into the output in badge_stock, severe lexical inaccuracies such as using 'tərtib' for draft and 'çıxış' (exit) for access, Turkish lexical contamination ('çevrimdışı', 'mahremiyyət'), and grammatical errors in case governing and numeral-noun agreement.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "btn_discard",
+    "status_offline",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model produced severe context bleeding in badge_stock by echoing translation context into the user string. Lexical choices display noticeable Turkish influence rather than standard Azerbaijani, alongside erroneous terminology for draft and access permissions. Basic system strings and syntax reordering are mostly intelligible, but mobile UX quality remains rough."
+}

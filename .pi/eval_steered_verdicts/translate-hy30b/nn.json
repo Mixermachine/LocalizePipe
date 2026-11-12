@@ -1,0 +1,44 @@
+{
+  "target_tag": "nn",
+  "gemma_code": "nn",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:58:18.982Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.42,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The submission failed knockout criteria due to corrupted variable syntax, specifically a broken float token (%%.1f) in fmt_filesize_float and an unclosed ICU bracket in fmt_icu_items. Furthermore, the strings exhibit Bokmål contamination in vocabulary and inflection ('uten', 'velkommen', 'tjenestevilkår', 'uleste') along with syntactic errors such as verb form confusion ('Last opp av') and pleonastic phrasing ('att er igjen').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "legal_terms_html",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Mobile UI terminology and context disambiguation are generally solid, but variable syntax broke in both float formatting and ICU string termination. Several strings suffer from Bokmål lexical leakage and morphological defects like incorrect participles and gender mismatches. The placeholder syntax failure triggers an automatic NOT_RECOMMENDED knockout."
+}

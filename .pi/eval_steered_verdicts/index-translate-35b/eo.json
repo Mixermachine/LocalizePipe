@@ -1,0 +1,35 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:11:02.006Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.92,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "The tier is capped at ACCEPTABLE due to placeholder formatting defects detected during pre-check (8.5). In addition, several critical lexical mistranslations impair UI usability, including 'nevola' (involuntary) for 'Optional', 'elŝutita' (downloaded) for 'Uploaded', 'laŭskribo' for 'draft', and 'elkaso' for 'Release'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % k"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "fmt_multi_hetero",
+    "lbl_optional",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream"
+  ],
+  "summary_notes": "Esperanto grammatical morphology and inflections (accusative -n and plural -j) are applied accurately throughout. However, placeholder integrity flaws cap the rating, and severe lexical blunders—such as 'nevola' for optional and 'elŝutita' for uploaded—undermine UI clarity."
+}

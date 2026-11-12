@@ -1,0 +1,56 @@
+{
+  "target_tag": "sd-Arab",
+  "gemma_code": "sd-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:16:05.674Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Critical placeholder defects (dropped currency variables in fmt_currency_range and hallucinated %s in badge_stock), foreign Devanagari character contamination ('अप' in dialog_sync_conflict_long), and catastrophic lexical mistranslations where common UI terms are replaced with bizarre errors (translating 'Hello' as 'little girl', 'Close' as 'drowned' and 'listen', and 'field is required' as 'lower space is not').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "badge_stock",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "nav_close_verb",
+    "label_close_adj",
+    "err_required",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Sindhi output suffers from critical placeholder degradation and script contamination with Hindi Devanagari characters. Lexical accuracy is critically low, producing nonsensical and embarrassing translations for core mobile primitives."
+}

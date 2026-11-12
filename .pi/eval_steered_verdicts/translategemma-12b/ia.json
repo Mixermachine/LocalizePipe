@@ -1,0 +1,39 @@
+{
+  "target_tag": "ia",
+  "gemma_code": "ia",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:05:04.843Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 4.7,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model demonstrates severe language drift and cross-lingual contamination, pulling heavily from Spanish ('borrador', 'mensajes', 'cierte', 'vuestro'), Portuguese ('fechar', 'privacidade'), and Italian ('cargato', 'messaggio'). It introduces ungrammatical verbal forms ('ha diverge significante', 'va ferer'), spurious accents not used in Interlingua ('Toccá'), and a critical mistranslation in 'fmt_plural_unread' rendering 'unread' as 'non-lecite' (illicit/unlawful).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translategemma:12b fails to isolate Interlingua from its source Romance languages, generating frequent Portuguese, Spanish, and Italian loan-drift. Severe grammatical errors include broken compound tenses, erratic pronoun shifts, and invented verbs. Key UI terms are corrupted, including translating unread messages as unlawful messages."
+}

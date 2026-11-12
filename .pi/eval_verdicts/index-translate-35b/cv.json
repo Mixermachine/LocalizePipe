@@ -1,0 +1,44 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:45:53.990Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe placeholder corruption in fmt_multi_hetero (Latin '%s' mutated to Cyrillic '%с' and dropped), raw Russian language drift ('из', 'Шах') in fmt_onboarding_step, and critical lexical failures including 'Тавтапуç' (Thank you) for 'Welcome', 'Пӗтӗмлет' (Summarize) for 'Close', and 'Куçару кирлĕ' (Translation is required) for 'This field is required'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule"
+  ],
+  "summary_notes": "The model exhibits serious lexical confusion across essential UI concepts, mistranslating dismissal, greeting, and form validation prompts. Variable tokens are corrupted with Cyrillic glyph substitution, and raw Russian words intrude directly into navigation strings. While basic Turkic agglutination works in simple phrases, the translation is unusable for production."
+}

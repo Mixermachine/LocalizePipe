@@ -1,0 +1,36 @@
+{
+  "target_tag": "ga",
+  "gemma_code": "ga",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:53:52.916Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.68,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffered severe prompt leakage in multiple strings (fmt_filesize_float, hint_email, dialog_delete_account), translating and prepending developer context notes directly into the UI text. Additionally, it produced critical semantic failures, translating 'Close' (proximity) as 'Garbh' (rough), 'Offline' as 'Seachtrach' (external), 'cancel anytime' as 'cuir deireadh ann amháin' (cancel only), and 'By continuing' as 'Tríd agus tríd' (through and through), alongside repeated grammatical errors such as missing eclipsis after 'lenár'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations exhibit fatal prompt leakage where contextual instructions were injected into user-facing copy. Several essential mobile UI labels suffer from severe lexical hallucinations or wrong-sense selections. Widespread grammatical shortcomings including missing initial mutations make this output unusable for production."
+}

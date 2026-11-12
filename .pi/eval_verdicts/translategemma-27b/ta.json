@@ -1,0 +1,31 @@
+{
+  "target_tag": "ta",
+  "gemma_code": "ta",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:34:06.251Z",
+  "scores": {
+    "lexical_ui_naturalness": 9.3,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 9.26,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model translated functional ICU syntax keywords (count, plural, one, other) into Tamil in fmt_icu_items and omitted the currency symbol in paywall_subscription_pricing, triggering a mandatory knockout despite strong Tamil phrasing.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Linguistic quality and UI naturalness in Tamil are exceptionally high with precise verb/adjective disambiguation and idiomatic microcopy. However, the model translated ICU syntax keywords into Tamil and dropped the currency symbol, corrupting the runtime formatting tokens."
+}

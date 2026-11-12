@@ -1,0 +1,43 @@
+{
+  "target_tag": "br",
+  "gemma_code": "br",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:44:21.166Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations exhibit catastrophic lexical hallucinations, grammatical breakdown, and language drift. Critical UI actions are mistranslated to harmful or nonsensical equivalents, such as 'Kroaziget' (crucified) for 'Welcome back', 'a rogas' (tore/ripped) for 'invited', and 'digresañ' (diminish) for 'delete'. Multiple strings suffer from Celtic cross-contamination (Welsh syntax 'Mae gennit'), untranslated English loanwords ('draft', 'access'), failed prepositional inflections ('da te' instead of 'dit'), missing consonant mutations ('ar buhez', 'an kont'), and incoherent gibberish in complex sentences.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model demonstrates unacceptable competence in Breton, producing severe semantic hallucinations, Welsh grammatical drift, and ungrammatical calques. Crucial mobile UI actions and alerts are unintelligible or offensively mistranslated. The output is entirely unsuitable for production use."
+}

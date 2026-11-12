@@ -1,0 +1,34 @@
+{
+  "target_tag": "li",
+  "gemma_code": "li",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:25:40.966Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.37,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model failed to produce authentic Limburgish. Nearly all strings are rendered in Standard Dutch, with occasional ungrammatical constructions ('Verwerp de ontwerp', 'Door te gebruike') and blatant West Frisian contamination ('fan', 'jo', 'hat'). ICU message body tokens remained completely untranslated in English.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Limburgish was almost entirely replaced by Standard Dutch, exhibiting severe language drift. The output also contains West Frisian vocabulary and grammatical gender errors. Placeholders remained intact, but the linguistic target was missed completely."
+}

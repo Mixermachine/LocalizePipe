@@ -1,0 +1,33 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:43:12.247Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.41,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and catastrophic terminology errors in critical UI microcopy. The model generated non-words ('කරුණුකරුමයි' in discard, 'ණරුණය' for account), hallucinated translations ('පොත් කර' [book/make books] for 'Tap', 'දළ වශයෙන්' [approximately] for spatial 'Close'), and produced corrupt transliterations ('පැරෆයිල්' for Profile).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "label_close_adj",
+    "hint_email",
+    "dialog_delete_account",
+    "nav_tab_profile",
+    "btn_retry",
+    "fmt_named_tokens",
+    "state_disabled_parenthetical"
+  ],
+  "summary_notes": "While complex full-sentence strings and grammar structures are handled relatively well, basic UI interactive elements suffer from severe lexical blunders and hallucinated words. In particular, 'Tap' was mistranslated as 'books' and 'Close' (proximity) as 'approximately'. Script rendering and token preservation remain intact."
+}

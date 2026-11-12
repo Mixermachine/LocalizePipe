@@ -1,0 +1,35 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:18:44.807Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from severe lexical failures and semantic hallucinations in core UI strings. Most critically, legal and technical terms are completely corrupted: 'Terms of Service' was rendered as retirement/pension rules ('ກົດລະບຽບການບໍານານ'), 'Privacy Policy' used 'Prime Minister' instead of 'policy' ('ນະຍົກກ່ຽວກັບຄວາມເປັນສ່ວນຕົວ'), 'Active now' was mistranslated as 'checked present' ('ກວດແລ້ວ ປັດຈຸບັນ'), and 'Discard draft' hallucinated an unprompted condition ('that contains no text'). Additional spelling and lexical errors such as 'ສ່ອງ' (peephole) instead of 'ຊ່ອງ' (field) and typo 'ເລກີໂທ' render this output unsuitable for production mobile interfaces.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While placeholder integrity and Lao script rendering are intact, the translations exhibit catastrophic lexical corruptions in critical UI contexts. Severe semantic confusion appears in legal terms, user status labels, and discard actions. Rigid syntactic calques and vocabulary mix-ups make the model unusable for Lao localization without extensive post-editing."
+}

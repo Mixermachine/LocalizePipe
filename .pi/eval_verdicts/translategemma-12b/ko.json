@@ -1,0 +1,38 @@
+{
+  "target_tag": "ko",
+  "gemma_code": "ko",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:45:06.202Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set is rejected exclusively due to placeholder corruption in fmt_filesize_float, where '%.1f' was mutated into '%1.1f'. Otherwise, Korean phrasing, honorifics, and syntax were high quality.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "status_active",
+    "fmt_multi_hetero"
+  ],
+  "summary_notes": "Linguistic quality and grammar are strong, displaying idiomatic particle usage and accurate SOV argument reordering. Minor stylistic issues include an overly verbose sentence ending on an avatar status badge and missing counter classifier for video views. The release is blocked by the corrupted floating-point specifier."
+}

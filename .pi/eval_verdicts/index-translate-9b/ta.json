@@ -1,0 +1,40 @@
+{
+  "target_tag": "ta",
+  "gemma_code": "ta",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:08:23.156Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to critical placeholder corruption and context leakage in fmt_greeting_single, alongside complete hallucination in label_close_adj where the context description was translated instead of the word. Additional lexical and grammatical defects include mistranslating draft as 'திட்டம்' in btn_discard and broken possessive/case framing in dialog_permission_location.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "While standard system messages and positional formatting display competent Tamil morphosyntax, the model suffers catastrophic prompt leakage. Both fmt_greeting_single and label_close_adj incorporate context instructions directly into the localized output, corrupting placeholders and UI presentation."
+}

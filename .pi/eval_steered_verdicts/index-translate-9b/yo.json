@@ -1,0 +1,35 @@
+{
+  "target_tag": "yo",
+  "gemma_code": "yo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:19:01.449Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.6,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.05,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe translation breakdown across multiple dimensions: script contamination with an Ethiopic character in dialog_permission_location; full chain-of-thought/prompt explanation leakage into the output in label_close_adj; gross lexical hallucinations such as translating 'app' as 'àpò' (pocket/bag), 'Optional' as 'Ẹ̀kọ́' (lesson/study), 'Syncing' as 'Ìṣọ̀kan' (unity), and 'will be removed' as 'yóò di ọ̀rẹ́' (will become a friend).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "label_close_adj",
+    "fmt_relative_time",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "nav_tab_profile",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The model suffered an Ethiopic script contamination defect in dialog_permission_location and leaked system reasoning text into label_close_adj. Core UI terminology is severely mistranslated, rendering the output unusable for production mobile localization."
+}

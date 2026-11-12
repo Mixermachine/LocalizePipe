@@ -1,0 +1,33 @@
+{
+  "target_tag": "mi",
+  "gemma_code": "mi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:39:26.280Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical lexical mistranslations degrade UI usability: 'Discard draft' was translated as 'Tukua te tauira' (send/release draft, reversing action intent), 'Profile' was rendered as 'Kōnae' (document/folder instead of kōtaha), 'Privacy Policy' became 'Matapae Tūmataiti' (privacy forecast), and 'Are you sure?' was mistranslated as 'E mōhio ana koe?' (do you know?). Additionally, possessive grammatical agreement failed in fmt_plural_unread (singular o-category 'tōu' instead of plural a-category 'āu').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "While orthography and tohuto (macron) usage are impeccable and sentence structure is often idiomatic, several crucial UI terms suffer from semantic misfires and action reversal. Most notably, discard is translated as send, and profile is translated as file. Plural possessive agreement also displays occasional morphological inaccuracies."
+}

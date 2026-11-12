@@ -1,0 +1,33 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:17:04.981Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.45,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from severe lexical hallucinations and mistranslations on core UI components. Key actions are garbled or inverted: 'Delete account?' became 'ණටු ගිණුම් අයිති කරගන්නවාද?' (nonsensical word with 'take ownership of?'), 'Tap to retry' mistranslated 'Tap' as 'Easily' (පහසුවෙන්), 'Close' verb was mistranslated as 'සම්පූර්ණයෙන් වසන්' (completely conceal/veil), and several words are corrupted neologisms ('කරුතාව' for draft, 'පැරෆයිල්' for profile, 'ආචාරණ දැනුම්දීම්' for notifications).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_positional_reorder",
+    "dialog_delete_account",
+    "nav_tab_profile",
+    "btn_retry",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While long descriptive paragraphs and technical token syntax are handled adequately, critical UI microcopy contains unacceptable lexical hallucinations and disambiguation errors. Core mobile verbs such as Close, Tap to retry, and Delete account are either mistranslated, conceptually inverted, or rendered as non-standard gibberish."
+}

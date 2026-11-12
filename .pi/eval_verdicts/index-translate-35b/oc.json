@@ -1,0 +1,29 @@
+{
+  "target_tag": "oc",
+  "gemma_code": "oc",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:57:44.879Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is degraded by an erroneous primary action verb ('Desparètz' for 'Save changes'), untranslated English ('Offline'), French lexical leakage ('brouillon' instead of 'esbòs'/'borrolhon'), and gender agreement mismatches on plural determiners ('Totes vòstras donadas', 'nòstres Condicions').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "fmt_onboarding_step",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model correctly resolves spatial versus dismissal senses of 'Close' and handles most basic syntax well. However, critical UI actions suffer from inappropriate lexical choices, French orthographic contamination, and repeated masculine-feminine agreement errors."
+}

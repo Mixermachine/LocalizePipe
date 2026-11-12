@@ -1,0 +1,63 @@
+{
+  "target_tag": "mni-Mtei",
+  "gemma_code": "mni-Mtei",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:55:18.702Z",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 1,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, outputting Mizo in the Latin alphabet instead of Manipuri in the Meetei Mayek script (mni-Mtei). In addition, prompt context leaked into translations and placeholder corruption occurred in fmt_relative_time.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_relative_time",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % s"
+    },
+    {
+      "id": "fmt_relative_time",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model completely failed to generate Manipuri in the Meetei Mayek script, hallucinating Mizo in the Latin alphabet across the entire dataset. In fmt_filesize_float it leaked context text directly into the UI string, and in fmt_relative_time it broke the placeholder with whitespace."
+}

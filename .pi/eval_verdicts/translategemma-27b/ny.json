@@ -1,0 +1,35 @@
+{
+  "target_tag": "ny",
+  "gemma_code": "ny",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:29:05.820Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe linguistic defects, including an infinite repetition loop in dialog_delete_account, critical antonym mistranslation ('Tsegulani' / Open for Close), hallucinated vocabulary ('gafunsi' in err_required), mistranslations ('Pakati pa intaneti' for Offline, 'Zatsitsidwa' / downloaded for uploaded), and widespread noun-class and plural concord failures.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translation suffers from critical functional defects, notably rendering 'Close' as 'Open' (Tsegulani) and entering an unconstrained repetition loop in dialog_delete_account. Crucial UI terminology is mistranslated throughout, accompanied by persistent Bantu noun class and plural agreement errors."
+}

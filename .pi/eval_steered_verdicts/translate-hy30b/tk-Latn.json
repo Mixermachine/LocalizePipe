@@ -1,0 +1,63 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:59:27.732Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits catastrophic language drift into Turkish across vocabulary and morphology, uses Turkish-specific orthography ('İ') absent in standard Turkmen Latin, invents nonsensical hallucinations (such as 'Tap alyp ýenjeýiň' for 'Tap to retry' and 'göwnüm' for 'database'), and corrupts the floating-point placeholder '%.1f' into '%%.1f'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from heavy Turkish lexical contamination, hallucinated words, and ungrammatical calques that render critical UI flows incomprehensible. Action buttons and technical warnings are completely mistranslated. Corrupted placeholders and invalid non-standard characters make the output unsuitable for production mobile software."
+}

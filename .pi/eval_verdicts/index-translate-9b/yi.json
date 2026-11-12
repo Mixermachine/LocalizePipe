@@ -1,0 +1,32 @@
+{
+  "target_tag": "yi",
+  "gemma_code": "yi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:11:20.787Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered severe language drift into Modern Hebrew ('אפשר לבטל בכל עת'), prompt context leakage in dialog_delete_account where metadata was prepended into the output, critical mistranslations ('פֿאַרפֿלאָכטן' meaning entangled instead of required), and invented morphological forms ('בײַך', 'צו צוטריטן').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model drifts directly into Modern Hebrew for subscription microcopy and leaks context prompt instructions into dialog text. Several translations use completely incorrect definitions or invalid verbal derivations, making this translation set unsuitable for production mobile UI."
+}

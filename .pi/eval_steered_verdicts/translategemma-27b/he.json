@@ -1,0 +1,41 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:04:25.125Z",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.64,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation failed deterministic integrity checks due to corrupted placeholder syntax in fmt_currency_range ('%<.2f' instead of '%.2f' with stripped currency symbols) and an unclosed anchor tag in markup_inline_link ('</a'). Additionally, the translations suffer from repeated grammatical gender mismatches (e.g., 'מתבצעת סנכרון', 'נדרשת סנכרון', 'מוצגים... תוצאות') and improper Hebrew construct state definiteness ('המסד נתונים', 'זהות הדיגיטלית').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "markup_inline_link",
+    "fmt_greeting_single",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "UI context disambiguation is handled accurately for action buttons and labels, but severe placeholder corruption triggers an automatic knockout. Several strings also exhibit grammatical gender agreement failures and faulty construct state definiteness."
+}

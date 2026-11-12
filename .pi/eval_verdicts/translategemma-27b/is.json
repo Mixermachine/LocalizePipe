@@ -1,0 +1,31 @@
+{
+  "target_tag": "is",
+  "gemma_code": "is",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:23:11.578Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.63,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibited several severe lexical and morphological defects, including context leakage in 'btn_discard', an incomplete sentence for 'status_offline' ('Tengingin er ekki'), a bizarre lexical error translating 'password' as 'Lykilormurinn' ('key worm') instead of 'Lykilorðið', multiple noun-adjective gender mismatches ('Þetta reitur', 'ólesnar skilaboð', 'eina tölustöf'), and an invented abbreviation ('tdk.').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While complex legal, dialog, and formatting templates were handled with impressive grammatical accuracy, common UI strings suffer from severe lexical blunders ('Lykilormurinn', prompt leakage in discard draft) and basic gender agreement errors. The network offline indicator is fragmented and incomplete. Overall quality is acceptable for rough drafts but requires human QA before mobile production release."
+}

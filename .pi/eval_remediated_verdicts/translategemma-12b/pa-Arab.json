@@ -1,0 +1,70 @@
+{
+  "target_tag": "pa-Arab",
+  "gemma_code": "pa-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T13:47:51.486Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe script contamination by embedding Gurmukhi script characters and words within Arabic/Shahmukhi text across numerous strings (e.g., btn_discard, legal_terms_html, dialog_sync_conflict_long). It hallucinated Polish text in btn_retry, reversed meanings (translating 'unread' as 'read'), and corrupted several placeholder tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Catastrophic script breakdown where Gurmukhi glyphs are spliced directly into Shahmukhi words. The model also produced a complete language hallucination in Polish for btn_retry and failed multiple placeholder constraints. The output is entirely unsuitable for production mobile UI."
+}

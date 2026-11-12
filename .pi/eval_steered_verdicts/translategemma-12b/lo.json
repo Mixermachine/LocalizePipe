@@ -1,0 +1,45 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:06:22.816Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation set suffers from corrupted formatting placeholders (fmt_currency_range escaped '%%.2f', dropping a variable; markup_inline_link truncated the closing anchor tag), direct Thai script contamination in UI buttons (dialog_discard_confirm uses 'คงแก้ไข'), and critical semantic hallucinations such as translating 'Are you sure?' as 'ເປັນຫຍັງບໍ່?' ('Why not?') and 'Privacy Policy' as nonsensical text ('ນະຍົກກະກຽມ').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "legal_terms_html",
+    "err_required",
+    "dialog_permission_location",
+    "state_disabled_parenthetical",
+    "fmt_onboarding_step"
+  ],
+  "summary_notes": "Lao translations show critical placeholder destruction and syntax truncation along with cross-linguistic Thai script leakage. Crucial UI prompts suffer from inverted or nonsensical meanings, making this output unsafe for production mobile interfaces."
+}

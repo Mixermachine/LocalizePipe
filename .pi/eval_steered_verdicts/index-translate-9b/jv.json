@@ -1,0 +1,56 @@
+{
+  "target_tag": "jv",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.45,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.2,
+    "grammar_accuracy": 7.6,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_greeting_single",
+      "issue_type": "translation_hallucination",
+      "severity": "critical",
+      "description": "Translated 'Welcome back' as 'Sugeng tuku maneh' ('Happy buying again'), mistaking 'back' for 'tuku' (buy). Should be 'Sugeng rawuh maneh'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "issue_type": "lexical_false_friend",
+      "severity": "critical",
+      "description": "'Password' translated as 'Sandhiwara' (theatrical drama/play) instead of 'tembung sandi' or 'sandi'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "issue_type": "semantic_inaccuracy",
+      "severity": "moderate",
+      "description": "'disabled' translated as 'dilarang' (prohibited/forbidden) instead of 'dipateni' or 'ora aktif'."
+    },
+    {
+      "string_id": "badge_stock",
+      "issue_type": "untranslated_loanword",
+      "severity": "minor",
+      "description": "Used Indonesian 'Tersedia' instead of Javanese 'Kasedhiya'."
+    },
+    {
+      "string_id": "fmt_onboarding_step",
+      "issue_type": "register_inconsistency",
+      "severity": "minor",
+      "description": "Used Indonesian imperative 'Masukan' instead of Javanese 'Lebokake' alongside polite Javanese 'sampeyan'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "register_inconsistency",
+      "severity": "minor",
+      "description": "Inconsistent register oscillation between informal Ngoko ('Kowe duwe') and polite Madya ('sampeyan') across dialogs."
+    }
+  ],
+  "review_notes": "Placeholder, ICU, and markup parsing are flawless. However, the model exhibits severe lexical hallucinations on core UI terms, notably translating 'password' as 'sandhiwara' (drama/theatre) and 'welcome back' as 'sugeng tuku maneh' (happy buying again), alongside register drift between Ngoko and Krama."
+}

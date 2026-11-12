@@ -1,0 +1,31 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:45:16.639Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.31,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from multiple critical quality defects: context leakage in fmt_multi_hetero where translator instructions were rendered into the output; catastrophic lexical mistranslation in btn_discard ('خاکی نووسین' translating 'draft' as soil/dust instead of 'ڕەشنووس'); morphological failure in fmt_plural_unread producing the non-existent word 'خوێندراونەداریت'; Persian lexical drift ('دانلود'); and unidiomatic adpositional syntax ('%s پێش').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While standard navigational and status tokens are translated accurately, the output is degraded by context prompt leakage, ungrammatical morphological inventions, and mistranslated terminology. Basic UI strings are recognizable, but production deployment requires manual post-editing of complex strings."
+}

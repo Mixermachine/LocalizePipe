@@ -1,0 +1,35 @@
+{
+  "target_tag": "su",
+  "gemma_code": "su",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:25:42.313Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model frequently defaulted entirely to Indonesian for full strings (such as dialog_permission_location, fmt_onboarding_step, fmt_filesize_float, and paywall_subscription_pricing). In Sundanese strings, it suffered from hallucinated words ('kaémbak', 'ngamarih', 'ngasumukan'), severe lexical mistranslations ('parobahan' for messages), pronoun misspellings ('anjeung'), and inconsistent mixing of formal (Lemes) and informal (Loma) registers.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model demonstrates inadequate Sundanese capability, repeatedly drifting into complete Indonesian sentences. Several translations contain hallucinated roots and nonsensical coinages like 'diropdateun' and 'kaémbak'. Tone register consistency between Loma and Lemes forms is broken throughout."
+}

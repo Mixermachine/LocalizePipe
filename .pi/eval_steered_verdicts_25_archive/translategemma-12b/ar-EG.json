@@ -1,0 +1,123 @@
+{
+  "target_tag": "ar-EG",
+  "gemma_code": "ar-EG",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:04.751Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model exhibited catastrophic placeholder hallucination and prompt contamination across numerous strings, generating unprompted format tokens (%s, %d, %1f) and extraneous conditional commentary. Crucial UI action labels like 'Close' completely collapsed into random placeholder sequences.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "toggle_notif",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s,%s]"
+    },
+    {
+      "id": "badge_stock",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "status_offline",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "nav_close_verb",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%s,%s,%s,%s]"
+    },
+    {
+      "id": "label_close_adj",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "search_loading",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1f",
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%1f,%d,%s]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%d,%s]"
+    },
+    {
+      "id": "hint_email",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "err_required",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required"
+  ],
+  "summary_notes": "While standard untainted strings use idiomatic Modern Standard Arabic suited for Egyptian UI, widespread placeholder injection and explanatory chatter severely compromise production safety. The modal close action collapsed entirely into placeholder garbage, and ICU syntax was corrupted. The output cannot be deployed without manual remediation."
+}

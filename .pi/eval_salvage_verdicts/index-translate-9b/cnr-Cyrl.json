@@ -1,0 +1,35 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:34:42.017Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits direct script contamination with mixed Latin and Cyrillic characters in a single word ('уклонjen' in account_delete_xliff_fmt). In addition, it suffers from systematic dialectal drift, generating Serbian Ekavian forms ('промене', 'пре', 'месец', 'песми', 'овде', 'промена', 'замењене') rather than Montenegrin Ijekavian, along with hallucinated tokens ('онеспогођено'), truncated words ('Преузи'), and morphological errors ('позовио', 'подразумевану квалитет').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "paywall_subscription_pricing",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails script purity by mixing Latin letters into Cyrillic in account_delete_xliff_fmt ('уклонjen') and completely neglects Montenegrin Ijekavian orthography in favor of Serbian Ekavian. Multiple severe lexical errors occur, such as mistranslating voice message as 'loud message' ('Гласна порука'), mistranslating order as 'порука', and producing non-words like 'онеспогођено'."
+}

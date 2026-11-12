@@ -1,0 +1,32 @@
+{
+  "target_tag": "iw",
+  "gemma_code": "iw",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:29:30.206Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.1,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.28,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is downgraded due to critical lexical mistranslations—most notably translating 'close your app' as 'ישלח את האפליקציה' (will send your app)—alongside grammatical construct and definiteness errors ('שהמאגר הנתונים', 'מיקום הנוכחי', 'ברוך השוב') and awkward UI loanwords ('אקטיב עכשיו').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Core UI strings and placeholder mechanics are well preserved in Hebrew script, but critical mistranslations and recurrent definiteness/construct agreement errors prevent a higher tier. Most severely, dialog_lifecycle_warning mistranslates 'close' into 'send', which alters functional meaning. A thorough native review is required to fix terminology and grammatical alignment."
+}

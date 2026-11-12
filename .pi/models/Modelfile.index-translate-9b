@@ -1,0 +1,10 @@
+FROM index-translate:9b
+TEMPLATE """<|im_start|>system
+You are a professional machine translation engine. Translate the user's text into the target language. Return strictly only the translation, with no explanation or thinking.<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0.0

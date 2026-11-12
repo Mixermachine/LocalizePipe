@@ -1,0 +1,55 @@
+{
+  "target_tag": "zu",
+  "gemma_code": "zu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:11:45.419Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model systematically echoes developer context strings directly into UI copy across numerous entries (nav_close_verb, status_offline, fmt_filesize_float, err_password_rule, dialog_delete_account, paywall_subscription_pricing). In addition to corrupting variable tokens in fmt_bidi_remaining and fmt_icu_items, it produces critical lexical errors, including a severe vulgar misspelling ('ukusuza' instead of 'ukususa') in dialog_delete_account and wrong terms such as 'imiyalelo' (commands) for messages.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Catastrophic context leakage renders multiple strings completely unusable as UI microcopy. In addition to placeholder loss, lexical choices are unidiomatic and contain embarrassing misspellings like 'ukusuza' for deletion. The output is unfit for production without complete retranslation."
+}

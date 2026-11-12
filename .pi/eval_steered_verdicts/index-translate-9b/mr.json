@@ -1,0 +1,50 @@
+{
+  "target_tag": "mr",
+  "eval_model": "index-translate:9b",
+  "tier": "EXCELLENT",
+  "overall_score": 8.7,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "lexical_naturalness": 7.2,
+    "grammar_accuracy": 7.6,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "btn_save",
+      "severity": "critical",
+      "issue_type": "mistranslation",
+      "description": "'बदल वाचवा' uses 'वाचवा' (rescue/save from danger) instead of the standard software UI term 'जतन करा' or 'सेव्ह करा'."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "severity": "minor",
+      "issue_type": "morphology",
+      "description": "Missing oblique form (सामान्यरूप) in 'गोपनीयता धोरणशी'; inflected postposition requires 'धोरणाशी'."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "severity": "moderate",
+      "issue_type": "lexical_naturalness",
+      "description": "'%s वेळापूर्वी' is a calque translating 'time ago' literally; standard Marathi phrasing is 'शेवटचे %s पूर्वी अद्ययावत केले'."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "severity": "minor",
+      "issue_type": "lexical_naturalness",
+      "description": "'समर्थन' refers to backing or moral support rather than technical/customer support ('सपोर्ट' or 'सहाय्यता पथक')."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "severity": "minor",
+      "issue_type": "awkward_phrasing",
+      "description": "'वाचलेले नाहीत असे संदेश' is clumsy periphrasis; '%d न वाचलेले संदेश' is standard UI phrasing."
+    }
+  ],
+  "review_notes": "Tag and placeholder preservation is perfect. The translation suffers from a critical UI false friend in the primary action button ('बदल वाचवा' instead of 'बदल जतन करा') alongside occasional uninflected oblique cases and overly literal phrasing."
+}

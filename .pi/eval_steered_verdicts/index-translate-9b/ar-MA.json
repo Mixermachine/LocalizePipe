@@ -1,0 +1,35 @@
+{
+  "target_tag": "ar-MA",
+  "gemma_code": "ar-MA",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:55:28.652Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.14,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output contains widespread model reasoning artifact leakage ('</think>') prepended to every string, invalidating script fidelity. In addition, ICU syntax was corrupted in fmt_icu_items by omitting the mandatory '#' token. Morphosyntactic flaws include gender agreement errors ('يتكون كلمة المرور', 'سيتم إزالة') and conversational expansion of microcopy ('btn_discard' phrased as a question).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "fmt_bidi_remaining"
+  ],
+  "summary_notes": "All translations suffer from chain-of-thought tag leakage ('</think>') at the beginning of each entry. Essential ICU syntax tokens were dropped in fmt_icu_items. While standard Arabic UI vocabulary is largely accurate, sporadic grammatical gender mismatches and awkward button phrasing further degrade release readiness."
+}

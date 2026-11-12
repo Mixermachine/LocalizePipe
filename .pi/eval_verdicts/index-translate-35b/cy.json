@@ -1,0 +1,31 @@
+{
+  "target_tag": "cy",
+  "gemma_code": "cy",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:46:03.222Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.66,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffers from multiple semantic mistranslations, non-idiomatic software terminology, and one untranslated string. Specifically, 'label_close_adj' was left untranslated as 'Close', 'btn_save' used 'Arbed' instead of standard UI 'Cadw', 'fmt_filesize_float' produced nonsensical phrasing ('Cynhwysiad cwblhau lawrlwytho'), and 'fmt_positional_reorder' mistranslated 'invited' as 'sent' ('anfonodd').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time"
+  ],
+  "summary_notes": "While complex legal and permission strings are translated accurately, mobile microcopy contains significant lexical errors and calques. Notably, spatial 'Close' remains untranslated English and download completion contains garbled syntax. Basic grammar and variable bindings are otherwise preserved."
+}

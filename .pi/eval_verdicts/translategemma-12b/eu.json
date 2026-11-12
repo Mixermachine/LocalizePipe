@@ -1,0 +1,31 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:12:05.825Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and morphological breakdowns make the output unsuitable for production. Key UI elements feature invented words ('Gauzir zirabordura' for discard draft, 'gondu' for invite) or catastrophic mistranslations ('Eskontzen' for in stock). Grammatical structures also collapse in dynamic strings, including severe noun-phrase errors ('%d mezuen irakurri gabeko mezu daude') and spelling defects ('Aldaketaak').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard boilerplate forms and placeholders were preserved cleanly, the model struggles heavily with Basque inflection and vocabulary. Multiple critical strings contain invented lexical items and broken agglutinative morphology. The quality falls below acceptable production standards for mobile localization."
+}

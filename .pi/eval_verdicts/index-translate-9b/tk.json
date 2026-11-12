@@ -1,0 +1,29 @@
+{
+  "target_tag": "tk",
+  "gemma_code": "tk",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:53.995Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.8,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Turkmen output exhibits noticeable morphological malformations and lexical inaccuracies, including non-existent verb formations ('Gözlegýärin'), distorted suffix sequences ('belgiziňizi', 'okaýylmadyk'), incorrect lexical choice for stock ('ähwalda bar'), and hallucinating 'ulag' (vehicle) in runtime permission prompts.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Turkmen Latin orthography and placeholders are perfectly maintained. The model properly disambiguates close verb versus adjective, but struggles with agglutinative morphology and produces several severe lexical mistranslations."
+}

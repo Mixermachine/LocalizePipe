@@ -1,0 +1,29 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:45.724Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.83,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred in multiple strings (err_password_rule, fmt_filesize_float, status_offline), where developer descriptions were translated and prepended to the UI copy. Additionally, critical UI strings suffer from improper collocations ('שמור על שינויים' instead of 'שמור שינויים') and ungrammatical phrasing ('ברוך השוב' instead of 'ברוך שובך').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "err_password_rule",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Core grammar and Hebrew script handling are sound, correctly resolving close verb/adjective disambiguation and ICU plural forms. However, the model repeatedly leaks prompt context into production UI text and introduces incorrect prepositions in standard button labels."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:11:44.694Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 7,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.84,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output contains widespread '</think>' tag leakage, missing ICU tokens in 'fmt_icu_items', script contamination in 'fmt_percent_progress' ('מתזamen' mixing Hebrew, Arabic, and Latin characters), and a critical semantic inversion in 'dialog_sync_conflict_long' translating 'diverged' as 'הסתנכרנו' (synchronized).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items",
+    "fmt_percent_progress",
+    "dialog_sync_conflict_long",
+    "state_disabled_parenthetical",
+    "fmt_search_results",
+    "hint_email"
+  ],
+  "summary_notes": "The translations suffer from leaked model reasoning tags, broken ICU syntax, and script contamination with Arabic and Latin characters. A dangerous semantic reversal also occurred in a critical data-loss confirmation dialog, rendering the set unfit for production."
+}

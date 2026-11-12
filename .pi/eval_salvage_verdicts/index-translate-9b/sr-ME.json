@@ -1,0 +1,35 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr-ME",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:34:38.892Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output suffers from fatal script contamination, arbitrarily mixing Cyrillic and Latin script across the UI bundle. Linguistically, it completely fails to target Montenegrin (sr-ME), defaulting entirely to standard Serbian Ekavian phonology and lexicon (e.g., 'promene', 'obaveštenja', 'mesec', 'pesmi', 'promena', 'zamenićete' instead of Ijekavian 'promjene', 'obavještenja', 'mjesec', 'pjesmi', 'promjena', 'zamijenićete'). Furthermore, it introduces a semantic mistranslation in a11y_voice_message_scrub ('Glasna poruka' meaning 'Loud message' rather than 'Glasovna poruka'), a gender agreement error in desc_setting_technical_stream ('podrazumevanu kvalitet'), orthographic errors ('nadpisaćete', 'otkazite'), and jarring register shifts between formal and informal second-person address.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_save",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "paywall_subscription_pricing",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates severe script contamination by unpredictably mixing Latin and Cyrillic text across strings. It fails the Montenegrin locale requirement by generating pure Serbian Ekavian forms throughout. Critical errors include translating voice message as 'Glasna poruka' (loud message), grammatical gender disagreement on 'kvalitet', and jarring register fluctuations."
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "ha",
+  "gemma_code": "ha",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:24.018Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.43,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffered from severe prompt context leakage in multiple strings (status_offline, fmt_filesize_float, fmt_bidi_remaining), translating and prefixing metadata directly into UI text. Critical action verbs were also dangerously mistranslated: 'Delete account' became 'Rebuild account' (Sake gina asusun), 'Discard draft' became 'Rewrite draft' (Sake rubutun), and temporal 'ago' was mistranslated as 'early' (da wuri).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Hausa morphology and hooked letter orthography are generally sound, but prompt-level instructions regularly leak into production microcopy. Critical UI actions contain inversion errors, notably flipping account deletion into account rebuilding. Discard, relative time, and per-month pricing also exhibit semantic breakdowns."
+}

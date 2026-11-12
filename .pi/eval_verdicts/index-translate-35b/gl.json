@@ -1,0 +1,27 @@
+{
+  "target_tag": "gl",
+  "gemma_code": "gl",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:48:30.803Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Quality is degraded by prompt context leakage in fmt_multi_hetero and recurring grammatical gender errors influenced by Spanish calques ('mensaxes non lidos' instead of feminine 'lidas', 'A contrasinal' instead of masculine 'O contrasinal', and agreement failure in 'campo é obrigatoria').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule"
+  ],
+  "summary_notes": "Galician UI terminology and spatial/verb disambiguation ('Pechar' vs 'Perto') are generally idiomatic. However, the translation exhibits prompt context leakage in one string and several false-gender agreements caused by Spanish interference. Addressing noun gender and metadata leakage will readily elevate the locale to Good."
+}

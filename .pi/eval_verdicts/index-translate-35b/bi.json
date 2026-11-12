@@ -1,0 +1,39 @@
+{
+  "target_tag": "bi",
+  "gemma_code": "bi",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:43:47.047Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe quality collapse characterized by untranslated English strings (dialog_permission_location, fmt_relative_time), language drift into Tok Pisin ('bilong', '-im' suffixes) and Solomon Islands Pijin ('iu'), nonsensical lexical hallucinations ('Nating' for 'Searching…', 'Masta' for 'e.g.', 'Tumao', 'Ripotei', 'nini'), and spurious diacritic contamination ('Paswọd').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Bislama translation generation failed across core UI vocabulary, yielding broken pidgin calques and invented words. Multiple strings remain completely untranslated in English or exhibit Tok Pisin drift. The output is unusable for production mobile interfaces."
+}

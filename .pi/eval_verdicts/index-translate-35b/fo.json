@@ -1,0 +1,29 @@
+{
+  "target_tag": "fo",
+  "gemma_code": "fo",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:47:58.009Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.62,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Faroese scored in the ACCEPTABLE tier due to several morphological breakdowns and critical lexical hallucinations. The model produced an ungrammatical feminine plural greeting for a singular user ('Vælkomnar aftur'), hallucinated the pseudo-noun 'hyggjur' for video views, used non-Faroese adjective inflection 'ólæs', and committed a catastrophic mistranslation in the account deletion header ('Eyðkenna eyðkennan?' instead of deleting an account).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Basic UI actions, placeholders, and spatial disambiguation ('Nærhendis') were handled well. However, quality degrades on complex strings, showing morphological agreement errors and a severe semantic hallucination on the account deletion dialog."
+}

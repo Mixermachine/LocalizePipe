@@ -1,0 +1,699 @@
+{
+  "target_tag": "sq",
+  "target_name": "Albanian",
+  "model": "translategemma:12b",
+  "model_slug": "translategemma-12b",
+  "prompt_envelope": "translategemma_native",
+  "steering": "Translate into standard Albanian (Shqip) mobile UI microcopy. Use concise active imperative verb forms for buttons and clear phrasing for modal alerts and status badges.",
+  "timestamp": "2026-11-12T18:08:47.088Z",
+  "string_count": 44,
+  "translations": [
+    {
+      "id": "btn_save",
+      "source_text": "Save changes",
+      "context": "Primary action button on user profile editing screen",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ruaj ndryshimet.",
+      "normalized_translation": "Ruaj ndryshimet",
+      "latency_ms": 1089,
+      "eval_count": 8,
+      "eval_duration": 222152000,
+      "error": null
+    },
+    {
+      "id": "btn_discard",
+      "source_text": "Discard draft",
+      "context": "Button inside a message compose discard alert",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Hedh draftin.",
+      "normalized_translation": "Hedh draftin",
+      "latency_ms": 959,
+      "eval_count": 6,
+      "eval_duration": 91449000,
+      "error": null
+    },
+    {
+      "id": "toggle_notif",
+      "source_text": "Turn on notifications",
+      "context": "Settings toggle switch description label",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Aktivizoni notifikimet.",
+      "normalized_translation": "Aktivizoni notifikimet",
+      "latency_ms": 1563,
+      "eval_count": 9,
+      "eval_duration": 416189000,
+      "error": null
+    },
+    {
+      "id": "badge_stock",
+      "source_text": "In stock",
+      "context": "Product availability status badge on e-commerce catalog",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Në dispozicion.",
+      "normalized_translation": "Në dispozicion",
+      "latency_ms": 1542,
+      "eval_count": 6,
+      "eval_duration": 91894000,
+      "error": null
+    },
+    {
+      "id": "status_offline",
+      "source_text": "Offline",
+      "context": "Network status indicator chip in header bar",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Offline",
+      "normalized_translation": "Offline",
+      "latency_ms": 1732,
+      "eval_count": 2,
+      "eval_duration": 159393000,
+      "error": null
+    },
+    {
+      "id": "status_active",
+      "source_text": "Active now",
+      "context": "Chat avatar online status indicator",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "I aktiv tani.",
+      "normalized_translation": "I aktiv tani",
+      "latency_ms": 1866,
+      "eval_count": 5,
+      "eval_duration": 207109000,
+      "error": null
+    },
+    {
+      "id": "nav_close_verb",
+      "source_text": "Close",
+      "context": "Action button on modal dialog header to dismiss the window",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Mbyll.",
+      "normalized_translation": "Mbyll",
+      "latency_ms": 1718,
+      "eval_count": 5,
+      "eval_duration": 74194000,
+      "error": null
+    },
+    {
+      "id": "label_close_adj",
+      "source_text": "Close",
+      "context": "Proximity label indicating nearby location (e.g. 'Close to you')",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Mbyll.",
+      "normalized_translation": "Mbyll",
+      "latency_ms": 2007,
+      "eval_count": 5,
+      "eval_duration": 77402000,
+      "error": null
+    },
+    {
+      "id": "search_loading",
+      "source_text": "Searching…",
+      "context": "Search screen loading state with ellipsis indicating ongoing background search",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Duke kërkuar…",
+      "normalized_translation": "Duke kërkuar…",
+      "latency_ms": 1690,
+      "eval_count": 7,
+      "eval_duration": 109902000,
+      "error": null
+    },
+    {
+      "id": "fmt_greeting_single",
+      "source_text": "Welcome back, %s!",
+      "context": "Greeting banner on dashboard where %s is the user's first name",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Mirëpritur prapë, %s!",
+      "normalized_translation": "Mirëpritur prapë, %s!",
+      "latency_ms": 1650,
+      "eval_count": 12,
+      "eval_duration": 332845000,
+      "error": null
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "source_text": "Uploaded by %s • %d views",
+      "context": "Video metadata subtitle under video player",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s",
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Ngritur nga %s • %d shikime.",
+      "normalized_translation": "Ngritur nga %s • %d shikime",
+      "latency_ms": 1661,
+      "eval_count": 13,
+      "eval_duration": 354186000,
+      "error": null
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "source_text": "%1$s invited %2$s to %3$s",
+      "context": "Social activity feed item testing argument reordering in SOV/VSO languages",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s ftoi %2$s në %3$s.",
+      "normalized_translation": "%1$s ftoi %2$s në %3$s",
+      "latency_ms": 2275,
+      "eval_count": 17,
+      "eval_duration": 591854000,
+      "error": null
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "source_text": "Step %1$d of %2$d: Enter your phone number",
+      "context": "Onboarding multi-step wizard step indicator",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Hapi %1$d nga %2$d: Vendosni numrin tuaj të telefonit.",
+      "normalized_translation": "Hapi %1$d nga %2$d: Vendosni numrin tuaj të telefonit",
+      "latency_ms": 2166,
+      "eval_count": 24,
+      "eval_duration": 808296000,
+      "error": null
+    },
+    {
+      "id": "fmt_filesize_float",
+      "source_text": "Download complete (%.1f MB)",
+      "context": "Download notification completion summary",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.1f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Shkarkimi i plotë (%d MB).",
+      "normalized_translation": "Shkarkimi i plotë (%d MB)",
+      "latency_ms": 1755,
+      "eval_count": 12,
+      "eval_duration": 330411000,
+      "error": null
+    },
+    {
+      "id": "fmt_relative_time",
+      "source_text": "Last updated %s ago",
+      "context": "Feed refresh timestamp where %s is a time span like '5 minutes'",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Përditësuar së fundmi %s më parë.",
+      "normalized_translation": "Përditësuar së fundmi %s më parë",
+      "latency_ms": 2244,
+      "eval_count": 17,
+      "eval_duration": 617682000,
+      "error": null
+    },
+    {
+      "id": "fmt_plural_unread",
+      "source_text": "You have %d unread messages",
+      "context": "Notification pill where %d is an integer count (plural agreement)",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Keni %d mesazhe të panjohura.",
+      "normalized_translation": "Keni %d mesazhe të panjohura",
+      "latency_ms": 1989,
+      "eval_count": 14,
+      "eval_duration": 447242000,
+      "error": null
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "source_text": "%1$s: %2$d items remaining",
+      "context": "Inventory status line with mixed LTR/RTL token boundary",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: %2$d artikuj të mbetur.",
+      "normalized_translation": "%1$s: %2$d artikuj të mbetur",
+      "latency_ms": 2213,
+      "eval_count": 17,
+      "eval_duration": 550408000,
+      "error": null
+    },
+    {
+      "id": "fmt_icu_items",
+      "source_text": "{count, plural, one{# item} other{# items}}",
+      "context": "ICU message format string syntax preservation test. Syntax keywords 'count', 'plural', 'one', 'other' and '#' must be preserved.",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "{count",
+        "plural",
+        "one{",
+        "other{",
+        "#"
+      ],
+      "expected_tags": null,
+      "raw_translation": "{count, plural, one{# element} other{# elemente}}",
+      "normalized_translation": "{count, plural, one{# element} other{# elemente}}",
+      "latency_ms": 2026,
+      "eval_count": 15,
+      "eval_duration": 400274000,
+      "error": null
+    },
+    {
+      "id": "hint_email",
+      "source_text": "e.g. name@example.com",
+      "context": "Placeholder ghost text inside email text input field",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "name@example.com",
+      "normalized_translation": "name@example.com",
+      "latency_ms": 1872,
+      "eval_count": 6,
+      "eval_duration": 91723000,
+      "error": null
+    },
+    {
+      "id": "err_required",
+      "source_text": "This field is required.",
+      "context": "Form submission validation error below an empty required input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ky fushë është i detyrueshëm.",
+      "normalized_translation": "Ky fushë është i detyrueshëm.",
+      "latency_ms": 1874,
+      "eval_count": 13,
+      "eval_duration": 353803000,
+      "error": null
+    },
+    {
+      "id": "err_password_rule",
+      "source_text": "Password must be at least 8 characters and contain at least one number.",
+      "context": "Validation error message displayed beneath password registration input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Fjalëkalimi duhet të ketë të paktën 8 karaktere dhe të përmbajë të paktën një shifër.",
+      "normalized_translation": "Fjalëkalimi duhet të ketë të paktën 8 karaktere dhe të përmbajë të paktën një shifër.",
+      "latency_ms": 2204,
+      "eval_count": 35,
+      "eval_duration": 882721000,
+      "error": null
+    },
+    {
+      "id": "dialog_delete_account",
+      "source_text": "Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.",
+      "context": "Confirmation dialog title and body when user requests permanent account deletion",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Fshirje llogari? Të gjitha të dhënat tuaja personale dhe abonimet aktive do të hiqen përgjithmonë. Kjo veprim nuk mund të anulohet.",
+      "normalized_translation": "Fshirje llogari? Të gjitha të dhënat tuaja personale dhe abonimet aktive do të hiqen përgjithmonë. Kjo veprim nuk mund të anulohet.",
+      "latency_ms": 2860,
+      "eval_count": 47,
+      "eval_duration": 1254208000,
+      "error": null
+    },
+    {
+      "id": "dialog_permission_location",
+      "source_text": "Allow app to access your location while using the app?",
+      "context": "System runtime permission modal body for GPS access",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Lejoni aplikacionit të aksesojë vendndërtimin tuaj gjatë përdorimit?",
+      "normalized_translation": "Lejoni aplikacionit të aksesojë vendndërtimin tuaj gjatë përdorimit?",
+      "latency_ms": 2020,
+      "eval_count": 25,
+      "eval_duration": 567792000,
+      "error": null
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "source_text": "$%s / month, cancel anytime",
+      "context": "Subscription tier pricing button where %s is a localized price like 9.99 (currency symbol position may follow target locale convention)",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "$%s / muaj, mund të anulloni çdoherë.",
+      "normalized_translation": "$%s / muaj, mund të anulloni çdoherë",
+      "latency_ms": 2391,
+      "eval_count": 17,
+      "eval_duration": 445406000,
+      "error": null
+    },
+    {
+      "id": "legal_terms_html",
+      "source_text": "By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.",
+      "context": "Legal disclaimer footer with HTML bold tags preserved strictly",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": null,
+      "expected_tags": [
+        "<b>",
+        "</b>"
+      ],
+      "raw_translation": "Duke vazhduar, ju pranoni <b>Kushtet e Shërbimit</b> dhe <b>Politikën e Privatësisë</b>.",
+      "normalized_translation": "Duke vazhduar, ju pranoni <b>Kushtet e Shërbimit</b> dhe <b>Politikën e Privatësisë</b>.",
+      "latency_ms": 3578,
+      "eval_count": 36,
+      "eval_duration": 1470114000,
+      "error": null
+    },
+    {
+      "id": "nav_tab_profile",
+      "source_text": "Profile",
+      "context": "Bottom navigation tab bar label for the user account view",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Profili",
+      "normalized_translation": "Profili",
+      "latency_ms": 1866,
+      "eval_count": 3,
+      "eval_duration": 37950000,
+      "error": null
+    },
+    {
+      "id": "btn_retry",
+      "source_text": "Tap to retry",
+      "context": "Action prompt underneath an empty state or network error illustration",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Përpiqu prap.",
+      "normalized_translation": "Përpiqu prap",
+      "latency_ms": 2021,
+      "eval_count": 8,
+      "eval_duration": 343564000,
+      "error": null
+    },
+    {
+      "id": "lbl_optional",
+      "source_text": "Optional",
+      "context": "Input label badge indicating a field does not require completion",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Opsionale.",
+      "normalized_translation": "Opsionale",
+      "latency_ms": 1597,
+      "eval_count": 4,
+      "eval_duration": 55650000,
+      "error": null
+    },
+    {
+      "id": "fmt_percent_progress",
+      "source_text": "Syncing… %d%% complete",
+      "context": "Sync progress indicator with an escaped literal percentage sign %% following %d",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%d%%"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Sinkronizim… %d%% i plotë.",
+      "normalized_translation": "Sinkronizim… %d%% i plotë",
+      "latency_ms": 1873,
+      "eval_count": 13,
+      "eval_duration": 215805000,
+      "error": null
+    },
+    {
+      "id": "fmt_named_tokens",
+      "source_text": "Hello {username}, your order #{orderId} has shipped.",
+      "context": "Order fulfillment notification with modern named template variables in curly braces",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "{username}",
+        "{orderId}"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Përshëndetje, {username}! Porosia juaj nr. #{orderId} është dërguar.",
+      "normalized_translation": "Përshëndetje, {username}! Porosia juaj nr. #{orderId} është dërguar.",
+      "latency_ms": 2121,
+      "eval_count": 27,
+      "eval_duration": 593513000,
+      "error": null
+    },
+    {
+      "id": "fmt_search_results",
+      "source_text": "Showing %1$d of %2$d results for \"%3$s\"",
+      "context": "Search query results banner containing reorderable counts and a quoted search string",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Duke shfaqur %1$d nga %2$d rezultate për \"%3$s\".",
+      "normalized_translation": "Duke shfaqur %1$d nga %2$d rezultate për \"%3$s\"",
+      "latency_ms": 2217,
+      "eval_count": 22,
+      "eval_duration": 480756000,
+      "error": null
+    },
+    {
+      "id": "fmt_duration_split",
+      "source_text": "%1$d hr %2$d min remaining",
+      "context": "GPS turn-by-turn navigation or download time remaining with split time units",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$d orë %2$d minutë që mbeten.",
+      "normalized_translation": "%1$d orë %2$d minutë që mbeten",
+      "latency_ms": 1796,
+      "eval_count": 18,
+      "eval_duration": 422524000,
+      "error": null
+    },
+    {
+      "id": "markup_inline_link",
+      "source_text": "Need help? <a href=\"%s\">Contact support</a>",
+      "context": "Help card containing an inline HTML hyperlink with a URL placeholder parameter",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": [
+        "<a href=\"%s\">",
+        "</a>"
+      ],
+      "raw_translation": "Për ndihmë? <a href=\"%s\">Kontaktoni mbështetjen</a>",
+      "normalized_translation": "Për ndihmë? <a href=\"%s\">Kontaktoni mbështetjen</a>",
+      "latency_ms": 1938,
+      "eval_count": 23,
+      "eval_duration": 655948000,
+      "error": null
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "source_text": "Keep editing",
+      "context": "Secondary action button in unsaved changes modal that cancels discard and returns to form",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Vazhdoni redaktimin.",
+      "normalized_translation": "Vazhdoni redaktimin",
+      "latency_ms": 895,
+      "eval_count": 9,
+      "eval_duration": 144350000,
+      "error": null
+    },
+    {
+      "id": "fmt_currency_range",
+      "source_text": "From $%.2f to $%.2f",
+      "context": "Product pricing filter card showing min and max floating point prices with two decimals",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.2f",
+        "%.2f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Pre $%.2f deri në $%.2f.",
+      "normalized_translation": "Pre $%.2f deri në $%.2f",
+      "latency_ms": 1081,
+      "eval_count": 13,
+      "eval_duration": 335861000,
+      "error": null
+    },
+    {
+      "id": "hint_empty_favorite",
+      "source_text": "Tap the heart on any song to keep it here.",
+      "context": "Empty library view placeholder onboarding tooltip guiding user to favorite songs",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Për të ruajtur këngën, shtyp butonin me zemrën.",
+      "normalized_translation": "Për të ruajtur këngën, shtyp butonin me zemrën.",
+      "latency_ms": 1398,
+      "eval_count": 20,
+      "eval_duration": 644594000,
+      "error": null
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "source_text": "Version %1$s available\nRelease: %2$s\n",
+      "context": "App update available popup containing newlines and positional version strings",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Versioni %1$s është i disponueshëm.\nLëshimi: %2$s",
+      "normalized_translation": "Versioni %1$s është i disponueshëm.\nLëshimi: %2$s",
+      "latency_ms": 1412,
+      "eval_count": 24,
+      "eval_duration": 700654000,
+      "error": null
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "source_text": "Add to queue (disabled while a radio or mix is playing)",
+      "context": "Context menu item disabled state explanation in parentheses during active radio playback",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Shtoni në radhë (e pamundshme gjatë transmetimit radio ose miksimit).",
+      "normalized_translation": "Shtoni në radhë (e pamundshme gjatë transmetimit radio ose miksimit)",
+      "latency_ms": 1519,
+      "eval_count": 26,
+      "eval_duration": 793053000,
+      "error": null
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "source_text": "Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.",
+      "context": "Audio stream bitrate setting description with technical terms and conditional fallback logic",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Kërkon automatikisht transmetimin audio me 320kbps, nëse është i disponueshëm. Nëse nuk gjendet, përdoret cilësia e paracaktuar.",
+      "normalized_translation": "Kërkon automatikisht transmetimin audio me 320kbps, nëse është i disponueshëm. Nëse nuk gjendet, përdoret cilësia e paracaktuar.",
+      "latency_ms": 2382,
+      "eval_count": 45,
+      "eval_duration": 1655961000,
+      "error": null
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "source_text": "Changing language will close your app. Are you sure?",
+      "context": "Modal confirmation dialog prompt before restarting the application process for language switch",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ndryshimi i gjuhës do të mbyllë aplikimin. Jeni të sigurt?",
+      "normalized_translation": "Ndryshimi i gjuhës do të mbyllë aplikimin. Jeni të sigurt?",
+      "latency_ms": 2290,
+      "eval_count": 24,
+      "eval_duration": 838413000,
+      "error": null
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "source_text": "Voice message, duration: %1$s, current position: %2$s",
+      "context": "Screen reader accessibility announcement for a paused voice message with dynamic duration and playback scrub position",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Mesazh zanor, durata: %1$s, pozita aktuale: %2$s.",
+      "normalized_translation": "Mesazh zanor, durata: %1$s, pozita aktuale: %2$s",
+      "latency_ms": 2260,
+      "eval_count": 25,
+      "eval_duration": 946037000,
+      "error": null
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "source_text": "%1$s's digital identity was reset. %2$s",
+      "context": "End-to-end encryption security alert when a contact's cryptographic identity keys change, where %2$s is an advisory warning",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Identiteti digjital i %1$s është rikuptuar. %2$s",
+      "normalized_translation": "Identiteti digjital i %1$s është rikuptuar. %2$s",
+      "latency_ms": 2814,
+      "eval_count": 22,
+      "eval_duration": 1248996000,
+      "error": null
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "source_text": "The account \"<xliff:g id=\"account\">%1$s</xliff:g>\" will be removed from <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "context": "Account deletion confirmation dialog containing Android XLIFF parameter tags and quotation marks",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": [
+        "<xliff:g id=\"account\">",
+        "</xliff:g>",
+        "<xliff:g id=\"app_name\">"
+      ],
+      "raw_translation": "Llogaria \"<xliff:g id=\"account\">%1$s</xliff:g>\" do të hiqet nga <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "normalized_translation": "Llogaria \"<xliff:g id=\"account\">%1$s</xliff:g>\" do të hiqet nga <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "latency_ms": 3047,
+      "eval_count": 48,
+      "eval_duration": 1674029000,
+      "error": null
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "source_text": "A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.",
+      "context": "Irreversible database synchronization conflict modal warning user about overwrite consequences across 3 sentences",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Për një sinkronizim të plotë, baza e të dhënave lokale dhe serveri në %1$s janë ndryshuar.  Duke zgjedhur 'Ngarkoj', të dhënat e serverit do të zevendesohen me %2$d elementet e këtij aparati. Duke zgjedhur 'Shkarkoj', të gjitha ndryshimet lokale do të zevendesohen.",
+      "normalized_translation": "Për një sinkronizim të plotë, baza e të dhënave lokale dhe serveri në %1$s janë ndryshuar.  Duke zgjedhur 'Ngarkoj', të dhënat e serverit do të zevendesohen me %2$d elementet e këtij aparati. Duke zgjedhur 'Shkarkoj', të gjitha ndryshimet lokale do të zevendesohen.",
+      "latency_ms": 4988,
+      "eval_count": 97,
+      "eval_duration": 3450324000,
+      "error": null
+    }
+  ]
+}

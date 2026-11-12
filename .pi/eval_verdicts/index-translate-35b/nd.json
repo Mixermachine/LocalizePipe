@@ -1,0 +1,35 @@
+{
+  "target_tag": "nd",
+  "gemma_code": "nd",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:56:41.001Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe grammatical breakdowns ('Unamile' for 'you have'), semantic hallucinations ('umkhono' / sleeve for 'draft'; 'imemezele' / announced for 'invited'; 'ukukhuphula' / upload for 'download'), unadapted English tokens ('account', 'app'), and language drift from neighboring Southern African languages like Xitsonga and isiXhosa.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translations suffer from frequent semantic inversions, hallucinated verbal morphology, and intrusion from non-target Nguni and Tsonga variants. Variable placeholders and ICU tags remained intact, but core mobile UI actions are mistranslated or unlocalized."
+}

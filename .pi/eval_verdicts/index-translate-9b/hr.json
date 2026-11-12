@@ -1,0 +1,38 @@
+{
+  "target_tag": "hr",
+  "gemma_code": "hr",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:55:05.477Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.43,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder failure in fmt_bidi_remaining where %1$s was omitted entirely and replaced with hallucinated static text, alongside prompt/context leakage into the translation in status_offline.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_bidi_remaining"
+  ],
+  "summary_notes": "Linguistic quality and grammatical declensions are strong and natural across standard UI strings. However, status_offline leaked context descriptions into output text, and fmt_bidi_remaining dropped a positional placeholder token, triggering a hard knockout."
+}

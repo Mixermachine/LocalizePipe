@@ -1,0 +1,63 @@
+{
+  "target_tag": "yi",
+  "gemma_code": "yi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:10:04.265Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 3.8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.64,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from multiple critical failure modes: placeholder corruption in fmt_currency_range (%.2f changed to %s), severe token looping and missing parameters in fmt_named_tokens, broken markup in markup_inline_link, Modern Hebrew lexical drift in fmt_update_release_notes, critical mistranslations (e.g. translating 'month' as 'יאָר' [year], 'Close' as 'צושפאָנען', and 'draft' as 'דארפֿט'), and widespread grammatical collapse.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model displays substandard Yiddish generation characterized by hallucinated root forms, literal loan translations, and infinite repetition loops. Crucial UI action verbs and terms are completely distorted, such as confusing month with year and dismissive close with harness/span. Critical technical failures including altered placeholder specifiers and malformed HTML tags render the dataset unusable for production."
+}

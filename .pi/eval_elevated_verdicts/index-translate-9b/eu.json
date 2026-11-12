@@ -1,0 +1,33 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:38:50.064Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.34,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from notable lexical hallucinations and grammatical breakdowns. Key UI terms are mistranslated, such as 'Optional' rendered as 'Oparioa' (gift) and proximity 'Close' translated as the verb 'Itxi'. Complex strings exhibit severe morphological corruption, non-existent hybrid words ('irrevokablerez', 'Erabilera-baldintzeki', 'base deata'), ergative-intransitive case mismatches, and invented terminology like 'Kontraseguruak' for password.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Basque simple action strings and placeholder ordering are generally handled well with proper ergative marking in standard phrases. However, quality degrades severely on complex sentences and context disambiguation, producing hallucinated lexical hybrids, malformed suffixation, and mistranslated UI labels."
+}

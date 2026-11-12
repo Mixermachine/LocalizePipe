@@ -1,0 +1,33 @@
+{
+  "target_tag": "bh",
+  "gemma_code": "bh",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:49:20.791Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from severe language drift and dialectal instability, alternating haphazardly between Standard Hindi, Nepali ('भयो'), Maithili ('अहाँ', 'छियै', 'कएल गेलै'), Bhojpuri, and Angika ('आरू'). Furthermore, strings like 'fmt_plural_unread' contain catastrophic mistranslations ('अनपढ़ संदेश' translates to 'illiterate messages' rather than unread messages), while several buttons and modals fall back completely to standard Hindi.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model lacks a coherent target grammar for Bihari, oscillating between Standard Hindi, Nepali, Maithili, and Angika. Critical semantic blunders like 'अनपढ़' for 'unread' and ungrammatical UI microcopy make this output unusable for production mobile apps."
+}

@@ -1,0 +1,48 @@
+{
+  "target_tag": "ku-Latn",
+  "gemma_code": "ku-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:59:05.786Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Critical placeholder corruption occurred in paywall_subscription_pricing where '%s' was truncated to 's'. In addition, the engine generated non-standard lexical hallucinations and Turkish script/lexical contamination ('İsteqî', 'Dom kirro', 'DaXwaring', 'Polîtîkaya Rûmetê').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model suffered variable corruption in pricing strings and leaked thinking tokens across all segments. While basic conversational phrases are intelligible, complex UI strings exhibit morphological collapse, Turkish lexical intrusion, and corrupted loanwords."
+}

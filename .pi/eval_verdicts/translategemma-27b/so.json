@@ -1,0 +1,36 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:32:27.997Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical semantic inversions, severe mistranslations, and hallucinated vocabulary. 'Turn on notifications' is translated as 'Dami' (turn off), 'Uploaded' is translated as 'Laaday' (kicked), 'Delete account' is phrased as 'Ma dilo koonto?' (kill/murder an account), 'Download complete' repeats as 'Soo-celinta soo-celinta', and form fields are mistranslated as agricultural farmland ('Beertaani'). Several strings also exhibit truncated words ('Talla', 'daawash') and garbled phrasing ('Kaadir warqadda', 'waxir').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model produces unacceptable Somali output with polarity flips (turning notifications off instead of on) and comical mistranslations like 'kicked' for uploaded and agricultural 'field' for form inputs. While context disambiguation for 'Close' (Xir vs Dhow) succeeded, core microcopy and system alerts are thoroughly broken and unusable in production."
+}

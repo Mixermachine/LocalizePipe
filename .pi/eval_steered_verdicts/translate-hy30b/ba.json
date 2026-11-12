@@ -1,0 +1,70 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:55:19.442Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.1,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.94,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic failures across multiple dimensions: severe script contamination with injected Perso-Arabic letters (toggle_notif, dialog_lifecycle_warning), heavy language drift into Kazakh, Uzbek, and Russian ('Продолжая', 'нөмереңизді киргизеге', 'бошлама керек'), hallucinated mobile UI terminology, and corrupted placeholder logic in dialog_sync_conflict_long.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%2$d,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations fail mobile UI standards due to severe multilingual contamination, hallucinated pseudo-Bashkir vocabulary, and invalid script switching into Perso-Arabic. Common UI terms like Save, Close, and Offline are mistranslated into unintelligible forms. Placeholder syntax is corrupted in long dialogs, triggering an absolute knockout."
+}

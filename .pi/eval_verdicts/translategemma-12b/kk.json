@@ -1,0 +1,31 @@
+{
+  "target_tag": "kk",
+  "gemma_code": "kk",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:16:53.224Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.49,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffers from severe lexical errors, hallucinations, and unidiomatic phrasing. Notable defects include a nonsensical rendering of 'By continuing' as 'Сіз уақытымен жүргенде', a hallucinated lexical item ('шарапты') in the invite template, the invented non-word 'мәңліме' for permanently, mistranslating 'draft' as 'түпнұсқа' (original), and calqued English syntax in relative timestamps.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Basic standalone UI labels and navigation actions disambiguated well, but complex sentences and formatted strings degrade significantly. Hallucinated tokens, invalid words, and calqued syntactic structures prevent a higher rating."
+}

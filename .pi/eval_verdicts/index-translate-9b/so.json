@@ -1,0 +1,44 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:21.096Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suite failed due to corrupted positional placeholders in fmt_bidi_remaining, severe prompt context leakage in status_offline, incorrect terminology in badge_stock ('Kala-soocan') and toggle_notif ('horumarrada'), and truncated wording in btn_discard.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While basic syntax and disambiguation between noun/verb pairs like 'Close' are handled well, the engine suffered severe prompt leakage in status_offline and dropped the %1$s placeholder in fmt_bidi_remaining. Additionally, several UI terms are mistranslated or truncated, making this model unsuitable for production Somali localization without post-editing."
+}

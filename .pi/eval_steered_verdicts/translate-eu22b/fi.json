@@ -1,0 +1,38 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:50:25.962Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout because critical HTML markup was dropped in legal_terms_html. Additionally, the model exhibited severe linguistic flaws: spatial proximity 'Close' was catastrophically mistranslated as 'Lähettäjä' (Sender), positional reordering failed to inflect target cases (%1$s kutsui %2$s %3$s), ICU plural rules violated Finnish partitive syntax, and fmt_currency_range was left untranslated in English.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "legal_terms_html",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "btn_retry",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "toggle_notif"
+  ],
+  "summary_notes": "Finnish translations show basic grammatical competence in isolated static strings but suffer catastrophic failures in context disambiguation, case inflection across variables, and ICU plurals. The complete omission of required HTML tags in legal_terms_html and an untranslated currency range string compromise production readiness."
+}

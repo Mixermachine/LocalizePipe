@@ -1,0 +1,67 @@
+{
+  "target_tag": "sr-Cyrl",
+  "gemma_code": "sr-Cyrl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:14:17.273Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.72,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption caused the low rating. Format tokens were corrupted into Cyrillic lookalikes (%с and %д instead of %s and %d), ICU plural syntax was translated into Cyrillic keywords, and the currency symbol was dropped in paywall pricing. The model also exhibited dialectal inconsistency by mixing Ekavian and Ijekavian forms.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d,%s], found []"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found []"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "hint_email",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Serbian grammatical structures and lexical disambiguation are largely accurate, but technical tokens suffer catastrophic corruption through Cyrillic homoglyph substitution and ICU keyword translation. Inconsistent mixing of Ekavian and Ijekavian variants further degrades production readiness."
+}

@@ -1,0 +1,29 @@
+{
+  "target_tag": "pa",
+  "gemma_code": "pa",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:29:52.115Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe script contamination occurred where multiple UI strings drifted into Urdu in Perso-Arabic script rather than standard Gurmukhi Punjabi. Secondary defects include mistranslating 'invited' as 'included' (ਸ਼ਾਮਲ ਕੀਤਾ), dropped currency symbols, and awkward phrasings like 'ਪੜ੍ਹੇ ਨਾ ਹੋਏ'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "hint_email",
+    "dialog_delete_account",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While Gurmukhi translations generally show reasonable syntax, the model suffers from severe script contamination by outputting Arabic/Shahmukhi Urdu text for multiple segments. It also exhibits minor lexical inaccuracies and dropped currency markers in pricing."
+}

@@ -1,0 +1,45 @@
+{
+  "target_tag": "ps",
+  "gemma_code": "ps",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:58:07.039Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.67,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical UI actions suffer severe lexical mistranslations, notably 'Discard draft' rendered as 'د مسودې ډکول' (fill draft), 'Tap to retry' rendered as 'لنډې کړنې لپاره ټک کړئ' (tap for short action), and 'Save changes' as 'بدلول ساتئ'. The model also exhibits repeated gender/oblique case agreement failures and borrows Persian terminology ('ویرایش', 'پشتیبي') instead of native Pashto UI terms.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "btn_retry",
+    "hint_email",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_duration_split",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Pashto script mechanics and complex syntax reordering are handled decently, but critical mobile button labels suffer from catastrophic semantic inversions. Morphology exhibits frequent gender and oblique case mismatches along with Persian lexical leakage. While placeholder integrity is flawless, the translations require targeted post-editing before production use.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": null,
+    "previous_score": null,
+    "elevated_score": 6.67,
+    "elevated_tier": "NOT_RECOMMENDED",
+    "baseline_reference": 6.14
+  }
+}

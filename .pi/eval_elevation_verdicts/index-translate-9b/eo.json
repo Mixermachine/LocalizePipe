@@ -1,0 +1,32 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:29:46.297Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The evaluation triggered a mandatory knockout under the script fidelity rubric (< 9.0). In 'status_offline', the trailing 'e' is a Cyrillic small letter ie (U+0435) rather than a Latin character. Additionally, Romance orthographic drift appears in 'Sincronigo' (using non-Esperanto 'c' instead of 'k'), severe context disambiguation failure occurred on 'Close' ('Ferme' as an adverb meaning 'firmly'), critical lexical errors appeared in 'toggle_notif' ('Enigu' = enter/input instead of turn on/enable), 'fmt_plural_unread' ('neligitajn' = unlinked instead of 'nelegitajn' = unread), and 'fmt_named_tokens' ('komando' instead of 'mendo' for e-commerce order).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_plural_unread",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results"
+  ],
+  "summary_notes": "While long-form sentences and placeholders are well structured, the batch suffers from a fatal Cyrillic homoglyph contamination in status_offline and orthographic drift in fmt_percent_progress. Furthermore, critical UI lexical errors such as translating modal dismissal 'Close' into the adverb 'Ferme' ('firmly') and 'unread' into 'neligitajn' ('unlinked') make this output unsuitable for production mobile UI."
+}

@@ -1,0 +1,39 @@
+{
+  "target_tag": "mt",
+  "gemma_code": "mt",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:47:38.137Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.6,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translategemma produces severe lexical hallucinations and pseudo-words in Maltese ('Qed ifħag' for searching, 'sta ħdejt' for invited, 'Messaċ ċevvija' for voice message, and phonetic transliterations like 'kewwa' for queue). Additionally, it confuses core semantic terms ('bozza' / lightbulb for draft, 'privattiva' / patent for privacy, 'L-aħjar' / the best for welcome back) and fails context disambiguation on spatial proximity ('Għalaq').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Maltese generation suffers from critical vocabulary breakdowns, producing non-existent words and severe semantic false friends. Basic UI terminology such as draft, privacy policy, and voice message are mistranslated into nonsensical or unrelated Maltese concepts. While standard Latin orthography and placeholders are technically intact, the linguistic output is unacceptable for production UI."
+}

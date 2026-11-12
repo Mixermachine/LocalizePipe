@@ -1,0 +1,34 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:31:55.419Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and malapropisms undermine basic mobile comprehension. Critical UI terms are mangled: 'Save changes' references kitchens ('මුළුතැන්'), 'Offline' confuses disconnected with solved ('විසඳී ඇත'), 'Turn on notifications' translates to forgetting notifications ('අමතක කිරීමේ දැනුම් දීම'), and 'Password' is rendered as nonexistent gibberish ('පහේතුකතේ'). In addition, plural agreement and natural SOV syntax fail across multiple formatted strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "The model produces severe lexical blunders and invented words in fundamental UI terms such as password, offline, and save changes. Several strings exhibit unnatural word order, mistranslated aspects, and incorrect plural morphology. While script and placeholders remain intact, the translation quality is unusable for production UI."
+}

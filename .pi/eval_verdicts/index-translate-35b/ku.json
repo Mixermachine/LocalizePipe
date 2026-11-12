@@ -1,0 +1,33 @@
+{
+  "target_tag": "ku",
+  "gemma_code": "ku",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:52:59.655Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe script and dialect contamination by switching to Latin-script Kurmanji for err_required while translating all other strings into Arabic-script Sorani. Furthermore, dialog_delete_account suffered prompt leakage by translating the developer context directly into the UI string, fmt_plural_unread inverted meaning ('you do not have read messages'), dialog_permission_location used an erroneous verb meaning to confiscate/seize ('دەستبەسەر... بێت'), and btn_discard translated 'draft' as soil/earth ('خاکی نووسین').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The output suffers from fatal script and dialect mixing (Latin Kurmanji inside Sorani Arabic text) and context prompt leakage in dialog_delete_account. Severe lexical flaws such as drafting errors, unread message polarity reversal, and mistranslated permission verbs make this output unacceptable for production."
+}

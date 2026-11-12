@@ -1,0 +1,39 @@
+{
+  "target_tag": "xh",
+  "gemma_code": "xh",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:57:52.332Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.1,
+    "grammar_morphology": 6.1,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.1,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibits frequent lexical hallucinations and severe mistranslations (e.g. inventing 'yoceliko' for phone, translating 'characters' as 'obungabonakali' [invisible], 'subscriptions' as 'izikripthi' [scripts], and 'reset' as 'buyilwe' [created]). Additionally, it hardcodes 'years' ('ngeminyaka') into relative time formatting, leaks untranslated English in ICU strings, uses Zulu vocabulary ('chofoza', 'xhumana'), and produces morphological errors like 'yirhoxa' and 'Uyaziqinisekile'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Basic UI terms and placeholder tokens are preserved, and the distinction between close actions and proximity is handled correctly. However, the output suffers from severe semantic hallucinations, Zulu lexical intrusion, and flawed prefix morphology in verbs and concords."
+}

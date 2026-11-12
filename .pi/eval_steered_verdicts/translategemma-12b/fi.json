@@ -1,0 +1,29 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:47:14.715Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.37,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation lands in ACCEPTABLE due to a severe UI action mistranslation in dialog_sync_conflict_long (where 'Upload' was rendered as 'Lataa' and 'Download' as 'Synkronoi'), an ungrammatical ICU plural form ('# tuotteet' instead of partitive '# tuotetta'), double imperative stacking in btn_retry ('Napauta yritä uudelleen'), and hallucinated phrasing in fmt_positional_reorder.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_retry",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "dialog_sync_conflict_long",
+    "fmt_multi_hetero",
+    "hint_email"
+  ],
+  "summary_notes": "While short static strings and disambiguations (such as 'Sulje' vs 'Lähellä') are handled cleanly, serious flaws emerge in complex strings. Most notably, conflicting action buttons are inverted in dialog_sync_conflict_long, ICU plural syntax fails Finnish partitive rules, and btn_retry contains an ungrammatical verb collision."
+}

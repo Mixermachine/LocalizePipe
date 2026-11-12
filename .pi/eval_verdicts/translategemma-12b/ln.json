@@ -1,0 +1,64 @@
+{
+  "target_tag": "ln",
+  "gemma_code": "ln",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:18:33.418Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 2.6,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, leaving entire strings untranslated in French ('Ce champ est obligatoire.', 'Supprimer le compte...', 'Fermer', 'Hors ligne') or borrowing Haitian Creole ('chanjeman'). Outside of French borrowings, the model generated non-standard phonetic gibberish and hallucinated Bantu roots ('mitemo', 'potete kansa koke'). Furthermore, it hallucinated unexpected placeholders into badge_stock and err_password_rule.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "badge_stock",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    },
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Lingala generation failed completely due to extensive code-switching into French and nonsensical machine hallucinations. Placeholders were illegally hallucinated into plain strings, triggering deterministic knockout. The output is entirely unsuitable for production mobile interfaces."
+}

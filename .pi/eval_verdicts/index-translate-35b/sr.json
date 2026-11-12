@@ -1,0 +1,31 @@
+{
+  "target_tag": "sr",
+  "gemma_code": "sr",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:24.999Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from critical script contamination, arbitrarily toggling between Latin and Cyrillic across strings and even switching scripts mid-word ('ažurirано пре'). Additionally, it includes a hallucinated non-word ('Оптоварио') and severe context leakage in dialog_delete_account where system instructions were prepended to the user text.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "The model fails basic script consistency by haphazardly mixing Latin and Cyrillic throughout the resource bundle and within single tokens. Serious defects include prompt context leakage in dialog_delete_account and the hallucinated verb 'Оптоварио'. Individual isolated Latin strings are otherwise grammatically acceptable."
+}

@@ -1,0 +1,40 @@
+{
+  "target_tag": "bh",
+  "gemma_code": "bh",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:16:41.260Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 3,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, producing standard Hindi throughout the entire dataset rather than the requested Bihari macro-language (bh). Bihari grammatical characteristics, such as specific verbal inflections, Eastern Indo-Aryan pronouns, and the absence of the ergative marker 'ने', were completely replaced by Standard Hindi morphology (including 'ने', 'हैं', 'सहेजें', 'जाएँगी').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model completely failed to target the Bihari language group, generating flawless standard Hindi instead. While placeholders and punctuation formatting were preserved, the complete language mismatch makes the output unusable for Bihari speakers. As a result, script fidelity triggers an automatic knockout to NOT_RECOMMENDED."
+}

@@ -1,0 +1,26 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:52:28.789Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.52,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe prompt leakage and context contamination occurred in btn_discard and status_offline, injecting system instructions and English context echoes into the localized output alongside garbled translations ('Hülaa', 'Välja liidetud'). Additionally, fmt_icu_items failed Estonian numeral agreement by using nominative plural ('üksused') rather than partitive singular ('üksust').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Standard conversational and informational strings are translated accurately with solid grammar. However, catastrophic prompt leakage renders two critical UI elements completely unusable, and ICU pluralization violates Estonian partitive case requirements."
+}

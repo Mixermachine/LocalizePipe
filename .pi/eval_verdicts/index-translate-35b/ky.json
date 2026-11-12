@@ -1,0 +1,27 @@
+{
+  "target_tag": "ky",
+  "gemma_code": "ky",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:53:13.504Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered a severe language drift defect in fmt_onboarding_step, outputting untranslated Russian ('Шаг ... из ...'). Additionally, lexical errors such as confusing 'талап' (requirement) for 'талаа' (input field) in err_required and clumsy phrasing in dialog_permission_location degrade overall quality.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_onboarding_step",
+    "err_required",
+    "dialog_permission_location",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "The model generally handles standard Kyrgyz Cyrillic and variable syntax well, but it suffers an unforced language drift failure into Russian in fmt_onboarding_step. Furthermore, it confuses 'field' with 'requirement' in err_required and applies redundant pluralization to quantified nouns in fmt_icu_items."
+}

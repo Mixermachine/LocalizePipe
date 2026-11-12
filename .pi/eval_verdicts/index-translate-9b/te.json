@@ -1,0 +1,27 @@
+{
+  "target_tag": "te",
+  "gemma_code": "te",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:08:28.374Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.83,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred in nav_close_verb where the prompt context was translated directly into the UI string. Additionally, the model generated non-existent hallucinated words in btn_discard ('కర్కుత్తును') and label_close_adj ('కొలదాను').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "label_close_adj",
+    "toggle_notif"
+  ],
+  "summary_notes": "Complex formatting, placeholders, and sentence-level grammar are handled well with correct Telugu case inflections. However, quality is compromised by prompt leakage in nav_close_verb and hallucinated lexical items for draft and spatial proximity."
+}

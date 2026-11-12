@@ -1,0 +1,33 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:03.470Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from critical prompt context leakage in fmt_filesize_float and dialog_delete_account, outputting translated prompt instructions directly into the localized string. It also produces multiple severe lexical errors for core mobile concepts, such as translating 'In stock' as 'لە هەڵکەوتدایە' and 'notifications' as 'نوێکارییەکان' (updates).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Script fidelity and placeholder integrity are intact, and SOV argument reordering succeeded. However, catastrophic context leakage and multiple mistranslated UI primitives make the model unsuitable for production without extensive post-editing."
+}

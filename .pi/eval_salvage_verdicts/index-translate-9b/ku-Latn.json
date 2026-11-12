@@ -1,0 +1,33 @@
+{
+  "target_tag": "ku-Latn",
+  "gemma_code": "ku-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:30:15.961Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The evaluation triggered a hard knockout due to language drift into Turkish ('İsteğe bağlı' for 'Optional'). Additionally, several critical UI translations show severe lexical breakdowns, such as 'Avêje bavêje' for discard, 'Da Xwarin' ('giving food') for download, 'Polîtîkaya Rûmetê' ('Dignity Policy' instead of Privacy Policy), and grammatical errors in modal and case inflections.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "hint_email",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model suffered language contamination by injecting Turkish ('İsteğe bağlı') and produced bizarre lexical hallucinations such as 'Avêje bavêje' and 'Da Xwarin'. While basic placeholders and Kurmanji syntax in simpler strings are intact, grammatical case marking and core mobile terminology are unreliable."
+}

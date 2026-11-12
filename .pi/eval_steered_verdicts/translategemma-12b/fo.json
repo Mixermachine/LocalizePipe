@@ -1,0 +1,59 @@
+{
+  "target_tag": "fo",
+  "gemma_code": "fo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:03:18.347Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.4,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe language drift into Danish across numerous strings (e.g., 'fullført', 'nødvendig', 'din lokala', 'tilbakafærbar', 'digitale identitet'), alongside catastrophic mistranslations and hallucinations such as translating 'In stock' into 'Í løgnum' ('In lies') and 'Tap the heart' into 'Smakka á hjartamerkið' ('Taste the heart'). Furthermore, placeholder integrity failed deterministically on fmt_currency_range, and markup syntax broke in markup_inline_link.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$.2f",
+        "%2$.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$.2f,%2$.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from extensive Danish contamination, unidiomatic UI terminology, and bizarre semantic hallucinations ('taste the heart', 'in lies'). Variable placeholders were altered and HTML markup was truncated. The output is unsuited for production mobile UI localization."
+}

@@ -1,0 +1,43 @@
+{
+  "target_tag": "uz",
+  "gemma_code": "uz",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:04:46.366Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 7,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output suffers from placeholder corruption in fmt_multi_hetero where standard Latin '%s' was swapped for Cyrillic '%с', causing deterministic runtime failure. Additionally, the model fails script fidelity by arbitrarily alternating between Latin and Cyrillic across strings and even combining both scripts within single phrases ('Юклаб olish tugadi' and '%с томонидан юкланди • %d марта ko‘rilgan'). A morphological corruption ('rozilashevsiz') also appears in legal_terms_html.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While standard Latin sentence structure and SOV argument ordering are generally handled well, the model commits severe script switching and corrupts token identifiers by substituting Cyrillic characters into format specifiers. Intra-string mixing of Latin and Cyrillic renders several UI elements unusable for production. Button and badge labels are understandable but occasionally suffer from non-standard phrasing and morphological typos."
+}

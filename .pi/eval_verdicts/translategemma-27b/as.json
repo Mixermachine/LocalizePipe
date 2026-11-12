@@ -1,0 +1,34 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:15:57.958Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from noticeable language drift and interference from Hindi ('পहिले') and Bengali ('কাছে', accusative suffix '-কে', 'এই মুহূর্তে'). In addition, critical UI terms are mistranslated, such as 'চৰিত্ৰ' for alphanumeric characters, 'চাব' for video views, and 'সূচনা' for messages.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model demonstrates significant cross-lingual contamination from Hindi and Bengali into Assamese. Severe lexical calques on core UI terms ('characters', 'views', 'messages') and unidiomatic phrasing undermine usability. The set is not recommended for production without thorough post-editing."
+}

@@ -1,0 +1,51 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:23:15.332Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 2.8,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from catastrophic language drift into Italian across a majority of strings (e.g., entire sentences generated in standard Italian rather than Romansh). Additionally, variable syntax was corrupted in fmt_plural_unread by hallucinating spurious placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [
+        "%d",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%d], found [%d,%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model systematically collapses into standard Italian for common UI prompts and legal text instead of producing Rumantsch Grischun or standard Romansh varieties. Placeholder syntax in fmt_plural_unread is severely corrupted with hallucinated format specifiers. The output is unusable for Romansh localization."
+}

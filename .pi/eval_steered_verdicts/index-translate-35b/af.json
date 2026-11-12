@@ -1,0 +1,35 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:07:43.812Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The score is capped and restricted to ACCEPTABLE due to a corrupted placeholder token in fmt_percent_progress, a critical semantic failure in dialog_discard_confirm ('Blykbaar wysig' meaning 'Apparently edit' for 'Keep editing'), unidiomatic phrasing in dialog_permission_location ('toe te pas' for accessing location), untranslated English in fmt_update_release_notes ('Version'), and Dutch spelling/grammatical interference ('Laatst', 'deaktiveer').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "dialog_discard_confirm",
+    "dialog_permission_location",
+    "fmt_update_release_notes",
+    "fmt_relative_time",
+    "state_disabled_parenthetical"
+  ],
+  "summary_notes": "Most core navigation, status labels, and context disambiguations (Sluit vs Naby) are translated accurately into Afrikaans. However, the set contains notable mistranslations such as 'Blykbaar wysig', untranslated English terms, and Dutch morphological contamination. A formatting flaw in the percentage placeholder further limits quality."
+}

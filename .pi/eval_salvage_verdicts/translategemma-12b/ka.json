@@ -1,0 +1,36 @@
+{
+  "target_tag": "ka",
+  "gemma_code": "ka",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:46:55.379Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic script contamination occurred with Russian Cyrillic ('непрочитанная' in fmt_plural_unread) and Armenian script mixed with Georgian morphology ('ծառայებიდან' in account_delete_xliff_fmt). In addition, the model produced bizarre mistranslations (e.g. 'დაიწყობა' [will begin] for 'In stock', 'ჩანასახიში' [in embryo] for 'in queue', and 'დახურვა' [to close] for spatial proximity 'Close').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "fmt_search_results",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations fail hard quality gates due to overt foreign script contamination from both Cyrillic Russian and Armenian. Multiple lexical and contextual hallucinations occur, including mistranslating queue as embryo and confusing spatial proximity with modal dismissal."
+}

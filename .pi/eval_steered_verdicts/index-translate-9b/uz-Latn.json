@@ -1,0 +1,29 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:48:59.347Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from script contamination by outputting Cyrillic text ('Тордан узилиш', 'Ёп') in a Latin locale. It also contains critical lexical errors such as translating 'Optional' as 'Iltimos' (Please), 'draft' as 'tasvir' (image), and inventing non-words like 'retsizga'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "nav_close_verb",
+    "btn_discard",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "fmt_named_tokens"
+  ],
+  "summary_notes": "The model failed script enforcement on multiple strings by producing Cyrillic instead of Latin Uzbek. Several core UI labels contain severe lexical mismatches and hallucinated vocabulary. Variable formatting and syntax reordering are preserved correctly, but script fidelity defects trigger a hard knockout."
+}

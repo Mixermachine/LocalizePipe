@@ -1,0 +1,41 @@
+{
+  "target_tag": "rw",
+  "gemma_code": "rw",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:56:59.304Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.43,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Kinyarwanda suffers from widespread lexical breakdowns and false-friend substitutions across essential mobile UI microcopy. Critical actions and states are severely mistranslated: 'Save changes' was rendered as 'Create changes' (Hanga amahinduka), 'Download complete' became 'Technology complete' (Ikoranabuhanga ryarangiye), 'Delete account?' was mistranslated as 'Maybe account?' (Wenda konti?), 'Turn on notifications' yielded a dangling literal translation (Shyira amakuru kuri), and 'field' was translated as a wooden board/slate (rubaho). Additionally, temporal relative formats hallucinated specific time units ('nyuma y’amasaha') and several noun class agreements failed.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "While placeholder integrity and script fidelity are preserved, the model consistently fails to produce idiomatic Kinyarwanda UI terminology. Over a third of the strings contain severe semantic distortions, such as translating 'download' as 'technology' and 'delete' as 'maybe'. These critical errors make the model output unfit for production mobile UI."
+}

@@ -1,0 +1,61 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:16:26.172Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 8.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits frequent vocabulary breakdowns, lexical hallucinations, untranslated English text, and variable corruption. Critical UI terms are mistranslated bizarrely: 'Step' became 'Tallaalka' (vaccination), 'items' became 'qoys' (families), 'messages' became the non-word 'faramuur', and 'Tap' became 'Puntii'. Additionally, English prepositions and entire greetings ('Welcome back', 'by', 'in', 'Hello') leaked through without translation.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_onboarding_step",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$d"
+      ],
+      "detail": "Expected placeholders [%1$d,%2$d], found [%1$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Somali output shows severe degradation across standard UI terminology, producing non-words ('faramuur', 'Puntii', 'cheegeyn') and catastrophic mistranslations like 'vaccination' for 'step'. Variable placeholder omissions and truncated HTML tags make this model unusable in production without comprehensive steering or human post-editing."
+}

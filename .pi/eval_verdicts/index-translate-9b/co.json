@@ -1,0 +1,29 @@
+{
+  "target_tag": "co",
+  "gemma_code": "co",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:04.401Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context contamination and prompt leakage occurred across 20% of strings (status_offline, fmt_filesize_float, hint_email, err_password_rule, dialog_delete_account), where the model translated the developer context descriptions and prepended 'Testu:' before the actual string. Additionally, minor grammatical defects like gender mismatch ('e vostre abbonamenti') and inconsistent T/V registers are present.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_filesize_float",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "While the core Corsican translations demonstrate solid vocabulary and accurate disambiguation, the batch is severely corrupted by systematic context leakage where context metadata was translated alongside the UI copy. Isolated grammatical defects such as gender disagreement and polite/informal register shifts further detract from production readiness."
+}

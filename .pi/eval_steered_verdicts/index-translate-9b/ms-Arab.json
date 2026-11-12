@@ -1,0 +1,55 @@
+{
+  "target_tag": "ms-Arab",
+  "eval_model": "index-translate:9b",
+  "tier": "ACCEPTABLE",
+  "overall_score": 6.85,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 8,
+    "script_fidelity": 0,
+    "lexical_naturalness": 7.5,
+    "grammar_accuracy": 8,
+    "script_orthography_compliance": 0
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "GLOBAL",
+      "category": "script_fidelity",
+      "severity": "CRITICAL",
+      "description": "Entire corpus rendered in Latin script (Rumi) instead of Arabic script (Jawi) required for ms-Arab."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "placeholder_markup_integrity",
+      "severity": "HIGH",
+      "description": "ICU plural message remained completely untranslated in English."
+    },
+    {
+      "string_id": "fmt_search_results",
+      "category": "placeholder_markup_integrity",
+      "severity": "MEDIUM",
+      "description": "Unbalanced quote delimiter around variable placeholder %3$s."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Inappropriate colloquial register ('Nak padam akaun?') in a destructive system dialog."
+    }
+  ],
+  "review_notes": "Catastrophic script failure: the model generated standard Latin (Rumi) Malay throughout the entire dataset rather than the requested Jawi script for ms-Arab. This triggers an immediate script knockout."
+}

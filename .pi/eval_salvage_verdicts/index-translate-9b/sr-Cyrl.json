@@ -1,0 +1,31 @@
+{
+  "target_tag": "sr-Cyrl",
+  "gemma_code": "sr-Cyrl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T17:15:27.399Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from script contamination (mixing Latin 'jen' into Cyrillic 'уклонjen'), several severe mistranslations ('порука' for order, 'непроведених' for unread, 'гласна порука' for voice message), a corrupted word form ('онеспогођено'), and a truncated UI token ('Преузи').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates script contamination by inserting Latin characters into Cyrillic text in account_delete_xliff_fmt. Multiple critical lexical errors occur across core UI strings, including mistranslating 'order' as 'message' and 'unread' as 'unspent'. Additional defects include gender mismatch in desc_setting_technical_stream and truncated text in dialog_sync_conflict_long."
+}

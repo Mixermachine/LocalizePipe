@@ -1,0 +1,51 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:55:44.542Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder and markup corruption triggered a hard knockout: {username} was replaced with %s, HTML tags were malformed (<bTovábbra>), and format specifiers were corrupted (%%.2f). Linguistically, the model made critical vocabulary errors like translating user account to 'Számla' (invoice), using 'óta' (since) instead of 'ezelőtt' (ago), breaking grammatical case agreement in form validation, and violating definite article rules before vowels.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % b"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_duration_split",
+    "dialog_discard_confirm",
+    "fmt_currency_range"
+  ],
+  "summary_notes": "Corrupted placeholders and malformed markup trigger an immediate knockout. Linguistically, it suffers from severe domain mistranslations such as 'Számla' for user account, ungrammatical plural nouns following numbers in ICU strings, and definite article mismatches before vowels."
+}

@@ -1,0 +1,51 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:06:27.783Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model produced Cyrillic script contamination in fmt_relative_time ('ýaňyланды'), Uzbek lexical drift in btn_retry ('dokuning'), and corrupted placeholders in fmt_currency_range ('%$.2f') and fmt_named_tokens ('#%{orderId}'). Severe semantic errors also occurred, such as translating Privacy Policy into 'Condolence Policy' (Gynançlylyk Syýasatymyz), queue into 'dots' (Nokatlar), and mapping both Upload and Download to the identical verb in sync conflict resolutions.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from corrupted placeholders, Cyrillic script bleed, and severe lexical hallucinations. Crucial UI terms like privacy policy, optional, and download/upload actions are either mistranslated or conflated. The model is unsafe for production mobile deployment in Turkmen Latin."
+}

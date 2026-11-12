@@ -1,0 +1,35 @@
+{
+  "target_tag": "sw-TZ",
+  "gemma_code": "sw-TZ",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:09:04.257Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation model exhibits language drift (Romance morphology in 'Hautomatikatamente'), invents non-existent words ('Ofuoni' for offline, 'Matontonzo' for views), and introduces catastrophic semantic failures such as translating 'Searching' as 'Inasafirishwa' (being transported) and rendering both 'Upload' and 'Download' as 'Pakua' in an irreversible data-conflict dialog. Additionally, multiple strings suffer from broken syntax and corrupted tokens (e.g. 'Hili swa la lazima' and active voice 'imetuma' for 'shipped').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from severe lexical hallucinations, grammatical agreement breakdowns across noun classes, and Spanish morphological contamination. Destructive operational prompts are dangerously mistranslated by conflating upload and download actions under identical terms. The output is unsafe for production mobile deployment."
+}

@@ -1,0 +1,43 @@
+{
+  "target_tag": "wa",
+  "gemma_code": "wa",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:28:34.641Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.3,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe language drift into untranslated English ('Save', 'Enter', 'Download') and French ('Fermer', 'Voulez-vous permetre'), alongside severe lexical hallucinations and fabricated pseudo-Walloon ('hôrmågmint', 'acåcion', 'Privaciyh', 'po-zårte a pår'). Critical semantic errors occur throughout, such as translating 'month' as March ('måss') and 'unread' as 'not having pain' ('ki n'ont må').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model lacks functional competency in Walloon, generating a mixture of raw English, French, and corrupted pseudo-Walloon neologisms. Core UI elements and grammar collapse into semantic nonsense, rendering the translations unusable for production. Placeholders remained syntactically intact despite the surrounding linguistic failure."
+}

@@ -1,0 +1,41 @@
+{
+  "target_tag": "io",
+  "gemma_code": "io",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:56:36.222Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift to Esperanto, producing Esperanto-specific letters (ĉ, ĝ, ĵ, ŭ), vocabulary, and grammatical endings (-oj, -ojn) which are invalid in Ido. It also hallucinated Portuguese fragments ('Kondições de Servico') and leaked context descriptions directly into UI strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model completely failed to isolate Ido, defaulting to Esperanto grammar, vocabulary, and diacritics across most strings. Additionally, multiple items exhibit prompt metadata leakage and foreign language hallucinations like Portuguese. The output is entirely unsuitable for production Ido localization."
+}

@@ -1,0 +1,36 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:46:39.277Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic language drift occurred across at least eight strings (btn_discard, badge_stock, fmt_onboarding_step, fmt_relative_time, hint_email, err_required, err_password_rule, dialog_permission_location, legal_terms_html), where the model generated Latvian text instead of Uzbek. Furthermore, Cyrillic script contamination appears in status_active ('ҳозир') and paywall_subscription_pricing ('ой'), alongside lexical hallucinations ('Ilgavaro').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model suffered severe language confusion, hallucinating complete Latvian sentences for several core UI prompts and legal strings. In addition, Latin Uzbek strings are corrupted by Cyrillic tokens and non-standard vocabulary. The dataset is entirely unfit for production deployment."
+}

@@ -1,0 +1,46 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T13:46:40.254Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic multilingual script drift and variable token corruption. The model injects Cyrillic ('продолжить'), Devanagari ('गर्दै'), and Perso-Arabic ('کان', 'سبس') characters directly into Assamese strings, contains untranslated English fragments ('Welcome', 'obliged', 'dispatch'), produces bizarre lexical hallucinations ('ফ্ৰষ্ট' for draft), and corrupts format specifiers ('%1.f' instead of '%.1f').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "err_required",
+    "dialog_delete_account",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Assamese generation suffers from severe script contamination across multiple foreign alphabets (Devanagari, Cyrillic, and Arabic script). In addition to corrupted placeholder syntax in file sizes, lexical fidelity breaks down with unassimilated English and nonsense loan translations. Unusable for production mobile interfaces."
+}

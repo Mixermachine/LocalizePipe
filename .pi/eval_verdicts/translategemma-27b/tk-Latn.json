@@ -1,0 +1,36 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:23:42.760Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 8.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits frequent Turkish lexical and orthographic drift, critical semantic errors, and grammatical breakdown. Severe blunders include translating 'Close' as the non-word 'Ýolap', 'Privacy Policy' as 'Gynançlylyk Syýasatymyz' (literally 'Sorrow/Grief Policy'), 'Download' as 'Gözleýiş' (Search), and 'Offline' as 'Çykgy ýok'. It also suffers from vowel harmony violations ('Sizda'), ungrammatical constructions ('Programmanyň ulanylanda'), and non-standard Turkmen orthography substituting standard Turkmen letters ('ň', 'ý') with Turkish equivalents.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Quality is unacceptable for production UI. The output suffers from catastrophic mistranslations, prompt text hallucinations in file size strings, and Turkish interference. Key navigation and legal terms are severely corrupted."
+}

@@ -1,0 +1,48 @@
+{
+  "target_tag": "ku-Latn",
+  "gemma_code": "ku-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:05:11.278Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 5.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produces severe lexical hallucinations and semantic errors that break core UI functionality. Most critically, dialog_delete_account contains a catastrophic polarity reversal ('dê bi awayekî daîmî neyên rakirin' stating data will NOT be removed), toggle_notif instructs users to buy notifications ('bikirin'), and audio stream is hallucinated as 'gerstêrka dengê' (planet of sound). Additionally, the output exhibits widespread Kurmanji ezefe failures, broken unclosed HTML tags, and ungrammatical token strings like 'Çal neak'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % q"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While Latin Hawar script mechanics are respected, the translations suffer from severe semantic breakdowns, literal mistranslations, and dangerous polarity inversions. Kurmanji grammatical agreement and ezefe constructions are routinely violated across multiple strings. Broken markup syntax and hallucinated terms make this model output unsuitable for production mobile applications."
+}

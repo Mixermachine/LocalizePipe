@@ -1,0 +1,30 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:43:32.539Z",
+  "scores": {
+    "lexical_ui_naturalness": 9.1,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 9.05,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder knockout triggered by fmt_icu_items, where structural ICU MessageFormat keywords ('count', 'plural', 'one', 'other', and '#') were translated into Arabic text, corrupting runtime variable interpolation.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Arabic translations demonstrate high fluency, accurate UI terminology, and correct disambiguation between verb and adjective forms of 'Close'. However, the model translated ICU syntax keywords into Arabic in fmt_icu_items, resulting in a mandatory placeholder knockout."
+}

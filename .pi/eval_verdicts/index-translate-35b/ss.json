@@ -1,0 +1,34 @@
+{
+  "target_tag": "ss",
+  "gemma_code": "ss",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:32.926Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe language confusion and script contamination occurred. The model hallucinated Sindhi in Perso-Arabic script for inventory items (fmt_bidi_remaining and fmt_icu_items), confusing code 'ss' (Siswati) with 'sd' (Sindhi). Furthermore, Latin translations suffer from heavy isiXhosa and isiZulu drift rather than authentic siSwati morphology.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model suffered catastrophic script and language drift, inserting Sindhi in Perso-Arabic script for count strings. The remaining strings consistently collapse into isiXhosa and isiZulu vocabulary and noun classes instead of siSwati. Critical terms like draft are nonsensically mistranslated as sleeve (umkhono)."
+}

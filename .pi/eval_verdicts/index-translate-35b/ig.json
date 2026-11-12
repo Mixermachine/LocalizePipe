@@ -1,0 +1,32 @@
+{
+  "target_tag": "ig",
+  "gemma_code": "ig",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:50:30.070Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.45,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffered from severe lexical failures, unidiomatic calques, untranslated English ('Discard draft'), and context prompt leakage in dialog_permission_location. Key UI terms are mistranslated nonsensically, such as translating 'turn on' as 'make hot' (dị ọkụ), 'offline' as 'outdoors' (N'èzí), 'active subscriptions' as 'living competitions' (asọmpi ndị dị ndụ), and form 'field' as 'hand' (aka).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "While placeholder integrity and script fidelity are preserved, the model displays frequent semantic confusion and literal mistranslations of common UI concepts. Crucial action buttons are left untranslated or translated with religious registers, and prompt context leaked directly into dialog strings. Overall quality falls well below acceptable production standards for mobile localization."
+}

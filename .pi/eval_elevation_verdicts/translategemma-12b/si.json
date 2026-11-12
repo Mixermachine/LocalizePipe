@@ -1,0 +1,40 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:40:43.521Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic script and language contamination, injecting Telugu script ('అందుబాటులో ఉంటే' in desc_setting_technical_stream) and Vietnamese words ('đổi' in btn_save, 'phút' in fmt_duration_split). Furthermore, UI naturalness is severely degraded by semantic hallucinations, such as translating 'notifications' as 'help and advice' (උදව් උපදෙස්), 'Active now' as 'heartily operating' (හදවතින් ක්‍රියාත්මක), 'By continuing' as 'By learning' (ඉගෙනීමෙන්), and failing spatial disambiguation for 'Close'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "fmt_duration_split",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Sinhala generations exhibit unacceptable multilingual drift, incorporating Telugu characters and Vietnamese words directly into target strings. Key mobile UI terms suffer from comical mistranslations and lexical breakdowns, rendering the model unusable for Sinhala production without heavy steering and remediation."
+}

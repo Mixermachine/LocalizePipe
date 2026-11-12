@@ -1,0 +1,40 @@
+{
+  "target_tag": "nl",
+  "gemma_code": "nl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:59:32.714Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.96,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A mandatory knockout was triggered because variable placeholders in fmt_currency_range were corrupted from '%.2f' into '<.2f>'. In addition, semantic disambiguation failed on label_close_adj (rendered as verb 'Sluiten' instead of proximity 'Dichtbij'), and several UI prompts exhibited unnatural phrasing or missing grammatical particles.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "label_close_adj",
+    "btn_discard",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While general Dutch phrasing is clear and grammatically competent, placeholder syntax corruption in fmt_currency_range forces a hard knockout. Contextual disambiguation also failed on spatial 'Close', and button microcopy occasionally defaults to literal English calques."
+}

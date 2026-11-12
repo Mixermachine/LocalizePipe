@@ -1,0 +1,39 @@
+{
+  "target_tag": "nl",
+  "gemma_code": "nl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T15:19:43.988Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.96,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A critical placeholder corruption occurred in fmt_filesize_float where '%.1f' was mutated to '%1$.1f'. Additionally, context disambiguation failed on label_close_adj (translated proximity 'Close' as the verb 'Sluiten'), btn_discard used the awkward phrasing 'Concept opgeven', and dialog_lifecycle_warning omitted the dummy pronoun ('Weet u zeker?' instead of 'Weet u het zeker?').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "label_close_adj",
+    "btn_discard",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "General Dutch grammar and phrasing are relatively fluent across longer dialogs. However, the placeholder corruption in fmt_filesize_float triggers an automatic knockout, compounded by a failure to disambiguate the spatial adjective 'Close'."
+}

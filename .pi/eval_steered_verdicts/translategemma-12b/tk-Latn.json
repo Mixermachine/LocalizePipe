@@ -1,0 +1,45 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:54:29.419Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from Cyrillic script contamination in fmt_percent_progress ('tamamланды'), significant language drift from Uzbek/Persian/Turkish ('saqlap', 'nümäýiş'), and catastrophic semantic hallucinations. Critical UI strings are completely mistranslated: 'In stock' became 'Halyjy' (carpet weaver), 'Optional' became 'Gaty gowan', 'Tap to retry' ends in 'ýok' (non-existent/no), and disabled states or fallback logic were inverted to mean the opposite of the source text.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "status_offline",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Turkmen localization fails due to mixed Latin/Cyrillic script contamination and severe lexical distortions. Key UI status tokens and buttons produce hallucinated or inverted meanings that would break mobile usability. Multiple strings introduce foreign Turkic vocabulary and ungrammatical declensions."
+}

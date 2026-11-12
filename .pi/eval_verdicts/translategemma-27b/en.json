@@ -1,0 +1,42 @@
+{
+  "target_tag": "en",
+  "gemma_code": "en",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:19:02.875Z",
+  "scores": {
+    "lexical_ui_naturalness": 10,
+    "grammar_morphology": 10,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 10,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder and markup corruption occurred: '%s' was mutated into '%.2f' in paywall_subscription_pricing, and standard '<b>' HTML tags were converted to Markdown '**' syntax in legal_terms_html.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Linguistic quality, grammar, and mobile microcopy are native and natural. However, the output triggers a hard knockout due to placeholder alteration and converted HTML tags."
+}

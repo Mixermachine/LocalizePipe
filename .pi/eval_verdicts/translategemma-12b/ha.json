@@ -1,0 +1,43 @@
+{
+  "target_tag": "ha",
+  "gemma_code": "ha",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:14:07.476Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic lexical inaccuracies, severe hallucinations ('Ceto asusu' meaning rescue account instead of delete; 'Ƙara waƙa' meaning add song for discard draft; 'raɗiyo' meaning radio for views), ungrammatical phrasing, and cross-linguistic contamination from Swahili and Indonesian.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations fail production criteria due to frequent semantic inversions, gibberish strings, and severe cross-language drift. Core UI terminology is routinely mistranslated or substituted with hallucinated vocabulary. The output is entirely unsuitable for a Hausa mobile user interface."
+}

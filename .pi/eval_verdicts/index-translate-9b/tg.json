@@ -1,0 +1,33 @@
+{
+  "target_tag": "tg",
+  "gemma_code": "tg",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:08:42.511Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.54,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibited prompt context leakage in multiple strings (injecting explanatory context into the translated output for fmt_filesize_float and hint_email), produced fabricated non-words ('Нере', 'сақд'), and committed severe semantic errors like translating 'Turn on' as 'Танг кардани' (tighten) and 'location' as 'мақом' (rank/status).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "hint_email",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "The translations suffer from multiple critical UI localization defects, including context metadata leaking directly into user-facing copy. Key microcopy words are severely mistranslated or rendered as non-existent lexical tokens. While script and placeholders remain intact, the language quality is unfit for production."
+}

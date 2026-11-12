@@ -1,0 +1,26 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:41:09.258Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation triggered a hard knockout due to script contamination (Simplified Chinese '线' instead of Traditional Chinese '線' in status_active), accompanied by Mainland Chinese terminology ('目前在线' vs Taiwan standard '目前線上'). In addition, the model failed spatial context disambiguation for label_close_adj ('關閉' instead of proximity '鄰近' or '附近') and used unidiomatic UI terminology in btn_discard ('棄置草稿' instead of '捨棄草稿').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "label_close_adj",
+    "btn_discard"
+  ],
+  "summary_notes": "While placeholder integrity and grammatical structure are well-preserved, the model exhibits script contamination with Simplified Chinese leakage in status_active ('目前在线'). Furthermore, it completely fails proximity disambiguation on label_close_adj ('關閉') and uses awkward microcopy in btn_discard."
+}

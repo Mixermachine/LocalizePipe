@@ -1,0 +1,80 @@
+{
+  "target_tag": "bjn-Arab",
+  "gemma_code": "bjn-Arab",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:41.419Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered critical placeholder corruptions by localizing variable tokens into Arabic script, produced a catastrophic repetition loop in fmt_relative_time, and exhibited severe script contamination in dialog_delete_account where Latin substrings were embedded mid-word inside Arabic text alongside mixed Latin in search_loading.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found []"
+    },
+    {
+      "id": "fmt_relative_time",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$d], found []"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model fails critically on script boundaries, mixing Latin characters directly into Arabic-script words and corrupting format specifiers into Arabic letters. Furthermore, it suffers from severe infinite loop hallucination on relative time and produces incomprehensible microcopy for complex dialogs and permission prompts."
+}

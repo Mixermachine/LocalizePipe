@@ -1,0 +1,33 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:10:39.367Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Every string is contaminated with raw Latin '</think>' tags. Linguistically, the model drifted completely into Serbian Ekavian (e.g., 'промене', 'обавештења', 'пре', 'месечно', 'песми', 'овде', 'измене') rather than standard Montenegrin Ijekavian ('промјене', 'обавјештења', 'прије', 'мјесечно', 'пјесми', 'овдје/овђе', 'измјене'), alongside orthographic errors like 'Отбаци' instead of 'Одбаци'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "fmt_relative_time",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Leaked '</think>' tags pollute every translated entry with non-exempt Latin script. The model consistently defaulted to Serbian Ekavian forms rather than Montenegrin Ijekavian. Basic UI context disambiguation succeeded, but orthographic defects and unidiomatic phrasing impair overall usability."
+}

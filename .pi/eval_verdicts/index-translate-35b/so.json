@@ -1,0 +1,29 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:03.388Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.09,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation falls into ACCEPTABLE due to a critical lexical hallucination in metadata ('Uploaded by' translated as 'Lacag-bixiyaha' meaning bill payer), untranslated English in UI status ('Offline'), unnatural literalisms in greetings ('Ku soo noqoshada'), and count-noun agreement errors where plurals follow cardinal numerals ('%d farriimo' instead of singular '%d farriin').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule"
+  ],
+  "summary_notes": "Contextual disambiguation between verbal and adjectival 'Close' is handled well, and placeholder integrity is flawless. However, critical lexical blunders like mistranslating video uploader as a payer and grammatical inaccuracies in numeral-noun agreement lower overall quality."
+}

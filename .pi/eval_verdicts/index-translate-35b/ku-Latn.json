@@ -1,0 +1,36 @@
+{
+  "target_tag": "ku-Latn",
+  "gemma_code": "ku-Latn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T06:17:37.824Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.8,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and grammatical breakdowns: 'Searching…' translated as 'Dixwe…' (eating), 'Delete account' translated as 'Hesabê binivîsim?' (write account), prompt leakage in 'btn_save', untranslated English in 'status_offline', and ungrammatical English calques in possessive and subjunctive constructions ('Hûn ... hene', 'tu lihevhatî bi', 'divê ... dihewîne').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model exhibits critical mistranslations, including translating 'Searching' as 'Dixwe' (eating) and 'Delete' as 'binivîsim' (write). It also leaks prompt context directly into 'btn_save' and produces ungrammatical Kurdish syntactic calques for possession and verb moods. The translations are unfit for mobile UI production."
+}

@@ -1,0 +1,39 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:56:52.541Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Chuvash localization suffers from severe lexical hallucinations and mistranslations (e.g., rendering 'notifications' as 'talents' and 'turn on' as 'illuminate' in toggle_notif, inventing 'Сарала' for 'Optional', and translating 'Privacy Policy' as 'State Policy' in legal_terms_html). Grammatically, it repeatedly violates Chuvash numeral agreement rules by using plural nouns after numbers (fmt_plural_unread), produces garbled morphological chains ('символтан кая маралла' in err_password_rule), and exhibits foreign Cyrillic contamination with the non-Chuvash letter 'қ' in fmt_search_results.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_search_results",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates patchy familiarity with Chuvash syntax and postpositions but collapses on core UI terminology, generating several severe mistranslations and garbled strings. Script contamination with the non-Chuvash letter 'қ' and broken numeral-noun agreement further degrade overall quality. Not recommended for production UI without comprehensive human post-editing."
+}

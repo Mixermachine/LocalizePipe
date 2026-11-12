@@ -1,0 +1,41 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:19:24.311Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder omission in fmt_plural_unread triggered an automatic knockout. The model also produced severe morphological errors and invented words such as 'mustiku' for draft and 'rakusel' for app, mistranslated 'invited' as 'kutsus üles' (appealed/urged), and created tautologies like 'nt. näiteks'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "hint_email",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations fail hard validation because fmt_plural_unread completely drops the %d placeholder. Multiple strings suffer from corrupt or hallucinated word forms ('mustiku', 'rakusel') and flawed phrasal verb choices. While Estonian script fidelity is clean, morphological defects and variable loss make this unsuitable for production."
+}

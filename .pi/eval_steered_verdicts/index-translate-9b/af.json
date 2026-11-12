@@ -1,0 +1,37 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:55:32.634Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Placeholder formatting issues triggered a hard cap at ACCEPTABLE. The model also introduced Dutch orthographic leakage ('wachtryslys'), grammatical calques ('Nodig jy hulp?'), noun number mismatch ('Hierdie velde'), and invented vocabulary ('kykkes').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_multi_hetero",
+    "fmt_bidi_remaining",
+    "fmt_duration_split",
+    "err_required",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "fmt_search_results"
+  ],
+  "summary_notes": "Most UI labels and system prompts are comprehensible, but the model exhibits recurrent syntax breakdowns in countdown and remaining item strings. Several strings suffer from Dutch spelling interference, incorrect predicate constructions, and corrupted metadata terms."
+}

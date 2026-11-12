@@ -1,0 +1,39 @@
+{
+  "target_tag": "ku",
+  "gemma_code": "ku",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:24:40.058Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.6,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.69,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model mixes Sorani (Central Kurdish in Arabic script) and Kurmanji (Northern Kurdish in Latin script), switching alphabets entirely in hint_email. Additionally, it introduces severe mistranslations and nonsensical coinages, such as translating 'Offline' as 'ناڕەوه‌نگ', 'at least' as 'بە پێچەوانە' (on the contrary), 'field' as 'زەنجیرە' (chain/series), and 'Discard draft' as 'هەڵبگرە' (keep/save).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from severe dialect and script contamination, switching between Sorani Perso-Arabic and Kurmanji Latin. Critical UI terms are mistranslated with inverted meanings (e.g. discard translated as save, and 'at least' translated as 'on the contrary'). Multiple strings display distorted grammar and unidiomatic phrasing unsuited for mobile interfaces."
+}

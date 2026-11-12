@@ -1,0 +1,27 @@
+{
+  "target_tag": "sk",
+  "gemma_code": "sk",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:06:25.315Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.6,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.23,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffered from context prompt leakage in multiple strings (status_offline and fmt_filesize_float), injecting explanatory metadata directly into the localized UI copy. Additionally, there are minor register inconsistencies (informal imperative 'zruš' alongside polite formal verbs) and literal word ordering ('Aktívny teraz').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "fmt_filesize_float",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Slovak morphology, case inflections, and placeholder formatting are handled well across standard strings. However, prompt leakage defects in status_offline and fmt_filesize_float severely harm mobile UI fitness. Disambiguation between close verb and close adjective was correctly resolved."
+}

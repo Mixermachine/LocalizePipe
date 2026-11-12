@@ -1,0 +1,32 @@
+{
+  "target_tag": "ar-EG",
+  "gemma_code": "ar-EG",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:55:24.675Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout because the ICU plural string completely dropped the required numeric '#' tokens in both branches. Linguistically, while most translations are high quality, an action button was mistranslated as a full question (btn_discard) and an agreement error occurred in err_password_rule.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items",
+    "btn_discard",
+    "err_password_rule"
+  ],
+  "summary_notes": "Arabic mobile terminology and context disambiguation (such as close verb vs close adjective) are handled accurately. However, the translation dropped required ICU plural variable tokens, triggering an immediate knockout. A grammatical gender disagreement also appeared in the password validation rule."
+}

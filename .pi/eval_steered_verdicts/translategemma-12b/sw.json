@@ -1,0 +1,34 @@
+{
+  "target_tag": "sw",
+  "gemma_code": "sw",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:09:10.902Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.9,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.13,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model generates several fabricated words and false friends, including 'Ofuoni' for offline, 'Matontonzo' for views, 'hisa' (financial stocks) for catalog stock, and complete gibberish 'Ongefa account' for delete account. It also commits a critical functional error by translating both 'Upload' and 'Download' as 'Pakua' in the sync conflict dialog, alongside recurring Swahili noun-class concord agreement failures.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "hint_empty_favorite",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard navigational elements and short prompts are handled reasonably well, the output is degraded by hallucinated lexical items and noun-class agreement lapses. Crucially, equating both 'Upload' and 'Download' as 'Pakua' presents high risk in destructive data workflows."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:49:49.091Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.92,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe UI and lexical defects degrade the translation set: 'status_offline' leaked an entire conversational chain-of-thought explanation into the UI string, 'badge_stock' mistranslated 'In stock' as financial capital ('Կապիտալում'), and 'fmt_relative_time' hallucinated 'Last updated' as 'Last help/aid' ('Վերջին օգնությունը').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "fmt_relative_time",
+    "btn_discard",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard system dialogs and ICU syntax are preserved accurately, the model suffered a major prompt leakage in status_offline and produced critical lexical mistranslations in badge_stock and fmt_relative_time. These defects render the output unfit for a mobile UI without manual remediation."
+}

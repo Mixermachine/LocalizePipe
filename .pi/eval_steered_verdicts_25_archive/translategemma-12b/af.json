@@ -1,0 +1,29 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:16.141Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.18,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several core UI actions and technical terms are mistranslated or unidiomatic: 'btn_discard' uses the nonsensical phrase 'Maak konsep uit' instead of 'Skrap konsep' or 'Gooi konsep weg', 'btn_save' translates 'Save' as 'Stuur ... in' (Submit), and 'fmt_filesize_float' renders 'Download' as 'Afskrif' (transcript/copy) instead of 'Aflaai'. Additionally, 'fmt_bidi_remaining' exhibits broken syntax ('items oorbly'), and 'err_required' uses the verb participle 'verplig' instead of the adjective 'verpligtend'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_active",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_required"
+  ],
+  "summary_notes": "The model correctly preserves ICU syntax, handles grammatical genderless constructs, and disambiguates 'Close' accurately. However, several critical UI button labels and technical terms are mistranslated, alongside syntactic errors in status lines."
+}

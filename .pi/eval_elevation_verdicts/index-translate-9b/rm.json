@@ -1,0 +1,35 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:42:54.931Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation exhibits recurring lexical hallucinations and severe word-choice errors on key UI actions. 'Save' is mistranslated as 'Savrar' instead of 'Salvar', 'Tap to retry' renders with the nonsense word 'Tut' instead of a tap verb, 'cancel anytime' is rendered as 'annulla oramain' ('cancel by now'), and 'Changing language' is mistranslated as 'Cumbain la lingua' ('Although the language'). Additionally, technical English borrowings ('characters', 'disablad') and noun-adjective agreement flaws ('tes datas') degrade quality.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "label_close_adj",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "Complex clauses and standard legal/sync dialogs are rendered surprisingly well in Rumantsch Grischun syntax. However, common mobile microcopy suffers from serious lexical errors, false cognates, and mangled action verbs that impair usability."
+}

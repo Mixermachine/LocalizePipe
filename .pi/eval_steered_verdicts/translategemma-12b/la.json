@@ -1,0 +1,41 @@
+{
+  "target_tag": "la",
+  "gemma_code": "la",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:05:52.914Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 4.6,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe cross-lingual contamination by injecting Japanese text ('いつでも解約可能') into paywall_subscription_pricing. Additionally, it displays frequent grammatical breakdowns (gender agreement errors such as 'Hoc campus' and 'Descensus completa', ungrammatical infinitive constructions like 'ut iterare'), critical UI mistranslations (rendering modal dismiss 'Close' as the participle 'Clausum' and 'Discard draft' as 'Tabula minuta'), and pseudo-Latin borrowings like 'itemis'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "nav_close_verb",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translation quality is unacceptable due to a Japanese language hallucination in paywall pricing and pervasive grammatical breakdown across noun-adjective agreements and clause subordination. Core UI action verbs are severely mishandled, with imperative prompts frequently turned into passive participles or nominal fragments. Crucial technical vocabulary defaults to clumsy loan coinages or raw English fragments."
+}

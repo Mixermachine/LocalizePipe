@@ -1,0 +1,50 @@
+{
+  "target_tag": "sw-TZ",
+  "gemma_code": "sw-TZ",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:29:47.673Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 8.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.69,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.2 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe failures across multiple dimensions: it corrupted ICU message syntax by injecting a spurious '%d' placeholder, truncated HTML closing tags, and suffered from Romance language contamination (using Spanish/Portuguese 'campo' for form input). It also generated critical UI mistranslations, confusing the spatial adjective 'Close' with the verb 'Funga', rendering 'Optional' as 'Tafadhali' ('Please'), translating both 'Upload' and 'Download' as 'Pakua', and hallucinating unrelated nouns like 'Vitabu' ('books') for generic items.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Swahili output is severely degraded by foreign language drift ('campo'), broken HTML syntax, and corrupted ICU tokens. Crucial UI terminology is inverted or hallucinated, notably translating 'Optional' as 'Please' and both upload/download actions as 'Pakua'. Widespread noun class agreement and passive voice voice morphology failures make it unsuitable for production."
+}

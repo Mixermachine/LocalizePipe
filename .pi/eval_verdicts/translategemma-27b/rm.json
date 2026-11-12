@@ -1,0 +1,43 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:30:43.715Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model displays catastrophic cross-lingual contamination, generating Catalan and Occitan vocabulary, verb morphology, and syntax instead of Romansh (e.g., 'Tancar' for close, 'Descàrrec complet', 'Vos avetz', 'convidat', 'Descartar l’esborr').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model suffers from pervasive language drift into Catalan and Occitan across critical UI actions, status chips, and notifications. Only basic technical placeholders and a few isolated words match Romansh conventions. The resulting output is fundamentally inaccurate and unusable for Romansh speakers."
+}

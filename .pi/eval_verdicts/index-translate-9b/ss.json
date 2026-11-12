@@ -1,0 +1,35 @@
+{
+  "target_tag": "ss",
+  "gemma_code": "ss",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:07:25.897Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, repeatedly generating Sesotho vocabulary and grammar (e.g. 'tlohela', 'litumello', 'le hlokahala', 'khoeli', 'khaotsa') and isiZulu forms instead of siSwati. Furthermore, it hallucinated translation context into the output for status_offline and translated the context description rather than the source text for nav_close_verb ('Bhuti ba ketso').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The output exhibits severe language drift, mixing Sesotho and isiZulu into target siSwati strings. Critical UI prompts suffered from context leakage and complete mistranslations, rendering the localized interface unusable."
+}

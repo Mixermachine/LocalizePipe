@@ -1,0 +1,45 @@
+{
+  "target_tag": "bn",
+  "gemma_code": "bn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:50:46.117Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations exhibit severe script contamination with Russian Cyrillic ('нажмите' in btn_retry) and Devanagari ('जारी' in legal_terms_html). Additionally, placeholder integrity failed in fmt_currency_range, email syntax was broken by translating domain characters to Bengali script, and UI buttons frequently contain unwanted terminal punctuation.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$.2f",
+        "%2$.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$.2f,%2$.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_retry",
+    "legal_terms_html",
+    "fmt_currency_range",
+    "hint_email",
+    "fmt_search_results",
+    "btn_save",
+    "badge_stock",
+    "lbl_optional"
+  ],
+  "summary_notes": "The model demonstrates catastrophic language drift and script contamination, inserting Russian and Hindi words into Bengali strings. Placeholder syntax was mutated in fmt_currency_range, and UI microcopy conventions were compromised by adding trailing full stops to buttons and badges."
+}

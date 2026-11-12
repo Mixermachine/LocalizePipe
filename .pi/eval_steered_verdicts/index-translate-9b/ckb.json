@@ -1,0 +1,42 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:57:21.944Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in paywall_subscription_pricing where '%s' was localized into Arabic script '%س' and currency symbols were dropped, triggering a mandatory knockout. In addition, the translations suffer from severe lexical hallucinations and false friends: 'Release' mistranslated as 'وەرگێڕان' (translation), 'In stock' as 'لە هەڵکەوتدایە' (geographically situated), 'Tap' as 'دەست بکێشە' (withdraw/abstain), and severe grammatical breakdown in state_disabled_parenthetical.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "badge_stock",
+    "btn_retry",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "fmt_relative_time",
+    "dialog_delete_account",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Sorani Kurdish orthography and enclitic reordering are handled decently in standard conversational sentences. However, variable corruption in paywall strings triggers an automatic knockout to NOT_RECOMMENDED. Multiple critical microcopy errors and hallucinations make this unsuitable for production UI without remediation."
+}

@@ -1,0 +1,36 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:13:34.657Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.19,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The submission failed primarily because ICU syntax keywords were translated, triggering a deterministic placeholder integrity knockout. Furthermore, the translation exhibits critical grammatical breakdowns ('See väljast on vaja täita', 'Laadin üles kasutaja'), hallucinated terms ('üritusele'), a corrupted non-word ('unloetud' instead of 'lugemata'), and inappropriate UI terminology ('eelnõu' instead of 'mustand').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required"
+  ],
+  "summary_notes": "Estonian translation fails due to fatal ICU syntax translation and multiple severe grammatical errors. It introduces invented vocabulary ('unloetud') and incorrect case governance ('See väljast'). While basic Latin script fidelity is preserved, linguistic and technical defects make it unfit for production."
+}

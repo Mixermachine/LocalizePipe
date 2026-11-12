@@ -1,0 +1,34 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:36:38.693Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.71,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation set exhibits notable localization failures: a critical context disambiguation error translating spatial proximity 'Close' as the window dismissal action 'Bezárás', false-friend lexical choices ('beolvasatlan' meaning unscanned rather than unread), morphological errors including causative derivation ('Feltöltette' instead of 'Feltöltötte') and plural agreement after numbers ('# elemek' in ICU format), repeated definite article assimilation failures before vowels ('a Adatvédelmi', 'a újrapróbáláshoz'), and awkward microcopy with erratic terminal punctuation on buttons and toggles.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm"
+  ],
+  "summary_notes": "While complex legal and confirmation paragraphs are rendered with intelligible prose, the model struggles with core mobile microcopy conventions and context disambiguation. Morphological agreement errors, broken relative time formatting, and phonetic article mismatches prevent this set from reaching production quality."
+}
