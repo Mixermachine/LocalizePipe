@@ -7,7 +7,7 @@ type: feature
 
 # Step B — Generated artifacts
 
-**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: authorized, not started** · **Touches `src/`: additive only** · **Quota: none**
+**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: implemented** · **Touches `src/`: additive only** · **Quota: none**
 
 ## Objective
 
@@ -48,6 +48,16 @@ Step A committed. Operator authorization for `src/` was granted for generated co
 - [ ] Deprecated families appear in `families` with `deprecated = true` and in **none** of the three mode family lists (verified for `smallHybrid` and `extendedHybrid`, not only `specific`).
 
 *Note:* "the diff is reviewable" is not a criterion — the **export** is the review artifact; the Kotlin diff is machine output and is verified through its fixture test.
+
+## Implementation record
+
+- **Generator**: `.pi/scripts/generate_routing_kotlin.js`, deterministic (no timestamps, stable ordering, LF pinned by `.gitattributes`). `--check` fails if the committed files drift from the export, which is the CI hook for the regen check.
+- **Emitted**: `GeneratedTypes.kt` (data classes + `GeneratedTier` / `GeneratedEvidence` / `GeneratedSupport`), `ModelCatalogGenerated.kt` (4 active families + deprecated 4B, three mode lists, provider-reference lookup), `LanguageRoutingGenerated.kt` (231 languages, chunked 58 per private object so each `<clinit>` stays small), `SteeringGenerated.kt` (119 directives, chunked 40).
+- **Generator-side assertions**: throws if a mode references an unknown family, an unevaluated family, or a deprecated family. This is what keeps the 4B out of all three mode lists mechanically rather than by review.
+- **Bytecode shape**: the routing table is 582 KB of Kotlin across four chunk objects; it compiles in ~5 s and adds no runtime initialisation cost beyond the lazy `byTag` map.
+- **Test**: `LanguageRoutingTest`, 15 cases, all passing. It pins `ar` 9.06 steered (would fail on the 8.23 variant), `hi` → 9B, `be` knocked out on small with 27B as sufficient, `am` INDETERMINATE, red-floor == 75 with all four families measured, 10 unstamped and 27 measured-before-rewrite cells, no `glm` cell compiled in, and 4B absent from every mode.
+- **Authorization**: the operator granted full alpha scope for `src/`; recorded in the commit message.
+- **Compile gate**: `gradlew compileKotlin compileTestKotlin` and the full `gradlew test` suite pass.
 
 ## Rollback
 

@@ -1,0 +1,57 @@
+// GENERATED FILE — DO NOT EDIT BY HAND.
+// Generator: .pi/scripts/generate_routing_kotlin.js
+// datasetVersion: dsv-9ac729aa9e6b612a
+// export contentHash: 9ac729aa9e6b612a8fe043359ed109a3713ece4a125b29037f20c8539984dab9
+// Source of truth: .pi/eval_dataset/routing_dataset.json (regenerate, never patch).
+package de.aarondietz.localizepipe.generated
+
+/** Tier derived from score + sub-scores + knockouts by the exporter. Never the judge's own tier. */
+enum class GeneratedTier { EXCELLENT, GOOD, ACCEPTABLE, NOT_RECOMMENDED, NOT_EVALUATED }
+
+/** Whether a cell has a shipped-configuration measurement at all. */
+enum class GeneratedEvidence { MEASURED, NOT_MEASURED }
+
+/** Local-support verdict. SOURCE is the configured source language. */
+enum class GeneratedSupport { SOURCE, SUPPORTED, UNSUPPORTED_LOCAL, INDETERMINATE }
+
+/** One model family's measured result for one language. */
+data class GeneratedCell(
+    val familyId: String,
+    val score: Double?,
+    val tier: GeneratedTier,
+    val evidence: GeneratedEvidence,
+    val stamp: String?,
+    val reviewerModel: String?,
+    val sourceRun: String?,
+    val knockout: Boolean,
+    val directiveProvenance: String?,
+    val provenance: String?,
+)
+
+/** One translatable target language and its four measured cells. */
+data class GeneratedLanguage(
+    val tag: String,
+    val displayName: String,
+    val aliasOf: String?,
+    val support: GeneratedSupport,
+    val bestFamily: String?,
+    val minSufficientFamily: String?,
+    val cells: List<GeneratedCell>,
+) {
+    fun cell(familyId: String): GeneratedCell? = cells.firstOrNull { it.familyId == familyId }
+}
+
+/** A model family and its per-provider bindings. */
+data class GeneratedModelFamily(
+    val familyId: String,
+    val displayName: String,
+    val size: String,
+    val ollamaTag: String,
+    val hfRepoId: String,
+    val aliases: List<String>,
+    val storageGb: Double,
+    val runtimeGb: Double?,
+    val promptTemplateId: String,
+    val evaluated: Boolean,
+    val deprecated: Boolean,
+)

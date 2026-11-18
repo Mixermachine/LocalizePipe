@@ -106,6 +106,14 @@ tasks {
     }
 }
 
+// Generated sources (alpha Step B). Machine output only: nothing hand-written lives here.
+// Regenerate with `.pi/scripts/generate_routing_kotlin.js`; CI checks it with --check.
+sourceSets {
+    main {
+        kotlin.srcDir("src/generated/kotlin")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
