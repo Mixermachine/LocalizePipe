@@ -1,0 +1,160 @@
+---
+title: "Alpha: Empirical Routing Modes & Supplied Per-Language Steering"
+status: draft
+created: "2026-11-18T12:58:25.464Z"
+updated: "2026-11-18T13:42:12.714Z"
+type: feature
+---
+
+# Alpha: Empirical Routing Modes & Supplied Per-Language Steering — Index
+
+**Status: draft, split into steps 2026-11-18.** This file is the **contract and map**. Step plans carry the work; they must not restate decisions, only reference IDs.
+
+Pre-split revision archived at `.pi/plans/archive/2026-11-18-alpha-plan-v2-pre-split.md` for traceability.
+Two gate reviews are recorded at the end; no `src/` file has been modified.
+
+## Objective
+
+Carry the empirical evaluation state into the plugin as **generated, compiled Kotlin**: three routing modes, a supplied steering directive per language, a per-language capability indicator with severity, and a read-only capability popup — driven by one committed export.
+
+## Non-goals
+
+- No per-language model pinning.
+- No cloud routing; `HUGGING_FACE` stays functional but is never recommended (zero evaluation coverage).
+- No re-evaluation of `translategemma:4b` (deprecated, D8).
+- No automatic model download.
+- No hard blocking on quality (RED = warn-and-proceed, D5).
+- No lint enforcement on user-edited steering text.
+- No rewrite of the shipped directives to satisfy `AGENTS.md` #4 (grandfathered, D18).
+
+## Steps
+
+| Step | Plan | Touches `src/` | Gate (must pass before next step) | Quota |
+| :--- | :--- | :--- | :--- | :--- |
+| **A** | [Data contract & provenance](2026-11-18-alpha-step-a-data-contract.md) | no | Exporter v2 committed; dashboard derives from the export; no language marked unmeasured has a score | none |
+| **B** | [Generated artifacts](2026-11-18-alpha-step-b-generated-artifacts.md) | additive | Compiles; regeneration byte-identical; zero behaviour change | none |
+| **C** | [Model identity, 4B deprecation, honest floor](2026-11-18-alpha-step-c-model-identity-and-floor.md) | settings | Sub-16 GB machine gets no auto model; manual 4B still parses | none |
+| **D** | [Severity, indicator, popup (single-model)](2026-11-18-alpha-step-d-severity-and-surfaces.md) | UI + registry | `be` renders NOT_RECOMMENDED with reason; `ar` renders 9.06; `not measured` never renders as quality | none |
+| **E** | [Routing modes](2026-11-18-alpha-step-e-routing-modes.md) | service | Small hybrid correct for 196 languages (231 basis); never escalates; no OOM; both entry points guarded; per-mode feasibility enforced | none |
+| **F** | [Extended hybrid & heavy semantics](2026-11-18-alpha-step-f-extended-hybrid.md) | policy | `red-floor` only when all four measured; `red-mode-capped` only when alternative mode is measured | none |
+| **G** | [Prompt alignment](2026-11-18-alpha-step-g-prompt-alignment.md) | translation service | 30-language sample shows no regression | **blocked** |
+
+Ordering rationale: A→B is a no-behaviour boundary; C is independent of routing; D precedes E so the indicator exists against the *currently selected* model before modes change its input; G is the only quota-bound step and is last.
+
+## Contract — decisions (authoritative; steps reference these IDs)
+
+| # | Decision |
+| :--- | :--- |
+| D1 | Three modes: **Specific model only**, **Small hybrid** (12B/9B only, never escalates), **Extended hybrid** (all four, measured-best). Small hybrid is default/recommended. |
+| D2 | Modes resolve to **measured-best within their allowed set**. Export: of 230 non-source languages, **104** small-best, **111** heavy-best, **15** unmeasured (`dsv-9ac729aa9e6b612a`). |
+| D3 | Small hybrid never escalates — it is a hardware promise. |
+| D4 | Severity keyed on **(mode, effectiveModel)**, post-knockout. States: **none**, **hint**, **warn**, **red-upgrade** (< ACCEPTABLE but another family *inside the same mode* reaches it, e.g. not installed), **red-mode-capped** (< ACCEPTABLE here, another mode reaches it), **red-floor** (no mode reaches ACCEPTABLE), **not measured**. Every RED carries `cause = score │ knockout` + reason. `red-floor` requires all four families measured; `not measured` never renders as a quality verdict. |
+| D5 | RED is warn-and-proceed (**home: step D criterion + step E guard**). |
+| D6 | Supplied steering = committed measured directive (119 tags); empty where none was ever measured (112 tags). The "empty won for `zh`/`gu`/`bn`/`mr`" claim was unsupported and is withdrawn. |
+| D7 | Single source of truth = generated Kotlin, compiled in. No runtime JSON. Dashboard derives from the same committed export. |
+| D8 | `translategemma:4b` removed from selector, Ollama **and** HF defaults; retained as legacy parse + `evaluated = false`. Auto-migration via the legacy sentinel; manual selections never silently changed. |
+| D9 | Honest floor is **per mode**: feasibility = the mode's concurrent footprint, including `index-translate-9b`. A 9B-capable machine must be able to use Specific-9B. `recommendedSize()` (single-model advice) is separate from mode feasibility. |
+| D10 | Infeasible mode ⇒ translation blocked until the user explicitly picks a model or mode. No silent fallback. |
+| D11 | `cloud_only` = no local model reaches ACCEPTABLE after knockouts. Verified corrections: the four often-cited entries are **`INDETERMINATE`**, not `UNSUPPORTED_LOCAL` (their heavy families are unmeasured), and the familiar numbers were variant runs — `ms-Arab` selected 12B **1.5** steered (8.64/8.76 are baseline), `pa-Arab` **4.28** steered (baseline 4.5; 7.89 was a remediated variant), `ji` 5.98, `sd-Deva` 5.22. The ten genuine 1.0 entries (`aa`, `ab`, `av`, `ch`, `grt-Latn`, `hoc-Wara`, `ii`, `kv`, `mni-Mtei`, `vo`) are real — do not "fix". |
+| D12 | Model identity = `familyId` + `displayName` + per-provider bindings with `evaluated`; scores attach to a binding/artifact, never a family name. |
+| D13 | Dataset basis = mixed generation with per-cell stamps and an explicit `not measured` state. |
+| D14 | `ar` = restored 65-word control text, byte-identical to the pre-run snapshot (done; asserted in step A). |
+| D15 | Tie-break **among families whose shipped-config measurement is ≥ ACCEPTABLE**: smaller footprint, then lexical `familyId`. Export-only. The `hi` tie cited earlier used a 27B baseline run and is not live evidence. |
+| D16 | Scores are **harness-measured**; every cell carries `promptTemplateId`, `reviewerModel`, `directiveHash`, `directiveProvenance` and `provenance`; the popup states the caveat until G lands. **Judge cohort (2026-11-18):** the 60 `steeredshipped` cells for the 15 former-P1 tags were graded by `opencode-go/glm-5.3` and are **quarantined** by the exporter, never selected. This rests on **non-comparability, not judge error**: the two judges share no language, so no offset is measurable. An earlier claim that one of those scores was demonstrably fabricated was refuted on review and withdrawn (the stored `de`/35B output contains a leaked English chain-of-thought and dropped format literals). Re-entry requires a re-judge under the baseline reviewer. |
+| D17 | Steering provenance is a **stored enum** (`SUPPLIED@datasetVersion` / `CUSTOM`), not string equality. |
+| D18 | Four negative-priming directives (`ar`, `cnr-Cyrl`, `tk-Latn`, `crh-Latn`) are **grandfathered** via a frozen allowlist; the invariant forbids *new* offenders. No rewrite, no re-measurement. |
+| D19 | Production prompt **aligns to the harness templates** (step G), gated on a 30-language sample re-measurement. **Release question:** G is blocked by quota; the alpha may ship under D16's caveat, and G becomes a post-alpha change. That decision must be recorded before release, not discovered during it. **Recorded 2026-11-18: quota still blocked → G ships post-alpha under the D16 caveat.** |
+
+## Contract — assumptions
+
+- **A1** Provenance must be stored: `LocalizePipeSettingsStore` coerces `""`→null and omits null on serialize; `AddLanguageDialog` copies text into the repo (copy-on-add), so string equality cannot distinguish supplied from edited.
+- **A2** Alpha ships all 231 languages; unsupported ones are grouped/filterable, not omitted.
+- **A3** Popup is read-only; "change" navigates to the global mode selector.
+- **A4** Tiers: `EXCELLENT ≥ 9.0`, `GOOD ≥ 7.5`, `ACCEPTABLE ≥ 6.0`; knockouts `script_fidelity < 9.0` or `placeholder_markup_integrity < 7.0` ⇒ `NOT_RECOMMENDED`. Derived by one function, never the judge's stored `tier`.
+
+## Authoritative data snapshot
+
+From `.pi/eval_dataset/routing_dataset.json`, `datasetVersion **dsv-9ac729aa9e6b612a**` (regenerate, do not edit by hand). **Measurement set unchanged on 2026-11-18:** 60 `steeredshipped` cells graded by a second judge exist on disk but are quarantined, and the 924 cell measurements are identical to the pre-refresh dataset. `datasetVersion` moved only because the cell schema gained `priority`, `directiveHash`, `directiveProvenance` and `provenance`.
+
+| Metric | Value |
+| :--- | :---: |
+| Cells measured under shipped config | 704 / 924 |
+| Cells not measured | **220** |
+| Coverage 12B / 9B / 27B / 35B | 196 / 216 / 146 / 146 |
+| Languages with both small models measured | **195** |
+| Languages with all four measured | 145 |
+| `SUPPORTED` / `UNSUPPORTED_LOCAL` / `INDETERMINATE` | 102 / 75 / 53 |
+| Best family small / heavy / none | 104 / 111 / 15 |
+| stored tier ≠ derived tier | 27 |
+| Discarded variant would have outranked selection | 48 |
+| Negative-priming allowlist | 4 tags, frozen |
+| Quarantined (non-comparable judge) | **60 cells**, `opencode-go/glm-5.3`, never selected |
+| Unstamped cells (`provenance`) | **10**, recorded not inferred |
+| Cells measured before a directive rewrite (A-12) | **27** across 9 tags |
+
+## Traceability (post-review; supersedes the earlier "nothing dropped" claim)
+
+First split pass lost nine items; they are restored in the rows marked **↺**.
+
+| Original item | Now lives in |
+| :--- | :--- |
+| P0-1 stamps, P0-2 deriveTier, P0-3 precedence, P0-5 false claims, P0-8 allowlist, P0-9 quota | **A** (implemented in exporter v2) |
+| P0-4 promptTemplateId / caveat | **A** (recording) + **D** (popup caveat) + **G** (alignment, retires caveat) |
+| P0-6 commit export | **A** (outstanding) |
+| P0-7 source-tag suppression | **D** |
+| Phase 0.5 authorization + `src/generated` placement | **B** |
+| Phase 1 model catalog | **B** |
+| Phase 2 routing table + F10 shape rules | **B** |
+| Phase 3 routingMode / InstalledModels / effectiveModel / guards / residency | **E** |
+| Phase 3 prompt alignment | **G** |
+| Phase 4 severity / indicator / popup / registry / dead apply path | **D**, with mode-specific states completed in **F** (E supplies the inputs) |
+| Phase 5 tags, aliases, unknown-tag fallback | **D** |
+| Phase 6 verification checklist | Per-step acceptance + the end-to-end list below (**↺ `hi` tie and authorization restored**) |
+| D8 / D9 / D10 (4B) | **C** |
+| D9 per-mode feasibility / D10 mode-infeasible block | **E** (E-7) — C only covers the single-model floor |
+| O1 grandfathered directives | **A** (allowlist) |
+| O2 prompt alignment | **G** |
+
+## End-to-end checklist (runs across steps)
+
+- [ ] Regeneration byte-identical; CI `git diff --exit-code` passes; generated headers carry `datasetVersion` + export hash.
+- [ ] No cell where `derivedTier` contradicts A4; the 27 mismatches are in the committed report.
+- [ ] Failable invariants: every RED has a cause; `red-floor` only when all four measured; `red-upgrade` never in Extended hybrid; `be` and `kr` render mode-appropriate text.
+- [ ] Sub-minimum machine: no auto model, both entry points guarded, callout shows the mode footprint.
+- [ ] 4B absent from both provider defaults; persisted manual 4B parses and renders `not measured`.
+- [ ] Configured source tag (e.g. `de`) shows no severity.
+- [ ] Tests: `LanguageRecommendationRegistryTest`, `TranslateGemmaSizingGuideTest`, `TranslationSettingsServiceTest`, new `LanguageRoutingTest`, mode-policy test over the small-hybrid RED set.
+- [ ] Two rows never conflict for one user choice (`he`/`iw`, `id`/`in`, `yi`/`ji`).
+- [ ] `ar`'s directive is byte-identical to the 65-word control snapshot (D14, asserted in step A).
+
+**RED-set definition (replaces the stale "20"):** small-hybrid RED = the language's **best measured small family** (ranked by derived tier, then score) has derived tier < ACCEPTABLE. **Computed by `verify_routing_contract.js`, not by hand** (`lang.small-hybrid RED set`): **121** languages, of which **47** ship a directive, composed of **75 red-floor + 38 with an unmeasured family + 8 capped by a heavier model**. A further **15** languages have no measured small family at all and are unmeasurable, never RED. Earlier revisions of this paragraph said "128 languages, 53 with a directive" and "red-floor is also 128"; both were wrong and are withdrawn (gate review 4 C2, confirmation review D2). Samples in steps F and G must state which subset they use.
+
+## Risks
+
+| Risk | Mitigation | Step |
+| :--- | :--- | :--- |
+| Codegen from inconsistent data | Acceptance criteria gate | A→B |
+| stored vs derived tier drift | Single `deriveTier`, 27-row signed diff | A |
+| Score shown ≠ run that measured the shipped directive | Mechanical precedence, 48-row audit | A |
+| RED misleads in Small hybrid / from absence | 7 states, `red-mode-capped`, `not measured` | D/E/F |
+| VRAM thrash / OOM with mixed models | Grouping or `keep_alive`; mode footprint | E |
+| Generated file unreviewable or stale | Export is the review artifact; CI regen check | B |
+| Users lose supplied directives after dataset changes | D17 stored provenance | D |
+| `ar` 8.23 variant remains in the audit trail | Exporter selects the steered 9.06 run; the 8.23 Arm-B run is retained as an audited variant and must never be re-selected | A |
+| Judge quota exhausted (220 cells) | `not measured` never degrades to a verdict | D/E/F |
+| A second judge silently mixing into the dataset | Exporter selects only the baseline reviewer; every excluded cell is listed in `.pi/eval_reports/quarantined_judge_cells.md`; re-entry requires re-judge | A/D |
+| `runtimeGb` unknown for 9B/35B | Treat storage as the only comparable footprint; measure residency at runtime | C/E |
+| Directive length beyond `AGENTS.md` #4 (`ar` 65, `lv` 56, `tk-Latn` 54, `crh-Latn` 52) | Allowlist grandfathers priming only; length decision still open | A |
+
+## Open decisions
+
+- **P1 — RE-OPENED, with a defined close path (2026-11-18).** The 15 tags at 0/4 (`de`, `fr`, `km`, `ky`, `mg`, `mn`, `mo`, `my`, `oc`, `rm`, `sd-Arab`, `sm`, `su`, `tk`, `tt`) **were** measured under the shipped configuration on 2026-11-18 (15:15–17:50), but by `opencode-go/glm-5.3` rather than the baseline reviewer, and those 60 cells are quarantined as non-comparable (D16). They therefore remain `not measured` in the authoritative export, and the earlier "closed by evidence" reading is withdrawn. **Close path:** re-judge the 60 stored translations in `.pi/eval_steeredshipped_translations/` under the baseline reviewer when quota returns (`judge_cached_cells.js` exists for exactly this), then regenerate — no re-translation needed. Until then options (a)/(b)/(c) stay moot: nothing lands either way.
+- **A-10 — RESOLVED (2026-11-18).** The 65-word ceiling in `AGENTS.md` #4 is **guidance, not a hard invariant**: it should not be exceeded, and a significant measured gain may justify an exception after review. Current live directives (`ar` 65, `lv` 56, `tk-Latn` 54, `crh-Latn` 52, `cnr-Cyrl` 47, `et` 46) need no grandfathering clause; the exporter keeps reporting `directiveWords` and no gate enforces a length limit.
+
+## Review history
+
+1. **Gate review 1** — `opencode-go/deepseek-v4.1-flash:max` — **reject**. Findings F1–F12 (Phase 0 falsely resolved; 16 tags mislabelled; D6 unsupported; 24 tier mismatches; severity states unreachable; prompt parity; nullability; residency; D8/D9/D11 conflicts; provenance; AGENTS #4; generated-code shape; sequencing). All folded in.
+2. **Gate review 2** — `opencode-go/deepseek-v4.1-flash:high` — **reject** on exporter precedence. F1 variants published as shipped; F2 `not measured` missing and `red-floor` reachable from absence; F3 missing export fields; F4 non-determinism; F5 contradictory numbers; F6 alias duplicates; F7 runner hazard; F8 template id; F9 uncommitted; F10 word budget. Fixes 1–6 applied and verified; remainder distributed across steps.
+4. **Gate review 4 — `fusion_validate` (5 models, advisory), 2026-11-18 — partial run, findings recovered from artifacts.** The run failed at the candidate stage (one child returned an empty compact result); two candidates completed and were mined directly. Findings: **C1 (critical)** the claim that `de`/35B was a *demonstrable false knockout* is refuted by the stored translations — an English chain-of-thought dump of ~1,148 chars, a dropped `$` literal and a dropped closing quote are real defects, so the token audit was too narrow and the claim is **withdrawn** (A-11, D16, exporter comment corrected; the cohort rule now rests on non-comparability alone). **C2 (high)** the index equated the 128-language small-hybrid RED set with red-floor, contradicting D4/F-6 and its own 75 `UNSUPPORTED_LOCAL` — corrected. **C3 (minor)** step F's "35 tags" is 38 — corrected. **C4 (minor)** three verifier checks were tautological because `evidence` and `selected` are written together; they are now anchored to the verdict files on disk, and selection precedence, the stats block and allowlist determinism are newly asserted. **C5 (minor)** `SOURCES.priority` was a dead sort key because candidates never carried it — the candidate now carries `priority` and the verifier requires the highest eligible priority to win. **C6 (minor)** `contentHash` covers only `tierRule`/`modelCatalog`/`languages`, so the stats block was unprotected; the scope is now documented and the stats block is fully recomputed from cells. **C7 (minor)** a missing allowlist silently froze the current offenders and the dataset was written before the guard ran; the guard now runs first and a missing allowlist is a hard failure. **C8 (minor)** A-12 overstated the breadcrumb: `previous_instruction` was recorded *after* the overwrite for 8 of the 9 tags, so the old text exists only in git — corrected, and `directiveHash`/`directiveProvenance`/`provenance` are now emitted per cell. **C9 (minor)** the null-reviewer exception was undisclosed while an acceptance criterion claimed an unknown reviewer could not become `measured` — A-7 now states it and the criterion names it.
+5. **Confirmation review — `fusion_validate` (5 models), 2026-11-18 — run failed at the evaluation stage (70,066-byte response exceeded a 65,536-byte contract), all three candidates and the evaluator synthesis recovered from artifacts.** It confirmed the substantive C1–C9 fixes (disk-anchored measurement checks, live priority, ordered allowlist guard, per-cell provenance, disclosed null-reviewer exception) and found six residuals, all fixed: **D1 (critical)** the withdrawn "demonstrable false knockout" claim still sat in the exporter comment while the index claimed it had been corrected — comment rewritten to the non-comparability rationale with the withdrawal recorded in place. **D2 (high)** the RED-set paragraph was wrong in both cardinality and composition (`be`, a SUPPORTED language with a RED small model, is in the set); the set is now **121 = 75 red-floor + 38 unmeasured-family + 8 capped-by-heavy**, with 47 shipping a directive and 15 unmeasurable languages outside it, and **computed by the verifier** rather than quoted from memory. **D3 (minor)** the stats check called itself complete while skipping `storedVsDerivedMismatch` and `cellsWithUnselectedVariants` — both now recomputed. **D4 (minor)** A-9 was still listed as outstanding after the dashboard rewire landed. **D5 (minor)** the `--regenerate` comparison read the committed allowlist and never compared it. **D6 (minor)** D2 still cited the superseded `datasetVersion`. Lesson recorded: a fix pass is itself a change set and needs the same review as the original, and the fusion stage has a 64 KB response ceiling, so future reviews are scoped narrower.
+3. **Split review 3** — `opencode-go/deepseek-v4.1-flash:high` — **incomplete**. Nine items lost in the split, seven traceability rows overstated, and two step-F criteria false against the export (`kr` capped on unmeasured heavy data; "zero red-floor in Extended" when 75 languages are all-four-measured-and-bad). Repaired here; findings are cited as **R1-Fn / R2-Fn / R3-Fn** so the two F-numberings cannot collide.

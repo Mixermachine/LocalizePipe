@@ -3,11 +3,13 @@ const path = require('path');
 
 const TARGETS_FILE = path.resolve(__dirname, '../eval_dataset/all_supported_targets.json');
 const INSTRUCTIONS_FILE = path.resolve(__dirname, '../eval_dataset/custom_steering_instructions.json');
+const ROUTING_FILE = path.resolve(__dirname, '../eval_dataset/routing_dataset.json');
 const DATA_FILE = path.resolve(__dirname, '../eval_reports/dashboard_data.json');
 const HTML_FILE = path.resolve(__dirname, '../eval_reports/dashboard.html');
 
 const allTargets = JSON.parse(fs.readFileSync(TARGETS_FILE, 'utf8'));
 const instructions = JSON.parse(fs.readFileSync(INSTRUCTIONS_FILE, 'utf8'));
+const routing = JSON.parse(fs.readFileSync(ROUTING_FILE, 'utf8'));
 
 const manualNames = {
   "aa": "Afar", "ab": "Abkhazian", "ae": "Avestan", "af": "Afrikaans", "ak": "Akan", "am": "Amharic", "an": "Aragonese",
@@ -96,36 +98,74 @@ const models = [
 
 const tierRank = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1 };
 
-const baseDir = path.resolve(__dirname, '../eval_verdicts');
-const steerDir = path.resolve(__dirname, '../eval_steered_verdicts');
-const remDir = path.resolve(__dirname, '../eval_remediated_verdicts');
+// ---------------------------------------------------------------- selection source (D7)
+// Which run counts as the shipped configuration is decided ONCE, by
+// export_routing_dataset.js, and published in routing_dataset.json. This dashboard used to
+// resolve it independently with precedence remediated > steered > base, i.e. it preferred a
+// discarded variant over the shipped run and could disagree with the plugin about the same
+// language. Now score, tier and knockout come from the export; verdict files are read only to
+// enrich the already-chosen cell with prose (summary notes, failed string ids).
+const RUN_DIRS = {
+  steeredshipped: '../eval_steeredshipped_verdicts',
+  steered: '../eval_steered_verdicts',
+  base: '../eval_verdicts',
+  remediated: '../eval_remediated_verdicts',
+  salvage: '../eval_salvage_verdicts',
+  elevation: '../eval_elevation_verdicts',
+  elevated: '../eval_elevated_verdicts',
+  absteer: '../eval_absteer_verdicts',
+};
+
+function enrichSelected(slug, tag, selected) {
+  const empty = { summary_notes: null, low_rating_explanation: null, failed_string_ids: [] };
+  const dir = selected && RUN_DIRS[selected.sourceRun];
+  if (!dir) return empty;
+  const file = path.resolve(__dirname, dir, slug, `${tag}.json`);
+  if (!fs.existsSync(file)) return empty;
+  try {
+    const v = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return {
+      summary_notes: v.summary_notes || null,
+      low_rating_explanation: v.low_rating_explanation || v.knockout_reason || null,
+      failed_string_ids: v.failed_string_ids || [],
+    };
+  } catch {
+    return empty;
+  }
+}
 
 const dataset = [];
 
 for (const t of allTargets) {
   const name = getLanguageDisplayName(t.tag);
+  const lang = routing.languages[t.tag] || null;
   const verdicts = {};
+  const evidence = {};
+  const judges = {};
+  const selectedRuns = {};
 
   for (const m of models) {
-    let v = null;
-    const rPath = path.join(remDir, m.slug, `${t.tag}.json`);
-    const sPath = path.join(steerDir, m.slug, `${t.tag}.json`);
-    const bPath = path.join(baseDir, m.slug, `${t.tag}.json`);
-    if (fs.existsSync(rPath)) {
-      try { v = JSON.parse(fs.readFileSync(rPath, 'utf8')); } catch {}
-    } else if (fs.existsSync(sPath)) {
-      try { v = JSON.parse(fs.readFileSync(sPath, 'utf8')); } catch {}
-    } else if (fs.existsSync(bPath)) {
-      try { v = JSON.parse(fs.readFileSync(bPath, 'utf8')); } catch {}
-    }
-    if (v) {
-      // Invariant: Zero script tolerance and strict knockout preservation
-      const scriptScore = v.scores ? (v.scores.script_fidelity ?? v.scores.script_orthography_compliance ?? 10) : 10;
-      if (v.knockout_triggered || scriptScore < 9.0) {
-        v.tier = 'NOT_RECOMMENDED';
-      }
-      verdicts[m.slug] = v;
-    }
+    const cell = lang && lang.cells ? lang.cells[m.slug] : null;
+    evidence[m.slug] = cell ? cell.evidence : 'not_measured';
+    const selected = cell ? cell.selected : null;
+    if (!selected) continue;
+    const extra = enrichSelected(m.slug, t.tag, selected);
+    verdicts[m.slug] = {
+      // authoritative fields, straight from the export
+      overall_score: selected.score,
+      tier: selected.derivedTier,
+      knockout_triggered: selected.knockout,
+      knockout_reason: selected.knockoutReason,
+      scores: selected.subScores || null,
+      // provenance
+      source_run: selected.sourceRun,
+      reviewer_model: selected.reviewerModel,
+      stamp: selected.stamp,
+      prompt_template_id: selected.promptTemplateId,
+      ...extra,
+    };
+    judges[m.slug] = selected.reviewerModel;
+    selectedRuns[m.slug] = selected.sourceRun;
   }
 
   function getBest(group) {
@@ -149,12 +189,28 @@ for (const t of allTargets) {
   let category = "cloud_only";
   let recommendedRoute = "Cloud API (Unviable on Local LLMs)";
 
+  // Absence of data is not a quality verdict (D4/A4): a language with no shipped-configuration
+  // run must render `not measured`, never "cloud only". 15 languages (de, fr, km, ...) are in
+  // this state today, so collapsing them into cloud_only would assert a finding we do not have.
+  const measuredFamilies = Object.keys(verdicts);
+
   if (t.tag === "en") {
     category = "source_language";
     recommendedRoute = "Source Language (Native Passthrough)";
+  } else if (measuredFamilies.length === 0) {
+    category = "not_measured";
+    recommendedRoute = "Not measured (no shipped-configuration run)";
   } else if (!overallBest || overallBest.tier === "NOT_RECOMMENDED") {
-    category = "cloud_only";
-    recommendedRoute = "Cloud API (Unviable on Local LLMs)";
+    // D11: "unviable locally" is only true when every family was measured and failed.
+    // Where heavy models were never measured, the honest state is RED-with-unknown-upside,
+    // not UNSUPPORTED_LOCAL -- conflating the two is the error D11 documents.
+    if ((lang && lang.support) === 'UNSUPPORTED_LOCAL') {
+      category = "cloud_only";
+      recommendedRoute = "Cloud API (Unviable on Local LLMs)";
+    } else {
+      category = "indeterminate";
+      recommendedRoute = "Red on measured models; unmeasured models remain";
+    }
   } else {
     // If small model is viable (ACCEPTABLE or higher)
     if (bestSmall && bestSmall.tier !== "NOT_RECOMMENDED") {
@@ -209,13 +265,18 @@ for (const t of allTargets) {
     notes: notes,
     diagnostics: diagnostics,
     failed_ids: failed_ids,
+    evidence: evidence,
+    judge: judges,
+    selected_run: selectedRuns,
+    dataset_version: routing.datasetVersion,
+    support: lang ? lang.support : 'INDETERMINATE',
     best_small_score: bestSmall ? bestSmall.score : null,
     best_small_model: bestSmall ? bestSmall.slug : null,
     best_heavy_score: bestHeavy ? bestHeavy.score : null,
     best_heavy_model: bestHeavy ? bestHeavy.slug : null,
     overall_best_score: overallBest ? overallBest.score : 0,
     overall_best_model: overallBest ? overallBest.slug : null,
-    overall_best_tier: t.tag === "en" ? "EXCELLENT" : (overallBest ? overallBest.tier : "NOT_RECOMMENDED"),
+    overall_best_tier: t.tag === "en" ? "EXCELLENT" : (overallBest ? overallBest.tier : (measuredFamilies.length ? "NOT_RECOMMENDED" : "NOT_MEASURED")),
     recommended_route: recommendedRoute,
     category: category,
     diminishing_returns_reason: instructions[t.tag] ? (instructions[t.tag].diminishing_returns_reason || null) : null
@@ -228,6 +289,8 @@ const smallViable = dataset.filter(d => d.category === 'small_viable');
 const heavyRequired = dataset.filter(d => d.category === 'heavy_required');
 const cloudOnly = dataset.filter(d => d.category === 'cloud_only');
 const sourceLang = dataset.filter(d => d.category === 'source_language');
+const notMeasured = dataset.filter(d => d.category === 'not_measured');
+const indeterminate = dataset.filter(d => d.category === 'indeterminate');
 const steered = dataset.filter(d => d.has_steering);
 
 const total = dataset.length;
@@ -393,6 +456,8 @@ const html = `<!DOCTYPE html>
           <button onclick="setFilter('heavy_required')" id="tab-heavy_required" class="px-3 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">Heavy Required (${heavyRequired.length})</button>
           <button onclick="setFilter('steered')" id="tab-steered" class="px-3 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">Steered (${steered.length})</button>
           <button onclick="setFilter('cloud_only')" id="tab-cloud_only" class="px-3 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">Cloud Only (${cloudOnly.length})</button>
+          <button onclick="setFilter('not_measured')" id="tab-not_measured" class="px-3 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">Not Measured (${notMeasured.length})</button>
+          <button onclick="setFilter('indeterminate')" id="tab-indeterminate" class="px-3 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">Red / Unmeasured Upside (${indeterminate.length})</button>
         </div>
 
         <!-- Search Bar -->
@@ -531,6 +596,8 @@ const html = `<!DOCTYPE html>
       if (cat === 'source_language') return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">🌐 Source Language</span>';
       if (cat === 'small_viable') return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">⚡ Small Model Viable</span>';
       if (cat === 'heavy_required') return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">🏋 Heavy Required</span>';
+      if (cat === 'not_measured') return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/15 text-slate-300 border border-slate-500/40">❔ Not Measured</span>';
+      if (cat === 'indeterminate') return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500/15 text-orange-300 border border-orange-500/30">⚠ Red / Unmeasured Upside</span>';
       return '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-gray-500/15 text-gray-400 border border-gray-500/30">☁ Cloud API Only</span>';
     }
 
@@ -550,6 +617,8 @@ const html = `<!DOCTYPE html>
         if (activeFilter === 'small_viable' && item.category !== 'small_viable') return false;
         if (activeFilter === 'heavy_required' && item.category !== 'heavy_required') return false;
         if (activeFilter === 'cloud_only' && item.category !== 'cloud_only') return false;
+        if (activeFilter === 'not_measured' && item.category !== 'not_measured') return false;
+        if (activeFilter === 'indeterminate' && item.category !== 'indeterminate') return false;
         if (activeFilter === 'steered' && !item.has_steering) return false;
 
         if (q) {
