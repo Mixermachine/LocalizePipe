@@ -98,6 +98,7 @@ data class GeneratedCell(
     val reviewerModel: String?,
     val sourceRun: String?,
     val knockout: Boolean,
+    val knockoutReason: String?,
     val directiveProvenance: String?,
     val provenance: String?,
 )
@@ -213,6 +214,7 @@ ${familyLines}
           reviewerModel: s ? s.reviewerModel : null,
           sourceRun: s ? s.sourceRun : null,
           knockout: Boolean(s && s.knockout),
+          knockoutReason: s ? s.knockoutReason : null,
           directiveProvenance: s ? s.directiveProvenance : null,
           provenance: s ? s.provenance : null,
         };
@@ -245,6 +247,7 @@ ${familyLines}
                     reviewerModel = ${kString(c.reviewerModel)},
                     sourceRun = ${kString(c.sourceRun)},
                     knockout = ${c.knockout},
+                    knockoutReason = ${kString(c.knockoutReason)},
                     directiveProvenance = ${kString(c.directiveProvenance)},
                     provenance = ${kString(c.provenance)},
                 ),`).join('')}

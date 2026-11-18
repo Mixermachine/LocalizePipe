@@ -24,6 +24,7 @@ data class GeneratedCell(
     val reviewerModel: String?,
     val sourceRun: String?,
     val knockout: Boolean,
+    val knockoutReason: String?,
     val directiveProvenance: String?,
     val provenance: String?,
 )

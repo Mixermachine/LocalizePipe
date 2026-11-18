@@ -1,10 +1,38 @@
 package de.aarondietz.localizepipe.model
 
+import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
+import de.aarondietz.localizepipe.generated.SteeringGenerated
+
 enum class RecommendationSeverity {
     INFO,
     RECOMMENDATION,
     WARNING,
 }
+
+/**
+ * Where an instruction text came from (D17). Stored as an enum-backed value, never inferred from
+ * string equality: the settings store drops empty strings and the dialog copies text into the
+ * project, so "same text as the dataset" proves nothing.
+ */
+enum class InstructionProvenance {
+    /** Shipped verbatim from the measured dataset, at the recorded version. */
+    SUPPLIED,
+
+    /** Edited, pasted or otherwise no longer the measured text. */
+    CUSTOM,
+}
+
+/**
+ * A directive we actually measured for a language.
+ *
+ * [provenance] is a stored label of the form `SUPPLIED@<datasetVersion>` so a dataset bump does
+ * not silently relabel an older measurement as current.
+ */
+data class SuppliedDirective(
+    val localeTag: String,
+    val text: String,
+    val provenance: String,
+)
 
 data class LanguageRecommendation(
     val localeTag: String,
@@ -12,6 +40,8 @@ data class LanguageRecommendation(
     val recommendedInstructions: String? = null,
     val infoMessage: String,
     val severity: RecommendationSeverity = RecommendationSeverity.RECOMMENDATION,
+    /** Non-null when [recommendedInstructions] came from the measured dataset (D6/D17). */
+    val instructionProvenance: String? = null,
 )
 
 object LanguageRecommendationRegistry {
@@ -122,6 +152,65 @@ object LanguageRecommendationRegistry {
 
     fun knownTags(): Set<String> {
         return recommendations.values.map { it.localeTag }.toSet()
+    }
+
+    /**
+     * D-6: the measured directive for a language, whether or not it also has an advisory.
+     *
+     * 119 tags ship a directive; the other 112 have none and must stay distinguishable from
+     * "not looked at yet", which is why this returns null rather than an empty string.
+     */
+    fun suppliedDirective(localeTag: String?): SuppliedDirective? {
+        val canonical = LanguageTagResolver.displayTag(localeTag)
+            ?: LanguageTagResolver.canonicalTag(localeTag)
+            ?: return null
+        val text = SteeringGenerated.directive(canonical) ?: return null
+        return SuppliedDirective(
+            localeTag = canonical,
+            text = text,
+            provenance = "SUPPLIED@${LanguageRoutingGenerated.DATASET_VERSION}",
+        )
+    }
+
+    /** Number of tags that ship a measured directive; 0 means the table was not generated. */
+    fun suppliedDirectiveCount(): Int = SteeringGenerated.count
+
+    /**
+     * D-6/D-17: classify the text currently stored for a language.
+     *
+     * A stored copy that matches the measured text is still `SUPPLIED@<version>` only when the
+     * stored provenance says so; an edit flips it to `CUSTOM`.
+     */
+    fun provenanceFor(localeTag: String?, storedText: String?, storedProvenance: String?): InstructionProvenance {
+        if (storedText.isNullOrBlank()) return InstructionProvenance.CUSTOM
+        val supplied = suppliedDirective(localeTag) ?: return InstructionProvenance.CUSTOM
+        if (storedProvenance.isNullOrBlank()) {
+            // Pre-existing projects have text but no label: treat identical text as supplied so a
+            // user is not told their measurement was discarded, but never silently upgrade text
+            // that differs.
+            return if (storedText.trim() == supplied.text.trim()) InstructionProvenance.SUPPLIED else InstructionProvenance.CUSTOM
+        }
+        return if (storedProvenance.startsWith("SUPPLIED") && storedText.trim() == supplied.text.trim()) {
+            InstructionProvenance.SUPPLIED
+        } else {
+            InstructionProvenance.CUSTOM
+        }
+    }
+
+    /**
+     * A recommendation for a language that has a measured directive but no advisory text, so the
+     * "apply" path is reachable for all 119 supplied entries (D-7).
+     */
+    fun directiveRecommendation(localeTag: String?): LanguageRecommendation? {
+        val supplied = suppliedDirective(localeTag) ?: return null
+        return LanguageRecommendation(
+            localeTag = supplied.localeTag,
+            recommendedOverrideTag = null,
+            recommendedInstructions = supplied.text,
+            infoMessage = "A measured steering directive exists for this language (${supplied.provenance}).",
+            severity = RecommendationSeverity.INFO,
+            instructionProvenance = supplied.provenance,
+        )
     }
 
     private fun normalizeTag(tag: String): String {

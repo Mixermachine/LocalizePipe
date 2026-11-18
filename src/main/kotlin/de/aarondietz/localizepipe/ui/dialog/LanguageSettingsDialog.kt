@@ -12,6 +12,7 @@ import com.intellij.ui.SearchTextField
 import com.intellij.ui.components.*
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.JBUI
+import de.aarondietz.localizepipe.model.LanguageEvidenceReport
 import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
 import de.aarondietz.localizepipe.model.localeDisplayLabel
 import de.aarondietz.localizepipe.scan.LanguageSettings
@@ -105,6 +106,7 @@ internal fun buildSaveDataPerRoot(
                     translationLocaleTag = row.translationLocaleTag,
                     disabled = row.disabled,
                     instructions = row.instructions,
+                    instructionsProvenance = row.instructionsProvenance,
                 )
             }
         }
@@ -120,6 +122,8 @@ internal data class LanguageSettingsRow(
     var disabled: Boolean = false,
     var translationLocaleTag: String? = null,
     var instructions: String? = null,
+    /** D-17: `SUPPLIED@<datasetVersion>` or `CUSTOM`; null for text stored before labels existed. */
+    var instructionsProvenance: String? = null,
     val presentInRoots: Set<String> = emptySet(),
 )
 
@@ -144,6 +148,8 @@ internal class LanguageSettingsDialog(
 
     private var selectedIndex = -1
     private var isUpdatingUi = false
+    /** Provenance recorded when the Apply link fills the instructions box (D-17). */
+    private var appliedInstructionProvenance: String? = null
     private var pendingLocaleTagToSelect: String? = null
 
     init {
@@ -306,13 +312,22 @@ internal class LanguageSettingsDialog(
         detailPanel.add(recommendationPanel, gbc)
 
         recommendationPanel.setOnApplyRecommendation { rec ->
+            // D-7: the instructions assignment used to be nested inside the override-tag branch,
+            // so an instruction-only language (all 119 supplied directives have no override tag)
+            // could never be applied from this dialog.
             if (rec.recommendedOverrideTag != null && overrideTagField.isEnabled) {
                 overrideTagField.text = rec.recommendedOverrideTag
-                if (rec.recommendedInstructions != null && instructionsArea.text.isBlank()) {
-                    instructionsArea.text = rec.recommendedInstructions
-                }
-                refreshRecommendation(rec.localeTag, rec.recommendedOverrideTag)
             }
+            if (!rec.recommendedInstructions.isNullOrBlank() && instructionsArea.text.isBlank()) {
+                instructionsArea.text = rec.recommendedInstructions
+                // D-17: record where the text came from at the moment it is applied.
+                appliedInstructionProvenance =
+                    rec.instructionProvenance ?: "SUPPLIED@${de.aarondietz.localizepipe.generated.LanguageRoutingGenerated.DATASET_VERSION}"
+            }
+            refreshRecommendation(
+                rec.localeTag,
+                rec.recommendedOverrideTag ?: overrideTagField.text.takeIf { it.isNotBlank() },
+            )
         }
 
         gbc.gridy++
@@ -418,7 +433,18 @@ internal class LanguageSettingsDialog(
         val row = rows[selectedIndex]
         val overrideText = overrideTagField.text.trim().ifEmpty { null }
         row.translationLocaleTag = overrideText
-        row.instructions = instructionsArea.text.trim().ifEmpty { null }
+        val editedInstructions = instructionsArea.text.trim().ifEmpty { null }
+        if (editedInstructions != row.instructions) {
+            row.instructions = editedInstructions
+            // The stored text no longer matches what was applied, so the label follows the edit.
+            row.instructionsProvenance = if (editedInstructions == null) {
+                null
+            } else {
+                val applied = appliedInstructionProvenance
+                val supplied = LanguageRecommendationRegistry.suppliedDirective(row.localeTag)
+                if (applied != null && supplied != null && editedInstructions == supplied.text) applied else "CUSTOM"
+            }
+        }
         refreshRecommendation(row.localeTag, overrideText)
         tableModel.fireTableCellUpdated(selectedIndex, 2)
         tableModel.fireTableCellUpdated(selectedIndex, 3)
@@ -464,8 +490,14 @@ internal class LanguageSettingsDialog(
     }
 
     private fun refreshRecommendation(localeTag: String?, currentOverride: String?) {
+        // D-7: fall back to the measured directive when there is no advisory, so the Apply link
+        // is reachable for every one of the 119 supplied languages, not just the ~13 advised ones.
         val rec = LanguageRecommendationRegistry.findRecommendation(localeTag)
+            ?: LanguageRecommendationRegistry.directiveRecommendation(localeTag)
         recommendationPanel.setRecommendation(rec, currentOverride)
+        // D-5: the evidence panel rides along as a tooltip so a flagged language can be inspected
+        // without opening a dialog that could change anything.
+        recommendationPanel.toolTipText = LanguageEvidenceReport.html(localeTag)
         if (::detailPanel.isInitialized) {
             detailPanel.revalidate()
             detailPanel.repaint()

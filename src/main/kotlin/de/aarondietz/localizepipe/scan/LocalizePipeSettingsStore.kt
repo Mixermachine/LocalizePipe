@@ -28,11 +28,13 @@ object LocalizePipeSettingsStore {
             val translationLocaleTag = runCatching { langObj["translationLocaleTag"]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() } }.getOrNull()
             val disabled = runCatching { langObj["disabled"]?.jsonPrimitive?.booleanOrNull }.getOrNull() ?: false
             val instructions = runCatching { langObj["instructions"]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() } }.getOrNull()
+            val instructionsProvenance = runCatching { langObj["instructionsProvenance"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotEmpty() } }.getOrNull()
 
             languagesMap[localeTag] = LanguageSettings(
                 translationLocaleTag = translationLocaleTag,
                 disabled = disabled,
                 instructions = instructions,
+                instructionsProvenance = instructionsProvenance,
             )
         }
 
@@ -54,6 +56,9 @@ object LocalizePipeSettingsStore {
                             }
                             if (langSettings.instructions != null) {
                                 put("instructions", JsonPrimitive(langSettings.instructions))
+                                if (langSettings.instructionsProvenance != null) {
+                                    put("instructionsProvenance", JsonPrimitive(langSettings.instructionsProvenance))
+                                }
                             }
                         })
                     }
@@ -81,4 +86,10 @@ data class LanguageSettings(
     val translationLocaleTag: String? = null,
     val disabled: Boolean = false,
     val instructions: String? = null,
+    /**
+     * Stored provenance of [instructions] (D17): `SUPPLIED@<datasetVersion>` when the text came
+     * from the measured dataset, `CUSTOM` once it was edited. Stored rather than inferred —
+     * the store drops empty strings and the dialog copies text, so equality proves nothing.
+     */
+    val instructionsProvenance: String? = null,
 )

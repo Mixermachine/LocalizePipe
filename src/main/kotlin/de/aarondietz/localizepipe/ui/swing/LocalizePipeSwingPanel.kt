@@ -17,6 +17,7 @@ import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.table.JBTable
 import de.aarondietz.localizepipe.model.*
+import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.settings.LocalizePipeSettingsConfigurable
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.ui.dialog.KeyTranslationsDialog
@@ -280,9 +281,18 @@ class LocalizePipeSwingPanel(
                 insets = Insets(1, 0, 1, 0)
             }
 
+            // D-4: one severity computation per visible language per refresh, memoized in the
+            // evaluator; the row loop below only looks values up.
+            val severityByTag = SeverityEvaluator.severityIndex(
+                selectedModelId = project.service<TranslationSettingsService>().activeModel(),
+                localeTags = selectedGroup.rows.map { it.localeTag },
+                sourceLocaleTag = sourceLocaleTag,
+            )
             val sortedLocaleRows = selectedGroup.rows.sortedBy { it.localeTag }
             for (row in sortedLocaleRows) {
-                val localeLabel = localeDisplayLabel(row.localeTag)
+                val severity = severityByTag[LanguageTagResolver.displayTag(row.localeTag) ?: row.localeTag]
+                val localeLabel = localeDisplayLabel(row.localeTag) +
+                    (severity?.let { LanguageSeverityIndicator.suffix(it, row.localeTag) } ?: "")
                 val proposed = row.proposedText
                 val message = row.message
 

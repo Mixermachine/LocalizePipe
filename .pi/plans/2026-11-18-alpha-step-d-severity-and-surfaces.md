@@ -7,7 +7,7 @@ type: feature
 
 # Step D — Severity, indicator, popup (single-model)
 
-**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: not started** · **Touches `src/`: UI + registry** · **Quota: none**
+**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: implemented (single-model) — mode-specific states land in F** · **Touches `src/`: UI + registry** · **Quota: none**
 
 ## Objective
 
@@ -48,6 +48,27 @@ Steps B and C (tables + representable model choice).
 - [ ] Applying a recommendation works for an instruction-only language (all 119).
 - [ ] Provenance survives an edit (`CUSTOM`) and a dataset bump (`SUPPLIED@<old version>` stays labelled and updatable).
 - [ ] Rendering budget: a 50-language project renders its rows without per-row map construction (measured with a simple counter or benchmark, not a spot-check).
+
+## Implementation record
+
+- **`model/Severity.kt`** — `SeverityState` (7 states), `SeverityCause`, `Severity`, `SeverityEvaluator`. Severity is keyed on the model the user has selected today; `familyForModelId` resolves Ollama tags, HF repo ids and aliases, and returns null for anything outside the catalog so an unknown model is never given a quality statement. `severityIndex` is the memoized map the row renderer looks up (D-4), with a per-`(family, tag)` cache.
+  - **`RED_UPGRADE` is declared and never produced**: it needs proof that a better family is installed, which is E-2's job. **`RED_FLOOR`/`RED_MODE_CAPPED` are declared and never produced**, as the plan requires — F enforces the all-four-measured rule.
+  - A family counts as "better" only when measured, at least ACCEPTABLE, and better **on tier first, score second**. Comparing scores alone called a knocked-out `ar`/9B (8.53) better than a clean 9.01, which is the score-worship the knockout rule exists to stop; that was found by a failing test and fixed in the evaluator, not the test.
+  - Every WARN carries cause (score | knockout), the derived tier, the score and a reason; the reason prefers the exporter's own wording, so `be` reads "Script fidelity failed (8.8 < 9.0)…" rather than a bare number.
+- **`model/LanguageTagResolver.kt`** — legacy pairs (`iw`/`he`, `in`/`id`, `ji`/`yi`), script qualifiers (`zh-Hans`→`zh-CN`, `zh-Hant`→`zh-TW`, `sr-ME`→`cnr-Latn`), underscore spellings, regional fallback (`de-AT`→`de`) and a null answer for unknown tags. `displayTag` collapses alias pairs so one selection never yields two contradictory rows.
+- **`model/LanguageEvidenceReport.kt`** — the read-only evidence panel (D-5): four families with score, **derived** tier, footprint, `evaluated`, `promptTemplateId`, knockout reason and stamp, plus the supplied directive with its provenance and the D16 harness caveat.
+- **`model/LanguageSeverityIndicator.kt`** — compact row suffix, deliberately silent for `NONE` and for languages with no measurement at all, so the 75 `UNSUPPORTED_LOCAL` and 15 unmeasurable languages are not painted red (review F2).
+- **D-2** — the configured source tag is never graded, via `LanguageTagResolver.sameLanguage(localeTag, sourceLocaleTag)`; the export's hardcoded `en` is irrelevant.
+- **D-6/D-17** — `LanguageRecommendationRegistry.suppliedDirective` reads `SteeringGenerated` (119 tags, `SUPPLIED@<datasetVersion>`); `LanguageSettings` gains a stored `instructionsProvenance`, serialized with the settings, and `provenanceFor` distinguishes SUPPLIED from CUSTOM. A stored label for an older dataset version stays SUPPLIED and keeps its own version — a bump must not downgrade a real measurement, and it must not silently relabel one either.
+- **D-7** — the apply path no longer nests the instructions assignment inside the override-tag branch, and `refreshRecommendation` falls back to `directiveRecommendation`, so all 119 instruction-only languages are reachable. Editing the text flips the stored provenance to `CUSTOM`.
+- **D-8** — routing severity is additive: the advisory panel keeps its own INFO/RECOMMENDATION/WARNING rendering, and the routing verdict is attached as the row suffix and tooltip. Where they disagree the routing severity is the factual one; the advisory text remains as supporting detail.
+- **Tests** — `SeverityTest` (10 cases: `be` reason, `ar` clean at 9.06, `am` model-relative, source-tag suppression, deprecated/unknown/no model, hint without an install claim, no RED states in D, every WARN has cause+reason), `LanguageTagResolverTest` (6), `LanguageEvidenceReportTest` (11, covering popup content, provenance transitions, indicator quietness). Full suite: 168 tests, green.
+
+## Known gaps carried into E/F
+
+- `RED_UPGRADE` cannot fire until E tracks installed families; any language whose upgrade path is unverified stays `WARN`/`NOT_MEASURED` rather than claiming an upgrade.
+- The plan's acceptance line "`am` renders `warn` when 9B is selected (5.09, ACCEPTABLE)" is **wrong about the tier**: 5.09 is below 6.0, so `am`/9B derives `NOT_RECOMMENDED` and correctly renders `WARN` with cause `SCORE`. The state is right; the parenthetical was not.
+- Blocked translation still returns before any progress callback (see step C), so the tool window's counter is inaccurate even though the row messages are correct.
 
 ## Rollback
 
