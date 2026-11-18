@@ -6,6 +6,7 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
+import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
@@ -41,8 +42,20 @@ class LocalAiTranslationService(
         checkCanceled(shouldCancel)
         val sourceLangCode = TranslateGemmaLanguageMapper.toGemmaCode(sourceLocaleTagProvider()) ?: "eng_Latn"
         val mutableRows = rows.toMutableList()
+
+        // D10: infeasible/absent model blocks translation instead of silently substituting one.
+        val activeModel = settings.activeModel()
+        if (activeModel.isNullOrBlank()) {
+            val message = "No model selected. Open Settings › LocalizePipe and pick a model; " +
+                "${TranslateGemmaSizingGuide.MINIMUM_RECOMMENDED_RAM_GB} GB+ RAM gets an automatic recommendation."
+            LOG.warn("Translate request blocked: no active model configured")
+            return rows.map { row ->
+                row.copy(status = RowStatus.ERROR, message = message)
+            }
+        }
+
         LOG.info(
-            "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=${settings.activeModel()}, source=$sourceLangCode)",
+            "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=$activeModel, source=$sourceLangCode)",
         )
 
         for ((index, row) in rows.withIndex()) {
@@ -229,7 +242,10 @@ class LocalAiTranslationService(
         languageInstructions: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): ProviderResult {
+        // The entry point already blocks a null model; this is the second guard so a future
+        // caller cannot get here and send a request to an unnamed model (no !!/fallback string).
         val model = settings.ollamaModel()
+            ?: return ProviderResult.Failure("No local model selected. Pick one in Settings › LocalizePipe.")
         val baseUrl = settings.ollamaBaseUrl().trimEnd('/')
         val baseTimeout = settings.requestTimeoutSeconds()
         val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())

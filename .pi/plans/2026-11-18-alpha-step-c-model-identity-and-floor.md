@@ -7,7 +7,7 @@ type: feature
 
 # Step C — Model identity, 4B deprecation, honest floor
 
-**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: not started** · **Touches `src/`: settings** · **Quota: none**
+**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: implemented** · **Touches `src/`: settings + translation entry point** · **Quota: none**
 
 ## Objective
 
@@ -46,6 +46,16 @@ Step B for the catalog (display names, footprints). Not on routing.
 - [ ] A machine reporting 8 GB gets no auto-selected model and a callout naming the minimum; a manual 4B selection survives and is labelled `evaluated = false` (binding) and `not measured` (language state).
 - [ ] No `!!`/crash paths introduced by the nullable recommendation (grep the six call sites).
 - [ ] Existing tests updated, not deleted.
+
+## Implementation record
+
+- **`recommendedSize`** now returns `TranslateGemmaSize?`: `null` for unknown RAM and for anything below 16 GB, 12B at 16 GB, 27B at 32 GB. Unknown RAM is treated as *unknown*, not as sufficient — that conflation is what used to hand an under-powered machine a deprecated model.
+- **`recommendedModelId(provider, size?)`** and **`guidanceHtml(..., recommendedSize?)`** are nullable end to end. Below the floor the guidance names the 16 GB minimum, `index-translate:9b` (~6.4 GB storage) and 12B's ~8.1 GB storage / ~8.7 GB runtime, and the size table lists only the recommendable sizes (4B is no longer advertised).
+- **4B removed from every default**: the Ollama combo, the HF combo, `huggingFaceModel` state default, its getter fallback, `activeEndpoint()`'s fallback, and both save paths. `SIZE_4B`, its regex and `LEGACY_OLLAMA_DEFAULT_MODEL` are retained so a persisted manual choice still parses; a manual 4B is never silently replaced, while an auto-derived legacy sentinel migrates to the machine recommendation.
+- **"No model selected" is representable**: `TranslationSettingsService.ollamaModel` and `activeModel()` return `String?`, `SettingsSnapshot.ollamaModel` is nullable, and the settings combo shows empty rather than inventing a value.
+- **Translation blocks instead of guessing** (D10): `LocalAiTranslationService.translateRows` returns every row as `ERROR` with an actionable message when no model is configured, and `requestOllama` has a second guard returning a `ProviderResult.Failure` rather than sending an unnamed model. No `!!` was introduced anywhere.
+- **Tests updated, not deleted**: `TranslateGemmaSizingGuideTest` now asserts `null` below the floor and for unknown RAM, plus the new floor guidance and the legacy-4B parse; `TranslationSettingsServiceTest` covers the manual-4B preservation and the auto-derived migration, and its HF expectations moved to 12B. Full `gradlew test` suite passes.
+- **One conflict found and fixed while implementing**: `activeEndpoint()` carried its own `?: "google/translategemma-4b-it"` fallback that the plan's file list did not mention. Removing only the documented call sites would have left 4B reachable through the endpoint.
 
 ## Rollback
 

@@ -1,6 +1,8 @@
 package de.aarondietz.localizepipe.settings
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -23,10 +25,51 @@ class TranslateGemmaSizingGuideTest {
 
     @Test
     fun recommendsLargestSizeThatFitsDetectedRam() {
-        assertEquals(TranslateGemmaSize.SIZE_4B, TranslateGemmaSizingGuide.recommendedSize(8))
+        // D9: no recommendation below the 16 GB floor. 4B was never evaluated in the shipped
+        // configuration, so a small machine gets "pick one yourself", not a deprecated model.
+        assertNull(TranslateGemmaSizingGuide.recommendedSize(8))
         assertEquals(TranslateGemmaSize.SIZE_12B, TranslateGemmaSizingGuide.recommendedSize(16))
         assertEquals(TranslateGemmaSize.SIZE_27B, TranslateGemmaSizingGuide.recommendedSize(32))
-        assertEquals(TranslateGemmaSize.SIZE_4B, TranslateGemmaSizingGuide.recommendedSize(null))
+        // Unknown RAM is not sufficient RAM.
+        assertNull(TranslateGemmaSizingGuide.recommendedSize(null))
+    }
+
+    @Test
+    fun belowTheFloorTheGuidanceNamesTheMinimumAndAnEvaluatedAlternative() {
+        val html = TranslateGemmaSizingGuide.guidanceHtml(
+            providerType = TranslationProviderType.OLLAMA,
+            totalSystemRamGb = 8,
+            recommendedSize = TranslateGemmaSizingGuide.recommendedSize(8),
+            availableStorageGb = 40,
+            selectedModelId = null,
+        )
+        assertTrue(html.contains("No model is selected automatically"))
+        assertTrue(html.contains("16 GB"))
+        assertTrue(html.contains(TranslateGemmaSizingGuide.SMALL_ALTERNATIVE_MODEL_ID))
+        // The deprecated 4B must not be advertised as an option any more.
+        assertFalse(html.contains("4B: model storage"))
+    }
+
+    @Test
+    fun legacyFourBStillParsesButIsNotRecommended() {
+        assertEquals(
+            TranslateGemmaSize.SIZE_4B,
+            TranslateGemmaSizingGuide.sizeForModelId("translategemma:4b"),
+        )
+        assertFalse(TranslateGemmaSizingGuide.recommendedSizes.contains(TranslateGemmaSize.SIZE_4B))
+        assertNull(
+            TranslateGemmaSizingGuide.recommendedModelId(
+                TranslationProviderType.OLLAMA,
+                TranslateGemmaSizingGuide.recommendedSize(8),
+            ),
+        )
+        assertEquals(
+            "translategemma:12b",
+            TranslateGemmaSizingGuide.recommendedModelId(
+                TranslationProviderType.OLLAMA,
+                TranslateGemmaSizingGuide.recommendedSize(16),
+            ),
+        )
     }
 
     @Test
@@ -43,9 +86,10 @@ class TranslateGemmaSizingGuideTest {
         assertTrue(html.contains("Detected free storage: 40 GB free"))
         assertTrue(html.contains("Recommended now: translategemma:12b"))
         assertTrue(html.contains("runtime memory"))
-        assertTrue(html.contains("4B"))
         assertTrue(html.contains("12B"))
         assertTrue(html.contains("27B"))
+        // D8: the deprecated 4B is no longer advertised in the guidance table.
+        assertFalse(html.contains("4B: model storage"))
     }
 
     @Test

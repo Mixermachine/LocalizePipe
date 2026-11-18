@@ -25,7 +25,7 @@ class TranslationSettingsService :
     companion object {
         private const val LEGACY_OLLAMA_DEFAULT_MODEL = "translategemma:4b"
 
-        fun defaultOllamaModelForMachine(): String {
+        fun defaultOllamaModelForMachine(): String? {
             val totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
             val recommendedSize = TranslateGemmaSizingGuide.recommendedSize(totalRamGb)
             return TranslateGemmaSizingGuide.recommendedModelId(TranslationProviderType.OLLAMA, recommendedSize)
@@ -44,7 +44,7 @@ class TranslationSettingsService :
 
         // Hugging Face defaults
         var huggingFaceBaseUrl by string("https://api-inference.huggingface.co")
-        var huggingFaceModel by string("google/translategemma-4b-it")
+        var huggingFaceModel by string()
         var huggingFaceApiToken by string("")
 
         // Shared generation defaults
@@ -72,16 +72,20 @@ class TranslationSettingsService :
             state.ollamaBaseUrl = value
         }
 
-    var ollamaModel: String
+    /**
+     * D10: "no model selected" is a real, representable state. It is null rather than an empty
+     * string or a deprecated fallback, so a caller cannot accidentally send a request to a model
+     * this plugin never evaluated.
+     */
+    var ollamaModel: String?
         get() {
             val storedModel = state.ollamaModel?.trim().orEmpty()
-            if (storedModel.isBlank()) {
+            // Auto-derived users follow the machine recommendation; a manual choice is never
+            // overwritten, including a manually chosen legacy 4B.
+            if (!state.ollamaModelManuallySelected && (storedModel.isBlank() || storedModel == LEGACY_OLLAMA_DEFAULT_MODEL)) {
                 return defaultOllamaModelForMachine()
             }
-            if (!state.ollamaModelManuallySelected && storedModel == LEGACY_OLLAMA_DEFAULT_MODEL) {
-                return defaultOllamaModelForMachine()
-            }
-            return storedModel
+            return storedModel.ifBlank { null }
         }
         set(value) {
             state.ollamaModel = value
@@ -101,7 +105,7 @@ class TranslationSettingsService :
         }
 
     var huggingFaceModel: String
-        get() = state.huggingFaceModel ?: "google/translategemma-4b-it"
+        get() = state.huggingFaceModel ?: "google/translategemma-12b-it"
         set(value) {
             state.huggingFaceModel = value
         }
@@ -136,10 +140,10 @@ class TranslationSettingsService :
             state.removeAddedTrailingPeriod = value
         }
 
-    fun activeModel(): String {
+    fun activeModel(): String? {
         return when (providerType) {
             TranslationProviderType.OLLAMA -> ollamaModel
-            TranslationProviderType.HUGGING_FACE -> state.huggingFaceModel ?: "google/translategemma-4b-it"
+            TranslationProviderType.HUGGING_FACE -> huggingFaceModel
         }
     }
 
@@ -148,7 +152,8 @@ class TranslationSettingsService :
             TranslationProviderType.OLLAMA -> "${state.ollamaBaseUrl ?: "http://127.0.0.1:11434"}/api/generate"
             TranslationProviderType.HUGGING_FACE -> {
                 val baseUrl = state.huggingFaceBaseUrl ?: "https://api-inference.huggingface.co"
-                val model = state.huggingFaceModel ?: "google/translategemma-4b-it"
+                // D8: never fall back to the deprecated 4B repository.
+                val model = state.huggingFaceModel ?: "google/translategemma-12b-it"
                 "$baseUrl/models/$model"
             }
         }
@@ -173,7 +178,7 @@ class TranslationSettingsService :
         return ollamaBaseUrl
     }
 
-    fun ollamaModel(): String {
+    fun ollamaModel(): String? {
         return ollamaModel
     }
 

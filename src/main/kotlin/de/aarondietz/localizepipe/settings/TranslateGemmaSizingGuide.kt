@@ -20,8 +20,25 @@ enum class TranslateGemmaSize(
 }
 
 object TranslateGemmaSizingGuide {
+    /**
+     * D9: the smallest family this plugin will ever auto-recommend. `translategemma:4b` is
+     * deprecated and was never evaluated in the shipped configuration, so a machine below this
+     * floor gets **no** recommendation rather than a model we cannot vouch for.
+     */
+    const val MINIMUM_RECOMMENDED_RAM_GB: Int = 16
+
+    /** A family that *was* evaluated and fits below the floor; offered as an explicit choice. */
+    const val SMALL_ALTERNATIVE_MODEL_ID: String = "index-translate:9b"
+    const val SMALL_ALTERNATIVE_STORAGE_GB: Double = 6.4
+
     val allSizes: List<TranslateGemmaSize> = listOf(
         TranslateGemmaSize.SIZE_4B,
+        TranslateGemmaSize.SIZE_12B,
+        TranslateGemmaSize.SIZE_27B,
+    )
+
+    /** Sizes that may be auto-recommended. 4B is retained only so a persisted choice still parses. */
+    val recommendedSizes: List<TranslateGemmaSize> = listOf(
         TranslateGemmaSize.SIZE_12B,
         TranslateGemmaSize.SIZE_27B,
     )
@@ -55,12 +72,18 @@ object TranslateGemmaSizingGuide {
         return gb.coerceAtLeast(1L)
     }
 
-    fun recommendedSize(totalSystemRamGb: Long?): TranslateGemmaSize {
-        val ram = totalSystemRamGb ?: return TranslateGemmaSize.SIZE_4B
+    /**
+     * D9: null means "this machine has no model we are willing to pick for it".
+     *
+     * Unknown RAM is **not** sufficient RAM — treating a failed detection as 8 GB is how a user
+     * on an under-powered machine silently got a deprecated model before.
+     */
+    fun recommendedSize(totalSystemRamGb: Long?): TranslateGemmaSize? {
+        val ram = totalSystemRamGb ?: return null
         return when {
             ram >= TranslateGemmaSize.SIZE_27B.recommendedSystemRamGb -> TranslateGemmaSize.SIZE_27B
             ram >= TranslateGemmaSize.SIZE_12B.recommendedSystemRamGb -> TranslateGemmaSize.SIZE_12B
-            else -> TranslateGemmaSize.SIZE_4B
+            else -> null
         }
     }
 
@@ -77,7 +100,10 @@ object TranslateGemmaSizingGuide {
         }
     }
 
-    fun recommendedModelId(providerType: TranslationProviderType, size: TranslateGemmaSize): String {
+    fun recommendedModelId(providerType: TranslationProviderType, size: TranslateGemmaSize?): String? {
+        if (size == null) {
+            return null
+        }
         return when (providerType) {
             TranslationProviderType.OLLAMA -> "translategemma:${size.shortLabel.lowercase()}"
             TranslationProviderType.HUGGING_FACE -> "google/translategemma-${size.shortLabel.lowercase()}-it"
@@ -87,16 +113,16 @@ object TranslateGemmaSizingGuide {
     fun guidanceHtml(
         providerType: TranslationProviderType,
         totalSystemRamGb: Long?,
-        recommendedSize: TranslateGemmaSize,
+        recommendedSize: TranslateGemmaSize?,
         availableStorageGb: Long?,
         selectedModelId: String?,
     ): String {
         val ramText = totalSystemRamGb?.let { "$it GB" } ?: "unknown"
         val storageText = availableStorageGb?.let { "$it GB free" } ?: "unknown"
-        val recommendedModel = recommendedModelId(providerType, recommendedSize)
+        val recommendedModel = recommendedSize?.let { recommendedModelId(providerType, it) }
         val selectedSize = sizeForModelId(selectedModelId)
         val warning = buildStorageWarning(providerType, selectedModelId, selectedSize, availableStorageGb)
-        val rows = allSizes.joinToString("<br>") { size ->
+        val rows = recommendedSizes.joinToString("<br>") { size ->
             "${size.shortLabel}: model storage ~${trimGb(size.ollamaModelSizeGb)} GB, " +
                     "runtime memory ~${trimGb(size.gemmaQ4MemoryGb)} GB (Q4), " +
                     "recommended system RAM >= ${size.recommendedSystemRamGb} GB"
@@ -105,7 +131,19 @@ object TranslateGemmaSizingGuide {
             append("<html>")
             appendLine("<b>TranslateGemma RAM guidance</b>")
             appendLine("Detected system RAM: $ramText, Detected free storage: $storageText")
-            appendLine("<b>Recommended now: $recommendedModel (based on system RAM)</b>")
+            if (recommendedModel != null && recommendedSize != null) {
+                appendLine("<b>Recommended now: $recommendedModel (based on system RAM)</b>")
+            } else {
+                appendLine(
+                    "<span style='color:#B54708'><b>No model is selected automatically.</b> " +
+                            "This plugin only auto-picks a model for machines with at least " +
+                            "$MINIMUM_RECOMMENDED_RAM_GB GB of RAM; detected: $ramText. " +
+                            "You can still pick a specific model yourself: " +
+                            "$SMALL_ALTERNATIVE_MODEL_ID needs ~${trimGb(SMALL_ALTERNATIVE_STORAGE_GB)} GB of storage, " +
+                            "and TranslateGemma 12B needs ~${trimGb(TranslateGemmaSize.SIZE_12B.ollamaModelSizeGb)} GB of storage / " +
+                            "~${trimGb(TranslateGemmaSize.SIZE_12B.gemmaQ4MemoryGb)} GB of runtime memory.</span>",
+                )
+            }
             if (warning != null) {
                 appendLine("<span style='color:#B54708'><b>Warning:</b> $warning</span>")
             }
@@ -154,7 +192,9 @@ object TranslateGemmaSizingGuide {
         if (storage >= required) {
             return null
         }
-        val modelLabel = selectedModelId?.takeIf { it.isNotBlank() } ?: recommendedModelId(providerType, size)
+        val modelLabel = selectedModelId?.takeIf { it.isNotBlank() }
+            ?: recommendedModelId(providerType, size)
+            ?: size.shortLabel
         return "Model '$modelLabel' needs about ${trimGb(size.ollamaModelSizeGb)} GB, but only $storage GB is available."
     }
 }

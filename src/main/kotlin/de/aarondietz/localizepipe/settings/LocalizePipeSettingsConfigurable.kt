@@ -75,7 +75,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private var latestOllamaCheckStatus: OllamaModelCheckStatus? = null
     private var detectedSystemRamGb: Long? = null
     private var detectedAvailableStorageGb: Long? = null
-    private var recommendedGemmaSize: TranslateGemmaSize = TranslateGemmaSize.SIZE_4B
+    private var recommendedGemmaSize: TranslateGemmaSize? = null
 
     override fun getDisplayName(): String = "LocalizePipe"
 
@@ -110,13 +110,13 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         detectedAvailableStorageGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()
         recommendedGemmaSize = TranslateGemmaSizingGuide.recommendedSize(detectedSystemRamGb)
         ollamaModelCombo = editableModelCombo(
-            "translategemma:4b",
             "translategemma:12b",
             "translategemma:27b",
+            "index-translate:9b",
+            "index-translate:35b",
         )
         ollamaRuntimeModeCombo = ComboBox(OllamaRuntimeMode.entries.toTypedArray())
         huggingFaceModelCombo = editableModelCombo(
-            "google/translategemma-4b-it",
             "google/translategemma-12b-it",
             "google/translategemma-27b-it",
         )
@@ -310,12 +310,15 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
         appSettings.providerType = providerCombo.selectedItem as TranslationProviderType
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
-        appSettings.ollamaModel = selectedModel(ollamaModelCombo)
-            .ifBlank { TranslationSettingsService.defaultOllamaModelForMachine() }
+        // Never write an empty/default model: selecting nothing must stay "nothing" so the
+        // translation entry point can block instead of guessing (D10).
+        val chosenOllamaModel: String? = selectedModel(ollamaModelCombo).ifBlank { null }
+            ?: TranslationSettingsService.defaultOllamaModelForMachine()
+        chosenOllamaModel?.takeIf { it.isNotBlank() }?.let { appSettings.ollamaModel = it }
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
         appSettings.huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim()
-        appSettings.huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-4b-it" }
+        appSettings.huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" }
         appSettings.huggingFaceToken = huggingFaceTokenField.text.trim()
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
@@ -335,7 +338,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
         providerCombo.selectedItem = appSettings.providerType
         ollamaBaseUrlField.text = appSettings.ollamaBaseUrl()
-        ollamaModelCombo.selectedItem = appSettings.ollamaModel()
+        // A null model is a real state; the combo shows nothing rather than inventing a default.
+        ollamaModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
         ollamaRuntimeModeCombo.selectedItem = appSettings.ollamaRuntimeMode()
         huggingFaceBaseUrlField.text = appSettings.huggingFaceBaseUrl()
         huggingFaceModelCombo.selectedItem = appSettings.huggingFaceModel()
@@ -492,8 +496,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 val label = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus) as JLabel
                 val rawValue = value?.toString().orEmpty()
                 val valueSize = TranslateGemmaSizingGuide.sizeForModelId(rawValue)
-                if (valueSize == recommendedGemmaSize && rawValue.isNotBlank()) {
-                    label.text = "$rawValue  ★ Recommended for ${recommendedGemmaSize.recommendedSystemRamGb}+ GB RAM"
+                val recommended = recommendedGemmaSize
+                if (recommended != null && valueSize == recommended && rawValue.isNotBlank()) {
+                    label.text = "$rawValue  ★ Recommended for ${recommended.recommendedSystemRamGb}+ GB RAM"
                     if (!isSelected) {
                         label.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
                     }
@@ -549,11 +554,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             providerType = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
-            ollamaModel = selectedModel(ollamaModelCombo)
-                .ifBlank { TranslationSettingsService.defaultOllamaModelForMachine() },
+            ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null }
+                ?: TranslationSettingsService.defaultOllamaModelForMachine(),
             ollamaRuntimeMode = ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO,
             huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim().ifBlank { "https://api-inference.huggingface.co" },
-            huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-4b-it" },
+            huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" },
             huggingFaceToken = huggingFaceTokenField.text.trim(),
             removeAddedTrailingPeriod = removeAddedTrailingPeriodCheckBox.isSelected,
             timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong(),
@@ -570,7 +575,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val tempSettings = TranslationSettingsService().apply {
             providerType = snapshot.providerType
             ollamaBaseUrl = snapshot.ollamaBaseUrl
-            ollamaModel = snapshot.ollamaModel
+            snapshot.ollamaModel?.let { ollamaModel = it }
             ollamaRuntimeMode = snapshot.ollamaRuntimeMode
             huggingFaceBaseUrl = snapshot.huggingFaceBaseUrl
             huggingFaceModel = snapshot.huggingFaceModel
@@ -886,7 +891,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val providerType: TranslationProviderType,
         val sourceLocaleTag: String,
         val ollamaBaseUrl: String,
-        val ollamaModel: String,
+        /** Null means "no model selected" (D10): a snapshot must be able to say that. */
+        val ollamaModel: String?,
         val ollamaRuntimeMode: OllamaRuntimeMode,
         val huggingFaceBaseUrl: String,
         val huggingFaceModel: String,
