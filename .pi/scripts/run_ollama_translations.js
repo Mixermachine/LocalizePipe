@@ -36,9 +36,9 @@ const CONCURRENCY = 4;
 const REQUEST_TIMEOUT_MS = 240000;
 const MAX_STRING_RETRIES = 3;
 
-const DATASET_PATH = path.resolve(__dirname, '../eval_dataset/mobile_ui_strings_25.json');
-const TARGETS_PATH = path.resolve(__dirname, '../eval_dataset/all_supported_targets.json');
-const BASE_OUTPUT_DIR = path.resolve(__dirname, '../eval_translations');
+const DATASET_PATH = path.resolve(__dirname, '../../eval/dataset/mobile_ui_strings_25.json');
+const TARGETS_PATH = path.resolve(__dirname, '../../eval/dataset/all_supported_targets.json');
+const BASE_OUTPUT_DIR = path.resolve(__dirname, '../../eval/translations');
 
 // ANSI Color Helpers
 const RESET = '\x1b[0m';

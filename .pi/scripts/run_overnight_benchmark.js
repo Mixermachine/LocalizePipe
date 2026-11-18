@@ -152,7 +152,7 @@ function launchSubagentReviewWindow(modelCfg, targetTags) {
 }
 
 async function waitForVerdicts(modelCfg, targetTags) {
-  const verdictsDir = dataPath('verdicts'), modelCfg.slug);
+  const verdictsDir = dataPath('verdicts', modelCfg.slug);
   const pending = targetTags.filter(t => !fs.existsSync(path.join(verdictsDir, `${t}.json`)));
   if (pending.length === 0) {
     console.log(`${GREEN}All ${targetTags.length} reviews already complete for ${modelCfg.label}!${RESET}`);

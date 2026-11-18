@@ -25,12 +25,27 @@ const TRANSLATIONS_DIRS = [
   path.join(ROOT_DIR, 'eval', 'translations')
 ];
 
+const MISSING_DIRS = new Set();
+
 function findTranslationsFile(modelSlug, tag) {
   for (const dir of TRANSLATIONS_DIRS) {
     const candidate = path.join(dir, modelSlug, `${tag}.json`);
     if (fs.existsSync(candidate)) return candidate;
+    // A missing input directory yields a null translations file, which downstream reads as
+    // broken_slots: 0 -- indistinguishable from a measured zero. Record it so the run says so.
+    if (!fs.existsSync(dir)) MISSING_DIRS.add(dir);
   }
   return null;
+}
+
+function reportMissingInputs() {
+  if (MISSING_DIRS.size === 0) return;
+  console.warn('');
+  console.warn('WARNING: input directories are absent, so their tags are reported as');
+  console.warn('unmeasured rather than as measured zero. Do not read a 0 here as a result.');
+  for (const dir of [...MISSING_DIRS].sort()) {
+    console.warn('  missing: ' + path.relative(process.cwd(), dir));
+  }
 }
 
 function main() {
@@ -112,6 +127,8 @@ function main() {
   for (const [c, count] of Object.entries(cohorts)) {
     console.log(`  ${c}: ${count}`);
   }
+
+  reportMissingInputs();
 
   fs.writeFileSync(OUTPUT_DIAGNOSTICS, JSON.stringify(diagnostics, null, 2), 'utf8');
   console.log(`\nDiagnostics inventory written to: ${OUTPUT_DIAGNOSTICS}`);

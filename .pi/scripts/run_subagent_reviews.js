@@ -32,9 +32,9 @@ const CONCURRENCY = 3;
 const REVIEW_TIMEOUT_MS = 90000;
 const MAX_REVIEW_RETRIES = 2;
 
-let BASE_TRANSLATIONS_DIR = path.resolve(__dirname, '../eval_translations');
-let BASE_VERDICTS_DIR = path.resolve(__dirname, '../eval_verdicts');
-const TARGETS_PATH = path.resolve(__dirname, '../eval_dataset/all_supported_targets.json');
+let BASE_TRANSLATIONS_DIR = path.resolve(__dirname, '../../eval/translations');
+let BASE_VERDICTS_DIR = path.resolve(__dirname, '../../eval/verdicts');
+const TARGETS_PATH = path.resolve(__dirname, '../../eval/dataset/all_supported_targets.json');
 
 // ANSI Color Helpers
 const RESET = '\x1b[0m';

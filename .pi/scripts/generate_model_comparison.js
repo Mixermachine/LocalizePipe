@@ -19,9 +19,9 @@ if (process.stdout._handle && process.stdout._handle.setBlocking) {
   process.stdout._handle.setBlocking(true);
 }
 
-const VERDICTS_BASE = path.resolve(__dirname, '../eval_verdicts');
-const REPORTS_DIR = path.resolve(__dirname, '../eval_reports');
-const TARGETS_CATALOG = path.resolve(__dirname, '../eval_dataset/all_supported_targets.json');
+const VERDICTS_BASE = path.resolve(__dirname, '../../eval/verdicts');
+const REPORTS_DIR = path.resolve(__dirname, '../../eval/reports');
+const TARGETS_CATALOG = path.resolve(__dirname, '../../eval/dataset/all_supported_targets.json');
 
 const RESET = '\x1b[0m';
 const BOLD = '\x1b[1m';

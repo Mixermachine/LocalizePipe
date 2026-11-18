@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 
-const TARGETS_FILE = path.resolve(__dirname, '../eval_dataset/all_supported_targets.json');
-const INSTRUCTIONS_FILE = path.resolve(__dirname, '../eval_dataset/custom_steering_instructions.json');
-const ROUTING_FILE = path.resolve(__dirname, '../eval_dataset/routing_dataset.json');
-const DATA_FILE = path.resolve(__dirname, '../eval_reports/dashboard_data.json');
-const HTML_FILE = path.resolve(__dirname, '../eval_reports/dashboard.html');
+const TARGETS_FILE = path.resolve(__dirname, '../../eval/dataset/all_supported_targets.json');
+const INSTRUCTIONS_FILE = path.resolve(__dirname, '../../eval/dataset/custom_steering_instructions.json');
+const ROUTING_FILE = path.resolve(__dirname, '../../eval/dataset/routing_dataset.json');
+const DATA_FILE = path.resolve(__dirname, '../../eval/reports/dashboard_data.json');
+const HTML_FILE = path.resolve(__dirname, '../../eval/reports/dashboard.html');
 
 const allTargets = JSON.parse(fs.readFileSync(TARGETS_FILE, 'utf8'));
 const instructions = JSON.parse(fs.readFileSync(INSTRUCTIONS_FILE, 'utf8'));
@@ -106,14 +106,14 @@ const tierRank = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1 };
 // language. Now score, tier and knockout come from the export; verdict files are read only to
 // enrich the already-chosen cell with prose (summary notes, failed string ids).
 const RUN_DIRS = {
-  steeredshipped: '../eval_steeredshipped_verdicts',
-  steered: '../eval_steered_verdicts',
-  base: '../eval_verdicts',
-  remediated: '../eval_remediated_verdicts',
-  salvage: '../eval_salvage_verdicts',
-  elevation: '../eval_elevation_verdicts',
-  elevated: '../eval_elevated_verdicts',
-  absteer: '../eval_absteer_verdicts',
+  steeredshipped: '../../eval/steeredshipped_verdicts',
+  steered: '../../eval/steered_verdicts',
+  base: '../../eval/verdicts',
+  remediated: '../../eval/remediated_verdicts',
+  salvage: '../../eval/salvage_verdicts',
+  elevation: '../../eval/elevation_verdicts',
+  elevated: '../../eval/elevated_verdicts',
+  absteer: '../../eval/absteer_verdicts',
 };
 
 function enrichSelected(slug, tag, selected) {

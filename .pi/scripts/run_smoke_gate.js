@@ -242,6 +242,8 @@ async function main() {
   for (const model of MODELS) {
     const modelOutDir = path.join(TRANS_DIR, model.slug);
     fs.mkdirSync(modelOutDir, { recursive: true });
+    // The review child is handed this path; do not rely on it to create its own parent.
+    fs.mkdirSync(path.join(VERDICTS_DIR, model.slug), { recursive: true });
 
     await unloadOllamaVRAM();
     console.log(`\n${BOLD}${GREEN}>>> Translating Smoke Targets with ${model.label} <<<${RESET}`);
