@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -153,6 +154,28 @@ class SeverityTest {
         // iw and he are the same language: one row, keyed by the canonical tag.
         assertEquals(index.keys.count { it.equals("he", ignoreCase = true) }, 1)
         assertTrue(index.containsKey("zh-CN"))
+    }
+
+    @Test
+    fun renderingFiftyRowsReusesMemoizedVerdictsInsteadOfRecomputing() {
+        // D-4/Acceptance: the row renderer must not build a map per row. Measured here by
+        // reference equality: a memoised verdict is the *same instance* on the next refresh.
+        val tags = de.aarondietz.localizepipe.generated.LanguageRoutingGenerated.all
+            .map { it.tag }
+            .take(60)
+        val first = SeverityEvaluator.severityIndex("translategemma:12b", tags, "en")
+        val second = SeverityEvaluator.severityIndex("translategemma:12b", tags, "en")
+
+        assertEquals(first.size, second.size)
+        // Alias rows collapse, so compare against the distinct display tags rather than 60.
+        val distinct = tags.mapNotNull { LanguageTagResolver.displayTag(it) }.toSet().size
+        assertEquals("one entry per distinct language", distinct, first.size)
+        for (key in first.keys) {
+            assertSame("$key was recomputed on the second refresh", first[key], second[key])
+        }
+
+        val single = SeverityEvaluator.evaluate("index-translate:9b", "be", "en")
+        assertSame(single, SeverityEvaluator.evaluate("index-translate:9b", "be", "en"))
     }
 
     @Test
