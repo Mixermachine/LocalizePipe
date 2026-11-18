@@ -99,6 +99,82 @@ class ModelRoutingTest {
         assertNotEquals(known.family.familyId, unknown.family.familyId)
     }
 
+
+    @Test
+    fun everyLanguageIsPlannedExactlyOnceAcrossBatchBoundaries() {
+        val tags = LanguageRoutingGenerated.all.map { it.tag }
+        val plan = ModelRouting.planExecution(
+            localeTags = tags,
+            mode = RoutingMode.EXTENDED_HYBRID,
+            selectedFamilyId = "translategemma-12b",
+            installed = InstalledModels.Unknown,
+        )
+        // 1. A partition, not a filter: every row is planned exactly once.
+        assertEquals(tags.size, plan.order.size)
+        assertEquals((0 until tags.size).toList().sorted(), plan.order.sorted())
+        // 2. All rows of one model are contiguous, so the model is loaded once per batch.
+        val callTags = plan.order.map { index ->
+            (plan.decisions.getValue(index) as? ModelRouting.Decision.Resolved)?.callTag
+        }
+        val seen = HashSet<String>()
+        var previous: String? = null
+        for (tag in callTags) {
+            if (tag == null) continue
+            if (tag != previous) {
+                assertFalse("model $tag appears in two separate batches", tag in seen)
+                seen.add(tag)
+            }
+            previous = tag
+        }
+        // 3. One unload point per batch, and each names that batch's model.
+        assertEquals(seen.size, plan.batchCount)
+        assertEquals(callTags.filterNotNull().toSet(), plan.unloadAfter.values.toSet())
+        // 4. The unload happens after the LAST row of the batch, never mid-batch.
+        for ((rowIndex, tag) in plan.unloadAfter) {
+            val position = plan.order.indexOf(rowIndex)
+            assertTrue("unload point must not be the first row of a batch", position >= 1)
+            assertEquals(tag, callTags[position])
+        }
+    }
+
+    @Test
+    fun unroutableRowsAreDrainedBeforeAnyModelIsLoaded() {
+        val plan = ModelRouting.planExecution(
+            localeTags = listOf("ar", "", "zz-not-a-language", "be"),
+            mode = RoutingMode.SPECIFIC,
+            selectedFamilyId = "translategemma-12b",
+            installed = InstalledModels.Unknown,
+        )
+        // Rows that cannot be routed come first, so they never interleave with a resident model.
+        val routable = plan.order.filter { plan.decisions.getValue(it) is ModelRouting.Decision.Resolved }
+        val unroutable = plan.order.filter { plan.decisions.getValue(it) !is ModelRouting.Decision.Resolved }
+        assertEquals(unroutable + routable, plan.order)
+        assertTrue(unroutable.isNotEmpty())
+        // And they carry no unload point of their own.
+        assertTrue(unroutable.none { it in plan.unloadAfter })
+    }
+
+    @Test
+    fun specificModePlansOneBatchAndUnloadsItAtTheEnd() {
+        val plan = ModelRouting.planExecution(
+            localeTags = listOf("ar", "be", "hi", "kr"),
+            mode = RoutingMode.SPECIFIC,
+            selectedFamilyId = "translategemma-12b",
+            installed = InstalledModels.Known(setOf("translategemma:12b")),
+        )
+        assertEquals(1, plan.batchCount)
+        assertEquals("translategemma:12b", plan.unloadAfter.values.single())
+        // The unload point is the final row, so nothing stays resident after the run.
+        assertEquals(plan.order.last(), plan.unloadAfter.keys.single())
+    }
+
+    @Test
+    fun anEmptyRowSetPlansNoWorkAndNoUnload() {
+        val plan = ModelRouting.planExecution(emptyList(), RoutingMode.EXTENDED_HYBRID, null, InstalledModels.Unknown)
+        assertTrue(plan.order.isEmpty())
+        assertEquals(0, plan.batchCount)
+    }
+
     @Test
     fun installedFamiliesArePreferredButUnknownInstallationDoesNotReorderTheTable() {
         val unknown = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b")

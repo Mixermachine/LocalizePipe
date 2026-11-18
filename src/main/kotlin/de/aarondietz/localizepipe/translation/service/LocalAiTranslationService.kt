@@ -5,6 +5,7 @@ import com.intellij.openapi.progress.ProcessCanceledException
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.scan.LanguageSettings
+import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
@@ -38,6 +39,11 @@ class LocalAiTranslationService(
      */
     private val installedModelsProvider: () -> InstalledModels = { InstalledModels.Unknown },
     private val sourceLocaleTagProvider: () -> String = { settings.sourceLocaleTag() },
+    /**
+     * E-5: unload a model the batch no longer needs. Injected so tests can record the calls, and
+     * so nothing here silently depends on Ollama evicting a model on its own.
+     */
+    private val modelUnloader: ((String) -> Unit)? = null,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -82,29 +88,21 @@ class LocalAiTranslationService(
             "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=$activeModel, source=$sourceLangCode)",
         )
 
-        // E-5 residency policy: resolve every row first, then process them grouped by the model
-        // they will use, so a batch never toggles residency per row. Progress is reported with a
-        // monotonic counter because the grouped order no longer matches row order.
-        val routingFor = { index: Int ->
-            val row = rows[index]
-            val langSettings = languageSettings[row.localeTag]
-            val effectiveLocaleTag = langSettings?.translationLocaleTag ?: row.localeTag
-            ModelRouting.effectiveModel(
-                mode = routingMode,
-                localeTag = effectiveLocaleTag,
-                selectedFamilyId = settings.selectedFamilyId(),
-                installed = installedModelsProvider(),
-            )
-        }
-        val groupedOrder = rows.indices.sortedWith(
-            compareBy(
-                { index -> (routingFor(index) as? ModelRouting.Decision.Resolved)?.family?.familyId ?: ModelRouting.UNRESOLVED_KEY },
-                { it },
-            ),
+        // E-5 residency policy: route every row first, then run them grouped by the concrete model
+        // they call, unloading at each boundary. The installed set is resolved ONCE: doing it inside
+        // a comparator meant a /api/tags request per comparison.
+        val plan = ModelRouting.planExecution(
+            localeTags = rows.map { row -> languageSettings[row.localeTag]?.translationLocaleTag ?: row.localeTag },
+            mode = routingMode,
+            selectedFamilyId = settings.selectedFamilyId(),
+            installed = installedModelsProvider(),
         )
         var processedCount = 0
+        val completedUnloads = HashSet<Int>()
+        val unload: (String) -> Unit = modelUnloader ?: { tag -> unloadModel(tag) }
 
-        for (index in groupedOrder) {
+        try {
+        for (index in plan.order) {
             val row = rows[index]
             checkCanceled(shouldCancel)
 
@@ -126,9 +124,9 @@ class LocalAiTranslationService(
                 continue
             }
 
-            // E-3/E-4: the decision was precomputed for residency grouping; a refusal must stay
-            // visible rather than falling back to some other model.
-            val decision = routingFor(index)
+            // E-3/E-4: the decision was made when planning; a refusal stays visible rather than
+            // falling back to some other model.
+            val decision = plan.decisions.getValue(index)
             val modelForRow = when (decision) {
                 is ModelRouting.Decision.Resolved -> decision.callTag
                 is ModelRouting.Decision.NotMeasured -> {
@@ -181,9 +179,43 @@ class LocalAiTranslationService(
             } else {
                 onProgress(mutableRows.toList(), ++processedCount, null)
             }
+
+            // Nothing more in this batch needs this model, so evict it now instead of hoping the
+            // server does it when the next one loads.
+            plan.unloadAfter[index]?.let { tag ->
+                if (settings.providerType == TranslationProviderType.OLLAMA) {
+                    runCatching { unload(tag) }
+                        .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
+                    completedUnloads.add(index)
+                }
+            }
+        }
+        } finally {
+            // Cancellation must not leave a model resident: unload whatever is still loaded.
+            val unfinished = plan.unloadAfter.entries.firstOrNull { it.key !in completedUnloads }
+            if (unfinished != null && settings.providerType == TranslationProviderType.OLLAMA) {
+                runCatching { unload(unfinished.value) }
+                    .onFailure { LOG.warn("Could not unload '${unfinished.value}' on exit: ${it.message}") }
+            }
         }
 
         return mutableRows
+    }
+
+    /**
+     * E-5: evict a model that is no longer needed. Ollama keeps a model resident for its default
+     * keep-alive, which is VRAM the next family cannot use, so this is explicit rather than left
+     * to the server's eviction behaviour.
+     */
+    private fun unloadModel(tag: String) {
+        if (settings.providerType != TranslationProviderType.OLLAMA) return
+        val baseUrl = settings.ollamaBaseUrl() ?: "http://127.0.0.1:11434"
+        val ok = OllamaModelAvailabilityChecker.unload(baseUrl, tag, timeoutSeconds = 10)
+        if (ok) {
+            LOG.info("Unloaded '$tag' after its batch")
+        } else {
+            LOG.warn("Ollama did not confirm unloading '$tag'")
+        }
     }
 
     private fun checkCanceled(shouldCancel: () -> Boolean) {

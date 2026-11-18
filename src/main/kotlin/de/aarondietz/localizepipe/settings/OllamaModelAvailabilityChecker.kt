@@ -89,6 +89,30 @@ internal object OllamaModelAvailabilityChecker {
         return parsedTags.modelNames.toSet()
     }
 
+    /**
+     * Ask Ollama to evict a model now. `keep_alive: 0` on `/api/generate` is Ollama's documented
+     * unload, and a resident model is VRAM the next family cannot use.
+     *
+     * Returns true when the server accepted the request. Failure is reported to the caller rather
+     * than thrown: an unload problem must never fail a translation batch.
+     */
+    internal fun unload(baseUrl: String, requestedModel: String, timeoutSeconds: Long): Boolean {
+        val trimmedModel = requestedModel.trim()
+        if (trimmedModel.isBlank()) return false
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val body = buildString {
+            append("{\"model\":")
+            append(JsonPrimitive(trimmedModel))
+            append(",\"keep_alive\":0}")
+        }
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/generate",
+            timeoutSeconds = timeoutSeconds.coerceIn(3L, 30L),
+            postJsonBody = body,
+        ).getOrElse { return false }
+        return response.statusCode() in 200..299
+    }
+
     internal fun pull(baseUrl: String, requestedModel: String, timeoutSeconds: Long): OllamaModelPullResult {
         return pullWithProgress(
             baseUrl = baseUrl,

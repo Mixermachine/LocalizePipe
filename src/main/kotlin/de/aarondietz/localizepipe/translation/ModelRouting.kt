@@ -261,6 +261,55 @@ object ModelRouting {
     }
 
     /**
+     * E-5 execution plan: which rows run, in what order, and where the model must be unloaded.
+     *
+     * Rows that cannot be routed are drained first so they never interleave with a loaded model.
+     * Resolved rows are grouped by the concrete tag they will call, so each batch uses exactly one
+     * model and the batch boundary is precisely the point where that model is no longer needed.
+     */
+    data class ExecutionPlan(
+        val order: List<Int>,
+        val decisions: Map<Int, Decision>,
+        /** Row index whose processing completes a batch -> the tag to unload afterwards. */
+        val unloadAfter: Map<Int, String>,
+    ) {
+        val batchCount: Int get() = unloadAfter.size
+    }
+
+    fun planExecution(
+        localeTags: List<String>,
+        mode: RoutingMode,
+        selectedFamilyId: String?,
+        installed: InstalledModels,
+    ): ExecutionPlan {
+        val decisions = HashMap<Int, Decision>(localeTags.size * 2)
+        val batches = HashMap<String, MutableList<Int>>()
+        val unresolved = ArrayList<Int>()
+
+        for ((index, tag) in localeTags.withIndex()) {
+            val decision = effectiveModel(mode, tag, selectedFamilyId, installed)
+            decisions[index] = decision
+            when (decision) {
+                is Decision.Resolved -> batches.getOrPut(decision.callTag) { ArrayList() }.add(index)
+                else -> unresolved.add(index)
+            }
+        }
+
+        // Deterministic order, so the same inputs always unload in the same sequence.
+        val orderedBatches = batches.entries.sortedBy { it.key }
+        val order = ArrayList<Int>(localeTags.size)
+        order.addAll(unresolved)
+        val unloadAfter = LinkedHashMap<Int, String>()
+        for ((callTag, indices) in orderedBatches) {
+            order.addAll(indices)
+            // Unload after the last row of every batch, the final one included: when the run is
+            // over that model is not needed either.
+            unloadAfter[indices.last()] = callTag
+        }
+        return ExecutionPlan(order = order, decisions = decisions, unloadAfter = unloadAfter)
+    }
+
+    /**
      * E-5 residency policy: group rows by the model they will use, so a batch never needs two
      * families resident at once.
      */
