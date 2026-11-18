@@ -92,16 +92,18 @@ object ModelRouting {
             val family = ModelCatalogGenerated.family(familyId)
                 ?: return Decision.Blocked("the selected model is not in the evaluated catalog")
             val cell = language.cell(family.familyId)
+            // No measurement is not a quality verdict: return NotMeasured rather than a Resolved
+            // carrying NOT_EVALUATED, which the severity machine would have turned into a RED
+            // "below the accepted quality bar (score —)" (gate review 7, finding 7).
+            if (cell == null || cell.evidence != GeneratedEvidence.MEASURED || cell.score == null) {
+                return Decision.NotMeasured("${family.displayName} was never measured for this language")
+            }
             return Decision.Resolved(
                 family = family,
-                score = cell?.score,
-                tier = cell?.tier?.name ?: "NOT_EVALUATED",
+                score = cell.score,
+                tier = cell.tier.name,
                 installed = installed.isInstalled(family),
-                reason = when {
-                    cell == null || cell.evidence != GeneratedEvidence.MEASURED ->
-                        "${family.displayName} was never measured for this language"
-                    else -> "selected model"
-                },
+                reason = "selected model",
             )
         }
 
@@ -124,11 +126,14 @@ object ModelRouting {
         // preference either way: it must not reorder the table.
         val installedCandidates = candidates.filter { installed.isInstalled(it.first) == true }
         val pool = installedCandidates.ifEmpty { candidates }
-        val best = pool.maxWithOrNull(
+        // Tier, then score, then the SMALLEST family: on a tie the cheaper model is the right
+        // default for a hybrid, and it is what keeps residency comfortable.
+        // `pool` is non-empty because `candidates.isEmpty()` returned above, so maxWith cannot throw.
+        val best = pool.maxWith(
             compareBy<Triple<GeneratedModelFamily, Double, GeneratedTier>> { rankOf(it.third) }
                 .thenBy { it.second }
                 .thenByDescending { it.first.storageGb },
-        ) ?: pool.first()
+        )
 
         return Decision.Resolved(
             family = best.first,
@@ -152,10 +157,24 @@ object ModelRouting {
         installed: InstalledModels,
         freeDiskGb: Long?,
         totalRamGb: Long?,
+        selectedFamilyId: String? = null,
     ): Feasibility {
-        val families = mode.familyIds.mapNotNull { ModelCatalogGenerated.family(it) }.filter { !it.deprecated }
+        // SPECIFIC is the mode where the user chose one model: measuring it against the whole
+        // catalog made a 12 GB machine "infeasible" for a 6.4 GB model it can run perfectly well
+        // (gate review 7, finding 2). Only the selected family counts.
+        val familyIds = when (mode) {
+            RoutingMode.SPECIFIC -> selectedFamilyId?.let { listOf(it) } ?: emptyList()
+            else -> mode.familyIds
+        }
+        if (familyIds.isEmpty()) {
+            return Feasibility(
+                mode, false, 0.0, 0.0, emptyList(),
+                "no model is selected; pick one in the provider settings",
+            )
+        }
+        val families = familyIds.mapNotNull { ModelCatalogGenerated.family(it) }.filter { !it.deprecated }
         if (families.isEmpty()) {
-            return Feasibility(mode, false, 0.0, 0.0, emptyList(), "no families configured for this mode")
+            return Feasibility(mode, false, 0.0, 0.0, emptyList(), "the selected model is not in the evaluated catalog")
         }
         val storage = families.sumOf { it.storageGb }
         val requiredRam = families.maxOf { it.runtimeGb ?: it.storageGb }
@@ -178,9 +197,19 @@ object ModelRouting {
             else -> null
         }
 
+        // Only offer the alternative when it is genuinely cheaper than what was asked for.
+        val alternative = ModelCatalogGenerated.family(SMALL_ALTERNATIVE_FAMILY_ID)
+        val alternativeRam = alternative?.let { it.runtimeGb ?: it.storageGb }
+        val offerAlternative = mode == RoutingMode.SPECIFIC &&
+            ramProblem != null &&
+            alternative != null &&
+            alternativeRam != null &&
+            (totalRamGb == null || totalRamGb >= alternativeRam)
+
         val detail = when {
-            mode == RoutingMode.SPECIFIC && ramProblem != null ->
-                "$ramProblem. A 9B model (6.4 GB) is a valid specific-model choice on this machine."
+            offerAlternative ->
+                "$ramProblem. ${alternative!!.displayName} (${fmt(alternative.storageGb)} GB storage, " +
+                    "about ${fmt(alternativeRam!!)} GB RAM) is a valid specific-model choice on this machine."
             diskProblem != null -> diskProblem
             ramProblem != null -> ramProblem
             missing.isNotEmpty() -> "not installed yet: ${missing.joinToString(", ")}"
@@ -209,6 +238,9 @@ object ModelRouting {
     }
 
     const val UNRESOLVED_KEY = "(unresolved)"
+
+    /** The evaluated family that fits below the 12B floor. */
+    const val SMALL_ALTERNATIVE_FAMILY_ID = "index-translate-9b"
 
     private fun fmt(value: Double): String =
         if (value % 1.0 == 0.0) value.toInt().toString() else String.format(java.util.Locale.ROOT, "%.1f", value)

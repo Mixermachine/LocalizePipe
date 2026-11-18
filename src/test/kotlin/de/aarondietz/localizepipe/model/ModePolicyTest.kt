@@ -32,7 +32,9 @@ class ModePolicyTest {
             sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.RED_MODE_CAPPED, severity.state)
-        assertEquals("translategemma-27b", severity.betterFamilyId)
+        // The export names index-translate-35b as be's best family (8.44, tied with 27B), so the
+        // capped message must name that one rather than picking a different family on a tie.
+        assertEquals("index-translate-35b", severity.betterFamilyId)
         assertNotNull(severity.reason)
         assertTrue("a capped row must name the mode that does better", severity.reason!!.contains("heavier mode"))
     }
@@ -73,7 +75,17 @@ class ModePolicyTest {
                 SeverityState.RED_FLOOR -> {
                     floor++
                     // F-6: a floor means every family was measured and all of them are below the bar.
-                    assertTrue("$language.tag floored without all four measured", language.cells.all { it.score != null })
+                    assertTrue(
+                        "$language.tag floored without all four families measured",
+                        language.cells.all { it.evidence == de.aarondietz.localizepipe.generated.GeneratedEvidence.MEASURED },
+                    )
+                    // And nothing may reach the bar: that is the definition, not a side effect.
+                    assertFalse(
+                        "$language.tag floored while a family reaches ACCEPTABLE",
+                        language.cells.any { it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.ACCEPTABLE ||
+                            it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.GOOD ||
+                            it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.EXCELLENT },
+                    )
                 }
                 SeverityState.RED_MODE_CAPPED -> capped++
                 SeverityState.RED_UPGRADE -> upgrade++
@@ -93,7 +105,8 @@ class ModePolicyTest {
                     mode, language.tag, "translategemma-12b", sourceLocaleTag = "en",
                 )
                 if (!severity.isRed) continue
-                assertNotNull("${language.tag}/$mode red without cause", severity.cause ?: severity.reason)
+                assertNotNull("${language.tag}/$mode red without a cause", severity.cause)
+                assertNotNull("${language.tag}/$mode red without a reason", severity.reason)
                 if (severity.state != SeverityState.RED_FLOOR) {
                     assertNotNull("${language.tag}/$mode red without a tier", severity.tier)
                 }
@@ -116,24 +129,79 @@ class ModePolicyTest {
     }
 
     @Test
-    fun redUpgradeRequiresAnAlternativeInsideTheSameMode() {
-        // An installed-set where 9B is missing but the table says it would work is an upgrade path;
-        // when no family inside the mode reaches the bar, the state may not be RED_UPGRADE.
+    fun redUpgradeFiresOnlyWhenTheBetterInModeFamilyIsMissing() {
+        // Gate review 7 called the previous version vacuous: with UNKNOWN installation the
+        // resolution already picks the best family, so the branch could never fire. With a KNOWN
+        // set where 12B is installed but 9B is not, a language whose 9B clears the bar must report
+        // an upgrade rather than a floor.
         var upgrades = 0
         for (language in LanguageRoutingGenerated.all) {
+            val nineB = language.cell("index-translate-9b") ?: continue
+            val twelveB = language.cell("translategemma-12b") ?: continue
+            if (nineB.score == null || twelveB.score == null) continue
+            if (nineB.tier == GeneratedTierShim2.ACCEPTABLE_OR_BETTER && twelveB.tier == GeneratedTierShim2.ACCEPTABLE_OR_BETTER) continue
+
             val severity = SeverityEvaluator.evaluateForMode(
-                RoutingMode.SMALL_HYBRID, language.tag, "translategemma-12b", sourceLocaleTag = "en",
+                mode = RoutingMode.SMALL_HYBRID,
+                localeTag = language.tag,
+                selectedFamilyId = "translategemma-12b",
+                installed = InstalledModels.Known(setOf("translategemma:12b")),
+                sourceLocaleTag = "en",
             )
             if (severity.state != SeverityState.RED_UPGRADE) continue
             upgrades++
-            val alternatives = language.cells.filter { it.familyId in RoutingMode.SMALL_HYBRID.familyIds && it.score != null }
-            assertTrue(
-                "${language.tag} claims an upgrade with no measured alternative inside the mode",
-                alternatives.size >= 1,
+            assertEquals("index-translate-9b", severity.betterFamilyId)
+            assertNotNull(severity.reason)
+            assertTrue("the reason must say the better model is missing", severity.reason!!.contains("not installed"))
+        }
+        assertTrue("at least one language must expose the upgrade path, otherwise this test proves nothing", upgrades > 0)
+    }
+
+    @Test
+    fun anUnknownInstalledSetNeverClaimsAnUpgrade() {
+        // Without a verified installation state, "would work if installed" is unprovable.
+        for (language in LanguageRoutingGenerated.all) {
+            val severity = SeverityEvaluator.evaluateForMode(
+                RoutingMode.SMALL_HYBRID, language.tag, "translategemma-12b",
+                InstalledModels.Unknown, "en",
+            )
+            assertFalse(
+                "${language.tag} claimed an upgrade with an unknown installed set",
+                severity.state == SeverityState.RED_UPGRADE,
             )
         }
-        // The invariant is what matters, not the count; a zero here would also be honest.
-        assertTrue(upgrades >= 0)
+    }
+
+    @Test
+    fun aFloorIsNeverProducedWhenAFamilyClearsTheBar() {
+        // Gate review 7, finding 3: installed-preference can hand the resolver a worse family while
+        // another one clears the bar. 'be' has 27B at 8.44 GOOD.
+        val severity = SeverityEvaluator.evaluateForMode(
+            mode = RoutingMode.EXTENDED_HYBRID,
+            localeTag = "be",
+            selectedFamilyId = "translategemma-12b",
+            installed = InstalledModels.Known(setOf("index-translate:9b")),
+            sourceLocaleTag = "en",
+        )
+        assertFalse(
+            "be must not be floored while 27B and 35B measure 8.44 GOOD",
+            severity.state == SeverityState.RED_FLOOR,
+        )
+    }
+
+    @Test
+    fun specificModeOnAnUnmeasuredModelIsNotMeasuredNotRed() {
+        // Gate review 7, finding 7: a specific selection with no measurement used to become a RED
+        // carrying NOT_EVALUATED and the reason "score —".
+        val severity = SeverityEvaluator.evaluateForMode(
+            mode = RoutingMode.SPECIFIC,
+            localeTag = "de",
+            selectedFamilyId = "translategemma-12b",
+            sourceLocaleTag = "en",
+        )
+        assertEquals(SeverityState.NOT_MEASURED, severity.state)
+        assertNull(severity.tier)
+        assertNull(severity.score)
     }
 
     @Test
@@ -174,6 +242,11 @@ class ModePolicyTest {
         )
         assertEquals(unknown.state, known.state)
         assertFalse(unknown.state == SeverityState.NONE)
+    }
+
+    private object GeneratedTierShim2 {
+        val ACCEPTABLE_OR_BETTER: de.aarondietz.localizepipe.generated.GeneratedTier =
+            de.aarondietz.localizepipe.generated.GeneratedTier.ACCEPTABLE
     }
 
     private object GeneratedTierShim {

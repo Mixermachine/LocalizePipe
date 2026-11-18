@@ -54,7 +54,7 @@ Step E (`effectiveModel`, installed set, mode UI).
   - `RED_MODE_CAPPED` and `RED_UPGRADE` never fire in Extended hybrid: asserted as zero across the whole table.
   - `notMeasuredNeverCarriesATier`: a `NOT_MEASURED` row can never show a tier.
   - `everyRedCarriesACauseOrAnExplanation`: every RED has a cause (score | knockout) or, for floor, a reason.
-- **Worked cases.** `be` → `RED_MODE_CAPPED` naming 27B at 8.44 (capped, not floored). `kr` → `NOT_MEASURED`, because its heavy families were never measured — the R3 finding that this must not become a cap is now a test. `de` → `NOT_MEASURED`, never a floor from absence.
+- **Worked cases.** `be` → `RED_MODE_CAPPED` naming its export-declared best heavy family `index-translate-35b` at 8.44 (tied with 27B; the tie is broken by `bestFamily`, not by score order). `kr` → `NOT_MEASURED`, because its heavy families were never measured — the R3 finding that this must not become a cap is now a test. `de` → `NOT_MEASURED`, never a floor from absence.
 - **Capped reasoning.** When another mode reaches the bar, the reason names the heavier family and its score, so the popup can explain the cap instead of asserting it.
 - **Tests.** `ModePolicyTest`, 10 cases. Full suite: 196 tests, green.
 

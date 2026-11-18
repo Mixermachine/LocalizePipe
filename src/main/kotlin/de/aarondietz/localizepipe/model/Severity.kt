@@ -74,9 +74,6 @@ data class Severity(
 
 object SeverityEvaluator {
 
-    private const val GOOD_THRESHOLD = 7.5
-    private const val ACCEPTABLE_THRESHOLD = 6.0
-
     private val cache = ConcurrentHashMap<String, Severity>()
 
     /**
@@ -153,15 +150,27 @@ object SeverityEvaluator {
         val resolved = decision as ModelRouting.Decision.Resolved
         val tier = runCatching { GeneratedTier.valueOf(resolved.tier) }.getOrDefault(GeneratedTier.NOT_EVALUATED)
         val cell = language.cell(resolved.family.familyId)
+        // A resolution without a measurement (or without a score) is an absence, not a quality
+        // verdict: returning a RED here labelled the language "below the bar (score —)".
+        if (tier == GeneratedTier.NOT_EVALUATED || resolved.score == null ||
+            cell == null || cell.evidence != GeneratedEvidence.MEASURED
+        ) {
+            return Severity(state = SeverityState.NOT_MEASURED, reason = "not measured on this model")
+        }
         val cause = if (cell?.knockout == true) SeverityCause.KNOCKOUT else SeverityCause.SCORE
-        val reason = cell?.knockoutReason?.takeIf { it.isNotBlank() }
+        // Some non-knockout cells still carry a knockoutReason; quoting it under cause=SCORE made a
+        // RED read like a knockout (gate review 7, minor).
+        val reason = cell?.knockoutReason?.takeIf { it.isNotBlank() && cell.knockout }
             ?: "Below the accepted quality bar (score ${fmt(resolved.score)})"
 
         if (tier == GeneratedTier.EXCELLENT || tier == GeneratedTier.GOOD || tier == GeneratedTier.ACCEPTABLE) {
+            // Tier first, score second, measured only: a knocked-out cell with a higher raw score
+            // is not a better model, which is the lesson betterMeasuredFamily already encodes.
             val better = language.cells
                 .filter { it.familyId != resolved.family.familyId && it.familyId in mode.familyIds }
-                .filter { it.score != null && it.score > (resolved.score ?: 0.0) }
-                .maxByOrNull { it.score ?: 0.0 }
+                .filter { it.evidence == GeneratedEvidence.MEASURED && it.score != null }
+                .filter { tierRankOf(it.tier) > tierRankOf(tier) || (tierRankOf(it.tier) == tierRankOf(tier) && (it.score ?: 0.0) > (resolved.score ?: 0.0)) }
+                .maxWithOrNull(compareBy<GeneratedCell> { tierRankOf(it.tier) }.thenBy { it.score ?: 0.0 })
             return Severity(
                 state = if (better != null) SeverityState.HINT else SeverityState.NONE,
                 tier = tier,
@@ -179,21 +188,41 @@ object SeverityEvaluator {
             val c = language.cell(familyId)
             c != null && c.evidence == GeneratedEvidence.MEASURED
         }
+        val noneReaches = !ALL_FAMILIES.any { familyId ->
+            val c = language.cell(familyId)
+            c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
+        }
         if (mode == RoutingMode.EXTENDED_HYBRID) {
-            // Nothing left to upgrade to and no other mode exists: floor or nothing.
-            return if (allFourMeasured) {
+            // "All four measured" alone is not a floor: installed-preference can hand us a worse
+            // family while another one clears the bar, and claiming "no model works" there would
+            // be flatly false (gate review 7, finding 3).
+            return if (allFourMeasured && noneReaches) {
                 Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
             } else {
-                Severity(SeverityState.NOT_MEASURED, reason = "not measured")
+                Severity(
+                    SeverityState.NOT_MEASURED,
+                    reason = if (allFourMeasured) "a better measured model exists in this mode" else "not measured",
+                )
             }
         }
 
-        // Inside-mode upgrade: a family this mode may use reaches the bar but is not installed.
-        val insideModeUpgrade = language.cells
+        // RED_UPGRADE means: a family this mode is allowed to use would clear the bar, but it is
+        // not installed. With an UNKNOWN installed set that cannot be verified, so the state is
+        // withheld rather than guessed (gate review 7, finding 5).
+        val inModeAlternative = language.cells
             .filter { it.familyId in mode.familyIds && it.familyId != resolved.family.familyId }
-            .any { it.evidence == GeneratedEvidence.MEASURED && tierRankOf(it.tier) >= TIER_ACCEPTABLE }
-        if (insideModeUpgrade) {
-            return Severity(SeverityState.RED_UPGRADE, tier, resolved.score, cause, reason)
+            .filter { it.evidence == GeneratedEvidence.MEASURED && tierRankOf(it.tier) >= TIER_ACCEPTABLE }
+            .maxByOrNull { it.score ?: 0.0 }
+        val installedSet = installed as? InstalledModels.Known
+        val alternativeIsMissing = inModeAlternative != null && installedSet != null &&
+            installedSet.isInstalled(ModelCatalogGenerated.family(inModeAlternative.familyId)!!) == false
+        if (alternativeIsMissing) {
+            return Severity(
+                SeverityState.RED_UPGRADE, tier, resolved.score, cause,
+                "$reason. ${ModelCatalogGenerated.family(inModeAlternative!!.familyId)?.displayName ?: inModeAlternative.familyId} " +
+                    "measures ${fmt(inModeAlternative.score)} here but is not installed",
+                betterFamilyId = inModeAlternative.familyId,
+            )
         }
 
         // Another mode reaches the bar (e.g. only a heavy family does).
@@ -207,7 +236,13 @@ object SeverityEvaluator {
             val heavy = ALL_FAMILIES
                 .filter { it !in mode.familyIds }
                 .mapNotNull { id -> language.cell(id)?.takeIf { tierRankOf(it.tier) >= TIER_ACCEPTABLE }?.let { id to it } }
-                .maxByOrNull { it.second.score ?: 0.0 }
+                // Prefer the family the export itself names as best, so the message agrees with the
+                // generated tables instead of picking a different family on a score tie.
+                .sortedWith(
+                    compareByDescending<Pair<String, GeneratedCell>> { it.first == language.bestFamily }
+                        .thenByDescending { it.second.score ?: 0.0 },
+                )
+                .firstOrNull()
             return Severity(
                 state = SeverityState.RED_MODE_CAPPED,
                 tier = tier,
@@ -252,6 +287,28 @@ object SeverityEvaluator {
     private val ALL_FAMILIES = listOf(
         "translategemma-12b", "index-translate-9b", "translategemma-27b", "index-translate-35b",
     )
+
+    /**
+     * Mode-aware memo for the row renderer. This is the one the UI uses: without it the RED states
+     * from Step F were computed by nothing but tests (gate review 7, finding 4).
+     */
+    fun modeIndex(
+        mode: RoutingMode,
+        localeTags: Collection<String>,
+        selectedFamilyId: String?,
+        installed: InstalledModels = InstalledModels.Unknown,
+        sourceLocaleTag: String? = null,
+    ): Map<String, Severity> {
+        val index = HashMap<String, Severity>(localeTags.size * 2)
+        for (tag in localeTags) {
+            val display = LanguageTagResolver.displayTag(tag) ?: tag
+            val key = "$mode|${selectedFamilyId ?: "-"}|$display|$sourceLocaleTag"
+            index[display] = cache.computeIfAbsent(key) {
+                evaluateForMode(mode, display, selectedFamilyId, installed, sourceLocaleTag)
+            }
+        }
+        return index
+    }
 
     /** D-4: the indicator is a precomputed, memoized map; the row renderer only looks it up. */
     fun severityIndex(

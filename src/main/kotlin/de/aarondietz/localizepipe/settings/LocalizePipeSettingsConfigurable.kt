@@ -19,6 +19,7 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.model.localeDisplayName
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
+import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
@@ -609,13 +610,25 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         )
         // E-7: the test button is an entry point too, so it refuses an infeasible mode instead of
         // sending a request that the batch path would block.
-        val feasibility = ModelRouting.feasibility(
-            mode = snapshot.routingMode,
-            installed = InstalledModels.Unknown,
-            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
-            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
-        )
-        if (!feasibility.feasible) {
+        // Same installed set the batch path uses: hardcoding Unknown here skipped the disk check
+        // entirely, so the two guards disagreed (gate review 7, finding 8).
+        val installedForTest = OllamaModelAvailabilityChecker
+            .installedModelNames(snapshot.ollamaBaseUrl, timeoutSeconds = 5)
+            ?.let { InstalledModels.Known(it) }
+            ?: InstalledModels.Unknown
+        val feasibility = if (snapshot.providerType == TranslationProviderType.OLLAMA) {
+            ModelRouting.feasibility(
+                mode = snapshot.routingMode,
+                installed = installedForTest,
+                freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+                totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+                selectedFamilyId = ModelCatalogGenerated.byProviderReference(snapshot.ollamaModel ?: "")
+                    ?.familyId,
+            )
+        } else {
+            null
+        }
+        if (feasibility != null && !feasibility.feasible) {
             return TestTranslationResult(
                 statusText = "${snapshot.routingMode.label} cannot run here: ${feasibility.detail}",
                 outputText = "",

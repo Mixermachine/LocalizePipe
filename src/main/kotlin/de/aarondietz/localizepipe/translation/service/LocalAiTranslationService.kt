@@ -56,8 +56,18 @@ class LocalAiTranslationService(
         // Progress is still reported per row: returning without a single callback made the tool
         // window report "0 written, N errors" with the actionable text visible nowhere but the
         // per-row message (gate review 6, recorded gap closed here).
+        //
+        // A hybrid resolves per language and never uses the configured model, so requiring one
+        // here refused translation on exactly the sub-16 GB machines the hybrids exist for
+        // (gate review 7, finding 1).
+        val routingMode = if (settings.providerType == TranslationProviderType.OLLAMA) {
+            settings.routingMode
+        } else {
+            RoutingMode.SPECIFIC
+        }
+        val needsConfiguredModel = routingMode == RoutingMode.SPECIFIC
         val activeModel = settings.activeModel()
-        if (activeModel.isNullOrBlank()) {
+        if (needsConfiguredModel && activeModel.isNullOrBlank()) {
             val message = "No model selected. Open Settings › LocalizePipe and pick a model; " +
                 "${TranslateGemmaSizingGuide.MINIMUM_RECOMMENDED_RAM_GB} GB+ RAM gets an automatic recommendation."
             LOG.warn("Translate request blocked: no active model configured")
@@ -72,12 +82,35 @@ class LocalAiTranslationService(
             "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=$activeModel, source=$sourceLangCode)",
         )
 
-        for ((index, row) in rows.withIndex()) {
+        // E-5 residency policy: resolve every row first, then process them grouped by the model
+        // they will use, so a batch never toggles residency per row. Progress is reported with a
+        // monotonic counter because the grouped order no longer matches row order.
+        val routingFor = { index: Int ->
+            val row = rows[index]
+            val langSettings = languageSettings[row.localeTag]
+            val effectiveLocaleTag = langSettings?.translationLocaleTag ?: row.localeTag
+            ModelRouting.effectiveModel(
+                mode = routingMode,
+                localeTag = effectiveLocaleTag,
+                selectedFamilyId = settings.selectedFamilyId(),
+                installed = installedModelsProvider(),
+            )
+        }
+        val groupedOrder = rows.indices.sortedWith(
+            compareBy(
+                { index -> (routingFor(index) as? ModelRouting.Decision.Resolved)?.family?.familyId ?: ModelRouting.UNRESOLVED_KEY },
+                { it },
+            ),
+        )
+        var processedCount = 0
+
+        for (index in groupedOrder) {
+            val row = rows[index]
             checkCanceled(shouldCancel)
 
             val langSettings = languageSettings[row.localeTag]
             if (langSettings?.disabled == true) {
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
                 continue
             }
 
@@ -89,31 +122,25 @@ class LocalAiTranslationService(
                     status = RowStatus.ERROR,
                     message = "Unsupported locale mapping for ${row.localeTag}",
                 )
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
                 continue
             }
 
-            // E-3/E-4: resolve the model per language, not once per batch. A hybrid mode may use
-            // a different family for every row, and a refusal here must be visible, not a silent
-            // fallback to some other model.
-            val decision = ModelRouting.effectiveModel(
-                mode = if (settings.providerType == TranslationProviderType.OLLAMA) settings.routingMode else RoutingMode.SPECIFIC,
-                localeTag = effectiveLocaleTag,
-                selectedFamilyId = settings.selectedFamilyId(),
-                installed = installedModelsProvider(),
-            )
+            // E-3/E-4: the decision was precomputed for residency grouping; a refusal must stay
+            // visible rather than falling back to some other model.
+            val decision = routingFor(index)
             val modelForRow = when (decision) {
                 is ModelRouting.Decision.Resolved -> decision.family.ollamaTag
                 is ModelRouting.Decision.NotMeasured -> {
                     LOG.info("No measured model for '$effectiveLocaleTag': ${decision.reason}")
                     mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
-                    onProgress(mutableRows.toList(), index + 1, null)
+                    onProgress(mutableRows.toList(), ++processedCount, null)
                     continue
                 }
                 is ModelRouting.Decision.Blocked -> {
                     LOG.warn("Routing blocked for '$effectiveLocaleTag': ${decision.reason}")
                     mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
-                    onProgress(mutableRows.toList(), index + 1, null)
+                    onProgress(mutableRows.toList(), ++processedCount, null)
                     continue
                 }
             }
@@ -126,7 +153,7 @@ class LocalAiTranslationService(
                 modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
                     mutableRows[index] = row.copy(proposedText = partialText)
-                    onProgress(mutableRows.toList(), index, speed)
+                    onProgress(mutableRows.toList(), processedCount, speed)
                 },
             )
             mutableRows[index] = translatedRow
@@ -152,7 +179,7 @@ class LocalAiTranslationService(
                 onProgress(mutableRows.toList(), rows.size, null)
                 break
             } else {
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
             }
         }
 

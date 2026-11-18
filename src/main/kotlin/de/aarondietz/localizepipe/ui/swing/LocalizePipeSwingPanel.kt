@@ -283,9 +283,11 @@ class LocalizePipeSwingPanel(
 
             // D-4: one severity computation per visible language per refresh, memoized in the
             // evaluator; the row loop below only looks values up.
-            val severityByTag = SeverityEvaluator.severityIndex(
-                selectedModelId = project.service<TranslationSettingsService>().activeModel(),
+            val settings = project.service<TranslationSettingsService>()
+            val severityByTag = SeverityEvaluator.modeIndex(
+                mode = settings.routingMode,
                 localeTags = selectedGroup.rows.map { it.localeTag },
+                selectedFamilyId = settings.selectedFamilyId(),
                 sourceLocaleTag = sourceLocaleTag,
             )
             val sortedLocaleRows = selectedGroup.rows.sortedBy { it.localeTag }

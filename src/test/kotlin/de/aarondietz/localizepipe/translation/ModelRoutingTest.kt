@@ -83,6 +83,23 @@ class ModelRoutingTest {
     }
 
     @Test
+    fun anInstalledButWorseFamilyBeatsABetterUninstalledOneOnlyWhenInstalledIsKnown() {
+        // ar: 12B is EXCELLENT 9.06, 9B is knocked out. With 9B installed we take 9B; with an
+        // unknown set we take the better measured family. That is the actual invariant, asserted
+        // here rather than described.
+        val known = ModelRouting.effectiveModel(
+            RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b",
+            InstalledModels.Known(setOf("index-translate:9b")),
+        ) as ModelRouting.Decision.Resolved
+        val unknown = ModelRouting.effectiveModel(
+            RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b", InstalledModels.Unknown,
+        ) as ModelRouting.Decision.Resolved
+        assertEquals("index-translate-9b", known.family.familyId)
+        assertEquals("translategemma-12b", unknown.family.familyId)
+        assertNotEquals(known.family.familyId, unknown.family.familyId)
+    }
+
+    @Test
     fun installedFamiliesArePreferredButUnknownInstallationDoesNotReorderTheTable() {
         val unknown = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b")
         val installedOnly9B = ModelRouting.effectiveModel(
@@ -98,18 +115,57 @@ class ModelRoutingTest {
     }
 
     @Test
-    fun aNineBMachineCanStillUseSpecificNineB() {
-        // The whole point of D9: 12 GB of RAM cannot run 12B comfortably but must still translate.
+    fun aNineBMachineCanActuallyUseSpecificNineB() {
+        // D9, and gate review 7 finding 2: SPECIFIC must be judged on the SELECTED family, not on
+        // the whole catalog. A 12 GB machine with 9B selected is feasible, full stop.
         val feasibility = ModelRouting.feasibility(
             mode = RoutingMode.SPECIFIC,
             installed = InstalledModels.Known(setOf("index-translate:9b")),
             freeDiskGb = 100,
             totalRamGb = 12,
+            selectedFamilyId = "index-translate-9b",
         )
-        // SPECIFIC covers the whole catalog, whose heaviest member needs more than 12 GB, so the
-        // mode is reported infeasible for the *catalog*; the message must name the 9B alternative.
+        assertTrue("12 GB with 9B selected must be feasible: ${feasibility.detail}", feasibility.feasible)
+        assertEquals(6.4, feasibility.storageGb, 0.001)
+        assertTrue(feasibility.missingFamilies.isEmpty())
+    }
+
+    @Test
+    fun specificModeWithoutASelectionIsInfeasibleWithAPickOneMessage() {
+        val feasibility = ModelRouting.feasibility(
+            mode = RoutingMode.SPECIFIC,
+            installed = InstalledModels.Unknown,
+            freeDiskGb = 100,
+            totalRamGb = 64,
+            selectedFamilyId = null,
+        )
         assertFalse(feasibility.feasible)
-        assertTrue(feasibility.detail.contains("9B"))
+        assertTrue(feasibility.detail.contains("no model is selected"))
+    }
+
+    @Test
+    fun theNineBAlternativeIsOnlyOfferedWhenItActuallyFits() {
+        // 20 GB cannot run the 27B the user selected; 9B fits and should be named.
+        val big = ModelRouting.feasibility(
+            mode = RoutingMode.SPECIFIC,
+            installed = InstalledModels.Unknown,
+            freeDiskGb = 100,
+            totalRamGb = 20,
+            selectedFamilyId = "translategemma-27b",
+        )
+        assertFalse(big.feasible)
+        assertTrue(big.detail.contains("Index-Translate 9B"))
+
+        // 4 GB cannot run 9B either, so the evaluator must not claim it can.
+        val tiny = ModelRouting.feasibility(
+            mode = RoutingMode.SPECIFIC,
+            installed = InstalledModels.Unknown,
+            freeDiskGb = 100,
+            totalRamGb = 4,
+            selectedFamilyId = "translategemma-27b",
+        )
+        assertFalse(tiny.feasible)
+        assertFalse("4 GB cannot run a 6.4 GB model; do not promise it", tiny.detail.contains("is a valid specific-model choice"))
     }
 
     @Test
@@ -123,7 +179,14 @@ class ModelRoutingTest {
     @Test
     fun aGenerousMachineIsFeasibleInEveryMode() {
         for (mode in RoutingMode.entries) {
-            val feasibility = ModelRouting.feasibility(mode, InstalledModels.Known(emptySet()), 1000, 128)
+            val feasibility = ModelRouting.feasibility(
+                mode = mode,
+                installed = InstalledModels.Known(emptySet()),
+                freeDiskGb = 1000,
+                totalRamGb = 128,
+                // SPECIFIC is judged on the selected family, so it needs one to be feasible at all.
+                selectedFamilyId = if (mode == RoutingMode.SPECIFIC) "translategemma-12b" else null,
+            )
             assertTrue("$mode should be feasible on a 128 GB machine: ${feasibility.detail}", feasibility.feasible)
         }
     }
@@ -139,17 +202,24 @@ class ModelRoutingTest {
     }
 
     @Test
-    fun residencyGroupingKeepsOneFamilyPerGroup() {
-        val tags = listOf("ar", "be", "es", "hi", "am", "kr")
+    fun residencyGroupingKeepsOneFamilyPerGroupAndActuallyReorders() {
+        // Gate review 7 called the previous assertions vacuous: they followed from the map's
+        // construction. This one names the families and checks the interleaved input is grouped.
+        val tags = listOf("be", "ar", "kr", "es", "hi", "am")
         val groups = ModelRouting.groupByEffectiveModel(
             items = tags,
             localeTagOf = { it },
             resolve = { ModelRouting.effectiveModel(RoutingMode.EXTENDED_HYBRID, it, "translategemma-12b") },
         )
-        // Every group is a single family, which is what makes one-resident-at-a-time possible.
-        assertEquals(groups.size, groups.map { it.first }.distinct().size)
         assertEquals(tags.size, groups.sumOf { it.second.size })
-        assertFalse(groups.any { it.first == ModelRouting.UNRESOLVED_KEY && it.second.isEmpty() })
+        assertEquals("a language must appear exactly once", tags.sorted(), groups.flatMap { it.second }.sorted())
+        // be needs a heavy family while ar does not; grouping must separate them, so a batch does
+        // not toggle residency on every row.
+        val heavyGroups = groups.filter { it.second.contains("be") }
+        val arGroup = groups.first { it.second.contains("ar") }
+        assertTrue("be and ar must land in different groups", heavyGroups.none { it == arGroup })
+        // And the ordering is by family id, so the output is deterministic.
+        assertEquals(groups.map { it.first }.sorted(), groups.map { it.first })
     }
 
     @Test
@@ -161,8 +231,11 @@ class ModelRoutingTest {
                 assertFalse("$mode references deprecated $familyId", family!!.deprecated)
             }
         }
-        assertTrue(RoutingMode.SMALL_HYBRID.neverEscalates)
-        assertTrue(RoutingMode.SMALL_HYBRID.familyIds.none { it in heavyFamilies })
+        // Check the DATA, not the enum's own definition of itself.
+        assertTrue(
+            "small hybrid family list must contain no heavy family",
+            RoutingMode.SMALL_HYBRID.familyIds.none { it in heavyFamilies },
+        )
     }
 
     @Test
