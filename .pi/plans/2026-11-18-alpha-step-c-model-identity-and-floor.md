@@ -57,6 +57,34 @@ Step B for the catalog (display names, footprints). Not on routing.
 - **Tests updated, not deleted**: `TranslateGemmaSizingGuideTest` now asserts `null` below the floor and for unknown RAM, plus the new floor guidance and the legacy-4B parse; `TranslationSettingsServiceTest` covers the manual-4B preservation and the auto-derived migration, and its HF expectations moved to 12B. Full `gradlew test` suite passes.
 - **One conflict found and fixed while implementing**: `activeEndpoint()` carried its own `?: "google/translategemma-4b-it"` fallback that the plan's file list did not mention. Removing only the documented call sites would have left 4B reachable through the endpoint.
 
+## Gate review 6 (scoped delegate, Step C only) — findings and disposition
+
+A single-reviewer, four-file review (framed narrowly after the five-model workflows overflowed
+their response contract). Ten findings, all folded in:
+
+- **C1 (critical, mine)** — the save path substituted the machine recommendation for an empty
+  selection, which made "no model selected" unreachable from the UI and, because the setter
+  always sets `ollamaModelManuallySelected = true`, silently reclassified an auto-derived user as
+  manual just by pressing OK. Fixed with `setOllamaModelFromUi`: empty clears the value *and* the
+  flag, the recommendation keeps a user auto-derived, anything else pins a manual choice.
+- **C1b** — the test-translation snapshot did the same substitution; it now passes null through.
+- **H1** — the Ollama availability check painted a red "Enter an Ollama model" error for exactly
+  the users this step exists to help. Blank now skips the check with a neutral message.
+- **H2/H3** — the two tests named for the legacy migration and for defaults never exercised either
+  (a fresh service took the blank branch; an assignment through the setter made the "default"
+  assertion vacuous). Replaced with real cases, plus the named missing ones: legacy 4B *variant*
+  migrating, a manually chosen 4B variant surviving, empty-save keeping auto, recommendation-write
+  keeping auto, explicit different model pinning, blank+manual reading as nothing, the legacy HF
+  repository, and that neither selector resolves a deprecated family.
+- **Minor** — `isModified()` compared `""` to `null` and was permanently true (fixed);
+  `huggingFaceModel` normalised null but not blank and `activeEndpoint()` read raw state (both now
+  go through the property); legacy detection was an exact string match, so `translategemma:4b-…`
+  variants slipped through (now family-based via `sizeForModelId`); the 4B → 12B migration had no
+  Hugging Face counterpart (added, gated on the old hardcoded default so a hand-typed custom repo
+  is preserved); and the blocked-translation path returns before any progress callback, so the
+  tool window reports "0 written, N errors" with the actionable text only in the row messages —
+  recorded here as known, not fixed, because the progress contract belongs to Step E.
+
 ## Rollback
 
 Revert the commit; settings schema is unchanged (no new field), so no migration is needed to go back.

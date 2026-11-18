@@ -24,6 +24,8 @@ class TranslationSettingsService :
     SimplePersistentStateComponent<TranslationSettingsService.TranslationState>(TranslationState()) {
     companion object {
         private const val LEGACY_OLLAMA_DEFAULT_MODEL = "translategemma:4b"
+        /** The Hugging Face default shipped before Step C; the same legacy sentinel, in repo form. */
+        private const val LEGACY_HF_DEFAULT_MODEL = "google/translategemma-4b-it"
 
         fun defaultOllamaModelForMachine(): String? {
             val totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
@@ -80,9 +82,11 @@ class TranslationSettingsService :
     var ollamaModel: String?
         get() {
             val storedModel = state.ollamaModel?.trim().orEmpty()
-            // Auto-derived users follow the machine recommendation; a manual choice is never
-            // overwritten, including a manually chosen legacy 4B.
-            if (!state.ollamaModelManuallySelected && (storedModel.isBlank() || storedModel == LEGACY_OLLAMA_DEFAULT_MODEL)) {
+            // Auto-derived users follow the machine recommendation. Legacy detection is by
+            // FAMILY, not by exact string, so `translategemma:4b-instruct-q4_K_M` on an
+            // auto-derived user migrates too instead of quietly reaching a request.
+            val isLegacyFourB = TranslateGemmaSizingGuide.sizeForModelId(storedModel) == TranslateGemmaSize.SIZE_4B
+            if (!state.ollamaModelManuallySelected && (storedModel.isBlank() || isLegacyFourB)) {
                 return defaultOllamaModelForMachine()
             }
             return storedModel.ifBlank { null }
@@ -91,6 +95,29 @@ class TranslationSettingsService :
             state.ollamaModel = value
             state.ollamaModelManuallySelected = true
         }
+
+    /**
+     * Persist what the settings UI actually shows, without inventing a value (D10).
+     *
+     * - empty selection clears the stored model *and* the manual flag, so "nothing selected" is
+     *   reachable and a later hardware/app change can pick a model again;
+     * - a value identical to the machine recommendation keeps an auto-derived user auto-derived;
+     * - anything else is a deliberate choice and is pinned.
+     */
+    fun setOllamaModelFromUi(value: String?) {
+        val trimmed = value?.trim().orEmpty()
+        if (trimmed.isEmpty()) {
+            state.ollamaModel = null
+            state.ollamaModelManuallySelected = false
+            return
+        }
+        if (!state.ollamaModelManuallySelected && trimmed == defaultOllamaModelForMachine()) {
+            state.ollamaModel = trimmed
+            return
+        }
+        state.ollamaModel = trimmed
+        state.ollamaModelManuallySelected = true
+    }
 
     var ollamaRuntimeMode: OllamaRuntimeMode
         get() = state.ollamaRuntimeMode
@@ -105,7 +132,16 @@ class TranslationSettingsService :
         }
 
     var huggingFaceModel: String
-        get() = state.huggingFaceModel ?: "google/translategemma-12b-it"
+        get() {
+            val stored = state.huggingFaceModel?.trim().orEmpty()
+            // The old hardcoded default was the 4B repository, so a user who never touched this
+            // field is still pointed at a family we never evaluated. A hand-typed custom 4B repo
+            // is left alone: it is indistinguishable from a manual choice.
+            if (stored == LEGACY_HF_DEFAULT_MODEL) {
+                return "google/translategemma-12b-it"
+            }
+            return stored.ifBlank { "google/translategemma-12b-it" }
+        }
         set(value) {
             state.huggingFaceModel = value
         }
@@ -152,9 +188,9 @@ class TranslationSettingsService :
             TranslationProviderType.OLLAMA -> "${state.ollamaBaseUrl ?: "http://127.0.0.1:11434"}/api/generate"
             TranslationProviderType.HUGGING_FACE -> {
                 val baseUrl = state.huggingFaceBaseUrl ?: "https://api-inference.huggingface.co"
-                // D8: never fall back to the deprecated 4B repository.
-                val model = state.huggingFaceModel ?: "google/translategemma-12b-it"
-                "$baseUrl/models/$model"
+                // Read through the property, not the raw state: the getter is what applies the
+                // legacy-4B migration and the blank fallback (gate review 6, minor).
+                "$baseUrl/models/$huggingFaceModel"
             }
         }
     }

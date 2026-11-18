@@ -287,7 +287,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 selectedSourceLocaleTag() != projectSettings.sourceLocaleTag() ||
                 providerCombo.selectedItem != appSettings.providerType ||
                 ollamaBaseUrlField.text.trim() != appSettings.ollamaBaseUrl() ||
-                selectedModel(ollamaModelCombo) != appSettings.ollamaModel() ||
+                selectedModel(ollamaModelCombo).ifBlank { null } != appSettings.ollamaModel() ||
                 ollamaRuntimeModeCombo.selectedItem != appSettings.ollamaRuntimeMode() ||
                 huggingFaceBaseUrlField.text.trim() != appSettings.huggingFaceBaseUrl() ||
                 selectedModel(huggingFaceModelCombo) != appSettings.huggingFaceModel() ||
@@ -310,11 +310,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
         appSettings.providerType = providerCombo.selectedItem as TranslationProviderType
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
-        // Never write an empty/default model: selecting nothing must stay "nothing" so the
-        // translation entry point can block instead of guessing (D10).
-        val chosenOllamaModel: String? = selectedModel(ollamaModelCombo).ifBlank { null }
-            ?: TranslationSettingsService.defaultOllamaModelForMachine()
-        chosenOllamaModel?.takeIf { it.isNotBlank() }?.let { appSettings.ollamaModel = it }
+        // D10: write exactly what the user chose. Substituting the machine recommendation here
+        // made "no model selected" unreachable from the UI and flipped auto-derived users to
+        // manual just by pressing OK (gate review 6, C1).
+        appSettings.setOllamaModelFromUi(selectedModel(ollamaModelCombo))
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
         appSettings.huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim()
@@ -554,8 +553,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             providerType = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
-            ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null }
-                ?: TranslationSettingsService.defaultOllamaModelForMachine(),
+            ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null },
             ollamaRuntimeMode = ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO,
             huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim().ifBlank { "https://api-inference.huggingface.co" },
             huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" },
@@ -655,6 +653,16 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
         val baseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" }
         val model = selectedModel(ollamaModelCombo)
+        // H1: no model is a legitimate state below the RAM floor, not an input error. Without this
+        // the settings panel opened red for exactly the users Step C is meant to help.
+        if (model.isBlank()) {
+            ollamaAvailabilityCheckGeneration++
+            latestOllamaCheckStatus = null
+            ollamaModelAvailabilityLabel.foreground = JBColor.GRAY
+            ollamaModelAvailabilityLabel.text = "No model selected."
+            updateOllamaPullButtonEnabled()
+            return
+        }
         val timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong()
         val generation = ++ollamaAvailabilityCheckGeneration
 
