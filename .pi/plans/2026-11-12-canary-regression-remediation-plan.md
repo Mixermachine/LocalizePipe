@@ -111,17 +111,17 @@ Preserve all format specifiers (%s, %1$s, %d, %.2f) and HTML/XML tags exactly.
 ## Execution Phases
 
 ### Phase 1: Testbed & Native Envelope Synchronization
-- Update `.pi/eval_dataset/custom_steering_instructions_pruned.json` with the 12 reinforced candidate instructions (all linter-clean positive canonical forms).
+- Update `eval/dataset/custom_steering_instructions_pruned.json` with the 12 reinforced candidate instructions (all linter-clean positive canonical forms).
 - Synchronize prompt builders across test scripts:
   - Update `.pi/scripts/test_elevated_system_prompt.js` with Google's streamlined TranslateGemma envelope and clean Index-Translate ChatML envelope.
   - Update `buildSteeredPrompt` in `.pi/scripts/iterate_language_steering.js` to use identical dual-track native envelopes for Phase 4 iterations.
 
 ### Phase 2: Canary GPU Generation (Round 1: 16 Targets $\times$ 2 Models)
 - Run translations across `translategemma:12b` and `index-translate:9b` (32 runs, 1,408 strings) in the visible desktop console window (`--window`).
-- Save outputs to `.pi/eval_remediated_translations/<model_slug>/<tag>.json`.
+- Save outputs to `eval/remediated_translations/<model_slug>/<tag>.json`.
 
 ### Phase 3: Automated Audits & Gap Analysis (Round 1)
-- Run deterministic pre-checks and Gemini 3.8 Flash audits across all 32 runs into `.pi/eval_remediated_verdicts/`.
+- Run deterministic pre-checks and Gemini 3.8 Flash audits across all 32 runs into `eval/remediated_verdicts/`.
 - Identify any targets with residual regressions, knockouts, or missing score parity.
 - Exempt controls: High-resource controls (`de`, `fr`, `es`, `ja`) remain unsteered (`""`) and are never fed into `PromptMutationEngine`.
 
@@ -135,7 +135,7 @@ Preserve all format specifiers (%s, %1$s, %d, %.2f) and HTML/XML tags exactly.
   - Winning prompts persist with `.bak` safety backups.
 
 ### Phase 5: Final Non-Regression Gate Analysis & Report Synthesis
-- Generate full comparative matrix (`.pi/eval_reports/canary_remediation_comparison.md`) comparing best rounds against original baselines.
+- Generate full comparative matrix (`eval/reports/canary_remediation_comparison.md`) comparing best rounds against original baselines.
 - Verify all 5 Non-Regression Gates:
   1. Controls on TranslateGemma restored ($\ge 9.30$).
   2. Controls on Index-Translate maintain elevated scores (`de >= 8.40`, `fr >= 7.60`, `ja >= 8.60`, `es >= 9.60`).

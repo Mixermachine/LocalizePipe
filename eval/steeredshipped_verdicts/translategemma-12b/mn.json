@@ -1,0 +1,150 @@
+{
+  "target_tag": "mn",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Hallucinated meaning: 'Алдаануудыг идэвлүүлэх' (activate errors) instead of notifications."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Баялдалтай' (wealthy) is not the commerce term for 'In stock'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Одоо хэрэгтэй байна' (currently needed) instead of 'Active now'."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Шинэчлэн үзэх' (refresh/view) instead of 'Searching…'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Бөөнө' is nonsense; standard phrasing missing."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Garbled: 'Тооноор 8 ширхэгтэй, дунд нь тоотой' misstates the rule."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Хэмжээт хувьсалуудыг устгах уу' (delete variables?) hallucinated instead of account deletion."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Mangled meaning: 'access your location' rendered as 'associated with location'."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Сонсоогүй' (did not listen) instead of 'Optional'."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Meaning inverted: 'sing to a song' instead of tapping the heart to favorite."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'e.g.' example framing dropped; bare address."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Doubled '$$%s' breaks currency formatting and 'From' semantics absent elsewhere."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Үгийн хувилбар' (word version) and 'Билдсэн хугацаа' (build time) hallucinated labels."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Garbled instruction: 'Утганы дугаарыг оруулна' (enter value's number) instead of phone number; step ordering unnatural."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Unbalanced quote '%3$s\"' and 'тохируулгаар бүртгэлтүүдийг' awkward for search results."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'урдчилсан чанар' (pre-set quality) for 'default quality' borderline; overall acceptable but stilted."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Хэлээр өөрчлөхөд' (change by language) awkward for 'Changing language'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'%1f' corrupts the '%.1f' float placeholder."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both <b> tags dropped."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Entire <a href=\"%s\">Contact support</a> anchor and %s placeholder dropped."
+    }
+  ],
+  "summary_notes": "Severe comprehension failures across UI microcopy: hallucinated content (dialog_delete_account, toggle_notif, err_required, hint_empty_favorite, lbl_optional, fmt_update_release_notes, fmt_onboarding_step). Three deterministic slot corruptions confirmed (%.1f→%1f, dropped <b> tags, dropped <a> anchor with %s), plus doubled $$, missing 'ago' semantics, and mangled quotes. Cyrillic script fully consistent. Morphology mostly plausible but button register often declarative rather than imperative, and several lexical choices are wrong words, not just unnatural. | Severe semantic mistranslations across many UI strings; three deterministic slot corruptions confirmed (%.1f, <b> tags, <a> anchor). Cyrillic script is consistently used, but lexical naturalness and grammar are heavily defective with hallucinated meanings. | Pervasive semantic mistranslations across UI strings (notifications, stock, account deletion, sync, release notes), multiple placeholder/markup corruptions ($$, %.1f, <b>, <a>, quotes, xliff), and ungrammatical or nonsensical morphology. Cyrillic script itself is consistent. Far below shipping quality for mn mobile microcopy.",
+  "overall_score": 4.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 2,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 3,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:40.952Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

@@ -1,0 +1,16 @@
+{
+  "target_tag": "nl",
+  "arm": "C",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 3.8
+  },
+  "pure_linguistic_score": 4.98,
+  "overall_score": 5.33,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity fell below 7.0 due to severe chain-of-thought leakage corrupting HTML tags, positional specifiers, and terminating mid-sentence across multiple strings.",
+  "summary_notes": "The model suffered catastrophic prompt collapse on several strings by outputting raw internal reasoning instead of translations, destroying markup and format specifiers. Surviving translations exhibited unidiomatic translationese like 'Werp concept af' and untranslated ICU plurals."
+}

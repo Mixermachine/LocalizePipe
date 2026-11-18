@@ -1,0 +1,150 @@
+{
+  "target_tag": "ky",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 3,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 1
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no Kyrgyz output at all."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text instead of translation."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text instead of translation."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text instead of translation."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text instead of translation."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Leaked reasoning; %s placeholder absent from any produced target text."
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "All placeholders %1$s %2$s %3$s lost; only English reasoning emitted."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%.1f placeholder lost; leaked reasoning."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%s lost; target truncated mid-word ('муру'), leaked reasoning."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning, no usable translation."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked truncated reasoning, no complete translation."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%d%% placeholder lost; leaked reasoning, no final translation."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target field empty; string untranslated."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning; no Kyrgyz microcopy produced."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning, truncated, untranslated."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning, untranslated."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning, untranslated."
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholders %1$s/%2$s lost; only English reasoning emitted."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholders %1$s/%2$s lost; leaked reasoning only."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "xliff:g tags stripped; source restructured with bare %1$s/%2$s, losing XLIFF inline markup."
+    }
+  ],
+  "summary_notes": "Catastrophic quality failure driven by model output leaking English chain-of-thought into ~15 target fields (btn_discard, badge_stock, status_active, nav_close_verb, label_close_adj, fmt_greeting_single, fmt_positional_reorder, fmt_filesize_float, fmt_relative_time, hint_email, dialog_permission_location, fmt_percent_progress, dialog_discard_confirm, state_disabled_parenthetical, desc_setting_technical_stream, dialog_lifecycle_warning, a11y_voice_message_scrub, crypto_e2ee_identity_reset) plus one empty field (btn_retry). All five deterministic slot-corruption warnings confirmed: fmt_positional_reorder, fmt_icu_items, a11y_voice_message_scrub, and crypto_e2ee_identity_reset lost all placeholders; account_delete_xliff_fmt lost its xliff:g tags. Where translations did land, Kyrgyz is mostly idiomatic (dialog_sync_conflict_long, fmt_named_tokens, legal_terms_html are solid), but fmt_onboarding_step uses Russian 'Шаг/из' and err_password_rule uses Russian 'Пароль'. Grammatically clean segments cannot offset the wholesale placeholder destruction and reasoning-text leakage. | Severe production failure: roughly 19 of 37 strings contain leaked English chain-of-thought reasoning instead of translations, one is empty (btn_retry), and several placeholder-bearing strings lost their format tokens. ICU plural syntax destroyed in fmt_icu_items, xliff tags stripped in account_delete_xliff_fmt. The few clean strings (btn_save, dialog_delete_account, fmt_named_tokens, fmt_search_results, dialog_sync_conflict_long) show competent Kyrgyz, but Russian interference (Шаг/из, Пароль) and truncated imperatives (күйгүз) recur. Steering directive compliance is irrelevant given the leakage. | Output is severely degraded by chain-of-thought leakage: 15+ strings contain raw English reasoning instead of translations, and 8 placeholder-bearing strings lost their placeholders entirely. Of the strings actually translated, quality is mixed: btn_save, dialog_delete_account, fmt_plural_unread, fmt_search_results, fmt_duration_split, legal_terms_html, markup_inline_link are largely correct natural Kyrgyz; fmt_onboarding_step contains Russian lexical intrusions and wrong verb choice; btn_retry is empty. Deterministic slot corruption confirmed in the 5 flagged strings. Script fidelity issues are dominated by English leakage rather than Latin-in-Cyrillic errors.",
+  "overall_score": 2.05,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 1 < 7.0 and script_fidelity 3 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 4,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 0,
+      "script_fidelity": 4,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 1
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 1
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:01:47.773Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

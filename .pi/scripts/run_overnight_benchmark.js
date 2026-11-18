@@ -34,7 +34,9 @@ if (process.stdout._handle && process.stdout._handle.setBlocking) {
 }
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const TARGETS_CATALOG = path.join(ROOT_DIR, 'eval_dataset/all_supported_targets.json');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const TARGETS_CATALOG = dataPath('dataset/all_supported_targets.json');
 
 // Configuration
 let OLLAMA_HOST = process.env.OLLAMA_HOST || '192.168.178.41';
@@ -150,7 +152,7 @@ function launchSubagentReviewWindow(modelCfg, targetTags) {
 }
 
 async function waitForVerdicts(modelCfg, targetTags) {
-  const verdictsDir = path.join(ROOT_DIR, 'eval_verdicts', modelCfg.slug);
+  const verdictsDir = dataPath('verdicts'), modelCfg.slug);
   const pending = targetTags.filter(t => !fs.existsSync(path.join(verdictsDir, `${t}.json`)));
   if (pending.length === 0) {
     console.log(`${GREEN}All ${targetTags.length} reviews already complete for ${modelCfg.label}!${RESET}`);

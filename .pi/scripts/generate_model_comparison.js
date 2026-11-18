@@ -3,13 +3,13 @@
  * LocalizePipe: Multi-Model Benchmark Comparison Generator
  *
  * Reads verdicts from:
- *   .pi/eval_verdicts/translategemma-12b/
- *   .pi/eval_verdicts/index-translate-9b/
- *   .pi/eval_verdicts/translategemma-27b/
- *   .pi/eval_verdicts/index-translate-35b/
+ *   eval/verdicts/translategemma-12b/
+ *   eval/verdicts/index-translate-9b/
+ *   eval/verdicts/translategemma-27b/
+ *   eval/verdicts/index-translate-35b/
  *
  * Generates terminal side-by-side matrix, lightweight duo analysis,
- * and markdown report in .pi/eval_reports/
+ * and markdown report in eval/reports/
  */
 
 const fs = require('fs');

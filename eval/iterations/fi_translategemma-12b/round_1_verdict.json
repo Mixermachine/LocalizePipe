@@ -1,0 +1,99 @@
+{
+  "target_tag": "fi",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.17,
+  "scores": {
+    "placeholder_markup_integrity": 4.5,
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.4,
+    "grammar_accuracy": 6,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "MARKUP_CORRUPTION",
+      "severity": "CRITICAL",
+      "description": "Closing HTML tag is truncated as '</a' instead of '</a>'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "SEMANTIC_INVERSION",
+      "severity": "CRITICAL",
+      "description": "Action verbs 'Upload' and 'Download' are mistranslated as 'Lataa' and 'Synkronoi', inverting destructive data direction."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "GRAMMAR_ERROR",
+      "severity": "MAJOR",
+      "description": "Double finite verb error 'ovat eroavat merkittävästi' instead of 'eroavat merkittävästi'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "issue_type": "MISTRANSLATION",
+      "severity": "MAJOR",
+      "description": "Passive attribution 'Uploaded by' translated as imperative/active 'Lataa käyttäjä' (Download user)."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "ICU_PLURAL_ERROR",
+      "severity": "MAJOR",
+      "description": "Finnish ICU plural 'other' category uses nominative plural '# kohteet' instead of partitive singular '# kohdetta'."
+    },
+    {
+      "string_id": "btn_retry",
+      "issue_type": "GRAMMATICAL_COLLOCATION",
+      "severity": "MODERATE",
+      "description": "Ungrammatical concatenation 'Napauta yritä uudelleen' instead of 'Yritä uudelleen napauttamalla' or 'Napauta yrittääksesi uudelleen'."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "TAUTOLOGY",
+      "severity": "MINOR",
+      "description": "Redundant repetition: 'hyväksyt käyttöehdot <b>Käyttöehdot</b>'."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "UI_PUNCTUATION_BLEED",
+      "severity": "MINOR",
+      "description": "Systematic addition of trailing periods to UI button labels and standalone badges."
+    }
+  ],
+  "review_notes": "Corrupted markup in 'markup_inline_link' and semantic mistranslation of Upload/Download in 'dialog_sync_conflict_long' create critical risks. Pervasive trailing periods on button labels and incorrect ICU plural cases further degrade localization quality."
+}

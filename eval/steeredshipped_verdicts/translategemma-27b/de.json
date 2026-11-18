@@ -1,0 +1,110 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 6
+  },
+  "defects": [
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol $ dropped; deterministic slot corruption flagged ($%s -> %s)."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol $ dropped from both slots; deterministic slot corruption flagged ($%.2f -> %.2f, twice)."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "grammar_morphology",
+      "issue": "Spelling error: 'kündbar' misspelled as 'kündbar'."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Adjective sense of 'Close' rendered as verb 'Schließen'; a label/adj context would read better (e.g. 'Geschlossen'), though ambiguous source limits severity."
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'items remaining' rendered as 'Noch %2$d Artikel verfügbar' adds 'verfügbar' (available) where 'übrig' or 'verbleibend' is more faithful, minor semantic drift."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol '$' dropped: '$%s / month' rendered as '%s pro Monat', losing the currency specifier and the '/' separator."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both '$' currency symbols dropped: 'From $%.2f to $%.2f' rendered as 'Von %.2f bis %.2f', leaving bare numeric placeholders without currency."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Release:' rendered as 'Erscheinungsdatum:' (release date) — semantic drift, 'Release-Notizen' or 'Version' would be more faithful."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol $ dropped: '$%s' rendered as '%s', losing the dollar specifier"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both '$%.2f' currency placeholders reduced to bare '%.2f', stripping the $ sign twice"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'um einen Song zu speichern' shifts meaning; source means save it here (favorites list), not save the song generally"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Bearbeiten fortsetzen' is stiff; idiomatic UI microcopy is 'Weiter bearbeiten'"
+    }
+  ],
+  "summary_notes": "Overall strong, idiomatic German UI microcopy with correct formal register and natural phrasing. Main damage is deterministic slot corruption: both currency strings lost the $ symbol, directly conflicting with the directive's requirement to preserve all format specifiers exactly. One clear spelling error (kündbar). Placeholder and tag handling otherwise flawless, including ICU plural, xliff, HTML, and positional reorderings. | Overall fluent, natural German UI microcopy with correct infinitive buttons and polite forms. Two deterministic slot corruptions both involve dropped '$' currency markers (paywall_subscription_pricing, fmt_currency_range), a systematic pattern suggesting the steering directive's 'preserve all format specifiers' did not fully protect literal currency prefixes. XLIFF tags, ICU plural, positional and named placeholders all intact. | Overall fluent, idiomatic German with correct formal register, punctuation, and well-reordered placeholders (fmt_relative_time, fmt_multi_hetero excellent). Xliff, ICU plural, HTML tags, and named tokens all preserved. Main deductions: two deterministic currency-sign drops ($%s, $%.2f x2) and minor naturalness dings on two strings.",
+  "overall_score": 7.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 2,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:56:03.291Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

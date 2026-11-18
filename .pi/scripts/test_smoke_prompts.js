@@ -72,7 +72,7 @@ function buildPrompt(model, text, targetName, targetTag, instruction, context) {
 }
 
 async function run() {
-  const instructions = JSON.parse(fs.readFileSync('.pi/eval_dataset/custom_steering_instructions.json', 'utf8'));
+  const instructions = JSON.parse(fs.readFileSync('eval/dataset/custom_steering_instructions.json', 'utf8'));
 
   // Test 1: zh-TW on Index-Translate 9B for status_active (previously had simplified '线')
   console.log('Testing zh-TW on Index-Translate 9B...');

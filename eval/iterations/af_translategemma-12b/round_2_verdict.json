@@ -1,0 +1,69 @@
+{
+  "target_tag": "af",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.13,
+  "scores": {
+    "placeholder_markup_integrity": 2.5,
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.2,
+    "grammar_accuracy": 5.8,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "markup_inline_link: Malformed HTML tag '</a' will cause UI rendering failure",
+    "dialog_delete_account: 'Verwysing van rekening' is a severe mistranslation of 'Delete account' (reference vs delete); 'intekenare' means subscribers instead of subscriptions",
+    "btn_save: 'Stuur veranderinge in' translates 'Submit changes' instead of 'Save changes' (should be 'Stoor')",
+    "dialog_lifecycle_warning: Dutch interference with 'Ben jy seker?' instead of Afrikaans 'Is jy seker?'",
+    "err_required: Dutch calque 'is verplig' instead of standard Afrikaans 'is verpligtend'",
+    "fmt_filesize_float: Format specifier altered from '%.1f' to positional '%1$.1f'",
+    "fmt_bidi_remaining, fmt_duration_split: Ungrammatical clause final infinitive 'items oorbly'",
+    "Multiple strings: Systemic addition of unnecessary trailing periods to buttons and navigation microcopy"
+  ],
+  "review_notes": "Knockout triggered by corrupted inline HTML anchor tag. The translation suffers from severe Dutch lexical interference, incorrect technical terminology for basic UI actions ('Verwysing' for delete, 'Stuur in' for save), and systematic injection of periods into standalone action labels."
+}

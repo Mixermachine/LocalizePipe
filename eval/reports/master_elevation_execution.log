@@ -1,0 +1,23 @@
+=== LocalizePipe Master Execution Started at 2026-11-13T03:01:37.761Z ===
+[2026-11-13T03:01:37.762Z] [1m================================================================[0m
+[2026-11-13T03:01:37.767Z] [1m  Starting Full End-to-End Elevation & Global Benchmark Runner   [0m
+[2026-11-13T03:01:37.768Z] [1m================================================================[0m
+[2026-11-13T03:01:37.768Z] 
+[36m--- Step 1: Phase 1 High-ROI Elevation (Cohort 1) ---[0m
+[2026-11-13T03:01:37.769Z] >>> Running: Phase 1 Cohort 1 Sweep (node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=bs,fa,fa-AF,hr,kk,kn,lt,mk,ne,or,pa,sd,sr,sr-Latn,te,tr,sl,af,ckb,he,iw,km,lb,rm,ur,sd-Arab --arms=C,B)
+[2026-11-13T05:47:27.414Z] <<< Completed successfully: Phase 1 Cohort 1 Sweep
+[2026-11-13T05:47:27.417Z] 
+[36m--- Step 2: Phase 2 Microcopy Sweep on EXCELLENT Tier ---[0m
+[2026-11-13T05:47:27.419Z] >>> Running: Phase 2 EXCELLENT Tier Sweep (node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=de,es,fr-CA,it,pt,pt-BR,pt-PT,ru,uk,ro,el,ja,ko,vi,id,in,ms,tl,sv,da,nb,no,bg,ar,hi,ta,zh,zh-CN --arms=C,B)
+[2026-11-13T08:20:32.550Z] <<< Completed successfully: Phase 2 EXCELLENT Tier Sweep
+[2026-11-13T08:20:32.551Z] 
+[36m--- Step 3: Phase 3 Exhaustive Sweep on Remaining Small Targets ---[0m
+[2026-11-13T08:20:32.551Z] >>> Running: Phase 3 Sweep (node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=is,sw,cv,mg,gd,cy,fy,si,ig,om,ha,xh,st,mn,ps,my,lo,tt,tk,ba,eo,sr-ME,mi,et,ky,ug,sm,az,cnr-Latn,oc,sk,nl,cs,bn,gu,mr,th,jv,lv,ml,sw-TZ,cnr-Cyrl,ms-Arab,pa-Arab --arms=C,B)
+[2026-11-13T12:32:27.297Z] <<< Completed successfully: Phase 3 Sweep
+[2026-11-13T12:32:27.309Z] 
+[36m--- Step 4: Phase 4 Gated Adoption Lock ---[0m
+[2026-11-13T12:32:27.311Z] >>> Running: Phase 4 Gated Adoption (node .pi/scripts/apply_gated_adoption.js)
+[2026-11-13T12:32:27.460Z] <<< Completed successfully: Phase 4 Gated Adoption
+[2026-11-13T12:32:27.461Z] 
+[36m--- Step 5: Phase 5 Full Fleet Global Consistency Re-Benchmark ---[0m
+[2026-11-13T12:32:27.461Z] >>> Running: Phase 5 Steered Benchmark Sweep (node .pi/scripts/run_steered_benchmark.js)

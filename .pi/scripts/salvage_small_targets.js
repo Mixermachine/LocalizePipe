@@ -21,12 +21,12 @@ const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const DATASET_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
+const DATASET_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
 
-const SALVAGE_TRANS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_salvage_translations');
-const SALVAGE_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_salvage_verdicts');
-const REPORT_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'salvage_small_targets_report.md');
-const CUSTOM_STEERING_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
+const SALVAGE_TRANS_DIR = path.join(PROJECT_ROOT, 'eval', 'salvage_translations');
+const SALVAGE_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'salvage_verdicts');
+const REPORT_PATH = path.join(PROJECT_ROOT, 'eval', 'reports', 'salvage_small_targets_report.md');
+const CUSTOM_STEERING_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
 
 let OLLAMA_HOST = '192.168.178.41';
 let OLLAMA_PORT = 11434;
@@ -686,9 +686,9 @@ function syncPromotions(rows) {
 
     // Copy translations and verdicts to remediated directory
     const transSrc = path.join(SALVAGE_TRANS_DIR, r.modelSlug, `${r.tag}.json`);
-    const transDst = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_translations', r.modelSlug, `${r.tag}.json`);
+    const transDst = path.join(PROJECT_ROOT, 'eval', 'remediated_translations', r.modelSlug, `${r.tag}.json`);
     const verdSrc = path.join(SALVAGE_VERDICTS_DIR, r.modelSlug, `${r.tag}.json`);
-    const verdDst = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_verdicts', r.modelSlug, `${r.tag}.json`);
+    const verdDst = path.join(PROJECT_ROOT, 'eval', 'remediated_verdicts', r.modelSlug, `${r.tag}.json`);
 
     fs.mkdirSync(path.dirname(transDst), { recursive: true });
     fs.mkdirSync(path.dirname(verdDst), { recursive: true });
@@ -697,7 +697,7 @@ function syncPromotions(rows) {
     if (fs.existsSync(verdSrc)) fs.copyFileSync(verdSrc, verdDst);
 
     // Also copy to eval_verdicts
-    const evalVerdDst = path.join(PROJECT_ROOT, '.pi', 'eval_verdicts', r.modelSlug, `${r.tag}.json`);
+    const evalVerdDst = path.join(PROJECT_ROOT, 'eval', 'verdicts', r.modelSlug, `${r.tag}.json`);
     fs.mkdirSync(path.dirname(evalVerdDst), { recursive: true });
     if (fs.existsSync(verdSrc)) fs.copyFileSync(verdSrc, evalVerdDst);
 

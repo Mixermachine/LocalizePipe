@@ -1,0 +1,150 @@
+{
+  "target_tag": "oc",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 1
+  },
+  "defects": [
+    {
+      "id": "dialog_permission_location",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English meta-reasoning instead of translation; string incomplete and unusable."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked English meta-reasoning, truncated mid-sentence; no Occitan output shipped."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked English meta-reasoning, truncated; translation never delivered."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: target is English reasoning text; the <a href=\"%s\"> anchor and %s placeholder are lost entirely."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: target is English reasoning, truncated mid-word; %1$s and %2$d placeholders absent, dialog text not delivered."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tanca' is a Catalan/Lengadocian regionalism; standard classical Occitan UI norm is 'Tampar' or 'Guardar' for a close action."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Same 'Tanca' used for the adjective sense 'Close'; no morphological distinction and non-standard lexeme."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Activatz ara' is an imperative ('Activate now'), not a status; natural microcopy would be 'Actiu ara' or 'En linha'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote after %3$s dropped: target ends 'per \"%3$s' without the trailing quote."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Aquesta accion pòt pas èsser desfaça' is ungrammatical; requires past participle agreement, e.g. 'pòt pas èsser anullada'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Totes vòstres donadas' — wrong gender agreement; should be 'Totas vòstras donadas'."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Imperative 'Cercatz automaticament… Passatz…' reads as user instructions for what is a system-behavior description; infinitive or third person ('cèrca automaticament') is natural."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Contunha d'editar' is 2nd person singular imperative; UI standard Occitan uses the polite plural 'Contunhatz d'editar', consistent with 'Introduïtz'/'Activatz' elsewhere."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Benvengut tornarmai' is masculine-only; gender-neutral greeting ('Benvenguda' or rephrasing) is typical for UI."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English chain-of-thought reasoning text instead of the translation."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English reasoning text; no valid Occitan string."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English reasoning; <a href=\"%s\"> markup dropped (matches deterministic slot warning)."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English reasoning text instead of the translation."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English reasoning; %1$s and %2$d placeholders absent (matches deterministic slot warning)."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Totes vòstres donadas personalas' — wrong gender agreement; should be 'Totas vòstras donadas'. Also 'desfaça' is not idiomatic; should be 'anullada'."
+    }
+  ],
+  "summary_notes": "Major failure: 5 strings (dialog_permission_location, btn_retry, dialog_lifecycle_warning, markup_inline_link, dialog_sync_conflict_long) shipped English meta-reasoning instead of Occitan, destroying placeholder integrity and wasting dialog content. Remaining translations are largely fluent classical-orthography Occitan with minor agreement slips ('desfaça', 'Totes vòstres donadas') and lexical inconsistencies ('Tanca', imperative vs status phrasing, singular/plural imperative mixing). | Five strings (dialog_permission_location, btn_retry, markup_inline_link, dialog_lifecycle_warning, dialog_sync_conflict_long) contain leaked English model reasoning instead of Occitan output, including both deterministic slot warnings. Remaining translations are largely competent classical-orthography Occitan with correct placeholders, but gender agreement errors in dialog_delete_account and misuse of imperatives in status/description strings reduce naturalness and grammar scores. | Core translated microcopy is largely fluent, natural Occitan in classical orthography with correct placeholders (fmt_greeting_single, fmt_positional_reorder, fmt_icu_items, account_delete_xliff_fmt intact). However, five strings (dialog_permission_location, btn_retry, dialog_lifecycle_warning, markup_inline_link, dialog_sync_conflict_long) are catastrophically corrupted with leaked English chain-of-thought and truncation, confirming the deterministic slot report; placeholder_markup_integrity is a near-total failure. Minor defects: agreement error in dialog_delete_account, missing closing quote in fmt_search_results, lost 'e.g.' framing in hint_email.",
+  "overall_score": 4.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 1 < 7.0 and script_fidelity 8 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 2,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 0
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 1
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:54:13.103Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

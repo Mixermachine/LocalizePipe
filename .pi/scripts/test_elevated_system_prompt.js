@@ -21,15 +21,17 @@ if (process.stdout._handle && process.stdout._handle.setBlocking) {
 }
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATASET_PATH = path.join(ROOT_DIR, 'eval_dataset/mobile_ui_strings_44.json');
-const PRUNED_INSTRUCTIONS_PATH = path.join(ROOT_DIR, 'eval_dataset/custom_steering_instructions_pruned.json');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const DATASET_PATH = dataPath('dataset/mobile_ui_strings_44.json');
+const PRUNED_INSTRUCTIONS_PATH = dataPath('dataset/custom_steering_instructions_pruned.json');
 
-const ELEVATED_TRANS_DIR = path.join(ROOT_DIR, 'eval_remediated_translations');
-const ELEVATED_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_remediated_verdicts');
+const ELEVATED_TRANS_DIR = dataPath('remediated_translations');
+const ELEVATED_VERDICTS_DIR = dataPath('remediated_verdicts');
 
-const CURRENT_STEERED_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_steered_verdicts');
-const BASELINE_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_verdicts');
-const REPORT_PATH = path.join(ROOT_DIR, 'eval_reports/canary_remediation_comparison.md');
+const CURRENT_STEERED_VERDICTS_DIR = dataPath('steered_verdicts');
+const BASELINE_VERDICTS_DIR = dataPath('verdicts');
+const REPORT_PATH = dataPath('reports/canary_remediation_comparison.md');
 
 let OLLAMA_HOST = process.env.OLLAMA_HOST || '192.168.178.41';
 let OLLAMA_PORT = parseInt(process.env.OLLAMA_PORT || '11434', 10);

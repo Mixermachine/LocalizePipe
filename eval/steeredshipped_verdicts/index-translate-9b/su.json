@@ -1,0 +1,105 @@
+{
+  "target_tag": "su",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 9,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s; source has paired quotes, target leaves quote unbalanced."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'salalanggengna' is a nonstandard/invented form; standard Sundanese uses 'salawasna' or 'salametna' for 'forever'."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ka tukang' for 'ago' is slightly literal; 'ka tukang' is acceptable Sundanese but 'lumangsung %s ka tukang' phrasing would read more naturally."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote after %3$s — source ends with \"%3$s\", target ends with \"%3$s (unterminated quoted string)."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Kata sandi' is Indonesian; Sundanese UI would use 'sandi' or 'kecap sandi'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tindakan' is an Indonesian borrowing; Sundanese equivalent 'lampah' or restructure would be more natural."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'item' left untranslated; Sundanese 'barang' or 'butir' expected."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'pesen' is a loose borrowing; 'beja'/'pesen' acceptable but 'can dibacakeun' phrasing is slightly stiff for UI microcopy."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing double quote after \"%3$s\" in target; source has quotes around the search term."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Kata sandi' is Indonesian; Sundanese 'kecap sandi' or 'sandi' more natural."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "grammar_morphology",
+      "issue": "'diaktipkeun' nonstandard assimilation; expected 'diaktifkeun'."
+    }
+  ],
+  "summary_notes": "Overall strong Sundanese UI microcopy with correct polite register, Latin script fidelity, and intact placeholders/HTML/XLIFF markup except the unbalanced quote in fmt_search_results. Minor lexical issues: 'salalanggengna' and slightly literal time expression. | Overall solid Sundanese UI translation with correct polite register and placeholders largely intact. Main issues: one broken quoting in fmt_search_results, several Indonesian lexical borrowings (Kata sandi, Tindakan, item), and minor stiffness in a couple of phrasings. | Overall natural Sundanese with correct polite register and Latin script. fmt_search_results has an actual output defect (truncated closing quote). Minor Indonesian-influenced lexical choices and one nonstandard verb form.",
+  "overall_score": 8.4,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:55:25.613Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

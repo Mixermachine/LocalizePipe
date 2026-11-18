@@ -1,0 +1,150 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'លុបច្បាប់' means 'delete law'; source is 'Discard draft' — semantic mismatch, should be បោះបង់ព្រាងបញ្ជូន"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ជាតម្រូវ' means 'required'; 'Optional' should be ស្រេចចិត្ត / មិនចាំបាច់"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "grammar_morphology",
+      "issue": "'បិទទ' has stray trailing character; should be បិទ"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "grammar_morphology",
+      "issue": "Same 'បិទទ' corruption"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural keywords translated ({ចំនួន, ផ្លូវ, មួយ{...} ផ្សេង{...}}) — keywords must stay literal one/other/count"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'$%s' rendered as '$ %s' — currency-token binding broken per slot report"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped both '$' symbols; per slot report '; ' corruption — currency context lost"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote after \"%3$s"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "script_fidelity",
+      "issue": "'គណក៍' misspelling of គណនី (account)"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "script_fidelity",
+      "issue": "Same 'គណក៍' misspelling"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "Missing comma before %s; awkward punctuation"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ពី %s មុន' unnatural for 'ago'; idiomatic is មុន %s / '%s កន្លងទៅ' style"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'លុបច្បាប់' literally means 'delete the law/rule'; should be លុប/'មិនរក្សាទុក' for discard draft"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ជាតម្រូវ' means 'required'; opposite meaning of Optional (should be ស្រេចចិត្ត/មិនសំខាន់)"
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ទម្រង់ផ្ទាល់ខ្លួន' is awkward; standard UI term is ប្រវត្តិរូប"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'កំពុងប្រើឥឡូវ' unnatural for presence status; 'កំពុងល្បីល្បាញ/សកម្មឥឡូវនេះ' expected"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ធ្វើការចាក់ផ្សំ' unnatural for syncing; standard term is ធ្វើសមកាលកម្ម"
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'គោលការណ៍លើកលក្កាំសម្បត្តិ' garbled; Privacy Policy is គោលការណ៍ភាពជាឯកជន"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "grammar_morphology",
+      "issue": "'បិទទ' has a spurious final consonant; correct form is បិទ"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "grammar_morphology",
+      "issue": "Same 'បិទទ' misspelling"
+    }
+  ],
+  "summary_notes": "Readable standard Khmer overall with good politeness and mostly intact placeholders, but semantic errors (btn_discard, lbl_optional), repeated spelling corruption (បិទទ, គណក៍), corrupted ICU plural, currency-symbol loss in paywall_subscription_pricing and fmt_currency_range, and a missing closing quote in fmt_search_results hold quality below production tier. | Khmer script fidelity is high with no transliteration damage, but UI lexical choices include meaning-reversing errors (Optional rendered as required, Discard as 'delete the law') and misspellings (បិទទ, គណក៍). Markup integrity has three confirmed deterministic slot corruptions (ICU keywords, currency symbol loss, symbol spacing) plus a lost closing quote and a raw newline. Naturalness of dialog strings is generally good, but terminology for syncing, profile, and presence is off standard conventions. | Serious semantic errors: lbl_optional reversed meaning, btn_discard mistranslated, nav_close_verb/label_close_adj malformed 'បិទទ'. ICU plural syntax corrupted in fmt_icu_items, currency markers dropped in fmt_currency_range, missing closing quote in fmt_search_results. Several unnatural collocations for UI microcopy despite generally correct Khmer script.",
+  "overall_score": 5.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 2,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:57:07.955Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

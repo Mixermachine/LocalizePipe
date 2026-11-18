@@ -68,7 +68,7 @@ function buildPrompt(model, text, targetName, targetTag, instruction, context) {
   return `${sys.trim()}\n\nText: ${text}`;
 }
 
-const instructions = JSON.parse(fs.readFileSync('.pi/eval_dataset/custom_steering_instructions.json', 'utf8'));
+const instructions = JSON.parse(fs.readFileSync('eval/dataset/custom_steering_instructions.json', 'utf8'));
 
 const WEAK_COMBOS = [
   {

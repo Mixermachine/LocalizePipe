@@ -24,17 +24,17 @@ Before committing to multi-round steering optimization, the pipeline executes tw
 * **Candidate Models**:
   - `translate-hy30b:latest` (Hunyuan MT2 30B MoE, 18.2 GB, Q4_K_M)
   - `translate-eu22b:latest` (EuroLLM 22B Instruct, 13.7 GB, Q4_K_M)
-* **Test Corpus**: Complete 44-string mobile UI test corpus (`.pi/eval_dataset/mobile_ui_strings_44.json`).
-* **Target Scope**: All 34 steered languages in `.pi/eval_dataset/custom_steering_instructions.json` (1,496 translations per model, 2,992 total generations).
+* **Test Corpus**: Complete 44-string mobile UI test corpus (`eval/dataset/mobile_ui_strings_44.json`).
+* **Target Scope**: All 34 steered languages in `eval/dataset/custom_steering_instructions.json` (1,496 translations per model, 2,992 total generations).
 * **VRAM Invariant**: Strictly one model in VRAM at a time. The runner calls `keep_alive: 0` and verifies empty `/api/ps` before switching models.
 * **Audit Pipeline**:
   - Deterministic pre-checks (multiset placeholders, tag balancing, currency fusion, spaced specifiers).
   - Linguistic audits dispatched to `router-group/gemini-3.8-flash-high` across 68 verdicts (34 targets $\times$ 2 models).
 * **Artifacts Generated**:
-  - `.pi/eval_steered_translations/translate-hy30b/*.json`
-  - `.pi/eval_steered_translations/translate-eu22b/*.json`
-  - `.pi/eval_steered_verdicts/translate-hy30b/*.json`
-  - `.pi/eval_steered_verdicts/translate-eu22b/*.json`
+  - `eval/steered_translations/translate-hy30b/*.json`
+  - `eval/steered_translations/translate-eu22b/*.json`
+  - `eval/steered_verdicts/translate-hy30b/*.json`
+  - `eval/steered_verdicts/translate-eu22b/*.json`
 
 ---
 
@@ -114,9 +114,9 @@ Before candidate prompts are dispatched to the GPU, `AntiCheatingLinter` enforce
 ```
 
 ### Persistence & Registry Updates
-* Every round logs immutably to `.pi/eval_iterations/<target_tag>_<model_slug>/`:
+* Every round logs immutably to `eval/iterations/<target_tag>_<model_slug>/`:
   - `round_0_baseline.json`, `round_<N>_prompt.txt`, `round_<N>_translations.json`, `round_<N>_verdict.json`, `iteration_summary.json`.
-* Winning prompts that beat baseline automatically update `.pi/eval_dataset/custom_steering_instructions.json` with a timestamped `.bak` backup via atomic rename.
+* Winning prompts that beat baseline automatically update `eval/dataset/custom_steering_instructions.json` with a timestamped `.bak` backup via atomic rename.
 
 ---
 
@@ -145,6 +145,6 @@ When Pre-Phase A execution is greenlit, the following adjustments will be applie
   - `et` (Estonian): Score elevated to **7.90** (**GOOD**) on `translategemma:12b`, and **7.70** (**GOOD**) on `index-translate:9b`.
   - `lv` (Latvian): Score elevated to **7.82** (**GOOD**) on `index-translate:9b` (and 7.63 on 12B, up from 7.21).
   - `uz-Latn` (Uzbek Latin): Score elevated to **7.40** (**ACCEPTABLE**) on `index-translate:9b`, up from 6.36.
-- **Registry & Safety**: Winning prompts updated in `.pi/eval_dataset/custom_steering_instructions.json` with backups (`.bak`). Regression guards prevented downgrades on unaffected languages.
-- **Global Coverage**: 231 languages mapped in `.pi/eval_reports/dashboard.html`: 75 `small_viable`, 50 `heavy_required`, 1 `source_language` (`en`), and 105 `cloud_only`.
+- **Registry & Safety**: Winning prompts updated in `eval/dataset/custom_steering_instructions.json` with backups (`.bak`). Regression guards prevented downgrades on unaffected languages.
+- **Global Coverage**: 231 languages mapped in `eval/reports/dashboard.html`: 75 `small_viable`, 50 `heavy_required`, 1 `source_language` (`en`), and 105 `cloud_only`.
 - **Plugin Code Integrity**: `src/` remains completely clean and untouched.

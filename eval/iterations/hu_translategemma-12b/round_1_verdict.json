@@ -1,0 +1,83 @@
+{
+  "target_tag": "hu",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.63,
+  "scores": {
+    "placeholder_markup_integrity": 5,
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.2,
+    "lexical_naturalness": 7.2,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 9.2
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "issue_type": "PLACEHOLDER_TYPE_MISMATCH",
+      "severity": "CRITICAL",
+      "description": "Replaced float format specifiers '%.2f' with string specifiers '%1$s' and dropped currency symbols, risking runtime printf crashes."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "ICU_PLURAL_GRAMMAR",
+      "severity": "HIGH",
+      "description": "Hungarian numerals require singular nouns. The 'other' category incorrectly uses plural '# elemek' instead of '# elem'."
+    },
+    {
+      "string_id": "btn_retry",
+      "issue_type": "DEFINITE_ARTICLE_ERROR",
+      "severity": "MEDIUM",
+      "description": "Uses 'a újrapróbáláshoz' instead of 'az újrapróbáláshoz'. Translation is also overly verbose for a retry button."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "DEFINITE_ARTICLE_ERROR",
+      "severity": "MEDIUM",
+      "description": "Incorrect article 'a Adatvédelmi szabályzatunkat' before vowel; must be 'az Adatvédelmi'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "issue_type": "MORPHOLOGY_CAUSATIVE_ERROR",
+      "severity": "MEDIUM",
+      "description": "'Feltöltette' introduces an unintended causative meaning ('had it uploaded'). Should be 'Feltöltötte'."
+    },
+    {
+      "string_id": "account_delete_xliff_fmt",
+      "issue_type": "SPELLING_TYPO",
+      "severity": "LOW",
+      "description": "Missing acute accent in 'fiok'; should be 'fiók'."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "issue_type": "SEMANTIC_CALQUE",
+      "severity": "MEDIUM",
+      "description": "'%s óta' translates 'since %s' rather than elapsed duration ('%s ezelőtt')."
+    }
+  ],
+  "review_notes": "Significant placeholder degradation occurs in fmt_currency_range where float tokens were rewritten as string positional tokens without currency markers. Hungarian grammar rules are repeatedly breached: definite articles fail euphonic agreement before vowels ('a' instead of 'az'), ICU pluralization incorrectly pluralizes quantified nouns, and the copy shifts inconsistently between informal (tegezés) and formal (önözés) address."
+}

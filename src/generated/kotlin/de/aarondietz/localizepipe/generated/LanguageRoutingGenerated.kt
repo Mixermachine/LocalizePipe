@@ -2,7 +2,7 @@
 // Generator: .pi/scripts/generate_routing_kotlin.js
 // datasetVersion: dsv-9ac729aa9e6b612a
 // export contentHash: 9ac729aa9e6b612a8fe043359ed109a3713ece4a125b29037f20c8539984dab9
-// Source of truth: .pi/eval_dataset/routing_dataset.json (regenerate, never patch).
+// Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 // Entries are chunked to keep every <clinit> small (review F10).
 package de.aarondietz.localizepipe.generated
 

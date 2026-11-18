@@ -1,0 +1,151 @@
+{
+  "target_tag": "sd-Arab",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax fully corrupted: keywords and braces translated/destroyed ({گنتر، جمع، ...}); renders as broken text"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Named tokens {username} and {orderId} translated into Sindhi inside braces, breaking token substitution"
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Entire <a href=\"%s\">Contact support</a> markup dropped; link and placeholder missing"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol $ dropped; only %.2f placeholders survive"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "$ currency symbol dropped from $%s / month pricing format"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Unbalanced quotation: closing \" after %3$s present but opening quote lost; slight word-order oddity"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Xliff tags preserved but surrounding quotes dropped and word order garbled; id/position of account name misplaced"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'All your personal data' rendered as 'سڀ ڪجهه ذاتي ڊيٽا' (all everything personal data), slightly unnatural"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "grammar_morphology",
+      "issue": "'هڪڙي گانو تي هِٽ ڪري' awkward: 'هِٽ' (hit) unnatural for 'tap', should be ٽيپ; gender/agreement clumsy"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "script_fidelity",
+      "issue": "Persian/Arabic letter ی (Farsi yeh) used instead of Sindhi ۾-compatible ي/ی convention; inconsistent with rest of corpus"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'بند ڪيو' acceptable but verb form slightly off for imperative UI ('بند ڪريو' standard); same for label_close_adj copy-verb mismatch"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: 'one'/'other' keywords translated to Sindhi words, braces corrupted, '#' token lost."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "$%s currency symbol dropped; %s moved mid-sentence, price markup lost."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "<a href=\"%s\"> anchor and %s placeholder completely removed; link text replaced with free text."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Leading $ currency markers before both %.2f placeholders dropped."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Reordered to %3$s\" لاءِ %2$d نتيجن مان %1$d — stray unclosed quote before لاءِ and awkward positional shift; risk of bidi placeholder confusion."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU named tokens {username}/{orderId} translated to {يوزر نيم}/{آرڊر آئيڊي}, breaking token binding."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Release' mistranslated as ڇڏڻ ('to abandon/leave') instead of 'release notes' sense."
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "script_fidelity",
+      "issue": "Uses Arabic ۔characters? No — acceptable, but nav_close_verb/label_close_adj",
+      "placeholder": ""
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "ڪجھ تما۾ misspelled (should be هم_sync ڪجھ تماۂ/هم آهنگي); awkward phrasing throughout."
+    }
+  ],
+  "summary_notes": "Sindhi Arabic script largely natural with good RTL handling and correct %s/%d placement in most format strings. Major failures: ICU plural block destroyed, named tokens translated inline, and one inline anchor tag fully dropped — three of four deterministic warnings confirmed plus $-sign losses. Minor script inconsistency (Persian yeh) and a few stiff verb forms. | ICU/XLIFF/anchor handling is the main failure: fmt_icu_items, markup_inline_link, paywall_subscription_pricing, fmt_currency_range all corrupt markup or placeholders. Lexical issues include wrong sense for 'Release', register flip تون/توهان, and spelling slips (تما۾, هِٽ). Script mostly Sindhi Arabic with a couple of inconsistent imperative endings. | General UI prose is fluent, natural Sindhi with consistent Arabic-Persian script and sound morphology. However placeholder integrity is heavily damaged beyond the four flagged slots: named tokens, XLIFF structure, quote pairing, and currency markers all broken, capping that dimension despite otherwise good output.",
+  "overall_score": 5.6,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:59:10.313Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

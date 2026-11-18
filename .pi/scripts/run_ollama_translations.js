@@ -7,7 +7,7 @@
  * using local TranslateGemma or Index-Translate via Ollama.
  *
  * Features:
- *   - Model-namespaced output: .pi/eval_translations/<model_slug>/<target_tag>.json
+ *   - Model-namespaced output: eval/translations/<model_slug>/<target_tag>.json
  *   - Strict single-model VRAM exclusivity: automatically unloads running models
  *     before starting and cleans up VRAM upon completion.
  *   - Concurrency: 3 in-flight single-string requests (saturates 2 GPU slots + 1 staged).

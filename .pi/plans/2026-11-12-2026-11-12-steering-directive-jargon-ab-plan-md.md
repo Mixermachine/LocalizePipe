@@ -86,7 +86,7 @@ If any gate fails, the language **retains its control directive**.
 ## Phased Execution Roadmap
 
 ### Phase 0: Freeze & Minimal-Diff Generation
-1. Snapshot `custom_steering_instructions.json` $\to$ `.pi/eval_dataset/custom_steering_instructions.control_snapshot.json`.
+1. Snapshot `custom_steering_instructions.json` $\to$ `eval/dataset/custom_steering_instructions.control_snapshot.json`.
 2. Generate `steering_variants.json` with mechanical minimal-diff rewrites for Arms B & N.
 3. Lint all variants against `AntiCheatingLinter` and verify Gate G4 relative word budget.
 4. Output diff table for human inspection.
@@ -94,8 +94,8 @@ If any gate fails, the language **retains its control directive**.
 ### Phase 1: Lean Evaluation Harness
 - Script `.pi/scripts/ab_steering_variants.js` supporting:
   - `--arms=C,B,N`, `--tags=...`, `--phase=pilot|full`, `--host=...`, `--window --wait`.
-  - Storage isolation: Writes to `.pi/eval_absteer_translations/` and `.pi/eval_absteer_verdicts/` (never polluting baseline dirs).
-  - Checkpoint resume via `.pi/eval_reports/ab_steering.partial.jsonl`.
+  - Storage isolation: Writes to `eval/absteer_translations/` and `eval/absteer_verdicts/` (never polluting baseline dirs).
+  - Checkpoint resume via `eval/reports/ab_steering.partial.jsonl`.
   - Window spawner with proper parent bail-out (preventing double execution).
 
 ### Phase 2: Pilot Study (5 Languages)
@@ -113,13 +113,13 @@ If any gate fails, the language **retains its control directive**.
 - Compile decision matrix: Gate pass/fail per language.
 - Update `custom_steering_instructions.json` **only for languages passing all 4 gates**.
 - Prior instructions archived under `previous_instruction` field.
-- Copy winning candidate verdicts into `.pi/eval_remediated_verdicts/`.
+- Copy winning candidate verdicts into `eval/remediated_verdicts/`.
 - Save rollback snapshot: `custom_steering_instructions.backup_pre_hygiene.json`.
 - Script `revert_steering_variants.js` available for instant rollback.
 
 ### Phase 5: Dashboard Verification & Hygiene Reporting
 - Re-run dashboard generator (`generate_dashboard.js`) to verify zero regressions in `dashboard_data.json`.
-- Publish `.pi/eval_reports/ab_steering_hygiene_report.md`.
+- Publish `eval/reports/ab_steering_hygiene_report.md`.
 
 ### Phase 6: Full Fleet Re-Benchmark & Global State Review
 - Execute an exhaustive re-benchmark of all supported target languages across small and medium fleet models (`translategemma:12b`, `index-translate:9b`, and designated routing targets).

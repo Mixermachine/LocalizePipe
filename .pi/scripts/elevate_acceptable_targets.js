@@ -28,15 +28,15 @@ const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const DATASET_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
+const DATASET_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
 
-const ELEV_TRANS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_elevation_translations');
-const ELEV_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_elevation_verdicts');
-const REMEDIATED_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_verdicts');
-const BACKUP_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_verdicts_backup_pre_elevation');
-const CUSTOM_STEERING_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const REPORT_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'acceptable_to_good_elevation_report.md');
-const STATE_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'acceptable_to_good_elevation_state.json');
+const ELEV_TRANS_DIR = path.join(PROJECT_ROOT, 'eval', 'elevation_translations');
+const ELEV_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'elevation_verdicts');
+const REMEDIATED_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'remediated_verdicts');
+const BACKUP_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'remediated_verdicts_backup_pre_elevation');
+const CUSTOM_STEERING_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
+const REPORT_PATH = path.join(PROJECT_ROOT, 'eval', 'reports', 'acceptable_to_good_elevation_report.md');
+const STATE_PATH = path.join(PROJECT_ROOT, 'eval', 'reports', 'acceptable_to_good_elevation_state.json');
 
 const OLLAMA_HOST = '192.168.178.41';
 const OLLAMA_PORT = 11434;
@@ -707,8 +707,8 @@ function writeReport(tags, scopeLabel) {
   return { rows, elevated, improved, knocked, mean };
 }
 
-const STEERED_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_steered_verdicts');
-const BASE_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_verdicts');
+const STEERED_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'steered_verdicts');
+const BASE_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'verdicts');
 
 function findPriorVerdict(modelSlug, tag) {
   for (const dir of [REMEDIATED_VERDICTS_DIR, STEERED_VERDICTS_DIR, BASE_VERDICTS_DIR]) {

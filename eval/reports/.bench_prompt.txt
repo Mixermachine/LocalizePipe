@@ -1,0 +1,61 @@
+You are an expert localization quality judge for Tatar (tt).
+Model under test: translategemma:27b
+Shipped steering directive: "Translate into standard Tatar mobile UI microcopy written in the full Tatar Cyrillic alphabet. Use concise imperative verb forms for buttons and dialogs."
+
+Score each dimension 0-10:
+- lexical_ui_naturalness
+- grammar_morphology
+- script_fidelity
+- placeholder_markup_integrity
+
+TRANSLATIONS (TSV: id<TAB>source<TAB>target):
+btn_save	Save changes	Үзгәртекләрне сакла
+btn_discard	Discard draft	Чернованы төшерер
+toggle_notif	Turn on notifications	Хәбәрләрне активләштер
+badge_stock	In stock	Барда
+status_offline	Offline	Офлайн
+status_active	Active now	Хәзер актив
+nav_close_verb	Close	Ябыр
+label_close_adj	Close	Ябыр
+search_loading	Searching…	Эзләү бара…
+fmt_greeting_single	Welcome back, %s!	Сәлам, %s!
+fmt_multi_hetero	Uploaded by %s • %d views	%s кулланучысы йөкләде • %d карарга
+fmt_positional_reorder	%1$s invited %2$s to %3$s	%1$s, %2$sны %3$га чакырды
+fmt_onboarding_step	Step %1$d of %2$d: Enter your phone number	%2$d кадамнан %1$d: Телефон номерыгызны кертегез
+fmt_filesize_float	Download complete (%.1f MB)	Читкә юлланган (%.1f МБ)
+fmt_relative_time	Last updated %s ago	Соңгы тапкыр %s элек яңартылды
+fmt_plural_unread	You have %d unread messages	Син укымаган %d хәбәр бар
+fmt_bidi_remaining	%1$s: %2$d items remaining	%1$s: калды: %2$d әйбер
+fmt_icu_items	{count, plural, one{# item} other{# items}}	{count, plural, one{# әйбер} other{# әйбер}}
+hint_email	e.g. name@example.com	мәсәлән, name@example.com
+err_required	This field is required.	Бу филдьны тутырырга кирәк.
+err_password_rule	Password must be at least 8 characters and contain at least one number.	Пароль кимендә 8 символдан торырга һәм бер санны кертергә тиеш.
+dialog_delete_account	Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.	Аккаунтны юергә? Сезнең барлык шәхси мәгълүматыгыз һәм актив абонементларыгыз тулысынча юк ителәчәк. Бу гамәлне кире алу мөмкин түгел.
+dialog_permission_location	Allow app to access your location while using the app?	Кушымтаны кулланган вакытта кушымтагызның геолокациягә керергә рөхсәт бир
+paywall_subscription_pricing	$%s / month, cancel anytime	%s / ай, теләсәң отмена ит
+legal_terms_html	By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.	Дәвам итсәгез, сез безнең <b>Куллану шартларыбызга</b> һәм <b>Яшеренлек сәясәтебезгә</b> риза булырсыз.
+nav_tab_profile	Profile	Профиль
+btn_retry	Tap to retry	Кабат тык
+lbl_optional	Optional	Тәңкә
+fmt_percent_progress	Syncing… %d%% complete	Синхронизация… %d%% тулды
+fmt_named_tokens	Hello {username}, your order #{orderId} has shipped.	Сәлам, {username}! Сезнең {orderId} номерлы заказларыгыз җибәрелде.
+fmt_search_results	Showing %1$d of %2$d results for "%3$s"	«%3$s» сорына табылған %2$d нәтиҗәнең %1$d е
+fmt_duration_split	%1$d hr %2$d min remaining	%1$d сәг. %2$d мин калды
+markup_inline_link	Need help? <a href="%s">Contact support</a>	Ярдәм кирәк? <a href="%s">Ярдәм үзәгенә мөрәҗәгать ит</a>
+dialog_discard_confirm	Keep editing	Төзәтүне дәвам ит
+fmt_currency_range	From $%.2f to $%.2f	%.2f дан %.2f ка
+hint_empty_favorite	Tap the heart on any song to keep it here.	Һәр җырның янындагы йөрәккә басып, аны шунда сакла.
+fmt_update_release_notes	Version %1$s available
+Release: %2$s
+	%1$s версиясе чыкты
+Чыгарылган көн: %2$s
+state_disabled_parenthetical	Add to queue (disabled while a radio or mix is playing)	Череккә өстә (радиостанция яки җыентык уйнаганда функция эшмәс)
+desc_setting_technical_stream	Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.	Интернетта 320 кбит/с аудио агымы булса, аны автоматик эзлә. Табылмаганда, стандарт сыйфатка кайта.
+dialog_lifecycle_warning	Changing language will close your app. Are you sure?	Телне үзгәртү кушымтаны яба. Әлбәттәме?
+a11y_voice_message_scrub	Voice message, duration: %1$s, current position: %2$s	Тавыш хәбәре, дәвамлыгы: %1$s, хәзерге позиция: %2$s
+crypto_e2ee_identity_reset	%1$s's digital identity was reset. %2$s	%1$s-ның диҗитал идентификациясе яңартылды. %2$s
+account_delete_xliff_fmt	The account "<xliff:g id="account">%1$s</xliff:g>" will be removed from <xliff:g id="app_name">%2$s</xliff:g>.	«<xliff:g id="account">%1$s</xliff:g» аккаунты <xliff:g id="app_name">%2$s</xliff:g> кушымтасыннан алыныр.
+dialog_sync_conflict_long	A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.	Тулы синхронизация кирәк, чөнки урындагы базагыз һәм %1$s серверы арасында зур аерма бар. «Йөклә» төймәсен сайласагыз, урындагы %2$d әйбер белән сервердагы мәгълүматлар алмаштырылачак. «Йөклә» төймәсен сайласагыз, барлык урындагы үзгәрешләр алмаштырылачак.
+
+Reply with ONLY this JSON, no prose:
+{"target_tag":"tt","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"overall_score":n,"tier":"EXCELLENT|GOOD|ACCEPTABLE|NOT_RECOMMENDED","knockout_triggered":false,"summary_notes":"one sentence"}

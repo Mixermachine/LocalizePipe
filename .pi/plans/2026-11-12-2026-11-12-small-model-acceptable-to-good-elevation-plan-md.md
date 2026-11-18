@@ -129,7 +129,7 @@ Every directive below is pre-validated against `AntiCheatingLinter` (22–29 wor
 ## Acceptance Criteria
 - [ ] All 44 targets evaluated on both small models (`translategemma:12b` and `index-translate:9b`) on the 44-string stress corpus.
 - [ ] 0 format specifier regressions or tag corruption ($10.0/10$ token integrity).
-- [ ] Subagent evaluation verdicts written to `.pi/eval_remediated_verdicts/`.
-- [ ] Qualifying targets elevated to `GOOD` in `dashboard_data.json` and `.pi/eval_reports/dashboard.html`.
-- [ ] Directives updated in `.pi/eval_dataset/custom_steering_instructions.json`.
+- [ ] Subagent evaluation verdicts written to `eval/remediated_verdicts/`.
+- [ ] Qualifying targets elevated to `GOOD` in `dashboard_data.json` and `eval/reports/dashboard.html`.
+- [ ] Directives updated in `eval/dataset/custom_steering_instructions.json`.
 - [ ] `git status` verifies `src/` remains completely clean and untouched.

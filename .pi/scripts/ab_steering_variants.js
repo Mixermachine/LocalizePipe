@@ -12,7 +12,7 @@
  * 2. Mandatory visible auto-closing Windows console window with proper parent wait.
  * 3. Strict single-model VRAM management (keep_alive: 0, verify empty /api/ps).
  * 4. Runs grouped by model to eliminate VRAM switching churn.
- * 5. Isolated storage (.pi/eval_absteer_translations/, .pi/eval_absteer_verdicts/).
+ * 5. Isolated storage (eval/absteer_translations/, eval/absteer_verdicts/).
  * 6. Deterministic slot verification via token_slots.js.
  * 7. Subagent judge using router-group/gemini-3.8-flash-high:medium.
  */
@@ -24,11 +24,11 @@ const { spawn } = require('child_process');
 const { verifySlots } = require('./lib/token_slots');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const VARIANTS_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'steering_variants.json');
-const CORPUS_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const TRANS_DIR = path.join(ROOT_DIR, '.pi', 'eval_absteer_translations');
-const VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_absteer_verdicts');
-const PARTIAL_LOG_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'ab_steering.partial.jsonl');
+const VARIANTS_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'steering_variants.json');
+const CORPUS_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const TRANS_DIR = path.join(ROOT_DIR, 'eval', 'absteer_translations');
+const VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'absteer_verdicts');
+const PARTIAL_LOG_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'ab_steering.partial.jsonl');
 
 const DEFAULT_REVIEWER_MODEL = 'router-group/gemini-3.8-flash-high:medium';
 const REVIEW_CONCURRENCY = 3;

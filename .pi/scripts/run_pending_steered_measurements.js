@@ -23,11 +23,11 @@ const http = require('http');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const CORPUS = path.join(ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const TRANS_DIR = path.join(ROOT, '.pi', 'eval_steeredshipped_translations');
-const VERDICT_DIR = path.join(ROOT, '.pi', 'eval_steeredshipped_verdicts');
-const PROGRESS = path.join(ROOT, '.pi', 'eval_reports', 'pending_steered_progress.log');
+const DATASET = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const CORPUS = path.join(ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const TRANS_DIR = path.join(ROOT, 'eval', 'steeredshipped_translations');
+const VERDICT_DIR = path.join(ROOT, 'eval', 'steeredshipped_verdicts');
+const PROGRESS = path.join(ROOT, 'eval', 'reports', 'pending_steered_progress.log');
 
 const HOST = process.env.OLLAMA_HOST || '192.168.178.41';
 const PORT = parseInt(process.env.OLLAMA_PORT || '11434', 10);

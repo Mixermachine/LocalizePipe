@@ -1,0 +1,85 @@
+{
+  "target_tag": "lv",
+  "eval_model": "translategemma:12b",
+  "tier": "ACCEPTABLE",
+  "overall_score": 7.44,
+  "scores": {
+    "placeholder_markup_integrity": 8,
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 6.2,
+    "grammar_accuracy": 6.5,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    }
+  ],
+  "issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "issue_type": "SPECIFIER_CORRUPTED",
+      "severity": "CRITICAL",
+      "description": "Placeholder '%s' was mutated into '%.2f', which causes runtime format string exceptions when passed string arguments."
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "issue_type": "MARKUP_TOKEN_LOSS",
+      "severity": "MAJOR",
+      "description": "Currency symbols '$' were omitted from both positions in the translation."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "LEXICAL_MISTRANSLATION",
+      "severity": "CRITICAL",
+      "description": "Translated 'unread' as 'neatlasīti' (unfiltered/unselected) instead of 'neizlasīti' (unread)."
+    },
+    {
+      "string_id": "status_offline",
+      "issue_type": "LEXICAL_HALLUCINATION",
+      "severity": "MAJOR",
+      "description": "Invented calque 'Ofraidē' instead of standard Latvian UI term 'Bezsaistē'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "issue_type": "LEXICAL_CORRUPTION",
+      "severity": "MAJOR",
+      "description": "'iestrēdzts' is a non-existent word/malformed typo for 'disabled' (standard: 'atspējots')."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "issue_type": "SPELLING_TYPO",
+      "severity": "MAJOR",
+      "description": "'atjaisināts' is a misspelling of 'atjaunināts' or 'atjaunots'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "GRAMMAR_AGREEMENT",
+      "severity": "MAJOR",
+      "description": "Severe grammatical errors in complex clause: 'tiks pārraksti' (should be 'pārrakstīti') and 'visi vietējie izmaiņu' (broken declension and gender for 'visas vietējās izmaiņas')."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "issue_type": "GENDER_AGREEMENT",
+      "severity": "MINOR",
+      "description": "Agreement mismatch: pronoun 'tas' is masculine while referencing feminine noun 'straumi' ('tā')."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "UI_CONVENTION_PUNCTUATION",
+      "severity": "MINOR",
+      "description": "Unwanted trailing periods added to standalone button labels and status badges (e.g., 'Atcelt sagatavoto tekstu.', 'Pieejams.', 'Nav obligāts.')."
+    }
+  ],
+  "review_notes": "The model preserves basic diacritics and XML/ICU wrappers well, but suffers from several severe translation errors: a specifier mutation in paywall pricing, critical lexical errors ('neatlasīti' for unread, 'Ofraidē' for offline, corrupted word 'iestrēdzts'), and broken agreement syntax in long dialogs."
+}

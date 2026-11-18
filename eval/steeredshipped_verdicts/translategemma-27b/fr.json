@@ -1,0 +1,105 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Literal %% (escaped percent) reduced to single space-corrupted '%'; the printf escape sequence %% is not preserved."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both $ currency symbols dropped; %.2f placeholders preserved but currency context lost (no € or $ substitution)."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'any song' dropped; generic phrasing loses source meaning ('the song' instead of 'any song')."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Are you sure?' rendered as 'Êtes-vous sûr de vouloir continuer ?' — added words, mild over-translation acceptable in UI."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption reported: literal '%' emitted instead of '%%', breaking the escaped percent placeholder."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption reported: '$' currency markers dropped around %.2f placeholders."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Continuez à modifier' reads as an instruction rather than button microcopy; imperative infinitive 'Continuer la modification' is the idiomatic button form."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Actif(ve) maintenant' is clunky UI text; typical mobile pattern is 'Actif en ce moment' or gender-neutral phrasing."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped percent specifier %% rewritten as literal '%' with space; corrupts format string"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol $ dropped from both %.2f slots; placeholder semantics lost"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Continuez à modifier' is slightly unidiomatic as button microcopy; 'Continuer la modification' more natural"
+    }
+  ],
+  "summary_notes": "Overall strong idiomatic French UI microcopy with correct imperatives, agreement, and typography (non-breaking spaces, guillemets, ICU/XLIFF markup intact). Two deterministic slot corruptions confirmed: fmt_percent_progress lost the escaped %% and fmt_currency_range lost both $ signs. Minor semantic drift in hint_empty_favorite. Placeholder set otherwise fully intact including reordered positional args, named tokens, ICU plurals, and XLIFF tags. | Overall high-quality idiomatic French mobile UI copy with correct imperatives, agreement, ICU plurals, xliff tags, and typography (nbsp before punctuation, French quotes). Main deductions are the two deterministic slot corruptions (percent escape and dropped currency symbols) plus two minor naturalness issues on button/status microcopy. | Overall strong, idiomatic French UI translation with correct imperatives, agreement, ICU plurals, and XLF preservation. Two deterministic slot corruptions flagged: %% escaping broken in fmt_percent_progress and currency placeholder $ stripped in fmt_currency_range. Minor stylistic nit on dialog_discard_confirm only.",
+  "overall_score": 8.45,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 0,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:56:15.153Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

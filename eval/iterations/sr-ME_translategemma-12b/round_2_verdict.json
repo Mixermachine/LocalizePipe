@@ -1,0 +1,107 @@
+{
+  "target_tag": "sr-ME",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.62,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 4.5,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.6,
+    "script_orthography_compliance": 4.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "severity": "CRITICAL",
+      "description": "Malformed closing tag '</a' corrupts HTML structure. Also contains gender agreement error ('Potreban vam je pomoć' instead of 'Potrebna')."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "script_fidelity",
+      "severity": "HIGH",
+      "description": "Script mixing: inserted Cyrillic word 'непрочитаних' inside a Latin sentence."
+    },
+    {
+      "string_id": "lbl_optional",
+      "category": "script_fidelity",
+      "severity": "HIGH",
+      "description": "Script inconsistency: translated entirely into Cyrillic ('Опционално') while the target application locale uses Latin."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "category": "script_fidelity",
+      "severity": "HIGH",
+      "description": "Script mixing: inserted Cyrillic 'неактивно' in a Latin string."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "script_fidelity",
+      "severity": "HIGH",
+      "description": "Script mixing in ICU plural forms ('ставка', 'ставки') and missing the 'few' plural category for South Slavic."
+    },
+    {
+      "string_id": "btn_retry",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Case and gender mismatch in 'ponovno pokušaj' (should be 'ponovni pokušaj')."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Gender discordance: feminine adjective 'Digitalna' paired with masculine noun 'identitet'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Ungrammatical clause 'prepišite se vaše podatke' blending erroneous reflexivity with accusative objects."
+    },
+    {
+      "string_id": "hint_empty_favorite",
+      "category": "lexical_ui_naturalness",
+      "severity": "MEDIUM",
+      "description": "Ekavian forms 'pesme' and 'ovde' violate Montenegrin Ijekavian requirements ('pjesme', 'ovdje')."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "grammar_morphology",
+      "severity": "LOW",
+      "description": "Missing diacritic on imperative verb: 'Otkazite' instead of 'Otkažite'."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Systemic addition of unwarranted full stops on standalone UI button labels."
+    }
+  ],
+  "review_notes": "The model exhibits severe script instability, arbitrarily injecting Cyrillic tokens into Latin UI strings. Translations also suffer from truncated HTML markup, Ekavian vocabulary leaks violating Montenegrin standards, and multiple gender/case agreement errors."
+}

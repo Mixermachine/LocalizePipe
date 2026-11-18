@@ -1,0 +1,150 @@
+{
+  "target_tag": "tt",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Үзгәртекләрне' is a non-word; standard is 'Үзгәрешләрне сакла'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loanword 'Чернованы' plus wrong verb 'төшерер'; natural UI would be 'Черновикны калдыр' / 'Баш тарт'."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Пароль' is an unadapted Russian loanword; Tatar uses 'серсүз'."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'отмена' is raw Russian; also '$' currency symbol dropped, contradicting source '$%s / month'."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Both '$' symbols dropped; reads as bare numbers, corrupting the pricing semantics."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Читкә юлланган' means 'sent away/forwarded', not 'Download complete'."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Тәңкә' means 'coin'; 'Мөмкин' / 'Өстәмә' is expected for 'Optional'."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ябыр' copied from the verb form; adjective sense of 'Close' (near) should be 'Якын'."
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'%d карарга' ('to look') mistranslates 'views'; expected '%d карау'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "'сорына' is a misspelling/nonce form of 'сорау буенча'; 'нәтиҗәнең %1$d е' is grammatically garbled."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "grammar_morphology",
+      "issue": "'тулды' wrong verb for 'complete'; expected 'тамамланды'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "grammar_morphology",
+      "issue": "'филдьны' is a corrupted hybrid word, wrong case morphology on 'field'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Both 'Upload' and 'Download' rendered as «Йөклә», destroying the contrast; Download should be «Кире алыгыз»/«Йөкләп алыгыз»."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "grammar_morphology",
+      "issue": "Question ends with imperative verb and no question mark; source is a permission question."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'Әлбәттәме?' is unnatural for a confirmation; expected 'Риза буласызмы?'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "script_fidelity",
+      "issue": "'филдьны' violates standard Tatar Cyrillic orthography with the stray soft-sign cluster."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing tag malformed: '</xliff:g»' — closing angle bracket replaced by guillemet, breaking XML well-formedness."
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Suffixes attached directly to placeholders ('%2$sны', '%3$га') cause case-suffix corruption after placeholder substitution in Android-style strings."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'$' literals dropped from both positions around %.2f placeholders, corrupting the format."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'$' literal dropped before %s; placeholder survives but currency formatting is corrupted."
+    }
+  ],
+  "summary_notes": "Russian lexical interference (Чернованы, Пароль, отмена), several semantic misses (download, views, optional), one broken closing xliff tag, and currency-symbol drops in both range/pricing strings. Imperative verb forms for buttons are broadly correct where vocabulary is right. | Pervasive Russian lexical contamination (Чернованы, Пароль, отмена, Синхронизация, филдьны), several broken or stripped placeholders in monetary/XLIFF strings, and wrong-meaning lexical picks (Тәңкә, Читкә юлланган). Cyrillic script itself is consistent, hence only mild script deduction for 'филдьны' hard-sign misuse. | Multiple raw Russian loans (Черновы, Пароль, отмена, филдь, Синхронизация) violate the Cyrillic-standard directive. Imperative usage mostly present but often unnatural or ungrammatical (сакла, ябыр, чакырды). Four flagged deterministic slot corruptions confirmed: currency symbols stripped, positional reorders with bad case morphology, and xliff tag breakage. dialog_sync_conflict_long uses «Йөклә» for both upload and download, a functional UX error. fmt_filesize_float mistranslates 'Download complete' as 'sent away'.",
+  "overall_score": 4.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:00:43.896Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

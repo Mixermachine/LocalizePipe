@@ -8,8 +8,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const PARTIAL = path.join(ROOT, '.pi', 'eval_reports', 'jargon_vs_abstract_probe.partial.jsonl');
-const OUT = path.join(ROOT, '.pi', 'eval_reports', 'jargon_vs_abstract_report.md');
+const PARTIAL = path.join(ROOT, 'eval', 'reports', 'jargon_vs_abstract_probe.partial.jsonl');
+const OUT = path.join(ROOT, 'eval', 'reports', 'jargon_vs_abstract_report.md');
 
 const lines = fs.readFileSync(PARTIAL, 'utf8').split('\n').filter(Boolean);
 const byKey = new Map();

@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const data = JSON.parse(fs.readFileSync('.pi/eval_dataset/custom_steering_instructions.json', 'utf8'));
+const data = JSON.parse(fs.readFileSync('eval/dataset/custom_steering_instructions.json', 'utf8'));
 
 const sanitizedInstructions = {
   "zh-TW": "Translate strictly into standard Traditional Chinese for Taiwan (繁體中文/正體字). All output must be written exclusively in Traditional Chinese characters. Do not use any Simplified Chinese characters under any circumstances. Maintain concise and natural mobile user interface phrasing.",
@@ -80,5 +80,5 @@ for (const [tag, cleanInst] of Object.entries(sanitizedInstructions)) {
   }
 }
 
-fs.writeFileSync('.pi/eval_dataset/custom_steering_instructions.json', JSON.stringify(data, null, 2), 'utf8');
+fs.writeFileSync('eval/dataset/custom_steering_instructions.json', JSON.stringify(data, null, 2), 'utf8');
 console.log(`Sanitized ${count} instructions. Total instructions in dataset: ${Object.keys(data).length}`);

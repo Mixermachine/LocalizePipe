@@ -1,0 +1,105 @@
+{
+  "target_tag": "mo",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 6
+  },
+  "defects": [
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Corrupt target: starts with %s but missing '$' source currency semantics converted to lei — deterministic slot corruption flagged; also currency conversion '$%s' rendered as '%s lei' altering currency token"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Unclosed opening quote „%3$s — missing closing ”"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "grammar_morphology",
+      "issue": "'a invitat-o pe %2$s' assumes feminine gender for %2$s; gender-safe form 'a invitat' preferred"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Inconsistent register: uses informal 'Continuă să editezi' while other dialogs use formal 'Ștergeți/Permiteți'"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'salva melodia' loses 'keep it here' meaning — home/favorites location nuance dropped"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Label 'Release:' rendered as 'Lansare:'; 'Notă de versiune' more idiomatic for release notes context"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote in target: source ends with \"%3$s\" but target ends with „%3$s without closing ”."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption per slot report; currency localized $→lei without authorization context; placeholder %s retained but flagged."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: $ currency converted to lei, altering the pricing slot value instead of preserving the placeholder's currency semantics."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped closing quotation mark after %3$s (target ends without the closing „...\"), breaking parity with source quoting."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Informal 'ta' register inconsistent with formal 'sunteți/Permiteți' used elsewhere in the set."
+    }
+  ],
+  "summary_notes": "Latin script consistently used. Major issue is deterministic slot corruption on paywall_subscription_pricing with currency conversion $->lei. Minor: unclosed quote in fmt_search_results, register inconsistency between formal (voi/dvs.) and informal (tu) forms across dialogs, gender assumption in fmt_positional_reorder. | Overall high-quality Moldavian/Romanian UI microcopy: natural lexis, correct grammar, Latin script throughout, imperative/infinitive verbs used appropriately. Two placeholder/markup defects: fmt_search_results lost the closing typographic quote; paywall_subscription_pricing flagged for deterministic slot corruption. fmt_greeting_single keeps %s; all other placeholders, ICU plural, xliff, and HTML tags intact. | Latin-script Romanian/Moldavian UI copy is fluent and natural overall. Main integrity issues are the currency substitution on paywall_subscription_pricing and the missing closing quote in fmt_search_results; a minor register inconsistency appears in fmt_named_tokens.",
+  "overall_score": 7.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:57:58.331Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

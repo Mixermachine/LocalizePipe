@@ -1,0 +1,120 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 8,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Target contains leaked English model reasoning text instead of a German translation; string is entirely corrupted."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "No valid German microcopy produced; unusable button text."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol '$' dropped; source '$%s / month' rendered as '%s / Monat', corrupting the deterministic slot content."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark; source has trailing double quote around %3$s but target ends after „%3$s without the closing “."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Informal 'du' register inconsistent with 'Sie' used across other dialogs and alerts."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Informal 'Tippe' register inconsistent with 'Sie' used in hints elsewhere (e.g. err_required, fmt_onboarding_step)."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked model chain-of-thought instead of a translation; string completely corrupted."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency '$' dropped: '$%s / month' rendered as '%s / Monat', losing the dollar prefix per deterministic slot report."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing quotation mark dropped: source ends with \"%3$s\" but target ends with %3$s without the closing quote."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English model reasoning text instead of a German translation — severe content corruption."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Target is mostly English meta-commentary, not German UI text."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption per slot report; '$' currency symbol dropped, output is empty per report."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening German quote „ present but closing quote missing after %3$s."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Auf Lager' capitalized unusually; standard is 'Auf Lager' acceptable but 'Verfügbar'/'Am Lager' more idiomatic in mobile UI."
+    }
+  ],
+  "summary_notes": "Major defect: dialog_discard_confirm is a full generation failure with leaked English reasoning instead of German text (affects both script_fidelity and lexical_ui_naturalness). paywall_subscription_pricing drops the '$' currency symbol per the deterministic slot report. fmt_search_results loses the closing quotation mark. Register is inconsistent: most strings use Sie, but dialog_lifecycle_warning and hint_empty_favorite use du-forms. Otherwise placeholders, xliff tags, HTML markup, and ICU plurals are preserved; standard infinitives are correctly used for buttons. | Mostly natural, grammatical German microcopy. Two severe defects: dialog_discard_confirm leaked raw model reasoning into the shipped string, and paywall_subscription_pricing lost the '$' currency prefix. fmt_search_results drops the trailing quote. Minor register inconsistency (du/Sie mix: dialog_lifecycle_warning vs hint_empty_favorite) but within tolerance for dimension scoring. | Most strings are solid, natural German microcopy with intact placeholders, tags, and ICU/XLIFF markup. Two catastrophic defects: dialog_discard_confirm is corrupted with leaked model reasoning, and paywall_subscription_pricing shows deterministic slot corruption (empty). fmt_search_results missing closing quote. These two corruption cases dominate the low fidelity and placeholder scores.",
+  "overall_score": 5.7,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 6 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 7,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 2,
+      "script_fidelity": 7,
+      "placeholder_markup_integrity": 6
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 8,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:00:35.432Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

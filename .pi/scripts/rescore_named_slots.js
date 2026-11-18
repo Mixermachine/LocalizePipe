@@ -13,8 +13,8 @@ const path = require('path');
 const { verifySlots } = require('./lib/token_slots.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const IN = path.join(ROOT, '.pi', 'eval_reports', 'named_slots_probe.json');
-const OUT = path.join(ROOT, '.pi', 'eval_reports', 'named_slots_probe_rescored.md');
+const IN = path.join(ROOT, 'eval', 'reports', 'named_slots_probe.json');
+const OUT = path.join(ROOT, 'eval', 'reports', 'named_slots_probe_rescored.md');
 
 const data = JSON.parse(fs.readFileSync(IN, 'utf8'));
 const results = data.results.map(r => {

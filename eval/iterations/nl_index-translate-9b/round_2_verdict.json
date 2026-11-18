@@ -1,0 +1,56 @@
+{
+  "target_tag": "nl",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 7.95,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "lexical_naturalness": 7.5,
+    "grammar_accuracy": 7,
+    "script_orthography_compliance": 9
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "key": "btn_discard",
+      "severity": "CRITICAL",
+      "issue": "Ungrammatical literal translation: 'Worp concept weg' uses past tense or noun 'worp' instead of infinitive UI action 'Concept verwijderen' or 'Concept weggooien'."
+    },
+    {
+      "key": "fmt_search_results",
+      "severity": "MINOR",
+      "issue": "Missing trailing quotation mark after placeholder: string ends with '\"%3$s' instead of '\"%3$s\"'."
+    },
+    {
+      "key": "dialog_sync_conflict_long",
+      "severity": "MINOR",
+      "issue": "T-V register clash: switches to formal 'u/uw' ('uw lokale database') while the rest of the application consistently uses informal 'je/jouw'."
+    },
+    {
+      "key": "legal_terms_html",
+      "severity": "TRIVIAL",
+      "issue": "Grammatical gender mismatch: 'onze' cannot govern neuter noun 'Privacybeleid' ('onze Servicevoorwaarden en ons Privacybeleid')."
+    },
+    {
+      "key": "dialog_discard_confirm",
+      "severity": "TRIVIAL",
+      "issue": "Uses imperative 'Blijf bewerken' instead of standard Dutch UI button infinitive 'Blijven bewerken'."
+    }
+  ],
+  "review_notes": "Strong placeholder handling and natural technical copy across most strings. Quality is compromised by a severe morphological error in 'btn_discard' ('Worp concept weg'), a missing closing quote in search results, and register oscillation between 'je' and 'u'."
+}

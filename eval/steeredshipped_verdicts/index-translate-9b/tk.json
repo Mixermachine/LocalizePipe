@@ -1,0 +1,150 @@
+{
+  "target_tag": "tk",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Slot corrupted: '%.1f' rendered as '.1f', losing the % symbol; 'MB' unit dropped; source phrase 'Download complete' mistranslated as 'Tolguny ýükle'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "script_fidelity",
+      "issue": "'Ofline' should be 'Oflayn' or at least properly spelled loanword; missing standard Turkmen adaptation."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ähwalda bar' is unnatural for 'In stock'; standard UI term is 'Amarda bar' or 'Stokda bar'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote dropped before %3$s: source has \"%3$s\" but target renders %3$s\" asymmetrically."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Misplaced quote: stray '\"' after opening xliff:g tag breaks markup symmetry with source quotes."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Soňky täzeleniş %s öň bolupdyr' is awkward; standard construction is 'Soňky gezek %s öň täzelendi'."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'oka melenişi' is nonstandard; correct word is 'okalanmäk' or 'okalmadyk habarlar'; 'Sizde ... ýeňilçilikli' phrasing is off."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ýeňilçilikli' means 'lightweight/frivolous', not 'Optional'; correct UI term is 'Hökmany däl'."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "grammar_morphology",
+      "issue": "'Islendik aýdymyň ýüregine basyp' misparses the idiom; should reference the heart icon on a song, e.g. 'Islendik aýdymyň ýürek nyşanyna basyň'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Both upload and download branches translated as '«Ýükle»', losing the Upload/Download distinction."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "grammar_morphology",
+      "issue": "'tapgyryň %1$d-si' genitive construction slightly awkward but acceptable; minor morphological imprecision."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Geri hoş geldiňiz' is a calque; more natural Turkmen is 'Hoş geldiňiz' or 'Gaýta hoş geldiňiz'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Corrupted float placeholder: '%.1f' became '.1f'; also 'Tolguny ýükle' misreads 'Download complete' as 'Full download'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote dropped before %3$s, yielding '%3$s\" üçin' with unmatched closing quote."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "grammar_morphology",
+      "issue": "Reordering '%2$d tapgyryň %1$d-si' is acceptable, but 'belgiziňizi' splits the possessive incorrectly; standard is 'telefon belgiňizi'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "grammar_morphology",
+      "issue": "'Taslagy ýok et' is a calque; idiomatic UI would be 'Taslamany ýok et' or 'Goýbolsun et'."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ähwalda bar' is unnatural for a stock badge; standard e-commerce term is 'Stokda' or 'Ýerleşdirilen'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "script_fidelity",
+      "issue": "'Ofline' misses Turkmen diacritic; correct is 'Oflaýn' per Latin orthography conventions."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Source distinguishes verb vs adjective; both rendered 'Ýap'; adjective context ideally 'Ýapyk'."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'oka melenişiňiz' is malformed; correct is 'okalmaryk habarlaşyňyz' or 'okalan habaryňyz' — 'oka melenişi' is not valid Turkmen morphology."
+    }
+  ],
+  "summary_notes": "Strong overall Turkmen UI microcopy with correct diacritics and consistent register. Main defects: one deterministic slot corruption (fmt_filesize_float), a few lexical misfires (badge_stock, lbl_optional, fmt_plural_unread), a dropped/stray quote pair (fmt_search_results, account_delete_xliff_fmt), and semantic collapse of Upload vs Download in dialog_sync_conflict_long. Script fidelity is good but loanword handling (Ofline, Senkronizasiýa vs standard 'sinhronizasiýa') shows minor inconsistency. | Overall solid national-Latin script fidelity with full diacritics, but several issues: one corrupted float placeholder (fmt_filesize_float), a dropped opening quote (fmt_search_results), malformed morphology in fmt_plural_unread and dialog_permission_location, nonstandard lexical choices (Tekrur, Ofline, Ähwalda bar), and a semantic collision in dialog_sync_conflict_long where Upload and Download both render as «Ýükle». Imperative button forms mostly follow the directive. | Official Latin script with diacritics is consistently used (strong script fidelity), and most placeholders survive intact. Critical defect: fmt_filesize_float has corrupted %.1f placeholder and mistranslation. fmt_search_results has a stray dangling quote. Several loanword spellings (Tekrur, Senkronizasiýa, Ofline) deviate from standard forms, and the long sync dialog collapses Upload/Download into the same word, breaking meaning. Imperative forms used appropriately on buttons.",
+  "overall_score": 5.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 2,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 7,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 5,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 5,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:55:34.207Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

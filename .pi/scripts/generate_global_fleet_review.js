@@ -16,16 +16,16 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const TARGETS_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'all_supported_targets.json');
-const INSTRUCTIONS_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const DASHBOARD_DATA_FILE = path.join(ROOT_DIR, '.pi', 'eval_reports', 'dashboard_data.json');
-const REPORT_MD_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'global_fleet_comprehensive_review.md');
-const AUDIT_JSON_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'global_fleet_audit_summary.json');
+const TARGETS_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'all_supported_targets.json');
+const INSTRUCTIONS_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const DASHBOARD_DATA_FILE = path.join(ROOT_DIR, 'eval', 'reports', 'dashboard_data.json');
+const REPORT_MD_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'global_fleet_comprehensive_review.md');
+const AUDIT_JSON_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'global_fleet_audit_summary.json');
 
-const BASE_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_verdicts');
-const STEER_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_steered_verdicts');
-const REM_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_remediated_verdicts');
-const AB_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_absteer_verdicts');
+const BASE_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'verdicts');
+const STEER_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'steered_verdicts');
+const REM_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'remediated_verdicts');
+const AB_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'absteer_verdicts');
 
 const MODELS = [
   { slug: 'translategemma-12b', label: 'TranslateGemma 12B', type: 'small' },

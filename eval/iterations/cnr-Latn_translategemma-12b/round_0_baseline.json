@@ -1,0 +1,35 @@
+{
+  "target_tag": "cnr-Latn",
+  "gemma_code": "cnr-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:51:17.647Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.7,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.61,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "Tier is capped at ACCEPTABLE due to variable token corruption in fmt_percent_progress. Furthermore, the translation suffers from gender agreement breakdown in crypto_e2ee_identity_reset ('Digitalna identitet'), plural mismatch in fmt_relative_time, awkward literalisms ('Otkaz draftu'), and Ekavian drift with typographical errors in dialog_sync_conflict_long.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_relative_time",
+    "fmt_percent_progress",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Core UI navigation and basic strings are well-adapted into Latin Ijekavian. Quality degrades on longer technical dialogs where Ekavian leakage, grammatical gender mismatches, and placeholder flaws appear."
+}

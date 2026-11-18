@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const SALVAGE_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_salvage_verdicts');
-const REPORT_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'salvage_small_targets_report.md');
+const SALVAGE_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'salvage_verdicts');
+const REPORT_PATH = path.join(PROJECT_ROOT, 'eval', 'reports', 'salvage_small_targets_report.md');
 
 const TIERS = {
   '1': {

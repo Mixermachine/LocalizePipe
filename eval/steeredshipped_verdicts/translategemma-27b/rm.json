@@ -1,0 +1,150 @@
+{
+  "target_tag": "rm",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "las modifitgadas -> wrong form, should be 'las modifizaziuns' / 'las midadas'"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Annulà la bozza' uses past participle instead of imperative 'Annulla la bozza'"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Activaments actuals' nonsensical, should be 'Actualmain activ'"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tschegna' not a Romansh word for Close; should be 'Serrar'"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tscherna' means choice, not Close; mistranslation"
+    },
+    {
+      "id": "search_loading",
+      "dimension": "grammar_morphology",
+      "issue": "'Tscherca…' is a noun (search), not gerund 'Tschertgar…'"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Bienvegnids enavain' wrong form for RG, should be 'Bainvegni returnà' / 'Bainvegnì encunter'"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "grammar_morphology",
+      "issue": "'il tgeu numer' ungrammatical, should be 'il numer da telefon'"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Download complè, %.1f MB' garbled punctuation, missing parentheses, wrong word 'complè' should be 'cumplì'"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'il %s ago' drops ago construction: should be 'avant %s'"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'Tuaas' misspelling of 'Tias'; word order should be 'Ti has %d messadis nunlegids'"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'passvartglia' should be 'pled-clav' / 'pin'; 'doit' should be 'stoss'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Svezzar il conto' wrong verb, should be 'Stizzar il conto'; 'svanidas per aturn' unidiomatic"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'%.s' corrupts $%s; also 'annullà a quals sper' garbled nonsense"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote after %3$s; truncation"
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing </a> tag"
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tscherna' garbled, should be 'Tscheppa per empruvar anc ina giada'"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Salim' wrong greeting, should be 'Hallo'/'Allegra'"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Drops 'on any song' and 'to keep it here', adds invented 'Salva la canzona' semantics; incomplete"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "grammar_morphology",
+      "issue": "Displaced word order: 'disactivà fin che èn en reproducziun la radio u in mix' awkward/incorrect syntax"
+    }
+  ],
+  "summary_notes": "Romansh output shows pervasive lexical inventions ('Tschegna', 'Tscherna', 'passvartglia', 'Svezzar'), broken grammar, and two deterministic slot corruptions with malformed placeholders (%.s, missing </a>, truncated quote). Coherent strings like err_required and account_delete_xliff_fmt are exceptions. Imperative directive only partially followed; many forms use participles instead. | Widespread fabricated lexicon (tschegna, tscherna, salim, svezzar, passvartglia, affischar) making much output non-RG. Deterministic slot corruption confirmed in paywall_subscription_pricing (%.s) and markup_inline_link (unclosed </a>), plus fmt_search_results lost closing quote. Imperative directive partially followed (Activa, Permetter, Continua) but many buttons use participles or invented verbs. | Frequent pseudo-Romansh coinages (tschegna/tschentar/tscherna, passvartglia) instead of RG; imperative buttons use participles or wrong verbs; two strings have deterministic slot corruption (paywall %.s for $%s, markup_inline_link missing </a>); fmt_search_results loses closing quote; frequent agreement and spelling errors.",
+  "overall_score": 4.45,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 4,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 3,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:59:09.508Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

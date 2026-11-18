@@ -6,8 +6,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const INSTRUCTIONS_PATH = path.join(ROOT_DIR, 'eval_dataset/custom_steering_instructions.json');
-const DATASET_PATH = path.join(ROOT_DIR, 'eval_dataset/mobile_ui_strings_44.json');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const INSTRUCTIONS_PATH = dataPath('dataset/custom_steering_instructions.json');
+const DATASET_PATH = dataPath('dataset/mobile_ui_strings_44.json');
 
 const MAX_WORDS = 65;
 

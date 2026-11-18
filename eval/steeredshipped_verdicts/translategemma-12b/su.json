@@ -1,0 +1,150 @@
+{
+  "target_tag": "su",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption flagged; spacing/format of \"$ %s\" deviates from source \"$%s\" slot format."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "\"%d pesan anyar\" loses 'unread' semantics; reads as 'new messages' and lacks Sundanese plural morphology."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural other branch not pluralized in target: \"other{# item}\" instead of a plural form."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"ago\" semantic dropped; \"Pikeun terakhirna diropéa %s\" is awkward and incomplete for 'last updated %s ago'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"Lokal\" mistranslates 'Offline'; 'Luring' or 'Opet线' expected."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "\"Nalungtung basa\" wrong verb form; should be \"Ngaganti basa\". \"Yakin?\" informal register clash."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "No slot corruption but tail truncated: \"nyimpen.\" drops 'here' meaning."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"Tap\" left untranslated; should be \"Pencét\"."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"Masukan\" is Indonesian, not Sundanese; expected \"Asupkeun\"."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"Kata sandi\" is Indonesian borrowing; Sundanese \"kata konci\" or localized term preferred."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"Unggah/Unduh\" and \"diprentukeun\" mixed register; some Indonesian-influenced phrasing."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: '$%s' rendered as '$ %s' with inserted space, breaking slot fidelity."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Offline' mistranslated as 'Lokal' (local); wrong meaning for a connectivity status."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "English 'Tap' left untranslated in 'Tap kanggo nyobaan deui'; should be Sundanese verb (e.g. 'Pencét')."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Nalungtung basa' is a mistranslation of 'Changing language' (nalungtung = examine); 'Ngaganti basa' expected. 'Yakin?' also Indonesian, Sundanese is 'Yakin?'/'Puguh?' register mix."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Suguh tina, %s!' is unnatural for 'Welcome back'; standard greeting 'Wilujeng sumping deui' expected."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'pesan anyar' (new messages) drops the 'unread' semantics."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Pikeun terakhirna diropéa %s' awkward rendering of 'Last updated %s ago'; time-ago phrasing unnatural."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Saléngkeun ngéjang' is garbled/unintelligible for 'Keep editing'; expected 'Solongkeun ngédit'."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'other{# item}' leaves 'item' untranslated and loses plural semantics; nested ICU branch text not localized."
+    }
+  ],
+  "summary_notes": "Latin script consistent throughout. Placeholders mostly preserved; main integrity issues are paywall slot corruption, unpluralized ICU other-branch, and dropped 'ago' semantics. Naturalness dragged by Indonesian interference (Tap, Masukan, Kata sandi, Yakin) and 'Offline' mistranslation. Overall solid but visibly non-native in spots. | Placeholder markup mostly preserved (positional, named, xliff tags intact), but paywall slot corruption and untranslated ICU branch text cost integrity. Lexical naturalness is the weakest dimension: several mistranslations ('Lokal' for offline, 'Nalungtung' for changing), leftover English ('Tap'), and garbled strings ('Saléngkeun ngéjang', 'Tiluang'). Grammar is mostly serviceable Sundanese with inconsistent politeness register between strings. | Generally solid Sundanese UI register with Latin script and mostly intact placeholders/XLIFF. Main losses: untranslated fragments (btn_retry, fmt_icu_items other-branch), Indonesian calques (state_disabled_parenthetical, err_password_rule), the deterministic $%s corruption in paywall, and a few semantic drifts (fmt_currency_range, fmt_relative_time, hint_empty_favorite).",
+  "overall_score": 7.3,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:50:25.201Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

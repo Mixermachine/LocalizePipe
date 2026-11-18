@@ -1,0 +1,30 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:11:53.230Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "While Basque case inflection (-k, -ra, -tik) and SOV sentence order are handled reasonably well, the translation suffers from critical lexical hallucinations and mistranslations in core UI terminology. Notably, 'password' is rendered as the non-existent 'kontraseguruak' instead of 'pasahitza', 'Optional' is hallucinated as 'oparioa' instead of 'aukerakoa', 'Add to queue' is mistranslated as 'Iruzkinetara gehitu' (Add to comments), and 'database' appears corrupted as 'base deata'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Basque declension and word order are preserved accurately across complex placeholder strings. However, multiple UI-critical terms contain severe lexical errors, neologistic hallucinations, and mistranslated verbs that impede production readiness."
+}

@@ -21,14 +21,14 @@ const { spawn } = require('child_process');
 const { verifySlots } = require('./lib/token_slots');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const CANDIDATES_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'universal_elevation_candidates.json');
-const STRINGS_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const STEERING_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const DASHBOARD_DATA_FILE = path.join(ROOT_DIR, '.pi', 'eval_reports', 'dashboard_data.json');
-const REPORT_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'universal_elevation_and_global_benchmark_report.md');
+const CANDIDATES_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'universal_elevation_candidates.json');
+const STRINGS_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const STEERING_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const DASHBOARD_DATA_FILE = path.join(ROOT_DIR, 'eval', 'reports', 'dashboard_data.json');
+const REPORT_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'universal_elevation_and_global_benchmark_report.md');
 
-const ELEV_TRANS_DIR = path.join(ROOT_DIR, '.pi', 'eval_universal_translations');
-const ELEV_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_universal_verdicts');
+const ELEV_TRANS_DIR = path.join(ROOT_DIR, 'eval', 'universal_translations');
+const ELEV_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'universal_verdicts');
 
 fs.mkdirSync(ELEV_TRANS_DIR, { recursive: true });
 fs.mkdirSync(ELEV_VERDICTS_DIR, { recursive: true });
@@ -130,7 +130,7 @@ async function main() {
   console.log(`  TranslateGemma 12B:   ${batches['translategemma:12b'].length} targets`);
 
   // Log execution start
-  fs.writeFileSync(path.join(ROOT_DIR, '.pi', 'eval_reports', 'elevation_progress.log'), `Started at ${new Date().toISOString()}\n`, 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'eval', 'reports', 'elevation_progress.log'), `Started at ${new Date().toISOString()}\n`, 'utf8');
 
   console.log(`\n${GREEN}Harness initialized successfully.${RESET}`);
   console.log(`Ready for autonomous iterative sweep across all targets.\n`);

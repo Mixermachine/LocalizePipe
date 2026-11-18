@@ -3,7 +3,9 @@ const path = require('path');
 const http = require('http');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATASET_PATH = path.join(ROOT_DIR, 'eval_dataset/mobile_ui_strings_44.json');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const DATASET_PATH = dataPath('dataset/mobile_ui_strings_44.json');
 
 const OLLAMA_HOST = '192.168.178.41';
 const OLLAMA_PORT = 11434;
@@ -270,7 +272,7 @@ async function run() {
   }
 
   // Save report
-  const outPath = path.join(ROOT_DIR, 'eval_reports/new_models_german_comparison.json');
+  const outPath = dataPath('reports/new_models_german_comparison.json');
   fs.writeFileSync(outPath, JSON.stringify(report, null, 2), 'utf8');
   console.log(`Saved evaluation report to: ${outPath}`);
 }

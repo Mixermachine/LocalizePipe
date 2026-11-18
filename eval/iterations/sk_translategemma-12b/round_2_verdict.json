@@ -1,0 +1,61 @@
+{
+  "target_tag": "sk",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 8.2,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 7.4,
+    "grammar_accuracy": 7.6,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "a11y_voice_message_scrub",
+      "issue_type": "lexical_error",
+      "description": "Used non-existent term 'Hlasivá správa' instead of standard 'Hlasová správa'."
+    },
+    {
+      "string_id": "fmt_onboarding_step",
+      "issue_type": "grammatical_case_error",
+      "description": "Translated imperative instruction with instrumental verbal noun 'Zadaním telefónneho čísla' instead of imperative 'Zadajte telefónne číslo'."
+    },
+    {
+      "string_id": "dialog_permission_location",
+      "issue_type": "unnatural_phrasing",
+      "description": "Unnatural modal phrasing 'Mali by sme mať povolený prístup…' instead of standard OS permission microcopy 'Povoliť aplikácii prístup…'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "plural_category_missing",
+      "description": "Slovak plural rules require the 'few' category for counts 2-4 (položky); only 'one' and 'other' were supplied."
+    },
+    {
+      "string_id": "fmt_update_release_notes",
+      "issue_type": "semantic_collision",
+      "description": "Translated 'Release' as 'Verzia', creating duplicate labels with 'Version'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "microcopy_punctuation",
+      "description": "Unnecessary trailing periods appended to standalone button labels across multiple strings (btn_discard, toggle_notif, lbl_optional)."
+    }
+  ],
+  "review_notes": "Markup and format placeholders are largely intact with accurate diacritics. Quality is degraded by spurious trailing periods on interactive microcopy, an unnatural system permission prompt, a malformed verbal noun in onboarding steps, and an incorrect lexical choice ('hlasivá' instead of 'hlasová')."
+}

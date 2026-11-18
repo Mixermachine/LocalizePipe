@@ -1,0 +1,66 @@
+{
+  "target_tag": "lv",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.63,
+  "scores": {
+    "placeholder_markup_integrity": 8,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.5,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    }
+  ],
+  "issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "issue_type": "SPECIFIER_CORRUPTED",
+      "description": "Format specifier '%s' was illegally rewritten to '%.2f', which causes runtime type errors when passing string values."
+    },
+    {
+      "string_id": "status_offline",
+      "issue_type": "TERMINOLOGY_ERROR",
+      "description": "Invented calque 'Ofraidē' used instead of standard UI localization 'Bezsaistē'."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "issue_type": "TYPO",
+      "description": "Spelling corruption 'atjaisināts' instead of 'atjaunināts' or 'atjaunots'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "LEXICAL_ERROR",
+      "description": "'neatbildītie ziņojumi' translates to 'unanswered messages' rather than 'unread messages' ('nelasīti ziņojumi')."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "issue_type": "GRAMMAR_AGREEMENT",
+      "description": "Gender mismatch between feminine noun phrase 'aktīvās abonementu saites' and masculine participle 'izdzēsti'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "TYPO",
+      "description": "Spelling error 'pārraksti' instead of plural passive participle 'pārrakstīti'."
+    },
+    {
+      "string_id": "hint_email",
+      "issue_type": "OMISSION",
+      "description": "Dropped the 'e.g.' prefix from the placeholder hint."
+    }
+  ],
+  "review_notes": "The model produced multiple morphological errors, typos ('atjaisināts', 'pārraksti'), and a fabricated term ('Ofraidē' instead of 'Bezsaistē'). A format specifier mutation from '%s' to '%.2f' in subscription pricing presents a runtime crash risk."
+}

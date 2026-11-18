@@ -13,7 +13,7 @@
  * cell stamped before it was measured against text the product no longer sends.
  *
  * Nothing here mutates verdict files. It reports; the exporter is the only writer of
- * dataset artifacts, and it consumes `.pi/eval_dataset/unstamped_cells.json` for gap
+ * dataset artifacts, and it consumes `eval/dataset/unstamped_cells.json` for gap
  * recording once that is wired.
  *
  * Usage:
@@ -26,23 +26,23 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const EXPORT = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const STEERING = path.join(ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const OUT_UNSTAMPED = path.join(ROOT, '.pi', 'eval_dataset', 'unstamped_cells.json');
-const OUT_REPORT = path.join(ROOT, '.pi', 'eval_reports', 'provenance_audit.md');
+const EXPORT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
+const OUT_UNSTAMPED = path.join(ROOT, 'eval', 'dataset', 'unstamped_cells.json');
+const OUT_REPORT = path.join(ROOT, 'eval', 'reports', 'provenance_audit.md');
 
 const ARGS = new Set(process.argv.slice(2));
 const AS_JSON = ARGS.has('--json');
 
 const SOURCE_DIRS = [
-  ['steeredshipped', '.pi/eval_steeredshipped_verdicts'],
-  ['steered', '.pi/eval_steered_verdicts'],
-  ['base', '.pi/eval_verdicts'],
-  ['remediated', '.pi/eval_remediated_verdicts'],
-  ['salvage', '.pi/eval_salvage_verdicts'],
-  ['elevation', '.pi/eval_elevation_verdicts'],
-  ['elevated', '.pi/eval_elevated_verdicts'],
-  ['absteer', '.pi/eval_absteer_verdicts'],
+  ['steeredshipped', 'eval/steeredshipped_verdicts'],
+  ['steered', 'eval/steered_verdicts'],
+  ['base', 'eval/verdicts'],
+  ['remediated', 'eval/remediated_verdicts'],
+  ['salvage', 'eval/salvage_verdicts'],
+  ['elevation', 'eval/elevation_verdicts'],
+  ['elevated', 'eval/elevated_verdicts'],
+  ['absteer', 'eval/absteer_verdicts'],
 ];
 const FAMILIES = ['translategemma-12b', 'index-translate-9b', 'translategemma-27b', 'index-translate-35b'];
 

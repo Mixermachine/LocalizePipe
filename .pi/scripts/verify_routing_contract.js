@@ -3,7 +3,7 @@
  * verify_routing_contract.js — failable checks over the alpha data contract (Step A).
  *
  * Every check below re-derives a claim the alpha plans make about
- * `.pi/eval_dataset/routing_dataset.json`. Nothing here trusts the exporter's own
+ * `eval/dataset/routing_dataset.json`. Nothing here trusts the exporter's own
  * printed summary: the export is re-hashed, the tier rule is re-implemented, and the
  * verdict directories on disk are re-read.
  *
@@ -23,10 +23,10 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const EXPORT = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const ALLOWLIST = path.join(ROOT, '.pi', 'eval_dataset', 'directive_lint_allowlist.json');
-const STEERING = path.join(ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const QUARANTINE = path.join(ROOT, '.pi', 'eval_reports', 'quarantined_judge_cells.md');
+const EXPORT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
+const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
+const QUARANTINE = path.join(ROOT, 'eval', 'reports', 'quarantined_judge_cells.md');
 const EXPORTER = path.join(ROOT, '.pi', 'scripts', 'export_routing_dataset.js');
 
 const ARGS = new Set(process.argv.slice(2));
@@ -45,14 +45,14 @@ const VARIANT_RUNS = new Set(['remediated', 'salvage', 'elevation', 'elevated', 
 const BASELINE_REVIEWERS = new Set(['router-group/gemini-3.8-flash-high']);
 const REWRITTEN = new Set(['ar-EG', 'ar-MA', 'hi', 'jv', 'lv', 'ml', 'sk', 'ta', 'zh-CN']);
 const SOURCE_DIRS = [
-  ['steeredshipped', '.pi/eval_steeredshipped_verdicts', 'steered', 6],
-  ['steered', '.pi/eval_steered_verdicts', 'steered', 5],
-  ['base', '.pi/eval_verdicts', 'base', 4],
-  ['remediated', '.pi/eval_remediated_verdicts', 'variant', 3],
-  ['salvage', '.pi/eval_salvage_verdicts', 'variant', 3],
-  ['elevation', '.pi/eval_elevation_verdicts', 'variant', 2],
-  ['elevated', '.pi/eval_elevated_verdicts', 'variant', 2],
-  ['absteer', '.pi/eval_absteer_verdicts', 'variant', 1],
+  ['steeredshipped', 'eval/steeredshipped_verdicts', 'steered', 6],
+  ['steered', 'eval/steered_verdicts', 'steered', 5],
+  ['base', 'eval/verdicts', 'base', 4],
+  ['remediated', 'eval/remediated_verdicts', 'variant', 3],
+  ['salvage', 'eval/salvage_verdicts', 'variant', 3],
+  ['elevation', 'eval/elevation_verdicts', 'variant', 2],
+  ['elevated', 'eval/elevated_verdicts', 'variant', 2],
+  ['absteer', 'eval/absteer_verdicts', 'variant', 1],
 ];
 
 const results = [];
@@ -407,7 +407,7 @@ claim('claim.kr heavy families are unmeasured', () =>
   HEAVY.every(f => data.languages.kr.cells[f].evidence === 'not_measured') ? 'unmeasured' : 'measured', 'unmeasured');
 claim('claim.ar directive is byte-identical to the control snapshot', () => {
   const steering = readJson(STEERING) || {};
-  const snapshot = readJson(path.join(ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.control_snapshot.json'));
+  const snapshot = readJson(path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.control_snapshot.json'));
   const current = steering.ar && steering.ar.instruction;
   const control = snapshot && (snapshot.ar && snapshot.ar.instruction);
   if (!control) return 'no control snapshot';

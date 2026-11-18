@@ -1,0 +1,150 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target is leaked English chain-of-thought, no Khmer translation"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "status_active",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "All three placeholders %1$s/%2$s/%3$s lost; string is leaked reasoning with no translation (matches deterministic slot warning)"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning, no Khmer translation"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax {count, plural, one{} other{}} destroyed; replaced with '# មុខងារ' which also mistranslates 'items' as 'functions' (matches deterministic slot warning)"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote after %3$s dropped; source \"%3$s\" rendered as \"%3$s without terminator"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "grammar_morphology",
+      "issue": "'រหัសសម្ងាត់' misspelled; standard form is 'លេខសម្ងាត់'"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'អប់ដេតឡើង' is unnatural for 'Upload'; 'វត្ថុចំនួន %2$d' reads awkward for items; mixing «» quotes with Khmer UI is unusual"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ម្យ៉ាង' fragment renders 'or mix' incoherently; should be 'ឬមីក្ស៍'/'ឬការលាយបទ'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ការសរសេរជាសមាជិក' awkward for 'subscriptions'; standard 'ការជាវជាសមាជិក'"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target is leaked English model reasoning, not a translation. Unusable string."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "script_fidelity",
+      "issue": "Target is leaked English model reasoning, not a translation. Unusable string."
+    }
+  ],
+  "summary_notes": "About a third of strings shipped leaked English chain-of-thought instead of Khmer translations, which is the dominant failure. The clean Khmer strings are generally natural and idiomatic (btn_save, fmt_onboarding_step, fmt_named_tokens, legal_terms_html all solid). Both deterministic slot warnings confirmed: fmt_positional_reorder lost all placeholders, fmt_icu_items destroyed ICU plural syntax. fmt_search_results additionally lost a closing quote. Minor spelling/naturalness issues in err_password_rule and dialog_sync_conflict_long. | 12 of 42 strings are raw English chain-of-thought leakage, rendering them completely unusable; both deterministic slot corruptions (fmt_positional_reorder, fmt_icu_items) confirmed with placeholder/ICU syntax destroyed. Remaining valid Khmer strings are mostly readable with several lexical and orthographic defects (err_password_rule corrupted character, nonstandard UI terms in dialog_delete_account, state_disabled_parenthetical, dialog_sync_conflict_long) and a missing closing quote in fmt_search_results. | Major failure: 12 strings contain raw English chain-of-thought leakage instead of Khmer output (btn_discard, status_offline, status_active, nav_close_verb, label_close_adj, fmt_positional_reorder, hint_email, dialog_permission_location, nav_tab_profile, lbl_optional, dialog_discard_confirm, dialog_lifecycle_warning). The two deterministic slot corruptions are confirmed: fmt_positional_reorder lost all placeholders via leakage; fmt_icu_items collapsed ICU plural syntax into a broken literal. Valid Khmer translations are mostly natural and well-scripted (btn_save, fmt_multi_hetero, fmt_onboarding_step, legal_terms_html, account_delete_xliff_fmt), with minor issues: garbled 'រហ held' in err_password_rule, calque 'វាល' in err_required, mistranslated 'cancel' in paywall_subscription_pricing, wrong lexeme 'មុខងារ' in fmt_icu_items, and a missing closing quote in fmt_search_results.",
+  "overall_score": 3.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 3 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 2,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:01:40.522Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

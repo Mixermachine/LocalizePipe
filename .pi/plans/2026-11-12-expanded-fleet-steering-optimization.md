@@ -62,8 +62,8 @@ Extinct dialects, classical languages, and ultra-low-resource varieties scoring 
 4. **Deterministic Pre-Checks**: Multiset placeholder verification, HTML tag balancing, currency fusion detection (`$%s`), and spaced specifier detection (`% s`).
 5. **Subagent Review Pipeline**: Concurrency capped at 3 using `router-group/gemini-3.8-flash-high`.
 6. **State & Regression Isolation**:
-   - Iteration state preserved in `.pi/eval_iterations/<target>_<model>/`.
-   - Instructions backed up to `.pi/eval_dataset/custom_steering_instructions.json.bak` before any atomic writes.
+   - Iteration state preserved in `eval/iterations/<target>_<model>/`.
+   - Instructions backed up to `eval/dataset/custom_steering_instructions.json.bak` before any atomic writes.
    - Registry updates execute only when `bestRound.overall_score > baselineScore`.
 
 ---
@@ -74,17 +74,17 @@ Extinct dialects, classical languages, and ultra-low-resource varieties scoring 
 - Expand `PromptMutationEngine` with morphological and script profiles for all Wave 1 & 2 language families (Celtic VSO and mutations, Indic respectful imperatives and postpositions, Slavic vykanie, Jawi/Shahmukhi/Devanagari script rules).
 - Generate initial canonical prompts for all 49 targets (40 Wave 1 + 9 Wave 2).
 - Validate all 49 prompts against `AntiCheatingLinter`.
-- Atomically register them into `.pi/eval_dataset/custom_steering_instructions.json`.
+- Atomically register them into `eval/dataset/custom_steering_instructions.json`.
 
 ### Phase 2: Fleet Benchmark Execution (Lightweight Duo)
 - Run 44-string mobile UI test corpus across `translategemma:12b` and `index-translate:9b` for all 49 targets (4,312 total generations).
 - Execute sequentially on LAN GPU (`192.168.178.41:11434`) with VRAM unload verification between models.
-- Store outputs in `.pi/eval_steered_translations/<model_slug>/<target_tag>.json`.
+- Store outputs in `eval/steered_translations/<model_slug>/<target_tag>.json`.
 
 ### Phase 3: Automated Audits & Gap Triaging
 - Run deterministic pre-checks across all 98 translation sets.
 - Dispatch parallel Gemini 3.8 Flash audits across all 98 targets.
-- Store verdicts in `.pi/eval_steered_verdicts/<model_slug>/<target_tag>.json`.
+- Store verdicts in `eval/steered_verdicts/<model_slug>/<target_tag>.json`.
 - Identify targets meeting convergence criteria:
   - `SUCCESS`: Score $\ge 8.5$, Tier in `(GOOD, EXCELLENT)`, Token Integrity 10.0, 0 Knockouts.
   - `STUBBORN`: Score $< 8.5$ or Tier `ACCEPTABLE`/`NOT_RECOMMENDED`.
@@ -100,8 +100,8 @@ Extinct dialects, classical languages, and ultra-low-resource varieties scoring 
 - Audit and identify any targets that break out of `cloud_only` into `ACCEPTABLE` or `GOOD`.
 
 ### Phase 6: Synthesis, Matrix Reporting & Dashboard Rebuild
-- Re-run full comparative synthesis report in `.pi/eval_reports/refined_four_model_matrix.md`.
-- Regenerate interactive dashboard in `.pi/eval_reports/dashboard.html` and `dashboard_data.json` reflecting newly elevated languages and updated production routing.
+- Re-run full comparative synthesis report in `eval/reports/refined_four_model_matrix.md`.
+- Regenerate interactive dashboard in `eval/reports/dashboard.html` and `dashboard_data.json` reflecting newly elevated languages and updated production routing.
 - Report net change in lightweight duo parity ratio and reduction in `cloud_only` dependencies.
 
 ---

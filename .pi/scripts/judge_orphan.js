@@ -9,8 +9,8 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const VERDICT_DIR = path.join(ROOT, '.pi', 'eval_steeredshipped_verdicts');
-const PROGRESS = path.join(ROOT, '.pi', 'eval_reports', 'pending_steered_progress.log');
+const VERDICT_DIR = path.join(ROOT, 'eval', 'steeredshipped_verdicts');
+const PROGRESS = path.join(ROOT, 'eval', 'reports', 'pending_steered_progress.log');
 const JUDGE = 'opencode-go/glm-5.3';
 const JUDGE_THINKING = 'off';
 const JUDGE_TIMEOUT_MS = 300000;

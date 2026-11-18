@@ -1,0 +1,60 @@
+{
+  "target_tag": "mi",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.22,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 7.2,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "status_active",
+      "issue_type": "lexical_hallucination",
+      "description": "Translated 'Active now' as 'Kei te hokohoko ināianei' ('Trading/shopping now') instead of 'Kei te ngangahau ināianei' or 'Kei te tuihono ināianei'."
+    },
+    {
+      "string_id": "label_close_adj",
+      "issue_type": "context_disambiguation_error",
+      "description": "'Close' as an adjective was translated as 'Kātahi' ('then / just now') rather than spatial proximity like 'Tata'."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "lexical_error",
+      "description": "'Privacy Policy' translated as 'Matapae Tūmataiti' ('Privacy forecast/prediction') instead of standard 'Kaupapa Here Tūmataiti'."
+    },
+    {
+      "string_id": "nav_tab_profile",
+      "issue_type": "lexical_error",
+      "description": "'Profile' translated as 'Kōnae' (electronic folder/file) instead of UI-standard 'Kōtaha'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "lexical_hallucination",
+      "description": "Invented 'Tuku Pakeke' and 'Tango Pakeke' for UI buttons 'Upload' and 'Download'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "issue_type": "semantic_mismatch",
+      "description": "Used 'e tākaro ana' (playing games/sports) for media playback instead of 'e whakatangihia ana'."
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "issue_type": "mistranslation",
+      "description": "'cancel anytime' translated as 'whakakore ā-wā' ('cancel periodically') rather than 'whakakorea i ngā wā katoa'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "grammar_morphology",
+      "description": "Incorrect possessive pronoun form and category: 'tōu' (singular, o-category) used for plural messages instead of 'āu'."
+    }
+  ],
+  "review_notes": "Macron orthography and placeholder handling are solid, but the model exhibits critical lexical failures in UI disambiguation, notably mistranslating 'Active' as trading/shopping, 'Close' as an adverbial time marker, and audio playback as playing sports."
+}

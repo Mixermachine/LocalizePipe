@@ -13,11 +13,11 @@ A decoupled, two-phase pipeline designed for high resilience, unattended executi
 1. **Phase A: Ollama Translation Runner Script (`.pi/scripts/run_ollama_translations.js`)**:
    - Executes all 25 mobile app test strings individually (strictly 1 string per prompt, no array batching) using LocalizePipe's exact production prompt template and post-normalization.
    - Worker pool concurrency = 3 (keeps 2 active GPU context slots saturated + 1 staged in Ollama's HTTP buffer with zero idle bubble).
-   - Atomic per-language JSON output (`.pi/eval_translations/<target_tag>.json.tmp` $\to$ `.json`) with instant resume on restart.
+   - Atomic per-language JSON output (`eval/translations/<target_tag>.json.tmp` $\to$ `.json`) with instant resume on restart.
 2. **Phase B: Bounded Subagent Review Dispatcher (`.pi/scripts/run_subagent_reviews.js`)**:
    - Spawns isolated `gemini-3.8-flash-high` subagents to evaluate each completed language translation file.
    - **Strict Concurrency Limit**: Exactly 3 subagents running concurrently at a time.
-   - **Autonomous Self-Writing**: Each subagent writes its own structured verdict (`.pi/eval_verdicts/<target_tag>.json`).
+   - **Autonomous Self-Writing**: Each subagent writes its own structured verdict (`eval/verdicts/<target_tag>.json`).
    - **Deterministic Gating Rubric**: Hard knock-out rules for broken placeholders and script contamination.
 
 ---
@@ -35,7 +35,7 @@ A decoupled, two-phase pipeline designed for high resilience, unattended executi
 
 ---
 
-## The 25 Mobile UI Test Strings Specification (`.pi/eval_dataset/mobile_ui_strings_25.json`)
+## The 25 Mobile UI Test Strings Specification (`eval/dataset/mobile_ui_strings_25.json`)
 
 To stress-test vocabulary, inflection, placeholder fidelity, pluralization, text direction, and markup, the 25 strings cover 8 core localization dimensions:
 
@@ -150,7 +150,7 @@ To stress-test vocabulary, inflection, placeholder fidelity, pluralization, text
   - `normalizeEdgeEllipsisToSource`: Normalizes `...` to `…` if source uses `…`.
 - **Options**: `temperature: 0.0`, `num_predict: 256`, timeout: 30s.
 - **Worker Pool**: Concurrency = 3 (saturates 2 GPU slots + 1 staged request).
-- **Output**: Writes atomically to `.pi/eval_translations/<target_tag>.json.tmp` then renames to `.json`.
+- **Output**: Writes atomically to `eval/translations/<target_tag>.json.tmp` then renames to `.json`.
 
 ---
 
@@ -159,7 +159,7 @@ To stress-test vocabulary, inflection, placeholder fidelity, pluralization, text
 ## Phase B: Subagent Review Dispatcher & Rubric
 
 - **Concurrency**: Bounded queue with exactly 3 subagents running concurrently.
-- **Target**: Evaluates `.pi/eval_translations/<target_tag>.json` and outputs `.pi/eval_verdicts/<target_tag>.json`.
+- **Target**: Evaluates `eval/translations/<target_tag>.json` and outputs `eval/verdicts/<target_tag>.json`.
 - **Instruction**:
   - Exclude valid technical tokens (`%1$s`, `<b>`, `Wi-Fi`, `PDF`, `MB`, `name@example.com`, `$`, `•`) from script contamination penalties.
   - Evaluate across:

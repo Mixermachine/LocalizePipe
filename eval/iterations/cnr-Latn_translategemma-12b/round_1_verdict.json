@@ -1,0 +1,101 @@
+{
+  "target_tag": "cnr-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.4,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 7,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 7
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "severity": "CRITICAL",
+      "description": "Malformed closing tag '</a' corrupts inline HTML markup."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "script_fidelity",
+      "severity": "HIGH",
+      "description": "Cyrillic word 'непрочитаних' injected into Latin script text."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Gender mismatch between adjective and masculine noun: 'Digitalna identitet' instead of 'Digitalni identitet'."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "category": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Ekavian form combined with gender mismatch in 'podrazumevana kvalitet' (expected ijekavian masculine 'podrazumijevani kvalitet')."
+    },
+    {
+      "string_id": "btn_retry",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Ungrammatical phrase 'ponovno pokušaj' instead of 'ponovni pokušaj'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Typo 'preisaćete' (should be 'prepisaćete') and Ekavian intrusion 'zamenite' instead of 'zamijenite'."
+    },
+    {
+      "string_id": "dialog_lifecycle_warning",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Ekavian variant 'Promena' instead of Montenegrin ijekavian 'Promjena'."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "category": "lexical_ui_naturalness",
+      "severity": "MEDIUM",
+      "description": "Mistranslation of 'ago'; 'Posljednja ažuriranja %s' omits the temporal distance marker ('prije %s')."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Used infinitive 'Otkazati' instead of UI action imperative 'Odbaci'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "placeholder_markup_integrity",
+      "severity": "MEDIUM",
+      "description": "ICU plural pattern lacks standard Slavic plural categories (few/other distinction for genitive plural)."
+    }
+  ],
+  "review_notes": "The translations suffer from a broken HTML tag in markup_inline_link, script contamination with Cyrillic characters in fmt_plural_unread, multiple Ekavian forms ('promena', 'zamenite'), and gender agreement errors ('Digitalna identitet', 'podrazumevana kvalitet'). Trailing full stops are also inconsistently added to short action buttons and badge labels."
+}

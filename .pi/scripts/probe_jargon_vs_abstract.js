@@ -21,12 +21,12 @@ const { spawn } = require('child_process');
 const { extractSlots, verifySlots } = require('./lib/token_slots.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const REPORT = path.join(ROOT, '.pi', 'eval_reports', 'jargon_vs_abstract_probe.json');
+const DATASET = path.join(ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const REPORT = path.join(ROOT, 'eval', 'reports', 'jargon_vs_abstract_probe.json');
 
 let HOST = process.env.OLLAMA_HOST_IP || 'localhost';
 const PORT = 11434;
-const PARTIAL = path.join(ROOT, '.pi', 'eval_reports', 'jargon_vs_abstract_probe.partial.jsonl');
+const PARTIAL = path.join(ROOT, 'eval', 'reports', 'jargon_vs_abstract_probe.partial.jsonl');
 const BOLD = '\x1b[1m', CYAN = '\x1b[36m', GREEN = '\x1b[32m', YELLOW = '\x1b[33m', GRAY = '\x1b[90m', RED = '\x1b[31m', MAGENTA = '\x1b[35m', RESET = '\x1b[0m';
 
 const MODELS = [

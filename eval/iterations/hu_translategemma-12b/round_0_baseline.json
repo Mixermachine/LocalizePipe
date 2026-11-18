@@ -1,0 +1,51 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:52:45.144Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout because placeholder tokens were altered from float specifiers (%.2f) to integers (%d) while dropping currency syntax in fmt_currency_range. Linguistically, translations suffered from severe lexical misdisambiguation ('számla' for user account), Hungarian definite article assimilation errors ('a Adatvédelmi', 'a újrapróbáláshoz'), erroneous causative verb forms ('feltöltette' instead of 'feltöltötte'), and incorrect plural agreement in ICU formatting.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % b"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%d,%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "dialog_delete_account",
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_relative_time",
+    "account_delete_xliff_fmt",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model correctly handles navigation dismissal verbs versus proximity adjectives but fails critical placeholder formatting. Several strings exhibit phonological article assimilation errors, incorrect causative morphology, and inappropriate plural marking after quantifiers. A critical lexical misinterpretation of user account as a financial invoice/bill ('számla') further undermines production readiness."
+}

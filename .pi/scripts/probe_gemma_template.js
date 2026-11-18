@@ -21,7 +21,7 @@ const http = require('http');
 const { spawn } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
+const DATASET = path.join(PROJECT_ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
 
 const HOST = '192.168.178.41';
 const PORT = 11434;
@@ -122,7 +122,7 @@ async function main() {
   const tag = langArg ? langArg.split('=')[1] : 'sd-Arab';
   const targetName = NAMES[tag] || tag;
 
-  const custom = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json'), 'utf8'));
+  const custom = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'eval', 'dataset', 'custom_steering_instructions.json'), 'utf8'));
   const instruction = (custom[tag] && custom[tag].instruction)
     || 'Translate into standard mobile UI microcopy. Use concise imperative verb forms for buttons and clear phrasing for dialogs.';
 
@@ -171,7 +171,7 @@ async function main() {
     console.log('');
   }
 
-  const outPath = path.join(PROJECT_ROOT, '.pi', 'eval_reports', `gemma_template_probe_${tag}.json`);
+  const outPath = path.join(PROJECT_ROOT, 'eval', 'reports', `gemma_template_probe_${tag}.json`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify({ tag, targetName, instruction, rows }, null, 2), 'utf8');
   console.log(`${GREEN}Written: ${outPath}${RESET}`);

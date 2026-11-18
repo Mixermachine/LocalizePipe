@@ -32,11 +32,13 @@ if (process.stdout._handle && process.stdout._handle.setBlocking) {
 // Paths & Configuration
 // ---------------------------------------------------------
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATASET_PATH = path.join(ROOT_DIR, 'eval_dataset/mobile_ui_strings_44.json');
-const INSTRUCTIONS_PATH = path.join(ROOT_DIR, 'eval_dataset/custom_steering_instructions.json');
-const ITERATIONS_DIR = path.join(ROOT_DIR, 'eval_iterations');
-const BASE_STEERED_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_steered_verdicts');
-const BASELINE_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_verdicts');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const DATASET_PATH = dataPath('dataset/mobile_ui_strings_44.json');
+const INSTRUCTIONS_PATH = dataPath('dataset/custom_steering_instructions.json');
+const ITERATIONS_DIR = dataPath('iterations');
+const BASE_STEERED_VERDICTS_DIR = dataPath('steered_verdicts');
+const BASELINE_VERDICTS_DIR = dataPath('verdicts');
 
 const DEFAULT_REVIEWER_MODEL = 'router-group/gemini-3.8-flash-high';
 const DEFAULT_MODEL = 'translategemma:12b';

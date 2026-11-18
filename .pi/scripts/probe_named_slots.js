@@ -21,8 +21,8 @@ const { spawn } = require('child_process');
 const { extractSlots, buildSlotManifest, verifySlots } = require('./lib/token_slots.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const REPORT = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'named_slots_probe.json');
+const DATASET = path.join(PROJECT_ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const REPORT = path.join(PROJECT_ROOT, 'eval', 'reports', 'named_slots_probe.json');
 
 const HOST = 'localhost';
 const PORT = 11434;

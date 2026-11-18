@@ -3,7 +3,7 @@
 /**
  * Phase B: Subagent Review Dispatcher Script
  *
- * Runs linguistic quality audits on completed translation files (.pi/eval_translations/<model_slug>/*.json)
+ * Runs linguistic quality audits on completed translation files (eval/translations/<model_slug>/*.json)
  * using router-group/gemini-3.8-flash-high subagents with strictly bounded concurrency (max 3).
  *
  * Enforces deterministic placeholder/tag pre-checks, hard knock-out rules,

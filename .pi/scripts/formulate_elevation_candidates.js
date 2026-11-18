@@ -15,9 +15,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const DIAG_FILE = path.join(ROOT_DIR, '.pi', 'eval_reports', 'small_model_elevation_diagnostics.json');
-const STEERING_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const CANDIDATES_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'universal_elevation_candidates.json');
+const DIAG_FILE = path.join(ROOT_DIR, 'eval', 'reports', 'small_model_elevation_diagnostics.json');
+const STEERING_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const CANDIDATES_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'universal_elevation_candidates.json');
 
 const ABSTRACT_RULE = 'Copy placeholders, format specifiers, XML tags and currency symbols strictly character for character; keep preceding currency and percent signs attached without spaces.';
 

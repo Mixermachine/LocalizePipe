@@ -4,20 +4,20 @@
  *
  * Phase 0 of Steering Directive Hygiene A/B:
  * 1. Takes byte-identical snapshot: custom_steering_instructions.control_snapshot.json
- * 2. Generates Arms B (Abstract) and N (None - for pilot) in .pi/eval_dataset/steering_variants.json
+ * 2. Generates Arms B (Abstract) and N (None - for pilot) in eval/dataset/steering_variants.json
  * 3. Lints all candidate variants against AntiCheatingLinter and Gate G4 word budget
- * 4. Outputs a detailed diff table markdown: .pi/eval_reports/steering_jargon_inventory.md
+ * 4. Outputs a detailed diff table markdown: eval/reports/steering_jargon_inventory.md
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const LIVE_STEERING_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const SNAPSHOT_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.control_snapshot.json');
-const VARIANTS_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'steering_variants.json');
-const INVENTORY_MD_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'steering_jargon_inventory.md');
-const CORPUS_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
+const LIVE_STEERING_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const SNAPSHOT_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.control_snapshot.json');
+const VARIANTS_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'steering_variants.json');
+const INVENTORY_MD_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'steering_jargon_inventory.md');
+const CORPUS_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'mobile_ui_strings_44.json');
 
 // 18 Viable Targets
 const TARGETS = [

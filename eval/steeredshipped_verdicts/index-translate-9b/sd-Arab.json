@@ -1,0 +1,150 @@
+{
+  "target_tag": "sd-Arab",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "\"تبديلا بچھارو\" is unnatural; بچھارو reads as 'choose'. Expected حفظ ڪريو / محفوظ ڪريو for Save."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Rendered as imperative 'ڊائون لوڊ ڪريو' (do download) instead of the statement 'Download complete' (ڊائون لوڊ مڪمل)."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Stray trailing quote stuck to placeholder: '%3$s\"' — unbalanced quotation mark around search term."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Orphan '\"' before 'اڪائونٽ' and awkward word order; reads as 'the \"account\" ... will be removed' with dangling quote."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'سڀ مقامي تبديليون تبديل ٿي وينديون' — redundant repetition (changes will be changed); expected مٽجي وينديون / ختم ٿي وينديون."
+    },
+    {
+      "id": "err_required",
+      "dimension": "script_fidelity",
+      "issue": "'فیلڈ' uses Arabic/Persian yeh (ی/ی with dots) instead of Sindhi ے-form; borrowed word also unadapted (اصل لفظ: فيلڊ/خانو)."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'تبديلا بچھارو' is unnatural; standard rendering would be 'تبديليون محفوظ ڪريو'."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Adjectival 'Close' rendered as imperative 'بند ڪريو' instead of adjectival form (e.g. 'بند')."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Download complete' rendered as an imperative ('مڪمل طور ڊائون لوڊ ڪريو') instead of a completed-state message ('ڊائون لوڊ مڪمل ٿي ويو')."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'e.g.' dropped entirely; only the bare example address remains."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Keep editing' rendered as noun phrase 'تحرير جاري رکڻ' rather than button imperative 'ترميم جاري رکو'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "script_fidelity",
+      "issue": "'فیلڈ' uses Persian letters (ی/ڈ with Farsi yeh), not standard Sindhi Arabic orthography; should be 'فيلڊ'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "grammar_morphology",
+      "issue": "'هي فیلڊ' mixes Persian-script characters; gender agreement with 'لازمي' otherwise acceptable."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing quote missing/reordered around %3$s: '%3$s\" لاءِ' leaves an unbalanced quote and drops the source's paired quotation marks."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "grammar_morphology",
+      "issue": "Word order garbled: '<xliff…>%1$s</xliff:g>\" اڪائونٽ … مان هٽايو ويندو' misplaces the possessive structure and leaves a stray closing quote; should read 'اڪائونٽ \"%1$s\" %2$s مان هٽايو ويندو'."
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Minor: RTL colon-space handling around '%1$s: %2$d' acceptable but weak bidi isolation; borderline."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڊفالٽ معيار تي موٽي اچو' uses imperative addressed to user for a system fallback behavior; phrasing slightly unnatural."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'تبديلا بچھارو' is semantically wrong for Save; natural UI form is 'تبديليون محفوظ ڪريو' or 'سانڍيو'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped opening quote before %3$s; output shows '%3$s\"' with unbalanced quotation."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Restructured sentence misplaced the leading quote ('اڪائونٽ' appears after %1$s with orphan trailing quote) and reads unnaturally."
+    }
+  ],
+  "summary_notes": "Overall solid standard Sindhi Arabic script with correct RTL punctuation and intact placeholders/markup. Main flaws: btn_save mistranslation, fmt_filesize_float register error (imperative vs status), stray quotes in fmt_search_results and account_delete_xliff_fmt, one redundant construction in dialog_sync_conflict_long, and minor Persian-yeh intrusion in err_required. | Overall solid standard Sindhi with good imperative button forms and intact placeholders. Main issues: a few literal or mistranslated UI strings (btn_save, fmt_filesize_float, label_close_adj), one Persian-script contamination in err_required, garbled word order in account_delete_xliff_fmt, and unbalanced quotes in fmt_search_results. Deterministic slot verification passed; remaining markup issues are word-order/bidi-level only. | Overall solid Sindhi Arabic script with correct RTL punctuation and mostly accurate morphology. Main defects are lexical (btn_save wrong verb, desc_setting_stream imperative/declarative mismatch, dialog_sync_conflict repetition) and two placeholder-adjacent structure errors (dropped opening quote in fmt_search_results, garbled XLIFF sentence order in account_delete_xliff_fmt).",
+  "overall_score": 7.9,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:54:43.390Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

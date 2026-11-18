@@ -1,0 +1,150 @@
+{
+  "target_tag": "rm",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'las midimain' is malformed; correct RG is 'las midadas'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'notificaciones' is Spanish; RG requires 'notificaziuns'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "English source left untranslated; RG 'senza connexiun'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Aktiv ussa' mixes German loan 'aktiv' with RG; prefer 'Activ ussa' or 'Actualmain activ'."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Caut...' reads as infinitive 'tschertgar' truncated and wrong verb form; expected progressive 'Tschertgar…' with proper ellipsis."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target field contains leaked model chain-of-thought instead of the translation; string wholly corrupted."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote mark after %3$s: source has \"...\" , target ends per \"%3$s without the final quotation character."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "grammar_morphology",
+      "issue": "'la tegnair qua' has wrong pronoun gender agreement ('tegnaire'/'la tegnair' ungrammatical); expected 'per la tegnair qua' is off — correct 'per la conservar qua'."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "grammar_morphology",
+      "issue": "'S'el n'è betg chattà' — reflexive subject agreement awkward; 'Sche el na vegn betg chattà' is correct RG."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is catastrophic prompt-leakage: contains full English meta-reasoning text instead of a translation. Should be ~'p.ex. num@example.com'."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'las midimain' is ungrammatical; correct RG is 'Salvar las midadas'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "Missing closing quotation mark after %3$s: 'per \"%3$s' — string is left unterminated."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Caut...' is a bare infinitive truncated; 'Searching…' as progress state is more naturally 'Cercar…' or 'Il tschertga vegn exeqüida…'; abbreviation acceptable but terse."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'il cor' for heart icon is a calque; more idiomatic UI label would reference the like/symbol (e.g. 'il symbol dal cor'), minor."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "KO: target contains leaked English meta-reasoning text instead of a Romansh translation; the string is entirely corrupted."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Expected 'p.ex. nom@example.com' style hint; delivered unusable non-translation."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'midimain' is a malformed noun; correct RG is 'las midadas'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "script_fidelity",
+      "issue": "'Aktiv usssa' — 'Aktiv' is German intrusion; RG should be 'activ' ('Activ ussa')."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fer' is not idiomatic RG for 'Close' action; correct is 'Serrar'."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fermer' is a French form, not RG; should be 'Serrar' or adjectival 'serrà' depending on context."
+    }
+  ],
+  "summary_notes": "Serious corruption in hint_email (leaked reasoning, not a translation). Multiple non-RG lexical intrusions: Spanish 'notificaciones', English 'Offline', German-style 'Aktiv'. btn_save has a broken noun form 'midimain'. fmt_search_results drops a closing quote. Otherwise RG morphology and markup (xliff, ICU, printf) are largely intact. | Overall solid RG microcopy with correct imperatives and placeholder handling. Two severe defects: hint_email is untranslated English reasoning leakage (worst defect, counts against naturalness heavily), and fmt_search_results loses the closing quote. btn_save has a morphology error ('midimain' vs 'midadas'). Script (ASCII/RG orthography) is consistent throughout; placeholders and xliff markup all intact. | Placeholder integrity is largely sound, but hint_email is a total knockout: English reasoning text leaked into the output. Additional severe issues include German intrusions (Aktiv, Hallo), French forms (Fermer), malformed morphology (midimain, Fer), and inconsistent tu/Vus register across dialogs.",
+  "overall_score": 7.4,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 7,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 2,
+      "script_fidelity": 7,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 8
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:03:52.065Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

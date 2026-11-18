@@ -11,9 +11,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const LIVE_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const BACKUP_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.backup_pre_hygiene.json');
-const SNAPSHOT_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.control_snapshot.json');
+const LIVE_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const BACKUP_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.backup_pre_hygiene.json');
+const SNAPSHOT_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.control_snapshot.json');
 
 function main() {
   console.log('=== Emergency Rollback: Reverting Steering Directives ===\n');

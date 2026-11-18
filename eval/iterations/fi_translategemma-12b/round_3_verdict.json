@@ -1,0 +1,37 @@
+{
+  "target_tag": "fi",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.72,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.5,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.5,
+    "script_orthography_compliance": 9.5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    "dialog_sync_conflict_long: Severe UI action mistranslation where 'Upload' is translated as 'Lataa' (Download) and 'Download' as 'Synkronoi', alongside the typographical error 'eroonne' instead of 'eronneet'.",
+    "legal_terms_html: Redundant duplication artifact ('hyväksyt käyttöehdot <b>Käyttöehdot</b>...').",
+    "fmt_icu_items: Grammatical error in ICU plural rule; Finnish numeral agreement requires partitive singular ('{# kohdetta}') rather than nominative plural ('{# kohteet}').",
+    "btn_retry: Ungrammatical verb juxtaposition ('Napauta yritä uudelleen' instead of 'Yritä uudelleen napauttamalla').",
+    "Microcopy punctuation: Systematic trailing periods injected into button and status labels (btn_save, toggle_notif, lbl_optional, label_close_adj).",
+    "hint_email: English abbreviation 'e.g.' left untranslated instead of using Finnish 'esim.'."
+  ],
+  "review_notes": "The model produces legible Finnish but suffers from critical dialog terminology inversion in destructive sync conflicts, invalid ICU plural morphology, repetition glitches in markup strings, and pervasive trailing punctuation on button microcopy."
+}

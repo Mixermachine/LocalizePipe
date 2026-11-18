@@ -1,0 +1,68 @@
+{
+  "target_tag": "af",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.9,
+  "scores": {
+    "placeholder_markup_integrity": 2.5,
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 4.8,
+    "grammar_accuracy": 5.4,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "markup_inline_link: Truncated HTML anchor tag '</a' missing closing bracket, causing rendering breaks.",
+    "fmt_filesize_float: Injected argument index '%1$.1f' altering placeholder pattern, and mistranslated 'Aflaaier' (downloader).",
+    "dialog_delete_account: Catastrophic mistranslation of 'Delete account' as 'Verwysing van rekening' (Reference of account), and 'subscriptions' as 'intekenare' (subscribers).",
+    "dialog_lifecycle_warning: Severe Dutch interference with 'Ben jy seker?' instead of grammatical Afrikaans 'Is jy seker?'.",
+    "fmt_update_release_notes: Mistranslated software 'Release' as 'Vrylating' (parole / liberation from custody) instead of 'Vrystelling'.",
+    "fmt_bidi_remaining & fmt_duration_split: Dangling uninflected infinitive 'oorbly' at clause end instead of predicative adjective 'oor'.",
+    "Microcopy: Inappropriate terminal periods added to button and toggle microcopy ('Skakel kennisgewings aan.', 'Tik om weer te probeer.')."
+  ],
+  "review_notes": "The model exhibits serious lexical hallucinations and Dutch false cognates ('Verwysing', 'Vrylating', 'Ben jy'), alongside invalid HTML syntax and ungrammatical SOV clause endings in UI metrics."
+}

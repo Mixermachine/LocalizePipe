@@ -20,15 +20,15 @@ const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const DATASET_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const ORIGINAL_STEERING_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const REMEDIATED_STEERING_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions_pruned.json');
+const DATASET_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const ORIGINAL_STEERING_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
+const REMEDIATED_STEERING_PATH = path.join(PROJECT_ROOT, 'eval', 'dataset', 'custom_steering_instructions_pruned.json');
 
-const BASELINE_TRANS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_true_baseline_translations');
-const BASELINE_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_true_baseline_verdicts');
-const REMEDIATED_TRANS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_translations');
-const REMEDIATED_VERDICTS_DIR = path.join(PROJECT_ROOT, '.pi', 'eval_remediated_verdicts');
-const REPORT_PATH = path.join(PROJECT_ROOT, '.pi', 'eval_reports', 'true_baseline_vs_remediation_comparison.md');
+const BASELINE_TRANS_DIR = path.join(PROJECT_ROOT, 'eval', 'true_baseline_translations');
+const BASELINE_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'true_baseline_verdicts');
+const REMEDIATED_TRANS_DIR = path.join(PROJECT_ROOT, 'eval', 'remediated_translations');
+const REMEDIATED_VERDICTS_DIR = path.join(PROJECT_ROOT, 'eval', 'remediated_verdicts');
+const REPORT_PATH = path.join(PROJECT_ROOT, 'eval', 'reports', 'true_baseline_vs_remediation_comparison.md');
 
 let OLLAMA_HOST = '192.168.178.41';
 let OLLAMA_PORT = 11434;

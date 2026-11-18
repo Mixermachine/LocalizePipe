@@ -1,0 +1,32 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T15:02:32.103Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.08,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Slovenian output suffers from recurrent morphological agreement and case governance breakdowns (e.g., neuter 'geslo' paired with masculine 'dolg', feminine 'napravi' preceded by neuter/masculine 'tem', and number/gender conflict in 'vaša naročila ... je bilo'). In addition, key UI terms show lexical corruption, most notably translating 'unread messages' as 'neprenesenih sporočil' (undownloaded messages) instead of 'neprebranih'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard isolated UI actions and technical strings are translated cleanly, the model struggles with core Slovenian noun-adjective gender agreement and prepositional case government. A critical mistranslation occurs in the notification counter where 'unread' is rendered as 'neprenesenih' (undownloaded). Overall quality is legible but requires systematic post-editing for grammatical correctness."
+}

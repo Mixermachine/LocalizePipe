@@ -8,21 +8,21 @@
  * 3. Saves backup snapshot: custom_steering_instructions.backup_pre_hygiene.json.
  * 4. Updates custom_steering_instructions.json ONLY for languages passing all 4 gates,
  *    archiving previous text under `previous_instruction`.
- * 5. Copies winning verdicts into .pi/eval_remediated_verdicts/<model_slug>/<tag>.json.
- * 6. Generates decision report: .pi/eval_reports/ab_steering_adoption_matrix.md.
+ * 5. Copies winning verdicts into eval/remediated_verdicts/<model_slug>/<tag>.json.
+ * 6. Generates decision report: eval/reports/ab_steering_adoption_matrix.md.
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const LIVE_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const BACKUP_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.backup_pre_hygiene.json');
-const PARTIAL_LOG_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'ab_steering.partial.jsonl');
-const VARIANTS_PATH = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'steering_variants.json');
-const VERDICTS_SRC_DIR = path.join(ROOT_DIR, '.pi', 'eval_absteer_verdicts');
-const REM_VERDICTS_DIR = path.join(ROOT_DIR, '.pi', 'eval_remediated_verdicts');
-const REPORT_MD_PATH = path.join(ROOT_DIR, '.pi', 'eval_reports', 'ab_steering_adoption_matrix.md');
+const LIVE_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const BACKUP_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.backup_pre_hygiene.json');
+const PARTIAL_LOG_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'ab_steering.partial.jsonl');
+const VARIANTS_PATH = path.join(ROOT_DIR, 'eval', 'dataset', 'steering_variants.json');
+const VERDICTS_SRC_DIR = path.join(ROOT_DIR, 'eval', 'absteer_verdicts');
+const REM_VERDICTS_DIR = path.join(ROOT_DIR, 'eval', 'remediated_verdicts');
+const REPORT_MD_PATH = path.join(ROOT_DIR, 'eval', 'reports', 'ab_steering_adoption_matrix.md');
 
 function getModelSlug(modelId) {
   return modelId.replace(/[^a-zA-Z0-9_-]/g, '-').replace(/:/g, '-').toLowerCase();

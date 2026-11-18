@@ -14,10 +14,10 @@ const { spawn } = require('child_process');
 const os = require('os');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const TRANS_DIR = path.join(ROOT, '.pi', 'eval_steeredshipped_translations');
-const VERDICT_DIR = path.join(ROOT, '.pi', 'eval_steeredshipped_verdicts');
-const PROGRESS = path.join(ROOT, '.pi', 'eval_reports', 'pending_steered_progress.log');
+const DATASET = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const TRANS_DIR = path.join(ROOT, 'eval', 'steeredshipped_translations');
+const VERDICT_DIR = path.join(ROOT, 'eval', 'steeredshipped_verdicts');
+const PROGRESS = path.join(ROOT, 'eval', 'reports', 'pending_steered_progress.log');
 
 const JUDGE = 'opencode-go/glm-5.3';
 const JUDGE_THINKING = 'off';

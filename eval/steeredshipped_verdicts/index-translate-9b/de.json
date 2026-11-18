@@ -1,0 +1,150 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: escaped %% collapsed to single %, breaking printf-style percent-escape (%d % instead of %d%%)."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: attribute quotes escaped as \\\"account\\\" and \\\"app_name\\\" inside xliff:g tags, breaking raw XML attribute syntax."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Missing German closing quotation mark: source ends with closing quote after %3$s but target omits it."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'App-Bereitstellung' is unnatural/garbled rendering of 'Allow app to'; should be e.g. 'Der App erlauben, während der Nutzung auf Ihren Standort zuzugreifen?'"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Bearbeitung fortsetzen' for the button 'Keep editing' is stiff; 'Weiter bearbeiten' is standard mobile microcopy."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Informal 'deine Bestellung' inconsistent with Sie-form used throughout the rest of the corpus."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'%%d%%' collapsed to '%d %': escaped percent literal destroyed, renders as invalid format"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "xliff:g attributes corrupted with backslash-escaped quotes (\\\"account\\\") instead of straight quotes; tag malformed"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s; unbalanced quote corrupts the string"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'App-Bereitstellung: Zugriff auf Ihren Standort während der Nutzung?' is semantically garbled; source asks permission to access location, not app deployment"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "grammar_morphology",
+      "issue": "'# Artikel' identical in one/other branches; German plural of Artikel is correct but one-branch should read '# Artikel' vs other '# Artikel' — acceptable, though natural one-form would use singular article (minor)"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Informal 'Tippe...um ihn' register clashes with formal Sie elsewhere; register inconsistency"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: '%%' split to '%d %', breaking the percent escape; renders '5 %' with double-space and broken format."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: xliff:g attribute quotes escaped as \\\" and typographic quotes injected around tag, breaking XLIFF markup integrity."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote dropped after %3$s; unterminated quoted string in target."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'entfernt' is unnatural here; standard UI phrasing is 'dauerhaft gelöscht'."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'App-Bereitstellung' is garbled; should be 'App erlauben, auf Ihren Standort zuzugreifen'."
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Dieses Feld ist Pflichtfeld' is stilted; natural microcopy is 'Dieses Feld ist erforderlich.'"
+    },
+    {
+      "id": "search_loading",
+      "dimension": "grammar_morphology",
+      "issue": "'Suche…' as progress indicator; 'Suchen…' (verb form) is standard UI convention."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Bearbeitung fortsetzen' acceptable but 'Weiter bearbeiten' is the standard concise button phrasing."
+    }
+  ],
+  "summary_notes": "Overall solid German with correct grammar and placeholders except two flagged deterministic corruptions (fmt_percent_progress %% collapse, account_delete_xliff_fmt escaped quotes). Main naturalness issues: garbled dialog_permission_location phrasing, missing closing quote in fmt_search_results, register inconsistency in fmt_named_tokens. | Two deterministic slot corruptions confirmed (fmt_percent_progress escaped-percent loss; account_delete_xliff_fmt broken attribute quoting) plus unbalanced quote in fmt_search_results. Register is inconsistent (du/Sie mixed across fmt_named_tokens, hint_empty_favorite vs formal strings). dialog_permission_location is mistranslated/garbled. Otherwise fluent, grammatical German with correct tag and placeholder preservation. | Core grammar and script fidelity are strong; naturalness mostly good with a few awkward renderings (dialog_permission_location garbled). Placeholder integrity is dragged down by the two deterministic slot corruptions (fmt_percent_progress, account_delete_xliff_fmt) plus the dropped closing quote in fmt_search_results.",
+  "overall_score": 6.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 9,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:50:30.341Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

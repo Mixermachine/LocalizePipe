@@ -1,0 +1,32 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:21:23.704Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.24,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "While basic UI labels and placeholders are preserved accurately, the translations exhibit notable grammatical and morphological defects. Key issues include incorrect grammatical gender agreement ('Ky fushë është i detyrueshëm' instead of feminine 'Kjo fushë është e detyrueshme'), clumsy verbal phrasing ('A le të lejoni'), missing linking articles ('cilësia paracaktuar' lacking 'e'), and post-numeral definiteness errors.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "err_required",
+    "dialog_permission_location",
+    "desc_setting_technical_stream",
+    "fmt_search_results",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "fmt_duration_split",
+    "state_disabled_parenthetical",
+    "hint_email"
+  ],
+  "summary_notes": "The model successfully handles UI context disambiguation ('Mbylle' vs 'Afër') and strictly preserves markup and technical tokens. However, it displays frequent grammatical shortcomings in gender agreement, clitic syntax, and connective particles in standard Albanian. Requires targeted post-editing before production deployment."
+}

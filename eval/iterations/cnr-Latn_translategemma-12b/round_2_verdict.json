@@ -1,0 +1,50 @@
+{
+  "target_tag": "cnr-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 8.05,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 7,
+    "lexical_naturalness": 7.2,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 7
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "script_contamination",
+      "description": "Script leak: 'непрочитаnih' contains Cyrillic characters within a Latin (cnr-Latn) string."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "issue_type": "grammar_agreement",
+      "description": "Gender mismatch: feminine adjective 'Digitalna' modifies masculine noun 'identitet' (should be 'Digitalni identitet')."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "issue_type": "grammar_and_dialect",
+      "description": "Gender mismatch and Ekavian intrusion: 'podrazumevana kvalitet' combines wrong gender agreement ('kvalitet' is masculine) with Ekavian spelling (should be 'podrazumijevani kvalitet')."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "spelling_and_dialect",
+      "description": "Typo in 'preisaćete' (likely intended 'prebrisaćete' or 'prepisaćete'), along with Ekavian intrusion and mood shift in 'zamenite' (should be 'zamijeniti' or 'zamijenićete')."
+    },
+    {
+      "string_id": "hint_email",
+      "issue_type": "lexical_omission",
+      "description": "Prefix 'e.g.' was dropped entirely instead of translated to 'npr.'."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "ui_microcopy_punctuation",
+      "description": "Systematic addition of extraneous trailing periods to concise UI actions and labels (e.g., 'btn_save', 'btn_discard', 'status_offline')."
+    }
+  ],
+  "review_notes": "Placeholders, tags, and ICU structures remain intact. However, the translation suffers from a Cyrillic script leak in fmt_plural_unread, gender agreement errors on loanwords, Ekavian forms conflicting with Montenegrin Ijekavian norms, and spurious trailing periods across buttons and status badges."
+}

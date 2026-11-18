@@ -1,0 +1,150 @@
+{
+  "target_tag": "su",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked model reasoning text, not a translation; no usable Sundanese microcopy produced."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English reasoning text instead of the Sundanese translation."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked reasoning text; the Sundanese dialog question is never completed."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked reasoning text; label never translated."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked reasoning text with repetitive garbage; button text never delivered."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped percent corrupted: source has %d%% but target only has %d%, losing the literal percent sign."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU '#' placeholder replaced with literal '1' in the one clause; other clause uses '% ' instead of '#'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote missing around \"%3$s\"; target ends without the closing quotation mark."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'can dibaca' is ungrammatical; correct form is 'can dibaca' used predicatively as 'anu can dibaca' or 'can kacbaca'."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Pamutakhiran pamungkas %s katukang' is awkward; natural phrasing is 'Terakhir diropéa %s katukang'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ayeuna aktif' is acceptable but 'Aktif ayeuna' reads more naturally in Sundanese UI."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'Undeur' is not standard Sundanese for download; should be 'Unduh'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target contains leaked English chain-of-thought reasoning instead of a translation; string is unusable"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning text instead of a Sundanese translation"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning text instead of a Sundanese translation"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning text instead of a Sundanese translation"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Leaked English reasoning text instead of a Sundanese translation"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped percent placeholder %d%% rendered as %d%; double-percent escape lost, matching the deterministic slot corruption warning"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICL plural # token corrupted: one{1 barang} other{% barang} replaces # with literal 1 and bare %"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing double quote after %3$s: pikeun \"%3$s without trailing \""
+    }
+  ],
+  "summary_notes": "Five strings (btn_discard, hint_email, dialog_permission_location, lbl_optional, dialog_discard_confirm) are catastrophically corrupted by leaked chain-of-thought and deliver no translation, dominating the score reductions. Placeholder integrity has three concrete defects: the escaped %% in fmt_percent_progress, ICU '#' corruption in fmt_icu_items, and the missing closing quote in fmt_search_results, matching the deterministic slot warning. The intact translations are largely natural, polite Sundanese with good diacritic fidelity, though minor grammar and lexical issues remain (can dibaca construction, Undeur/Unduh). | Five strings are catastrophic chain-of-thought leakage (btn_discard, hint_email, dialog_permission_location, lbl_optional, dialog_discard_confirm), rendering them unusable. Placeholder corruption includes the reported %d%% escape loss in fmt_percent_progress, ICU plural # token mangling in fmt_icu_items, and a missing closing quote in fmt_search_results. The clean strings (btn_save, nav_close_verb, legal_terms_html, fmt_positional_reorder, fmt_named_tokens, account_delete_xliff_fmt, etc.) are accurate, natural Sundanese with correct polite register and intact markup. | Five strings (btn_discard, hint_email, dialog_permission_location, lbl_optional, dialog_discard_confirm) contain leaked chain-of-thought English instead of Sundanese output, destroying naturalness. Placeholder layer has three concrete defects: fmt_percent_progress drops the escaped %% literal (matching the deterministic slot report), fmt_icu_items corrupts the ICU '#' token, fmt_search_results truncates the closing quote. Clean strings (btn_save, fmt_greeting_single, legal_terms_html, account_delete_xliff_fmt) are grammatical Sundanese with correct diacritics and intact markup.",
+  "overall_score": 4.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 8 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 7,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 1,
+      "script_fidelity": 7,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 6,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:04:36.118Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

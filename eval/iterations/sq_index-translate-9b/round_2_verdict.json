@@ -1,0 +1,62 @@
+{
+  "target_tag": "sq",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.32,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.5,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "btn_discard",
+      "issue_type": "lexical_hallucination",
+      "severity": "critical",
+      "description": "'Harko draftin' uses 'harko' (to bend/arch) instead of a standard discard verb like 'Hiq' or 'Fshij'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "malapropism",
+      "severity": "major",
+      "description": "'të palëkura' (unpeeled/skinless) is used instead of 'të palexuara' (unread)."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "morphosyntax",
+      "severity": "minor",
+      "description": "Singular enclitic pronoun 'Ruaje' conflicts with plural object 'ndryshimet'; should be 'Ruaji ndryshimet' or simply 'Ruaj ndryshimet'."
+    },
+    {
+      "string_id": "err_required",
+      "issue_type": "gender_agreement",
+      "severity": "minor",
+      "description": "'Ky fushë është i detyrueshëm' uses masculine demonstrative and adjective for feminine noun 'fushë' ('Kjo fushë është e detyrueshme')."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "issue_type": "gender_agreement",
+      "severity": "minor",
+      "description": "'Kjo veprim' uses feminine demonstrative for masculine noun 'veprim' ('Ky veprim')."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "issue_type": "grammar_typo",
+      "severity": "minor",
+      "description": "'kthehete' contains a typographical error for 'kthehet', and missing preposed article in 'cilësia e paracaktuar'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "gender_agreement",
+      "severity": "minor",
+      "description": "'këtij pajisjeje' uses masculine genitive demonstrative for feminine noun 'pajisje' ('kësaj pajisjeje')."
+    }
+  ],
+  "review_notes": "Technical syntax, ICU plurals, and format tokens are preserved without defects. However, the model exhibits recurring grammatical gender mismatches and severe lexical lapses, notably mistranslating 'discard' as 'harko' and 'unread' as 'të palëkura'."
+}

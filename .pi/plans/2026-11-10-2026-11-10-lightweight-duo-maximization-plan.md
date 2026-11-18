@@ -51,7 +51,7 @@ Text: <SourceText>
 - **ASCII Exemption Clause**: For non-Latin scripts, explicitly enforce: *"Write all natural language in [Target Script]. Do not alter or transliterate ASCII format tokens (%s, %d) or code markup."*
 
 ### 3. Extended 44-String Test Corpus (Real-World SimpMusic, Element X, Thunderbird, & Long Form)
-All models are evaluated on `.pi/eval_dataset/mobile_ui_strings_44.json` across 8 localization dimensions:
+All models are evaluated on `eval/dataset/mobile_ui_strings_44.json` across 8 localization dimensions:
 - Escaped literal percentages (`%d%%`).
 - Named bracket template variables (`{username}`, `{orderId}`).
 - Reorderable positional arguments with quotes (`%1$d of %2$d results for "%3$s"`).
@@ -93,11 +93,11 @@ Evaluates the **34 custom-steered candidate languages** (1,496 strings/model) to
 ### Stage 2: Parallel Subagent Review Fanout
 - Concurrently audit all generated translations using `gemini-3.8-flash-high` subagents (`concurrency = 3`).
 - Store outputs in isolated, versioned directories:
-  * Translations: `.pi/eval_refined_translations/<model_slug>/`
-  * Verdicts: `.pi/eval_refined_verdicts/<model_slug>/`
+  * Translations: `eval/refined_translations/<model_slug>/`
+  * Verdicts: `eval/refined_verdicts/<model_slug>/`
 
 ### Stage 3: Four-Way Comparative Synthesis
-Generate `.pi/eval_reports/refined_four_model_matrix.md`:
+Generate `eval/reports/refined_four_model_matrix.md`:
 1. **Head-to-Head Win Rates**: `12B` vs. `9B` vs. `27B` vs. `35B` across all evaluated candidate targets.
 2. **Lightweight Duo Parity Ratio**: Percentage of languages where `max(12B, 9B)` achieves equivalent quality (`within 0.5 points`) to the heavy flagships (`27B` / `35B`).
 3. **Flagship Exclusives**: Identification of the exact languages where `27B` or `35B` strictly justify their resource footprint over the lightweight duo.
@@ -113,6 +113,6 @@ Generate `.pi/eval_reports/refined_four_model_matrix.md`:
 - [ ] Strictly single-model VRAM residency: 12B, 9B, 27B, and 35B are completely unloaded and verified via `/api/ps` before the next model loads.
 - [ ] Zero lexical substitutions (`X -> Y`) across all steering prompts.
 - [ ] Output sanitization strips stray `<think>` tags and outer quotes prior to Gemini audits.
-- [ ] Complete comparative report saved to `.pi/eval_reports/refined_four_model_matrix.md`.
+- [ ] Complete comparative report saved to `eval/reports/refined_four_model_matrix.md`.
 - [ ] Empirical routing thresholds clearly distinguish lightweight duo capabilities from flagship exclusives.
 - [ ] Any stubborn language requiring Stage 4 iteration is tuned without lexical cheating.

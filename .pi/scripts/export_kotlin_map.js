@@ -1,5 +1,5 @@
 const fs = require('fs');
-const reg = JSON.parse(fs.readFileSync('.pi/eval_dataset/custom_steering_instructions.json', 'utf8'));
+const reg = JSON.parse(fs.readFileSync('eval/dataset/custom_steering_instructions.json', 'utf8'));
 
 const entries = [];
 for (const [tag, item] of Object.entries(reg)) {
@@ -9,5 +9,5 @@ for (const [tag, item] of Object.entries(reg)) {
 }
 
 console.log('Total entries:', entries.length);
-fs.writeFileSync('.pi/eval_dataset/kotlin_steering_map.txt', entries.join('\n'), 'utf8');
-console.log('Wrote to .pi/eval_dataset/kotlin_steering_map.txt');
+fs.writeFileSync('eval/dataset/kotlin_steering_map.txt', entries.join('\n'), 'utf8');
+console.log('Wrote to eval/dataset/kotlin_steering_map.txt');

@@ -1,0 +1,19 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5.5
+  },
+  "pure_linguistic_score": 6.28,
+  "overall_score": 6.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5.5 < 7.0: three deterministic slot corruptions — fmt_currency_range dropped both $ currency literals (bare %.2f floats), paywall_subscription_pricing malformed slot output, fmt_icu_items corrupted ICU skeleton. Additionally fmt_icu_items translated ICU keywords (count/plural/one/other) into Khmer, which breaks MessageFormat parsing outright.",
+  "summary_notes": "Generally readable Khmer UI register with polite forms (btn_retry, dialog_permission_location, dialog_lifecycle_warning good). Real defects beyond the slot report: lbl_optional rendered as 'ជាតម្រូវ' (= required, semantic inversion; should be 'ជម្រើស'); nav_close_verb/label_close_adj both degenerate 'បិទទ' (doubled character); fmt_search_results drops the closing quote around the search term; 'គណក៍' repeatedly missing the subscript (correct: 'គណនី'). Script otherwise clean Khmer with no cross-script leakage. Placeholder knockout makes output unusable as shipped.",
+  "timestamp": "2026-11-18T15:39:22.483Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

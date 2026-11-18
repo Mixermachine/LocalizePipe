@@ -12,17 +12,17 @@ const path = require('path');
 const { verifySlots } = require('./lib/token_slots');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
-const DASHBOARD_DATA = path.join(ROOT_DIR, '.pi', 'eval_reports', 'dashboard_data.json');
-const STEERING_FILE = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const STRINGS_44 = path.join(ROOT_DIR, '.pi', 'eval_dataset', 'mobile_ui_strings_44.json');
-const OUTPUT_DIAGNOSTICS = path.join(ROOT_DIR, '.pi', 'eval_reports', 'small_model_elevation_diagnostics.json');
+const DASHBOARD_DATA = path.join(ROOT_DIR, 'eval', 'reports', 'dashboard_data.json');
+const STEERING_FILE = path.join(ROOT_DIR, 'eval', 'dataset', 'custom_steering_instructions.json');
+const STRINGS_44 = path.join(ROOT_DIR, 'eval', 'dataset', 'mobile_ui_strings_44.json');
+const OUTPUT_DIAGNOSTICS = path.join(ROOT_DIR, 'eval', 'reports', 'small_model_elevation_diagnostics.json');
 
 const TRANSLATIONS_DIRS = [
-  path.join(ROOT_DIR, '.pi', 'eval_absteer_translations'),
-  path.join(ROOT_DIR, '.pi', 'eval_remediated_translations'),
-  path.join(ROOT_DIR, '.pi', 'eval_elevation_translations'),
-  path.join(ROOT_DIR, '.pi', 'eval_steered_translations'),
-  path.join(ROOT_DIR, '.pi', 'eval_translations')
+  path.join(ROOT_DIR, 'eval', 'absteer_translations'),
+  path.join(ROOT_DIR, 'eval', 'remediated_translations'),
+  path.join(ROOT_DIR, 'eval', 'elevation_translations'),
+  path.join(ROOT_DIR, 'eval', 'steered_translations'),
+  path.join(ROOT_DIR, 'eval', 'translations')
 ];
 
 function findTranslationsFile(modelSlug, tag) {

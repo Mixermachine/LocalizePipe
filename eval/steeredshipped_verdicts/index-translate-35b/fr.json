@@ -1,0 +1,150 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 6,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target contains leaked English model reasoning instead of a translation; no French output."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Leaked reasoning text instead of translated hint."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Leaked reasoning, truncated, no usable French string."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Leaked reasoning instead of translating 'Keep editing'."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "script_fidelity",
+      "issue": "Leaked reasoning, truncated mid-sentence, no translation delivered."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: braces/{count} markup removed, newline inserted, '#' tokens mangled."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped '$' before %s; currency symbol no longer adjacent to placeholder as in source $%s."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Used 'message(s) non lu(s)' parenthetical hack instead of proper French plural agreement."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Upload' mistranslated as «Télécharger» and 'Download' as «Metre à jour», inverting the semantics of both actions."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target contains raw model reasoning/thinking text instead of a translation; no French output at all."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Entire target is chain-of-thought leakage; the actual email placeholder example (ex. nom@exemple.com) is never produced."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Target is truncated reasoning text; no complete French translation delivered."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning leakage; 'Keep editing' is never actually translated (output cut mid-sentence)."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "script_fidelity",
+      "issue": "Raw reasoning text; source string never translated."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax {count, plural, one{...} other{...}} destroyed; reduced to bare '# élément / # éléments' lines, losing the count selector and matching the pre-reported deterministic slot corruption."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency '$' dropped from '$%s / month' -> '%s/mois', corrupting the pricing format; matches pre-reported slot corruption."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'Sélectionner « Télécharger » écrasera vos données distantes par les %2$d éléments' is garbled: 'Upload' mistranslated as « Télécharger » and 'écrasera ... par' is ungrammatical; second button inconsistently rendered « Mettre à jour » instead of « Télécharger »."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Lazy singular/plural fallback 'message(s) non lu(s)' instead of proper ICU or plural handling; unnatural for shipped UI."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Target contains full chain-of-thought reasoning in English instead of the translation; no valid French output"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Target contains English reasoning text, no valid translation delivered"
+    }
+  ],
+  "summary_notes": "Five strings leaked raw model reasoning into the target, and fmt_icu_items destroyed ICU plural markup, matching the deterministic slot warnings. Beyond the flagged corruption, paywall_subscription_pricing dropped the '$' adjacent to %s, fmt_plural_unread used lazy '(s)' agreement instead of real plural morphology, and dialog_sync_conflict_long swapped Upload/Download semantics. Remaining strings (btn_save, toggle_notif, fmt_positional_reorder, account_delete_xliff_fmt, etc.) are clean, idiomatic French with intact placeholders, XLIFF tags, and HTML markup. | Five strings (btn_discard, hint_email, dialog_permission_location, dialog_discard_confirm, state_disabled_parenthetical) contain raw chain-of-thought leakage instead of translations — a knockout-class fidelity failure. Deterministic slot corruptions confirmed: fmt_icu_items lost ICU plural structure and paywall_subscription_pricing dropped the '$' currency prefix. Remaining well-translated strings (btn_save, fmt_named_tokens, account_delete_xliff_fmt, legal_terms_html, etc.) are natural and grammatical, but the leakage and slot corruption dominate the score. | Five strings leaked full chain-of-thought into the target, destroying script fidelity. Two deterministic slot corruptions confirmed (fmt_icu_items, paywall_subscription_pricing). Remaining clean strings (btn_save, fmt_positional_reorder, legal_terms_html, account_delete_xliff_fmt, a11y_voice_message_scrub, etc.) are accurate and idiomatic with correct placeholder and markup preservation. fmt_plural_unread lacks proper plural handling.",
+  "overall_score": 3.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 2 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 6,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 6,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:00:55.010Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

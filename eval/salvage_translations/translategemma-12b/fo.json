@@ -1,0 +1,698 @@
+{
+  "target_tag": "fo",
+  "model": "translategemma:12b",
+  "model_slug": "translategemma-12b",
+  "prompt_envelope": "translategemma_native",
+  "steering": "Translate into standard Faroese mobile UI microcopy. Use concise imperative verb forms for buttons, accurate grammatical case inflections, and clear standard phrasing for alerts.",
+  "timestamp": "2026-11-12T16:42:46.088Z",
+  "string_count": 44,
+  "translations": [
+    {
+      "id": "btn_save",
+      "source_text": "Save changes",
+      "context": "Primary action button on user profile editing screen",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Savna broytingarnar.",
+      "normalized_translation": "Savna broytingarnar",
+      "latency_ms": 701,
+      "eval_count": 9,
+      "eval_duration": 273333000,
+      "error": null
+    },
+    {
+      "id": "btn_discard",
+      "source_text": "Discard draft",
+      "context": "Button inside a message compose discard alert",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Forkasta útgávuna.",
+      "normalized_translation": "Forkasta útgávuna",
+      "latency_ms": 1247,
+      "eval_count": 8,
+      "eval_duration": 545909000,
+      "error": null
+    },
+    {
+      "id": "toggle_notif",
+      "source_text": "Turn on notifications",
+      "context": "Settings toggle switch description label",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Væl ímerkingar.",
+      "normalized_translation": "Væl ímerkingar",
+      "latency_ms": 645,
+      "eval_count": 8,
+      "eval_duration": 215902000,
+      "error": null
+    },
+    {
+      "id": "badge_stock",
+      "source_text": "In stock",
+      "context": "Product availability status badge on e-commerce catalog",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Í løgnum.",
+      "normalized_translation": "Í løgnum",
+      "latency_ms": 518,
+      "eval_count": 6,
+      "eval_duration": 91730000,
+      "error": null
+    },
+    {
+      "id": "status_offline",
+      "source_text": "Offline",
+      "context": "Network status indicator chip in header bar",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Offline",
+      "normalized_translation": "Offline",
+      "latency_ms": 478,
+      "eval_count": 2,
+      "eval_duration": 20714000,
+      "error": null
+    },
+    {
+      "id": "status_active",
+      "source_text": "Active now",
+      "context": "Chat avatar online status indicator",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Í virkjun nú.",
+      "normalized_translation": "Í virkjun nú",
+      "latency_ms": 622,
+      "eval_count": 7,
+      "eval_duration": 289142000,
+      "error": null
+    },
+    {
+      "id": "nav_close_verb",
+      "source_text": "Close",
+      "context": "Action button on modal dialog header to dismiss the window",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Lukk.",
+      "normalized_translation": "Lukk",
+      "latency_ms": 783,
+      "eval_count": 4,
+      "eval_duration": 258047000,
+      "error": null
+    },
+    {
+      "id": "label_close_adj",
+      "source_text": "Close",
+      "context": "Proximity label indicating nearby location (e.g. 'Close to you')",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Lukk.",
+      "normalized_translation": "Lukk",
+      "latency_ms": 787,
+      "eval_count": 4,
+      "eval_duration": 217877000,
+      "error": null
+    },
+    {
+      "id": "search_loading",
+      "source_text": "Searching…",
+      "context": "Search screen loading state with ellipsis indicating ongoing background search",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Leitar…",
+      "normalized_translation": "Leitar…",
+      "latency_ms": 537,
+      "eval_count": 4,
+      "eval_duration": 218007000,
+      "error": null
+    },
+    {
+      "id": "fmt_greeting_single",
+      "source_text": "Welcome back, %s!",
+      "context": "Greeting banner on dashboard where %s is the user's first name",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Velkomið aftur, %s!",
+      "normalized_translation": "Velkomið aftur, %s!",
+      "latency_ms": 940,
+      "eval_count": 10,
+      "eval_duration": 443958000,
+      "error": null
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "source_text": "Uploaded by %s • %d views",
+      "context": "Video metadata subtitle under video player",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s",
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Lagdur upp av %s • %d uppgerðir.",
+      "normalized_translation": "Lagdur upp av %s • %d uppgerðir",
+      "latency_ms": 1066,
+      "eval_count": 15,
+      "eval_duration": 432616000,
+      "error": null
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "source_text": "%1$s invited %2$s to %3$s",
+      "context": "Social activity feed item testing argument reordering in SOV/VSO languages",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s hevur %2$s við til %3$s.",
+      "normalized_translation": "%1$s hevur %2$s við til %3$s",
+      "latency_ms": 1255,
+      "eval_count": 18,
+      "eval_duration": 598872000,
+      "error": null
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "source_text": "Step %1$d of %2$d: Enter your phone number",
+      "context": "Onboarding multi-step wizard step indicator",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Skrid %1$d av %2$d: Eingang fyri telefonnummar.",
+      "normalized_translation": "Skrid %1$d av %2$d: Eingang fyri telefonnummar",
+      "latency_ms": 1005,
+      "eval_count": 21,
+      "eval_duration": 671413000,
+      "error": null
+    },
+    {
+      "id": "fmt_filesize_float",
+      "source_text": "Download complete (%.1f MB)",
+      "context": "Download notification completion summary",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.1f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Download fullført (%.1f MB).",
+      "normalized_translation": "Download fullført (%.1f MB)",
+      "latency_ms": 864,
+      "eval_count": 10,
+      "eval_duration": 339367000,
+      "error": null
+    },
+    {
+      "id": "fmt_relative_time",
+      "source_text": "Last updated %s ago",
+      "context": "Feed refresh timestamp where %s is a time span like '5 minutes'",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Síðst uppdaterað fyri %s síðan.",
+      "normalized_translation": "Síðst uppdaterað fyri %s síðan",
+      "latency_ms": 969,
+      "eval_count": 15,
+      "eval_duration": 517873000,
+      "error": null
+    },
+    {
+      "id": "fmt_plural_unread",
+      "source_text": "You have %d unread messages",
+      "context": "Notification pill where %d is an integer count (plural agreement)",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Hjá degi eru %d ólesnar boð.",
+      "normalized_translation": "Hjá degi eru %d ólesnar boð",
+      "latency_ms": 941,
+      "eval_count": 14,
+      "eval_duration": 374706000,
+      "error": null
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "source_text": "%1$s: %2$d items remaining",
+      "context": "Inventory status line with mixed LTR/RTL token boundary",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: %2$d stk. eftir.",
+      "normalized_translation": "%1$s: %2$d stk. eftir",
+      "latency_ms": 711,
+      "eval_count": 15,
+      "eval_duration": 393531000,
+      "error": null
+    },
+    {
+      "id": "fmt_icu_items",
+      "source_text": "{count, plural, one{# item} other{# items}}",
+      "context": "ICU message format string syntax preservation test. Syntax keywords 'count', 'plural', 'one', 'other' and '#' must be preserved.",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "{count",
+        "plural",
+        "one{",
+        "other{",
+        "#"
+      ],
+      "expected_tags": null,
+      "raw_translation": "{count, plural, one{# einstaka) other{# einstaka)}",
+      "normalized_translation": "{count, plural, one{# einstaka) other{# einstaka)}",
+      "latency_ms": 1435,
+      "eval_count": 16,
+      "eval_duration": 794453000,
+      "error": null
+    },
+    {
+      "id": "hint_email",
+      "source_text": "e.g. name@example.com",
+      "context": "Placeholder ghost text inside email text input field",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "e.g. navn@example.com",
+      "normalized_translation": "e.g. navn@example.com",
+      "latency_ms": 858,
+      "eval_count": 10,
+      "eval_duration": 344170000,
+      "error": null
+    },
+    {
+      "id": "err_required",
+      "source_text": "This field is required.",
+      "context": "Form submission validation error below an empty required input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Fylla út.",
+      "normalized_translation": "Fylla út.",
+      "latency_ms": 378,
+      "eval_count": 5,
+      "eval_duration": 73488000,
+      "error": null
+    },
+    {
+      "id": "err_password_rule",
+      "source_text": "Password must be at least 8 characters and contain at least one number.",
+      "context": "Validation error message displayed beneath password registration input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Málføtan má vera minst 8 teykin long og innihalda minst eitt tøl.",
+      "normalized_translation": "Málføtan má vera minst 8 teykin long og innihalda minst eitt tøl.",
+      "latency_ms": 1311,
+      "eval_count": 25,
+      "eval_duration": 721198000,
+      "error": null
+    },
+    {
+      "id": "dialog_delete_account",
+      "source_text": "Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.",
+      "context": "Confirmation dialog title and body when user requests permanent account deletion",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Vanskja konto? All títtar persónliga upplýsingar og virkandi áskriftir verða varanliga tikin burtur. Hesin handling er ikki tilbakafærbar.",
+      "normalized_translation": "Vanskja konto? All títtar persónliga upplýsingar og virkandi áskriftir verða varanliga tikin burtur. Hesin handling er ikki tilbakafærbar.",
+      "latency_ms": 2262,
+      "eval_count": 49,
+      "eval_duration": 1806708000,
+      "error": null
+    },
+    {
+      "id": "dialog_permission_location",
+      "source_text": "Allow app to access your location while using the app?",
+      "context": "System runtime permission modal body for GPS access",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Væl? Læt appin fá atgongd til tínari staðseting meðan tú brúkar appini?",
+      "normalized_translation": "Væl? Læt appin fá atgongd til tínari staðseting meðan tú brúkar appini?",
+      "latency_ms": 1087,
+      "eval_count": 29,
+      "eval_duration": 706140000,
+      "error": null
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "source_text": "$%s / month, cancel anytime",
+      "context": "Subscription tier pricing button where %s is a localized price like 9.99 (currency symbol position may follow target locale convention)",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "$%s / mánaði, avboða millum.",
+      "normalized_translation": "$%s / mánaði, avboða millum",
+      "latency_ms": 1219,
+      "eval_count": 14,
+      "eval_duration": 404518000,
+      "error": null
+    },
+    {
+      "id": "legal_terms_html",
+      "source_text": "By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.",
+      "context": "Legal disclaimer footer with HTML bold tags preserved strictly",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": null,
+      "expected_tags": [
+        "<b>",
+        "</b>"
+      ],
+      "raw_translation": "Gangið fram, so samtykkur tú <b>Brúksbetingjum</b> og <b>Privatleikuskrá</b>.",
+      "normalized_translation": "Gangið fram, so samtykkur tú <b>Brúksbetingjum</b> og <b>Privatleikuskrá</b>.",
+      "latency_ms": 2134,
+      "eval_count": 34,
+      "eval_duration": 1512853000,
+      "error": null
+    },
+    {
+      "id": "nav_tab_profile",
+      "source_text": "Profile",
+      "context": "Bottom navigation tab bar label for the user account view",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Brúkarreiting",
+      "normalized_translation": "Brúkarreiting",
+      "latency_ms": 623,
+      "eval_count": 6,
+      "eval_duration": 94942000,
+      "error": null
+    },
+    {
+      "id": "btn_retry",
+      "source_text": "Tap to retry",
+      "context": "Action prompt underneath an empty state or network error illustration",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Tap til at próva aftur.",
+      "normalized_translation": "Tap til at próva aftur",
+      "latency_ms": 935,
+      "eval_count": 9,
+      "eval_duration": 327994000,
+      "error": null
+    },
+    {
+      "id": "lbl_optional",
+      "source_text": "Optional",
+      "context": "Input label badge indicating a field does not require completion",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Valfrítt.",
+      "normalized_translation": "Valfrítt",
+      "latency_ms": 734,
+      "eval_count": 6,
+      "eval_duration": 222377000,
+      "error": null
+    },
+    {
+      "id": "fmt_percent_progress",
+      "source_text": "Syncing… %d%% complete",
+      "context": "Sync progress indicator with an escaped literal percentage sign %% following %d",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%d%%"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Synkroniserandi… %d%% fullført.",
+      "normalized_translation": "Synkroniserandi… %d%% fullført",
+      "latency_ms": 1073,
+      "eval_count": 13,
+      "eval_duration": 556174000,
+      "error": null
+    },
+    {
+      "id": "fmt_named_tokens",
+      "source_text": "Hello {username}, your order #{orderId} has shipped.",
+      "context": "Order fulfillment notification with modern named template variables in curly braces",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "{username}",
+        "{orderId}"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Hallo {username}, peningin din, nr. #{orderId}, er sendur.",
+      "normalized_translation": "Hallo {username}, peningin din, nr. #{orderId}, er sendur.",
+      "latency_ms": 1145,
+      "eval_count": 20,
+      "eval_duration": 737275000,
+      "error": null
+    },
+    {
+      "id": "fmt_search_results",
+      "source_text": "Showing %1$d of %2$d results for \"%3$s\"",
+      "context": "Search query results banner containing reorderable counts and a quoted search string",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Vísar %1$d av %2$d úrslitum fyri \"%3$s\".",
+      "normalized_translation": "Vísar %1$d av %2$d úrslitum fyri \"%3$s\"",
+      "latency_ms": 1619,
+      "eval_count": 24,
+      "eval_duration": 997020000,
+      "error": null
+    },
+    {
+      "id": "fmt_duration_split",
+      "source_text": "%1$d hr %2$d min remaining",
+      "context": "GPS turn-by-turn navigation or download time remaining with split time units",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$d tími %2$d minuttir eftir.",
+      "normalized_translation": "%1$d tími %2$d minuttir eftir",
+      "latency_ms": 959,
+      "eval_count": 17,
+      "eval_duration": 466285000,
+      "error": null
+    },
+    {
+      "id": "markup_inline_link",
+      "source_text": "Need help? <a href=\"%s\">Contact support</a>",
+      "context": "Help card containing an inline HTML hyperlink with a URL placeholder parameter",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": [
+        "<a href=\"%s\">",
+        "</a>"
+      ],
+      "raw_translation": "Hygst tú? <a href=\"%s\">Kontakt við støði</a>",
+      "normalized_translation": "Hygst tú? <a href=\"%s\">Kontakt við støði</a>",
+      "latency_ms": 1247,
+      "eval_count": 17,
+      "eval_duration": 667583000,
+      "error": null
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "source_text": "Keep editing",
+      "context": "Secondary action button in unsaved changes modal that cancels discard and returns to form",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Halda fram við endurgjørðina.",
+      "normalized_translation": "Halda fram við endurgjørðina",
+      "latency_ms": 1131,
+      "eval_count": 12,
+      "eval_duration": 516058000,
+      "error": null
+    },
+    {
+      "id": "fmt_currency_range",
+      "source_text": "From $%.2f to $%.2f",
+      "context": "Product pricing filter card showing min and max floating point prices with two decimals",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.2f",
+        "%.2f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Frá $%s til $%s.",
+      "normalized_translation": "Frá $%s til $%s",
+      "latency_ms": 815,
+      "eval_count": 9,
+      "eval_duration": 316813000,
+      "error": null
+    },
+    {
+      "id": "hint_empty_favorite",
+      "source_text": "Tap the heart on any song to keep it here.",
+      "context": "Empty library view placeholder onboarding tooltip guiding user to favorite songs",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Klikk á hjartatakkini á løgunum fyri at savna tey her.",
+      "normalized_translation": "Klikk á hjartatakkini á løgunum fyri at savna tey her.",
+      "latency_ms": 1084,
+      "eval_count": 22,
+      "eval_duration": 627202000,
+      "error": null
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "source_text": "Version %1$s available\nRelease: %2$s\n",
+      "context": "App update available popup containing newlines and positional version strings",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Versión %1$s er tilgongin.\nÚtgáva: %2$s.",
+      "normalized_translation": "Versión %1$s er tilgongin.\nÚtgáva: %2$s",
+      "latency_ms": 1103,
+      "eval_count": 23,
+      "eval_duration": 555280000,
+      "error": null
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "source_text": "Add to queue (disabled while a radio or mix is playing)",
+      "context": "Context menu item disabled state explanation in parentheses during active radio playback",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Leg til rás (óvirkur tá ið eitt radioprogram ella blanda spælir).",
+      "normalized_translation": "Leg til rás (óvirkur tá ið eitt radioprogram ella blanda spælir)",
+      "latency_ms": 890,
+      "eval_count": 24,
+      "eval_duration": 588065000,
+      "error": null
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "source_text": "Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.",
+      "context": "Audio stream bitrate setting description with technical terms and conditional fallback logic",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Leita automatisk eftir 320kbps ávaðan, tá ið hon er tilgongin. Falið til standardgæði, tá um hon ikki verður funnin.",
+      "normalized_translation": "Leita automatisk eftir 320kbps ávaðan, tá ið hon er tilgongin. Falið til standardgæði, tá um hon ikki verður funnin.",
+      "latency_ms": 2404,
+      "eval_count": 46,
+      "eval_duration": 1635904000,
+      "error": null
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "source_text": "Changing language will close your app. Are you sure?",
+      "context": "Modal confirmation dialog prompt before restarting the application process for language switch",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Skifting av málingu stangar appið. Ert tú vís?",
+      "normalized_translation": "Skifting av málingu stangar appið. Ert tú vís?",
+      "latency_ms": 896,
+      "eval_count": 16,
+      "eval_duration": 270158000,
+      "error": null
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "source_text": "Voice message, duration: %1$s, current position: %2$s",
+      "context": "Screen reader accessibility announcement for a paused voice message with dynamic duration and playback scrub position",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Røddtíð, varandi: %1$s, núverandi støða: %2$s.",
+      "normalized_translation": "Røddtíð, varandi: %1$s, núverandi støða: %2$s",
+      "latency_ms": 1029,
+      "eval_count": 27,
+      "eval_duration": 672554000,
+      "error": null
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "source_text": "%1$s's digital identity was reset. %2$s",
+      "context": "End-to-end encryption security alert when a contact's cryptographic identity keys change, where %2$s is an advisory warning",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: Digital identitetur er endurgjørd. %2$s",
+      "normalized_translation": "%1$s: Digital identitetur er endurgjørd. %2$s",
+      "latency_ms": 1360,
+      "eval_count": 20,
+      "eval_duration": 508296000,
+      "error": null
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "source_text": "The account \"<xliff:g id=\"account\">%1$s</xliff:g>\" will be removed from <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "context": "Account deletion confirmation dialog containing Android XLIFF parameter tags and quotation marks",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": [
+        "<xliff:g id=\"account\">",
+        "</xliff:g>",
+        "<xliff:g id=\"app_name\">"
+      ],
+      "raw_translation": "Brúkaran <xliff:g id=\"account\">%1$s</xliff:g> verður tikin úr <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "normalized_translation": "Brúkaran <xliff:g id=\"account\">%1$s</xliff:g> verður tikin úr <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "latency_ms": 1624,
+      "eval_count": 49,
+      "eval_duration": 1002758000,
+      "error": null
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "source_text": "A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.",
+      "context": "Irreversible database synchronization conflict modal warning user about overwrite consequences across 3 sentences",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Ein fullur synkronisering er nødvendig, tí din lokala gagnagrunnur og serverurin á %1$s eru komin í ógjøgvu. Um tú velur 'Laga upp', verður dataið á serverinum skrivað um við %2$d stigum frá hesum tækinum. Um tú velur 'Niðurlaga', verða allar broyttir data lokalt skrivaðar um.",
+      "normalized_translation": "Ein fullur synkronisering er nødvendig, tí din lokala gagnagrunnur og serverurin á %1$s eru komin í ógjøgvu. Um tú velur 'Laga upp', verður dataið á serverinum skrivað um við %2$d stigum frá hesum tækinum. Um tú velur 'Niðurlaga', verða allar broyttir data lokalt skrivaðar um.",
+      "latency_ms": 2128,
+      "eval_count": 98,
+      "eval_duration": 1515968000,
+      "error": null
+    }
+  ]
+}

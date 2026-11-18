@@ -1,0 +1,150 @@
+{
+  "target_tag": "sd-Arab",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڇوڪڙي کي محفوظ ڪجو' nonsensical; 'ڇوڪڙي' unrelated lexeme"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'مسودہ ڪُڍو' unnatural Urdu-Sindhi mix; 'ڪڍو' misspelled"
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'۾ موجود' missing noun for 'stock'; leading particle wrong"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'۾ فعال' same corrupted pattern; 'Active now' mistranslated"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ٻڌو' means 'fasten/tie', not 'close'"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "same wrong 'ٻڌو' for 'Close'"
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڳُڌي رهي ٿو' nonword; correct is 'ڳولي رهيو آهي'"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڀلي ڪرياڇو، %s!' garbled welcome phrase"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ٿوڏيو' nonword; phrasing unnatural"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'۽ھڙي ڀرپائي ڪئي وئي' garbled; spurious '۽' prefix"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڇڪڻي' nonword for 'you have'"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Persian/Urdu letters ي and ك used instead of Sindhi ي/ک forms; '.كوم' wrong TLD transliteration"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڏيکن/مہينا' garbled currency-word; 'ڏيکن' invented"
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'جيڳو استعمال ڪندي' nonsensical; meaning of Terms of Service lost; whole sentence semantically wrong"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ترميم ڪيو آڏو' garbled; source is 'Keep editing'"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'سيٿنگ' invented word for 'Syncing'; 'ڀرپور' wrong for 'complete'"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڇڻي تي دل جي نشاني ڇپ ڪري' garbled instructions"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڇڏڻ' means 'abandon', not 'Release'"
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'۽ڏي ۾... ٽرڪ ٽرڪ ڪريو' garbled; meaning lost"
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ڳالهڻي پيغام، دير' unnatural terms"
+    }
+  ],
+  "summary_notes": "Output is largely non-Sindhi hallucinated lexicon: many nonwords (ڳُڌي, ٿوڏيو, ڇڪڻي, جيڳو, سيٿنگ, ڇڻي), wrong sense choices (ٻڌو for Close, ڇڏڻ for Release), Persian/Urdi letterforms (ك, ۂ, باقی, ڏيکن), corrupted numeric placeholders (٪.1f, ٪.2f), dropped %2$s and <b> markup. Deterministic slot warnings confirmed: fmt_filesize_float, legal_terms_html, fmt_currency_range, dialog_sync_conflict_long all show real corruption. | Frequent lexical hallucinations (ڇوڪڙي for Save, ٻڌو for Close, ڇاڪو series), Urdu/Pashto script contamination (ٹ, ك, ی forms), broken placeholders (%→٪, dropped <b> tags, dropped %1$s), and garbled sentence structure across dialogs. Deterministic slot corruption confirmed in fmt_filesize_float, fmt_currency_range, and dialog_sync_conflict_long. Quality is far below shippable for a UI locale. | Systemic failures across all four dimensions. Placeholder integrity confirmed corrupted on the four flagged strings (fmt_filesize_float, legal_terms_html, fmt_currency_range, dialog_sync_conflict_long) plus structural garbling in desc_setting_technical_stream and dialog_sync_conflict_long. Lexicon contains multiple outright wrong choices (ٻڌو for Close, ڇڏو for delete) and Urdu/Arabic intrusions. Script fidelity undermined by mixed Persian/Arabic/Urdu letterforms (ټ, ډ, ی, ك, ریڈیو) instead of standardized Sindhi Arabic letters. Grammar shows agreement and verb-formation errors (fmt_plural_unread, fmt_relative_time). Overall the output reads as a degraded hybrid of Urdu and Sindhi rather than standard sd-Arab.",
+  "overall_score": 3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 3 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 2,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 3,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 3,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:50:38.527Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

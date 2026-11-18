@@ -1,0 +1,31 @@
+{
+  "target_tag": "so",
+  "gemma_code": "so",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:17:36.550Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.6,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.78,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several severe lexical mistranslations undermine UI clarity, including translating 'password' as 'keebkii' (keyboard trigger/key), 'help' as 'maalgelin' (financial investment), and 'searching' as an unrecognizable term 'laaqiddo'. In addition, the model produced broken sentence endings ('ee aan.'), ungrammatical pricing syntax, and overly coercive phrasing for permissions ('gacanta ku dhigo').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "search_loading",
+    "err_password_rule",
+    "markup_inline_link",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "The translation preserves placeholders and basic Latin orthography flawlessly. However, it suffers from critical terminology confusions (such as investment for help, and keyboard/trigger for password) and grammatical truncation in legal copy. UI naturalness is hampered by awkward microcopy and literal calques."
+}

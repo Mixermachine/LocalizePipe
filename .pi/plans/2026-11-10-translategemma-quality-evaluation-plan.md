@@ -10,14 +10,14 @@ type: feature
 ## Overview
 A decoupled, two-phase pipeline designed for high resilience, unattended execution, exact production fidelity, and comparative multi-model evaluation across TranslateGemma and Index-Translate models:
 1. **Phase A: Ollama Translation Runner Script (`.pi/scripts/run_ollama_translations.js`)**:
-   - Supports multiple models with model-namespaced artifact routing (`.pi/eval_translations/<model_slug>/<target_tag>.json`).
+   - Supports multiple models with model-namespaced artifact routing (`eval/translations/<model_slug>/<target_tag>.json`).
    - Executes all 25 mobile app test strings individually (strictly 1 string per prompt, no array batching).
    - Tailors prompt format and stop tokens to the active model family (TranslateGemma vs Index-Translate `instTrans`).
    - **Strict VRAM Single-Model Exclusivity**: Queries `/api/ps` and unloads any running model (`keep_alive: 0`) before loading the target model, and evicts it immediately after completion. Exactly one LLM in VRAM at any time.
    - Worker pool concurrency = 3 (keeps 2 active GPU context slots saturated + 1 staged in Ollama's HTTP buffer with zero idle bubble).
    - Atomic per-language JSON output with instant resume on restart.
 2. **Phase B: Bounded Subagent Review Dispatcher (`.pi/scripts/run_subagent_reviews.js`)**:
-   - Evaluates completed translation files for the selected model (`.pi/eval_verdicts/<model_slug>/<target_tag>.json`).
+   - Evaluates completed translation files for the selected model (`eval/verdicts/<model_slug>/<target_tag>.json`).
    - Spawns isolated `gemini-3.8-flash-high` subagents with strictly bounded concurrency (max 3).
    - Pre-computes deterministic placeholder and markup integrity checks.
    - Enforces hard knock-out rules (`script_fidelity < 9.0` or `tokens < 7.0` $\to$ `NOT_RECOMMENDED`).
@@ -118,7 +118,7 @@ Because Qwen 3.5 base models can emit chain-of-thought blocks, the response hand
 
 ---
 
-## The 25 Mobile UI Test Strings Specification (`.pi/eval_dataset/mobile_ui_strings_25.json`)
+## The 25 Mobile UI Test Strings Specification (`eval/dataset/mobile_ui_strings_25.json`)
 
 1. `btn_save`: "Save changes" | "Primary action button on user profile editing screen"
 2. `btn_discard`: "Discard draft" | "Button inside a message compose discard alert"
@@ -152,7 +152,7 @@ Because Qwen 3.5 base models can emit chain-of-thought blocks, the response hand
 
 - **Concurrency**: Bounded queue with exactly 3 subagents running concurrently.
 - **Model**: `router-group/gemini-3.8-flash-high`.
-- **Target**: Evaluates `.pi/eval_translations/<model_slug>/<target_tag>.json` and outputs `.pi/eval_verdicts/<model_slug>/<target_tag>.json`.
+- **Target**: Evaluates `eval/translations/<model_slug>/<target_tag>.json` and outputs `eval/verdicts/<model_slug>/<target_tag>.json`.
 - **Instruction**:
   - Exclude valid technical tokens (`%1$s`, `<b>`, `Wi-Fi`, `PDF`, `MB`, `name@example.com`, `$`, `•`) from script contamination penalties.
   - Evaluate across:

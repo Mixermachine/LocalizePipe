@@ -1,0 +1,83 @@
+{
+  "target_tag": "sl",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.73,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 9.2,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 9.2
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    },
+    {
+      "string_id": "legal_terms_html",
+      "category": "placeholder_markup_integrity",
+      "severity": "CRITICAL",
+      "description": "Corrupted HTML tag syntax with hallucinated placeholder: '<b%s>' instead of standard '<b>'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "lexical_ui_naturalness",
+      "severity": "HIGH",
+      "description": "Lexical mistranslation: 'unread' was translated as 'neprenesenih' (undownloaded/untransferred) instead of 'neprebranih'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Gender agreement error: masculine adjective 'dolg' applied to neuter noun 'geslo' (should be 'dolgo')."
+    },
+    {
+      "string_id": "fmt_named_tokens",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Number agreement mismatch: plural subject 'vaša naročila' paired with singular auxiliary and participle 'je bilo odposlano'."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Orthographic error (missing caron in 'Izbrisite' instead of 'Izbrišite') and incorrect case governance with modal negation ('To dejanje ni mogoče razveljaviti' instead of genitive 'Tega dejanja')."
+    },
+    {
+      "string_id": "status_offline",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Untranslated UI status badge left in raw English ('Offline' instead of 'Brez povezave')."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Microcopy convention failure: trailing terminal period on standard UI action button, alongside inconsistent address forms across buttons (mixing 2nd person singular and plural/polite imperative)."
+    }
+  ],
+  "review_notes": "The model produces legible Slovenian translations but exhibits notable markup corruption in HTML tags, lexical inaccuracies in mobile contexts ('unread' translated as undownloaded), and recurring morphological agreement errors. Inconsistent address forms (tikanje vs. vikanje) and terminal periods on button microcopy degrade overall UI polish."
+}

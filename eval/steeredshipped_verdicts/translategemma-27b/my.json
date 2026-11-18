@@ -1,0 +1,150 @@
+{
+  "target_tag": "my",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax fully corrupted: keywords 'count/plural/one/other' translated into Burmese inside braces, breaking CLDR parsing. Deterministic slot corruption flagged."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening double quote before %3$s dropped: '%3$s\" အတွက်' — unbalanced quotation marks."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "grammar_morphology",
+      "issue": "'စီမ်းထားသော' is a misspelling of 'စီမံထားသော' (draft/save)."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အက္ခရာ' (letter) used instead of a digit/number word; second sentence misstates 'contain at least one number' as 'at least one letter'."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'digital identity' rendered as 'ပြီးပြည့်စုံသော အကောင့်အချက်အလက်' (complete account information) — semantic distortion."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ဒေါင်းလုပ်' inconsistent with 'ဒေါင်းလုဒ်' used elsewhere; 'ဒေသဆိုင်ရာ' awkward for 'local'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အော့ဖ်လိုင်း' transliteration is nonstandard/awkward; common UI form is 'အော့ဖ်လိုင်း/အွန်လိုင်းမဟုတ်' or 'အော့ဖ်လိုင်း' register is inconsistent with 'အွန်လိုင်း' in status_active."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'လက်ဝယ်ရှိပါသည်' is unidiomatic for e-commerce UI; standard is 'လက်ကျန်ရှိပါသည်' or stock-state phrasing."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tap the heart on any song to keep it here' loses 'to keep it here' semantics — 'နှိပ်ထားပါ' implies hold, not save-to-favorites."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'%1$d/ %2$d' introduces stray space after slash; source format not preserved."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အချက်အလက်ကို ညှိစပ်နေပါသည်' is verbose literal rendering of 'Syncing'; UI microcopy should be concise ('စင့်လုပ်နေ…'-style)."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: keywords translated into Burmese ({အရေအတွက်, ပွားများ, ...}), so the message will fail parsing at runtime. Keyword names must remain one/other."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dangling quote before %3$s (\"%3$s\" အတွက်) misplaces the opening quote; should enclose the placeholder: \"%3$s\" အတွက်."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Overly verbose for UI microcopy; 'ပြီးဆုံးချိန်မှာ ... ကာလကြာခဲ့ပါသည်' is unnatural for 'ago' phrasing."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Meaning drift: 'tap the heart' rendered as generic 'နှိပ်ထားပါ' with no reference to heart/this list; loses the hint's instructional content."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ပြီးဆုံးသွားလိမ့်မည်' and 'တဆက်တည်း' are awkward; natural phrasing would be 'ပိတ်သွားမည်' and standard 'သေချာပါသလား'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'စီမ်းထားသော' is a spelling error for 'စီမံထားသော'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ကိရိယာ' for device and 'ဒေသဆိုင်ရာ' for local are unnatural technical renderings; 'ဒေါင်းလုပ' inconsistent with earlier 'ဒေါင်းလုဒ်'."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: keywords translated to Burmese, 'one'/'other' replaced with 'တစ်ခု'/'အခြား', 'plural' becomes 'ပွားများ' — message will not parse."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote before %3$s dropped; target starts with '%3$s\" leaving unbalanced quotation marks."
+    }
+  ],
+  "summary_notes": "ICU plural in fmt_icu_items is deterministically corrupted and unshippable; fmt_search_results drops an opening quote. Lexical quality mixed: several natural polite imperatives (btn_save, nav_close_verb, btn_retry) but notable semantic errors (err_password_rule, crypto_e2ee_identity_reset, hint_empty_favorite), a spelling typo (btn_discard), and verbose non-microcopy renderings (fmt_percent_progress, fmt_relative_time). Script fidelity is consistently Myanmar script with no code-mixing issues beyond unavoidable technical terms. | Script fidelity is clean (no Zawgyi/mixed script issues). ICU corruption in fmt_icu_items is the critical defect. Microcopy generally reads formal/verbose rather than standard mobile UI register, with several awkward lexical choices (btn_discard typo, dialog_lifecycle_warning, fmt_relative_time). Placeholder integrity otherwise solid: HTML, xliff, %s/%d tokens all preserved correctly except fmt_search_results quote placement and the ICU string. | Core button/dialog microcopy is solid Myanmar script with consistent polite imperatives. Critical defect is the destroyed ICU plural in fmt_icu_items (matches deterministic slot warning) and unbalanced quotes in fmt_search_results. Several lexical choices (draft, digital identity, audio stream) show semantic drift in longer technical strings.",
+  "overall_score": 6.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:58:19.245Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

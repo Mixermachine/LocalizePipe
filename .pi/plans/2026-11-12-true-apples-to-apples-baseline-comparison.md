@@ -40,19 +40,19 @@ This plan establishes a **true, empirical, apples-to-apples "Before vs. After" b
   Additional context: {context}
   Text: {text}
   ```
-* **Steering Instructions**: Loaded strictly from `.pi/eval_dataset/custom_steering_instructions.json` (original 104-target registry).
+* **Steering Instructions**: Loaded strictly from `eval/dataset/custom_steering_instructions.json` (original 104-target registry).
 * **Storage Isolation**:
-  * Translations: `.pi/eval_true_baseline_translations/<model_slug>/<tag>.json`
-  * Verdicts: `.pi/eval_true_baseline_verdicts/<model_slug>/<tag>.json`
+  * Translations: `eval/true_baseline_translations/<model_slug>/<tag>.json`
+  * Verdicts: `eval/true_baseline_verdicts/<model_slug>/<tag>.json`
 
 ### 2. "After" Setup (Native Envelope & Refined Steering)
 * **Prompt Envelope**: Dual-track model-native turn envelopes:
   * **TranslateGemma 12B**: Google pretraining format (`<start_of_turn>user ... \n\n\n{text}<end_of_turn>\n<start_of_turn>model\n`) with source trailing-period alignment.
   * **Index-Translate 9B**: Qwen 2.5 ChatML format (`<|im_start|>system ... <|im_end|>\n<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n`).
-* **Steering Instructions**: Loaded from `.pi/eval_dataset/custom_steering_instructions_pruned.json` (refined canonical directives).
+* **Steering Instructions**: Loaded from `eval/dataset/custom_steering_instructions_pruned.json` (refined canonical directives).
 * **Storage Isolation**:
-  * Translations: `.pi/eval_remediated_translations/<model_slug>/<tag>.json`
-  * Verdicts: `.pi/eval_remediated_verdicts/<model_slug>/<tag>.json`
+  * Translations: `eval/remediated_translations/<model_slug>/<tag>.json`
+  * Verdicts: `eval/remediated_verdicts/<model_slug>/<tag>.json`
 
 ---
 
@@ -71,10 +71,10 @@ This plan establishes a **true, empirical, apples-to-apples "Before vs. After" b
 
 ### Phase 2: True Baseline Generation & Audits
 - Run `node .pi/scripts/eval_true_baseline.js --targets=de,fr,zh-TW,fi,nl --force --window`.
-- Output: 10 translation files and 10 verdict files into `.pi/eval_true_baseline_*`.
+- Output: 10 translation files and 10 verdict files into `eval/true_baseline_*`.
 
 ### Phase 3: True Apples-to-Apples Comparison & Reporting
-- Generate comparative report (`.pi/eval_reports/true_baseline_vs_remediation_comparison.md`).
+- Generate comparative report (`eval/reports/true_baseline_vs_remediation_comparison.md`).
 - Metric-by-metric comparison:
   1. **Prompt Leakage Incidence** (e.g. `hint_email`, `btn_discard`).
   2. **Token & Tag Integrity Score** (0.0 to 10.0).

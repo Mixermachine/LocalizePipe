@@ -11,8 +11,10 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
 const PROJECT_ROOT = path.resolve(__dirname, '../..');
-const VERDICTS_DIR = path.join(ROOT_DIR, 'eval_verdicts');
+const VERDICTS_DIR = dataPath('verdicts');
 const TOTAL_TARGETS = 231;
 
 const MODELS_TO_CHECK = [

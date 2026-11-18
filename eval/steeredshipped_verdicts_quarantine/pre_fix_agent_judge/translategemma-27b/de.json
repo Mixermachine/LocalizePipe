@@ -1,0 +1,19 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 6.5
+  },
+  "pure_linguistic_score": 9.09,
+  "overall_score": 8.19,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Deterministic slot corruption in paywall_subscription_pricing and fmt_currency_range: currency symbol dropped from %s specifier context ($%s -> %s; $%.2f -> %.2f), violating placeholder/format integrity; placeholder score < 7.0.",
+  "summary_notes": "Natural, grammatical German UI copy with excellent script fidelity. Two deterministic slot corruptions where the literal $ adjacent to format specifiers was dropped (paywall_subscription_pricing, fmt_currency_range), corrupting output formatting. Minor quibbles: 'Auf Lager' should be lowercase 'auf Lager'; 'Release:' rendered as 'Erscheinungsdatum:' is a mild semantic shift. Linguistic quality high but placeholder integrity failure triggers knockout.",
+  "timestamp": "2026-11-18T15:47:33.738Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

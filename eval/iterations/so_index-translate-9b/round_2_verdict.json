@@ -1,0 +1,65 @@
+{
+  "target_tag": "so",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 7.9,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.2,
+    "grammar_accuracy": 6.4,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "id": "err_password_rule",
+      "type": "lexical_mistranslation",
+      "description": "Translated 'Password' as 'Kala-sarrayntu' (hierarchy/ranking) instead of standard 'Erayga sirta ah'."
+    },
+    {
+      "id": "markup_inline_link",
+      "type": "lexical_mistranslation",
+      "description": "Translated 'Need help?' as 'Maalgelin ma u baahan tahay?' (Do you need funding/investment?) instead of 'Caawinaad ma u baahan tahay?'."
+    },
+    {
+      "id": "btn_discard",
+      "type": "lexical_mistranslation",
+      "description": "'Ka talo' means 'consult/advise about', completely distorting the discard action ('Ka tag' or 'Tuur')."
+    },
+    {
+      "id": "search_loading",
+      "type": "lexical_error",
+      "description": "'Laaqiddo…' is nonsensical or dialectal in mobile UI; standard is 'Raadinayaa…'."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "type": "grammatical_person_shift",
+      "description": "Used feminine third-person possessive 'lambarkeeda' (her phone number) instead of second-person 'lambarkaaga' (your phone number)."
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "syntax_truncation",
+      "description": "Ends with a dangling, ungrammatical possessive fragment 'ee aan.'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "type": "semantic_inversion",
+      "description": "'Ma doonayso inaad akoonka ka tirtirto?' converts the confirmation title into the negative query 'Don't you want to delete the account?'."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "morphological_agreement",
+      "description": "'markaas kasta jooji karta' lacks proper subject marking and clitic particles ('wakhti kasta waad joojin kartaa')."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "type": "morphological_agreement",
+      "description": "Subject-verb gender mismatch between feminine pronoun clitic 'waxay' and masculine progressive verb 'xidhayaa' ('waxay xidhi doontaa' or 'xidhaysaa')."
+    }
+  ],
+  "review_notes": "Technical placeholder and markup formatting are completely preserved. However, the translation suffers from severe lexical hallucinations in core UI vocabulary ('Password' as hierarchy, 'Need help?' as need investment, and 'Discard' as consult), accompanied by broken clitic endings and pronoun agreement mismatches."
+}

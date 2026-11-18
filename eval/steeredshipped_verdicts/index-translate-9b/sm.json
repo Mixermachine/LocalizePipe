@@ -1,0 +1,150 @@
+{
+  "target_tag": "sm",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Seʻe suiga' is unnatural; 'Seʻe' means slip/shift, not save. Expected 'Teu suiga' or similar."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faa'aa'oa'oga fa'asilasilaga' is garbled; missing imperative verb ('Faaola faʻasilasilaga' / 'Aoao i faʻasilasilaga')."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fa'alea le tusitusiga fa'ata'ita'i' is stilted for UI microcopy."
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "grammar_morphology",
+      "issue": "'Na tuuina aʻe e %s' — ergative construction and particle choice awkward for 'uploaded by'."
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "grammar_morphology",
+      "issue": "'Na valaau' means 'call', not 'invite'; expected 'valaaulia'. 'i le %3$s' misuses locative for an event/group."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "grammar_morphology",
+      "issue": "'mai le %2$d' wrong preposition; 'of' should be 'o le %2$d'."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Word order 'e lē o faitauina e %d' is ungrammatical; numeral postposition misuse."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing double quote after %3$s; source has trailing \"\" that target drops."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "Uses ASCII apostrophes (') instead of glottal stop (ʻ) throughout — pervasive across many strings (err_required, status_offline, dialog_permission_location, paywall_subscription_pricing, etc.), violating directive on correct diacritics."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "script_fidelity",
+      "issue": "Inconsistent quote glyphs: uses ‘ ’ instead of ʻ for glottal stop."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Seʻe suiga' is not idiomatic Samoan for 'Save changes'; expected 'Teu suiga' or 'Faia suiga'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faa'aa'oa'oga fa'asilasilaga' is garbled; unnatural rendering of 'Turn on notifications'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tatā le teugatupe' is an odd verb choice for 'Delete account'; 'tape' or 'aveese' is standard."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tulafono o le Lilo' mistranslates 'Privacy Policy'; expected 'Tulafono o le Faʻalilomino'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Lauiloa' and 'Faatau Ifo' are unnatural button-label renderings of 'Upload'/'Download'."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tāua toe foʻi mai' is an awkward calque for 'Welcome back'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'E leai se fesootaʻiga' is a stiff literal phrasing; 'E leai se fesoʻotaʻiga' with correct glottal is expected."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "grammar_morphology",
+      "issue": "Compound is malformed; verb morphology of 'turn on' is broken."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "grammar_morphology",
+      "issue": "'Fa'aauau ona fa'asaʻo' — 'Keep editing' should be 'Toe teuteu' / 'Faʻaauau le faʻatonutonu'; current form is awkward but parseable."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'i le %s ua mavae' double-marks the elapsed phrase; redundant construction."
+    }
+  ],
+  "summary_notes": "Placeholders and ICU/XLIFF markup otherwise intact across all 44 strings. Main issues: wrong lexical choices in action buttons, ergative/preposition errors, one missing closing quote in fmt_search_results, and pervasive ASCII apostrophe / curly-quote substitution for the glottal stop, breaching the shipped diacritics directive. | Deterministic slot checks pass, but the shipped directive's core promise (correct macron/glottal-stop diacritics) is inconsistently honored: many strings use plain 'oo'/'aa' without glottal stops, and mixed quote styles. One markup defect (missing closing quote in fmt_search_results). Several lexical choices are calques or garbled (btn_save, toggle_notif, privacy policy, upload/download), pulling naturalness down. | Deterministic slots pass, but end quote dropped in fmt_search_results. Diacritics are inconsistently applied throughout: many strings use straight apostrophe ' instead of ʻokina (btn_discard, toggle_notif, err_required, dialog_delete_account, dialog_permission_location, nav_tab_profile, btn_retry, fmt_search_results, fmt_duration_split, dialog_discard_confirm, state_disabled_parenthetical, desc_setting_technical_stream, dialog_lifecycle_warning, a11y_voice_message_scrub, crypto_e2ee_identity_reset, dialog_sync_conflict_long), despite the steering directive explicitly requiring macron and glottal stop diacritics. Several semantic errors: nav_tab_profile ('data' not 'profile'), legal_terms_html ('Privacy Policy' → 'Tulafono o le Lilo' mistranslation), fmt_filesize_float garbled. Overall the translation is comprehensible but falls short of the directive's script and naturalness requirements.",
+  "overall_score": 5.9,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "script_fidelity 4 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 5,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 2,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 5
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 5,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 5,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:55:07.998Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

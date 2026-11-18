@@ -1,0 +1,69 @@
+{
+  "target_tag": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.8,
+  "scores": {
+    "placeholder_markup_integrity": 2,
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9,
+    "lexical_naturalness": 5.2,
+    "grammar_accuracy": 5.8,
+    "script_orthography_compliance": 9
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "fmt_named_tokens: Named placeholders '{username}' and '{orderId}' corrupted to '%s' and '%d'.",
+    "markup_inline_link: Malformed HTML tag '</a' missing closing bracket, breaking rendering.",
+    "dialog_sync_conflict_long: Critical semantic error where both 'Upload' and 'Download' are translated as 'Yuklab olish' (Download).",
+    "fmt_update_release_notes: Severe mistranslation of 'Release:' as 'Nishonga:' (To the target).",
+    "dialog_lifecycle_warning: False friend mistranslation; 'Are you sure?' rendered as 'Siz ishonchlisiz?' (Are you trustworthy/reliable?) instead of 'Ishonchingiz komilmi?'.",
+    "err_required: Incorrect terminology; 'field' translated as 'soha' (industry/domain) instead of 'maydon'.",
+    "fmt_filesize_float: Lexical corruption with non-existent word 'Yukiq' instead of 'Yuklab olish'.",
+    "Microcopy punctuation: Unnecessary trailing periods systematically added to UI buttons and status badges ('btn_retry', 'badge_stock', 'status_active', 'label_close_adj')."
+  ],
+  "review_notes": "The translation suffers from fatal technical defects including corrupted named tokens and malformed HTML markup. Furthermore, multiple critical semantic errors ('Upload' rendered as 'Yuklab olish', 'Release' as 'Nishonga', and 'Are you sure?' as 'Siz ishonchlisiz?') pose severe UX and data-safety risks."
+}

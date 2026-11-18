@@ -1,0 +1,80 @@
+{
+  "target_tag": "he",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.1,
+  "scores": {
+    "placeholder_markup_integrity": 0,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 9,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.2,
+    "script_orthography_compliance": 9
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "Corrupted format specifiers in fmt_currency_range ('%%.2f')",
+    "Invalid ICU plural syntax in fmt_icu_items (injected '%d' token into plural branch)",
+    "Truncated closing HTML tag '</a' in markup_inline_link",
+    "Completely stripped <b> and </b> tags in legal_terms_html",
+    "Erroneous '%' symbol before XLIFF tag in account_delete_xliff_fmt",
+    "Grammatical gender agreement error in dialog_sync_conflict_long ('נדרשת סנכרון' instead of 'נדרש סנכרון') and double definiteness ('המסד הנתונים')",
+    "Morphological error in fmt_greeting_single ('ברוך שוב' instead of 'ברוך שובך')",
+    "Semantic mistranslation in search_loading ('Searching…' translated as 'טעינה...' [Loading...])",
+    "Definite article error in crypto_e2ee_identity_reset ('זהות הדיגיטלית' instead of 'הזהות הדיגיטלית')"
+  ],
+  "review_notes": "Severe placeholder and markup corruption breaks runtime string interpolation and HTML rendering. In addition, the translations exhibit multiple grammatical agreement errors, incorrect construct-state morphology, and inconsistent grammatical person across UI microcopy."
+}

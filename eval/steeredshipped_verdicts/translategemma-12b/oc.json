@@ -1,0 +1,150 @@
+{
+  "target_tag": "oc",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Portuguese 'Fechar' instead of Occitan 'Tampar/Frar'"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Portuguese 'Fechar' for adjective 'Close'"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Spanish/Catalan 'cambios' instead of Occitan 'cambiaments/modificacions'"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Anullar borranc' — 'borranc' is Catalan/Spanish 'borrador' borrowing; 'borrolh' or 'brolhon' expected"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Modo offline' — untranslated 'Modo' (Spanish/Portuguese) instead of 'Mòde'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French 'abonnements' instead of Occitan 'abonaments'"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Spanish 'emissión' instead of Occitan 'emission'"
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "grammar_morphology",
+      "issue": "'se pas trobat' — past participle agreement error; should be 'trobat' with correct auxiliary phrasing 's'es pas trobat' or 's'es pas trobat'"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "grammar_morphology",
+      "issue": "'dau pas mens' — nonstandard negation syntax for Occitan ('deu aver almens' or 'deu èsser d'au mens'); 'contè una numèro' wrong gender ('un numèro') and wrong verb form ('conten')"
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Campament obligatòri' — 'campament' means 'camping'; should be 'Camp obligatòri' or 'Aqueste camp es obligatòri'"
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'Èsseratz cert?' — nonstandard verb form ('cert' is adverb, should be 'Sètz segur?' or ' Èssez segur?')"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'es estat restablida' — gender agreement error; 'identitat' is feminine, should be 'es estada restablida'"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'los donadas distants' — gender agreement error; 'donadas' is feminine, should be 'las donadas distantas'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Totes vos donadas personals' — agreement error; should be 'Totas vòstras donadas personalas'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Supprimir' is Spanish/French-influenced; Occitan 'Suprimir' is correct spelling"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU named tokens renamed: {username}→{nom d'utilizari}, {orderId}→{id_comanda} — breaks token binding"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural rule left completely untranslated (English source copied verbatim)"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot warning: currency symbol position inconsistent with standard $%.2f ordering; flagged as deterministic slot corruption"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'suspenèt' — 'suspended' mistranslated as 'removed'; should be 'suprimir/levar'"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Continuar editant' — 'editant' is Spanish/Catalan; should be 'Continuar la modificacion'"
+    }
+  ],
+  "summary_notes": "Heavy cross-language interference (Portuguese 'Fechar', Spanish 'cambios'/'emissión', French 'abonnements', Catalan 'borranc'/'descarregament'). Multiple agreement and negation errors. ICU named tokens renamed breaking substitution, ICU plural left untranslated, XLIFF preserved. Untranslated strings present. 'Searching…' and ellipsis usage mostly correct. | Severe cross-language contamination (Portuguese 'Fechar', 'cambios', Catalan 'Afegeir', 'Cercant') and systematic gender-agreement errors. Two hard placeholder violations: renamed ICU named tokens and corrupted currency range (flagged deterministic slot). ICU plural string left fully untranslated. Overall far below shipping quality for Occitan. | Directive (classical orthography, concise UI) only partially met. Core UI vocabulary contaminated with Spanish (cambios, modo, emissión) and Portuguese (fechar), French spellings (supprimir, abonnements), plus frequent gender/agreement errors and one hard placeholder corruption (fmt_named_tokens renamed ICU tokens) plus the reported fmt_currency_range slot issue. ICU string fmt_icu_items left untranslated.",
+  "overall_score": 4.3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 6 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 0,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 4,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:45.907Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

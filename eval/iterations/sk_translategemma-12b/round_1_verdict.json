@@ -1,0 +1,58 @@
+{
+  "target_tag": "sk",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.35,
+  "scores": {
+    "placeholder_markup_integrity": 4.5,
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.5,
+    "lexical_naturalness": 6.4,
+    "grammar_accuracy": 7,
+    "script_orthography_compliance": 9.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "String markup_inline_link: Malformed closing tag '</a' missing closing bracket, causing UI render failure.",
+    "String a11y_voice_message_scrub: Severe lexical error using 'Hlasivá správa' (vocal cord message) instead of 'Hlasová správa'.",
+    "String dialog_permission_location: Inappropriate register and perspective shift ('Mali by sme umožniť aplikácii...').",
+    "String fmt_onboarding_step: Ungrammatical instrumental case 'Zadaním telefónneho čísla.' where an imperative or infinitive action is required.",
+    "String btn_retry: Clunky syntax in 'Klepnutím skúste to znova.' instead of standard 'Klepnutím to skúste znova'.",
+    "String hint_email: English abbreviation 'e.g.' left untranslated instead of Slovak 'napr.'.",
+    "Multiple strings (btn_save, btn_discard, lbl_optional, dialog_discard_confirm): Systematic insertion of trailing periods on standalone UI buttons and badges."
+  ],
+  "review_notes": "The model produces mostly intelligible Slovak, but introduces severe technical and lexical defects. It corrupts the closing HTML tag in markup_inline_link, hallucinates 'hlasivá' (vocal cord) for voice messages, and systematically appends trailing periods to short action microcopy."
+}

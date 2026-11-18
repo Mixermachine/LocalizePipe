@@ -1,0 +1,150 @@
+{
+  "target_tag": "mo",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no Moldavian translation delivered"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no translation delivered"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no translation delivered"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no translation delivered"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English chain-of-thought, no translation delivered"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is chain-of-thought text; placeholders %1$s %2$s %3$s entirely missing"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is chain-of-thought text; placeholders %1$s %2$s entirely missing"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: {count, plural, ...} replaced with pipe-separated '# element | # elemente'; missing closing quote context and invalid plural construct"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark: „%3$s opens with low quote but never closes with ”"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Ultima actualizare: acum %s' drops the adverbial 'ago' semantics partially; acceptable but restructured with colon"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "No plural-aware handling of %d; 'mesaje necitite' fixed plural form cannot render '1 mesaj necitit' correctly for singular value"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked English chain-of-thought reasoning instead of translation; no valid Moldavian output."
+    },
+    {
+      "id": "status_active",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, not a translation."
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; translation truncated before emitting %1$s/%2$s/%3$s structure, string unusable."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; example email placeholder never translated or reproduced."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is truncated mid-reasoning, no complete translation emitted."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; no final translation string."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; %1$s and %2$s placeholders lost entirely, deterministic slot corruption confirmed."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax stripped to literal '# element | # elemente', losing {count, plural, ...} structure; will crash or misrender plurals."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing quote missing after %3$s: Romanian opening „ has no closing ”."
+    }
+  ],
+  "summary_notes": "Multiple severe defects: seven strings emitted leaked English reasoning instead of translations (btn_discard, status_active, hint_email, dialog_permission_location, dialog_discard_confirm, plus placeholder-bearing fmt_positional_reorder and crypto_e2ee_identity_reset which also lose all placeholders). ICU plural fmt_icu_items is structurally corrupted into a pipe-delimited non-ICU string. fmt_search_results loses its closing quote. Remaining translations are natural, grammatically correct Romanian/Moldavian in the Latin alphabet with placeholders and markup generally preserved well. | Five strings (btn_discard, status_active, fmt_positional_reorder, hint_email, dialog_permission_location) plus dialog_discard_confirm and crypto_e2ee_identity_reset contain leaked model reasoning instead of translations, confirming the three reported deterministic slot corruptions plus additional raw-output failures. The clean translations (btn_save, toggle_notif, badge_stock, dialog_delete_account, legal_terms_html, account_delete_xliff_fmt) are natural, idiomatic Romanian/Moldavian with correct diacritics and intact markup. ICU plural in fmt_icu_items was flattened, breaking plural logic. Script fidelity is high where output exists; grammar defects are mostly confined to the corrupted strings plus one verb-form error in dialog_sync_conflict_long. | Seven strings (btn_discard, status_active, fmt_positional_reorder, hint_email, dialog_permission_location, dialog_discard_confirm, crypto_e2ee_identity_reset) contain leaked chain-of-thought reasoning instead of translations — catastrophic output corruption consistent with generation-time failure. Two deterministic slot corruptions confirmed: fmt_icu_items breaks ICU plural structure, fmt_positional_reorder loses all placeholders. fmt_search_results drops a closing quote. Remaining clean strings (btn_save, toggle_notif, badge_stock, err_required, dialog_delete_account, fmt_named_tokens, account_delete_xliff_fmt, etc.) are natural, grammatical Romanian/Moldavian with intact placeholders and markup.",
+  "overall_score": 4.3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 4,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 3,
+      "script_fidelity": 4,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:02:50.858Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

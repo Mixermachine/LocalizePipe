@@ -1,0 +1,96 @@
+{
+  "target_tag": "sr-ME",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.6,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 4.5,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.5,
+    "script_orthography_compliance": 4.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "description": "Malformed closing tag '</a' truncates the anchor element and will cause UI rendering breaks."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "script_fidelity",
+      "description": "Injected Cyrillic word 'непрочитаних' inside an otherwise Latin string."
+    },
+    {
+      "string_id": "fmt_bidi_remaining",
+      "category": "script_fidelity",
+      "description": "Injected Cyrillic token 'Остало' inside a Latin string."
+    },
+    {
+      "string_id": "lbl_optional",
+      "category": "script_fidelity",
+      "description": "Translated in Cyrillic script ('Опционално') while the application UI uses Latin."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "category": "script_fidelity",
+      "description": "Injected Cyrillic token 'неактивно' inside a Latin string."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "description": "Gender mismatch in 'Digitalna identitet' (feminine adjective with masculine noun)."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "grammar_morphology",
+      "description": "Gender mismatch in 'Potreban vam je pomoć?' ('pomoć' is feminine, requires 'Potrebna')."
+    },
+    {
+      "string_id": "btn_retry",
+      "category": "grammar_morphology",
+      "description": "Ungrammatical phrase 'Dodirnite za ponovno pokušaj' (should be 'ponovni pokušaj' or verbal construction)."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "description": "Typo in 'preisaćete' and Ekavian verb form 'zamenite' instead of Ijekavian 'zamijenite'."
+    },
+    {
+      "string_id": "hint_empty_favorite",
+      "category": "lexical_ui_naturalness",
+      "description": "Ekavian forms 'pesme' and 'ovde' used instead of Montenegrin Ijekavian 'pjesme' and 'ovdje'."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "description": "Unwanted terminal periods added to button microcopy and badge labels across several strings."
+    }
+  ],
+  "review_notes": "The translation suffers from mid-string script contamination (mixing Cyrillic tokens into Latin sentences), Ekavian dialect leakage incompatible with sr-ME, multiple grammatical agreement errors, and a broken closing HTML tag in 'markup_inline_link'."
+}

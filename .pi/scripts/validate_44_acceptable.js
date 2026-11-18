@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const DATASET_PATH = path.resolve(__dirname, '..', 'eval_dataset', 'mobile_ui_strings_44.json');
+const DATASET_PATH = path.resolve(__dirname, '..', '..', 'eval', 'dataset', 'mobile_ui_strings_44.json');
 const testStrings = JSON.parse(fs.readFileSync(DATASET_PATH, 'utf8'));
 
 // 44 Acceptable Targets

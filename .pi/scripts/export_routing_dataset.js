@@ -22,11 +22,11 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const TARGETS = path.join(ROOT, '.pi', 'eval_dataset', 'all_supported_targets.json');
-const STEERING = path.join(ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
-const OUT = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const ALLOWLIST = path.join(ROOT, '.pi', 'eval_dataset', 'directive_lint_allowlist.json');
-const DIFF_MD = path.join(ROOT, '.pi', 'eval_reports', 'p0_tier_derivation_diff.md');
+const TARGETS = path.join(ROOT, 'eval', 'dataset', 'all_supported_targets.json');
+const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
+const OUT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
+const DIFF_MD = path.join(ROOT, 'eval', 'reports', 'p0_tier_derivation_diff.md');
 
 const MODELS = [
   { familyId: 'translategemma-12b', dir: 'translategemma-12b', size: 'small', promptTemplateId: 'start_of_turn',
@@ -56,14 +56,14 @@ const DEPRECATED_MODELS = [
  *   variant -> any other campaign arm; audit only, never selected
  */
 const SOURCES = [
-  { name: 'steeredshipped', dir: '.pi/eval_steeredshipped_verdicts', kind: 'steered', priority: 6 },
-  { name: 'steered',        dir: '.pi/eval_steered_verdicts',        kind: 'steered', priority: 5 },
-  { name: 'base',           dir: '.pi/eval_verdicts',                kind: 'base',    priority: 4 },
-  { name: 'remediated',     dir: '.pi/eval_remediated_verdicts',     kind: 'variant', priority: 3 },
-  { name: 'salvage',        dir: '.pi/eval_salvage_verdicts',        kind: 'variant', priority: 3 },
-  { name: 'elevation',      dir: '.pi/eval_elevation_verdicts',      kind: 'variant', priority: 2 },
-  { name: 'elevated',       dir: '.pi/eval_elevated_verdicts',       kind: 'variant', priority: 2 },
-  { name: 'absteer',        dir: '.pi/eval_absteer_verdicts',        kind: 'variant', priority: 1 },
+  { name: 'steeredshipped', dir: 'eval/steeredshipped_verdicts', kind: 'steered', priority: 6 },
+  { name: 'steered',        dir: 'eval/steered_verdicts',        kind: 'steered', priority: 5 },
+  { name: 'base',           dir: 'eval/verdicts',                kind: 'base',    priority: 4 },
+  { name: 'remediated',     dir: 'eval/remediated_verdicts',     kind: 'variant', priority: 3 },
+  { name: 'salvage',        dir: 'eval/salvage_verdicts',        kind: 'variant', priority: 3 },
+  { name: 'elevation',      dir: 'eval/elevation_verdicts',      kind: 'variant', priority: 2 },
+  { name: 'elevated',       dir: 'eval/elevated_verdicts',       kind: 'variant', priority: 2 },
+  { name: 'absteer',        dir: 'eval/absteer_verdicts',        kind: 'variant', priority: 1 },
 ];
 
 const TIER_BOUNDS = { EXCELLENT: 9.0, GOOD: 7.5, ACCEPTABLE: 6.0 };
@@ -91,7 +91,7 @@ const ALIAS_OF = { iw: 'he', in: 'id', ji: 'yi' };
 // `provenance: 'unstamped'`), not a second judge, and dropping those cells would silently
 // change the baseline.
 const ELIGIBLE_REVIEWERS = new Set(['router-group/gemini-3.8-flash-high']);
-const QUARANTINE_REPORT = path.join(ROOT, '.pi', 'eval_reports', 'quarantined_judge_cells.md');
+const QUARANTINE_REPORT = path.join(ROOT, 'eval', 'reports', 'quarantined_judge_cells.md');
 
 // Cells whose verdict file carries no judge stamp (the 2026-11-12 steering campaign wrote a
 // reduced schema). The gap is recorded, never papered over: mtime is evidence of when a file

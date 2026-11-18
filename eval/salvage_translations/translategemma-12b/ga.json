@@ -1,0 +1,698 @@
+{
+  "target_tag": "ga",
+  "model": "translategemma:12b",
+  "model_slug": "translategemma-12b",
+  "prompt_envelope": "translategemma_native",
+  "steering": "Translate into standard Irish (Gaeilge) mobile UI microcopy. Use concise imperative verb forms for action buttons, clear phrasing for alerts, and accurate initial mutations.",
+  "timestamp": "2026-11-12T16:42:33.133Z",
+  "string_count": 44,
+  "translations": [
+    {
+      "id": "btn_save",
+      "source_text": "Save changes",
+      "context": "Primary action button on user profile editing screen",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Socraigh na hathruithe.",
+      "normalized_translation": "Socraigh na hathruithe",
+      "latency_ms": 22824,
+      "eval_count": 9,
+      "eval_duration": 161572000,
+      "error": null
+    },
+    {
+      "id": "btn_discard",
+      "source_text": "Discard draft",
+      "context": "Button inside a message compose discard alert",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Scrios an dráfta.",
+      "normalized_translation": "Scrios an dráfta",
+      "latency_ms": 22791,
+      "eval_count": 8,
+      "eval_duration": 127753000,
+      "error": null
+    },
+    {
+      "id": "toggle_notif",
+      "source_text": "Turn on notifications",
+      "context": "Settings toggle switch description label",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cumasigh fógraí.",
+      "normalized_translation": "Cumasigh fógraí",
+      "latency_ms": 22822,
+      "eval_count": 9,
+      "eval_duration": 159255000,
+      "error": null
+    },
+    {
+      "id": "badge_stock",
+      "source_text": "In stock",
+      "context": "Product availability status badge on e-commerce catalog",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "I stoc.",
+      "normalized_translation": "I stoc",
+      "latency_ms": 23257,
+      "eval_count": 5,
+      "eval_duration": 75986000,
+      "error": null
+    },
+    {
+      "id": "status_offline",
+      "source_text": "Offline",
+      "context": "Network status indicator chip in header bar",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Lasmuigh.",
+      "normalized_translation": "Lasmuigh",
+      "latency_ms": 467,
+      "eval_count": 5,
+      "eval_duration": 75680000,
+      "error": null
+    },
+    {
+      "id": "status_active",
+      "source_text": "Active now",
+      "context": "Chat avatar online status indicator",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ionttach anois.",
+      "normalized_translation": "Ionttach anois",
+      "latency_ms": 1103,
+      "eval_count": 7,
+      "eval_duration": 288260000,
+      "error": null
+    },
+    {
+      "id": "nav_close_verb",
+      "source_text": "Close",
+      "context": "Action button on modal dialog header to dismiss the window",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Dún.",
+      "normalized_translation": "Dún",
+      "latency_ms": 415,
+      "eval_count": 4,
+      "eval_duration": 56016000,
+      "error": null
+    },
+    {
+      "id": "label_close_adj",
+      "source_text": "Close",
+      "context": "Proximity label indicating nearby location (e.g. 'Close to you')",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Dún",
+      "normalized_translation": "Dún",
+      "latency_ms": 439,
+      "eval_count": 3,
+      "eval_duration": 38389000,
+      "error": null
+    },
+    {
+      "id": "search_loading",
+      "source_text": "Searching…",
+      "context": "Search screen loading state with ellipsis indicating ongoing background search",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ag cuardach…",
+      "normalized_translation": "Ag cuardach…",
+      "latency_ms": 650,
+      "eval_count": 6,
+      "eval_duration": 267761000,
+      "error": null
+    },
+    {
+      "id": "fmt_greeting_single",
+      "source_text": "Welcome back, %s!",
+      "context": "Greeting banner on dashboard where %s is the user's first name",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Fáilte ar ais, %s!",
+      "normalized_translation": "Fáilte ar ais, %s!",
+      "latency_ms": 1096,
+      "eval_count": 10,
+      "eval_duration": 447225000,
+      "error": null
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "source_text": "Uploaded by %s • %d views",
+      "context": "Video metadata subtitle under video player",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s",
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Luaidh ag %s • %d amharc.",
+      "normalized_translation": "Luaidh ag %s • %d amharc",
+      "latency_ms": 965,
+      "eval_count": 13,
+      "eval_duration": 398059000,
+      "error": null
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "source_text": "%1$s invited %2$s to %3$s",
+      "context": "Social activity feed item testing argument reordering in SOV/VSO languages",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s tá %2$s invitithe go %3$s.",
+      "normalized_translation": "%1$s tá %2$s invitithe go %3$s",
+      "latency_ms": 957,
+      "eval_count": 18,
+      "eval_duration": 619442000,
+      "error": null
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "source_text": "Step %1$d of %2$d: Enter your phone number",
+      "context": "Onboarding multi-step wizard step indicator",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Céim %1$d de %2$d: Ioscur do líonra fóin.",
+      "normalized_translation": "Céim %1$d de %2$d: Ioscur do líonra fóin",
+      "latency_ms": 1501,
+      "eval_count": 24,
+      "eval_duration": 840661000,
+      "error": null
+    },
+    {
+      "id": "fmt_filesize_float",
+      "source_text": "Download complete (%.1f MB)",
+      "context": "Download notification completion summary",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.1f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Íoslódáil críochnaithe (%d MB).",
+      "normalized_translation": "Íoslódáil críochnaithe (%d MB)",
+      "latency_ms": 866,
+      "eval_count": 14,
+      "eval_duration": 394569000,
+      "error": null
+    },
+    {
+      "id": "fmt_relative_time",
+      "source_text": "Last updated %s ago",
+      "context": "Feed refresh timestamp where %s is a time span like '5 minutes'",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Nuaiméaraithe anois %s ó shin.",
+      "normalized_translation": "Nuaiméaraithe anois %s ó shin",
+      "latency_ms": 785,
+      "eval_count": 13,
+      "eval_duration": 350564000,
+      "error": null
+    },
+    {
+      "id": "fmt_plural_unread",
+      "source_text": "You have %d unread messages",
+      "context": "Notification pill where %d is an integer count (plural agreement)",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Tá %d dteachtanna gan léamh agat.",
+      "normalized_translation": "Tá %d dteachtanna gan léamh agat",
+      "latency_ms": 1038,
+      "eval_count": 13,
+      "eval_duration": 495660000,
+      "error": null
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "source_text": "%1$s: %2$d items remaining",
+      "context": "Inventory status line with mixed LTR/RTL token boundary",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: %2$d earraí fágtha.",
+      "normalized_translation": "%1$s: %2$d earraí fágtha",
+      "latency_ms": 1098,
+      "eval_count": 17,
+      "eval_duration": 560861000,
+      "error": null
+    },
+    {
+      "id": "fmt_icu_items",
+      "source_text": "{count, plural, one{# item} other{# items}}",
+      "context": "ICU message format string syntax preservation test. Syntax keywords 'count', 'plural', 'one', 'other' and '#' must be preserved.",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "{count",
+        "plural",
+        "one{",
+        "other{",
+        "#"
+      ],
+      "expected_tags": null,
+      "raw_translation": "{count, plural, one{# míre} other{# míreanna}}",
+      "normalized_translation": "{count, plural, one{# míre} other{# míreanna}}",
+      "latency_ms": 1429,
+      "eval_count": 17,
+      "eval_duration": 764074000,
+      "error": null
+    },
+    {
+      "id": "hint_email",
+      "source_text": "e.g. name@example.com",
+      "context": "Placeholder ghost text inside email text input field",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "e.g. ainm@sampla.com",
+      "normalized_translation": "e.g. ainm@sampla.com",
+      "latency_ms": 665,
+      "eval_count": 12,
+      "eval_duration": 334423000,
+      "error": null
+    },
+    {
+      "id": "err_required",
+      "source_text": "This field is required.",
+      "context": "Form submission validation error below an empty required input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Séard go bhfuil é seo.",
+      "normalized_translation": "Séard go bhfuil é seo.",
+      "latency_ms": 709,
+      "eval_count": 8,
+      "eval_duration": 330135000,
+      "error": null
+    },
+    {
+      "id": "err_password_rule",
+      "source_text": "Password must be at least 8 characters and contain at least one number.",
+      "context": "Validation error message displayed beneath password registration input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Ba cheart go mbeadh an pasword ar a laghad 8 litriúchta agus go n-áireodh sé uimhir amháin ar a laghad.",
+      "normalized_translation": "Ba cheart go mbeadh an pasword ar a laghad 8 litriúchta agus go n-áireodh sé uimhir amháin ar a laghad.",
+      "latency_ms": 1493,
+      "eval_count": 41,
+      "eval_duration": 1013490000,
+      "error": null
+    },
+    {
+      "id": "dialog_delete_account",
+      "source_text": "Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.",
+      "context": "Confirmation dialog title and body when user requests permanent account deletion",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "An cuntas a scriosadh? Go brách, go dtarlódh scrios ar do chuid sonraí phearsanta agus ar do chisteanna fite. Ní féidir an rud seo a leasú.",
+      "normalized_translation": "An cuntas a scriosadh? Go brách, go dtarlódh scrios ar do chuid sonraí phearsanta agus ar do chisteanna fite. Ní féidir an rud seo a leasú.",
+      "latency_ms": 1774,
+      "eval_count": 49,
+      "eval_duration": 1290616000,
+      "error": null
+    },
+    {
+      "id": "dialog_permission_location",
+      "source_text": "Allow app to access your location while using the app?",
+      "context": "System runtime permission modal body for GPS access",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "An bhfuil tú réidh le ligean don app rochtain ar do shuíomh áit agus tú ag úsáid an app?",
+      "normalized_translation": "An bhfuil tú réidh le ligean don app rochtain ar do shuíomh áit agus tú ag úsáid an app?",
+      "latency_ms": 975,
+      "eval_count": 30,
+      "eval_duration": 519268000,
+      "error": null
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "source_text": "$%s / month, cancel anytime",
+      "context": "Subscription tier pricing button where %s is a localized price like 9.99 (currency symbol position may follow target locale convention)",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "$%s / mí, scoirf amach aon lá.",
+      "normalized_translation": "$%s / mí, scoirf amach aon lá",
+      "latency_ms": 1450,
+      "eval_count": 14,
+      "eval_duration": 395058000,
+      "error": null
+    },
+    {
+      "id": "legal_terms_html",
+      "source_text": "By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.",
+      "context": "Legal disclaimer footer with HTML bold tags preserved strictly",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": null,
+      "expected_tags": [
+        "<b>",
+        "</b>"
+      ],
+      "raw_translation": "Ag dul ar aghaidh, déantar aithne duit ar ár <b>Téarmaí Seirbhíse</b> agus <b>Beartas Príobháideachta</b>.",
+      "normalized_translation": "Ag dul ar aghaidh, déantar aithne duit ar ár <b>Téarmaí Seirbhíse</b> agus <b>Beartas Príobháideachta</b>.",
+      "latency_ms": 1916,
+      "eval_count": 43,
+      "eval_duration": 1591281000,
+      "error": null
+    },
+    {
+      "id": "nav_tab_profile",
+      "source_text": "Profile",
+      "context": "Bottom navigation tab bar label for the user account view",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Próifíl",
+      "normalized_translation": "Próifíl",
+      "latency_ms": 964,
+      "eval_count": 5,
+      "eval_duration": 240885000,
+      "error": null
+    },
+    {
+      "id": "btn_retry",
+      "source_text": "Tap to retry",
+      "context": "Action prompt underneath an empty state or network error illustration",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Tapáil chun iarannsuí.",
+      "normalized_translation": "Tapáil chun iarannsuí",
+      "latency_ms": 715,
+      "eval_count": 9,
+      "eval_duration": 280591000,
+      "error": null
+    },
+    {
+      "id": "lbl_optional",
+      "source_text": "Optional",
+      "context": "Input label badge indicating a field does not require completion",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Réamhach.",
+      "normalized_translation": "Réamhach",
+      "latency_ms": 502,
+      "eval_count": 5,
+      "eval_duration": 73118000,
+      "error": null
+    },
+    {
+      "id": "fmt_percent_progress",
+      "source_text": "Syncing… %d%% complete",
+      "context": "Sync progress indicator with an escaped literal percentage sign %% following %d",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%d%%"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Ag síniú... %d%% críochnaithe.",
+      "normalized_translation": "Ag síniú... %d%% críochnaithe",
+      "latency_ms": 825,
+      "eval_count": 14,
+      "eval_duration": 233887000,
+      "error": null
+    },
+    {
+      "id": "fmt_named_tokens",
+      "source_text": "Hello {username}, your order #{orderId} has shipped.",
+      "context": "Order fulfillment notification with modern named template variables in curly braces",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "{username}",
+        "{orderId}"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Fáilte {username}, tá do chláir #{orderId} seolta.",
+      "normalized_translation": "Fáilte {username}, tá do chláir #{orderId} seolta.",
+      "latency_ms": 1574,
+      "eval_count": 19,
+      "eval_duration": 820241000,
+      "error": null
+    },
+    {
+      "id": "fmt_search_results",
+      "source_text": "Showing %1$d of %2$d results for \"%3$s\"",
+      "context": "Search query results banner containing reorderable counts and a quoted search string",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Taispeánann %1$d de %2$d torthaí le haghaidh \"%3$s\".",
+      "normalized_translation": "Taispeánann %1$d de %2$d torthaí le haghaidh \"%3$s\"",
+      "latency_ms": 1141,
+      "eval_count": 28,
+      "eval_duration": 806537000,
+      "error": null
+    },
+    {
+      "id": "fmt_duration_split",
+      "source_text": "%1$d hr %2$d min remaining",
+      "context": "GPS turn-by-turn navigation or download time remaining with split time units",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$d uair %2$d nóim fós.",
+      "normalized_translation": "%1$d uair %2$d nóim fós",
+      "latency_ms": 824,
+      "eval_count": 15,
+      "eval_duration": 412848000,
+      "error": null
+    },
+    {
+      "id": "markup_inline_link",
+      "source_text": "Need help? <a href=\"%s\">Contact support</a>",
+      "context": "Help card containing an inline HTML hyperlink with a URL placeholder parameter",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": [
+        "<a href=\"%s\">",
+        "</a>"
+      ],
+      "raw_translation": "An bhfuil cabhair uait? <a href=\"%s\">Déan teagmháil le tacú</a>",
+      "normalized_translation": "An bhfuil cabhair uait? <a href=\"%s\">Déan teagmháil le tacú</a>",
+      "latency_ms": 1681,
+      "eval_count": 24,
+      "eval_duration": 1021320000,
+      "error": null
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "source_text": "Keep editing",
+      "context": "Secondary action button in unsaved changes modal that cancels discard and returns to form",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cuardaigh an leasú.",
+      "normalized_translation": "Cuardaigh an leasú",
+      "latency_ms": 792,
+      "eval_count": 9,
+      "eval_duration": 300170000,
+      "error": null
+    },
+    {
+      "id": "fmt_currency_range",
+      "source_text": "From $%.2f to $%.2f",
+      "context": "Product pricing filter card showing min and max floating point prices with two decimals",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.2f",
+        "%.2f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Ó $%s go $%s.",
+      "normalized_translation": "Ó $%s go $%s",
+      "latency_ms": 573,
+      "eval_count": 8,
+      "eval_duration": 142408000,
+      "error": null
+    },
+    {
+      "id": "hint_empty_favorite",
+      "source_text": "Tap the heart on any song to keep it here.",
+      "context": "Empty library view placeholder onboarding tooltip guiding user to favorite songs",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Bain úsáid as an bhrat ar gach amhrán chun é a shábháil anseo.",
+      "normalized_translation": "Bain úsáid as an bhrat ar gach amhrán chun é a shábháil anseo.",
+      "latency_ms": 1509,
+      "eval_count": 27,
+      "eval_duration": 835409000,
+      "error": null
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "source_text": "Version %1$s available\nRelease: %2$s\n",
+      "context": "App update available popup containing newlines and positional version strings",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Leagan %1$s ar fáil.\nScaoil: %2$s.",
+      "normalized_translation": "Leagan %1$s ar fáil.\nScaoil: %2$s",
+      "latency_ms": 837,
+      "eval_count": 21,
+      "eval_duration": 520191000,
+      "error": null
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "source_text": "Add to queue (disabled while a radio or mix is playing)",
+      "context": "Context menu item disabled state explanation in parentheses during active radio playback",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cuir go dtí an líonra (nárbhféidir é nuair a léimeann raidió nó meascán).",
+      "normalized_translation": "Cuir go dtí an líonra (nárbhféidir é nuair a léimeann raidió nó meascán)",
+      "latency_ms": 1509,
+      "eval_count": 30,
+      "eval_duration": 885480000,
+      "error": null
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "source_text": "Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.",
+      "context": "Audio stream bitrate setting description with technical terms and conditional fallback logic",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cuardaigh uathoibriúchán do shruth fuaime 320kbps nuair a bhíonn sé ar fáil ar an idirlíon. Má níl sé faighte, úsáidtear an caighdeán.",
+      "normalized_translation": "Cuardaigh uathoibriúchán do shruth fuaime 320kbps nuair a bhíonn sé ar fáil ar an idirlíon. Má níl sé faighte, úsáidtear an caighdeán.",
+      "latency_ms": 2455,
+      "eval_count": 56,
+      "eval_duration": 1803850000,
+      "error": null
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "source_text": "Changing language will close your app. Are you sure?",
+      "context": "Modal confirmation dialog prompt before restarting the application process for language switch",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Athrú teanga ón app. An bhfuil tú cinnte?",
+      "normalized_translation": "Athrú teanga ón app. An bhfuil tú cinnte?",
+      "latency_ms": 939,
+      "eval_count": 15,
+      "eval_duration": 416416000,
+      "error": null
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "source_text": "Voice message, duration: %1$s, current position: %2$s",
+      "context": "Screen reader accessibility announcement for a paused voice message with dynamic duration and playback scrub position",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Teachtaireacht guth, tréimhse: %1$s, suíomh reatha: %2$s.",
+      "normalized_translation": "Teachtaireacht guth, tréimhse: %1$s, suíomh reatha: %2$s",
+      "latency_ms": 1435,
+      "eval_count": 29,
+      "eval_duration": 830224000,
+      "error": null
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "source_text": "%1$s's digital identity was reset. %2$s",
+      "context": "End-to-end encryption security alert when a contact's cryptographic identity keys change, where %2$s is an advisory warning",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: Tá identacht digiteach athshocraithe. %2$s",
+      "normalized_translation": "%1$s: Tá identacht digiteach athshocraithe. %2$s",
+      "latency_ms": 825,
+      "eval_count": 22,
+      "eval_duration": 377397000,
+      "error": null
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "source_text": "The account \"<xliff:g id=\"account\">%1$s</xliff:g>\" will be removed from <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "context": "Account deletion confirmation dialog containing Android XLIFF parameter tags and quotation marks",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": [
+        "<xliff:g id=\"account\">",
+        "</xliff:g>",
+        "<xliff:g id=\"app_name\">"
+      ],
+      "raw_translation": "An cuntas \"<xliff:g id=\"account\">%1$s</xliff:g>\" tiocfaidh a chuidithe ón <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "normalized_translation": "An cuntas \"<xliff:g id=\"account\">%1$s</xliff:g>\" tiocfaidh a chuidithe ón <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "latency_ms": 2519,
+      "eval_count": 52,
+      "eval_duration": 1708870000,
+      "error": null
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "source_text": "A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.",
+      "context": "Irreversible database synchronization conflict modal warning user about overwrite consequences across 3 sentences",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Tá comhshincronú iomlán riachtanach mar gur éagsú dearcadh idir do bhun sonraí áitiúla agus an freastaraí ag %1$s. Má roghnaíonn tú 'Uaslódáil', tiocfaidh do sonraí ar an gcrann le %2$d míre atá ar an ngluaiseacht seo. Má roghnaíonn tú 'Íoslódáil', tiocfaidh gach tógálacha áitiúla i gcrann.",
+      "normalized_translation": "Tá comhshincronú iomlán riachtanach mar gur éagsú dearcadh idir do bhun sonraí áitiúla agus an freastaraí ag %1$s. Má roghnaíonn tú 'Uaslódáil', tiocfaidh do sonraí ar an gcrann le %2$d míre atá ar an ngluaiseacht seo. Má roghnaíonn tú 'Íoslódáil', tiocfaidh gach tógálacha áitiúla i gcrann.",
+      "latency_ms": 3001,
+      "eval_count": 120,
+      "eval_duration": 2558667000,
+      "error": null
+    }
+  ]
+}

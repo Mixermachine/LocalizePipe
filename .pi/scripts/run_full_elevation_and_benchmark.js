@@ -19,7 +19,7 @@ const { spawn, execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const SCRIPT_PATH = path.resolve(__filename);
-const LOG_FILE = path.join(ROOT_DIR, '.pi', 'eval_reports', 'master_elevation_execution.log');
+const LOG_FILE = path.join(ROOT_DIR, 'eval', 'reports', 'master_elevation_execution.log');
 
 const GREEN = '\x1b[32m';
 const YELLOW = '\x1b[33m';
@@ -91,7 +91,7 @@ async function main() {
   // -------------------------------------------------------------
   log(`\n${CYAN}--- Step 1: Phase 1 High-ROI Elevation (Cohort 1) ---${RESET}`);
   const cohort1Tags = 'bs,fa,fa-AF,hr,kk,kn,lt,mk,ne,or,pa,sd,sr,sr-Latn,te,tr,sl,af,ckb,he,iw,km,lb,rm,ur,sd-Arab';
-  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=${cohort1Tags} --arms=C,B`, 'Phase 1 Cohort 1 Sweep');
+  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=eval/dataset/universal_elevation_candidates.json --tags=${cohort1Tags} --arms=C,B`, 'Phase 1 Cohort 1 Sweep');
 
   // -------------------------------------------------------------
   // Phase 2: Microcopy Sweep on EXCELLENT Tier
@@ -99,14 +99,14 @@ async function main() {
   // -------------------------------------------------------------
   log(`\n${CYAN}--- Step 2: Phase 2 Microcopy Sweep on EXCELLENT Tier ---${RESET}`);
   const cohort2Tags = 'de,es,fr-CA,it,pt,pt-BR,pt-PT,ru,uk,ro,el,ja,ko,vi,id,in,ms,tl,sv,da,nb,no,bg,ar,hi,ta,zh,zh-CN';
-  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=${cohort2Tags} --arms=C,B`, 'Phase 2 EXCELLENT Tier Sweep');
+  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=eval/dataset/universal_elevation_candidates.json --tags=${cohort2Tags} --arms=C,B`, 'Phase 2 EXCELLENT Tier Sweep');
 
   // -------------------------------------------------------------
   // Phase 3: Exhaustive Sweep on Remaining ACCEPTABLE & Steered GOOD
   // -------------------------------------------------------------
   log(`\n${CYAN}--- Step 3: Phase 3 Exhaustive Sweep on Remaining Small Targets ---${RESET}`);
   const cohort3Tags = 'is,sw,cv,mg,gd,cy,fy,si,ig,om,ha,xh,st,mn,ps,my,lo,tt,tk,ba,eo,sr-ME,mi,et,ky,ug,sm,az,cnr-Latn,oc,sk,nl,cs,bn,gu,mr,th,jv,lv,ml,sw-TZ,cnr-Cyrl,ms-Arab,pa-Arab';
-  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=.pi/eval_dataset/universal_elevation_candidates.json --tags=${cohort3Tags} --arms=C,B`, 'Phase 3 Sweep');
+  runCmd(`node .pi/scripts/ab_steering_variants.js --variants=eval/dataset/universal_elevation_candidates.json --tags=${cohort3Tags} --arms=C,B`, 'Phase 3 Sweep');
 
   // -------------------------------------------------------------
   // Phase 4: Gated Adoption Lock & Verification

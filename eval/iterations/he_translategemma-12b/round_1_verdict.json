@@ -1,0 +1,58 @@
+{
+  "target_tag": "he",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.9,
+  "scores": {
+    "placeholder_markup_integrity": 4,
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.5,
+    "lexical_naturalness": 6.5,
+    "grammar_accuracy": 5.8,
+    "script_orthography_compliance": 9.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    "fmt_currency_range: Format specifiers corrupted from '%$.2f' to '%%.2f', which breaks printf variable injection.",
+    "legal_terms_html: Stripped inline '<b>' and '</b>' markup entirely.",
+    "fmt_greeting_single: Ungrammatical greeting 'ברוך שוב' instead of 'ברוך שובך'.",
+    "fmt_search_results: Gender disagreement with 'מוצגים %1$d מתוך %2$d תוצאות' ('תוצאות' requires feminine 'מוצגות').",
+    "dialog_sync_conflict_long: Gender disagreement ('נדרשת סנכרון' instead of 'נדרש סנכרון') and double definiteness error ('המסד הנתונים' instead of 'מסד הנתונים').",
+    "crypto_e2ee_identity_reset: Definiteness syntax error in noun-adjective construct ('זהות הדיגיטלית' instead of 'הזהות הדיגיטלית').",
+    "Inconsistent UI persona and grammatical mood across screens (mixing infinitive nouns 'הפעלת', 2nd person singular imperative 'שמור'/'הקש', and 2nd person plural 'הזינו'/'אתם')."
+  ],
+  "review_notes": "The model produced severe placeholder and formatting bugs, notably converting format specifiers to '%%.2f' and dropping required HTML tags. Hebrew grammar suffers from repeated gender agreement mismatches, construct-state definiteness errors, and shifting grammatical registers."
+}

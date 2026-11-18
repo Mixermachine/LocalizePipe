@@ -1,0 +1,61 @@
+{
+  "target_tag": "fi",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.3,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "lexical_naturalness": 7.8,
+    "grammar_accuracy": 7.5,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "btn_retry",
+      "severity": "major",
+      "category": "grammar_morphology",
+      "description": "Ungrammatical infinitive construction in 'Napauta yrittää uudelleen'. Should use the translative first infinitive 'Napauta yrittääksesi uudelleen' or passive imperative 'Yritä uudelleen napauttamalla'."
+    },
+    {
+      "string_id": "fmt_search_results",
+      "severity": "major",
+      "category": "grammar_morphology",
+      "description": "Repetitive case structure and unclosed quotation mark in 'Näytetään %1$d tuloksesta %2$d tuloksesta hakutermillä \"%3$s\"'. Correct phrasing is 'Näytetään %1$d/%2$d tulosta haulle \"%3$s\"'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "severity": "minor",
+      "category": "lexical_ui_naturalness",
+      "description": "'Lataa ylös' and 'Lataa alas' are literal English calques for Upload and Download. Standard Finnish UI conventions use 'Lähetä' and 'Lataa'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "severity": "minor",
+      "category": "lexical_ui_naturalness",
+      "description": "'%d katsontaa' is archaic/unnatural UI terminology for video or post views; 'katselukertaa' or 'näyttökertaa' is standard."
+    },
+    {
+      "string_id": "status_offline",
+      "severity": "minor",
+      "category": "lexical_ui_naturalness",
+      "description": "'Verkko pois käytöstä' is overly verbose for a compact status badge; standard mobile microcopy uses 'Offline' or 'Ei yhteyttä'."
+    }
+  ],
+  "review_notes": "Strong placeholder handling and morphosyntactic case attachment across inflected tokens like '%3$s:ään' and '$%.2f:stä'. Quality is degraded by an ungrammatical action label in 'btn_retry', duplicated elative nouns and broken quotes in 'fmt_search_results', and literal calques ('Lataa ylös') in sync dialogues."
+}

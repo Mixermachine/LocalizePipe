@@ -1,0 +1,37 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:25:27.397Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A critical placeholder corruption occurred in 'paywall_subscription_pricing' where '%s' was degraded to literal 's'. Additionally, grammatical and structural defects affect 'btn_retry' (ungrammatical 'Napauta yrittää uudelleen' instead of 'Napauta yrittääksesi uudelleen' or 'Yritä uudelleen') and 'fmt_search_results' (repetitive garbled syntax 'Näytetään %1$d tuloksesta %2$d tuloksesta').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "fmt_search_results",
+    "status_offline"
+  ],
+  "summary_notes": "The model produces mostly natural Finnish mobile UI phrasing with competent morphological inflections on dynamic variables. However, placeholder corruption in paywall pricing triggers a hard knockout rule. A few localized strings also suffer from grammatical breakdowns and unnatural calques."
+}

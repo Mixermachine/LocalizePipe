@@ -76,7 +76,7 @@ Ordering rationale: A→B is a no-behaviour boundary; C is independent of routin
 
 ## Authoritative data snapshot
 
-From `.pi/eval_dataset/routing_dataset.json`, `datasetVersion **dsv-9ac729aa9e6b612a**` (regenerate, do not edit by hand). **Measurement set unchanged on 2026-11-18:** 60 `steeredshipped` cells graded by a second judge exist on disk but are quarantined, and the 924 cell measurements are identical to the pre-refresh dataset. `datasetVersion` moved only because the cell schema gained `priority`, `directiveHash`, `directiveProvenance` and `provenance`.
+From `eval/dataset/routing_dataset.json`, `datasetVersion **dsv-9ac729aa9e6b612a**` (regenerate, do not edit by hand). **Measurement set unchanged on 2026-11-18:** 60 `steeredshipped` cells graded by a second judge exist on disk but are quarantined, and the 924 cell measurements are identical to the pre-refresh dataset. `datasetVersion` moved only because the cell schema gained `priority`, `directiveHash`, `directiveProvenance` and `provenance`.
 
 | Metric | Value |
 | :--- | :---: |
@@ -149,13 +149,13 @@ dashboards' provenance caveats). Generated Kotlin is byte-identical to the expor
 | Users lose supplied directives after dataset changes | D17 stored provenance | D |
 | `ar` 8.23 variant remains in the audit trail | Exporter selects the steered 9.06 run; the 8.23 Arm-B run is retained as an audited variant and must never be re-selected | A |
 | Judge quota exhausted (220 cells) | `not measured` never degrades to a verdict | D/E/F |
-| A second judge silently mixing into the dataset | Exporter selects only the baseline reviewer; every excluded cell is listed in `.pi/eval_reports/quarantined_judge_cells.md`; re-entry requires re-judge | A/D |
+| A second judge silently mixing into the dataset | Exporter selects only the baseline reviewer; every excluded cell is listed in `eval/reports/quarantined_judge_cells.md`; re-entry requires re-judge | A/D |
 | `runtimeGb` unknown for 9B/35B | Treat storage as the only comparable footprint; measure residency at runtime | C/E |
 | Directive length beyond `AGENTS.md` #4 (`ar` 65, `lv` 56, `tk-Latn` 54, `crh-Latn` 52) | Allowlist grandfathers priming only; length decision still open | A |
 
 ## Open decisions
 
-- **P1 — RE-OPENED, with a defined close path (2026-11-18).** The 15 tags at 0/4 (`de`, `fr`, `km`, `ky`, `mg`, `mn`, `mo`, `my`, `oc`, `rm`, `sd-Arab`, `sm`, `su`, `tk`, `tt`) **were** measured under the shipped configuration on 2026-11-18 (15:15–17:50), but by `opencode-go/glm-5.3` rather than the baseline reviewer, and those 60 cells are quarantined as non-comparable (D16). They therefore remain `not measured` in the authoritative export, and the earlier "closed by evidence" reading is withdrawn. **Close path:** re-judge the 60 stored translations in `.pi/eval_steeredshipped_translations/` under the baseline reviewer when quota returns (`judge_cached_cells.js` exists for exactly this), then regenerate — no re-translation needed. Until then options (a)/(b)/(c) stay moot: nothing lands either way.
+- **P1 — RE-OPENED, with a defined close path (2026-11-18).** The 15 tags at 0/4 (`de`, `fr`, `km`, `ky`, `mg`, `mn`, `mo`, `my`, `oc`, `rm`, `sd-Arab`, `sm`, `su`, `tk`, `tt`) **were** measured under the shipped configuration on 2026-11-18 (15:15–17:50), but by `opencode-go/glm-5.3` rather than the baseline reviewer, and those 60 cells are quarantined as non-comparable (D16). They therefore remain `not measured` in the authoritative export, and the earlier "closed by evidence" reading is withdrawn. **Close path:** re-judge the 60 stored translations in `eval/steeredshipped_translations/` under the baseline reviewer when quota returns (`judge_cached_cells.js` exists for exactly this), then regenerate — no re-translation needed. Until then options (a)/(b)/(c) stay moot: nothing lands either way.
 - **A-10 — RESOLVED (2026-11-18).** The 65-word ceiling in `AGENTS.md` #4 is **guidance, not a hard invariant**: it should not be exceeded, and a significant measured gain may justify an exception after review. Current live directives (`ar` 65, `lv` 56, `tk-Latn` 54, `crh-Latn` 52, `cnr-Cyrl` 47, `et` 46) need no grandfathering clause; the exporter keeps reporting `directiveWords` and no gate enforces a length limit.
 
 ## Review history

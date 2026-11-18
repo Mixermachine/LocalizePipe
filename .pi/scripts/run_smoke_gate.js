@@ -21,11 +21,13 @@ if (process.stdout._handle && process.stdout._handle.setBlocking) {
 }
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATASET_PATH = path.join(ROOT_DIR, 'eval_dataset/mobile_ui_strings_44.json');
-const INSTRUCTIONS_PATH = path.join(ROOT_DIR, 'eval_dataset/custom_steering_instructions.json');
-const TRANS_DIR = path.join(ROOT_DIR, 'eval_smoke_translations');
-const VERDICTS_DIR = path.join(ROOT_DIR, 'eval_smoke_verdicts');
-const BASELINE_VERDICTS_DIR = path.join(ROOT_DIR, 'eval_verdicts');
+// Data lives in the visible eval/ directory at the repo root, not in scratch.
+const dataPath = (...parts) => path.join(ROOT_DIR, '..', 'eval', ...parts);
+const DATASET_PATH = dataPath('dataset/mobile_ui_strings_44.json');
+const INSTRUCTIONS_PATH = dataPath('dataset/custom_steering_instructions.json');
+const TRANS_DIR = dataPath('smoke_translations');
+const VERDICTS_DIR = dataPath('smoke_verdicts');
+const BASELINE_VERDICTS_DIR = dataPath('verdicts');
 
 const OLLAMA_HOST = process.env.OLLAMA_HOST || '192.168.178.41';
 const OLLAMA_PORT = parseInt(process.env.OLLAMA_PORT || '11434', 10);

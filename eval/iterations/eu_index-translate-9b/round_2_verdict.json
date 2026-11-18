@@ -1,0 +1,68 @@
+{
+  "target_tag": "eu",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.25,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 7.2,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "lbl_optional",
+      "severity": "CRITICAL",
+      "category": "lexical_ui_naturalness",
+      "message": "Mistranslation: 'Oparioa' (gift/present) used instead of 'Aukerakoa' or 'Hautazkoa' for 'Optional'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "severity": "CRITICAL",
+      "category": "lexical_ui_naturalness",
+      "message": "Lexical hallucination: 'Kontraseguruak' is not a valid Basque word; standard UI terminology is 'Pasahitzak'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "severity": "CRITICAL",
+      "category": "lexical_ui_naturalness",
+      "message": "Semantic error: 'Queue' mistranslated as 'Iruzkinetara' (comments). In addition, 'desaktatuta' is an erroneous truncation of 'desaktibatuta'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "severity": "MAJOR",
+      "category": "lexical_ui_naturalness",
+      "message": "Severe loan/hallucination blunders: 'Sinergizazio' instead of 'Sinkronizazio', and phonetic transliteration 'base deita' instead of 'datu-base'."
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "severity": "MAJOR",
+      "category": "placeholder_markup_integrity",
+      "message": "Malformed token: Preceding '$s%s' corrupts the currency symbol and format specifier."
+    },
+    {
+      "string_id": "fmt_percent_progress",
+      "severity": "MINOR",
+      "category": "lexical_ui_naturalness",
+      "message": "Invented verb root: 'Sinkeatzen ari da' instead of standard 'Sinkronizatzen ari da'."
+    },
+    {
+      "string_id": "nav_tab_profile",
+      "severity": "MINOR",
+      "category": "grammar_morphology",
+      "message": "Spurious hyphenation: 'Profil-a' should be written as standard 'Profila'."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "severity": "MINOR",
+      "category": "lexical_ui_naturalness",
+      "message": "'Ezin da itzuli' literally means 'cannot return'; 'cannot be undone' should be translated as 'ezin da desegin'."
+    }
+  ],
+  "review_notes": "The model demonstrates strong handling of Basque ergative case suffixes attached to format specifiers (%s-k, %s-ra). However, it suffers from severe lexical hallucinations and false friends, including inventing words ('kontraseguru', 'sinkeatu', 'sinergizazio'), mistranslating standard UI terms ('oparioa' for optional, 'iruzkinak' for queue), and corrupting a pricing placeholder string."
+}

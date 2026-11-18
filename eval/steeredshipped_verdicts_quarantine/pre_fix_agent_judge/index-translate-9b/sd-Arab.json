@@ -1,0 +1,57 @@
+{
+  "verdicts": [
+    {
+      "file": "judge_1795015778493_xa0umf.json",
+      "target_tag": "sd-Arab",
+      "scores": {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9.5,
+        "placeholder_markup_integrity": 8
+      },
+      "pure_linguistic_score": 7,
+      "overall_score": 7.8,
+      "tier": "ACCEPTABLE",
+      "knockout_triggered": false,
+      "knockout_reason": null,
+      "summary_notes": "Consistent Sindhi Arabic-Persian script with correct RTL rendering and appropriate imperative button forms; all 44 strings passed deterministic placeholder verification. Defects: fmt_search_results drops the opening quote before %3$s; account_delete_xliff_fmt displaces 'اڪائونٽ' after the placeholder with a stray trailing quote; hint_email untranslated literal; err_required mixes a Persian yeh (فیلڊ); btn_save uses a non-standard register. Dialog prose fluent and idiomatic; grammar solid with minor lexical roughness."
+    },
+    {
+      "file": "judge_1795015809954_p1ro52.json",
+      "target_tag": "tt",
+      "scores": {
+        "lexical_ui_naturalness": 7.5,
+        "grammar_morphology": 8,
+        "script_fidelity": 9.5,
+        "placeholder_markup_integrity": 8.5
+      },
+      "pure_linguistic_score": 7.7,
+      "overall_score": 8.25,
+      "tier": "GOOD",
+      "knockout_triggered": false,
+      "knockout_reason": null,
+      "summary_notes": "Fluent, largely idiomatic Tatar Cyrillic with correct imperatives and correct placeholder suffixation (%2$sны, %1$dсе, $%.2fтан); all 44 strings passed deterministic verification. Defects: fmt_search_results drops the opening quote; err_required uses Russian 'поле'; btn_save/btn_discard use noun forms instead of imperatives; hint_email transliterates the local-part; dialog_lifecycle_warning 'Сез ышанасызмы?' unidiomatic. Solid GOOD."
+    },
+    {
+      "file": "judge_1795015832442_91qokh.json",
+      "target_tag": "sm",
+      "scores": {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6.5,
+        "script_fidelity": 8.5,
+        "placeholder_markup_integrity": 8.5
+      },
+      "pure_linguistic_score": 6.225,
+      "overall_score": 7.35,
+      "tier": "NOT_RECOMMENDED",
+      "knockout_triggered": true,
+      "knockout_reason": "script_fidelity 8.5 < 9.0: the shipped directive requires correct macron and glottal-stop diacritics, but the output mixes the proper ʻokina (ʻ) with straight ASCII apostrophes throughout (Fa'alea, Faa'aa'oa'oga, Fa'ataga vs. correct faʻa- forms), so diacritic fidelity is below the knockout bar.",
+      "summary_notes": "All 44 strings passed deterministic placeholder verification; XLIFF/ICU/HTML intact. Lexical quality weak: btn_save uses 'Seʻe' (shift) for save; toggle_notif is a garbled coinage; fmt_filesize_float says buy-complete rather than download-complete; dialog_sync_conflict_long renders Upload as 'Lauiloa'; fmt_search_results drops the closing quote. Normalize ʻokina encoding and regenerate wrong-lexical strings before shipping."
+    }
+  ],
+  "timestamp": "2026-11-18T15:31:14.109Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b",
+  "target_tag": "sd-Arab"
+}

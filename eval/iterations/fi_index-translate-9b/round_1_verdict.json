@@ -1,0 +1,55 @@
+{
+  "target_tag": "fi",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.4,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.9,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "lexical_naturalness": 7.9,
+    "grammar_accuracy": 7.8,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "btn_retry",
+      "severity": "major",
+      "category": "grammar_morphology",
+      "description": "Ungrammatical infinitive structure in 'Napauta yrittää uudelleen'. It should be 'Napauta yrittääksesi uudelleen' or simply 'Yritä uudelleen'."
+    },
+    {
+      "string_id": "fmt_search_results",
+      "severity": "major",
+      "category": "grammar_morphology",
+      "description": "Repetitive elative case phrasing ('%1$d tuloksesta %2$d tuloksesta') and an unclosed quotation mark around '%3$s'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "severity": "minor",
+      "category": "lexical_ui_naturalness",
+      "description": "'katsontaa' is unnatural UI terminology for video/view counts. Standard Finnish uses 'katselukertaa' or 'näyttökertaa'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "severity": "minor",
+      "category": "lexical_ui_naturalness",
+      "description": "'Lataa ylös' and 'Lataa alas' are crude literal calques for 'Lähetä' (upload) and 'Lataa' (download)."
+    }
+  ],
+  "review_notes": "Good handling of inflected placeholders and Finnish case suffixes. Notable defects include an ungrammatical verb form in btn_retry, garbled syntax in fmt_search_results, and several awkward literal calques."
+}

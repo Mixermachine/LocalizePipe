@@ -1,0 +1,76 @@
+{
+  "target_tag": "lv",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.58,
+  "scores": {
+    "placeholder_markup_integrity": 8,
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.4,
+    "grammar_accuracy": 6.7,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    }
+  ],
+  "issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%s' in String paywall_subscription_pricing"
+    },
+    {
+      "string_id": "paywall_subscription_pricing",
+      "issue_type": "SPECIFIER_CORRUPTED",
+      "description": "Placeholder '%s' was illegally converted to '%.2f'."
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "issue_type": "OMISSION",
+      "description": "Currency symbols '$' were omitted in the target translation."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "MISTRANSLATION",
+      "description": "Used 'neatlasīti' (unselected) instead of 'nelasīti' (unread)."
+    },
+    {
+      "string_id": "status_offline",
+      "issue_type": "NEOLOGISM_CALQUE",
+      "description": "Invented calque 'Ofraidē' instead of standard 'Bezsaistē'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "issue_type": "MISTRANSLATION",
+      "description": "Used fabricated/corrupted word 'iestrēdzts' instead of 'atspējots' (disabled)."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "issue_type": "TYPO",
+      "description": "Typo in 'atjaisināts' instead of 'atjaunināts' or 'atjaunots'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "GRAMMATICAL_ERROR",
+      "description": "Broken morphology in 'pārraksti' (should be 'pārrakstīti') and broken case agreement in 'visi vietējie izmaiņu'."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "issue_type": "GENDER_AGREEMENT",
+      "description": "Pronoun gender mismatch: 'audio straumi [fem.], ja tas [masc.] ir pieejams'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "PUNCTUATION_CONVENTION",
+      "description": "Trailing period erroneously appended to UI action button microcopy."
+    }
+  ],
+  "review_notes": "The model produces legible Latvian with complete character diacritics, but suffers from multiple lexical hallucinations ('Ofraidē', 'iestrēdzts'), semantic errors ('neatlasīti' for unread), and severe case agreement failures in longer strings. Placeholder specifier corruption and dropped currency symbols in formatted numbers further lower technical integrity."
+}

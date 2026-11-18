@@ -1,0 +1,68 @@
+{
+  "target_tag": "cnr-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.8,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 7,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 7
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "script_fidelity",
+      "severity": "critical",
+      "description": "Cyrillic script leakage detected in Latin output: 'непрочитаnih' mixes Cyrillic and Latin glyphs within a single token."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Gender agreement error: 'Digitalna identitet' uses feminine adjective with masculine noun 'identitet' (should be 'Digitalni identitet')."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Gender agreement and dialect violation: 'podrazumevana kvalitet' incorrectly inflects masculine 'kvalitet' as feminine, and uses Ekavian 'podrazumevana' instead of Montenegrin Ijekavian 'podrazumijevani'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Multiple errors: typo 'preisaćete' (prepisaćete), Ekavian form 'zamenite' (zamijenite/zamijenićete), and unjustified plural shift 'vaše lokalne baze podataka'."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "'Posljednja ažuriranja prije %s' is an ungrammatical calque; expected 'Zadnji put ažurirano prije %s' or 'Posljednji put ažurirano prije %s'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "Slavic plural logic is incomplete. Missing 'few' plural category, and 'other{# stavke}' should be genitive plural 'stavki' for counts 5+."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Punctuation artifact: trailing period added to short UI action button microcopy (repeated across multiple action labels and status badges)."
+    },
+    {
+      "string_id": "hint_email",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Omission of example prefix 'e.g.' ('npr.')."
+    }
+  ],
+  "review_notes": "The model preserves technical placeholders and HTML/XLIFF structures well, but suffers from notable linguistic quality issues. A script leak occurred in fmt_plural_unread (Cyrillic root with Latin suffix), multiple gender agreement errors were introduced, and Ekavian dialectal intrusions were generated instead of Montenegrin Ijekavian forms. Systematic trailing periods were also erroneously appended to microcopy buttons and badges."
+}

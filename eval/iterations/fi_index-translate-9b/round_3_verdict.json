@@ -1,0 +1,61 @@
+{
+  "target_tag": "fi",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.27,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 9.8,
+    "lexical_naturalness": 7.8,
+    "grammar_accuracy": 7.5,
+    "script_orthography_compliance": 9.8
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "btn_retry",
+      "issue_type": "grammar_morphology",
+      "severity": "major",
+      "description": "'Napauta yrittää uudelleen' uses an uninflected first infinitive. It should use a final clause or translative form such as 'Napauta yrittääksesi uudelleen' or 'Yritä uudelleen napauttamalla'."
+    },
+    {
+      "string_id": "fmt_search_results",
+      "issue_type": "grammar_morphology",
+      "severity": "major",
+      "description": "Repetitive elative suffix in 'Näytetään %1$d tuloksesta %2$d tuloksesta'. Should be 'Näytetään %1$d/%2$d tulosta...' or 'Näytetään %1$d tulosta kaikkiaan %2$d tuloksesta'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'%d katsontaa' is archaic and unnatural for UI views. Standard Finnish mobile UI terminology is '%d katselukertaa'."
+    },
+    {
+      "string_id": "status_offline",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'Verkko pois käytöstä' implies the network itself is disabled. Mobile status badges typically use 'Ei yhteyttä', 'Offline-tila', or simply 'Offline'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'Lataa ylös' and 'Lataa alas' are literal calques of Upload/Download. Standard Finnish software UI uses 'Lähetä' and 'Lataa'."
+    }
+  ],
+  "review_notes": "Strong performance on case suffix attachment to placeholders and ICU plural syntax. The translation falls short in action verbs and search result quantification, where ungrammatical verb forms and redundant case repetitions appear."
+}

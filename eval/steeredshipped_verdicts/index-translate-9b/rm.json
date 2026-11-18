@@ -1,0 +1,150 @@
+{
+  "target_tag": "rm",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s in target ('per \"%3$s' lacks trailing double-quote)."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Sbanda' is not idiomatic RG for 'Discard'; expected 'Sbitta' or 'Stgatscha la bozza'."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'Cumbain la lingua vegn a serrar' is unidiomatic; 'cumbain' is a concessive conjunction ('cumbain che'), not a subject. Expected 'Il midar da la lingua vegn a serrar l'app'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Sudden switch to formal 'Vus/Vossa' register while rest of set uses 'ti/tes'; inconsistent address register within product."
+    },
+    {
+      "id": "status_active",
+      "dimension": "grammar_morphology",
+      "issue": "'Activà ussa' (past participle) unnatural for state label; expected 'Activ' or 'Activà' alone."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "grammar_morphology",
+      "issue": "'la tegnair qua' should be 'per la tegnair qua' (missing preposition per in purpose clause)."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tut per empruvar danovamain' is awkward filler; expected 'Empruva puspè' or 'Tutga per reempruvar'."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Serra' is RG 5th person imperative; standard RG button form is 'Serrar' (infinitive-as-imperative), also inconsistent with 'Savrar' pattern used elsewhere."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Same 'Serra' verb form used for adjective sense 'Close'; contextually wrong word class."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Savrar' is not idiomatic RG; standard is 'Salvar las midadas'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Sbanda la bozza' is non-standard; expected 'Sbittar la bozza' or 'Nun salvar la bozza'."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'characters' is untranslated English; should be 'caracters'."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'annulla ormai' contains the Italianism 'ormai'; idiomatic RG is 'annullescha da tut temp' or 'scha ti vuls'."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tut per empruvar danovamain' uses French-derived 'tut' and is unidiomatic as button microcopy; compare correct 'Tutga per empruvar danovamain' used in hint_empty_favorite."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'acessar' is not an RG verb; use 'acceder' or restructure ('daventar accessibel a tia posiziun')."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'tia cumina' is a serious lexical error: 'cumina' is vulgar RG slang; an order is 'cumond' ('tia cumond è vegnì tramess')."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing quotation mark after %3$s is missing; source has \"%3$s\" but target ends 'per \"%3$s' without closing quote."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "grammar_morphology",
+      "issue": "Imperative should be 'Cuntinuescha a modifitgar'; 'Cuntinua' is the truncated/colloquial form and inconsistent with RG norms."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'Cumbain la lingua vegn a serrar' misuses 'cumbain' (means 'although'); source means 'Changing the language will close the app' — should be 'Il midar da la lingua vegn a serrar l'app'."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "grammar_morphology",
+      "issue": "'disabla' is non-RG; expected 'deactivà' or 'nun activ'."
+    }
+  ],
+  "summary_notes": "Strong placeholder discipline overall (44/44 deterministic pass), one missing closing quote in fmt_search_results. Main weaknesses: unidiomatic verb choices (btn_discard, nav_close_verb, btn_retry), one broken concessive construction (dialog_lifecycle_warning), register inconsistency (formal Vus in dialog_sync_conflict_long vs. ti elsewhere), and minor morphology slips (status_active, hint_empty_favorite). Script fidelity high; occasional non-RG spellings absent, apostrophe usage consistent. | Placeholders, xliff tags, ICU plural syntax, and %d%% all verify clean except the missing closing quote in fmt_search_results. Main quality drag is lexical: anglicisms/italianisms ('ormai', 'acessar', untranslated 'characters'), the vulgar lexical error 'cumina' for 'order', and one semantic error ('cumbain' for 'changing'). Grammar is largely sound RG with a few imperative/word-formation issues and register inconsistency. | Overall solid RG with clean imperative forms, correct Vus/Ti register choices in dialogs, and intact placeholders, ICU plurals, xliff and inline markup. Main flaws: one broken quote pair in fmt_search_results, the mistranslated 'cumbain' in dialog_lifecycle_warning, and several lexical calques (ormai, disabla, Mostrai, il cor).",
+  "overall_score": 7.15,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 2,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 9
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:54:27.919Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

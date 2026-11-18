@@ -1,0 +1,54 @@
+{
+  "target_tag": "ms-Arab",
+  "eval_model": "index-translate:9b",
+  "tier": "ACCEPTABLE",
+  "overall_score": 6.85,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 8,
+    "script_fidelity": 0,
+    "lexical_naturalness": 7.5,
+    "grammar_accuracy": 8,
+    "script_orthography_compliance": 0
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "type": "WRONG_SCRIPT",
+      "severity": "CRITICAL",
+      "description": "Entire corpus was generated in Latin script (Rumi) instead of Arabic script (Jawi / ms-Arab)."
+    },
+    {
+      "type": "UNTRANSLATED_ICU",
+      "string_id": "fmt_icu_items",
+      "severity": "MEDIUM",
+      "description": "ICU plural string was left entirely in English."
+    },
+    {
+      "type": "SYNTAX_ERROR",
+      "string_id": "fmt_search_results",
+      "severity": "MEDIUM",
+      "description": "Missing closing quotation mark around parameter '%3$s'."
+    },
+    {
+      "type": "REGISTER_INCONSISTENCY",
+      "string_id": "dialog_delete_account",
+      "severity": "LOW",
+      "description": "Colloquial particle 'Nak' used in critical destructive confirmation dialog."
+    }
+  ],
+  "review_notes": "Complete script fidelity failure: the model generated standard Rumi Malay rather than Jawi (ms-Arab). While the Latin Malay translation is mostly natural, the failure to use Arabic script renders the output unusable for this locale."
+}

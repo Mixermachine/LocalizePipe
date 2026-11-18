@@ -2,7 +2,7 @@
 /**
  * generate_routing_kotlin.js — Step B: turn the Step A export into compiled Kotlin.
  *
- * Reads  : .pi/eval_dataset/routing_dataset.json   (the review artifact; never hand-edited)
+ * Reads  : eval/dataset/routing_dataset.json   (the review artifact; never hand-edited)
  * Writes : src/generated/kotlin/de/aarondietz/localizepipe/generated/*.kt
  *
  * Determinism: no timestamps, no wall clock, stable ordering, LF endings. Two runs must
@@ -23,8 +23,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const EXPORT = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
-const STEERING = path.join(ROOT, '.pi', 'eval_dataset', 'custom_steering_instructions.json');
+const EXPORT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
 const OUT_DIR = path.join(ROOT, 'src', 'generated', 'kotlin', 'de', 'aarondietz', 'localizepipe', 'generated');
 const PKG = 'de.aarondietz.localizepipe.generated';
 
@@ -65,7 +65,7 @@ const header = (name, extra) => `// GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: .pi/scripts/generate_routing_kotlin.js
 // datasetVersion: ${data.datasetVersion}
 // export contentHash: ${data.contentHash}
-// Source of truth: .pi/eval_dataset/routing_dataset.json (regenerate, never patch).
+// Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 ${extra ? '// ' + extra + '\n' : ''}package ${PKG}
 `;
 

@@ -1,0 +1,73 @@
+{
+  "target_tag": "et",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.9,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.5,
+    "lexical_naturalness": 7.2,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 9.5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "SYNTAX_CORRUPTION",
+      "severity": "CRITICAL",
+      "description": "Corrupted ICU message syntax by inserting redundant 'üks' and leaking '%d' format specifier into the other case ('{# üks element}' and '{# %d elementi}')."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "GRAMMATICAL_INCOMPLETION",
+      "severity": "MAJOR",
+      "description": "Missing genitive/postposition complement in 'Võtke ühendust tugimeeskonna' (needs 'tugimeeskonnaga')."
+    },
+    {
+      "string_id": "dialog_lifecycle_warning",
+      "issue_type": "GRAMMAR_CASE_ERROR",
+      "severity": "MAJOR",
+      "description": "Incorrect nominative case in genitive construct: 'Keel muutmise tõttu' instead of 'Keele muutmise tõttu'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "issue_type": "GRAMMAR_CASE_ERROR",
+      "severity": "MINOR",
+      "description": "Incorrect genitive complement in 'sisaldama vähemalt ühe numbri' instead of partitive 'vähemalt ühte numbrit'."
+    },
+    {
+      "string_id": "fmt_percent_progress",
+      "issue_type": "PUNCTUATION_ANOMALY",
+      "severity": "MINOR",
+      "description": "Appended full stop to an active progress state indicator."
+    },
+    {
+      "string_id": "toggle_notif",
+      "issue_type": "STYLE_INCONSISTENCY",
+      "severity": "MINOR",
+      "description": "Appended unnecessary trailing periods to brief button/toggle microcopy and status badges."
+    },
+    {
+      "string_id": "hint_email",
+      "issue_type": "UNTRANSLATED_LOCALIZATION",
+      "severity": "MINOR",
+      "description": "Latin abbreviation 'e.g.' left untranslated instead of using Estonian 'nt'."
+    }
+  ],
+  "review_notes": "Grammar and placeholder integrity suffer from several clear defects. The ICU plural pattern in fmt_icu_items is critically corrupted with invalid tokens, and case endings fail in markup_inline_link and dialog_lifecycle_warning. Punctuation rules are frequently violated with trailing periods on short UI labels."
+}

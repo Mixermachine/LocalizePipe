@@ -1,0 +1,29 @@
+{
+  "target_tag": "jv",
+  "gemma_code": "jv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:14:13.145Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several critical lexical hallucinations and Indonesian borrowings. Most notably, 'Password' is mistranslated as 'Sandhiwara' (theatrical drama/play), 'Welcome back' is translated as 'Sugeng tuku maneh' (Happy buying/shopping again), and spatial 'Close' is incorrectly disambiguated as 'Raket' (intimate closeness). Key strings also show Indonesian lexical leakage, such as 'Tersedia' for in-stock and 'Masukan' for enter.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "err_password_rule"
+  ],
+  "summary_notes": "Javanese verbal morphology and complex sentence syntax are largely intact, but the set is marred by severe false-friend errors like 'Sandhiwara' for password and 'Sugeng tuku maneh' for welcome back. Spatial proximity is incorrectly translated as interpersonal intimacy ('Raket' instead of 'Cedhak'), alongside untranslated Indonesian terms."
+}

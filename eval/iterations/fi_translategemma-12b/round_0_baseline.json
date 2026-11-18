@@ -1,0 +1,30 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T21:13:47.811Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Finnish translation quality is degraded by grammatical breakdowns (verb phrase collision 'ovat eroavat', uninflected positional tokens, and incorrect nominative plural '# kohteet' in ICU format), truncated HTML tags, and critical lexical inaccuracies in dialog actions ('Upload' rendered as 'Lataa' and 'Download' as 'Synkronoi').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "btn_retry",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Core UI terms and short status badges are handled cleanly with correct contextual disambiguation for 'Sulje' and 'Lähellä'. Complex strings fail due to ungrammatical verb constructions, inverted upload/download action terminology, and missing partitive cases on dynamic variables."
+}

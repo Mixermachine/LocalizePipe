@@ -1,0 +1,55 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T15:01:29.667Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 7,
+    "script_fidelity": 8.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.84,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe placeholder corruption in fmt_filesize_float ('%1.f') and paywall_subscription_pricing ('%.2f' replacing '%s'), along with a truncated HTML tag in markup_inline_link ('</a'). The translation also suffers from Dutch lexical leakage ('Ben jy seker?') and critical semantic errors such as translating 'Delete account' as 'Verwysing van rekening' (account referral) and 'subscriptions' as 'intekenare' (subscribers).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations exhibit fatal placeholder corruptions and unclosed HTML markup. Critical UI terminology fails in destructive dialogues, translating account deletion as referral and subscriptions as subscriber persons. Occasional Dutch morphological intrusion ('ben' for 'is') further degrades quality."
+}

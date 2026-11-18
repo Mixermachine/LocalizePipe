@@ -1,0 +1,150 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after \"%3$s; source's trailing quote is dropped, breaking string pairing."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'តម្លៃ' means 'price'; source is 'item(s)'. Should be 'ធាតុ' or 'របស់'; semantic mistranslation."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "grammar_morphology",
+      "issue": "one{មួយតម្លៃ} drops the '#' placeholder pattern; 'one{# ធាតុ}' expected."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'សន្តរឹត' is an obscure coinage for 'Save'; standard UI Khmer uses 'រក្សាទុក' or 'រក្សាទុកការផ្លាស់ប្តូរ'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'កំពុងអនុវត្តឥឡូវនេះ' (executing now) is unnatural for a presence status; 'លេខក្នុងប្រព័ន្ធឥឡូវនេះ' or 'សកម្មឥឡូវនេះ' expected."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "script_fidelity",
+      "issue": "'ស្តុក' is a mixed-script loan (English 'stock'); acceptable in commerce UI but 'មានទំនិញ' is more standard Khmer."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "grammar_morphology",
+      "issue": "'បិទ' is correct but ambiguous without object for 'Close' screen action; 'បិទ' alone acceptable, minor."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target text appears truncated mid-word ('ប្រសិនបើជ្រ…'); the final sentence about download replacing local changes is cut off, losing content after the %2$d segment."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ការសាមគ្គី' means 'solidarity', not 'subscriptions'; should be 'ការជាវជាប្រចាំ' or 'ការប្រើប្រាស់ជាវកម្ម'."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'កាលពី %s មុន' doubles past markers; 'មុន %s' or 'បានធ្វើបច្ចុប្បន្នភាព %s មុន' reads cleaner."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'មួយតម្លៃ' means 'one value/price', not 'one item'; dropped the '#' placeholder in the 'one' clause"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'សន្តរឹត' is an unusual/archaic lexical choice for Save; standard UI form is 'រក្សាទុក' or 'រក្សាទុកការផ្លាស់ប្តូរ'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ការសាមគ្គី' (cooperation/solidarity) mistranslates 'subscriptions'; correct term is 'ការជាវជ្រើសរើស' or 'ការប្រើប្រាស់តាមការជាវ'"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'កំពុងអនុវត្តឥឡូវនេះ' is unnatural for 'Active now'; better 'កំពុងដំណើរការ' or 'សកម្មឥឡូវនេះ'"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "closing double quote after %3$s is missing: 'សម្រាប់ \"%3$s' lacks the trailing \" present in source"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "target text is truncated mid-sentence at 'ប្រសិនបើជ្រ', cutting off the 'Download' clause and rendering the string incomplete"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'មុខងារលាយបទភ្លេង' for 'mix' is acceptable but the phrasing is wordy for parenthetical microcopy"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s (source has \"...\"; target ends with open quote)."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target truncated mid-word ('ប្រសិនបើជ្រ') after the 'Download' sentence; missing closing quote and incomplete text."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'តម្លៃ' means 'price', not 'item'; also drops '#' in the one form and uses non-standard plural phrasing for UI count."
+    }
+  ],
+  "summary_notes": "Placeholders and HTML/XLIFF tags are preserved overall, but fmt_search_results drops a closing quote and dialog_sync_conflict_long is truncated. Two semantic errors stand out: 'តម្លៃ' (price) for items and 'ការសាមគ្គី' (solidarity) for subscriptions. Several word choices (btn_save, status_active, fmt_relative_time) read as unnatural or over-literal, though Khmer script itself is well-formed with only minor loanword usage. | Khmer script is consistently correct with proper Unicode and no spelling-level script errors. Main issues: one semantic mistranslation ('subscriptions' → 'ការសាមគ្គី'), one wrong word in the ICU plural branch ('មួយតម្លៃ'), an archaic verb for Save, a truncated long dialog string, a missing closing quote in fmt_search_results, and mildly unnatural phrasing in a few status strings. Placeholder tokens themselves are preserved. | Placeholders largely intact per deterministic check, but two genuine defects found: fmt_search_results loses the closing quote and dialog_sync_conflict_long is truncated mid-sentence. Lexical issues include wrong word choices (តម្លៃ=price for 'item', ការសាមគ្គី=solidarity for 'subscriptions') and stilted register in btn_save/status_active. Khmer script usage is otherwise clean and consistent; grammar/morphology solid aside from awkward periphrastic constructions.",
+  "overall_score": 7.05,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:06:39.183Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

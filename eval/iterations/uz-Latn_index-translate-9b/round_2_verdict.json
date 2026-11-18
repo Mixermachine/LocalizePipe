@@ -1,0 +1,68 @@
+{
+  "target_tag": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "tier": "ACCEPTABLE",
+  "overall_score": 7.4,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 5,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "status_offline",
+      "category": "script_fidelity",
+      "severity": "CRITICAL",
+      "description": "Script contamination: translated into Cyrillic ('Тордан узилиш') instead of Latin Uzbek ('Oflayn' or 'Tarmoqdan uzilgan')."
+    },
+    {
+      "string_id": "nav_close_verb",
+      "category": "script_fidelity",
+      "severity": "CRITICAL",
+      "description": "Script contamination and improper register: Cyrillic abrupt imperative 'Ёп' used instead of standard Latin UI infinitive/polite imperative 'Yopish' or 'Yoping'."
+    },
+    {
+      "string_id": "lbl_optional",
+      "category": "lexical_ui_naturalness",
+      "severity": "CRITICAL",
+      "description": "Severe semantic error: 'Optional' translated as 'Iltimos' ('Please') instead of 'Ixtiyoriy'."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "HIGH",
+      "description": "Semantic mistranslation: 'draft' translated as 'tasvir' ('image/picture') instead of 'qoralama'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "category": "lexical_ui_naturalness",
+      "severity": "HIGH",
+      "description": "Hallucinated lexical error: 'Retsizga' is a non-existent word in Uzbek; should be 'Navbatga qo‘shish' for 'Add to queue'."
+    },
+    {
+      "string_id": "fmt_named_tokens",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Morphological error: used 'buyuringiz' (imperative verb stem derivation) instead of the noun 'buyurtmangiz' (order)."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Grammatical error: Uzbek nouns quantified by numerals do not take the plural suffix '-lar'; '{other{# elementlar}}' should be '{other{# element}}'."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "category": "grammar_morphology",
+      "severity": "LOW",
+      "description": "Incorrect case governing: 'rozi bo‘lmoq' governs the dative case ('...shartlariga rozi bo‘lasiz'), not the instrumental ('...bilan rozi bo‘lasiz')."
+    }
+  ],
+  "review_notes": "The model preserves format placeholders and markup perfectly, but fails significantly on script fidelity by outputting Cyrillic text in multiple UI strings. Crucial lexical errors also undermine interface usability, notably translating 'Optional' as 'Please' and inventing the non-word 'Retsizga'."
+}

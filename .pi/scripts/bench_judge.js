@@ -12,7 +12,7 @@ const { spawn } = require('child_process');
 const os = require('os');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATASET = path.join(ROOT, '.pi', 'eval_dataset', 'routing_dataset.json');
+const DATASET = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find(x => x.startsWith(`--${k}=`)); return a ? a.split('=')[1] : d; };
@@ -23,7 +23,7 @@ const TAG = arg('tag', 'fr');
 const FAMILY = arg('family', 'translategemma-12b');
 const TIMEOUT = parseInt(arg('timeout', '300'), 10) * 1000;
 
-const transFile = path.join(ROOT, '.pi', 'eval_steeredshipped_translations', FAMILY, `${TAG}.json`);
+const transFile = path.join(ROOT, 'eval', 'steeredshipped_translations', FAMILY, `${TAG}.json`);
 const translations = JSON.parse(fs.readFileSync(transFile, 'utf8'));
 const ds = JSON.parse(fs.readFileSync(DATASET, 'utf8'));
 const lang = ds.languages[TAG];
@@ -51,7 +51,7 @@ ${payload}
 Reply with ONLY this JSON, no prose:
 {"target_tag":"${TAG}","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"overall_score":n,"tier":"EXCELLENT|GOOD|ACCEPTABLE|NOT_RECOMMENDED","knockout_triggered":false,"summary_notes":"one sentence"}`;
 
-fs.writeFileSync(path.join(ROOT, '.pi', 'eval_reports', '.bench_prompt.txt'), prompt);
+fs.writeFileSync(path.join(ROOT, 'eval', 'reports', '.bench_prompt.txt'), prompt);
 
 const PI_LAUNCHER = path.join(os.homedir(), '.pi', 'agent', 'bin', 'pi-launcher.js');
 const argv = [PI_LAUNCHER, '-p', '--no-tools', '--model', MODEL];

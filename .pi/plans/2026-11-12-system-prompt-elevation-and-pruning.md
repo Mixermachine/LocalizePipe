@@ -23,14 +23,14 @@ Following the empirical discovery in Canary Cycle 1 that raw completion prompts 
 ## Current State & Baseline Data Availability
 We possess complete, hash-verified baseline and steered datasets:
 1. **Current Steered Reference Dataset**:
-   - `index-translate:9b`: 104 evaluated targets in `.pi/eval_steered_verdicts/index-translate-9b/`
-   - `translategemma:12b`: 84 evaluated targets in `.pi/eval_steered_verdicts/translategemma-12b/`
+   - `index-translate:9b`: 104 evaluated targets in `eval/steered_verdicts/index-translate-9b/`
+   - `translategemma:12b`: 84 evaluated targets in `eval/steered_verdicts/translategemma-12b/`
 2. **Global Unsteered Baseline Reference**:
-   - 231 evaluated targets across all 4 models in `.pi/eval_verdicts/`
+   - 231 evaluated targets across all 4 models in `eval/verdicts/`
 3. **Interactive Fleet Baseline**:
-   - `.pi/eval_reports/dashboard_data.json` and `.pi/eval_reports/refined_four_model_matrix.md`
+   - `eval/reports/dashboard_data.json` and `eval/reports/refined_four_model_matrix.md`
 
-All test runs utilize the standardized 44-string mobile UI corpus (`.pi/eval_dataset/mobile_ui_strings_44.json`), which rigorously tests format specifiers (`%s`, `%1$s`, `%.2f`), HTML markup (`<a>`, `<b>`), currency fusion (`$%s`), plurals (`#`), and disambiguation context.
+All test runs utilize the standardized 44-string mobile UI corpus (`eval/dataset/mobile_ui_strings_44.json`), which rigorously tests format specifiers (`%s`, `%1$s`, `%.2f`), HTML markup (`<a>`, `<b>`), currency fusion (`$%s`), plurals (`#`), and disambiguation context.
 
 ---
 
@@ -132,17 +132,17 @@ The elevated system prompt and pruned steering instructions must satisfy the fol
   - **4 Script / Disambiguation Targets**: Traditional Chinese (`zh-TW`), Jawi Malay (`ms-Arab`), Shahmukhi Punjabi (`pa-Arab`), Assamese (`as`).
   - **4 Morphology & Agglutination Targets**: Czech (`cs`), Hungarian (`hu`), Finnish (`fi`), Basque (`eu`).
   - **4 High-Value Promoted Targets**: Dutch (`nl`), Māori (`mi`), Albanian (`sq`), Somali (`so`).
-- Seed pruned pure-linguistic instructions ($\le 15$ words) for the 12 steered canary targets into `.pi/eval_dataset/custom_steering_instructions_pruned.json`.
+- Seed pruned pure-linguistic instructions ($\le 15$ words) for the 12 steered canary targets into `eval/dataset/custom_steering_instructions_pruned.json`.
 
 ### Phase 2: Canary GPU Generation (16 Targets $\times$ 2 Models)
 - Run translations across `index-translate:9b` and `translategemma:12b` (32 runs, 1,408 strings) using the elevated system prompt and pruned instructions.
 - Execute in titled desktop console window (`--window`) with live rolling status.
-- Isolate outputs in `.pi/eval_elevated_translations/<model_slug>/<tag>.json`.
+- Isolate outputs in `eval/elevated_translations/<model_slug>/<tag>.json`.
 
 ### Phase 3: Canary Audits & Pairwise Statistical Comparison
 - Run deterministic pre-checks (multiset placeholders, HTML tag closure, currency preservation).
-- Dispatch Gemini 3.8 Flash review fanout (concurrency 3) across all 32 verdict files in `.pi/eval_elevated_verdicts/`.
-- Compile automated A/B pairwise comparative report (`.pi/eval_reports/elevated_prompt_canary_comparison.md`) measuring:
+- Dispatch Gemini 3.8 Flash review fanout (concurrency 3) across all 32 verdict files in `eval/elevated_verdicts/`.
+- Compile automated A/B pairwise comparative report (`eval/reports/elevated_prompt_canary_comparison.md`) measuring:
   - Pairwise $\Delta \text{Score}$ and $\Delta \text{Tier}$ vs. current state.
   - Word count reduction and token savings per call.
   - Pre-check invariant pass rate.
