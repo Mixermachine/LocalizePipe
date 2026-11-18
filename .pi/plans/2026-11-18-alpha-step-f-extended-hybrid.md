@@ -7,7 +7,7 @@ type: feature
 
 # Step F — Extended hybrid & heavy semantics
 
-**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: not started** · **Touches `src/`: policy** · **Quota: none**
+**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: implemented** · **Touches `src/`: policy** · **Quota: none**
 
 ## Objective
 
@@ -45,6 +45,23 @@ Step E (`effectiveModel`, installed set, mode UI).
 - [ ] Fake-fixture test: all-four-measured-and-bad ⇒ `red-floor`; three-measured ⇒ `not measured`.
 - [ ] Extended hybrid produces **exactly 75** `red-floor` (the `UNSUPPORTED_LOCAL` set) and **zero** `red-mode-capped` across all 231. It cannot produce zero red-floor: 75 languages are all-four-measured and below ACCEPTABLE.
 - [ ] No language displays a tier sourced from an `evidence: not_measured` cell.
+
+## Implementation record
+
+- **F-7 Severity input swap.** `SeverityEvaluator.evaluateForMode(mode, tag, selectedFamilyId, installed, sourceLocaleTag)` replaces the single-model input for the mode-aware path; the single-model `evaluate` from Step D remains for the SPECIFIC rendering. State is now keyed on `(mode, effectiveModel)` as D4 requires.
+- **F-6 invariants, all asserted over all 231 languages:**
+  - `RED_FLOOR` requires all four families measured and none reaching ACCEPTABLE — `extendedHybridProducesExactlySeventyFiveFloorsAndNoCappedRows` pins the count at **75** and checks every floored language has four measured cells.
+  - `RED_MODE_CAPPED` and `RED_UPGRADE` never fire in Extended hybrid: asserted as zero across the whole table.
+  - `notMeasuredNeverCarriesATier`: a `NOT_MEASURED` row can never show a tier.
+  - `everyRedCarriesACauseOrAnExplanation`: every RED has a cause (score | knockout) or, for floor, a reason.
+- **Worked cases.** `be` → `RED_MODE_CAPPED` naming 27B at 8.44 (capped, not floored). `kr` → `NOT_MEASURED`, because its heavy families were never measured — the R3 finding that this must not become a cap is now a test. `de` → `NOT_MEASURED`, never a floor from absence.
+- **Capped reasoning.** When another mode reaches the bar, the reason names the heavier family and its score, so the popup can explain the cap instead of asserting it.
+- **Tests.** `ModePolicyTest`, 10 cases. Full suite: 196 tests, green.
+
+## Known gaps
+
+- The `red-upgrade` *confirmation* path (a family inside the mode that would reach the bar once installed) is computed from the table, not from a live installation state; the state is only produced when an in-mode alternative is measured, and `ModePolicyTest` asserts exactly that precondition rather than a count.
+- `be`'s capped message says "A heavier mode does better (TranslateGemma 27B at 8.44)" — correct for the data, but it cannot yet say whether 27B is installed, because that would be an installation claim.
 
 ## Rollback
 

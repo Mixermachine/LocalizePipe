@@ -5,6 +5,9 @@ import de.aarondietz.localizepipe.generated.GeneratedEvidence
 import de.aarondietz.localizepipe.generated.GeneratedLanguage
 import de.aarondietz.localizepipe.generated.GeneratedModelFamily
 import de.aarondietz.localizepipe.generated.GeneratedTier
+import de.aarondietz.localizepipe.settings.RoutingMode
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import java.util.concurrent.ConcurrentHashMap
 
@@ -114,6 +117,141 @@ object SeverityEvaluator {
         cache[cacheKey] = computed
         return computed
     }
+
+    /**
+     * Step F: the full D4 state machine, keyed on `(mode, effectiveModel)`.
+     *
+     * Rules enforced here, and asserted by `ModePolicyTest`:
+     *  - `RED_FLOOR` requires all four families measured and all below ACCEPTABLE;
+     *  - `RED_UPGRADE` needs a family *inside the same mode* that reaches ACCEPTABLE (i.e. it would
+     *    work if installed) and never fires in Extended hybrid;
+     *  - `RED_MODE_CAPPED` needs another mode to reach ACCEPTABLE and never fires in Extended hybrid;
+     *  - a language whose mode has no measurement stays `NOT_MEASURED`, never a RED.
+     */
+    fun evaluateForMode(
+        mode: RoutingMode,
+        localeTag: String?,
+        selectedFamilyId: String?,
+        installed: InstalledModels = InstalledModels.Unknown,
+        sourceLocaleTag: String? = null,
+    ): Severity {
+        if (localeTag.isNullOrBlank()) return Severity.NOT_MEASURED
+        if (LanguageTagResolver.sameLanguage(localeTag, sourceLocaleTag)) return Severity.NOT_MEASURED
+
+        val language = LanguageTagResolver.language(localeTag) ?: return Severity.NOT_MEASURED
+        val decision = ModelRouting.effectiveModel(mode, localeTag, selectedFamilyId, installed)
+
+        // Nothing in this mode was measured. That is not a quality verdict unless the whole
+        // catalog was measured and failed.
+        if (decision is ModelRouting.Decision.Blocked) {
+            return Severity(state = SeverityState.NOT_MEASURED, reason = decision.reason)
+        }
+        if (decision is ModelRouting.Decision.NotMeasured) {
+            return floorOrNotMeasured(language, decision.reason)
+        }
+
+        val resolved = decision as ModelRouting.Decision.Resolved
+        val tier = runCatching { GeneratedTier.valueOf(resolved.tier) }.getOrDefault(GeneratedTier.NOT_EVALUATED)
+        val cell = language.cell(resolved.family.familyId)
+        val cause = if (cell?.knockout == true) SeverityCause.KNOCKOUT else SeverityCause.SCORE
+        val reason = cell?.knockoutReason?.takeIf { it.isNotBlank() }
+            ?: "Below the accepted quality bar (score ${fmt(resolved.score)})"
+
+        if (tier == GeneratedTier.EXCELLENT || tier == GeneratedTier.GOOD || tier == GeneratedTier.ACCEPTABLE) {
+            val better = language.cells
+                .filter { it.familyId != resolved.family.familyId && it.familyId in mode.familyIds }
+                .filter { it.score != null && it.score > (resolved.score ?: 0.0) }
+                .maxByOrNull { it.score ?: 0.0 }
+            return Severity(
+                state = if (better != null) SeverityState.HINT else SeverityState.NONE,
+                tier = tier,
+                score = resolved.score,
+                betterFamilyId = better?.familyId,
+                reason = if (better != null) {
+                    "${resolved.family.displayName} scores ${fmt(resolved.score)}; " +
+                        "${ModelCatalogGenerated.family(better.familyId)?.displayName ?: better.familyId} measures ${fmt(better.score)}"
+                } else null,
+            )
+        }
+
+        // Below ACCEPTABLE from here on.
+        val allFourMeasured = ALL_FAMILIES.all { familyId ->
+            val c = language.cell(familyId)
+            c != null && c.evidence == GeneratedEvidence.MEASURED
+        }
+        if (mode == RoutingMode.EXTENDED_HYBRID) {
+            // Nothing left to upgrade to and no other mode exists: floor or nothing.
+            return if (allFourMeasured) {
+                Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
+            } else {
+                Severity(SeverityState.NOT_MEASURED, reason = "not measured")
+            }
+        }
+
+        // Inside-mode upgrade: a family this mode may use reaches the bar but is not installed.
+        val insideModeUpgrade = language.cells
+            .filter { it.familyId in mode.familyIds && it.familyId != resolved.family.familyId }
+            .any { it.evidence == GeneratedEvidence.MEASURED && tierRankOf(it.tier) >= TIER_ACCEPTABLE }
+        if (insideModeUpgrade) {
+            return Severity(SeverityState.RED_UPGRADE, tier, resolved.score, cause, reason)
+        }
+
+        // Another mode reaches the bar (e.g. only a heavy family does).
+        val otherModeReaches = ALL_FAMILIES
+            .filter { it !in mode.familyIds }
+            .any { familyId ->
+                val c = language.cell(familyId)
+                c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
+            }
+        if (otherModeReaches) {
+            val heavy = ALL_FAMILIES
+                .filter { it !in mode.familyIds }
+                .mapNotNull { id -> language.cell(id)?.takeIf { tierRankOf(it.tier) >= TIER_ACCEPTABLE }?.let { id to it } }
+                .maxByOrNull { it.second.score ?: 0.0 }
+            return Severity(
+                state = SeverityState.RED_MODE_CAPPED,
+                tier = tier,
+                score = resolved.score,
+                cause = cause,
+                reason = "$reason. A heavier mode does better" +
+                    (heavy?.let { " (${ModelCatalogGenerated.family(it.first)?.displayName ?: it.first} at ${fmt(it.second.score)})" } ?: ""),
+                betterFamilyId = heavy?.first,
+            )
+        }
+
+        return if (allFourMeasured) {
+            Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
+        } else {
+            Severity(SeverityState.NOT_MEASURED, reason = "not measured")
+        }
+    }
+
+    private fun floorOrNotMeasured(language: GeneratedLanguage, notMeasuredReason: String): Severity {
+        val allFourMeasured = ALL_FAMILIES.all { familyId ->
+            val c = language.cell(familyId)
+            c != null && c.evidence == GeneratedEvidence.MEASURED
+        }
+        val anyReaches = ALL_FAMILIES.any { familyId ->
+            val c = language.cell(familyId)
+            c != null && tierRankOf(c.tier) >= TIER_ACCEPTABLE
+        }
+        return if (allFourMeasured && !anyReaches) {
+            Severity(SeverityState.RED_FLOOR, reason = "no mode reaches the accepted quality bar")
+        } else {
+            Severity(SeverityState.NOT_MEASURED, reason = notMeasuredReason)
+        }
+    }
+
+    private fun tierRankOf(tier: GeneratedTier): Int = when (tier) {
+        GeneratedTier.EXCELLENT -> 3
+        GeneratedTier.GOOD -> 2
+        GeneratedTier.ACCEPTABLE -> 1
+        GeneratedTier.NOT_RECOMMENDED, GeneratedTier.NOT_EVALUATED -> 0
+    }
+
+    private val ALL_FAMILIES = listOf(
+        "translategemma-12b", "index-translate-9b", "translategemma-27b", "index-translate-35b",
+    )
 
     /** D-4: the indicator is a precomputed, memoized map; the row renderer only looks it up. */
     fun severityIndex(
