@@ -1,6 +1,7 @@
 package de.aarondietz.localizepipe.settings
 
 import com.intellij.openapi.components.*
+import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 
 enum class TranslationProviderType {
     OLLAMA,
@@ -36,6 +37,12 @@ class TranslationSettingsService :
 
     class TranslationState : BaseState() {
         var providerType by enum(TranslationProviderType.OLLAMA)
+
+        /**
+         * Stored raw so an absent value can be distinguished from an explicit choice: that is what
+         * makes the one-time migration in [routingMode] possible without a schema flag.
+         */
+        var routingModeName by string()
         var sourceLocaleTag by string("en")
 
         // Ollama defaults
@@ -175,6 +182,34 @@ class TranslationSettingsService :
         set(value) {
             state.removeAddedTrailingPeriod = value
         }
+
+    /**
+     * E-1: the routing mode, with one-time migration for settings files written before modes
+     * existed. A user who had explicitly picked a model is migrated to SPECIFIC with that model
+     * unchanged (D8: manual selections are never silently changed); anyone on auto-derivation
+     * lands on SMALL_HYBRID, the recommended default.
+     */
+    var routingMode: RoutingMode
+        get() {
+            val stored = state.routingModeName?.trim()?.takeIf { it.isNotEmpty() }
+            if (stored != null) {
+                return RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
+                    ?: RoutingMode.SMALL_HYBRID
+            }
+            return if (state.ollamaModelManuallySelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID
+        }
+        set(value) {
+            state.routingModeName = value.name
+        }
+
+    /** The family id behind the persisted specific model, for SPECIFIC routing. */
+    fun selectedFamilyId(): String? {
+        val reference = activeModel() ?: return null
+        return ModelCatalogGenerated.byProviderReference(reference)?.familyId
+            ?: ModelCatalogGenerated.families.firstOrNull {
+                it.hfRepoId.equals(reference, ignoreCase = true)
+            }?.familyId
+    }
 
     fun activeModel(): String? {
         return when (providerType) {

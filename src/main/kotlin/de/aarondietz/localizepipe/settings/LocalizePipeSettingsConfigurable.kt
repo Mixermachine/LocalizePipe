@@ -19,6 +19,8 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.model.localeDisplayName
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import java.awt.*
 import java.util.*
@@ -44,6 +46,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var removeSourceChangeMarkersButton: JButton
 
     private lateinit var providerCombo: ComboBox<TranslationProviderType>
+    private lateinit var routingModeCombo: ComboBox<RoutingMode>
     private lateinit var sourceLocaleCombo: ComboBox<String>
     private lateinit var ollamaBaseUrlField: JBTextField
     private lateinit var ollamaModelCombo: ComboBox<String>
@@ -92,6 +95,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         removeSourceChangeMarkersButton = JButton("Remove source change hashes")
 
         providerCombo = ComboBox(TranslationProviderType.entries.toTypedArray())
+        routingModeCombo = ComboBox(RoutingMode.entries.toTypedArray())
         sourceLocaleCombo = ComboBox<String>().apply {
             maximumRowCount = 18
         }
@@ -214,6 +218,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             add(
                 FormBuilder.createFormBuilder()
                     .addLabeledComponent("Provider", providerCombo)
+                    .addLabeledComponent("Model routing", routingModeCombo)
                     .panel,
             )
             add(ollamaProviderPanel)
@@ -286,6 +291,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 trackSourceChangesCheckBox.isSelected != projectSettings.trackSourceChanges ||
                 selectedSourceLocaleTag() != projectSettings.sourceLocaleTag() ||
                 providerCombo.selectedItem != appSettings.providerType ||
+                routingModeCombo.selectedItem != appSettings.routingMode ||
                 ollamaBaseUrlField.text.trim() != appSettings.ollamaBaseUrl() ||
                 selectedModel(ollamaModelCombo).ifBlank { null } != appSettings.ollamaModel() ||
                 ollamaRuntimeModeCombo.selectedItem != appSettings.ollamaRuntimeMode() ||
@@ -309,6 +315,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         projectSettings.sourceLocaleTag = selectedSourceLocaleTag()
 
         appSettings.providerType = providerCombo.selectedItem as TranslationProviderType
+        appSettings.routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
         // D10: write exactly what the user chose. Substituting the machine recommendation here
         // made "no model selected" unreachable from the UI and flipped auto-derived users to
@@ -336,6 +343,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         selectSourceLocale(projectSettings.sourceLocaleTag())
 
         providerCombo.selectedItem = appSettings.providerType
+        routingModeCombo.selectedItem = appSettings.routingMode
         ollamaBaseUrlField.text = appSettings.ollamaBaseUrl()
         // A null model is a real state; the combo shows nothing rather than inventing a default.
         ollamaModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
@@ -551,6 +559,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private fun settingsSnapshotFromUi(): SettingsSnapshot {
         return SettingsSnapshot(
             providerType = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA,
+            routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
             ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null },
@@ -598,6 +607,21 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             originKind = ResourceKind.ANDROID_RES,
             status = RowStatus.MISSING,
         )
+        // E-7: the test button is an entry point too, so it refuses an infeasible mode instead of
+        // sending a request that the batch path would block.
+        val feasibility = ModelRouting.feasibility(
+            mode = snapshot.routingMode,
+            installed = InstalledModels.Unknown,
+            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+        )
+        if (!feasibility.feasible) {
+            return TestTranslationResult(
+                statusText = "${snapshot.routingMode.label} cannot run here: ${feasibility.detail}",
+                outputText = "",
+                isError = true,
+            )
+        }
         val translatedRow = LocalAiTranslationService(tempSettings) { snapshot.sourceLocaleTag }
             .translateRows(
                 rows = listOf(probeRow),
@@ -897,6 +921,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private data class SettingsSnapshot(
         val providerType: TranslationProviderType,
+        val routingMode: RoutingMode,
         val sourceLocaleTag: String,
         val ollamaBaseUrl: String,
         /** Null means "no model selected" (D10): a snapshot must be able to say that. */

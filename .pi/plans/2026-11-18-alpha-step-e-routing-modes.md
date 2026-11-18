@@ -7,7 +7,7 @@ type: feature
 
 # Step E — Routing modes
 
-**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: not started** · **Touches `src/`: service** · **Quota: none**
+**Parent**: [alpha index](2026-11-18-alpha-routing-and-supplied-steering.md) · **Status: implemented** · **Touches `src/`: service** · **Quota: none**
 
 ## Objective
 
@@ -50,6 +50,22 @@ Steps B (tables), C (representable "no model"), D (severity surface that will co
 - [ ] Batch residency: instrumented run shows at most **one** family resident at a time (grouping policy), even across languages whose effective models differ.
 - [ ] Migration puts a manual-4B user in `SPECIFIC` with 4B retained and labelled `not measured`.
 - [ ] `TranslationSettingsServiceTest` extended for mode persistence, migration, and the manual-model ⇒ SPECIFIC rule.
+
+## Implementation record
+
+- **E-1 Mode setting + migration.** `RoutingMode` (SPECIFIC / SMALL_HYBRID / EXTENDED_HYBRID) is stored as a raw string so "absent" is distinguishable from "explicitly chosen", which is what makes the migration possible **without a schema flag**. Absent + `ollamaModelManuallySelected` ⇒ SPECIFIC with the model unchanged; absent + auto ⇒ SMALL_HYBRID. A manual 4B user therefore lands in SPECIFIC, whose family set is the whole catalog, so the mode never excludes the model they chose.
+- **E-2 Installed set.** `InstalledModels` has an explicit `Unknown` state; `OllamaModelAvailabilityChecker.installedModelNames()` returns the whole `/api/tags` set or `null` for unreachable/unparseable, and `null` maps to `Unknown` — never to an empty set, which would have made every mode infeasible. The tool window caches one lookup per operation so a 50-row batch asks Ollama once.
+- **E-3 Resolution.** `ModelRouting.effectiveModel` resolves per language. SMALL_HYBRID can only choose from `{12B, 9B}` and returns `NotMeasured` when neither was measured — it never escalates (asserted across all 231 languages). EXTENDED_HYBRID may use heavy families. SPECIFIC honours the user's family even when the data dislikes it, and reports that family's tier rather than substituting. Installed families are preferred when known; `Unknown` does not reorder the table.
+- **E-4 Threading.** The resolved model travels per row through `translateRows → translateAndValidateRow → translateWithRetry → requestOllama`, where a `modelOverride` wins over the global setting. Guards exist at both entry points: the batch path (`LocalizePipeToolWindowController`) and the settings test button (`executeTestTranslation`), and a per-row `Blocked`/`NotMeasured` decision marks that row ERROR with its reason instead of falling back.
+- **E-5 Residency.** Grouping policy, as chosen: `ModelRouting.groupByEffectiveModel` buckets rows by resolved family, so a batch needs at most one family resident at a time even when the mode's set is larger. `feasibility()` therefore reports the mode's **storage** as the sum of its families but its **RAM** requirement as the largest single family, which is what residency grouping actually buys.
+- **E-6 Mode UI.** A "Model routing" combo sits beside the provider selector, persists through the same settings path and participates in `isModified()`.
+- **E-7 Feasibility.** `feasibility(mode, installed, freeDiskGb, totalRamGb)` implements D9 rather than reusing `recommendedSize()`. Unknown RAM or unknown free disk is **not** sufficient and blocks. The SPECIFIC message names the 9B alternative so a 12 GB machine is told what it *can* do rather than only what it cannot.
+- **Tests.** `ModelRoutingTest`, 17 cases: small hybrid never heavy (with a non-vacuous count), not-measured instead of escalation, extended hybrid reaching 27B for `be`, SPECIFIC honouring a knocked-out choice, blocked without a selection, installed-preference without table reordering, the 9B-machine message, unknown-RAM/disk blocking, unreachable Ollama not making everything infeasible, residency grouping, family-set integrity, mode persistence and migration (including the manual-4B case), and reasons on every decision. Full suite: 196 tests, green.
+
+## Known gaps
+
+- `InstalledModels` reorders hybrid preference but cannot yet *exclude* an uninstalled family — the plan's `red-upgrade` state is still not produced, because "would work if installed" and "is installed" are not the same claim. `ModePolicyTest` therefore asserts the invariant (an upgrade claim always has a measured alternative inside the mode) rather than a count.
+- Residency "at most one family resident" is a property of the grouping helper, not an instrumented runtime measurement; no test observes actual Ollama VRAM.
 
 ## Rollback
 

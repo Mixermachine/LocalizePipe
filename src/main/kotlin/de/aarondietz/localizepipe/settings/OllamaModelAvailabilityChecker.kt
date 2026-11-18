@@ -67,6 +67,28 @@ internal object OllamaModelAvailabilityChecker {
         }
     }
 
+    /**
+     * E-2: the WHOLE installed set, not just whether one model is present.
+     *
+     * Returns null when Ollama is unreachable or answers nonsense — the caller must map that to
+     * [de.aarondietz.localizepipe.translation.InstalledModels.Unknown] rather than to an empty set,
+     * because "cannot see Ollama" is not "nothing is installed".
+     */
+    internal fun installedModelNames(baseUrl: String, timeoutSeconds: Long): Set<String>? {
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/tags",
+            timeoutSeconds = timeout,
+            postJsonBody = null,
+        ).getOrElse { return null }
+
+        if (response.statusCode() !in 200..299) return null
+        val parsedTags = parseTagsPayload(response.body())
+        if (!parsedTags.validShape) return null
+        return parsedTags.modelNames.toSet()
+    }
+
     internal fun pull(baseUrl: String, requestedModel: String, timeoutSeconds: Long): OllamaModelPullResult {
         return pullWithProgress(
             baseUrl = baseUrl,

@@ -19,12 +19,16 @@ import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.util.concurrency.AppExecutorUtil
 import de.aarondietz.localizepipe.apply.TranslationApplier
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.model.*
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.scan.StringsXmlScanner
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
+import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
+import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import java.util.concurrent.CopyOnWriteArrayList
@@ -38,7 +42,30 @@ class LocalizePipeToolWindowController(
     parentDisposable: Disposable,
 ) {
     private val scanner = StringsXmlScanner(project)
-    private val translationService = LocalAiTranslationService(settings) { projectScanSettings.sourceLocaleTag() }
+    /**
+     * Cached per operation so a 50-row batch does not ask Ollama 50 times. Cleared at the start of
+     * every translation run, which is also when the mode's feasibility is checked.
+     */
+    @Volatile
+    private var installedModelsCache: InstalledModels? = null
+
+    private val translationService = LocalAiTranslationService(
+        settings = settings,
+        installedModelsProvider = { currentInstalledModels() },
+    ) { projectScanSettings.sourceLocaleTag() }
+
+    private fun currentInstalledModels(): InstalledModels {
+        installedModelsCache?.let { return it }
+        val names = OllamaModelAvailabilityChecker.installedModelNames(settings.ollamaBaseUrl(), timeoutSeconds = 5)
+        val resolved: InstalledModels = if (names == null) {
+            // Unreachable is UNKNOWN, never "nothing installed".
+            InstalledModels.Unknown
+        } else {
+            InstalledModels.Known(names)
+        }
+        installedModelsCache = resolved
+        return resolved
+    }
     private val applier = TranslationApplier(project)
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
     private val scheduler = AppExecutorUtil.getAppScheduledExecutorService()
@@ -372,8 +399,32 @@ class LocalizePipeToolWindowController(
                 lastMessage = "Translating 0 / ${rowsToTranslate.size}",
             )
         }
+        // E-7/D10: an infeasible mode is refused up front, with the reason, rather than being
+        // silently downgraded to whatever happens to fit.
+        val mode = settings.routingMode
+        installedModelsCache = null
+        val installed = currentInstalledModels()
+        val feasibility = ModelRouting.feasibility(
+            mode = mode,
+            installed = installed,
+            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+        )
+        if (!feasibility.feasible) {
+            LOG.warn("Translation blocked: mode ${mode.name} is infeasible (${feasibility.detail})")
+            mutateState {
+                copy(
+                    isBusy = false,
+                    activeOperation = UiOperation.IDLE,
+                    lastMessage = "${mode.label} cannot run here: ${feasibility.detail}",
+                )
+            }
+            return
+        }
+
         LOG.info(
-            "Starting translation (rows=${rowsToTranslate.size}, provider=${settings.providerType}, model=${settings.activeModel()})",
+            "Starting translation (rows=${rowsToTranslate.size}, provider=${settings.providerType}, " +
+                "mode=$mode, model=${settings.activeModel()})",
         )
 
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, "LocalizePipe translating", true) {

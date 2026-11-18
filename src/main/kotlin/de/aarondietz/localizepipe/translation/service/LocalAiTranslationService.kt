@@ -6,9 +6,12 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
+import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
 import de.aarondietz.localizepipe.translation.TranslationOutputValidator
 import de.aarondietz.localizepipe.translation.ValidationError
@@ -28,6 +31,12 @@ import java.util.concurrent.TimeoutException
 
 class LocalAiTranslationService(
     private val settings: TranslationSettingsService,
+    /**
+     * E-2: installed models. Unknown by default so an unreachable Ollama never blocks a mode.
+     * Declared before [sourceLocaleTagProvider] so existing `LocalAiTranslationService(settings) { tag }`
+     * trailing-lambda call sites keep binding to the source-tag provider.
+     */
+    private val installedModelsProvider: () -> InstalledModels = { InstalledModels.Unknown },
     private val sourceLocaleTagProvider: () -> String = { settings.sourceLocaleTag() },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -79,11 +88,37 @@ class LocalAiTranslationService(
                 continue
             }
 
+            // E-3/E-4: resolve the model per language, not once per batch. A hybrid mode may use
+            // a different family for every row, and a refusal here must be visible, not a silent
+            // fallback to some other model.
+            val decision = ModelRouting.effectiveModel(
+                mode = if (settings.providerType == TranslationProviderType.OLLAMA) settings.routingMode else RoutingMode.SPECIFIC,
+                localeTag = effectiveLocaleTag,
+                selectedFamilyId = settings.selectedFamilyId(),
+                installed = installedModelsProvider(),
+            )
+            val modelForRow = when (decision) {
+                is ModelRouting.Decision.Resolved -> decision.family.ollamaTag
+                is ModelRouting.Decision.NotMeasured -> {
+                    LOG.info("No measured model for '$effectiveLocaleTag': ${decision.reason}")
+                    mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
+                    onProgress(mutableRows.toList(), index + 1, null)
+                    continue
+                }
+                is ModelRouting.Decision.Blocked -> {
+                    LOG.warn("Routing blocked for '$effectiveLocaleTag': ${decision.reason}")
+                    mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
+                    onProgress(mutableRows.toList(), index + 1, null)
+                    continue
+                }
+            }
+
             val translatedRow = translateAndValidateRow(
                 row = row,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
                 languageInstructions = langSettings?.instructions,
+                modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
                     mutableRows[index] = row.copy(proposedText = partialText)
                     onProgress(mutableRows.toList(), index, speed)
@@ -130,6 +165,7 @@ class LocalAiTranslationService(
         sourceLangCode: String,
         targetLangCode: String,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): StringEntryRow {
         var latestText: String? = null
@@ -143,6 +179,7 @@ class LocalAiTranslationService(
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
                 languageInstructions = languageInstructions,
+                modelOverride = modelOverride,
                 onChunk = onChunk,
             )
 
@@ -201,6 +238,7 @@ class LocalAiTranslationService(
         sourceLangCode: String,
         targetLangCode: String,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): TranslationOutcome {
         val attempts = (settings.retryCount() + 1).coerceAtLeast(1)
@@ -214,6 +252,7 @@ class LocalAiTranslationService(
                     sourceLangCode,
                     targetLangCode,
                     languageInstructions = languageInstructions,
+                    modelOverride = modelOverride,
                     onChunk = onChunk,
                 )
                 TranslationProviderType.HUGGING_FACE -> requestHuggingFace(
@@ -240,11 +279,14 @@ class LocalAiTranslationService(
         sourceLangCode: String,
         targetLangCode: String,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): ProviderResult {
         // The entry point already blocks a null model; this is the second guard so a future
         // caller cannot get here and send a request to an unnamed model (no !!/fallback string).
-        val model = settings.ollamaModel()
+        // A per-row routed model wins over the global selection: that is what makes the hybrids
+        // per-language. Falls back to the configured model for SPECIFIC mode.
+        val model = modelOverride ?: settings.ollamaModel()
             ?: return ProviderResult.Failure("No local model selected. Pick one in Settings › LocalizePipe.")
         val baseUrl = settings.ollamaBaseUrl().trimEnd('/')
         val baseTimeout = settings.requestTimeoutSeconds()
