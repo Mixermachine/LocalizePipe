@@ -1,5 +1,9 @@
 package de.aarondietz.localizepipe.translation.service
 
+import de.aarondietz.localizepipe.model.ResourceKind
+import de.aarondietz.localizepipe.model.RowStatus
+import de.aarondietz.localizepipe.model.StringEntryRow
+import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonPrimitive
@@ -7,6 +11,49 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class LocalAiTranslationServiceTest {
+
+    @Test
+    fun translateRowsBlocksWithAReadableMessageWhenNoModelIsSelected() {
+        // D10: with nothing selected the batch must not reach a provider. Every row becomes ERROR
+        // carrying the actionable text, and progress is still reported per row so the tool window
+        // does not claim "0 written" with the reason hidden in row details.
+        val settings = TranslationSettingsService()
+        settings.setOllamaModelFromUi("")
+        settings.state.ollamaModelManuallySelected = true
+        settings.state.ollamaModel = ""
+        assertNull(settings.activeModel())
+
+        val service = LocalAiTranslationService(settings) { "en" }
+        val progress = mutableListOf<Int>()
+        val rows = listOf(row("a"), row("b"), row("c"))
+
+        val result = service.translateRows(
+            rows = rows,
+            onProgress = { _, processed, _ -> progress += processed },
+            shouldCancel = { false },
+        )
+
+        assertEquals(3, result.size)
+        assertTrue(result.all { it.status == RowStatus.ERROR })
+        assertTrue(result.all { it.message?.contains("No model selected") == true })
+        assertEquals("progress must advance for every blocked row", listOf(1, 2, 3), progress)
+    }
+
+    private fun row(id: String) = StringEntryRow(
+        id = id,
+        key = id,
+        baseText = "Save",
+        localizedText = null,
+        proposedText = null,
+        localeTag = "de",
+        localeQualifierRaw = "de",
+        localeFilePath = null,
+        resourceRootPath = "",
+        moduleName = null,
+        originKind = ResourceKind.ANDROID_RES,
+        status = RowStatus.MISSING,
+    )
+
     @Test
     fun buildsOllamaOptionsForAutoModeWithoutNumGpu() {
         val options = LocalAiTranslationService.buildOllamaOptions(

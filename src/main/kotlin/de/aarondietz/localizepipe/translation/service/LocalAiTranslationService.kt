@@ -53,14 +53,19 @@ class LocalAiTranslationService(
         val mutableRows = rows.toMutableList()
 
         // D10: infeasible/absent model blocks translation instead of silently substituting one.
+        // Progress is still reported per row: returning without a single callback made the tool
+        // window report "0 written, N errors" with the actionable text visible nowhere but the
+        // per-row message (gate review 6, recorded gap closed here).
         val activeModel = settings.activeModel()
         if (activeModel.isNullOrBlank()) {
             val message = "No model selected. Open Settings › LocalizePipe and pick a model; " +
                 "${TranslateGemmaSizingGuide.MINIMUM_RECOMMENDED_RAM_GB} GB+ RAM gets an automatic recommendation."
             LOG.warn("Translate request blocked: no active model configured")
-            return rows.map { row ->
-                row.copy(status = RowStatus.ERROR, message = message)
+            for ((index, row) in rows.withIndex()) {
+                mutableRows[index] = row.copy(status = RowStatus.ERROR, message = message)
+                onProgress(mutableRows.toList(), index + 1, null)
             }
+            return mutableRows.toList()
         }
 
         LOG.info(
