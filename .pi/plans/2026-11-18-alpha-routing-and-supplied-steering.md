@@ -31,13 +31,15 @@ Carry the empirical evaluation state into the plugin as **generated, compiled Ko
 
 | Step | Plan | Touches `src/` | Gate (must pass before next step) | Quota |
 | :--- | :--- | :--- | :--- | :--- |
-| **A** | [Data contract & provenance](2026-11-18-alpha-step-a-data-contract.md) | no | Exporter v2 committed; dashboard derives from the export; no language marked unmeasured has a score | none |
-| **B** | [Generated artifacts](2026-11-18-alpha-step-b-generated-artifacts.md) | additive | Compiles; regeneration byte-identical; zero behaviour change | none |
-| **C** | [Model identity, 4B deprecation, honest floor](2026-11-18-alpha-step-c-model-identity-and-floor.md) | settings | Sub-16 GB machine gets no auto model; manual 4B still parses | none |
-| **D** | [Severity, indicator, popup (single-model)](2026-11-18-alpha-step-d-severity-and-surfaces.md) | UI + registry | `be` renders NOT_RECOMMENDED with reason; `ar` renders 9.06; `not measured` never renders as quality | none |
-| **E** | [Routing modes](2026-11-18-alpha-step-e-routing-modes.md) | service | Small hybrid correct for 196 languages (231 basis); never escalates; no OOM; both entry points guarded; per-mode feasibility enforced | none |
-| **F** | [Extended hybrid & heavy semantics](2026-11-18-alpha-step-f-extended-hybrid.md) | policy | `red-floor` only when all four measured; `red-mode-capped` only when alternative mode is measured | none |
-| **G** | [Prompt alignment](2026-11-18-alpha-step-g-prompt-alignment.md) | translation service | 30-language sample shows no regression | **blocked** |
+| **A** | [Data contract & provenance](2026-11-18-alpha-step-a-data-contract.md) | no | **DONE** — exporter v2 committed, dataset `dsv-9ac729aa9e6b612a`, dashboard derives from the export, 23 verifier assertions pass | none |
+| **B** | [Generated artifacts](2026-11-18-alpha-step-b-generated-artifacts.md) | additive | **DONE** — compiles, `--check` byte-identical, zero behaviour change | none |
+| **C** | [Model identity, 4B deprecation, honest floor](2026-11-18-alpha-step-c-model-identity-and-floor.md) | settings | **DONE** — sub-16 GB machine gets no auto model, manual 4B still parses and is never silently replaced | none |
+| **D** | [Severity, indicator, popup (single-model)](2026-11-18-alpha-step-d-severity-and-surfaces.md) | UI + registry | **DONE** — `be` renders NOT_RECOMMENDED with the knockout reason, `ar` 9.06 EXCELLENT, `not measured` never a quality verdict | none |
+| **E** | [Routing modes](2026-11-18-alpha-step-e-routing-modes.md) | service | **DONE** — small hybrid never escalates (asserted over 231), both entry points guarded, per-mode feasibility enforced | none |
+| **F** | [Extended hybrid & heavy semantics](2026-11-18-alpha-step-f-extended-hybrid.md) | policy | **DONE** — red-floor exactly 75 and only when all four measured; capped/upgrade zero in Extended hybrid | none |
+| **G** | [Prompt alignment](2026-11-18-alpha-step-g-prompt-alignment.md) | translation service | **NOT LANDED** — blocked on judge quota; ships post-alpha under the D16 caveat (recorded) | **blocked** |
+
+**Commit trail:** `afa9a37` steering rewrite · `2111554` A (dataset + tooling) · `54e3a4c` B (generated tables) · `805679c` C (floor, 4B) · `7721dc5` C review fixes · `547148c` D (severity, tags, evidence) · E and F follow. `src/` edits were authorised by the operator for the full alpha scope.
 
 Ordering rationale: A→B is a no-behaviour boundary; C is independent of routing; D precedes E so the indicator exists against the *currently selected* model before modes change its input; G is the only quota-bound step and is last.
 
@@ -116,6 +118,11 @@ First split pass lost nine items; they are restored in the rows marked **↺**.
 | O2 prompt alignment | **G** |
 
 ## End-to-end checklist (runs across steps)
+
+**Status 2026-11-18: A–F landed and tested; G blocked by quota.** 196 tests, 0 failures. The data
+contract verifier reports 23 pass / 0 fail / 4 warn (the four warnings are the recorded gaps: 10
+unstamped cells, 8 lost directive breadcrumbs, exporter determinism not run by default, and the
+dashboards' provenance caveats). Generated Kotlin is byte-identical to the export.
 
 - [ ] Regeneration byte-identical; CI `git diff --exit-code` passes; generated headers carry `datasetVersion` + export hash.
 - [ ] No cell where `derivedTier` contradicts A4; the 27 mismatches are in the committed report.
