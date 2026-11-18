@@ -130,7 +130,7 @@ class LocalAiTranslationService(
             // visible rather than falling back to some other model.
             val decision = routingFor(index)
             val modelForRow = when (decision) {
-                is ModelRouting.Decision.Resolved -> decision.family.ollamaTag
+                is ModelRouting.Decision.Resolved -> decision.callTag
                 is ModelRouting.Decision.NotMeasured -> {
                     LOG.info("No measured model for '$effectiveLocaleTag': ${decision.reason}")
                     mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)

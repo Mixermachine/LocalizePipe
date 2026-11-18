@@ -16,8 +16,39 @@ import de.aarondietz.localizepipe.settings.RoutingMode
  */
 sealed class InstalledModels {
     data class Known(val references: Set<String>) : InstalledModels() {
-        fun hasAnyOf(family: GeneratedModelFamily): Boolean =
-            references.contains(family.ollamaTag) || family.aliases.any { references.contains(it) }
+        private val ordered: List<String> = references.toList()
+        /** Normalized references: lower-case, `hf.co/` stripped, so HF pulls match their repo id. */
+        private val normalized: List<String> = ordered.map { normalize(it) }
+
+        /**
+         * The concrete reference that satisfies [family], or null.
+         *
+         * Exact equality was not enough: a real Ollama install reports `index-translate:9b-opt`,
+         * `hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M` and similar, and calling those "not
+         * installed" made the plugin print a false install hint, skip installed-preference, and
+         * claim an upgrade was available on a machine that already had the better model.
+         */
+        fun resolveReference(family: GeneratedModelFamily): String? {
+            ordered.firstOrNull { it == family.ollamaTag }?.let { return it }
+            family.aliases.firstOrNull { ordered.contains(it) }?.let { return it }
+            ordered.firstOrNull { it == "${family.ollamaTag}-opt" }?.let { return it }
+
+            val repo = family.hfRepoId?.let { normalize(it) }
+            val tag = normalize(family.ollamaTag)
+            for (index in normalized.indices) {
+                val reference = normalized[index]
+                if (reference == tag) return ordered[index]
+                if (repo != null && (reference == repo || reference.startsWith("$repo:"))) return ordered[index]
+                // A derived variant of the same tag, e.g. `translategemma:12b-opt`.
+                if (reference == "$tag-opt") return ordered[index]
+            }
+            return null
+        }
+
+        fun hasAnyOf(family: GeneratedModelFamily): Boolean = resolveReference(family) != null
+
+        private fun normalize(reference: String): String =
+            reference.trim().lowercase().removePrefix("hf.co/")
     }
 
     object Unknown : InstalledModels()
@@ -25,6 +56,12 @@ sealed class InstalledModels {
     fun isInstalled(family: GeneratedModelFamily): Boolean? = when (this) {
         is Known -> hasAnyOf(family)
         Unknown -> null
+    }
+
+    /** The tag to actually call, which is the installed variant when one exists. */
+    fun tagFor(family: GeneratedModelFamily): String = when (this) {
+        is Known -> resolveReference(family) ?: family.ollamaTag
+        Unknown -> family.ollamaTag
     }
 }
 
@@ -45,6 +82,8 @@ object ModelRouting {
             val tier: String,
             val installed: Boolean?,
             val reason: String,
+            /** Concrete Ollama tag to call, which is the installed variant when it differs. */
+            val callTag: String = family.ollamaTag,
         ) : Decision()
 
         /** No family in this mode's set was measured for the language. Never a fallback. */
@@ -104,6 +143,7 @@ object ModelRouting {
                 tier = cell.tier.name,
                 installed = installed.isInstalled(family),
                 reason = "selected model",
+                callTag = installed.tagFor(family),
             )
         }
 
@@ -141,6 +181,7 @@ object ModelRouting {
             tier = best.third.name,
             installed = installed.isInstalled(best.first),
             reason = if (installedCandidates.isNotEmpty()) "best measured installed model" else "best measured model",
+            callTag = installed.tagFor(best.first),
         )
     }
 
