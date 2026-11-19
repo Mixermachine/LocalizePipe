@@ -126,6 +126,12 @@ with no supplied steering even though one was once written.
 byte-identical after regeneration, contract verifier must stay at 23 pass / 4 warn / 0 fail, provenance
 gaps must not increase, full suite green.
 
+**Result (2026-11-19): nine, not eight.** No directive tags were dropped; nine instructions were rewritten
+in place — `sk`, `ar-MA`, `lv`, `zh-CN`, `ar-EG`, `hi`, `jv`, `ta`, `ml` — and those nine languages carry
+exactly **27** cells with `directiveProvenance = measured_before_rewrite`, the same 27 the plan already
+tracked. The report is `eval/reports/lost_directives_report.md`: old text, new text, and the old wording
+with no counterpart in the new.
+
 ⏸️ **PAUSE — Phase 3 stops after the report.** Restoring a directive edits evaluation data; the operator
 decides then, not now.
 
