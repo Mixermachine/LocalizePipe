@@ -56,10 +56,8 @@ class LocalizePipeSwingPanel(
     private val modelPlanTree = JTree()
     private val modelPlanScroll = JBScrollPane(modelPlanTree)
     private var modelPlanSignature: String? = null
-    /** Languages and models the user expanded; a rebuild must not fold them back. */
-    private val expandedLanguages = mutableSetOf<String>()
-    /** Models start expanded, so the exception is the one the user closed. */
-    private val collapsedBatches = mutableSetOf<String>()
+    /** Which nodes the user opened or closed; a rebuild must not fight them. */
+    private val modelExpansion = ModelPlanTree.ExpansionState()
     private var suppressTreeEvents = false
     private val progressBar = JProgressBar()
 
@@ -389,13 +387,7 @@ class LocalizePipeSwingPanel(
 
     private fun recordExpansion(event: javax.swing.event.TreeExpansionEvent, expanded: Boolean) {
         if (suppressTreeEvents) return
-        when (val payload = (event.path.lastPathComponent as? DefaultMutableTreeNode)?.userObject) {
-            is ModelPlanTree.LanguageNode ->
-                if (expanded) expandedLanguages.add(payload.localeTag) else expandedLanguages.remove(payload.localeTag)
-            is ModelPlanTree.BatchNode ->
-                if (expanded) collapsedBatches.remove(payload.callTag) else collapsedBatches.add(payload.callTag)
-            else -> Unit
-        }
+        modelExpansion.record((event.path.lastPathComponent as? DefaultMutableTreeNode)?.userObject, expanded)
     }
 
     /**
@@ -423,18 +415,12 @@ class LocalizePipeSwingPanel(
         try {
             for (index in 0 until root.childCount) {
                 val batchNode = root.getChildAt(index) as DefaultMutableTreeNode
-                val payload = batchNode.userObject
-                // Models are expanded by default. Tracking the *collapsed* ones means collapsing
-                // every model stays collapsed; tracking expanded ones would treat an empty set as
-                // "expand everything" and spring them all open again on the next rebuild.
-                val shouldExpand = payload !is ModelPlanTree.BatchNode ||
-                    payload.callTag !in collapsedBatches
-                if (shouldExpand) modelPlanTree.expandPath(javax.swing.tree.TreePath(batchNode.path))
-
+                if (modelExpansion.shouldExpand(batchNode.userObject)) {
+                    modelPlanTree.expandPath(javax.swing.tree.TreePath(batchNode.path))
+                }
                 for (childIndex in 0 until batchNode.childCount) {
                     val languageNode = batchNode.getChildAt(childIndex) as DefaultMutableTreeNode
-                    val language = languageNode.userObject as? ModelPlanTree.LanguageNode ?: continue
-                    if (language.localeTag in expandedLanguages) {
+                    if (modelExpansion.shouldExpand(languageNode.userObject)) {
                         modelPlanTree.expandPath(javax.swing.tree.TreePath(languageNode.path))
                     }
                 }

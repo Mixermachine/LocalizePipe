@@ -171,6 +171,102 @@ class ModelPlanTreeTest {
         }
     }
 
+    @Test
+    fun expansionDefaultsAreModelsOpenAndLanguagesClosed() {
+        val state = ModelPlanTree.ExpansionState()
+        val model = ModelPlanTree.BatchNode("index-translate:9b", 1, 2, "Generating", 30)
+        val language = ModelPlanTree.LanguageNode("de", 2)
+        assertTrue("models open by default", state.shouldExpand(model))
+        assertTrue("languages closed by default", !state.shouldExpand(language))
+    }
+
+    @Test
+    fun collapsingEveryModelStaysCollapsed() {
+        // The regression this was written for: tracking expanded models made "all collapsed" look
+        // like "nothing chosen", which re-expanded everything on the next rebuild.
+        val state = ModelPlanTree.ExpansionState()
+        val first = ModelPlanTree.BatchNode("index-translate:9b", 1, 2, "Generating", 30)
+        val second = ModelPlanTree.BatchNode("translategemma:12b", 2, 2, "Waiting for slot", 21)
+        state.record(first, false)
+        state.record(second, false)
+
+        assertTrue("first model must stay closed", !state.shouldExpand(first))
+        assertTrue("second model must stay closed", !state.shouldExpand(second))
+
+        // And expanding one again is remembered as an exception to the closed set.
+        state.record(first, true)
+        assertTrue(state.shouldExpand(first))
+        assertTrue(!state.shouldExpand(second))
+    }
+
+    @Test
+    fun anExpandedLanguageSurvivesARebuild() {
+        val state = ModelPlanTree.ExpansionState()
+        val de = ModelPlanTree.LanguageNode("de", 2)
+        state.record(de, true)
+        assertTrue(state.shouldExpand(de))
+        state.record(de, false)
+        assertTrue(!state.shouldExpand(de))
+    }
+
+    @Test
+    fun theRendererSaysSentencesAndGreysWhatIsFinished() {
+        val renderer = ModelPlanTree.Renderer()
+        val tree = JTree(DefaultTreeModel(DefaultMutableTreeNode("root")))
+
+        val doneModel = DefaultMutableTreeNode(ModelPlanTree.BatchNode("index-translate:9b", 1, 2, "Done", 30))
+        renderer.getTreeCellRendererComponent(tree, doneModel, false, true, false, 0, false)
+        assertEquals("1/2 · index-translate:9b — Done · 30 row(s)", renderer.text)
+
+        val languageWithWork = DefaultMutableTreeNode(ModelPlanTree.LanguageNode("de", 2))
+        renderer.getTreeCellRendererComponent(tree, languageWithWork, false, false, false, 0, false)
+        assertEquals("de — 2 to do", renderer.text)
+
+        val translation = DefaultMutableTreeNode(ModelPlanTree.TranslationNode("k1", "Settings", "SOURCE_CHANGED"))
+        renderer.getTreeCellRendererComponent(tree, translation, false, false, true, 0, false)
+        assertEquals("Settings · source changed", renderer.text)
+
+        // A finished model and an idle language are greyed; a working one is not.
+        val active = DefaultMutableTreeNode(ModelPlanTree.BatchNode("translategemma:12b", 2, 2, "Generating", 21))
+        val activeColor = renderer.getTreeCellRendererComponent(tree, active, false, true, false, 0, false).foreground
+        val doneColor = renderer.getTreeCellRendererComponent(tree, doneModel, false, true, false, 0, false).foreground
+        assertTrue("a done model must look different from an active one", activeColor != doneColor)
+    }
+
+    @Test
+    fun buildingALargeRunStaysCheapAndTheSignatureIsStable() {
+        // 231 languages x 20 rows is a realistic worst case for the work list; the guard only helps
+        // if both building and signing are cheap.
+        val locales = (0 until 231).map { "loc-$it" }
+        val batches = locales.chunked(120).mapIndexed { index, slice ->
+            BatchState("model-$index", index + 1, 2, BatchPhase.WAITING, slice.size, slice)
+        }
+        val rows = locales.flatMap { locale -> (0 until 20).map { row("$locale-$it", locale, RowStatus.MISSING) } }
+
+        val firstSignature = ModelPlanTree.signature(batches, rows)
+        val startBuild = System.nanoTime()
+        val root = ModelPlanTree.build(batches, rows)
+        val buildMs = (System.nanoTime() - startBuild) / 1_000_000
+
+        assertEquals(2, root.childCount)
+        assertEquals("every language is represented", 231, (0 until root.childCount).sumOf { index ->
+            (root.getChildAt(index) as DefaultMutableTreeNode).childCount
+        })
+        assertTrue("building 4,620 rows took ${buildMs}ms", buildMs < 1500)
+
+        // The signature must be stable across identical states, or the tree would rebuild per token.
+        val startSign = System.nanoTime()
+        assertEquals(firstSignature, ModelPlanTree.signature(batches, rows))
+        val signMs = (System.nanoTime() - startSign) / 1_000_000
+        assertTrue("signing 4,620 rows took ${signMs}ms", signMs < 500)
+
+        Files.writeString(
+            Path.of("build", "tmp", "model-plan-tree.txt"),
+            Files.readString(Path.of("build", "tmp", "model-plan-tree.txt")) + separator +
+                "large run: 231 locales x 20 rows = 4620 leaves, build ${buildMs}ms, signature ${signMs}ms",
+        )
+    }
+
     private fun row(id: String, locale: String, status: RowStatus) = StringEntryRow(
         id = id,
         key = id,

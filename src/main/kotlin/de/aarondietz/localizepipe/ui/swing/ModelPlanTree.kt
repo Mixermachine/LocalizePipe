@@ -80,6 +80,36 @@ object ModelPlanTree {
 
     fun translationLabel(node: TranslationNode): String = "${node.key} · ${node.status.lowercase().replace('_', ' ')}"
 
+    /**
+     * Which nodes the user has opened or closed, so a rebuild does not fight them.
+     *
+     * Models default to expanded, languages to collapsed; the two are therefore tracked opposite
+     * ways round. Tracking expanded models instead would treat "all collapsed" (an empty set) as
+     * "expand everything" and spring them back open on the next rebuild.
+     */
+    class ExpansionState {
+        private val collapsedModels = mutableSetOf<String>()
+        private val expandedLanguages = mutableSetOf<String>()
+
+        fun record(payload: Any?, expanded: Boolean) {
+            when (payload) {
+                is BatchNode -> if (expanded) collapsedModels.remove(payload.callTag) else collapsedModels.add(payload.callTag)
+                is LanguageNode -> if (expanded) expandedLanguages.add(payload.localeTag) else expandedLanguages.remove(payload.localeTag)
+                else -> Unit
+            }
+        }
+
+        fun shouldExpand(payload: Any?): Boolean = when (payload) {
+            is BatchNode -> payload.callTag !in collapsedModels
+            is LanguageNode -> payload.localeTag in expandedLanguages
+            else -> false
+        }
+
+        fun collapsedModels(): Set<String> = collapsedModels.toSet()
+
+        fun expandedLanguages(): Set<String> = expandedLanguages.toSet()
+    }
+
     /** Renders the payloads as sentences instead of Kotlin data-class `toString`. */
     class Renderer : DefaultTreeCellRenderer() {
         override fun getTreeCellRendererComponent(
