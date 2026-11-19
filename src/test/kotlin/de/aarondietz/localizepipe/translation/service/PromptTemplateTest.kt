@@ -80,6 +80,46 @@ class PromptTemplateTest {
         assertTrue(index.contains("\"prompt\":\"Translate from eng_Latn to Montenegrin (Latin)."))
     }
 
+    @Test
+    fun theHeavyFamilyResolvesThroughEveryInstalledSpelling() {
+        // 35B is a DIFFERENT family from 9B, with its own weights and the same declared template.
+        // A prefix rule written loosely would have resolved the 35B tags to the 9B family.
+        val spellings = listOf(
+            "index-translate:35b",
+            "index-translate:35b-opt",
+            "hf.co/IndexTeam/Index-Translate-35B-A3B-preview-GGUF:Q4_K_M",
+        )
+        for (tag in spellings) {
+            assertEquals("tag=$tag", "index-translate-35b", ModelRouting.familyForTag(tag)?.familyId)
+            assertEquals(
+                "tag=$tag must receive the suppressed-think request shape",
+                "chatml-think-suppressed",
+                ModelRouting.familyForTag(tag)?.promptTemplateId,
+            )
+        }
+    }
+
+    @Test
+    fun theHeavyFamilyGetsTheSameSuppressedThinkPayloadAsTheSmallOne() {
+        val tag = "index-translate:35b-opt"
+        val templateId = ModelRouting.familyForTag(tag)?.promptTemplateId
+        val payload = LocalAiTranslationService.buildOllamaPayload(
+            model = tag,
+            prompt = LocalAiTranslationService.buildPrompt(
+                baseText = "Settings",
+                sourceLangCode = "eng_Latn",
+                targetLangCode = LocalAiTranslationService.targetLabelFor(templateId, "cnr_Latn", "cnr-Latn"),
+            ),
+            temperature = 0.1f,
+            runtimeMode = OllamaRuntimeMode.AUTO,
+            suppressThinking = templateId?.contains("think") == true,
+        ).toString()
+
+        assertTrue("35B payload must carry think:false, was $payload", payload.contains("\"think\":false"))
+        assertTrue("35B payload must name the measured label, was $payload", payload.contains("Montenegrin (Latin)"))
+        assertTrue("35B payload must call the 35B model, was $payload", payload.contains("\"model\":\"index-translate:35b-opt\""))
+    }
+
     private fun payload(suppressThinking: Boolean) = LocalAiTranslationService.buildOllamaPayload(
         model = "index-translate:9b-opt",
         prompt = LocalAiTranslationService.buildPrompt(
