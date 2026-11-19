@@ -137,7 +137,8 @@ class IndexTranslateLiveTest {
             val unload = buildJsonObject {
                 put("model", JsonPrimitive(model))
                 put("keep_alive", JsonPrimitive(0))
-                put("prompt", JsonPrimitive(""))
+                // A non-empty prompt is required; an empty one is rejected and the model stays resident.
+                put("prompt", JsonPrimitive("x"))
                 put("stream", JsonPrimitive(false))
             }
             val req = HttpRequest.newBuilder(URI.create("$baseUrl/api/generate"))
