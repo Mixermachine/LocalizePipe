@@ -43,6 +43,13 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
 
         var panel: LocalizePipeSwingPanel? = null
         val rendered = mutableListOf<Pair<String, BufferedImage>>()
+        // Real peers, not hand-laying out: headless layout skips the toolbar, the scroll contents and
+        // the table header, which is exactly what the first version of this gallery was missing.
+        val host = if (java.awt.GraphicsEnvironment.isHeadless()) {
+            null
+        } else {
+            javax.swing.JFrame("preview").apply { defaultCloseOperation = javax.swing.WindowConstants.DISPOSE_ON_CLOSE }
+        }
 
         for (laf in listOf("Darcula", "Light")) {
             val applied = installLookAndFeel(laf)
@@ -63,8 +70,22 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
 
             for (scenario in scenarios()) {
                 panel.applyStateForPreview(scenario.state)
-                panel.setSize(scenario.width, scenario.height)
-                layoutRecursively(panel)
+                if (host == null) {
+                    panel.setSize(scenario.width, scenario.height)
+                    layoutRecursively(panel)
+                    layoutScrollPanes(panel)
+                } else {
+                    if (panel.parent == null) {
+                        host.contentPane.add(panel)
+                    }
+                    host.setSize(scenario.width, scenario.height)
+                    // addNotify creates the peers without showing a window; validate() then lays the
+                    // whole hierarchy out for real, toolbar and scroll contents included.
+                    if (!host.isDisplayable) host.addNotify()
+                    host.validate()
+                    panel.setSize(scenario.width, scenario.height)
+                    panel.doLayout()
+                }
 
                 val image = BufferedImage(scenario.width, scenario.height, BufferedImage.TYPE_INT_ARGB)
                 val graphics = image.createGraphics()
@@ -83,6 +104,22 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
                 val tables = findComponents(panel, javax.swing.JTable::class.java)
                 val treeBounds = trees.firstOrNull()?.let { "${it.width}x${it.height}" } ?: "none"
                 val tableBounds = tables.firstOrNull()?.let { "${it.width}x${it.height}" } ?: "none"
+                val splits = findComponents(panel, javax.swing.JSplitPane::class.java)
+                val scrolls = findComponents(panel, javax.swing.JScrollPane::class.java)
+                report.append(
+                    "%-16s divider=%s treeScrollH=%s viewportH=%s ".format(
+                        scenario.name,
+                        splits.firstOrNull()?.dividerLocation?.toString() ?: "none",
+                        scrolls.firstOrNull()?.height?.toString() ?: "none",
+                        scrolls.firstOrNull()?.viewport?.height?.toString() ?: "none",
+                    ),
+                )
+                report.append(
+                    "%-16s disp=%s panel=%dx%d child0=%s ".format(
+                        scenario.name, panel.isDisplayable, panel.width, panel.height,
+                        panel.components.firstOrNull()?.let { "${it.javaClass.simpleName}:${it.width}x${it.height}" } ?: "none",
+                    ),
+                )
                 report.append(
                     "%-16s %dx%d painted=%-6d bbox=%dx%d tree=%-9s(%d rows) table=%-9s(%d rows)".format(
                         scenario.name, scenario.width, scenario.height, metrics.painted,
@@ -114,6 +151,7 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             report.append(separator)
         }
 
+        host?.dispose()
         writeContactSheet(rendered, report)
         Files.writeString(outDir.resolve("report.txt"), report.toString())
     }
@@ -150,8 +188,25 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             rows = sampleRows(6, withWork = false),
             modelPlan = queued.modelPlan.map { it.copy(phase = BatchPhase.DONE) },
         )
+        // Locales must match the batches below, or every language is filtered out as "no work" and
+        // the scenario stops demonstrating a long list.
         val manyLanguages = queued.copy(
-            rows = sampleRows(40, withWork = true),
+            rows = (1..40).map { index ->
+                StringEntryRow(
+                    id = "k$index",
+                    key = "key_$index",
+                    baseText = "Settings",
+                    localizedText = null,
+                    proposedText = null,
+                    localeTag = "loc$index",
+                    localeQualifierRaw = "loc$index",
+                    localeFilePath = null,
+                    resourceRootPath = "",
+                    moduleName = null,
+                    originKind = ResourceKind.ANDROID_RES,
+                    status = RowStatus.MISSING,
+                )
+            },
             modelPlan = listOf(
                 batch("index-translate:9b", 1, 3, BatchPhase.GENERATING, 231, (1..120).map { "loc$it" }),
                 batch("translategemma:12b", 2, 3, BatchPhase.WAITING, 80, (121..200).map { "loc$it" }),
@@ -303,6 +358,29 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
         container.doLayout()
         for (child in container.components) {
             if (child is java.awt.Container) layoutRecursively(child)
+        }
+    }
+
+    /**
+     * Scroll panes need their views positioned explicitly, or the viewport paints an empty band.
+     * The same applies to the column header. Without this the model tree and the table header were
+     * missing from the render while the measurements still reported their sizes -- the image, not the
+     * numbers, is what caught it.
+     */
+    private fun layoutScrollPanes(container: java.awt.Container) {
+        for (scroll in findComponents(container, javax.swing.JScrollPane::class.java)) {
+            val viewport = scroll.viewport
+            viewport.view?.let { view ->
+                view.setSize(
+                    maxOf(viewport.width, view.preferredSize.width),
+                    maxOf(viewport.height, view.preferredSize.height),
+                )
+                view.setLocation(0, 0)
+            }
+            scroll.columnHeader?.view?.let { header ->
+                header.setSize(maxOf(scroll.width, header.preferredSize.width), header.preferredSize.height)
+                header.setLocation(0, 0)
+            }
         }
     }
 

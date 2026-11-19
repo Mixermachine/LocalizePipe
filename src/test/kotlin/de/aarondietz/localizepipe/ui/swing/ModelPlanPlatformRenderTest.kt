@@ -75,7 +75,8 @@ class ModelPlanPlatformRenderTest : BasePlatformTestCase() {
         )
 
         assertTrue("nothing rendered", Files.size(png) > 0)
-        assertEquals("2 models + 5 languages", 7, rendered.size)
+        // Only languages with work are listed: de and fr for the first batch, none for the second.
+        assertEquals("2 models + 2 working languages", 4, rendered.size)
         assertTrue("expected a sentence, got ${rendered.first()}", rendered.first().contains("index-translate:9b"))
         assertTrue("the DONE model must say so", rendered.any { it.contains("Done") })
     }

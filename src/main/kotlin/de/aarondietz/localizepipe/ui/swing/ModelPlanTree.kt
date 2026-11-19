@@ -46,6 +46,10 @@ object ModelPlanTree {
             )
             for (localeTag in batch.localeTags.distinct().sorted()) {
                 val pending = rowsByLocale[localeTag].orEmpty()
+                // Only languages with work are listed. On a 231-language run the expanded model was
+                // burying the next model under ~120 rows of "nothing to do", which is noise: the
+                // model row already carries the count.
+                if (pending.isEmpty()) continue
                 val languageNode = DefaultMutableTreeNode(LanguageNode(localeTag, pending.size))
                 for (row in pending) {
                     languageNode.add(DefaultMutableTreeNode(TranslationNode(row.id, row.key, row.status.name)))

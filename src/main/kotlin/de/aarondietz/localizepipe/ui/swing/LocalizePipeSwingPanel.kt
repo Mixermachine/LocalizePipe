@@ -55,6 +55,7 @@ class LocalizePipeSwingPanel(
     private val summaryLabel = JBLabel()
     private val modelPlanTree = JTree()
     private val modelPlanScroll = JBScrollPane(modelPlanTree)
+    private val modelPlanHost = JBPanel<JBPanel<*>>()
     private var modelPlanSignature: String? = null
     /** Which nodes the user opened or closed; a rebuild must not fight them. */
     private val modelExpansion = ModelPlanTree.ExpansionState()
@@ -100,6 +101,8 @@ class LocalizePipeSwingPanel(
             layoutStrategy = ToolbarLayoutStrategy.WRAP_STRATEGY
         }
         toolbar.targetComponent = this
+        // Without this the toolbar measures as an empty strip on first layout.
+        toolbar.updateActionsImmediately()
 
         val topPanel = JPanel()
         topPanel.layout = BoxLayout(topPanel, BoxLayout.Y_AXIS)
@@ -143,8 +146,10 @@ class LocalizePipeSwingPanel(
         // A split divider defaults to the top component's preferred height, and a scroll pane has
         // none, so the tree claimed 481 of 760 px in the render preview. Pinning a preferred height
         // makes the 30% intent hold on first open; the user can still drag it.
-        modelPlanScroll.preferredSize = java.awt.Dimension(0, 170)
-        modelPlanScroll.isVisible = false
+        modelPlanHost.layout = BorderLayout()
+        modelPlanHost.preferredSize = java.awt.Dimension(0, 170)
+        modelPlanHost.add(modelPlanScroll, BorderLayout.CENTER)
+        modelPlanHost.isVisible = false
         modelPlanTree.addTreeExpansionListener(object : javax.swing.event.TreeExpansionListener {
             override fun treeExpanded(event: javax.swing.event.TreeExpansionEvent) = recordExpansion(event, true)
             override fun treeCollapsed(event: javax.swing.event.TreeExpansionEvent) = recordExpansion(event, false)
@@ -193,13 +198,13 @@ class LocalizePipeSwingPanel(
         // Details Panel at bottom
         setupDetailsCard()
 
-        val split = JSplitPane(JSplitPane.VERTICAL_SPLIT, modelPlanScroll, scrollPane).apply {
-            resizeWeight = 0.3
-            border = BorderFactory.createEmptyBorder()
-            dividerSize = 6
-        }
+        // A fixed-height band rather than a JSplitPane: the divider defaulted to the scroll pane's
+        // minimum (19px, one row) in the render preview and refused every attempt to place it, so the
+        // tree was effectively invisible. A fixed band with its own scrollbar is predictable, and the
+        // tree is a summary block rather than something to resize per session.
         val centerPanel = JPanel(BorderLayout())
-        centerPanel.add(split, BorderLayout.CENTER)
+        centerPanel.add(modelPlanHost, BorderLayout.NORTH)
+        centerPanel.add(scrollPane, BorderLayout.CENTER)
         centerPanel.add(detailsCardPanel, BorderLayout.SOUTH)
         add(centerPanel, BorderLayout.CENTER)
 
@@ -215,6 +220,11 @@ class LocalizePipeSwingPanel(
      */
     internal fun applyStateForPreview(state: ToolWindowUiState) = updateState(state)
 
+    /**
+     * The divider's position is otherwise whatever the split computes from preferred sizes, which
+     * gave the tree a one-row sliver in the render preview. Placing it once, at 30% of the height,
+     * makes first open deterministic; afterwards the user's drag wins.
+     */
     private fun configureColumnWidths() {
         val columnWidths = intArrayOf(100, 160, 180, 140, 70, 100, 220)
         for (i in columnWidths.indices) {
@@ -416,7 +426,7 @@ class LocalizePipeSwingPanel(
         rows: List<StringEntryRow>,
     ) {
         if (batches.isEmpty()) {
-            modelPlanScroll.isVisible = false
+            modelPlanHost.isVisible = false
             modelPlanSignature = null
             return
         }
@@ -443,9 +453,9 @@ class LocalizePipeSwingPanel(
         } finally {
             suppressTreeEvents = false
         }
-        modelPlanScroll.isVisible = true
-        modelPlanScroll.revalidate()
-        modelPlanScroll.repaint()
+        modelPlanHost.isVisible = true
+        modelPlanHost.revalidate()
+        modelPlanHost.repaint()
     }
 
     /**

@@ -50,18 +50,21 @@ class ModelPlanTreeTest {
         val first = root.getChildAt(0) as DefaultMutableTreeNode
         val firstBatch = first.userObject as ModelPlanTree.BatchNode
         assertEquals("index-translate:9b", firstBatch.callTag)
-        assertEquals("languages are children of the model", 3, first.childCount)
+        // "it" has nothing to do, so it is not listed; de and fr are.
+        assertEquals("only languages with work are children of the model", 2, first.childCount)
 
         val german = (0 until first.childCount)
             .map { first.getChildAt(it) as DefaultMutableTreeNode }
             .first { (it.userObject as ModelPlanTree.LanguageNode).localeTag == "de" }
         assertEquals("only work that needs doing appears", 2, german.childCount)
 
-        // Languages with nothing to do carry no leaves at all.
-        val es = (0 until (root.getChildAt(1) as DefaultMutableTreeNode).childCount)
-            .map { (root.getChildAt(1) as DefaultMutableTreeNode).getChildAt(it) as DefaultMutableTreeNode }
-            .first { (it.userObject as ModelPlanTree.LanguageNode).localeTag == "es" }
-        assertEquals(0, es.childCount)
+        // Languages with nothing to do are not listed at all: on a real run they buried the next
+        // model under a hundred "nothing to do" rows.
+        val secondBatch = root.getChildAt(1) as DefaultMutableTreeNode
+        val listed = (0 until secondBatch.childCount)
+            .map { ((secondBatch.getChildAt(it) as DefaultMutableTreeNode).userObject as ModelPlanTree.LanguageNode).localeTag }
+        // Both languages of the second batch are done (nl READY, es UP_TO_DATE), so it has no children.
+        assertEquals(emptyList<String>(), listed)
     }
 
     @Test
@@ -118,7 +121,8 @@ class ModelPlanTreeTest {
             tree.doLayout()
 
             val visibleRows = tree.rowCount
-            assertEquals("2 models + their languages, with no translations showing", 2 + 5, visibleRows)
+            // Two models plus the two languages that actually have work (it, es and nl are done).
+            assertEquals("2 models + 2 working languages, with no translations showing", 2 + 2, visibleRows)
 
             val labels = mutableListOf<String>()
             for (row in 0 until visibleRows) {
