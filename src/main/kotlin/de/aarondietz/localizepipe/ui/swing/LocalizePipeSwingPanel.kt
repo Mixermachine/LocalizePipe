@@ -277,7 +277,9 @@ class LocalizePipeSwingPanel(
             } else ""
             " ${newState.progressCurrent}/${newState.progressTotal}$speedText"
         } else ""
-        val headline = if (newState.isBusy) newState.activeOperation.displayName else newState.statusText
+        // statusText is the richer string (it names the model and its phase); the operation name was
+        // shown whenever the panel was busy, which hid exactly that information during a run.
+        val headline = newState.statusText.ifBlank { newState.activeOperation.displayName }
         val msgSuffix = if (newState.isBusy || newState.lastMessage.isNullOrBlank()) "" else " | ${newState.lastMessage}"
         statusLabel.text = "Status: $headline$progressText | Ready: $ready | Errors: $errors$msgSuffix"
 

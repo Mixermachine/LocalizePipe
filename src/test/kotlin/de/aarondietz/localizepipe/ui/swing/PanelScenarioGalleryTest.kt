@@ -1,0 +1,317 @@
+package de.aarondietz.localizepipe.ui.swing
+
+import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import de.aarondietz.localizepipe.model.ResourceKind
+import de.aarondietz.localizepipe.model.RowStatus
+import de.aarondietz.localizepipe.model.StringEntryRow
+import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
+import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import de.aarondietz.localizepipe.translation.BatchPhase
+import de.aarondietz.localizepipe.translation.BatchState
+import de.aarondietz.localizepipe.ui.toolwindow.LocalizePipeToolWindowController
+import de.aarondietz.localizepipe.ui.toolwindow.ToolWindowUiState
+import java.awt.Color
+import java.awt.Font
+import java.awt.image.BufferedImage
+import java.nio.file.Files
+import java.nio.file.Path
+
+/**
+ * Renders the tool window in a matrix of states and themes, measures each one, and writes a contact
+ * sheet.
+ *
+ * Purpose: a human can look at one image instead of running the IDE, and the measurements catch the
+ * failures a human would otherwise have to spot by eye — a blank render, content clipped off the
+ * right edge, a split that swallows the table.
+ *
+ * The measurements are the only thing this test can judge. It cannot tell whether a colour is
+ * pleasant, whether text is readable at the user's font size, or whether the block "feels" right.
+ */
+class PanelScenarioGalleryTest : BasePlatformTestCase() {
+
+    private data class Scenario(val name: String, val state: ToolWindowUiState, val width: Int = 1100, val height: Int = 760)
+
+    private val separator = System.lineSeparator()
+    private val outDir = Path.of("build", "tmp", "panel-gallery")
+
+    fun testTheGalleryRendersEveryScenarioWithContent() {
+        Files.createDirectories(outDir)
+        // Stale renders from an earlier run (a theme that is no longer available, say) would be
+        // mistaken for current output.
+        Files.list(outDir).use { stream -> stream.forEach { Files.deleteIfExists(it) } }
+        val report = StringBuilder()
+
+        var panel: LocalizePipeSwingPanel? = null
+        val rendered = mutableListOf<Pair<String, BufferedImage>>()
+
+        for (laf in listOf("Darcula", "Light")) {
+            val applied = installLookAndFeel(laf)
+            if (applied.startsWith("unavailable") || applied.startsWith("failed")) {
+                // This platform build only ships one theme. Rendering the same thing twice under a
+                // second label would be noise, so say what is missing and move on.
+                report.append("== theme: $laf SKIPPED — $applied ==").append(separator).append(separator)
+                continue
+            }
+            panel = LocalizePipeSwingPanel(
+                project,
+                LocalizePipeToolWindowController(
+                    project, TranslationSettingsService(), ProjectScanSettingsService(), testRootDisposable,
+                ),
+                testRootDisposable,
+            )
+            report.append("== theme: $laf (applied: $applied) ==").append(separator)
+
+            for (scenario in scenarios()) {
+                panel.applyStateForPreview(scenario.state)
+                panel.setSize(scenario.width, scenario.height)
+                layoutRecursively(panel)
+
+                val image = BufferedImage(scenario.width, scenario.height, BufferedImage.TYPE_INT_ARGB)
+                val graphics = image.createGraphics()
+                try {
+                    panel.paint(graphics)
+                } finally {
+                    graphics.dispose()
+                }
+
+                val metrics = measure(image, panel.background)
+                val fileName = "${laf.lowercase()}-${scenario.name}.png"
+                javax.imageio.ImageIO.write(image, "png", outDir.resolve(fileName).toFile())
+                rendered.add(fileName to image)
+
+                val trees = findComponents(panel, javax.swing.JTree::class.java)
+                val tables = findComponents(panel, javax.swing.JTable::class.java)
+                val treeBounds = trees.firstOrNull()?.let { "${it.width}x${it.height}" } ?: "none"
+                val tableBounds = tables.firstOrNull()?.let { "${it.width}x${it.height}" } ?: "none"
+                report.append(
+                    "%-16s %dx%d painted=%-6d bbox=%dx%d tree=%-9s(%d rows) table=%-9s(%d rows)".format(
+                        scenario.name, scenario.width, scenario.height, metrics.painted,
+                        metrics.right + 1, metrics.bottom + 1,
+                        treeBounds, trees.sumOf { it.rowCount },
+                        tableBounds, tables.sumOf { it.rowCount },
+                    ),
+                ).append(separator)
+
+                // A render that paints nothing is the failure this harness exists to catch.
+                assertTrue("${laf}/${scenario.name}: nothing painted", metrics.painted > 3000)
+                // A zero-size tree or table means the split collapsed one of them away.
+                for (tree in trees) {
+                    assertTrue("${laf}/${scenario.name}: the tree was laid out at zero size", tree.height > 0 && tree.width > 0)
+                }
+                for (table in tables) {
+                    assertTrue("${laf}/${scenario.name}: the table was laid out at zero size", table.height > 0 && table.width > 0)
+                }
+                // Content must not be cut off by the window edge.
+                assertTrue(
+                    "${laf}/${scenario.name}: content runs past the right edge (${metrics.right} >= ${scenario.width})",
+                    metrics.right < scenario.width,
+                )
+                assertTrue(
+                    "${laf}/${scenario.name}: content runs past the bottom (${metrics.bottom} >= ${scenario.height})",
+                    metrics.bottom < scenario.height,
+                )
+            }
+            report.append(separator)
+        }
+
+        writeContactSheet(rendered, report)
+        Files.writeString(outDir.resolve("report.txt"), report.toString())
+    }
+
+    private fun scenarios(): List<Scenario> {
+        val idle = ToolWindowUiState(
+            statusText = "Idle", hasCompletedInitialScan = true,
+            rows = sampleRows(6, withWork = false),
+        )
+        val queued = ToolWindowUiState(
+            statusText = "Translating — translategemma:12b: Waiting for slot (2/2)",
+            isBusy = true, hasCompletedInitialScan = true, progressCurrent = 0, progressTotal = 231,
+            rows = sampleRows(6, withWork = true),
+            modelPlan = listOf(
+                batch("index-translate:9b", 1, 2, BatchPhase.DONE, 120, listOf("de", "fr", "it")),
+                batch("translategemma:12b", 2, 2, BatchPhase.WAITING, 111, listOf("es", "nl", "pl")),
+            ),
+        )
+        val loading = queued.copy(
+            statusText = "Translating — translategemma:12b: Loading (2/2)",
+            modelPlan = queued.modelPlan.map {
+                if (it.callTag == "translategemma:12b") it.copy(phase = BatchPhase.LOADING) else it
+            },
+        )
+        val generating = queued.copy(
+            statusText = "Translating — translategemma:12b: Generating (2/2)",
+            progressCurrent = 141, currentTokenSpeed = 17.5f,
+            modelPlan = queued.modelPlan.map {
+                if (it.callTag == "translategemma:12b") it.copy(phase = BatchPhase.GENERATING) else it
+            },
+        )
+        val allDone = queued.copy(
+            statusText = "Idle", isBusy = false, progressCurrent = 231, progressTotal = 231,
+            rows = sampleRows(6, withWork = false),
+            modelPlan = queued.modelPlan.map { it.copy(phase = BatchPhase.DONE) },
+        )
+        val manyLanguages = queued.copy(
+            rows = sampleRows(40, withWork = true),
+            modelPlan = listOf(
+                batch("index-translate:9b", 1, 3, BatchPhase.GENERATING, 231, (1..120).map { "loc$it" }),
+                batch("translategemma:12b", 2, 3, BatchPhase.WAITING, 80, (121..200).map { "loc$it" }),
+                batch("index-translate:35b-opt", 3, 3, BatchPhase.WAITING, 31, (201..231).map { "loc$it" }),
+            ),
+        )
+
+        return listOf(
+            Scenario("idle", idle),
+            Scenario("queued", queued),
+            Scenario("loading", loading),
+            Scenario("generating", generating),
+            Scenario("done", allDone),
+            Scenario("many-languages", manyLanguages),
+            // The narrow case: does anything get clipped when the tool window is dragged small?
+            Scenario("narrow", generating, width = 420, height = 700),
+        )
+    }
+
+    private fun sampleRows(count: Int, withWork: Boolean): List<StringEntryRow> {
+        val locales = listOf("de", "fr", "it", "es", "nl", "pl", "pt", "sv", "da", "fi").take(count)
+        return locales.mapIndexed { index, locale ->
+            StringEntryRow(
+                id = "settings-$locale",
+                key = if (index % 3 == 0) "settings_title" else "settings_row_$index",
+                baseText = "Settings",
+                localizedText = null,
+                proposedText = if (withWork && index % 2 == 0) "Einstellungen" else null,
+                localeTag = locale,
+                localeQualifierRaw = locale,
+                localeFilePath = null,
+                resourceRootPath = "",
+                moduleName = null,
+                originKind = ResourceKind.ANDROID_RES,
+                status = when {
+                    !withWork -> RowStatus.UP_TO_DATE
+                    index == 2 -> RowStatus.ERROR
+                    index == 4 -> RowStatus.SOURCE_CHANGED
+                    else -> RowStatus.MISSING
+                },
+            )
+        }
+    }
+
+    private fun batch(
+        tag: String,
+        position: Int,
+        count: Int,
+        phase: BatchPhase,
+        rows: Int,
+        locales: List<String>,
+    ) = BatchState(tag, position, count, phase, rows, locales)
+
+    private data class Metrics(val painted: Int, val right: Int, val bottom: Int)
+
+    private fun measure(image: BufferedImage, background: Color): Metrics {
+        val bg = background.rgb
+        var painted = 0
+        var right = -1
+        var bottom = -1
+        for (y in 0 until image.height) {
+            for (x in 0 until image.width) {
+                val argb = image.getRGB(x, y)
+                if ((argb ushr 24) != 0 && argb != bg) {
+                    painted++
+                    if (x > right) right = x
+                    if (y > bottom) bottom = y
+                }
+            }
+        }
+        return Metrics(painted, right, bottom)
+    }
+
+    /** One vertical strip so a human opens one file instead of fourteen. */
+    private fun writeContactSheet(rendered: List<Pair<String, BufferedImage>>, report: StringBuilder) {
+        if (rendered.isEmpty()) return
+        val sheetWidth = 700
+        val labelHeight = 18
+        val scaled = rendered.map { (name, image) ->
+            val scale = sheetWidth.toDouble() / image.width
+            val height = (image.height * scale).toInt()
+            val copy = BufferedImage(sheetWidth, height + labelHeight, BufferedImage.TYPE_INT_ARGB)
+            val g = copy.createGraphics()
+            try {
+                g.color = Color(0x20, 0x20, 0x20)
+                g.fillRect(0, 0, sheetWidth, height + labelHeight)
+                g.drawImage(image, 0, labelHeight, sheetWidth, height, null)
+                g.color = Color.WHITE
+                g.font = Font(Font.SANS_SERIF, Font.PLAIN, 12)
+                g.drawString("$name  (${image.width}x${image.height})", 6, 13)
+            } finally {
+                g.dispose()
+            }
+            copy
+        }
+        val totalHeight = scaled.sumOf { it.height }
+        val sheet = BufferedImage(sheetWidth, totalHeight, BufferedImage.TYPE_INT_ARGB)
+        val g = sheet.createGraphics()
+        try {
+            var y = 0
+            for (image in scaled) {
+                g.drawImage(image, 0, y, null)
+                y += image.height
+            }
+        } finally {
+            g.dispose()
+        }
+        javax.imageio.ImageIO.write(sheet, "png", outDir.resolve("contact-sheet.png").toFile())
+        report.append("contact sheet: ").append(outDir.resolve("contact-sheet.png").toAbsolutePath()).append(separator)
+        report.append("individual renders: ").append(outDir.toAbsolutePath()).append(separator)
+        report.append(
+            "note: bounds are what the harness laid out; scroll viewports are not simulated, so a " +
+                "tall tree reports its full height rather than the visible slice.",
+        ).append(separator)
+    }
+
+    /**
+     * Installs an IntelliJ look-and-feel by <em>LaF</em> class name.
+     *
+     * `setLookAndFeel(String)` wants the LookAndFeel class, not the `LookAndFeelInfo` class -- passing
+     * the info class name throws ClassCastException, which is exactly what the first version of this
+     * helper did, silently rendering both themes in Metal. `LookAndFeelInfo.getClassName()` is the
+     * value to use.
+     */
+    private fun installLookAndFeel(name: String): String {
+        val candidates = if (name == "Darcula") {
+            listOf("com.intellij.ide.ui.laf.darcula.DarculaLookAndFeelInfo")
+        } else {
+            listOf(
+                "com.intellij.ide.ui.laf.LightLookAndFeelInfo",
+                "com.intellij.ide.ui.laf.intellij.LightIntelliJLookAndFeelInfo",
+            )
+        }
+        val failures = mutableListOf<String>()
+        for (candidate in candidates) {
+            val result = runCatching {
+                val info = Class.forName(candidate).getDeclaredConstructor().newInstance()
+                val lafClassName = info.javaClass.getMethod("getClassName").invoke(info) as String
+                javax.swing.UIManager.setLookAndFeel(lafClassName)
+                javax.swing.UIManager.getLookAndFeel().name
+            }
+            result.getOrNull()?.let { return it }
+            failures.add("$candidate -> ${result.exceptionOrNull()?.javaClass?.simpleName}: ${result.exceptionOrNull()?.message}")
+        }
+        return "unavailable (" + failures.joinToString("; ") + ")"
+    }
+
+    private fun layoutRecursively(container: java.awt.Container) {
+        container.doLayout()
+        for (child in container.components) {
+            if (child is java.awt.Container) layoutRecursively(child)
+        }
+    }
+
+    private fun <T : java.awt.Component> findComponents(container: java.awt.Container, type: Class<T>): List<T> {
+        val found = mutableListOf<T>()
+        for (child in container.components) {
+            if (type.isInstance(child)) found.add(type.cast(child))
+            if (child is java.awt.Container) found.addAll(findComponents(child, type))
+        }
+        return found
+    }
+}
