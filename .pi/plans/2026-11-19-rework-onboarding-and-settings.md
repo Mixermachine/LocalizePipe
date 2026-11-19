@@ -153,7 +153,7 @@ for approval instead: *consistency*, *steering messages were*, *less common lang
 `Not now` closes the wizard; the tool window empty state carries the requirement, and the toolbar
 `Finish setup` reopens at `nextIncomplete()`.
 
-**2 · Operation Mode** — where the models run. **Nothing about models or sizes on this page.**
+**2 · Operation Mode** — where the models run. Nothing about specific models on this page.
 
 ```
 Operation Mode.
@@ -165,18 +165,73 @@ Where would you like to install and run Ollama?
 Please note that the execution of LLMs can be compute intensive.
 A minimum of 16GB system OR GPU RAM is required.
 
+  Current mode: Local                          [ Recheck ]
+
+  16GB memory required      31 GB available           ok
+  20GB free disk required   126 GB available          ok
+  Ollama daemon             0.40.7, answering         ok
+
   (•) Local
-      Ollama 0.40.7 · answering                     [ Check again ]
+      Run the models on this machine.
 
   ( ) Remote
       [ http://192.168.1.50:11434          ]  [ Test ]
 ```
 
-This page answers exactly one question: *is there an Ollama we can talk to, and where is it*. The 16 GB
-sentence is the product's floor, checked as system **or** GPU memory; what the chosen mode actually needs
-is checked two pages later, where the set is known.
+Page order is deliberate: the findings sit **between** the mode in force and the choice, so the numbers
+are read before the radio buttons they explain.
 
-Local, with Ollama missing — the install guide:
+**The mode in force is always stated**, whether it was chosen earlier (resume), chosen on this page, or is
+the default. It is one line, and it is the first thing under the copy.
+
+**Local is checked and blocked when unsatisfied.** Requirements checked here are the floor every supported
+configuration needs, since the quality mode is not chosen yet: 16 GB of system **or** GPU memory, 20 GB of
+free disk, and a daemon that answers. If any fails, `Local` is not selectable, the failing row is marked,
+and `Remote` remains available:
+
+```
+  Current mode: Remote                         [ Recheck ]
+
+  16GB memory required      31 GB available           ok
+  20GB free disk required   4.1 GB available          SHORT
+  Ollama daemon             0.40.7, answering         ok
+
+  Free some disk space on this machine, then press Recheck.
+  Local models need about 20GB for the smallest setup.
+
+  ( ) Local            unavailable — only 4.1 GB free
+  (•) Remote
+```
+
+- `Local` keeps its place in the list when blocked, greyed with the reason, so the user learns what is
+  missing rather than watching an option vanish.
+- If the blocked mode was the stored one, the page **falls back to Remote** and says so; it never leaves the
+  selection empty.
+- `Recheck` re-runs all three checks without closing the wizard — the case being a user who cleared disk
+  space in Explorer and came back. The button is always present, and is the only way the state changes
+  after the page opens.
+
+**Remote shows information instead of checks.** We cannot verify another machine's memory or disk, so the
+page states the obligation rather than pretending to test it:
+
+```
+  Current mode: Remote                         [ Recheck ]
+
+  The remote machine must meet the requirements itself:
+  at least 16GB of RAM and 20GB of free disk for the
+  models, plus Ollama listening on a reachable address.
+  This page checks reachability only.
+
+  ( ) Local
+  (•) Remote
+      [ http://192.168.1.50:11434          ]  [ Test ]
+      Ollama 0.40.7 · 26 ms
+```
+
+`Test` checks the address and the daemon version, nothing about resources. An unreachable address is the
+only failure that disables `Continue`.
+
+Local with Ollama missing keeps the install guide, now inside the selection area:
 
 ```
   (•) Local
@@ -194,23 +249,14 @@ Local, with Ollama missing — the install guide:
       3  Verify here:                      [ Check again ]
 ```
 
-| state | line under `Local` | action |
+| state | findings band | selection |
 | --- | --- | --- |
-| not answering | install guide, steps 1–3 | `Download` / `Copy` / `Check again` |
-| installed, not running | "Ollama is installed but not running. Start it from the Start menu." | `Check again` |
-| answering | "Ollama 0.40.7 · answering" | `Continue` |
-| memory below 16 GB | "Needs 16 GB of system or GPU memory. This machine has 8 GB." | none; `Continue` disabled |
-
-Remote:
-
-```
-  ( ) Remote
-      [ http://192.168.1.50:11434          ]  [ Test ]
-      Ollama 0.40.7 · 26 ms
-      Reachable. That host's memory is its own responsibility.
-```
-
-No model list here either: a remote host is asked what it holds only after we know what the mode requires.
+| everything satisfied, Local | all three rows ok | `Local` selectable, `Continue` enabled |
+| memory short | row marked SHORT, sentence beneath | `Local` unavailable, `Remote` selectable |
+| disk short | row marked SHORT, sentence beneath | `Local` unavailable, `Remote` selectable |
+| daemon missing | row SHORT, install guide in the selection area | `Local` unavailable until `Check again` succeeds |
+| Local blocked and was stored | fallback to Remote, stated on the page | `Remote` selected |
+| Remote unreachable | info block, no local rows | `Continue` disabled |
 
 **3 · Operating mode** — the quality decision, and the first page that may quote a size.
 
