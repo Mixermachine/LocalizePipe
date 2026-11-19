@@ -140,6 +140,10 @@ class LocalizePipeSwingPanel(
         modelPlanTree.rowHeight = 20
         modelPlanTree.cellRenderer = ModelPlanTree.Renderer()
         modelPlanScroll.border = BorderFactory.createEmptyBorder()
+        // A split divider defaults to the top component's preferred height, and a scroll pane has
+        // none, so the tree claimed 481 of 760 px in the render preview. Pinning a preferred height
+        // makes the 30% intent hold on first open; the user can still drag it.
+        modelPlanScroll.preferredSize = java.awt.Dimension(0, 170)
         modelPlanScroll.isVisible = false
         modelPlanTree.addTreeExpansionListener(object : javax.swing.event.TreeExpansionListener {
             override fun treeExpanded(event: javax.swing.event.TreeExpansionEvent) = recordExpansion(event, true)
@@ -201,6 +205,15 @@ class LocalizePipeSwingPanel(
 
         updateState(currentState)
     }
+
+    /**
+     * Preview seam: renders an explicit state without a project scan.
+     *
+     * Only the platform render test uses it, to photograph the panel with rows and a model plan.
+     * Keeping it here rather than faking a controller means the preview goes through exactly the
+     * same rendering path as the tool window.
+     */
+    internal fun applyStateForPreview(state: ToolWindowUiState) = updateState(state)
 
     private fun configureColumnWidths() {
         val columnWidths = intArrayOf(100, 160, 180, 140, 70, 100, 220)
