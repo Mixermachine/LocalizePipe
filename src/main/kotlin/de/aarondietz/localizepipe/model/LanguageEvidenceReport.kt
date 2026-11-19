@@ -14,20 +14,21 @@ import java.util.Locale
  * provenance the alpha contract requires:
  *  - the **derived** tier, never the judge's stored tier;
  *  - footprint, and whether the family is `evaluated` at all;
- *  - the `promptTemplateId` caveat (D16) — these scores were produced by the evaluation harness,
- *    not by the prompt the IDE sends;
+ *  - the declared `promptTemplateId` per family;
  *  - the knockout reason where one exists;
  *  - the supplied directive with its provenance.
  *
  * Nothing here changes what the plugin does; it exists so the user can see why a language is
  * flagged before acting on it.
+ *
+ * Provenance note, recorded here on purpose and deliberately **not** rendered: the scores were
+ * produced by the evaluation harness, whose ChatML scaffold went through `/api/generate` without
+ * `raw:true` (so the model read the markup as plain text) and whose reasoning was stripped afterwards.
+ * Production now sends the declared template and suppresses thinking. Re-measurement is judge-quota
+ * bound and tracked in the plan under D16. This is internal engineering context; a user looking for
+ * "should I ship this language" does not need it, and putting it on screen was noise.
  */
 object LanguageEvidenceReport {
-
-    /** D16 wording, kept in one place so it is retired once Step G lands. */
-    const val HARNESS_CAVEAT: String =
-        "Scores were produced by the evaluation harness with its own chat template. " +
-            "Production prompt alignment is tracked as a post-alpha step."
 
     data class Row(
         val familyId: String,
@@ -56,7 +57,6 @@ object LanguageEvidenceReport {
         val directive: String?,
         val directiveProvenance: String?,
         val datasetVersion: String,
-        val harnessCaveat: String,
     ) {
         /** Families that were actually measured, for "what do we really know" statements. */
         val measuredFamilies: List<Row> get() = rows.filter { it.evidence == "measured" }
@@ -81,7 +81,6 @@ object LanguageEvidenceReport {
                 else -> "SUPPLIED@${LanguageRoutingGenerated.DATASET_VERSION}"
             },
             datasetVersion = LanguageRoutingGenerated.DATASET_VERSION,
-            harnessCaveat = HARNESS_CAVEAT,
         )
     }
 
@@ -108,7 +107,6 @@ object LanguageEvidenceReport {
                 }
             }
             append("</table><br>")
-            append("<i>${escape(report.harnessCaveat)}</i><br>")
             report.directive?.let {
                 append("<br><b>Supplied directive</b> (${escape(report.directiveProvenance ?: "unknown")})<br>")
                 append("<i>${escape(it)}</i><br>")

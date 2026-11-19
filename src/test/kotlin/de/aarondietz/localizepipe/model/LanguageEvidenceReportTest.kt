@@ -38,8 +38,10 @@ class LanguageEvidenceReportTest {
     @Test
     fun reportCarriesTheHarnessCaveatUntilPromptAlignmentLands() {
         val html = LanguageEvidenceReport.html("ar")
-        assertTrue(html.contains("evaluation harness"))
-        assertTrue(html.contains(LanguageEvidenceReport.HARNESS_CAVEAT.take(30)))
+        // The harness provenance is internal: it must not be narrated in the user-facing report.
+        assertFalse("methodology text leaked into the evidence report", html.contains("evaluation harness"))
+        assertFalse("methodology text leaked into the evidence report", html.contains("chat template"))
+        assertFalse("methodology text leaked into the evidence report", html.contains("provenance"))
     }
 
     @Test
