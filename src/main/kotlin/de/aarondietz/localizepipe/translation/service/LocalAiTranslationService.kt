@@ -4,6 +4,7 @@ import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.progress.ProcessCanceledException
 import de.aarondietz.localizepipe.generated.SteeringGenerated
 import de.aarondietz.localizepipe.model.LanguageTagResolver
+import de.aarondietz.localizepipe.model.LocaleDisplayUtil
 import de.aarondietz.localizepipe.model.SeverityEvaluator
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
@@ -178,10 +179,16 @@ class LocalAiTranslationService(
                 }
             }
 
+            // The measured scores were produced with a display name and a suppressed think block
+            // for the chatml families, and with Gemma codes for the start_of_turn families. Sending
+            // the same label the measurement used is what keeps the routing decision meaningful.
+            val rowTemplateId = ModelRouting.familyForTag(modelForRow)?.promptTemplateId
             val translatedRow = translateAndValidateRow(
                 row = row,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
+                promptTarget = targetLabelFor(rowTemplateId, targetLangCode, effectiveLocaleTag),
+                suppressThinking = rowTemplateId?.contains("think") == true,
                 languageInstructions = resolveInstructions(langSettings, effectiveLocaleTag, row.localeTag),
                 modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
@@ -295,6 +302,8 @@ class LocalAiTranslationService(
         row: StringEntryRow,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
@@ -309,6 +318,8 @@ class LocalAiTranslationService(
                 translationContext = row.translationContext,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
+                promptTarget = promptTarget,
+                suppressThinking = suppressThinking,
                 languageInstructions = languageInstructions,
                 modelOverride = modelOverride,
                 onChunk = onChunk,
@@ -368,6 +379,8 @@ class LocalAiTranslationService(
         translationContext: String?,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
@@ -382,6 +395,8 @@ class LocalAiTranslationService(
                     translationContext,
                     sourceLangCode,
                     targetLangCode,
+                    promptTarget = promptTarget,
+                    suppressThinking = suppressThinking,
                     languageInstructions = languageInstructions,
                     modelOverride = modelOverride,
                     onChunk = onChunk,
@@ -409,6 +424,8 @@ class LocalAiTranslationService(
         translationContext: String?,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
@@ -423,18 +440,13 @@ class LocalAiTranslationService(
         val baseTimeout = settings.requestTimeoutSeconds()
         val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())
 
-        val payload = buildJsonObject {
-            put("model", model)
-            put("stream", JsonPrimitive(true))
-            put("prompt", buildPrompt(baseText, sourceLangCode, targetLangCode, translationContext, languageInstructions))
-            put(
-                "options",
-                buildOllamaOptions(
-                    temperature = settings.temperature(),
-                    runtimeMode = settings.ollamaRuntimeMode(),
-                ),
-            )
-        }
+        val payload = buildOllamaPayload(
+            model = model,
+            prompt = buildPrompt(baseText, sourceLangCode, promptTarget, translationContext, languageInstructions),
+            temperature = settings.temperature(),
+            runtimeMode = settings.ollamaRuntimeMode(),
+            suppressThinking = suppressThinking,
+        )
 
         return executeOllamaStreamPost(
             url = "$baseUrl/api/generate",
@@ -738,6 +750,41 @@ class LocalAiTranslationService(
                     appendLine("Additional context: $normalizedContext")
                 }
                 append("Text: $baseText")
+            }
+        }
+
+        /**
+         * The label the prompt names the target language with. ChatML families were measured with an
+         * English display name; the start_of_turn families were measured with a Gemma code. Passing
+         * the wrong one is not cosmetic: `cnr_Latn` makes index-translate answer in Chinese, while
+         * "Montenegrin (Latin)" produces Montenegrin.
+         */
+        internal fun targetLabelFor(promptTemplateId: String?, gemmaCode: String, localeTag: String): String {
+            return if (promptTemplateId != null && promptTemplateId.contains("think")) {
+                LocaleDisplayUtil.localeDisplayName(localeTag)
+            } else {
+                gemmaCode
+            }
+        }
+
+        /**
+         * `think: false` is the only switch that suppresses the reasoning channel through
+         * `/api/generate`; `chat_template_kwargs.enable_thinking=false` is silently ignored there
+         * and the monologue streams into `response` verbatim.
+         */
+        internal fun buildOllamaPayload(
+            model: String,
+            prompt: String,
+            temperature: Float,
+            runtimeMode: OllamaRuntimeMode,
+            suppressThinking: Boolean,
+        ): JsonObject {
+            return buildJsonObject {
+                put("model", model)
+                put("stream", JsonPrimitive(true))
+                put("prompt", prompt)
+                if (suppressThinking) put("think", false)
+                put("options", buildOllamaOptions(temperature = temperature, runtimeMode = runtimeMode))
             }
         }
 

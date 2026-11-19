@@ -282,6 +282,28 @@ object ModelRouting {
     }
 
     /**
+     * Resolves the catalog family a concrete Ollama tag belongs to. Call tags are installed
+     * variants (`index-translate:9b-opt`, the `hf.co` pull, ...), so an exact match is tried first
+     * and a family-tag prefix second. Needed because the request shape is a property of the
+     * family's declared template, not of the machine's spelling of the tag.
+     */
+    fun familyForTag(tag: String): GeneratedModelFamily? {
+        val normalized = tag.trim()
+        if (normalized.isEmpty()) return null
+        val lower = normalized.lowercase()
+        val families = ModelCatalogGenerated.families
+
+        families.firstOrNull { it.ollamaTag == normalized }?.let { return it }
+        families.firstOrNull { family -> family.aliases.any { it == normalized } }?.let { return it }
+        // A machine that pulled the GGUF from Hugging Face holds `hf.co/<repo>:<quant>` instead of
+        // the Ollama tag, and still runs the same family with the same template.
+        families.firstOrNull { lower.startsWith("hf.co/" + it.hfRepoId.lowercase()) }?.let { return it }
+        // Installed variants carry suffixes the catalog tag does not have (`:9b-opt`).
+        return families.firstOrNull { lower.startsWith(it.ollamaTag.lowercase()) }
+            ?: families.firstOrNull { family -> family.aliases.any { lower.startsWith(it.lowercase()) } }
+    }
+
+    /**
      * E-5 execution plan: which rows run, in what order, and where the model must be unloaded.
      *
      * Rows that cannot be routed are drained first so they never interleave with a loaded model.
