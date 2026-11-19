@@ -299,6 +299,24 @@ class ModelRoutingTest {
     }
 
     @Test
+    fun planBatchesRunTheCheapestModelFirst() {
+        // Input is deliberately heaviest-first; the plan must reorder by cost, because a batch
+        // starts with a load the user waits through.
+        val tags = listOf("az", "ar") // az -> 35B in extended hybrid, ar -> 12B
+        val plan = ModelRouting.planExecution(
+            localeTags = tags,
+            mode = RoutingMode.EXTENDED_HYBRID,
+            selectedFamilyId = "translategemma-12b",
+            installed = InstalledModels.Unknown,
+        )
+        assertEquals(listOf("translategemma:12b", "index-translate:35b"), plan.batches.map { it.callTag })
+        // The row order follows the batches, so the unload sequence is the same story.
+        assertEquals(plan.batches.flatMap { it.rowIndices }, plan.order)
+        assertEquals(listOf("translategemma:12b", "index-translate:35b"), plan.unloadAfter.values.toList())
+        assertEquals(plan.order.size, plan.batchPositionByRow.size)
+    }
+
+    @Test
     fun modeFamilySetsMatchTheCatalogAndNeverIncludeADeprecatedFamily() {
         for (mode in RoutingMode.entries) {
             for (familyId in mode.familyIds) {

@@ -16,6 +16,8 @@ import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.BatchPhase
+import de.aarondietz.localizepipe.translation.BatchState
 import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
 import de.aarondietz.localizepipe.translation.TranslationOutputValidator
@@ -57,6 +59,8 @@ class LocalAiTranslationService(
         onRowTranslated: (translatedRow: StringEntryRow) -> Unit = {},
         shouldCancel: () -> Boolean = { false },
         languageSettings: Map<String, LanguageSettings> = emptyMap(),
+        /** Model-by-model lifecycle for the UI: queued, loading, generating, done. */
+        onBatchState: (List<BatchState>) -> Unit = {},
     ): List<StringEntryRow> {
         checkCanceled(shouldCancel)
         val sourceLangCode = TranslateGemmaLanguageMapper.toGemmaCode(sourceLocaleTagProvider()) ?: "eng_Latn"
@@ -106,10 +110,35 @@ class LocalAiTranslationService(
         val completedUnloads = HashSet<Int>()
         val unload: (String) -> Unit = modelUnloader ?: { tag -> unloadModel(tag) }
 
+        // One entry per batch up front, all queued: the UI shows the whole plan immediately rather
+        // than growing a list as models happen to start.
+        val displayTags = rows.map { row -> languageSettings[row.localeTag]?.translationLocaleTag ?: row.localeTag }
+        val batchStates = plan.batches.mapIndexed { position, batch ->
+            BatchState(
+                callTag = batch.callTag,
+                position = position + 1,
+                count = plan.batches.size,
+                phase = BatchPhase.WAITING,
+                totalRows = batch.rowIndices.size,
+                localeTags = batch.rowIndices.map { displayTags[it] },
+            )
+        }.toMutableList()
+        fun publishBatchStates() {
+            if (batchStates.isNotEmpty()) onBatchState(batchStates.toList())
+        }
+        publishBatchStates()
+
         try {
         for (index in plan.order) {
             val row = rows[index]
             checkCanceled(shouldCancel)
+
+            val batchPosition = plan.batchPositionByRow[index] ?: -1
+            if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.WAITING) {
+                // Reaching the first row of a batch is the moment its load begins.
+                batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.LOADING)
+                publishBatchStates()
+            }
 
             val langSettings = languageSettings[row.localeTag]
             if (langSettings?.disabled == true) {
@@ -192,6 +221,11 @@ class LocalAiTranslationService(
                 languageInstructions = resolveInstructions(langSettings, effectiveLocaleTag, row.localeTag),
                 modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
+                    if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.LOADING) {
+                        // The load is over: the first token is the first evidence of generation.
+                        batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.GENERATING)
+                        publishBatchStates()
+                    }
                     mutableRows[index] = row.copy(proposedText = partialText)
                     onProgress(mutableRows.toList(), processedCount, speed)
                 },
@@ -233,6 +267,10 @@ class LocalAiTranslationService(
                     runCatching { unload(tag) }
                         .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
                     completedUnloads.add(index)
+                }
+                if (batchPosition >= 0) {
+                    batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.DONE)
+                    publishBatchStates()
                 }
             }
         }

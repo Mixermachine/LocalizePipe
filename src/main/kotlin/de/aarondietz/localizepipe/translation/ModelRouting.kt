@@ -351,13 +351,38 @@ object ModelRouting {
      * Resolved rows are grouped by the concrete tag they will call, so each batch uses exactly one
      * model and the batch boundary is precisely the point where that model is no longer needed.
      */
+    /**
+     * One model's share of a run: every row that will call it, and what it costs to hold.
+     *
+     * Cost ordering matters because a batch is preceded by a load the user waits through. The
+     * cheapest model first keeps the first wait short, and the sequence never has two models
+     * resident at once regardless of the order.
+     */
+    data class Batch(
+        val callTag: String,
+        val rowIndices: List<Int>,
+        val storageGb: Double,
+        val runtimeGb: Double,
+    ) {
+        val costGb: Double get() = runtimeGb.coerceAtLeast(storageGb)
+    }
+
     data class ExecutionPlan(
         val order: List<Int>,
         val decisions: Map<Int, Decision>,
         /** Row index whose processing completes a batch -> the tag to unload afterwards. */
         val unloadAfter: Map<Int, String>,
+        /** The same batches, in execution order, for display and lifecycle reporting. */
+        val batches: List<Batch> = emptyList(),
     ) {
         val batchCount: Int get() = unloadAfter.size
+
+        /** Row index -> position in [batches], or -1 for rows that are not routed at all. */
+        val batchPositionByRow: Map<Int, Int> = buildMap {
+            batches.forEachIndexed { position, batch ->
+                batch.rowIndices.forEach { put(it, position) }
+            }
+        }
     }
 
     fun planExecution(
@@ -379,18 +404,39 @@ object ModelRouting {
             }
         }
 
-        // Deterministic order, so the same inputs always unload in the same sequence.
-        val orderedBatches = batches.entries.sortedBy { it.key }
+        // Cheapest model first, then deterministic by tag. Ordering by tag alone was arbitrary:
+        // it could put the 22 GB model first and make the user wait through the longest load for
+        // the least benefit. Residency is unaffected -- batches never overlap.
+        val orderedBatches = batches.entries
+            .map { (callTag, indices) ->
+                val family = familyForTag(callTag)
+                Batch(
+                    callTag = callTag,
+                    rowIndices = indices,
+                    storageGb = family?.storageGb ?: Double.MAX_VALUE,
+                    runtimeGb = family?.runtimeGb ?: family?.storageGb ?: Double.MAX_VALUE,
+                )
+            }
+            .sortedWith(
+                compareBy<Batch> { it.costGb }
+                    .thenBy { it.storageGb }
+                    .thenBy { it.callTag },
+            )
         val order = ArrayList<Int>(localeTags.size)
         order.addAll(unresolved)
         val unloadAfter = LinkedHashMap<Int, String>()
-        for ((callTag, indices) in orderedBatches) {
-            order.addAll(indices)
+        for (batch in orderedBatches) {
+            order.addAll(batch.rowIndices)
             // Unload after the last row of every batch, the final one included: when the run is
             // over that model is not needed either.
-            unloadAfter[indices.last()] = callTag
+            unloadAfter[batch.rowIndices.last()] = batch.callTag
         }
-        return ExecutionPlan(order = order, decisions = decisions, unloadAfter = unloadAfter)
+        return ExecutionPlan(
+            order = order,
+            decisions = decisions,
+            unloadAfter = unloadAfter,
+            batches = orderedBatches,
+        )
     }
 
     /**

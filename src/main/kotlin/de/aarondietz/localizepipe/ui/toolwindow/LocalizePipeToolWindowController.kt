@@ -19,6 +19,8 @@ import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.util.concurrency.AppExecutorUtil
 import de.aarondietz.localizepipe.apply.TranslationApplier
+import de.aarondietz.localizepipe.translation.BatchPhase
+import de.aarondietz.localizepipe.translation.BatchState
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.model.*
@@ -50,6 +52,10 @@ class LocalizePipeToolWindowController(
     @Volatile
     private var installedModelsCache: InstalledModels? = null
 
+    /** Latest batch lifecycle, so every progress tick can describe what the run is doing. */
+    @Volatile
+    private var batchStates: List<BatchState> = emptyList()
+
     private val translationService = LocalAiTranslationService(
         settings = settings,
         installedModelsProvider = { currentInstalledModels() },
@@ -60,6 +66,16 @@ class LocalizePipeToolWindowController(
      * would freeze the EDT for the whole timeout. Unknown until the background warm-up lands.
      */
     fun cachedInstalledModels(): InstalledModels = installedModelsCache ?: InstalledModels.Unknown
+
+    /**
+     * "Translating" alone said nothing during a load, which is 15-40 s of no visible work. Naming
+     * the model and its phase is the difference between "busy" and "hung".
+     */
+    private fun translateStatus(batches: List<BatchState>): String {
+        val active = batches.firstOrNull { it.phase == BatchPhase.LOADING || it.phase == BatchPhase.GENERATING }
+            ?: return "Translating"
+        return "Translating — ${active.callTag}: ${active.phase.label} (${active.position}/${active.count})"
+    }
 
     /**
      * Warm the cache off the EDT and repaint, so states that depend on installation (notably
@@ -426,6 +442,7 @@ class LocalizePipeToolWindowController(
         mutateState {
             copy(
                 statusText = "Translating",
+                modelPlan = emptyList(),
                 isBusy = true,
                 activeOperation = UiOperation.TRANSLATING,
                 progressCurrent = 0,
@@ -510,13 +527,22 @@ class LocalizePipeToolWindowController(
                                 val merged = rows.map { row -> partialById[row.id] ?: row }
                                 copy(
                                     rows = merged,
-                                    statusText = "Translating",
+                                    statusText = translateStatus(batchStates),
                                     isBusy = true,
                                     activeOperation = UiOperation.TRANSLATING,
                                     progressCurrent = processedCount,
                                     progressTotal = rowsToTranslate.size,
                                     currentTokenSpeed = speed,
                                     lastMessage = "Translating $processedCount / ${rowsToTranslate.size}$speedStr",
+                                )
+                            }
+                        },
+                        onBatchState = { batches ->
+                            batchStates = batches
+                            mutateState {
+                                copy(
+                                    modelPlan = batches,
+                                    statusText = translateStatus(batches),
                                 )
                             }
                         },
@@ -1000,6 +1026,8 @@ data class ToolWindowUiState(
     val progressTotal: Int = 0,
     val hasCompletedInitialScan: Boolean = false,
     val currentTokenSpeed: Float? = null,
+    /** Model batches for this run: queued, loading, generating, done. Empty when idle. */
+    val modelPlan: List<BatchState> = emptyList(),
 )
 
 enum class UiOperation(val displayName: String) {

@@ -182,6 +182,33 @@ launches), and `LP_VERDICTS_DIR` as a fixture seam. Verified: a started-but-idle
 it and writes no summary; a completed-plus-queued set exits 1 through the no-progress fallback with the
 full status line; `node --check` clean.
 
+## Phase 5 — Model plan in the tool window, cost-ordered batches (added 2026-11-19)
+
+Requested after Phase 1–4: show the LLM grouping in the UI, with each group's state next to it, and
+order the batches by cost.
+
+**Behaviour change — batch order.** `planExecution` used to emit batches alphabetically by tag, which
+could put the 22 GB model first and make the user wait through the longest load for nothing. Batches are
+now ordered by `costGb` (the larger of storage and runtime), then storage, then tag. Residency is
+unaffected: batches never overlap, and every boundary still unloads.
+
+**New state.** `BatchPhase` (WAITING / LOADING / GENERATING / DONE) and `BatchState` describe one model's
+slice of a run. `ExecutionPlan` now carries `batches` and a row→batch map, and the service publishes the
+full list on each transition: all WAITING up front, LOADING when a batch's first row is reached,
+GENERATING on the first streamed token, DONE at the unload boundary.
+
+**UI.** The tool window renders one line per batch under the status area — `1/2 · index-translate:9b —
+Loading · 120 row(s)` with the languages beneath, greyed once done — and the status line reads
+`Translating — index-translate:9b: Loading (1/2)` instead of a bare "Translating", which during a
+15–40 s load was indistinguishable from a hang.
+
+**Verified live** (opt-in `BatchLifecycleLiveTest`, real daemon): the published sequence was
+`9b=WAITING|12b=WAITING`, `9b=LOADING`, `9b=GENERATING`, `9b=DONE`, `12b=LOADING`, `12b=GENERATING`,
+`12b=DONE` — cheapest first, one model generating at a time, every phase observed.
+
+**Not verified:** the rendered look. The panel compiles and is driven by state, but nobody has looked at
+it in a running IDE.
+
 ## Out of scope, recorded so it is not mistaken for done
 
 - Gemini-judge-bound work: Step G's 30-language gate; P1's 15 languages including `de` and `fr`; the 60

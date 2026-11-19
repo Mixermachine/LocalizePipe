@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.ui.swing
 
+import com.intellij.ui.JBColor
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.actionSystem.*
@@ -50,6 +51,7 @@ class LocalizePipeSwingPanel(
     private val localesLabel = JBLabel()
     private val statusLabel = JBLabel()
     private val summaryLabel = JBLabel()
+    private val modelPlanPanel = JBPanel<JBPanel<*>>()
     private val progressBar = JProgressBar()
 
     // Details card components
@@ -120,6 +122,13 @@ class LocalizePipeSwingPanel(
         gbc.gridy++
         summaryLabel.foreground = summaryLabel.foreground.darker()
         infoPanel.add(summaryLabel, gbc)
+
+        // Model plan: which LLM runs when, and what it is doing. One line per batch, with the
+        // languages it will handle, because a batch starts with a load the user waits through.
+        gbc.gridy++
+        modelPlanPanel.layout = BoxLayout(modelPlanPanel, BoxLayout.Y_AXIS)
+        modelPlanPanel.isVisible = false
+        infoPanel.add(modelPlanPanel, gbc)
 
         topPanel.add(infoPanel)
         add(topPanel, BorderLayout.NORTH)
@@ -249,6 +258,8 @@ class LocalizePipeSwingPanel(
         }
 
         // Update Summary Line
+        renderModelPlan(newState.modelPlan)
+
         summaryLabel.text = if (!newState.hasCompletedInitialScan) {
             "Initial scan in progress. No translation data is available yet."
         } else {
@@ -353,6 +364,35 @@ class LocalizePipeSwingPanel(
      * What this machine has tuned, so the operator's own work is visible where the verdict is
      * explained instead of only being honoured invisibly.
      */
+    /**
+     * Renders the run's model batches: group header with its phase, then the languages under it.
+     * Rebuilt from state, so it also shows the plan before anything has loaded.
+     */
+    private fun renderModelPlan(batches: List<de.aarondietz.localizepipe.translation.BatchState>) {
+        modelPlanPanel.removeAll()
+        if (batches.isEmpty()) {
+            modelPlanPanel.isVisible = false
+            modelPlanPanel.revalidate()
+            modelPlanPanel.repaint()
+            return
+        }
+        for (batch in batches) {
+            val label = JBLabel(
+                "<html><b>${batch.position}/${batch.count} &middot; ${escapeForDisplay(batch.callTag)}</b>" +
+                    " &mdash; ${batch.phase.label} &middot; ${batch.totalRows} row(s)<br>" +
+                    "<span style='color:gray'>${escapeForDisplay(batch.localeSummary())}</span></html>",
+            )
+            label.font = label.font.deriveFont(label.font.size2D - 1f)
+            if (batch.phase == de.aarondietz.localizepipe.translation.BatchPhase.DONE) {
+                label.foreground = JBColor.GRAY
+            }
+            modelPlanPanel.add(label)
+        }
+        modelPlanPanel.isVisible = true
+        modelPlanPanel.revalidate()
+        modelPlanPanel.repaint()
+    }
+
     private fun machineTuningNotes(installed: de.aarondietz.localizepipe.translation.InstalledModels): List<String> {
         return when (installed) {
             is de.aarondietz.localizepipe.translation.InstalledModels.Known -> installed.profiles.values
