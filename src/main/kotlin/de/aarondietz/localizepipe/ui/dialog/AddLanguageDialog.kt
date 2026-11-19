@@ -200,6 +200,7 @@ private class AddLanguageDialog(
 
         val initialSettings = if (applyRecommendationCheckBox.isVisible && applyRecommendationCheckBox.isSelected) {
             val rec = LanguageRecommendationRegistry.findRecommendation(localeTag)
+            ?: LanguageRecommendationRegistry.directiveRecommendation(localeTag)
             if (rec?.recommendedOverrideTag != null || rec?.recommendedInstructions != null) {
                 LanguageSettings(
                     translationLocaleTag = rec.recommendedOverrideTag,
@@ -346,6 +347,7 @@ private class AddLanguageDialog(
         val selectedOption = localeComboBox.selectedItem as? LocaleOption
         val localeTag = selectedOption?.tag
         val rec = LanguageRecommendationRegistry.findRecommendation(localeTag)
+            ?: LanguageRecommendationRegistry.directiveRecommendation(localeTag)
         recommendationPanel.setRecommendation(rec)
 
         val hasActionableSetting = rec?.recommendedOverrideTag != null || rec?.recommendedInstructions != null

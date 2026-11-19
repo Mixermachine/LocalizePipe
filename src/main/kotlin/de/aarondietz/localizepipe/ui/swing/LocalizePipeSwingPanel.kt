@@ -21,6 +21,7 @@ import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.settings.LocalizePipeSettingsConfigurable
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.ui.dialog.KeyTranslationsDialog
+import de.aarondietz.localizepipe.ui.dialog.LanguageEvidenceDialog
 import de.aarondietz.localizepipe.ui.dialog.chooseDeleteTranslationTarget
 import de.aarondietz.localizepipe.ui.dialog.openLanguageSettingsDialog
 import de.aarondietz.localizepipe.ui.toolwindow.LocalizePipeToolWindowController
@@ -39,6 +40,8 @@ class LocalizePipeSwingPanel(
     private var selectedDeleteTargetId: String? = null
 
     private var currentState: ToolWindowUiState = controller.snapshot()
+
+    init { controller.warmInstalledModels() }
     private var groupedRows: List<GroupedStringRow> = emptyList()
 
     private val tableModel = GroupedRowsTableModel()
@@ -75,6 +78,7 @@ class LocalizePipeSwingPanel(
             add(ToggleScopeAction())
             add(RescanAction())
             add(TranslateOrCancelAction())
+            add(TranslateSelectedAction())
             add(DeleteTranslationAction())
             add(LanguageSettingsAction())
             add(SettingsAction())
@@ -284,10 +288,13 @@ class LocalizePipeSwingPanel(
             // D-4: one severity computation per visible language per refresh, memoized in the
             // evaluator; the row loop below only looks values up.
             val settings = project.service<TranslationSettingsService>()
+            // The installed set is passed in, not defaulted: without it RED_UPGRADE could never
+            // be produced, so a state the evaluator supports was unreachable in the product.
             val severityByTag = SeverityEvaluator.modeIndex(
                 mode = settings.routingMode,
                 localeTags = selectedGroup.rows.map { it.localeTag },
                 selectedFamilyId = settings.selectedFamilyId(),
+                installed = controller.cachedInstalledModels(),
                 sourceLocaleTag = sourceLocaleTag,
             )
             val sortedLocaleRows = selectedGroup.rows.sortedBy { it.localeTag }
@@ -295,6 +302,15 @@ class LocalizePipeSwingPanel(
                 val severity = severityByTag[LanguageTagResolver.displayTag(row.localeTag) ?: row.localeTag]
                 val localeLabel = localeDisplayLabel(row.localeTag) +
                     (severity?.let { LanguageSeverityIndicator.suffix(it, row.localeTag) } ?: "")
+                if (severity != null) {
+                    // The verdict is explained here instead of only in a modal language dialog.
+                    val why = JButton("Why?").apply {
+                        toolTipText = "What was measured for ${row.localeTag}, and what was not"
+                        addActionListener { LanguageEvidenceDialog.show(project, row.localeTag) }
+                    }
+                    perLocaleDetailsPanel.add(why, innerGbc)
+                    innerGbc.gridy++
+                }
                 val proposed = row.proposedText
                 val message = row.message
 
@@ -408,6 +424,43 @@ class LocalizePipeSwingPanel(
         override fun actionPerformed(e: AnActionEvent) {
             controller.rescan()
         }
+    }
+
+    /**
+     * Translates the selected keys only. Without it the smallest unit of work was the whole
+     * project, so one new key meant re-running every missing row in every language.
+     */
+    private inner class TranslateSelectedAction : AnAction(), CustomComponentAction {
+        override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
+
+        override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+        }
+
+        override fun update(e: AnActionEvent) {
+            val selected = selectedRowIds()
+            e.presentation.text = if (selected.isEmpty()) "Translate Selected" else "Translate Selected (${selected.size})"
+            e.presentation.description = "Translate only the selected keys"
+            e.presentation.isEnabled = !currentState.isBusy && selected.isNotEmpty()
+        }
+
+        override fun actionPerformed(e: AnActionEvent) {
+            val selected = selectedRowIds()
+            if (selected.isEmpty()) return
+            controller.translateRowsOf(selected)
+        }
+    }
+
+    /** Row ids (one per key/locale pair) for the table selection. */
+    private fun selectedRowIds(): Set<String> {
+        val indices = table.selectedRows
+        if (indices.isEmpty()) return emptySet()
+        val ids = HashSet<String>()
+        for (index in indices) {
+            val group = groupedRows.getOrNull(table.convertRowIndexToModel(index)) ?: continue
+            group.rows.forEach { ids.add(it.id) }
+        }
+        return ids
     }
 
     private inner class TranslateOrCancelAction : AnAction(), CustomComponentAction {

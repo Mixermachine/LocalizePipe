@@ -261,6 +261,27 @@ object ModelRouting {
     }
 
     /**
+     * Tag to use when nothing in the mode was measured for a language.
+     *
+     * A language with no measurement is an absence of evidence, not evidence of failure, so it
+     * must not be harder to translate than a language the data says is bad. The caller decides
+     * whether to use this; the routing table itself still reports "not measured".
+     */
+    fun fallbackTag(
+        mode: RoutingMode,
+        selectedFamilyId: String?,
+        installed: InstalledModels,
+    ): String? {
+        val preferred = when (mode) {
+            RoutingMode.SPECIFIC -> selectedFamilyId
+            else -> mode.familyIds.lastOrNull()
+        } ?: mode.familyIds.firstOrNull()
+        val family = preferred?.let { ModelCatalogGenerated.family(it) } ?: return null
+        if (family.deprecated) return null
+        return installed.tagFor(family)
+    }
+
+    /**
      * E-5 execution plan: which rows run, in what order, and where the model must be unloaded.
      *
      * Rows that cannot be routed are drained first so they never interleave with a loaded model.

@@ -59,6 +59,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
     private lateinit var removeAddedTrailingPeriodCheckBox: JCheckBox
+    private lateinit var allowBelowBarCheckBox: JCheckBox
     private lateinit var ollamaProviderPanel: JPanel
     private lateinit var huggingFaceProviderPanel: JPanel
     private lateinit var modelGuidanceLabel: JLabel
@@ -111,6 +112,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             JCheckBox("Remove trailing '.' when source text has no trailing '.'").apply {
                 toolTipText = "Prevents model-added final dots when the original text does not end with a dot."
             }
+        allowBelowBarCheckBox = JCheckBox("Allow translating languages measured below the quality bar").apply {
+            toolTipText = "Off by default: a language the evaluation measures as failing is refused, " +
+                "with a per-language reason. Turn this on to translate it anyway."
+        }
         detectedSystemRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
         detectedAvailableStorageGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()
         recommendedGemmaSize = TranslateGemmaSizingGuide.recommendedSize(detectedSystemRamGb)
@@ -230,6 +235,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 FormBuilder.createFormBuilder()
                     .addSeparator()
                     .addComponent(removeAddedTrailingPeriodCheckBox)
+                    .addComponent(allowBelowBarCheckBox)
                     .addLabeledComponent("Request timeout (seconds)", timeoutSecondsSpinner)
                     .addLabeledComponent("Retry count", retryCountSpinner)
                     .addLabeledComponent("Temperature", temperatureSpinner)
@@ -300,6 +306,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 selectedModel(huggingFaceModelCombo) != appSettings.huggingFaceModel() ||
                 huggingFaceTokenField.text.trim() != appSettings.huggingFaceToken() ||
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
+                allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
                 (timeoutSecondsSpinner.value as Number).toLong() != appSettings.requestTimeoutSeconds() ||
                 (retryCountSpinner.value as Number).toInt() != appSettings.retryCount() ||
                 (temperatureSpinner.value as Number).toFloat() != appSettings.temperature()
@@ -328,6 +335,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         appSettings.huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" }
         appSettings.huggingFaceToken = huggingFaceTokenField.text.trim()
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
+        appSettings.setAllowBelowBarTranslationsFromUi(allowBelowBarCheckBox.isSelected)
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
         appSettings.retryCountConfig = (retryCountSpinner.value as Number).toInt()
         appSettings.temperatureConfig = (temperatureSpinner.value as Number).toFloat()
@@ -353,6 +361,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         huggingFaceModelCombo.selectedItem = appSettings.huggingFaceModel()
         huggingFaceTokenField.text = appSettings.huggingFaceToken()
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
+        allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
         timeoutSecondsSpinner.value = appSettings.requestTimeoutSeconds()
         retryCountSpinner.value = appSettings.retryCount()
         temperatureSpinner.value = appSettings.temperature().toDouble()

@@ -56,6 +56,13 @@ class TranslationSettingsService :
         var huggingFaceModel by string()
         var huggingFaceApiToken by string("")
 
+        /**
+         * D18: languages the dataset measures as below the accepted bar are refused by default.
+         * Absence of a measurement is treated as best-effort instead, so a language nobody judged
+         * is not harder to translate than one the data says is bad.
+         */
+        var allowBelowBarTranslations by property(false)
+
         // Shared generation defaults
         var temperature by property(0.1f)
         var timeoutSeconds by property(45L)
@@ -86,6 +93,13 @@ class TranslationSettingsService :
      * string or a deprecated fallback, so a caller cannot accidentally send a request to a model
      * this plugin never evaluated.
      */
+    /** True once the user explicitly accepts translating languages measured below the bar. */
+    fun allowBelowBarTranslations(): Boolean = state.allowBelowBarTranslations
+
+    fun setAllowBelowBarTranslationsFromUi(value: Boolean) {
+        state.allowBelowBarTranslations = value
+    }
+
     var ollamaModel: String?
         get() {
             val storedModel = state.ollamaModel?.trim().orEmpty()

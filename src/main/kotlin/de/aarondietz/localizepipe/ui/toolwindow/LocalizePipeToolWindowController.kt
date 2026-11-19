@@ -55,6 +55,26 @@ class LocalizePipeToolWindowController(
         installedModelsProvider = { currentInstalledModels() },
     ) { projectScanSettings.sourceLocaleTag() }
 
+    /**
+     * Snapshot for the UI. Never queries Ollama on the caller's thread: an unreachable daemon
+     * would freeze the EDT for the whole timeout. Unknown until the background warm-up lands.
+     */
+    fun cachedInstalledModels(): InstalledModels = installedModelsCache ?: InstalledModels.Unknown
+
+    /**
+     * Warm the cache off the EDT and repaint, so states that depend on installation (notably
+     * RED_UPGRADE) become reachable without waiting for a translation run to populate it.
+     */
+    fun warmInstalledModels() {
+        installedModelsCache = null
+        scheduler.execute {
+            runCatching { currentInstalledModels() }
+            ApplicationManager.getApplication().invokeLater {
+                if (!project.isDisposed) listeners.forEach { it.invoke() }
+            }
+        }
+    }
+
     private fun currentInstalledModels(): InstalledModels {
         installedModelsCache?.let { return it }
         val names = OllamaModelAvailabilityChecker.installedModelNames(settings.ollamaBaseUrl(), timeoutSeconds = 5)
@@ -271,7 +291,14 @@ class LocalizePipeToolWindowController(
         })
     }
 
-    fun translate() {
+    fun translate() = translateRowsOf(null)
+
+    /**
+     * Translate only the given rows. Without this the smallest unit of work was the whole project,
+     * so adding one key meant re-running every missing row in every language to translate it.
+     * A null scope keeps the previous whole-project behaviour.
+     */
+    fun translateRowsOf(scopeRowIds: Set<String>?) {
         if (isBusy()) {
             LOG.debug("Translate ignored because another operation is in progress")
             mutateState { copy(lastMessage = "Translation already in progress") }
@@ -283,14 +310,16 @@ class LocalizePipeToolWindowController(
 
         val (rowsToTranslate, rowsToWrite) = synchronized(lock) {
             val rows = state.rows
-            val translatable = rows.filter { row ->
+            val inScope = { id: String -> scopeRowIds == null || id in scopeRowIds }
+            val translatable = rows.filter { row -> inScope(row.id) && (
+                row.status == RowStatus.MISSING ||
                 row.status == RowStatus.MISSING ||
                         row.status == RowStatus.IDENTICAL ||
                         row.status == RowStatus.SOURCE_CHANGED ||
-                        row.status == RowStatus.ERROR
+                        row.status == RowStatus.ERROR)
             }
             val writable = rows.filter { row ->
-                !row.proposedText.isNullOrBlank() && row.status != RowStatus.ERROR
+                inScope(row.id) && !row.proposedText.isNullOrBlank() && row.status != RowStatus.ERROR
             }
             translatable to writable
         }

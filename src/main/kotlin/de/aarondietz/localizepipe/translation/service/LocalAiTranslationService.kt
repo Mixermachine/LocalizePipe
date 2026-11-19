@@ -2,6 +2,9 @@ package de.aarondietz.localizepipe.translation.service
 
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.progress.ProcessCanceledException
+import de.aarondietz.localizepipe.generated.SteeringGenerated
+import de.aarondietz.localizepipe.model.LanguageTagResolver
+import de.aarondietz.localizepipe.model.SeverityEvaluator
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.scan.LanguageSettings
@@ -91,11 +94,12 @@ class LocalAiTranslationService(
         // E-5 residency policy: route every row first, then run them grouped by the concrete model
         // they call, unloading at each boundary. The installed set is resolved ONCE: doing it inside
         // a comparator meant a /api/tags request per comparison.
+        val installedForPlan = installedModelsProvider()
         val plan = ModelRouting.planExecution(
             localeTags = rows.map { row -> languageSettings[row.localeTag]?.translationLocaleTag ?: row.localeTag },
             mode = routingMode,
             selectedFamilyId = settings.selectedFamilyId(),
-            installed = installedModelsProvider(),
+            installed = installedForPlan,
         )
         var processedCount = 0
         val completedUnloads = HashSet<Int>()
@@ -127,13 +131,44 @@ class LocalAiTranslationService(
             // E-3/E-4: the decision was made when planning; a refusal stays visible rather than
             // falling back to some other model.
             val decision = plan.decisions.getValue(index)
+            // D18: below-bar languages are refused by default; unmeasured ones are best-effort.
+            // The previous policy was the reverse, which made an untested language harder to
+            // translate than one the dataset had already judged as failing.
+            val severity = if (routingMode == settings.routingMode) {
+                SeverityEvaluator.evaluateForMode(
+                    mode = routingMode,
+                    localeTag = effectiveLocaleTag,
+                    selectedFamilyId = settings.selectedFamilyId(),
+                    installed = installedForPlan,
+                    sourceLocaleTag = sourceLocaleTagProvider(),
+                )
+            } else {
+                null
+            }
+            if (severity?.isRed == true && !settings.allowBelowBarTranslations()) {
+                val reason = severity.reason ?: "measured below the accepted quality bar"
+                LOG.info("Refusing '$effectiveLocaleTag': $reason")
+                mutableRows[index] = row.copy(
+                    status = RowStatus.ERROR,
+                    message = "$reason. Enable 'Allow translating below-bar languages' in Settings to override.",
+                )
+                onProgress(mutableRows.toList(), ++processedCount, null)
+                continue
+            }
+
+            var unmeasuredNote: String? = null
             val modelForRow = when (decision) {
                 is ModelRouting.Decision.Resolved -> decision.callTag
                 is ModelRouting.Decision.NotMeasured -> {
-                    LOG.info("No measured model for '$effectiveLocaleTag': ${decision.reason}")
-                    mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
-                    onProgress(mutableRows.toList(), ++processedCount, null)
-                    continue
+                    val fallback = ModelRouting.fallbackTag(routingMode, settings.selectedFamilyId(), installedForPlan)
+                    if (fallback == null) {
+                        mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
+                        onProgress(mutableRows.toList(), ++processedCount, null)
+                        continue
+                    }
+                    LOG.info("No measurement for '$effectiveLocaleTag'; best-effort with '$fallback'")
+                    unmeasuredNote = "${decision.reason}; translated best-effort with $fallback"
+                    fallback
                 }
                 is ModelRouting.Decision.Blocked -> {
                     LOG.warn("Routing blocked for '$effectiveLocaleTag': ${decision.reason}")
@@ -147,14 +182,18 @@ class LocalAiTranslationService(
                 row = row,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
-                languageInstructions = langSettings?.instructions,
+                languageInstructions = resolveInstructions(langSettings, effectiveLocaleTag, row.localeTag),
                 modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
                     mutableRows[index] = row.copy(proposedText = partialText)
                     onProgress(mutableRows.toList(), processedCount, speed)
                 },
             )
-            mutableRows[index] = translatedRow
+            mutableRows[index] = if (unmeasuredNote != null && translatedRow.status == RowStatus.READY) {
+                translatedRow.copy(message = unmeasuredNote)
+            } else {
+                translatedRow
+            }
 
             if (translatedRow.status == RowStatus.READY && !translatedRow.proposedText.isNullOrBlank()) {
                 try {
@@ -216,6 +255,34 @@ class LocalAiTranslationService(
         } else {
             LOG.warn("Ollama did not confirm unloading '$tag'")
         }
+    }
+
+    /**
+     * D18: the instruction sent to the model.
+     *
+     * Precedence is explicit-over-measured. A project's own instruction wins, because it is the
+     * only place a user can express intent the dataset cannot know. Otherwise the measured
+     * directive is used, which is what the routing scores were produced under — before this,
+     * production translated with no instruction at all while the tables justified their choices
+     * with steered scores, so the data and the execution path disagreed.
+     *
+     * The fallback is deliberately transient: it is not written into the project settings, so a
+     * dataset refresh silently improves prompts without editing the user's file.
+     */
+    internal fun resolveInstructions(
+        langSettings: LanguageSettings?,
+        effectiveLocaleTag: String,
+        rowLocaleTag: String,
+    ): String? {
+        val explicit = langSettings?.instructions?.takeIf { it.isNotBlank() }
+        if (explicit != null) return explicit
+        val generated = SteeringGenerated.directive(effectiveLocaleTag)
+            ?: SteeringGenerated.directive(rowLocaleTag)
+            ?: LanguageTagResolver.displayTag(effectiveLocaleTag)?.let { SteeringGenerated.directive(it) }
+        if (generated != null) {
+            LOG.debug("Using measured steering directive for '$effectiveLocaleTag' from ${SteeringGenerated.DATASET_VERSION}")
+        }
+        return generated
     }
 
     private fun checkCanceled(shouldCancel: () -> Boolean) {
