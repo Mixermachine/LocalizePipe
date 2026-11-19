@@ -238,6 +238,23 @@ These LLMs are available in multiple variants.
       required to run these models.
 ```
 
+**Your copy is used verbatim and in full.** The intro ("Not all LLMs are equally good in all languages"), the
+evaluation sentence, the variants sentence, and both option blocks — label, parenthetical, and body — appear
+exactly as written. The single open value in it, `XGB free disk space`, is filled with **60 GB**: 54.2 GB of
+weights measured from `/api/tags` (9B 6.4, 12B 8.1, 27B 17.4, 35B 22.3) plus headroom for a variant and
+Ollama's own overhead.
+
+Requirements per mode, which is what the band and the greying are computed from:
+
+| mode | memory | free disk | weights |
+| --- | --- | --- | --- |
+| Small Hybrid | 16 GB | 20 GB | 9B + 12B = 14.5 GB |
+| Extended Hybrid | 32 GB | 60 GB | 9B + 12B + 27B + 35B = 54.2 GB |
+
+**The option copy never changes between states.** Local-satisfied, Local-short and Remote all render the same
+two option blocks with the same wording; only the band above them differs. The `…` in the sketches below is
+shorthand in this document, never truncation in the UI — the page shows full text always.
+
 When the machine cannot hold the mode under consideration, the warning sits **above the options**, the
 offending row is marked, and the option is greyed with its reason:
 
