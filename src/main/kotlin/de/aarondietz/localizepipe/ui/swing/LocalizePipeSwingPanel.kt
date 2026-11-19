@@ -31,6 +31,8 @@ import java.awt.*
 import java.util.*
 import javax.swing.*
 import javax.swing.table.AbstractTableModel
+import javax.swing.tree.DefaultMutableTreeNode
+import javax.swing.tree.DefaultTreeModel
 
 class LocalizePipeSwingPanel(
     private val project: Project,
@@ -51,7 +53,14 @@ class LocalizePipeSwingPanel(
     private val localesLabel = JBLabel()
     private val statusLabel = JBLabel()
     private val summaryLabel = JBLabel()
-    private val modelPlanPanel = JBPanel<JBPanel<*>>()
+    private val modelPlanTree = JTree()
+    private val modelPlanScroll = JBScrollPane(modelPlanTree)
+    private var modelPlanSignature: String? = null
+    /** Languages and models the user expanded; a rebuild must not fold them back. */
+    private val expandedLanguages = mutableSetOf<String>()
+    /** Models start expanded, so the exception is the one the user closed. */
+    private val collapsedBatches = mutableSetOf<String>()
+    private var suppressTreeEvents = false
     private val progressBar = JProgressBar()
 
     // Details card components
@@ -123,15 +132,28 @@ class LocalizePipeSwingPanel(
         summaryLabel.foreground = summaryLabel.foreground.darker()
         infoPanel.add(summaryLabel, gbc)
 
-        // Model plan: which LLM runs when, and what it is doing. One line per batch, with the
-        // languages it will handle, because a batch starts with a load the user waits through.
-        gbc.gridy++
-        modelPlanPanel.layout = BoxLayout(modelPlanPanel, BoxLayout.Y_AXIS)
-        modelPlanPanel.isVisible = false
-        infoPanel.add(modelPlanPanel, gbc)
-
         topPanel.add(infoPanel)
         add(topPanel, BorderLayout.NORTH)
+
+        // The run as a tree: model (expanded) -> language (collapsed) -> translations needing work.
+        // Models are what the user waits for; 231 expanded languages would be a wall of text.
+        modelPlanTree.isRootVisible = false
+        modelPlanTree.showsRootHandles = true
+        modelPlanTree.rowHeight = 20
+        modelPlanTree.cellRenderer = ModelPlanTree.Renderer()
+        modelPlanScroll.border = BorderFactory.createEmptyBorder()
+        modelPlanScroll.isVisible = false
+        modelPlanTree.addTreeExpansionListener(object : javax.swing.event.TreeExpansionListener {
+            override fun treeExpanded(event: javax.swing.event.TreeExpansionEvent) = recordExpansion(event, true)
+            override fun treeCollapsed(event: javax.swing.event.TreeExpansionEvent) = recordExpansion(event, false)
+        })
+        modelPlanTree.addTreeSelectionListener {
+            val payload = (modelPlanTree.lastSelectedPathComponent as? DefaultMutableTreeNode)?.userObject
+            if (payload is ModelPlanTree.TranslationNode) {
+                controller.selectRow(payload.rowId)
+                updateDetailsPanel()
+            }
+        }
 
         // Table
         table.selectionModel.selectionMode = ListSelectionModel.SINGLE_SELECTION
@@ -169,8 +191,13 @@ class LocalizePipeSwingPanel(
         // Details Panel at bottom
         setupDetailsCard()
 
+        val split = JSplitPane(JSplitPane.VERTICAL_SPLIT, modelPlanScroll, scrollPane).apply {
+            resizeWeight = 0.3
+            border = BorderFactory.createEmptyBorder()
+            dividerSize = 6
+        }
         val centerPanel = JPanel(BorderLayout())
-        centerPanel.add(scrollPane, BorderLayout.CENTER)
+        centerPanel.add(split, BorderLayout.CENTER)
         centerPanel.add(detailsCardPanel, BorderLayout.SOUTH)
         add(centerPanel, BorderLayout.CENTER)
 
@@ -258,7 +285,7 @@ class LocalizePipeSwingPanel(
         }
 
         // Update Summary Line
-        renderModelPlan(newState.modelPlan)
+        renderModelPlan(newState.modelPlan, newState.rows)
 
         summaryLabel.text = if (!newState.hasCompletedInitialScan) {
             "Initial scan in progress. No translation data is available yet."
@@ -360,35 +387,70 @@ class LocalizePipeSwingPanel(
         }
     }
 
+    private fun recordExpansion(event: javax.swing.event.TreeExpansionEvent, expanded: Boolean) {
+        if (suppressTreeEvents) return
+        when (val payload = (event.path.lastPathComponent as? DefaultMutableTreeNode)?.userObject) {
+            is ModelPlanTree.LanguageNode ->
+                if (expanded) expandedLanguages.add(payload.localeTag) else expandedLanguages.remove(payload.localeTag)
+            is ModelPlanTree.BatchNode ->
+                if (expanded) collapsedBatches.remove(payload.callTag) else collapsedBatches.add(payload.callTag)
+            else -> Unit
+        }
+    }
+
+    /**
+     * Rebuilds the model tree only when something it shows changed. The tool window repaints on every
+     * streamed token, and rebuilding thousands of nodes per token would be felt.
+     *
+     * The shape is the point: models open, languages closed, translations underneath them.
+     */
+    private fun renderModelPlan(
+        batches: List<de.aarondietz.localizepipe.translation.BatchState>,
+        rows: List<StringEntryRow>,
+    ) {
+        if (batches.isEmpty()) {
+            modelPlanScroll.isVisible = false
+            modelPlanSignature = null
+            return
+        }
+        val signature = ModelPlanTree.signature(batches, rows)
+        if (signature == modelPlanSignature) return
+        modelPlanSignature = signature
+
+        val root = ModelPlanTree.build(batches, rows)
+        modelPlanTree.model = DefaultTreeModel(root)
+        suppressTreeEvents = true
+        try {
+            for (index in 0 until root.childCount) {
+                val batchNode = root.getChildAt(index) as DefaultMutableTreeNode
+                val payload = batchNode.userObject
+                // Models are expanded by default. Tracking the *collapsed* ones means collapsing
+                // every model stays collapsed; tracking expanded ones would treat an empty set as
+                // "expand everything" and spring them all open again on the next rebuild.
+                val shouldExpand = payload !is ModelPlanTree.BatchNode ||
+                    payload.callTag !in collapsedBatches
+                if (shouldExpand) modelPlanTree.expandPath(javax.swing.tree.TreePath(batchNode.path))
+
+                for (childIndex in 0 until batchNode.childCount) {
+                    val languageNode = batchNode.getChildAt(childIndex) as DefaultMutableTreeNode
+                    val language = languageNode.userObject as? ModelPlanTree.LanguageNode ?: continue
+                    if (language.localeTag in expandedLanguages) {
+                        modelPlanTree.expandPath(javax.swing.tree.TreePath(languageNode.path))
+                    }
+                }
+            }
+        } finally {
+            suppressTreeEvents = false
+        }
+        modelPlanScroll.isVisible = true
+        modelPlanScroll.revalidate()
+        modelPlanScroll.repaint()
+    }
+
     /**
      * What this machine has tuned, so the operator's own work is visible where the verdict is
      * explained instead of only being honoured invisibly.
      */
-    /**
-     * Renders the run's model batches: group header with its phase, then the languages under it.
-     * Rebuilt from state, so it also shows the plan before anything has loaded.
-     */
-    private fun renderModelPlan(batches: List<de.aarondietz.localizepipe.translation.BatchState>) {
-        modelPlanPanel.removeAll()
-        if (batches.isEmpty()) {
-            modelPlanPanel.isVisible = false
-            modelPlanPanel.revalidate()
-            modelPlanPanel.repaint()
-            return
-        }
-        for (batch in batches) {
-            val label = JBLabel(ModelPlanView.html(batch))
-            label.font = label.font.deriveFont(label.font.size2D - 1f)
-            if (batch.phase == de.aarondietz.localizepipe.translation.BatchPhase.DONE) {
-                label.foreground = JBColor.GRAY
-            }
-            modelPlanPanel.add(label)
-        }
-        modelPlanPanel.isVisible = true
-        modelPlanPanel.revalidate()
-        modelPlanPanel.repaint()
-    }
-
     private fun machineTuningNotes(installed: de.aarondietz.localizepipe.translation.InstalledModels): List<String> {
         return when (installed) {
             is de.aarondietz.localizepipe.translation.InstalledModels.Known -> installed.profiles.values

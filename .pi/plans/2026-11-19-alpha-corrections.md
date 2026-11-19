@@ -206,6 +206,18 @@ Loading · 120 row(s)` with the languages beneath, greyed once done — and the 
 `9b=WAITING|12b=WAITING`, `9b=LOADING`, `9b=GENERATING`, `9b=DONE`, `12b=LOADING`, `12b=GENERATING`,
 `12b=DONE` — cheapest first, one model generating at a time, every phase observed.
 
+**Revised shape (operator request, same day).** The flat block of labels was too wide and showed
+languages as a truncated string. It is now a three-level tree above the table: model (expanded) ->
+language (collapsed) -> the translations still needing work. Models are what the user waits for, so
+they open; 231 expanded languages would be a wall of text. Selecting a translation selects that row in
+the table and refreshes the details card. Expansion state is remembered per model (tracked as
+*collapsed*, so collapsing everything stays collapsed) and per language (tracked as *expanded*).
+The tree rebuilds only when something it shows changes — comparing a signature of phases and pending
+per locale-status counts — because the tool window repaints on every streamed token.
+
+Measured at 360 px: 7 visible rows, right edge 279, nothing blank. Outputs:
+`build/tmp/model-plan-tree.txt` and `build/tmp/model-plan-tree.png`.
+
 **Preview without an IDE.** The panel needs the IntelliJ platform, so it cannot be instantiated in a
 test — but the strings it renders come from `ModelPlanView`, shared by the panel and the test. The test
 lays the block out at 460 px and measures what the layout assigns, paints it headlessly, and checks the
