@@ -121,8 +121,9 @@ output is not committed — `nextIncomplete()` is pure logic with its own test.
 
 Two rules that follow from the ordering, and that the earlier draft broke:
 
-- No page before `MODE` names a model, a model size, or a free-disk figure. Before the mode exists we
-  genuinely do not know what will be downloaded.
+- No page before `MODE` names a model, a model size, or a free-disk figure, **and no page before `MODE`
+  evaluates a requirement**. 16 GB and 20 GB are Small Hybrid's requirements; evaluating them before the
+  mode exists is presuming the answer. Page 2 reports only whether a daemon answers.
 - No page before `MODELS` claims a model is missing or installed. "Installed" is only meaningful against
   the set the chosen mode requires.
 
@@ -153,7 +154,7 @@ for approval instead: *consistency*, *steering messages were*, *less common lang
 `Not now` closes the wizard; the tool window empty state carries the requirement, and the toolbar
 `Finish setup` reopens at `nextIncomplete()`.
 
-**2 · Operation Mode** — where the models run. Nothing about specific models on this page.
+**2 · Operation Mode** — where the models run. This page evaluates **no requirements at all**.
 
 ```
 Operation Mode.
@@ -165,88 +166,28 @@ Where would you like to install and run Ollama?
 Please note that the execution of LLMs can be compute intensive.
 A minimum of 16GB system OR GPU RAM is required.
 
-  Current mode: Local
-
-  16GB memory required      31 GB available           ok
-  20GB free disk required   126 GB available          ok
-  Ollama daemon             0.40.7, answering         ok
-
-  (•) Local
-      Run the models on this machine.
+  (•) Local     Ollama 0.40.7, answering on 127.0.0.1:11434
 
   ( ) Remote
-      [ http://192.168.1.50:11434          ]  [ Test ]
-```
-
-Page order is deliberate: the findings sit **between** the mode in force and the choice, so the numbers
-are read before the radio buttons they explain.
-
-**The mode in force is always stated**, whether it was chosen earlier (resume), chosen on this page, or is
-the default. It is one line, and it is the first thing under the copy.
-
-**Local is checked and blocked when unsatisfied.** Requirements checked here are the floor every supported
-configuration needs, since the quality mode is not chosen yet: 16 GB of system **or** GPU memory, 20 GB of
-free disk, and a daemon that answers. If any fails, `Local` is not selectable, the failing row is marked,
-and `Remote` remains available:
-
-```
-  Current mode: Remote
-
-  16GB memory required      31 GB available           ok
-  20GB free disk required   4.1 GB available          SHORT
-  Ollama daemon             0.40.7, answering         ok
-
-  Free some disk space on this machine, then press Recheck.
-  Local models need about 20GB for the smallest setup.
-
-  ( ) Local            unavailable — only 4.1 GB free
-  (•) Remote
-```
-
-- `Local` keeps its place in the list when blocked, greyed with the reason, so the user learns what is
-  missing rather than watching an option vanish.
-- If the blocked mode was the stored one, the page **falls back to Remote** and says so; it never leaves the
-  selection empty.
-**Checks run continuously while the page is open — no Recheck button.** The three local checks are cheap
-(one `FileStore.usableSpace`, one total-memory read, one `GET /api/version` on loopback), so the page polls
-every **2 seconds** and the band updates itself. The user who clears disk space in Explorer and comes back
-watches `SHORT` turn into `ok` and `Local` become selectable without touching anything.
-
-Polling rules, so it cannot become a nuisance:
-
-- One timer per page, owned by the page; **stopped when the page is left or the wizard closes**, so nothing
-  keeps probing after dismissal.
-- **In-flight guard**: a new probe is skipped if the previous one has not returned, so a hung daemon cannot
-  stack requests. Each probe has a 2 s timeout of its own.
-- **Only changed rows are repainted**, and the text of a row never moves or re-wraps between states, so
-  there is no flicker and no layout jump.
-- **No timestamps or counters** on screen. A heartbeat is noise; the band only changes when a fact changes.
-- **State transitions are announced in words**, not by colour alone: `ok` → `SHORT`, `answering` →
-  `not answering`.
-- A transition that changes what the user may select (Local becoming unavailable, or available again) also
-  updates the primary button, which never sits disabled without a sentence explaining why.
-
-**Remote shows information instead of checks.** We cannot verify another machine's memory or disk, so the
-page states the obligation rather than pretending to test it:
-
-```
-  Current mode: Remote
-
-  The remote machine must meet the requirements itself:
-  at least 16GB of RAM and 20GB of free disk for the
-  models, plus Ollama listening on a reachable address.
-  This page checks reachability only.
-
-  ( ) Local
-  (•) Remote
       [ http://192.168.1.50:11434          ]  [ Test ]
       Ollama 0.40.7 · 26 ms
 ```
 
-`Test` checks the address and the daemon version, nothing about resources. An unreachable address is the
-only failure that disables `Continue`.
+The page answers exactly one question: *is there an Ollama we can talk to, and is it here or elsewhere?*
+The only state it reports is that daemon's presence, because the install guide needs it.
 
-Local with Ollama missing keeps the install guide, now inside the selection area:
+**The `16GB system OR GPU RAM` sentence is operator copy, not a check.** Nothing on this page is compared
+with this machine: no memory figure, no disk figure, no verdict, no blocking. `Continue` is enabled whenever
+the chosen endpoint answers — that is the whole condition.
+
+| state | shown under the option | `Continue` |
+| --- | --- | --- |
+| local daemon answering | `Ollama 0.40.7, answering on 127.0.0.1:11434` | enabled |
+| local daemon missing | install guide, steps 1–3 | disabled until it answers |
+| remote answering | `Ollama 0.40.7 · 26 ms` | enabled |
+| remote unreachable | `No answer from 192.168.1.50:11434.` | disabled |
+
+Local with Ollama missing — the install guide:
 
 ```
   (•) Local
@@ -264,17 +205,11 @@ Local with Ollama missing keeps the install guide, now inside the selection area
       3  Verify here:                      [ Check again ]
 ```
 
-| state | findings band | selection |
-| --- | --- | --- |
-| everything satisfied, Local | all three rows ok | `Local` selectable, `Continue` enabled |
-| memory short | row marked SHORT, sentence beneath | `Local` unavailable, `Remote` selectable |
-| disk short | row marked SHORT, sentence beneath | `Local` unavailable, `Remote` selectable |
-| daemon missing | row SHORT, install guide in the selection area | `Local` unavailable until `Check again` succeeds |
-| Local blocked and was stored | fallback to Remote, stated on the page | `Remote` selected |
-| Local recovers while the page is open | rows flip to ok, sentence disappears | `Local` selectable again |
-| Remote unreachable | info block, no local rows | `Continue` disabled |
+`Check again` stays a button **here and only here**, because a daemon appearing is an event the user causes
+and awaits, not a number that drifts.
 
-**3 · Operating mode** — the quality decision, and the first page that may quote a size.
+**3 · Operating mode** — **the first page that evaluates any requirement**, because it is the page that
+creates the requirement.
 
 ```
 How should LocalizePipe choose models?
@@ -283,6 +218,11 @@ Not all LLMs are equally good in all languages.
 During evaluation it was found that a combination of TranslateGemma and
 Index-Translate yields the best result.
 These LLMs are available in multiple variants.
+
+  Current mode: Small Hybrid
+
+  16GB memory required      31 GB available           ok
+  20GB free disk required   126 GB available          ok
 
   (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
       TranslateGemma:12B and Index-Translate:9B cover a lot of languages,
@@ -295,23 +235,53 @@ These LLMs are available in multiple variants.
       required to run these models.
 ```
 
-Operator copy, used verbatim; the one open value in it (`XGB free disk space`) is filled with **60 GB**,
-which is the 54.2 GB the four files actually occupy on disk plus headroom for a variant plus Ollama's own
-overhead. Figures are measured, not estimated: 9B 6.4 GB, 12B 8.1 GB, 27B 17.4 GB, 35B 22.3 GB.
+Operator copy, used verbatim; the open value (`XGB free disk space`) is filled with **60 GB** — the 54.2 GB
+the four files occupy, measured from `/api/tags` (9B 6.4, 12B 8.1, 27B 17.4, 35B 22.3), plus headroom.
 
-**Requirements are per mode, and the page enforces them.**
+### Requirements live here, and are per mode
 
-| mode | memory | free disk | models |
+| mode | memory | free disk | weights |
 | --- | --- | --- | --- |
 | Small Hybrid | 16 GB | 20 GB | 9B + 12B = 14.5 GB |
 | Extended Hybrid | 32 GB | 60 GB | 9B + 12B + 27B + 35B = 54.2 GB |
 
-- An option the machine cannot hold says so inline and is not selectable — it does not disappear, so the
-  user can see what a larger machine would buy:
-  `( ) Extended Hybrid (32GB+ RAM required)  — this machine has 31 GB.`
-- The other option stays selectable, so a 31 GB machine is not blocked, just pointed at Small Hybrid.
-- Commits `routingMode`. This is what page 4 derives its list, its disk check and its download from.
+The band compares **the selected mode's** requirement with the machine, and is the only place in the wizard
+where a pass/fail exists. Selecting Extended rewrites the band:
+
+```
+  Current mode: Extended Hybrid
+
+  32GB memory required      31 GB available           SHORT
+  60GB free disk required   126 GB available          ok
+
+  This machine has 31 GB of memory. Extended Hybrid needs 32 GB.
+  Choose Small Hybrid, or run the models on another machine.
+```
+
+- A mode the machine cannot hold stays visible and **is not selectable**, with the reason in the band and in
+  the option's own line; the other mode remains selectable. Nothing is hard-blocked.
+- If the stored mode is now unsatisfiable, the page falls back to the mode that fits and says so.
+- `Continue` is disabled while the *selected* mode is unsatisfiable.
+- Commits `routingMode`, which is what page 4 derives its list, its disk check and its download from.
 - Single-model mode is not offered here; it lives in Advanced ▸ Routing.
+
+### The band polls every 2 seconds
+
+These are the only cheap, drifting facts in the wizard, and they matter here: one `FileStore.usableSpace`,
+one total-memory read, one daemon `GET /api/version` on loopback. So the band re-evaluates **every 2 seconds
+while the page is open** — no `Recheck` button — and the user who frees disk space in Explorer watches
+`SHORT` turn into `ok` and the mode become selectable without touching anything.
+
+Polling rules, so it cannot become a nuisance:
+
+- One timer per page, owned by the page, **stopped when the page is left or the wizard closes**.
+- **In-flight guard**: a probe is skipped while the previous one is outstanding, each with a 2 s timeout, so
+  a hung daemon cannot stack requests.
+- **Only changed rows repaint**, and row text never re-wraps between states — no flicker, no layout jump.
+- **No timestamps or counters** on screen. The band changes only when a fact changes.
+- **Transitions are announced in words** (`ok` → `SHORT`), never by colour alone.
+- When a transition changes what may be selected, the primary button updates in the same pass and never sits
+  disabled without the sentence that explains why.
 
 **4 · Models** — now the set is known.
 
