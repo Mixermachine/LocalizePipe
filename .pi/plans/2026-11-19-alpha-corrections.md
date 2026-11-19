@@ -169,6 +169,19 @@ indefinitely.
 - Normal path: a directory that is already complete exits immediately with status 0 and unchanged output.
 - Full-suite and script checks from the other phases are unaffected; this file is tooling only.
 
+**Implemented (2026-11-19) — one nuance the decision did not cover.** The VRAM policy runs one model at a
+time, so for most of a run three of the four directories are idle *by design*. A literal per-directory
+rule would have fired on them immediately. A directory therefore only counts as stalled once it has
+started producing (`count > 0`) and is not yet complete; queued models are never blamed. That leaves one
+hole the per-directory rule cannot see — the active model finishes and nothing starts the next one, where
+every directory is either complete or un-started — so the supervisor also exits when *no* directory has
+advanced for the same window. That is a stall check, not a wall-clock ceiling: a slow but progressing run
+never trips it.
+Added for testability: `--stall-minutes=N` (fractional allowed), `--probe` (one status line, exit 0, never
+launches), and `LP_VERDICTS_DIR` as a fixture seam. Verified: a started-but-idle directory exits 1 naming
+it and writes no summary; a completed-plus-queued set exits 1 through the no-progress fallback with the
+full status line; `node --check` clean.
+
 ## Out of scope, recorded so it is not mistaken for done
 
 - Gemini-judge-bound work: Step G's 30-language gate; P1's 15 languages including `de` and `fr`; the 60
