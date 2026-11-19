@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.settings
 
+import de.aarondietz.localizepipe.translation.OllamaModelProfile
 import kotlinx.serialization.json.*
 import java.io.BufferedReader
 import java.net.URI
@@ -10,6 +11,9 @@ import java.time.Duration
 
 internal object OllamaModelAvailabilityChecker {
     private val json = Json { ignoreUnknownKeys = true }
+
+    /** Bounded so a machine with a large library cannot turn one snapshot into a long request. */
+    private const val MAX_PROFILE_LOOKUPS = 16
 
     internal fun check(baseUrl: String, requestedModel: String, timeoutSeconds: Long): OllamaModelCheckResult {
         val trimmedModel = requestedModel.trim()
@@ -96,6 +100,45 @@ internal object OllamaModelAvailabilityChecker {
      * Returns true when the server accepted the request. Failure is reported to the caller rather
      * than thrown: an unload problem must never fail a translation batch.
      */
+    /**
+     * Per-tag Modelfile artifacts, so a locally tuned model can be recognised and preferred.
+     *
+     * Optional enrichment: a failure returns an empty map rather than null, because "could not ask
+     * what the Modelfile says" must not become "nothing is installed".
+     */
+    internal fun installedModelProfiles(
+        baseUrl: String,
+        references: Set<String>,
+        timeoutSeconds: Long,
+    ): Map<String, OllamaModelProfile> {
+        if (references.isEmpty()) return emptyMap()
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val profiles = LinkedHashMap<String, OllamaModelProfile>()
+        for (reference in references.take(MAX_PROFILE_LOOKUPS)) {
+            val body = buildString {
+                append("{\"model\":")
+                append(JsonPrimitive(reference))
+                append("}")
+            }
+            val response = executeRequest(
+                url = "$normalizedBaseUrl/api/show",
+                timeoutSeconds = timeout,
+                postJsonBody = body,
+            ).getOrNull() ?: continue
+            if (response.statusCode() !in 200..299) continue
+            profiles[reference] = parseProfilePayload(reference, response.body())
+        }
+        return profiles
+    }
+
+    private fun parseProfilePayload(reference: String, body: String): OllamaModelProfile {
+        val element = runCatching { json.parseToJsonElement(body) }.getOrNull() as? JsonObject
+        val parameters = (element?.get("parameters") as? JsonPrimitive)?.contentOrNull
+        val modelfile = (element?.get("modelfile") as? JsonPrimitive)?.contentOrNull
+        return OllamaModelProfile.from(reference, parameters, modelfile)
+    }
+
     internal fun unload(baseUrl: String, requestedModel: String, timeoutSeconds: Long): Boolean {
         val trimmedModel = requestedModel.trim()
         if (trimmedModel.isBlank()) return false

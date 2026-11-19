@@ -86,7 +86,7 @@ object LanguageEvidenceReport {
     }
 
     /** Tooltip / panel body. Plain HTML, no images, safe to hand to a Swing label. */
-    fun html(localeTag: String?): String {
+    fun html(localeTag: String?, machineNotes: List<String> = emptyList()): String {
         val report = report(localeTag) ?: return "<html><body>No evaluated data for this language.</body></html>"
         return buildString {
             append("<html><body style='width: 460px;'>")
@@ -113,6 +113,11 @@ object LanguageEvidenceReport {
                 append("<br><b>Supplied directive</b> (${escape(report.directiveProvenance ?: "unknown")})<br>")
                 append("<i>${escape(it)}</i><br>")
             } ?: append("<br>No measured steering directive for this language.<br>")
+            if (machineNotes.isNotEmpty()) {
+                append("<br><b>This machine</b><br>")
+                append("<i>Models re-created here with their own Modelfile settings are called instead of the stock tag.</i><br>")
+                for (note in machineNotes) append("&bull; ${escape(note)}<br>")
+            }
             append("</body></html>")
         }
     }

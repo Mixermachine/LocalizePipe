@@ -18,6 +18,7 @@ import javax.swing.JEditorPane
 class LanguageEvidenceDialog(
     project: Project?,
     private val localeTag: String,
+    private val machineNotes: List<String> = emptyList(),
 ) : DialogWrapper(project) {
 
     init {
@@ -26,7 +27,7 @@ class LanguageEvidenceDialog(
     }
 
     override fun createCenterPanel(): JComponent {
-        val pane = JEditorPane("text/html", LanguageEvidenceReport.html(localeTag)).apply {
+        val pane = JEditorPane("text/html", LanguageEvidenceReport.html(localeTag, machineNotes)).apply {
             isEditable = false
             putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, java.lang.Boolean.TRUE)
             caretPosition = 0
@@ -37,8 +38,8 @@ class LanguageEvidenceDialog(
     override fun createActions(): Array<javax.swing.Action> = arrayOf(okAction)
 
     companion object {
-        fun show(project: Project?, localeTag: String) {
-            LanguageEvidenceDialog(project, localeTag).show()
+        fun show(project: Project?, localeTag: String, machineNotes: List<String> = emptyList()) {
+            LanguageEvidenceDialog(project, localeTag, machineNotes).show()
         }
     }
 }

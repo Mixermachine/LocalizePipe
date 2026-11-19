@@ -53,9 +53,22 @@ class HeavyModelSpilloverLiveTest {
         }
         assertEquals("index-translate-35b", settings.selectedFamilyId())
 
+        // The machine's real tags and Modelfiles: the tuned variant (num_gpu 0) must be the one
+        // called, which is the difference between honouring the local config and rediscovering it.
+        val references = de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
+            .installedModelNames(baseUrl, timeoutSeconds = 5).orEmpty()
+        assumeTrue("-opt variants are needed for this check", references.any { it.endsWith("-opt") })
+        val profiles = de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
+            .installedModelProfiles(baseUrl, references, timeoutSeconds = 5)
+        val installed = InstalledModels.Known(references, profiles)
+        val heavyFamily = de.aarondietz.localizepipe.generated.ModelCatalogGenerated
+            .family("index-translate-35b") ?: error("missing 35b family")
+        val callTag = installed.tagFor(heavyFamily)
+        assumeTrue("the tuned 35B tag is not installed here", callTag.endsWith("-opt"))
+
         val service = LocalAiTranslationService(
             settings,
-            installedModelsProvider = { InstalledModels.Known(setOf(model)) },
+            installedModelsProvider = { installed },
         ) { "en" }
 
         // 'be' is measured GOOD (8.44) for this family, so the quality gate is not what is under test.
@@ -69,7 +82,11 @@ class HeavyModelSpilloverLiveTest {
 
         val single = result.single()
         Files.createDirectories(outputFile.parent)
-        Files.writeString(outputFile, "status=${single.status}\nmessage=${single.message}\ntext=${single.proposedText}")
+        Files.writeString(
+            outputFile,
+            "callTag=$callTag\nprofile=${installed.profileFor(callTag)?.tuningSummary()}\n" +
+                "status=${single.status}\nmessage=${single.message}\ntext=${single.proposedText}",
+        )
 
         assertEquals("the row must be translated, not failed: ${single.message}", RowStatus.READY, single.status)
         val text = single.proposedText.orEmpty()

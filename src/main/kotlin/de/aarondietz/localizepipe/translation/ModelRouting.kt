@@ -15,10 +15,19 @@ import de.aarondietz.localizepipe.settings.RoutingMode
  * everything again.
  */
 sealed class InstalledModels {
-    data class Known(val references: Set<String>) : InstalledModels() {
+    data class Known(
+        val references: Set<String>,
+        /** `/api/show` artifacts per reference, when the machine could be asked. */
+        val profiles: Map<String, OllamaModelProfile> = emptyMap(),
+    ) : InstalledModels() {
         private val ordered: List<String> = references.toList()
         /** Normalized references: lower-case, `hf.co/` stripped, so HF pulls match their repo id. */
         private val normalized: List<String> = ordered.map { normalize(it) }
+        private val profilesByNormalized: Map<String, OllamaModelProfile> =
+            profiles.entries.associate { normalize(it.key) to it.value }
+
+        fun profileFor(reference: String): OllamaModelProfile? =
+            profiles[reference] ?: profilesByNormalized[normalize(reference)]
 
         /**
          * The concrete reference that satisfies [family], or null.
@@ -27,22 +36,36 @@ sealed class InstalledModels {
          * `hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M` and similar, and calling those "not
          * installed" made the plugin print a false install hint, skip installed-preference, and
          * claim an upgrade was available on a machine that already had the better model.
+         *
+         * A machine that re-created a tag with `PARAMETER num_gpu 0` has already decided how the
+         * model must be placed. Calling the stock tag instead threw that away and rediscovered the
+         * same answer by failing to load: the tuned reference wins over the plain one.
          */
         fun resolveReference(family: GeneratedModelFamily): String? {
-            ordered.firstOrNull { it == family.ollamaTag }?.let { return it }
-            family.aliases.firstOrNull { ordered.contains(it) }?.let { return it }
-            ordered.firstOrNull { it == "${family.ollamaTag}-opt" }?.let { return it }
+            val candidates = candidatesFor(family)
+            candidates.firstOrNull { profileFor(it)?.isTuned == true }?.let { return it }
+            return candidates.firstOrNull()
+        }
 
+        /**
+         * Every installed reference that satisfies [family], in the order the resolver preferred
+         * before profiles existed: exact tag, then aliases, then `-opt` variants, then HF pulls.
+         * Keeping that order is what makes the tuned-first rule the only behavioural change.
+         */
+        private fun candidatesFor(family: GeneratedModelFamily): List<String> {
             val repo = family.hfRepoId?.let { normalize(it) }
             val tag = normalize(family.ollamaTag)
-            for (index in normalized.indices) {
-                val reference = normalized[index]
-                if (reference == tag) return ordered[index]
-                if (repo != null && (reference == repo || reference.startsWith("$repo:"))) return ordered[index]
-                // A derived variant of the same tag, e.g. `translategemma:12b-opt`.
-                if (reference == "$tag-opt") return ordered[index]
+            val aliases = family.aliases.map { normalize(it) }.toSet()
+            fun matches(reference: String, predicate: (String) -> Boolean): Boolean =
+                predicate(normalize(reference))
+
+            val exact = ordered.filter { matches(it) { name -> name == tag } }
+            val byAlias = ordered.filter { matches(it) { name -> name in aliases } }
+            val variants = ordered.filter { matches(it) { name -> name == "$tag-opt" } }
+            val pulls = if (repo == null) emptyList() else ordered.filter {
+                matches(it) { name -> name == repo || name.startsWith("$repo:") }
             }
-            return null
+            return (exact + byAlias + variants + pulls).distinct()
         }
 
         fun hasAnyOf(family: GeneratedModelFamily): Boolean = resolveReference(family) != null
@@ -220,6 +243,18 @@ object ModelRouting {
         val storage = families.sumOf { it.storageGb }
         val requiredRam = families.maxOf { it.runtimeGb ?: it.storageGb }
 
+        // A tuned tag that pins the CPU is not a GPU candidate, and saying "ready" without saying
+        // so hides the fact that the machine cannot place it on the device at all.
+        val cpuPinned = families.mapNotNull { family ->
+            when (installed) {
+                is InstalledModels.Known -> {
+                    val reference = installed.resolveReference(family)
+                    if (reference != null && installed.profileFor(reference)?.pinsCpuOnly == true) reference else null
+                }
+                InstalledModels.Unknown -> null
+            }
+        }
+
         val missing = when (installed) {
             is InstalledModels.Known -> families.filter { !installed.hasAnyOf(it) }.map { it.displayName }
             // Unreachable Ollama is not an installed-model verdict.
@@ -254,6 +289,8 @@ object ModelRouting {
             diskProblem != null -> diskProblem
             ramProblem != null -> ramProblem
             missing.isNotEmpty() -> "not installed yet: ${missing.joinToString(", ")}"
+            cpuPinned.isNotEmpty() ->
+                "ready; ${cpuPinned.joinToString(", ")} is tuned on this machine to run on the CPU (num_gpu 0)"
             else -> "ready"
         }
         val feasible = diskProblem == null && ramProblem == null

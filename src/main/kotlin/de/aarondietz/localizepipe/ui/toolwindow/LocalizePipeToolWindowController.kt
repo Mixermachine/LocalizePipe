@@ -77,12 +77,16 @@ class LocalizePipeToolWindowController(
 
     private fun currentInstalledModels(): InstalledModels {
         installedModelsCache?.let { return it }
-        val names = OllamaModelAvailabilityChecker.installedModelNames(settings.ollamaBaseUrl(), timeoutSeconds = 5)
+        val baseUrl = settings.ollamaBaseUrl()
+        val names = OllamaModelAvailabilityChecker.installedModelNames(baseUrl, timeoutSeconds = 5)
         val resolved: InstalledModels = if (names == null) {
             // Unreachable is UNKNOWN, never "nothing installed".
             InstalledModels.Unknown
         } else {
-            InstalledModels.Known(names)
+            // One extra request per tag, on a background thread, once per snapshot: it is what
+            // lets a model the operator tuned for this machine be recognised and called.
+            val profiles = OllamaModelAvailabilityChecker.installedModelProfiles(baseUrl, names, timeoutSeconds = 5)
+            InstalledModels.Known(names, profiles)
         }
         installedModelsCache = resolved
         return resolved

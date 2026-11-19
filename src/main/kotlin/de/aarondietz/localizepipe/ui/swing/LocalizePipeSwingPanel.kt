@@ -306,7 +306,9 @@ class LocalizePipeSwingPanel(
                     // The verdict is explained here instead of only in a modal language dialog.
                     val why = JButton("Why?").apply {
                         toolTipText = "What was measured for ${row.localeTag}, and what was not"
-                        addActionListener { LanguageEvidenceDialog.show(project, row.localeTag) }
+                        addActionListener {
+                            LanguageEvidenceDialog.show(project, row.localeTag, machineTuningNotes(controller.cachedInstalledModels()))
+                        }
                     }
                     perLocaleDetailsPanel.add(why, innerGbc)
                     innerGbc.gridy++
@@ -344,6 +346,20 @@ class LocalizePipeSwingPanel(
             detailsCardPanel.isVisible = true
         } else {
             detailsCardPanel.isVisible = false
+        }
+    }
+
+    /**
+     * What this machine has tuned, so the operator's own work is visible where the verdict is
+     * explained instead of only being honoured invisibly.
+     */
+    private fun machineTuningNotes(installed: de.aarondietz.localizepipe.translation.InstalledModels): List<String> {
+        return when (installed) {
+            is de.aarondietz.localizepipe.translation.InstalledModels.Known -> installed.profiles.values
+                .filter { it.isTuned }
+                .sortedBy { it.reference }
+                .mapNotNull { profile -> profile.tuningSummary()?.let { "${profile.reference}: $it" } }
+            de.aarondietz.localizepipe.translation.InstalledModels.Unknown -> emptyList()
         }
     }
 
