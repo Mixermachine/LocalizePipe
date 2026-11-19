@@ -212,29 +212,44 @@ Remote:
 
 No model list here either: a remote host is asked what it holds only after we know what the mode requires.
 
-**3 · Operating mode** — the quality decision, and the first page that can talk about size.
+**3 · Operating mode** — the quality decision, and the first page that may quote a size.
 
 ```
-  How should LocalizePipe choose models?
+How should LocalizePipe choose models?
 
-  (•) Small hybrid  [recommended]
-      9B and 12B, best one per language. Never loads a heavy model.
-      About 14.5 GB.
+Not all LLMs are equally good in all languages.
+During evaluation it was found that a combination of TranslateGemma and
+Index-Translate yields the best result.
+These LLMs are available in multiple variants.
 
-  ( ) Extended hybrid
-      Adds 27B and 35B for the languages where they win.
-      Up to about 47 GB.
+  (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
+      TranslateGemma:12B and Index-Translate:9B cover a lot of languages,
+      don't take too much storage space (14.5GB) and can run on 16GB RAM.
 
-  This machine: 31 GB memory · 126 GB free
+  ( ) Extended Hybrid (32GB+ RAM required)
+      Adds TranslateGemma:27B and Index-Translate:35B to make less covered
+      languages viable and improve the output of other languages.
+      Please note that 60GB free disk space and at least 32GB RAM is
+      required to run these models.
 ```
 
-- The size next to each option is the thing the user is actually choosing, so it is on the option, not in a
-  guidance paragraph elsewhere.
-- If the free disk cannot hold an option, that option says so inline ("needs 47 GB, 22 GB free") and
-  `Continue` is disabled for it only — the other mode is still choosable.
-- Single-model mode is **not** offered here; it lives in Advanced ▸ Routing for machines that already meet
-  the gate.
-- Commits `routingMode`. This is what page 4 derives its list from.
+Operator copy, used verbatim; the one open value in it (`XGB free disk space`) is filled with **60 GB**,
+which is the 54.2 GB the four files actually occupy on disk plus headroom for a variant plus Ollama's own
+overhead. Figures are measured, not estimated: 9B 6.4 GB, 12B 8.1 GB, 27B 17.4 GB, 35B 22.3 GB.
+
+**Requirements are per mode, and the page enforces them.**
+
+| mode | memory | free disk | models |
+| --- | --- | --- | --- |
+| Small Hybrid | 16 GB | 20 GB | 9B + 12B = 14.5 GB |
+| Extended Hybrid | 32 GB | 60 GB | 9B + 12B + 27B + 35B = 54.2 GB |
+
+- An option the machine cannot hold says so inline and is not selectable — it does not disappear, so the
+  user can see what a larger machine would buy:
+  `( ) Extended Hybrid (32GB+ RAM required)  — this machine has 31 GB.`
+- The other option stays selectable, so a 31 GB machine is not blocked, just pointed at Small Hybrid.
+- Commits `routingMode`. This is what page 4 derives its list, its disk check and its download from.
+- Single-model mode is not offered here; it lives in Advanced ▸ Routing.
 
 **4 · Models** — now the set is known.
 
@@ -339,7 +354,7 @@ Settings ▸ Tools ▸ LocalizePipe (plugin-wide)
 
   Translation quality
     (•) Small hybrid  [recommended]   9B + 12B, best per language, never heavy.  14.5 GB
-    ( ) Extended hybrid        Adds 27B and 35B for the languages where they win.  up to 47 GB
+    ( ) Extended hybrid        Adds 27B and 35B for the languages where they win.  about 54 GB
 
     Will run:  index-translate:9b · translategemma:12b
 
@@ -434,7 +449,7 @@ assertions cannot (raw enum names, an unmasked token, a tree collapsed to one ro
    is not presented as a peer of the two hybrids.
 4. **Test translation:** stays in settings, unchanged.
 
-Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk are a hard
+Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk (32 GB / 60 GB for Extended) are a hard
 requirement; below either, the wizard cannot continue and the tool window states the requirement instead
 of translating. Single-model mode remains in Advanced as a quality choice for machines that already meet
 the gate, never as a way around it.
@@ -508,10 +523,10 @@ Each phase is one commit, reviewable on its own, and leaves the suite green.
 
 | file | change |
 | --- | --- |
-| new `settings/HardwareRequirements.kt` | Constants (16 GB memory, 20 GB free disk, 14.5 GB model total) and one function returning `Met` / `ShortOfRam(have, need)` / `ShortOfDisk(have, need)` with the user-facing sentence attached to each case. |
+| new `settings/HardwareRequirements.kt` | Per-mode constants: Small Hybrid 16 GB memory / 20 GB disk / 14.5 GB of weights; Extended Hybrid 32 GB / 60 GB / 54.2 GB. One function per mode returning `Met`, `ShortOfRam(have, need)` or `ShortOfDisk(have, need)`, each carrying its user-facing sentence. |
 | `settings/TranslationSettingsService.kt` | `routingMode` defaults to `SMALL_HYBRID` unconditionally; the "manual model ⇒ SPECIFIC" inference goes. Single-model becomes an explicit stored choice, reachable only from Advanced. |
 | `ui/toolwindow/LocalizePipeToolWindowController.kt` | Refuse to start a run when the gate fails, with the gate's sentence on the status line and on every row's message; do not silently translate. |
-| new `test/.../HardwareRequirementsTest.kt` | 16 GB / 20 GB boundaries, 15.9 GB refused, 19.9 GB disk refused, and the wording of each refusal. |
+| new `test/.../HardwareRequirementsTest.kt` | Both modes at their boundaries: 15.9 GB refused for Small, 31.9 GB for Extended, 19.9 GB / 59.9 GB disk refused, and the wording of each refusal. |
 
 ### Phase 3 — Settings rebuild
 
