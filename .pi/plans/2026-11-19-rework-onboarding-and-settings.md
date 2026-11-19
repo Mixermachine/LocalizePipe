@@ -102,78 +102,162 @@ Rules that keep it testable:
 
 ### 2.3 State machine and persistence
 
+Seven pages. **The required model set is a function of the operating mode**, so the mode is chosen before
+any page may name a model, a size or a disk requirement.
+
 | stage | prerequisite to enter | committed on leaving | resume behaviour |
 | --- | --- | --- | --- |
 | `WELCOME` | — | nothing | always safe |
-| `TARGET` | — | `ollamaBaseUrl`, `setupTarget` (LOCAL/REMOTE) | re-probes |
-| `MODELS` | gate met for chosen target | nothing (pulls are their own effect) | shows what is still missing |
-| `VERIFY` | both models present, or explicit skip | `onboardingVerifyPassedAt` | re-runs if not passed |
+| `TARGET` | — | `setupTarget` (LOCAL/REMOTE), `ollamaBaseUrl` | re-probes the daemon only |
+| `MODE` | target reachable | `routingMode` (small hybrid, extended) | keeps the choice |
+| `MODELS` | mode chosen | nothing (pulls are their own effect) | recomputes the set from the mode |
+| `VERIFY` | the mode's models present, or explicit skip | `onboardingVerifyPassedAt` | re-runs if not passed |
 | `LANGUAGES` | project open | project language settings | keeps prior selection |
 | `DONE` | verify passed or skipped | `onboardingCompletedAt` | never re-entered automatically |
 
 Stored keys: `onboardingStage`, `onboardingCompletedAt`, `onboardingVerifyPassedAt`, `setupTarget`,
-`ollamaBaseUrl`. A committed step is never re-shown on resume; `nextIncomplete()` decides where to re-enter,
-and it is pure logic with its own test.
+`ollamaBaseUrl`, `routingMode`. Ordered by dependency, so a resumed run re-enters at the first stage whose
+output is not committed — `nextIncomplete()` is pure logic with its own test.
+
+Two rules that follow from the ordering, and that the earlier draft broke:
+
+- No page before `MODE` names a model, a model size, or a free-disk figure. Before the mode exists we
+  genuinely do not know what will be downloaded.
+- No page before `MODELS` claims a model is missing or installed. "Installed" is only meaningful against
+  the set the chosen mode requires.
 
 ### 2.4 The pages
 
 **1 · Welcome** — commits nothing.
 
 ```
-Translate your app's strings with local models.
+Welcome to LocalizePipe.
+This plugin helps you to translate your app in many languages.
 
-  • Nothing is uploaded.
-  • The better model is chosen per language, from measured results.
-  • Files are written straight into your values-* folders.
+During development multiple local LLMs were evaluated for their
+output quality and consistence.
+A proper system prompt and custom language-specific steering
+message were created, lifting the quality of the output.
+Placeholders in messages are preserved as well as possible.
+Please note that for languages with limited popularity output
+quality might vary.
 
-Requires Ollama and 16 GB of memory (20 GB of free disk for the models).
-
-                                   [ Not now ]   [ Get started ]
+On the following pages you will be able to select the operating
+mode for this plugin.
 ```
 
-`Not now` closes the wizard; the tool window's empty state carries the same requirement, and the toolbar's
-`Finish setup` reopens it at `nextIncomplete()`.
+Operator copy, used verbatim. Three grammar points are left exactly as written rather than silently
+edited — "consistence", "steering message were", and "languages with limited popularity" — and are listed
+for approval instead: *consistency*, *steering messages were*, *less common languages*.
 
-**2 · Where should the models run** — the gate lives here.
+`Not now` closes the wizard; the tool window empty state carries the requirement, and the toolbar
+`Finish setup` reopens at `nextIncomplete()`.
+
+**2 · Operation Mode** — where the models run. **Nothing about models or sizes on this page.**
 
 ```
-  (•) This machine                31 GB memory · 126 GB free — meets the requirement
-  ( ) Another machine on my network
-      http://192.168.1.50:11434   [ Test connection ]
-      Ollama 0.40.7 · 9B installed · 12B missing · 26 ms
+Operation Mode.
+Where should the local models run?
 
-  Local probing: memory ok · disk ok · daemon ok · models 1 of 2
+To simplify operations we rely on an Ollama instance hosting the models.
+Where would you like to install and run Ollama?
+
+Please note that the execution of LLMs can be compute intensive.
+A minimum of 16GB system OR GPU RAM is required.
+
+  (•) Local
+      Ollama 0.40.7 · answering                     [ Check again ]
+
+  ( ) Remote
+      [ http://192.168.1.50:11434          ]  [ Test ]
 ```
 
-| situation | button state | message |
+This page answers exactly one question: *is there an Ollama we can talk to, and where is it*. The 16 GB
+sentence is the product's floor, checked as system **or** GPU memory; what the chosen mode actually needs
+is checked two pages later, where the set is known.
+
+Local, with Ollama missing — the install guide:
+
+```
+  (•) Local
+      Ollama not detected — follow these steps:
+
+      1  Download and run the installer
+         Windows   [ ollama.com/download/windows ]
+         macOS     [ ollama.com/download/mac ]
+         Linux     curl -fsSL https://ollama.com/install.sh | sh
+                                      [ Copy ]
+
+      2  Leave the installer running. Ollama starts in the tray and
+         listens on http://127.0.0.1:11434 — no configuration.
+
+      3  Verify here:                      [ Check again ]
+```
+
+| state | line under `Local` | action |
 | --- | --- | --- |
-| daemon unreachable | `Next` disabled | "Ollama is not answering. Start it, or use another machine." + `Install Ollama` / `Retry` |
-| memory < 16 GB | `Next` disabled | "Needs 16 GB of memory. This machine has 8 GB." |
-| disk < 20 GB | `Next` disabled | "Needs 20 GB of free disk for the models. 4.1 GB is free." |
-| remote URL unreachable | `Next` disabled | "No answer from 192.168.1.50:11434." |
-| remote answers | `Next` enabled | "Requirements on that host are its own; this checks reachability and models." |
+| not answering | install guide, steps 1–3 | `Download` / `Copy` / `Check again` |
+| installed, not running | "Ollama is installed but not running. Start it from the Start menu." | `Check again` |
+| answering | "Ollama 0.40.7 · answering" | `Continue` |
+| memory below 16 GB | "Needs 16 GB of system or GPU memory. This machine has 8 GB." | none; `Continue` disabled |
 
-This page is the only place that can block progress permanently. It has no "continue anyway".
-
-**3 · Models** — the only long page.
+Remote:
 
 ```
-  index-translate:9b     6.4 GB   ████████████░░░░  68%   12.4 MB/s    Cancel
-  translategemma:12b     8.1 GB   waiting
-  ─────────────────────────────────────────────────────────────────────
-  Overall 8.9 of 14.5 GB · 126 GB free
-
-  [ Download both models ]                       [ Skip for now ]
+  ( ) Remote
+      [ http://192.168.1.50:11434          ]  [ Test ]
+      Ollama 0.40.7 · 26 ms
+      Reachable. That host's memory is its own responsibility.
 ```
 
-- One primary action, both models, sequential (VRAM policy).
-- Per-model and overall progress, throughput, and a `Cancel` that stops after the current call. Partial
-  layers stay on disk; Ollama resumes them next time.
-- After success the primary becomes `Continue`; the list shows `installed`.
-- `Skip for now` is allowed and records nothing. The next page states plainly that verification will fail,
-  and the tool window refuses to run until the models exist.
+No model list here either: a remote host is asked what it holds only after we know what the mode requires.
 
-**4 · Verify** — proves the pipeline before the user meets a real project.
+**3 · Operating mode** — the quality decision, and the first page that can talk about size.
+
+```
+  How should LocalizePipe choose models?
+
+  (•) Small hybrid  [recommended]
+      9B and 12B, best one per language. Never loads a heavy model.
+      About 14.5 GB.
+
+  ( ) Extended hybrid
+      Adds 27B and 35B for the languages where they win.
+      Up to about 47 GB.
+
+  This machine: 31 GB memory · 126 GB free
+```
+
+- The size next to each option is the thing the user is actually choosing, so it is on the option, not in a
+  guidance paragraph elsewhere.
+- If the free disk cannot hold an option, that option says so inline ("needs 47 GB, 22 GB free") and
+  `Continue` is disabled for it only — the other mode is still choosable.
+- Single-model mode is **not** offered here; it lives in Advanced ▸ Routing for machines that already meet
+  the gate.
+- Commits `routingMode`. This is what page 4 derives its list from.
+
+**4 · Models** — now the set is known.
+
+```
+  Small hybrid needs two models, about 14.5 GB.
+
+  index-translate:9b     6.4 GB    installed
+  translategemma:12b     8.1 GB    not installed
+
+  Disk: 14.5 GB needed of 20 GB required, 126 GB free.
+
+  [ Download missing ]        [ Skip for now ]
+```
+
+- The list is **derived from the committed mode**, never hardcoded: extended lists four rows and its own
+  total, and the disk check compares against that total.
+- Rows show state and, when the machine cannot run one well, the reason ("needs 22 GB, 31 GB system memory —
+  runs from RAM at reduced speed").
+- One primary action downloads everything missing, sequentially, with per-model and overall progress; the
+  primary becomes `Cancel download` while running, then `Continue`.
+- `Skip for now` is allowed; the tool window then refuses to translate and names the missing model.
+
+**5 · Verify** — proves the pipeline with the real code.
 
 ```
   "Settings"  →  German
@@ -188,30 +272,31 @@ Failure text names the layer, never "translation failed":
 | cause | message |
 | --- | --- |
 | daemon gone | "Ollama stopped answering. Start it and try again." |
-| model missing | "translategemma:12b is not installed. Download it to continue." |
+| model missing | the missing model's name, and which page installs it |
 | model could not load | the daemon's allocation message, trimmed, plus "try CPU only in Advanced" |
 | output rejected by validation | the validator's reason and the raw output side by side |
 
-**5 · Languages** — the measured data appears for the first time.
+**6 · Languages** — the measured data appears for the first time.
 
 ```
   Detected in this project:  de, fr
 
-  de   German      Good    12B 7.9 · 9B 7.4        [x] translate
-  fr   French      not measured                    [x] translate, best effort
-  + Add language…            (searchable, 231)
+  [x] de  German    Good          12B 7.9 · 9B 7.4
+  [x] fr  French    not measured  best effort, 9B
+
+  + Add language…   (searchable, 231)
 ```
 
-Tiers are recommendations with numbers, never blocks. `Continue` requires at least one language or an
-explicit "later" choice, which leaves the tool window's empty state asking for one.
+Tiers are recommendations with numbers, never blocks. Commits project language settings.
 
-**6 · Done** — commits `onboardingCompletedAt`.
+**7 · Done** — commits `onboardingCompletedAt`.
 
 ```
   Ready. Small hybrid, 2 models, 2 languages.
 
   [ Open LocalizePipe ]
 ```
+
 
 ### 2.5 Cross-cutting rules
 
@@ -231,7 +316,7 @@ explicit "later" choice, which leaves the tool window's empty state asking for o
 | pure logic | `OnboardingStateTest`: resume from each stage, committed steps skipped, gate results (`Met`, `ShortOfRam`, `ShortOfDisk`) and their sentences, skip-models path. |
 | parsing | `HardwareProbeTest` against captured `/api/version` and `/api/tags` payloads, plus unreachable and malformed cases. |
 | downloader | `ModelDownloaderTest` with a fake progress source: sequential order, total accounting, cancel mid-model. |
-| render | `OnboardingRenderTest` via the platform harness: six happy pages **plus** gate-fail, daemon-down, partial-models and verify-fail = ten PNGs, each looked at through `.pi/ui`. |
+| render | `OnboardingRenderTest` via the platform harness: seven happy pages **plus** gate-fail, daemon-down, partial-models and verify-fail = eleven PNGs, each looked at through `.pi/ui`. |
 | manual | one end-to-end run on this machine, recorded in the plan's result log. |
 
 ### 2.7 Assumptions to correct if wrong
@@ -330,7 +415,7 @@ whole apology; there is no fallback, which is the point.
 | 1 | Remove HF: migration, request path, sizing, settings fields, tests | Full suite; `SettingsPanelRenderTest` no longer renders an HF page; manual migration test with a stored HF value. |
 | 2 | Defaults: small hybrid is the only automatic preset; explicit `routingMode` independent of model selection; hardware gate enforced | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and that 8 GB or 15 GB free disk is **refused with a reason**, not downgraded. |
 | 3 | Settings rebuild: four sections + Advanced | Render every section through `.pi/ui` and look at it; assertions on section order and that no HF control exists. |
-| 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
+| 4 | Wizard: seven steps, state machine, daemon detection, mode selection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
 | 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
 | 6 | Language step wiring: detected locales, measured tiers, searchable add | Render with 0, 2 and 231 languages. |
 | 7 | **Deferred:** remote Ollama — machine choice on the first screen, `Test connection`, remote pull, remote unload, gate reworded, LAN warning | Deferred by operator decision. Constraints recorded in Part 6 so phases 1–6 do not preclude it; the unload path already works remotely today. |
@@ -384,7 +469,7 @@ host's responsibility", and the Models step offers to pull *to the server*.
 - Failure text must distinguish "server unreachable" from "server reachable, model missing" — the current
   error path already separates these, keep it.
 
-**Where it lands in the UI:** the *first* screen, not only Advanced. The wizard's hardware step offers the
+**Where it lands in the UI:** the *first* screen, not only Advanced. The wizard's operation-mode step offers the
 machine choice up front:
 
 ```
@@ -449,7 +534,7 @@ Each phase is one commit, reviewable on its own, and leaves the suite green.
 | `ui/toolwindow/LocalizePipeToolWindowController.kt` | Open the wizard once when the tool window is first shown and `stage != DONE`; expose `openSetup()` for the action. |
 | `plugin.xml` | Register the action in the tool window toolbar group; no `postStartupActivity` — the trigger is the tool window, not IDE start. |
 | new `test/.../OnboardingStateTest.kt` | Resume from every stage; a completed step is skipped; dismissal leaves the stage unchanged. |
-| new `test/.../OnboardingRenderTest.kt` | Render all six steps through the platform harness, as `SettingsPanelRenderTest` does. |
+| new `test/.../OnboardingRenderTest.kt` | Render all seven steps through the platform harness, as `SettingsPanelRenderTest` does. |
 
 ### Phase 5 — Empty state and gate copy
 
