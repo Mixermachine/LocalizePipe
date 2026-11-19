@@ -59,147 +59,187 @@ Three consequences that drive the rest:
 
 ---
 
-## Part 2 — Onboarding, end to end
+## Part 2 — The wizard, specified
 
-### Surface
+### 2.1 Shape and lifetime
 
-A modal wizard, six short pages, **auto-opened** the first time the tool window is used. Once per
-installation, never per project.
+`DialogWrapper`, modal, `CardLayout`, **760×560**, resizable, no page scrolling (each page must fit; if it
+does not, the page is wrong). One card per stage.
 
-### State machine (persisted in plugin state)
+- Opens automatically **once per IDE installation**, when the tool window first becomes visible and the
+  stored stage is not `DONE`.
+- Once per installation, not per project. The **Languages** page applies to the project that triggered the
+  wizard; other projects reach languages from the tool window's empty state.
+- After `DONE`, the toolbar action is **Setup…** and opens Settings. The wizard does not become a settings
+  editor.
+
+### 2.2 Step contract
+
+Every page implements one interface, so the wizard shell holds no page-specific logic:
+
+```kotlin
+interface OnboardingStep {
+    val stage: Stage
+    fun title(): String                  // "Models"
+    fun subtitle(): String               // one sentence, plain language
+    fun content(): JComponent
+    fun primaryLabel(): String           // "Download both models" / "Continue"
+    fun onEnter(context: WizardContext)  // start probes; must not block the EDT
+    fun canLeave(): Boolean              // pure UI validation only
+    fun onLeave(context: WizardContext): Commit // Ok | Blocked(sentence)
+    fun onCancel(context: WizardContext) // stop in-flight work only
+}
+```
+
+Rules that keep it testable:
+
+- **Pages never write settings.** They return a `Commit`; the wizard applies it through the two state
+  services. One write point, one place to test.
+- **No blocking work on the EDT.** Probes and downloads run on `AppExecutorUtil` and post back; while a
+  page is busy its primary button is disabled and says what it is doing.
+- **`canLeave()` is UI-only.** Gates (hardware, models present) are enforced in `onLeave`, so the rule lives
+  next to the sentence that explains it.
+
+### 2.3 State machine and persistence
+
+| stage | prerequisite to enter | committed on leaving | resume behaviour |
+| --- | --- | --- | --- |
+| `WELCOME` | — | nothing | always safe |
+| `TARGET` | — | `ollamaBaseUrl`, `setupTarget` (LOCAL/REMOTE) | re-probes |
+| `MODELS` | gate met for chosen target | nothing (pulls are their own effect) | shows what is still missing |
+| `VERIFY` | both models present, or explicit skip | `onboardingVerifyPassedAt` | re-runs if not passed |
+| `LANGUAGES` | project open | project language settings | keeps prior selection |
+| `DONE` | verify passed or skipped | `onboardingCompletedAt` | never re-entered automatically |
+
+Stored keys: `onboardingStage`, `onboardingCompletedAt`, `onboardingVerifyPassedAt`, `setupTarget`,
+`ollamaBaseUrl`. A committed step is never re-shown on resume; `nextIncomplete()` decides where to re-enter,
+and it is pure logic with its own test.
+
+### 2.4 The pages
+
+**1 · Welcome** — commits nothing.
 
 ```
-NEW ──▶ WELCOME ──▶ HARDWARE ──▶ MODELS ──▶ VERIFY ──▶ LANGUAGES ──▶ DONE
-          │            │            │           │            │
-          └────────────┴────────────┴───────────┴────────────┘
-                       any step may be abandoned; the
-                       banner resumes at the first incomplete step
-```
-
-`onboardingCompletedAt` (timestamp) and `onboardingDismissedAt` are stored. A dismissed banner is
-replaced by a single unobtrusive "Finish setup" action in the tool window toolbar — never a nag dialog.
-
-### Steps
-
-**1. Welcome** — what it does, in three lines, no jargon:
-
-```
-LocalizePipe
 Translate your app's strings with local models.
 
- • Runs on your machine — nothing is uploaded.
- • Picks the better model per language from measured results.
- • Writes directly into your values-* / composeResources folders.
+  • Nothing is uploaded.
+  • The better model is chosen per language, from measured results.
+  • Files are written straight into your values-* folders.
 
-                                        [ Not now ]  [ Get started ]
+Requires Ollama and 16 GB of memory (20 GB of free disk for the models).
+
+                                   [ Not now ]   [ Get started ]
 ```
 
-**2. Hardware** — the only step that can block. Detect: RAM, free disk, whether Ollama answers at the
-configured base URL, and which catalog models are already installed.
+`Not now` closes the wizard; the tool window's empty state carries the same requirement, and the toolbar's
+`Finish setup` reopens it at `nextIncomplete()`.
+
+**2 · Where should the models run** — the gate lives here.
 
 ```
-Checking your machine…
+  (•) This machine                31 GB memory · 126 GB free — meets the requirement
+  ( ) Another machine on my network
+      http://192.168.1.50:11434   [ Test connection ]
+      Ollama 0.40.7 · 9B installed · 12B missing · 26 ms
 
-  Ollama            ✓ running (0.40.7)
-  Memory            31 GB      (16 GB required)
-  Free disk         126 GB     (20 GB required)
-  Setup             Small hybrid — 9B + 12B
-
-  Two models, about 14.5 GB. Picks the better one per language.
-
-                                        [ Back ]  [ Continue ]
+  Local probing: memory ok · disk ok · daemon ok · models 1 of 2
 ```
 
-Failure branches, each with one action:
-
-| state | message | action |
+| situation | button state | message |
 | --- | --- | --- |
-| Ollama not reachable | "LocalizePipe needs Ollama running locally." | `Install Ollama` (opens site) / `Retry` |
-| Reachable, no models | "Ollama is running. The models are not downloaded yet." | Continue to step 3 |
-| RAM < 16 GB | "LocalizePipe needs 16 GB of memory. This machine has 8 GB, so it cannot run the models we ship." | Close (no continue) |
-| Disk < 20 GB free | "Not enough space: 14.5 GB of models plus headroom is needed, 4.1 GB is free." | Close (no continue) |
+| daemon unreachable | `Next` disabled | "Ollama is not answering. Start it, or use another machine." + `Install Ollama` / `Retry` |
+| memory < 16 GB | `Next` disabled | "Needs 16 GB of memory. This machine has 8 GB." |
+| disk < 20 GB | `Next` disabled | "Needs 20 GB of free disk for the models. 4.1 GB is free." |
+| remote URL unreachable | `Next` disabled | "No answer from 192.168.1.50:11434." |
+| remote answers | `Next` enabled | "Requirements on that host are its own; this checks reachability and models." |
 
-The gate is enforced, not advisory: no "continue anyway", no reduced preset. The requirement is stated
-on the tool window's empty state too, so the limit is visible before setup is attempted.
+This page is the only place that can block progress permanently. It has no "continue anyway".
 
-**3. Models** — the only long step. One list, one button, real progress.
-
-```
-Models to download
-
-  index-translate:9b      6.4 GB   ████████████░░░░░  68%   12.4 MB/s
-  translategemma:12b      8.1 GB   waiting
-  ─────────────────────────────────────────────────────────────
-  Total 14.5 GB · 126 GB free
-
-  [ Download both models ]   [ Skip for now ]
-```
-
-Rules: **one click downloads both models** (operator decision) — the pair is the recommended configuration,
-so asking the user to choose between two files they cannot evaluate is a decision without information.
-Downloads still run sequentially (VRAM policy), progress is per model *and* overall, cancel leaves
-already-downloaded layers on disk so Ollama resumes, and re-entering the step shows what is missing.
-"Skip for now" is allowed and the empty state asks for it later — it must never silently produce a broken
-first translation.
-
-**4. Verify** — prove it works before the user meets a real project. A built-in sample string, one
-target language (the machine's own UI language if we can map it, otherwise `de`), the real pipeline:
+**3 · Models** — the only long page.
 
 ```
-Try it
-  Source   "Settings"
-  Target   German
-  Result   "Einstellungen"          1.2 s · 9B
+  index-translate:9b     6.4 GB   ████████████░░░░  68%   12.4 MB/s    Cancel
+  translategemma:12b     8.1 GB   waiting
+  ─────────────────────────────────────────────────────────────────────
+  Overall 8.9 of 14.5 GB · 126 GB free
 
-  [ Translate again ]  [ Looks right ]
+  [ Download both models ]                       [ Skip for now ]
 ```
 
-Failure here is the single most useful diagnostic in the product: it says whether the problem is the
-daemon, the model, or the string. Every failure must name which.
+- One primary action, both models, sequential (VRAM policy).
+- Per-model and overall progress, throughput, and a `Cancel` that stops after the current call. Partial
+  layers stay on disk; Ollama resumes them next time.
+- After success the primary becomes `Continue`; the list shows `installed`.
+- `Skip for now` is allowed and records nothing. The next page states plainly that verification will fail,
+  and the tool window refuses to run until the models exist.
 
-**5. Languages** — this is where the measured data earns its keep, and where onboarding becomes
-project-specific.
-
-```
-Which languages does this project need?
-
-  Detected in project   de, fr
-  Suggested from data   de · Good      fr · Not measured
-  Add language…         [ 231 languages, searchable ]
-
-  ▸ de   German         Good (12B 7.9 / 9B 7.4)      ✓ will translate
-  ▸ fr   French         Not measured                  ✓ best effort, 9B
-```
-
-Measured tiers appear here for the first time, as *recommendations*, never as blocks. A language the
-data says is bad says so plainly and still lets the user proceed — with the per-language reason carried
-into the tool window row.
-
-**6. Done** — one line and a door:
+**4 · Verify** — proves the pipeline before the user meets a real project.
 
 ```
-You're set up. Small hybrid, 2 models, 2 languages.
+  "Settings"  →  German
 
-[ Open LocalizePipe ]
+  Einstellungen                     1.2 s · index-translate:9b
+
+  [ Translate again ]                                    [ Continue ]
 ```
 
-### When the wizard is closed early
+Failure text names the layer, never "translation failed":
 
-Operator decision: no banner. The wizard auto-opens, and if it is abandoned the *empty state* of the
-tool window carries the same information, in the place the user is already looking:
+| cause | message |
+| --- | --- |
+| daemon gone | "Ollama stopped answering. Start it and try again." |
+| model missing | "translategemma:12b is not installed. Download it to continue." |
+| model could not load | the daemon's allocation message, trimmed, plus "try CPU only in Advanced" |
+| output rejected by validation | the validator's reason and the raw output side by side |
+
+**5 · Languages** — the measured data appears for the first time.
 
 ```
-  No models installed yet.
-  LocalizePipe needs the 9B and 12B models (about 14.5 GB) before it can translate.
+  Detected in this project:  de, fr
 
-  [ Open setup ]        [ Settings ]
+  de   German      Good    12B 7.9 · 9B 7.4        [x] translate
+  fr   French      not measured                    [x] translate, best effort
+  + Add language…            (searchable, 231)
 ```
 
-**Risk accepted, stated plainly:** without a banner, a user who closes the wizard mid-way may never
-finish. The empty state mitigates it because an unconfigured tool window cannot silently look "done" —
-it has no rows to show. `Finish setup` stays in the toolbar so the wizard is always one click away.
+Tiers are recommendations with numbers, never blocks. `Continue` requires at least one language or an
+explicit "later" choice, which leaves the tool window's empty state asking for one.
 
----
+**6 · Done** — commits `onboardingCompletedAt`.
+
+```
+  Ready. Small hybrid, 2 models, 2 languages.
+
+  [ Open LocalizePipe ]
+```
+
+### 2.5 Cross-cutting rules
+
+- **Cancel / Esc** stops in-flight work, commits nothing further, keeps what was already committed, and
+  preserves `onboardingStage`, so reopening resumes.
+- **Back** is always allowed except from `DONE`; it does not re-run committed effects, only probes.
+- **One operation at a time.** The primary button owns the busy state and its own label (`Downloading… 42%`).
+- **No dead ends.** Every blocked state has exactly one primary action and a route to Settings.
+- **Failure names the layer**: daemon, model, disk, memory, string. Never a bare "failed".
+- **Accessibility**: labels attached to controls, focus starts on the primary button, no status conveyed by
+  colour alone (every coloured state also has words), mnemonics on the buttons.
+
+### 2.6 Test matrix
+
+| level | what |
+| --- | --- |
+| pure logic | `OnboardingStateTest`: resume from each stage, committed steps skipped, gate results (`Met`, `ShortOfRam`, `ShortOfDisk`) and their sentences, skip-models path. |
+| parsing | `HardwareProbeTest` against captured `/api/version` and `/api/tags` payloads, plus unreachable and malformed cases. |
+| downloader | `ModelDownloaderTest` with a fake progress source: sequential order, total accounting, cancel mid-model. |
+| render | `OnboardingRenderTest` via the platform harness: six happy pages **plus** gate-fail, daemon-down, partial-models and verify-fail = ten PNGs, each looked at through `.pi/ui`. |
+| manual | one end-to-end run on this machine, recorded in the plan's result log. |
+
+### 2.7 Assumptions to correct if wrong
+
+1. Closing mid-download **cancels** it; no background downloading after the wizard closes.
+2. After `DONE`, the toolbar action opens Settings, not the wizard.
+3. Skipping models is permitted, but the tool window refuses to translate and says which model is missing.
+4. The Languages page applies only to the project that triggered the wizard.
 
 ## Part 3 — Settings, redesigned
 
@@ -282,6 +322,37 @@ Risk to state plainly: a user who chose HF loses their configured path. The migr
 whole apology; there is no fallback, which is the point.
 
 ---
+
+## Part 5 — How this gets built, and how it gets verified
+
+| phase | content | verification |
+| --- | --- | --- |
+| 1 | Remove HF: migration, request path, sizing, settings fields, tests | Full suite; `SettingsPanelRenderTest` no longer renders an HF page; manual migration test with a stored HF value. |
+| 2 | Defaults: small hybrid is the only automatic preset; explicit `routingMode` independent of model selection; hardware gate enforced | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and that 8 GB or 15 GB free disk is **refused with a reason**, not downgraded. |
+| 3 | Settings rebuild: four sections + Advanced | Render every section through `.pi/ui` and look at it; assertions on section order and that no HF control exists. |
+| 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
+| 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
+| 6 | Language step wiring: detected locales, measured tiers, searchable add | Render with 0, 2 and 231 languages. |
+| 7 | **Deferred:** remote Ollama — machine choice on the first screen, `Test connection`, remote pull, remote unload, gate reworded, LAN warning | Deferred by operator decision. Constraints recorded in Part 6 so phases 1–6 do not preclude it; the unload path already works remotely today. |
+
+The `.pi/ui` toolkit is the verification loop throughout: every new screen gets a scenario, and I look at
+it before claiming it works. That is now cheap, and the last two rounds proved it catches things
+assertions cannot (raw enum names, an unmasked token, a tree collapsed to one row).
+
+---
+
+## Answers (2026-11-19)
+
+1. **First run:** auto-open the wizard. No banner; the empty state carries an abandoned setup.
+2. **Downloads:** one click for both models.
+3. **Single model:** Advanced only. Machines below 16 GB still *receive* that preset automatically, but it
+   is not presented as a peer of the two hybrids.
+4. **Test translation:** stays in settings, unchanged.
+
+Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk are a hard
+requirement; below either, the wizard cannot continue and the tool window states the requirement instead
+of translating. Single-model mode remains in Advanced as a quality choice for machines that already meet
+the gate, never as a way around it.
 
 ## Part 6 — Remote Ollama (deferred, still in scope)
 
@@ -409,33 +480,3 @@ Not built now. Two things in phases 1–6 keep it possible: the gate is one obje
   Advanced group.
 - Every screen in the wizard has a render scenario in `.pi/ui` that was looked at.
 
-## Part 5 — How this gets built, and how it gets verified
-
-| phase | content | verification |
-| --- | --- | --- |
-| 1 | Remove HF: migration, request path, sizing, settings fields, tests | Full suite; `SettingsPanelRenderTest` no longer renders an HF page; manual migration test with a stored HF value. |
-| 2 | Defaults: small hybrid is the only automatic preset; explicit `routingMode` independent of model selection; hardware gate enforced | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and that 8 GB or 15 GB free disk is **refused with a reason**, not downgraded. |
-| 3 | Settings rebuild: four sections + Advanced | Render every section through `.pi/ui` and look at it; assertions on section order and that no HF control exists. |
-| 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
-| 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
-| 6 | Language step wiring: detected locales, measured tiers, searchable add | Render with 0, 2 and 231 languages. |
-| 7 | **Deferred:** remote Ollama — machine choice on the first screen, `Test connection`, remote pull, remote unload, gate reworded, LAN warning | Deferred by operator decision. Constraints recorded in Part 6 so phases 1–6 do not preclude it; the unload path already works remotely today. |
-
-The `.pi/ui` toolkit is the verification loop throughout: every new screen gets a scenario, and I look at
-it before claiming it works. That is now cheap, and the last two rounds proved it catches things
-assertions cannot (raw enum names, an unmasked token, a tree collapsed to one row).
-
----
-
-## Answers (2026-11-19)
-
-1. **First run:** auto-open the wizard. No banner; the empty state carries an abandoned setup.
-2. **Downloads:** one click for both models.
-3. **Single model:** Advanced only. Machines below 16 GB still *receive* that preset automatically, but it
-   is not presented as a peer of the two hybrids.
-4. **Test translation:** stays in settings, unchanged.
-
-Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk are a hard
-requirement; below either, the wizard cannot continue and the tool window states the requirement instead
-of translating. Single-model mode remains in Advanced as a quality choice for machines that already meet
-the gate, never as a way around it.
