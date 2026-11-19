@@ -165,7 +165,7 @@ Where would you like to install and run Ollama?
 Please note that the execution of LLMs can be compute intensive.
 A minimum of 16GB system OR GPU RAM is required.
 
-  Current mode: Local                          [ Recheck ]
+  Current mode: Local
 
   16GB memory required      31 GB available           ok
   20GB free disk required   126 GB available          ok
@@ -190,7 +190,7 @@ free disk, and a daemon that answers. If any fails, `Local` is not selectable, t
 and `Remote` remains available:
 
 ```
-  Current mode: Remote                         [ Recheck ]
+  Current mode: Remote
 
   16GB memory required      31 GB available           ok
   20GB free disk required   4.1 GB available          SHORT
@@ -207,15 +207,30 @@ and `Remote` remains available:
   missing rather than watching an option vanish.
 - If the blocked mode was the stored one, the page **falls back to Remote** and says so; it never leaves the
   selection empty.
-- `Recheck` re-runs all three checks without closing the wizard — the case being a user who cleared disk
-  space in Explorer and came back. The button is always present, and is the only way the state changes
-  after the page opens.
+**Checks run continuously while the page is open — no Recheck button.** The three local checks are cheap
+(one `FileStore.usableSpace`, one total-memory read, one `GET /api/version` on loopback), so the page polls
+every **2 seconds** and the band updates itself. The user who clears disk space in Explorer and comes back
+watches `SHORT` turn into `ok` and `Local` become selectable without touching anything.
+
+Polling rules, so it cannot become a nuisance:
+
+- One timer per page, owned by the page; **stopped when the page is left or the wizard closes**, so nothing
+  keeps probing after dismissal.
+- **In-flight guard**: a new probe is skipped if the previous one has not returned, so a hung daemon cannot
+  stack requests. Each probe has a 2 s timeout of its own.
+- **Only changed rows are repainted**, and the text of a row never moves or re-wraps between states, so
+  there is no flicker and no layout jump.
+- **No timestamps or counters** on screen. A heartbeat is noise; the band only changes when a fact changes.
+- **State transitions are announced in words**, not by colour alone: `ok` → `SHORT`, `answering` →
+  `not answering`.
+- A transition that changes what the user may select (Local becoming unavailable, or available again) also
+  updates the primary button, which never sits disabled without a sentence explaining why.
 
 **Remote shows information instead of checks.** We cannot verify another machine's memory or disk, so the
 page states the obligation rather than pretending to test it:
 
 ```
-  Current mode: Remote                         [ Recheck ]
+  Current mode: Remote
 
   The remote machine must meet the requirements itself:
   at least 16GB of RAM and 20GB of free disk for the
@@ -256,6 +271,7 @@ Local with Ollama missing keeps the install guide, now inside the selection area
 | disk short | row marked SHORT, sentence beneath | `Local` unavailable, `Remote` selectable |
 | daemon missing | row SHORT, install guide in the selection area | `Local` unavailable until `Check again` succeeds |
 | Local blocked and was stored | fallback to Remote, stated on the page | `Remote` selected |
+| Local recovers while the page is open | rows flip to ok, sentence disappears | `Local` selectable again |
 | Remote unreachable | info block, no local rows | `Continue` disabled |
 
 **3 · Operating mode** — the quality decision, and the first page that may quote a size.
