@@ -206,8 +206,15 @@ Loading · 120 row(s)` with the languages beneath, greyed once done — and the 
 `9b=WAITING|12b=WAITING`, `9b=LOADING`, `9b=GENERATING`, `9b=DONE`, `12b=LOADING`, `12b=GENERATING`,
 `12b=DONE` — cheapest first, one model generating at a time, every phase observed.
 
-**Not verified:** the rendered look. The panel compiles and is driven by state, but nobody has looked at
-it in a running IDE.
+**Preview without an IDE.** The panel needs the IntelliJ platform, so it cannot be instantiated in a
+test — but the strings it renders come from `ModelPlanView`, shared by the panel and the test. The test
+lays the block out at 460 px and measures what the layout assigns, paints it headlessly, and checks the
+pixel bounding box: three batches measure 30 px each (90 px total) and paint inside 318 x 89 of the
+460 px column. Outputs for inspection: `build/tmp/model-plan-preview.txt` and
+`build/tmp/model-plan-preview.png`.
+
+**Still not verified:** the platform look. `JBLabel` under the user's theme, Darcula colours, HiDPI
+scaling and the greyed DONE state are not represented by a plain `JLabel` preview.
 
 ## Out of scope, recorded so it is not mistaken for done
 

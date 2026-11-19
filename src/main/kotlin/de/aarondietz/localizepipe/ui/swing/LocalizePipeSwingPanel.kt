@@ -377,11 +377,7 @@ class LocalizePipeSwingPanel(
             return
         }
         for (batch in batches) {
-            val label = JBLabel(
-                "<html><b>${batch.position}/${batch.count} &middot; ${escapeForDisplay(batch.callTag)}</b>" +
-                    " &mdash; ${batch.phase.label} &middot; ${batch.totalRows} row(s)<br>" +
-                    "<span style='color:gray'>${escapeForDisplay(batch.localeSummary())}</span></html>",
-            )
+            val label = JBLabel(ModelPlanView.html(batch))
             label.font = label.font.deriveFont(label.font.size2D - 1f)
             if (batch.phase == de.aarondietz.localizepipe.translation.BatchPhase.DONE) {
                 label.foreground = JBColor.GRAY
