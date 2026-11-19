@@ -208,8 +208,11 @@ Local with Ollama missing — the install guide:
 `Check again` stays a button **here and only here**, because a daemon appearing is an event the user causes
 and awaits, not a number that drifts.
 
-**3 · Operating mode** — **the first page that evaluates any requirement**, because it is the page that
-creates the requirement.
+**3 · Operating mode** — the first page that evaluates a requirement, because it is the page that creates
+one. It must also say **which Ollama mode is in force**, because that is what decides whether limits are
+enforced at all.
+
+### Local: limits are enforced, with a warning above the options
 
 ```
 How should LocalizePipe choose models?
@@ -219,7 +222,7 @@ During evaluation it was found that a combination of TranslateGemma and
 Index-Translate yields the best result.
 These LLMs are available in multiple variants.
 
-  Current mode: Small Hybrid
+  Ollama mode: Local · 127.0.0.1:11434
 
   16GB memory required      31 GB available           ok
   20GB free disk required   126 GB available          ok
@@ -235,53 +238,75 @@ These LLMs are available in multiple variants.
       required to run these models.
 ```
 
-Operator copy, used verbatim; the open value (`XGB free disk space`) is filled with **60 GB** — the 54.2 GB
-the four files occupy, measured from `/api/tags` (9B 6.4, 12B 8.1, 27B 17.4, 35B 22.3), plus headroom.
-
-### Requirements live here, and are per mode
-
-| mode | memory | free disk | weights |
-| --- | --- | --- | --- |
-| Small Hybrid | 16 GB | 20 GB | 9B + 12B = 14.5 GB |
-| Extended Hybrid | 32 GB | 60 GB | 9B + 12B + 27B + 35B = 54.2 GB |
-
-The band compares **the selected mode's** requirement with the machine, and is the only place in the wizard
-where a pass/fail exists. Selecting Extended rewrites the band:
+When the machine cannot hold the mode under consideration, the warning sits **above the options**, the
+offending row is marked, and the option is greyed with its reason:
 
 ```
-  Current mode: Extended Hybrid
+  Ollama mode: Local · 127.0.0.1:11434
 
   32GB memory required      31 GB available           SHORT
   60GB free disk required   126 GB available          ok
 
-  This machine has 31 GB of memory. Extended Hybrid needs 32 GB.
-  Choose Small Hybrid, or run the models on another machine.
+  ! Extended Hybrid needs 32 GB of memory. This machine has 31 GB.
+    Choose Small Hybrid, or switch to a remote Ollama.
+
+  (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
+      …
+
+  ( ) Extended Hybrid (32GB+ RAM required)   unavailable — needs 32 GB
+      …
 ```
 
-- A mode the machine cannot hold stays visible and **is not selectable**, with the reason in the band and in
-  the option's own line; the other mode remains selectable. Nothing is hard-blocked.
-- If the stored mode is now unsatisfiable, the page falls back to the mode that fits and says so.
-- `Continue` is disabled while the *selected* mode is unsatisfiable.
-- Commits `routingMode`, which is what page 4 derives its list, its disk check and its download from.
-- Single-model mode is not offered here; it lives in Advanced ▸ Routing.
+- The band compares **the mode the pointer or selection is on**, so hovering Extended shows Extended's
+  requirements; the row that fails is the row that is marked.
+- A mode that does not fit is greyed, still visible, and carries its reason inline. It is never removed.
+- If the stored mode no longer fits, the page falls back to the mode that does and says so in one line.
+- `Continue` is disabled while the selected mode does not fit.
 
-### The band polls every 2 seconds
+### Remote: an obligation instead of numbers
 
-These are the only cheap, drifting facts in the wizard, and they matter here: one `FileStore.usableSpace`,
-one total-memory read, one daemon `GET /api/version` on loopback. So the band re-evaluates **every 2 seconds
-while the page is open** — no `Recheck` button — and the user who frees disk space in Explorer watches
-`SHORT` turn into `ok` and the mode become selectable without touching anything.
+No local figure appears at all — this machine's memory and disk are irrelevant once another host runs the
+models, and printing them would be actively misleading.
 
-Polling rules, so it cannot become a nuisance:
+```
+  Ollama mode: Remote · http://192.168.1.50:11434
+
+  The remote machine must meet these requirements itself. This page
+  cannot verify them: it checks only that the address answers.
+
+    Small Hybrid     16GB RAM · 20GB free disk · 14.5GB of models
+    Extended Hybrid  32GB RAM · 60GB free disk · 54.2GB of models
+
+  (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
+      …
+
+  ( ) Extended Hybrid (32GB+ RAM required)
+      …
+```
+
+- The info block is **persistent**, not a one-off toast, and replaces the band rather than sitting beside it.
+- Nothing is greyed in this mode: we have no basis to grey anything, so every mode stays selectable and the
+  operator of the remote host is responsible for capacity.
+- `Continue` is enabled once the address answers, for either mode.
+
+### The band polls every 2 seconds — only when Local is in force
+
+The three facts are cheap and drifting (one `FileStore.usableSpace`, one total-memory read, one daemon
+`GET /api/version` on loopback), so they are re-evaluated **every 2 seconds while the page is open**, with no
+`Recheck` button. The user who frees disk space in Explorer watches `SHORT` turn into `ok` and the option
+become selectable without touching anything.
+
+Polling stops entirely when the mode is Remote — there is nothing local left to watch.
+
+Rules, so it cannot become a nuisance:
 
 - One timer per page, owned by the page, **stopped when the page is left or the wizard closes**.
-- **In-flight guard**: a probe is skipped while the previous one is outstanding, each with a 2 s timeout, so
-  a hung daemon cannot stack requests.
+- **In-flight guard**: a probe is skipped while the previous one is outstanding, each with a 2 s timeout.
 - **Only changed rows repaint**, and row text never re-wraps between states — no flicker, no layout jump.
 - **No timestamps or counters** on screen. The band changes only when a fact changes.
 - **Transitions are announced in words** (`ok` → `SHORT`), never by colour alone.
-- When a transition changes what may be selected, the primary button updates in the same pass and never sits
-  disabled without the sentence that explains why.
+- A transition that changes what may be selected updates the greyed state and the primary button in the same
+  pass; the primary button never sits disabled without the sentence explaining why.
 
 **4 · Models** — now the set is known.
 
