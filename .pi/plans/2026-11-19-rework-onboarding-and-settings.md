@@ -333,6 +333,82 @@ say so. The Models step then pulls to that server. Advanced ▸ Connection keeps
 Deliberately not decided yet: whether remote mode is a separate routing mode or an endpoint setting. It
 should stay an endpoint setting — routing answers "which model", not "which machine".
 
+## Part 7 — File-level implementation plan
+
+Each phase is one commit, reviewable on its own, and leaves the suite green.
+
+### Phase 1 — Remove Hugging Face (no UI change yet)
+
+| file | change |
+| --- | --- |
+| `settings/TranslationSettingsService.kt` | Delete `TranslationProviderType`. Add `providerMigratedAt` state key. On load: if the stored provider was `HUGGING_FACE`, rewrite to local and set the marker once. Delete `huggingFace*` state, `defaultOllamaModelForMachine` keeps its RAM lookup. |
+| `settings/TranslateGemmaSizingGuide.kt` | `recommendedModelId(size)` loses the provider parameter; HF repo strings leave the guidance text. |
+| `translation/service/LocalAiTranslationService.kt` | Delete `requestHuggingFace` and the provider branch in `translateWithRetry`; `resolveInstructions`, batch lifecycle and routing untouched. |
+| `settings/LocalizePipeSettingsConfigurable.kt` | Delete the provider combo, HF panel and their `isModified`/`apply`/`reset` lines. |
+| `test/.../TranslationSettingsServiceTest.kt`, `TranslateGemmaSizingGuideTest.kt`, `SettingsPanelRenderTest.kt` | Drop HF cases; the render test loses its HF page and keeps one Ollama page. |
+| new `test/.../ProviderMigrationTest.kt` | A stored `HUGGING_FACE` loads as local, sets the marker once, and a second load changes nothing. |
+
+### Phase 2 — Hardware gate and the single preset
+
+| file | change |
+| --- | --- |
+| new `settings/HardwareRequirements.kt` | Constants (16 GB memory, 20 GB free disk, 14.5 GB model total) and one function returning `Met` / `ShortOfRam(have, need)` / `ShortOfDisk(have, need)` with the user-facing sentence attached to each case. |
+| `settings/TranslationSettingsService.kt` | `routingMode` defaults to `SMALL_HYBRID` unconditionally; the "manual model ⇒ SPECIFIC" inference goes. Single-model becomes an explicit stored choice, reachable only from Advanced. |
+| `ui/toolwindow/LocalizePipeToolWindowController.kt` | Refuse to start a run when the gate fails, with the gate's sentence on the status line and on every row's message; do not silently translate. |
+| new `test/.../HardwareRequirementsTest.kt` | 16 GB / 20 GB boundaries, 15.9 GB refused, 19.9 GB disk refused, and the wording of each refusal. |
+
+### Phase 3 — Settings rebuild
+
+| file | change |
+| --- | --- |
+| `settings/LocalizePipeSettingsConfigurable.kt` | Split into `TranslationQualitySection`, `ModelsSection`, `LanguagesSection`, `TestSection`, `AdvancedSection` (private classes in one file or a small package). Every control keeps its existing persistence path; only the layout and copy change. |
+| `settings/ModelStatusPresenter.kt` (new) | Turns `InstalledModels` + `OllamaModelProfile` into the row text: installed/not, size, "tuned here (num_gpu 999)". Reused by the wizard's Models step. |
+| `test/.../SettingsPanelRenderTest.kt` | Render the new page for both routing choices and with models installed / missing. |
+
+### Phase 4 — Onboarding wizard
+
+| file | change |
+| --- | --- |
+| new `onboarding/OnboardingState.kt` | `Stage` enum (NEW, WELCOME, HARDWARE, MODELS, VERIFY, LANGUAGES, DONE), `nextIncomplete()`, persistence keys, and the rule that a completed step is never re-shown. Pure, no UI. |
+| new `onboarding/HardwareProbe.kt` | Reads RAM, free disk, `/api/version`, `/api/tags`; returns a `HardwareReport` the HARDWARE and MODELS steps render. No decisions. |
+| new `onboarding/ModelDownloader.kt` | Wraps `pullWithProgress` for the recommended pair, sequential, cancel-safe, progress callbacks with per-model and total bytes. |
+| new `onboarding/OnboardingWizard.kt` | `DialogWrapper` + `CardLayout`, one panel per stage, Back/Next driven by `OnboardingState`. |
+| new `onboarding/steps/*.kt` | `WelcomeStep`, `HardwareStep`, `ModelsStep`, `VerifyStep`, `LanguagesStep`, `DoneStep`. Each takes a narrow callback interface so it can be rendered in isolation. |
+| new `ui/actions/OpenSetupAction.kt` | Toolbar "Finish setup"; also the empty state's button. |
+| `ui/toolwindow/LocalizePipeToolWindowController.kt` | Open the wizard once when the tool window is first shown and `stage != DONE`; expose `openSetup()` for the action. |
+| `plugin.xml` | Register the action in the tool window toolbar group; no `postStartupActivity` — the trigger is the tool window, not IDE start. |
+| new `test/.../OnboardingStateTest.kt` | Resume from every stage; a completed step is skipped; dismissal leaves the stage unchanged. |
+| new `test/.../OnboardingRenderTest.kt` | Render all six steps through the platform harness, as `SettingsPanelRenderTest` does. |
+
+### Phase 5 — Empty state and gate copy
+
+| file | change |
+| --- | --- |
+| `ui/swing/LocalizePipeSwingPanel.kt` | Empty state variants: no models, models but no languages, gate failed with the reason. One primary action each. |
+| `.pi/ui` gallery | Scenarios for all three, looked at before the commit. |
+
+### Phase 6 — Language step wiring
+
+| file | change |
+| --- | --- |
+| `onboarding/steps/LanguagesStep.kt` | Reuses `LanguageRecommendationRegistry` and `LanguageEvidenceReport` for tiers; searchable add over 231 languages; writes the same project settings `AddLanguageDialog` writes. |
+| `test/.../OnboardingRenderTest.kt` | Render with 0, 2 and 231 languages. |
+
+### Phase 7 — Remote Ollama (deferred)
+
+Not built now. Two things in phases 1–6 keep it possible: the gate is one object
+(`HardwareRequirements`) that a remote-verification path can replace, and every Ollama call already takes
+`baseUrl`.
+
+### Definition of done for the whole rework
+
+- A fresh install on a qualifying machine reaches a successful translation without opening Settings.
+- A non-qualifying machine is refused with a sentence naming the missing resource, and cannot translate.
+- No code path references Hugging Face; a stored HF configuration migrates silently once.
+- Settings shows two routing choices, four model rows, the language list, the test panel, and one collapsed
+  Advanced group.
+- Every screen in the wizard has a render scenario in `.pi/ui` that was looked at.
+
 ## Part 5 — How this gets built, and how it gets verified
 
 | phase | content | verification |
