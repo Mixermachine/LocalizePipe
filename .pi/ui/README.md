@@ -51,6 +51,27 @@ Two other render tests are worth knowing:
 - `ModelPlanPlatformRenderTest` — the tree alone under the real LaF, no panel wiring.
 - `PanelConstructPlatformTest` — proves the panel can be built with real services at all.
 
+## The settings page
+
+The settings page renders the same way, through a separate test:
+
+```bash
+./.pi/ui/ui-preview.sh "*SettingsPanelRenderTest"
+node .pi/ui/crop.js build/tmp/settings-preview/settings-hugging_face.png 0 230 920 180 2
+```
+
+It renders once per provider (`Ollama`, `Hugging Face`), so the panels swapping in and out are visible.
+Two things it caught immediately, both real product bugs rather than render artefacts:
+
+- Combo boxes showed raw enum names — `SMALL_HYBRID`, `HUGGING_FACE`. Both enums now carry a `label`
+  and a `toString()`.
+- The Hugging Face token field was a plain text field, showing the secret in clear. It is a
+  `JBPasswordField` now; the render sets a dummy token so the masking is visible in the screenshot.
+
+`@Service`-annotated state components are not discovered in a light platform test, so
+`LocalizePipeSettingsConfigurable` has an internal seam (`settingsOverride`, `scanSettingsOverride`)
+that the render test fills. Production leaves them null and the normal lookups run.
+
 ## Adding a scene
 
 ```kotlin

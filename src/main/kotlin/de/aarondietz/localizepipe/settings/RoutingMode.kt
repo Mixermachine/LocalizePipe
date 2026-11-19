@@ -36,6 +36,10 @@ enum class RoutingMode(
             EXTENDED_HYBRID -> ModelCatalogGenerated.extendedHybridFamilies
         }
 
+    // Combo boxes render toString(); without this the settings page showed "SMALL_HYBRID" instead of
+    // the label the mode is named by everywhere else.
+    override fun toString(): String = label
+
     val isHybrid: Boolean get() = this != SPECIFIC
 
     /** D3: the hardware promise. Small hybrid must never contain a heavy family. */

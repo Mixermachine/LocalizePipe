@@ -11,6 +11,7 @@ import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBScrollPane
+import com.intellij.ui.components.JBPasswordField
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import de.aarondietz.localizepipe.apply.SourceChangeMarkerManager
@@ -39,6 +40,19 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private var panel: JPanel? = null
     private var rootComponent: JComponent? = null
 
+    /**
+     * Test/preview seam: the platform does not discover `@Service` classes in a light test, so the
+     * render tests supply instances. Production never sets these and the normal lookups run.
+     */
+    internal var settingsOverride: TranslationSettingsService? = null
+    internal var scanSettingsOverride: ProjectScanSettingsService? = null
+
+    private fun appSettings(): TranslationSettingsService =
+        settingsOverride ?: service<TranslationSettingsService>()
+
+    private fun scanSettings(): ProjectScanSettingsService =
+        scanSettingsOverride ?: project.service<ProjectScanSettingsService>()
+
     private lateinit var includeAndroidCheckBox: JCheckBox
     private lateinit var includeComposeCheckBox: JCheckBox
     private lateinit var includeIdenticalToBaseCheckBox: JCheckBox
@@ -54,7 +68,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var ollamaRuntimeModeCombo: ComboBox<OllamaRuntimeMode>
     private lateinit var huggingFaceBaseUrlField: JBTextField
     private lateinit var huggingFaceModelCombo: ComboBox<String>
-    private lateinit var huggingFaceTokenField: JBTextField
+    private lateinit var huggingFaceTokenField: JBPasswordField
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
@@ -104,7 +118,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         refreshSourceLocaleOptions()
         ollamaBaseUrlField = JBTextField()
         huggingFaceBaseUrlField = JBTextField()
-        huggingFaceTokenField = JBTextField()
+        // A token field in a field of plain text: the settings page showed the secret in clear.
+        huggingFaceTokenField = JBPasswordField()
         timeoutSecondsSpinner = JSpinner(SpinnerNumberModel(45L, 5L, 600L, 1L))
         retryCountSpinner = JSpinner(SpinnerNumberModel(1, 0, 10, 1))
         temperatureSpinner = JSpinner(SpinnerNumberModel(0.1, 0.0, 2.0, 0.1))
@@ -290,8 +305,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     override fun isModified(): Boolean {
-        val appSettings = service<TranslationSettingsService>()
-        val projectSettings = project.service<ProjectScanSettingsService>()
+        val appSettings = appSettings()
+        val projectSettings = scanSettings()
         return includeAndroidCheckBox.isSelected != projectSettings.includeAndroidResources ||
                 includeComposeCheckBox.isSelected != projectSettings.includeComposeResources ||
                 includeIdenticalToBaseCheckBox.isSelected != projectSettings.includeIdenticalToBase ||
@@ -313,8 +328,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     override fun apply() {
-        val appSettings = service<TranslationSettingsService>()
-        val projectSettings = project.service<ProjectScanSettingsService>()
+        val appSettings = appSettings()
+        val projectSettings = scanSettings()
 
         projectSettings.includeAndroidResources = includeAndroidCheckBox.isSelected
         projectSettings.includeComposeResources = includeComposeCheckBox.isSelected
@@ -342,8 +357,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     override fun reset() {
-        val appSettings = service<TranslationSettingsService>()
-        val projectSettings = project.service<ProjectScanSettingsService>()
+        val appSettings = appSettings()
+        val projectSettings = scanSettings()
 
         includeAndroidCheckBox.isSelected = projectSettings.includeAndroidResources
         includeComposeCheckBox.isSelected = projectSettings.includeComposeResources

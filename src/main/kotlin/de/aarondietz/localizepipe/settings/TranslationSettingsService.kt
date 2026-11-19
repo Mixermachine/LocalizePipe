@@ -3,9 +3,12 @@ package de.aarondietz.localizepipe.settings
 import com.intellij.openapi.components.*
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 
-enum class TranslationProviderType {
-    OLLAMA,
-    HUGGING_FACE,
+enum class TranslationProviderType(val label: String) {
+    OLLAMA("Ollama"),
+    HUGGING_FACE("Hugging Face");
+
+    // Combo boxes render toString(); without this the settings page showed "HUGGING_FACE".
+    override fun toString(): String = label
 }
 
 enum class OllamaRuntimeMode(val label: String) {

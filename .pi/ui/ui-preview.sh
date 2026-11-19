@@ -12,19 +12,22 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.." || exit 1
 FILTER="${1:-*PanelScenarioGalleryTest}"
-OUT=build/tmp/panel-gallery
 
 echo "Rendering UI previews ($FILTER)…"
 ./gradlew.bat test --tests "$FILTER" --no-build-cache --rerun-tasks --console=plain \
   | grep -E "BUILD|FAILED" || true
 
 echo
-if [ -f "$OUT/report.txt" ]; then
-  echo "── report ────────────────────────────────────────────────"
-  cat "$OUT/report.txt"
+# Whichever render just ran: the gallery writes to panel-gallery/, the settings page to
+# settings-preview/. Pick the newest report rather than hard-coding one path.
+REPORT=$(ls -t build/tmp/*/report.txt 2>/dev/null | head -1 || true)
+if [ -n "${REPORT:-}" ]; then
+  OUT=$(dirname "$REPORT")
+  echo "── report ($OUT) ─────────────────────────────────────────"
+  cat "$REPORT"
   echo "──────────────────────────────────────────────────────────"
 else
-  echo "No report at $OUT/report.txt — the render did not run."
+  echo "No report under build/tmp/*/report.txt — the render did not run."
   exit 1
 fi
 
