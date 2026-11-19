@@ -29,7 +29,14 @@ import java.nio.file.Path
  */
 class PanelScenarioGalleryTest : BasePlatformTestCase() {
 
-    private data class Scenario(val name: String, val state: ToolWindowUiState, val width: Int = 1100, val height: Int = 760)
+    private data class Scenario(
+        val name: String,
+        val state: ToolWindowUiState,
+        val width: Int = 1100,
+        val height: Int = 760,
+        /** Languages opened before rendering, so the translation leaves are visible. */
+        val expandedLanguages: Set<String> = emptySet(),
+    )
 
     private val separator = System.lineSeparator()
     private val outDir = Path.of("build", "tmp", "panel-gallery")
@@ -69,7 +76,7 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             report.append("== theme: $laf (applied: $applied) ==").append(separator)
 
             for (scenario in scenarios()) {
-                panel.applyStateForPreview(scenario.state)
+                panel.applyStateForPreview(scenario.state, scenario.expandedLanguages)
                 if (host == null) {
                     panel.setSize(scenario.width, scenario.height)
                     layoutRecursively(panel)
@@ -221,6 +228,8 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             Scenario("generating", generating),
             Scenario("done", allDone),
             Scenario("many-languages", manyLanguages),
+            // The folded case: a language opened to show the translations underneath it.
+            Scenario("language-expanded", generating, expandedLanguages = setOf("de", "nl")),
             // The narrow case: does anything get clipped when the tool window is dragged small?
             Scenario("narrow", generating, width = 420, height = 700),
         )

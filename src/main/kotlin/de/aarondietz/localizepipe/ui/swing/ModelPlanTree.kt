@@ -82,7 +82,8 @@ object ModelPlanTree {
     fun languageLabel(node: LanguageNode): String =
         if (node.pendingCount == 0) "${node.localeTag} — nothing to do" else "${node.localeTag} — ${node.pendingCount} to do"
 
-    fun translationLabel(node: TranslationNode): String = "${node.key} · ${node.status.lowercase().replace('_', ' ')}"
+    fun translationLabel(node: TranslationNode): String =
+        "${node.key} — ${node.status.lowercase().replace('_', ' ')}"
 
     /**
      * Which nodes the user has opened or closed, so a rebuild does not fight them.
@@ -134,9 +135,16 @@ object ModelPlanTree {
                 else -> ""
             }
             if (!selected) {
-                foreground = when {
-                    payload is BatchNode && payload.phaseLabel == "Done" -> JBColor.GRAY
-                    payload is LanguageNode && payload.pendingCount == 0 -> JBColor.GRAY
+                foreground = when (payload) {
+                    // Finished work is grey; failing work is red; changed source is amber. Without
+                    // this every leaf looked identical and the status was only readable in the text.
+                    is BatchNode -> if (payload.phaseLabel == "Done") JBColor.GRAY else tree?.foreground ?: foreground
+                    is LanguageNode -> if (payload.pendingCount == 0) JBColor.GRAY else tree?.foreground ?: foreground
+                    is TranslationNode -> when (payload.status) {
+                        "ERROR" -> JBColor.RED
+                        "SOURCE_CHANGED" -> JBColor(0xB26B00, 0xE0A94A)
+                        else -> tree?.foreground ?: foreground
+                    }
                     else -> tree?.foreground ?: foreground
                 }
             }

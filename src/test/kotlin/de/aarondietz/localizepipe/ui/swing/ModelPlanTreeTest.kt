@@ -228,7 +228,7 @@ class ModelPlanTreeTest {
 
         val translation = DefaultMutableTreeNode(ModelPlanTree.TranslationNode("k1", "Settings", "SOURCE_CHANGED"))
         renderer.getTreeCellRendererComponent(tree, translation, false, false, true, 0, false)
-        assertEquals("Settings · source changed", renderer.text)
+        assertEquals("Settings — source changed", renderer.text)
 
         // A finished model and an idle language are greyed; a working one is not.
         val active = DefaultMutableTreeNode(ModelPlanTree.BatchNode("translategemma:12b", 2, 2, "Generating", 21))

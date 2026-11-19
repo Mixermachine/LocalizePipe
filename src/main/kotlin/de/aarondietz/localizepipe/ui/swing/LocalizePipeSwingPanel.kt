@@ -147,7 +147,8 @@ class LocalizePipeSwingPanel(
         // none, so the tree claimed 481 of 760 px in the render preview. Pinning a preferred height
         // makes the 30% intent hold on first open; the user can still drag it.
         modelPlanHost.layout = BorderLayout()
-        modelPlanHost.preferredSize = java.awt.Dimension(0, 170)
+        // Ten rows: enough that a language opened in place rarely clips its last translation.
+        modelPlanHost.preferredSize = java.awt.Dimension(0, 205)
         modelPlanHost.add(modelPlanScroll, BorderLayout.CENTER)
         modelPlanHost.isVisible = false
         modelPlanTree.addTreeExpansionListener(object : javax.swing.event.TreeExpansionListener {
@@ -218,7 +219,20 @@ class LocalizePipeSwingPanel(
      * Keeping it here rather than faking a controller means the preview goes through exactly the
      * same rendering path as the tool window.
      */
-    internal fun applyStateForPreview(state: ToolWindowUiState) = updateState(state)
+    internal fun applyStateForPreview(
+        state: ToolWindowUiState,
+        expandedLanguages: Set<String> = emptySet(),
+    ) {
+        updateState(state)
+        if (expandedLanguages.isEmpty()) return
+        // Expansion lives in the expansion state, and the tree only rebuilds on a signature change,
+        // so record the choice, invalidate the signature and render again.
+        for (language in expandedLanguages) {
+            modelExpansion.record(ModelPlanTree.LanguageNode(language, 0), true)
+        }
+        modelPlanSignature = null
+        updateState(state)
+    }
 
     /**
      * The divider's position is otherwise whatever the split computes from preferred sizes, which
