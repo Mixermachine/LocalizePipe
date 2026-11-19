@@ -190,13 +190,17 @@ object ModelRouting {
         val installedCandidates = candidates.filter { installed.isInstalled(it.first) == true }
         val pool = installedCandidates.ifEmpty { candidates }
         // Tier, then score, then the SMALLEST family: on a tie the cheaper model is the right
-        // default for a hybrid, and it is what keeps residency comfortable.
-        // `pool` is non-empty because `candidates.isEmpty()` returned above, so maxWith cannot throw.
-        val best = pool.maxWith(
-            compareBy<Triple<GeneratedModelFamily, Double, GeneratedTier>> { rankOf(it.third) }
-                .thenBy { it.second }
-                .thenByDescending { it.first.storageGb },
-        )
+        // default for a hybrid, and it is what keeps residency comfortable. Ascending keys with
+        // `first()` say that plainly; the old `maxWith` + `thenByDescending` was correct but read
+        // like the opposite, which is exactly how it got reported as a defect.
+        // `pool` is non-empty because `candidates.isEmpty()` returned above, so `first()` cannot throw.
+        val best = pool.sortedWith(
+            compareByDescending<Triple<GeneratedModelFamily, Double, GeneratedTier>> { rankOf(it.third) }
+                .thenByDescending { it.second }
+                .thenBy { it.first.storageGb }
+                .thenBy { it.first.runtimeGb ?: it.first.storageGb }
+                .thenBy { it.first.familyId },
+        ).first()
 
         return Decision.Resolved(
             family = best.first,

@@ -184,11 +184,11 @@ object SeverityEvaluator {
         }
 
         // Below ACCEPTABLE from here on.
-        val allFourMeasured = ALL_FAMILIES.all { familyId ->
+        val allFamiliesMeasured = SEVERITY_FAMILIES.all { familyId ->
             val c = language.cell(familyId)
             c != null && c.evidence == GeneratedEvidence.MEASURED
         }
-        val noneReaches = !ALL_FAMILIES.any { familyId ->
+        val noneReaches = !SEVERITY_FAMILIES.any { familyId ->
             val c = language.cell(familyId)
             c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
         }
@@ -196,12 +196,12 @@ object SeverityEvaluator {
             // "All four measured" alone is not a floor: installed-preference can hand us a worse
             // family while another one clears the bar, and claiming "no model works" there would
             // be flatly false (gate review 7, finding 3).
-            return if (allFourMeasured && noneReaches) {
+            return if (allFamiliesMeasured && noneReaches) {
                 Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
             } else {
                 Severity(
                     SeverityState.NOT_MEASURED,
-                    reason = if (allFourMeasured) "a better measured model exists in this mode" else "not measured",
+                    reason = if (allFamiliesMeasured) "a better measured model exists in this mode" else "not measured",
                 )
             }
         }
@@ -226,21 +226,24 @@ object SeverityEvaluator {
         }
 
         // Another mode reaches the bar (e.g. only a heavy family does).
-        val otherModeReaches = ALL_FAMILIES
+        val otherModeReaches = SEVERITY_FAMILIES
             .filter { it !in mode.familyIds }
             .any { familyId ->
                 val c = language.cell(familyId)
                 c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
             }
         if (otherModeReaches) {
-            val heavy = ALL_FAMILIES
+            val heavy = SEVERITY_FAMILIES
                 .filter { it !in mode.familyIds }
                 .mapNotNull { id -> language.cell(id)?.takeIf { tierRankOf(it.tier) >= TIER_ACCEPTABLE }?.let { id to it } }
                 // Prefer the family the export itself names as best, so the message agrees with the
                 // generated tables instead of picking a different family on a score tie.
                 .sortedWith(
                     compareByDescending<Pair<String, GeneratedCell>> { it.first == language.bestFamily }
-                        .thenByDescending { it.second.score ?: 0.0 },
+                        .thenByDescending { it.second.score ?: 0.0 }
+                        // Equal score, neither is the export's named best: run the smaller model.
+                        .thenBy { ModelCatalogGenerated.family(it.first)?.storageGb ?: Double.MAX_VALUE }
+                        .thenBy { it.first },
                 )
                 .firstOrNull()
             return Severity(
@@ -254,7 +257,7 @@ object SeverityEvaluator {
             )
         }
 
-        return if (allFourMeasured) {
+        return if (allFamiliesMeasured) {
             Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
         } else {
             Severity(SeverityState.NOT_MEASURED, reason = "not measured")
@@ -262,15 +265,15 @@ object SeverityEvaluator {
     }
 
     private fun floorOrNotMeasured(language: GeneratedLanguage, notMeasuredReason: String): Severity {
-        val allFourMeasured = ALL_FAMILIES.all { familyId ->
+        val allFamiliesMeasured = SEVERITY_FAMILIES.all { familyId ->
             val c = language.cell(familyId)
             c != null && c.evidence == GeneratedEvidence.MEASURED
         }
-        val anyReaches = ALL_FAMILIES.any { familyId ->
+        val anyReaches = SEVERITY_FAMILIES.any { familyId ->
             val c = language.cell(familyId)
             c != null && tierRankOf(c.tier) >= TIER_ACCEPTABLE
         }
-        return if (allFourMeasured && !anyReaches) {
+        return if (allFamiliesMeasured && !anyReaches) {
             Severity(SeverityState.RED_FLOOR, reason = "no mode reaches the accepted quality bar")
         } else {
             Severity(SeverityState.NOT_MEASURED, reason = notMeasuredReason)
@@ -284,9 +287,13 @@ object SeverityEvaluator {
         GeneratedTier.NOT_RECOMMENDED, GeneratedTier.NOT_EVALUATED -> 0
     }
 
-    private val ALL_FAMILIES = listOf(
-        "translategemma-12b", "index-translate-9b", "translategemma-27b", "index-translate-35b",
-    )
+    /**
+     * Every family the severity machine reasons about: the evaluated, non-deprecated entries of the
+     * generated catalog. Deriving it is what stops a fifth family from being invisible to the RED
+     * machinery while being fully visible to routing.
+     */
+    private val SEVERITY_FAMILIES: List<String> =
+        ModelCatalogGenerated.families.filter { it.evaluated && !it.deprecated }.map { it.familyId }
 
     /**
      * Mode-aware memo for the row renderer. This is the one the UI uses: without it the RED states

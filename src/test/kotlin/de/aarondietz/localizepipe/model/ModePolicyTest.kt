@@ -32,9 +32,11 @@ class ModePolicyTest {
             sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.RED_MODE_CAPPED, severity.state)
-        // The export names index-translate-35b as be's best family (8.44, tied with 27B), so the
-        // capped message must name that one rather than picking a different family on a tie.
-        assertEquals("index-translate-35b", severity.betterFamilyId)
+        // Both heavy families measure 8.44 GOOD for be. Equal quality must run the smaller model, so
+        // the capped message names the 27B (17.4 GB) rather than the 35B (22.3 GB). Before the export
+        // tie-break was aligned with routing this assertion pinned index-translate-35b, which routing
+        // would never have chosen.
+        assertEquals("translategemma-27b", severity.betterFamilyId)
         assertNotNull(severity.reason)
         assertTrue("a capped row must name the mode that does better", severity.reason!!.contains("heavier mode"))
     }

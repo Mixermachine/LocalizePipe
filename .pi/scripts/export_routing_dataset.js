@@ -277,7 +277,15 @@ function main() {
     }
 
     // ---- support / best / min-sufficient (over measured cells only)
-    const ranked = measured.slice().sort((a, b) => (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) || b.score - a.score || a.familyId.localeCompare(b.familyId));
+    // Tier, then score, then the SMALLER model: equal quality must run the smaller model, and this is
+    // the same rule routing applies. Ranking by familyId alone let `be` name the 35B while routing
+    // picked the 27B for the identical 8.44 — the dialog and the actual choice disagreed.
+    const ranked = measured.slice().sort((a, b) =>
+      (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) ||
+      b.score - a.score ||
+      (a.storageGb - b.storageGb) ||
+      ((a.runtimeGb ?? a.storageGb) - (b.runtimeGb ?? b.storageGb)) ||
+      a.familyId.localeCompare(b.familyId));
     const best = ranked[0] || null;
     entry.bestFamily = best ? best.familyId : null;
     const sufficient = measured.filter(m => TIER_RANK[m.derivedTier] >= TIER_RANK.ACCEPTABLE)

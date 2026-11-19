@@ -1,7 +1,7 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: .pi/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-9ac729aa9e6b612a
-// export contentHash: 9ac729aa9e6b612a8fe043359ed109a3713ece4a125b29037f20c8539984dab9
+// datasetVersion: dsv-cc32c1dc9b372bf4
+// export contentHash: cc32c1dc9b372bf43dcb9d040d664b08e87d33eb24fdb9457c1ab0f766c00140
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 // Entries are chunked to keep every <clinit> small (review F10).
 package de.aarondietz.localizepipe.generated
@@ -13,7 +13,7 @@ private object LanguageChunk0 {
             displayName = "aa",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -75,7 +75,7 @@ private object LanguageChunk0 {
             displayName = "ab",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -695,7 +695,7 @@ private object LanguageChunk0 {
             displayName = "av",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -943,7 +943,7 @@ private object LanguageChunk0 {
             displayName = "Belarusian",
             aliasOf = null,
             support = GeneratedSupport.SUPPORTED,
-            bestFamily = "index-translate-35b",
+            bestFamily = "translategemma-27b",
             minSufficientFamily = "translategemma-27b",
             cells = listOf(
                 GeneratedCell(
@@ -1997,7 +1997,7 @@ private object LanguageChunk0 {
             displayName = "ch",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -2741,7 +2741,7 @@ private object LanguageChunk0 {
             displayName = "da",
             aliasOf = null,
             support = GeneratedSupport.SUPPORTED,
-            bestFamily = "index-translate-35b",
+            bestFamily = "translategemma-27b",
             minSufficientFamily = "index-translate-9b",
             cells = listOf(
                 GeneratedCell(
@@ -4234,7 +4234,7 @@ private object LanguageChunk1 {
             displayName = "grt-Latn",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -4668,7 +4668,7 @@ private object LanguageChunk1 {
             displayName = "hoc-Wara",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -5288,7 +5288,7 @@ private object LanguageChunk1 {
             displayName = "ii",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -5722,7 +5722,7 @@ private object LanguageChunk1 {
             displayName = "iu-Cans",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -6962,7 +6962,7 @@ private object LanguageChunk1 {
             displayName = "kv",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -7649,7 +7649,7 @@ private object LanguageChunk2 {
             displayName = "lu",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -8145,7 +8145,7 @@ private object LanguageChunk2 {
             displayName = "mni-Mtei",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -9757,7 +9757,7 @@ private object LanguageChunk2 {
             displayName = "pi",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "translategemma-27b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -13482,7 +13482,7 @@ private object LanguageChunk3 {
             displayName = "ve",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "translategemma-27b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -13606,7 +13606,7 @@ private object LanguageChunk3 {
             displayName = "vo",
             aliasOf = null,
             support = GeneratedSupport.UNSUPPORTED_LOCAL,
-            bestFamily = "index-translate-35b",
+            bestFamily = "index-translate-9b",
             minSufficientFamily = null,
             cells = listOf(
                 GeneratedCell(
@@ -14349,8 +14349,8 @@ private object LanguageChunk3 {
 }
 
 object LanguageRoutingGenerated {
-    const val DATASET_VERSION: String = "dsv-9ac729aa9e6b612a"
-    const val EXPORT_CONTENT_HASH: String = "9ac729aa9e6b612a8fe043359ed109a3713ece4a125b29037f20c8539984dab9"
+    const val DATASET_VERSION: String = "dsv-cc32c1dc9b372bf4"
+    const val EXPORT_CONTENT_HASH: String = "cc32c1dc9b372bf43dcb9d040d664b08e87d33eb24fdb9457c1ab0f766c00140"
 
     private val byTag: Map<String, GeneratedLanguage> by lazy {
         all.associateBy { it.tag }
