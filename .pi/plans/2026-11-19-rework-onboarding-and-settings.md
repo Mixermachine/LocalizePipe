@@ -283,6 +283,39 @@ whole apology; there is no fallback, which is the point.
 
 ---
 
+## Part 6 — Remote Ollama (deferred, still in scope)
+
+A later stage, but the design must not paint us into a corner now.
+
+**What already exists:** everything goes through `settings.ollamaBaseUrl()`, so pointing the plugin at
+another host is a configuration change, not a rewrite. `/api/tags`, `/api/show`, `/api/ps` and the pull
+endpoint all work against a remote daemon; the tuned-tag preference (num_gpu, num_ctx) is read from the
+*server's* Modelfiles and stays correct.
+
+**What the gate becomes.** 16 GB RAM and 20 GB disk describe *this* machine and cannot be detected on
+another one. For a remote endpoint the gate changes shape: the endpoint must answer, report a version we
+support, and already hold the required models — a remote host cannot be asked whether it has 16 GB, so we
+do not pretend to know. The wizard then says "using the server at 192.168.1.50; requirements are that
+host's responsibility", and the Models step offers to pull *to the server*.
+
+**Constraints to respect in the UI:**
+
+- Plain HTTP with no authentication. A non-loopback endpoint is a LAN-only arrangement and the UI must say
+  so rather than implying security we do not have.
+- Residency cannot be observed from here. `keep_alive: 0` still applies, but "one model in VRAM" becomes
+  the server operator's policy; the plugin should say which model it just called, not claim what is resident.
+- Download progress for a remote pull is the server's download, not ours; latency and throughput will be
+  the LAN's.
+- Failure text must distinguish "server unreachable" from "server reachable, model missing" — the current
+  error path already separates these, keep it.
+
+**Where it lands in the UI:** Advanced ▸ Connection, which already holds the base URL. It needs a
+`Test connection` action reporting version, installed models and latency, and the wizard's hardware step
+needs a "use a remote server" affordance that switches the step from detection to verification.
+
+Deliberately not decided yet: whether remote mode is a separate routing mode or an endpoint setting. It
+should stay an endpoint setting — routing answers "which model", not "which machine".
+
 ## Part 5 — How this gets built, and how it gets verified
 
 | phase | content | verification |
@@ -293,6 +326,7 @@ whole apology; there is no fallback, which is the point.
 | 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
 | 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
 | 6 | Language step wiring: detected locales, measured tiers, searchable add | Render with 0, 2 and 231 languages. |
+| 7 | **Deferred:** remote Ollama endpoint — test connection, remote pull, gate reworded, LAN warning | Deferred by operator decision; design constraints recorded in Part 6 so phases 1–6 do not preclude it. |
 
 The `.pi/ui` toolkit is the verification loop throughout: every new screen gets a scenario, and I look at
 it before claiming it works. That is now cheap, and the last two rounds proved it catches things
