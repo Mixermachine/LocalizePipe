@@ -35,7 +35,7 @@ be the product**, with the other modes as explicit overrides for people who know
 | --- | --- | --- |
 | D1 | **Hugging Face is removed entirely.** | 66 references across 5 files for a path that sends project strings to a remote service. Local-only is the product's distinguishing claim; keeping a remote escape hatch contradicts the onboarding message "nothing leaves your machine". |
 | D2 | **Small hybrid is the default and the recommended path.** | 12B + 9B per language, never loads a 27B/35B, fits a 16 GB machine. It is the configuration the evaluation actually supports per language. |
-| D3 | **Hardware decides the default, not the user.** | ≥16 GB RAM with room for two models → small hybrid. Below that → single 9B. The user is told which one they get and why, not asked to pick. |
+| D3 | **Hardware is a gate, not a guideline: 16 GB RAM and 20 GB free disk, or nothing.** | No silent fallback preset. Below the requirement the tool refuses and says what is missing. A degraded configuration that produces weak translations under our name is worse than a clear refusal. |
 | D4 | **Onboarding auto-opens a wizard, with no banner nagging afterwards.** | Operator decision. The wizard opens the first time the tool window is used. If it is closed early, the *empty state* carries the next step instead of a banner — see the risk note in Part 2. |
 | D5 | **Settings describe consequences, not mechanisms.** | "Runs 9B and 12B, picks the better one per language, never loads a heavy model" beats three radio buttons labelled with enum names. |
 | D6 | **Nothing new is locked behind the wizard.** | Every step must be reachable later from settings. Onboarding is a shortcut through the same actions, never a separate code path. |
@@ -101,9 +101,9 @@ configured base URL, and which catalog models are already installed.
 Checking your machine…
 
   Ollama            ✓ running (0.40.7)
-  Memory            31 GB
-  Free disk         126 GB
-  Recommended       Small hybrid — 9B + 12B
+  Memory            31 GB      (16 GB required)
+  Free disk         126 GB     (20 GB required)
+  Setup             Small hybrid — 9B + 12B
 
   Two models, about 14.5 GB. Picks the better one per language.
 
@@ -116,8 +116,11 @@ Failure branches, each with one action:
 | --- | --- | --- |
 | Ollama not reachable | "LocalizePipe needs Ollama running locally." | `Install Ollama` (opens site) / `Retry` |
 | Reachable, no models | "Ollama is running. The models are not downloaded yet." | Continue to step 3 |
-| RAM < 16 GB | "This machine runs the 9B model only. Quality is lower for some languages." | Continue (single-model preset) |
-| Disk < required | "Not enough space: 14.5 GB needed, 4.1 GB free." | `Choose smaller setup` (9B only) |
+| RAM < 16 GB | "LocalizePipe needs 16 GB of memory. This machine has 8 GB, so it cannot run the models we ship." | Close (no continue) |
+| Disk < 20 GB free | "Not enough space: 14.5 GB of models plus headroom is needed, 4.1 GB is free." | Close (no continue) |
+
+The gate is enforced, not advisory: no "continue anyway", no reduced preset. The requirement is stated
+on the tool window's empty state too, so the limit is visible before setup is attempted.
 
 **3. Models** — the only long step. One list, one button, real progress.
 
@@ -207,6 +210,8 @@ One plugin page with four short sections and a collapsed Advanced group. The pro
 ```
 Settings ▸ Tools ▸ LocalizePipe (plugin-wide)
 
+  This machine       31 GB memory · 126 GB free — meets the 16 GB / 20 GB requirement
+
   Translation quality
     (•) Small hybrid  [recommended]   9B + 12B, best per language, never heavy.  14.5 GB
     ( ) Extended hybrid        Adds 27B and 35B for the languages where they win.  up to 47 GB
@@ -230,7 +235,7 @@ Settings ▸ Tools ▸ LocalizePipe (plugin-wide)
   ▸ Advanced
       Connection     Ollama base URL  http://127.0.0.1:11434
                      Runtime         [ Auto (Ollama decides) | CPU only | GPU preferred ]
-      Routing        Single model — use one model for everything (constrained machines)
+      Routing        Single model — one model for everything (a quality choice, not a hardware workaround)
       Generation     Temperature 0.1 · Timeout 45 s · Retries 1 · Remove trailing "."
       Quality        [ ] Allow translating languages measured below the quality bar
 ```
@@ -283,7 +288,7 @@ whole apology; there is no fallback, which is the point.
 | phase | content | verification |
 | --- | --- | --- |
 | 1 | Remove HF: migration, request path, sizing, settings fields, tests | Full suite; `SettingsPanelRenderTest` no longer renders an HF page; manual migration test with a stored HF value. |
-| 2 | Defaults: hardware-driven preset, explicit `routingMode` independent of model selection | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and on 8 GB yields single 9B. |
+| 2 | Defaults: small hybrid is the only automatic preset; explicit `routingMode` independent of model selection; hardware gate enforced | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and that 8 GB or 15 GB free disk is **refused with a reason**, not downgraded. |
 | 3 | Settings rebuild: four sections + Advanced | Render every section through `.pi/ui` and look at it; assertions on section order and that no HF control exists. |
 | 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
 | 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
@@ -303,7 +308,7 @@ assertions cannot (raw enum names, an unmasked token, a tree collapsed to one ro
    is not presented as a peer of the two hybrids.
 4. **Test translation:** stays in settings, unchanged.
 
-Consequence of (3) worth carrying into implementation: because single-model is no longer a visible peer,
-the hardware fallback must still be *explainable* when it happens — the settings page shows which
-configuration the machine got and a one-line reason ("16 GB or more is needed for two models; this
-machine has 8 GB"), rather than silently showing a different radio selected.
+Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk are a hard
+requirement; below either, the wizard cannot continue and the tool window states the requirement instead
+of translating. Single-model mode remains in Advanced as a quality choice for machines that already meet
+the gate, never as a way around it.
