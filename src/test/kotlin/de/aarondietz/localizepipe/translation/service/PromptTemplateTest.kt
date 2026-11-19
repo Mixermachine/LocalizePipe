@@ -120,6 +120,25 @@ class PromptTemplateTest {
         assertTrue("35B payload must call the 35B model, was $payload", payload.contains("\"model\":\"index-translate:35b-opt\""))
     }
 
+    @Test
+    fun gpuAllocationFailuresAreRecognisedNarrowly() {
+        // Both shapes captured from this machine: auto-fit, and an explicit layer count.
+        val autoFit = "llama-server startup failed after projector CPU offload retry: llama-server " +
+            "reported out-of-memory during startup: ggml_vulkan: Failed to allocate pinned memory\n" +
+            "ggml_gallocr_reserve_n_impl: failed to allocate Vulkan0 buffer of size 285519872"
+        val tooManyLayers = "llama-server process has terminated: exit status 1: " +
+            "ggml_backend_buft_alloc_buffer_n_default: failed to allocate Vulkan0 buffer of size 1022241536 " +
+            "error loading model: unable to allocate Vulkan0 buffer"
+        assertTrue(LocalAiTranslationService.isGpuAllocationFailure(autoFit))
+        assertTrue(LocalAiTranslationService.isGpuAllocationFailure(tooManyLayers))
+
+        // A retry must not fire for anything else: a missing model is not a placement problem.
+        assertFalse(LocalAiTranslationService.isGpuAllocationFailure("model 'foo' not found, try pulling it first"))
+        assertFalse(LocalAiTranslationService.isGpuAllocationFailure("connection refused"))
+        assertFalse(LocalAiTranslationService.isGpuAllocationFailure(null))
+        assertFalse(LocalAiTranslationService.isGpuAllocationFailure(" "))
+    }
+
     private fun payload(suppressThinking: Boolean) = LocalAiTranslationService.buildOllamaPayload(
         model = "index-translate:9b-opt",
         prompt = LocalAiTranslationService.buildPrompt(

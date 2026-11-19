@@ -440,23 +440,53 @@ class LocalAiTranslationService(
         val baseTimeout = settings.requestTimeoutSeconds()
         val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())
 
+        val promptForRequest = buildPrompt(baseText, sourceLangCode, promptTarget, translationContext, languageInstructions)
         val payload = buildOllamaPayload(
             model = model,
-            prompt = buildPrompt(baseText, sourceLangCode, promptTarget, translationContext, languageInstructions),
+            prompt = promptForRequest,
             temperature = settings.temperature(),
             runtimeMode = settings.ollamaRuntimeMode(),
             suppressThinking = suppressThinking,
         )
 
-        return executeOllamaStreamPost(
+        // A model larger than the device's usable memory can still run from unified RAM, but
+        // Ollama's auto-fit puts too many layers on the device and dies allocating its last buffer.
+        // Retrying once with every layer on the CPU turns that hard failure into the spill-over the
+        // hardware is capable of. Only startup allocation failures are retried, and only before any
+        // text has streamed, so a retry can never duplicate output.
+        var streamed = false
+        val trackingChunk: (String, Float?) -> Unit = { text, speed ->
+            if (text.isNotEmpty()) streamed = true
+            onChunk(text, speed)
+        }
+
+        fun send(requestPayload: JsonObject): ProviderResult = executeOllamaStreamPost(
             url = "$baseUrl/api/generate",
-            body = payload.toString(),
+            body = requestPayload.toString(),
             timeoutSeconds = effectiveTimeoutSeconds,
             baseTextLength = baseText.length,
             model = model,
             baseUrl = baseUrl,
-            onChunk = onChunk,
+            onChunk = trackingChunk,
         )
+
+        val first = send(payload)
+        if (first is ProviderResult.Failure &&
+            !streamed &&
+            settings.ollamaRuntimeMode() != OllamaRuntimeMode.CPU_ONLY &&
+            isGpuAllocationFailure(first.message)
+        ) {
+            LOG.info("'$model' could not be placed on the GPU (${first.message.take(180)}); retrying on the CPU")
+            val cpuPayload = buildOllamaPayload(
+                model = model,
+                prompt = promptForRequest,
+                temperature = settings.temperature(),
+                runtimeMode = OllamaRuntimeMode.CPU_ONLY,
+                suppressThinking = suppressThinking,
+            )
+            return send(cpuPayload)
+        }
+        return first
     }
 
     private fun executeOllamaStreamPost(
@@ -786,6 +816,19 @@ class LocalAiTranslationService(
                 if (suppressThinking) put("think", false)
                 put("options", buildOllamaOptions(temperature = temperature, runtimeMode = runtimeMode))
             }
+        }
+
+        /**
+         * True for the startup allocation failures a device too small for the model produces. Kept
+         * narrow on purpose: a generic provider error must not trigger a silent second attempt.
+         */
+        internal fun isGpuAllocationFailure(message: String?): Boolean {
+            if (message.isNullOrBlank()) return false
+            val lower = message.lowercase()
+            return lower.contains("out-of-memory during startup") ||
+                lower.contains("failed to allocate pinned memory") ||
+                lower.contains("unable to allocate vulkan0 buffer") ||
+                lower.contains("failed to allocate vulkan0 buffer")
         }
 
         internal fun buildOllamaOptions(temperature: Float, runtimeMode: OllamaRuntimeMode): JsonObject {
