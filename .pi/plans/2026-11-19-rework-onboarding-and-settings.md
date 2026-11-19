@@ -1,0 +1,309 @@
+---
+title: "Onboarding and settings rework: small hybrid by default, local-only, Hugging Face removed"
+status: draft
+created: "2026-11-19T13:48:22.427Z"
+type: feature
+---
+
+# Onboarding and settings rework
+
+Design only. No code until the open questions at the bottom are answered.
+
+## The problem with what we have
+
+We built the routing engine first and the shop window last. The result is a settings page that
+describes *our* model — provider, routing mode, runtime mode, base URL, temperature — to someone who
+has not yet translated a single string. The measured data behind those choices (231 languages, four
+model families, tiers, knockouts) is genuinely valuable, but it is presented as configuration instead
+of as a recommendation.
+
+Concretely, today a new user must:
+
+1. discover the tool window at all (it exists, unannounced),
+2. work out that a local Ollama daemon is required, and start one,
+3. know that `translategemma:12b` and `index-translate:9b` are the two models the product is tuned for,
+4. decide between three routing modes and three runtime modes,
+5. pull ~14.5 GB of models with no progress beyond a label,
+6. add target languages through a dialog that assumes they already know which languages to want.
+
+Every one of those is a place to abandon. **Small hybrid should not be one of five options — it should
+be the product**, with the other modes as explicit overrides for people who know why they want them.
+
+## Decisions this design takes
+
+| # | Decision | Rationale |
+| --- | --- | --- |
+| D1 | **Hugging Face is removed entirely.** | 66 references across 5 files for a path that sends project strings to a remote service. Local-only is the product's distinguishing claim; keeping a remote escape hatch contradicts the onboarding message "nothing leaves your machine". |
+| D2 | **Small hybrid is the default and the recommended path.** | 12B + 9B per language, never loads a 27B/35B, fits a 16 GB machine. It is the configuration the evaluation actually supports per language. |
+| D3 | **Hardware decides the default, not the user.** | ≥16 GB RAM with room for two models → small hybrid. Below that → single 9B. The user is told which one they get and why, not asked to pick. |
+| D4 | **Onboarding auto-opens a wizard, with no banner nagging afterwards.** | Operator decision. The wizard opens the first time the tool window is used. If it is closed early, the *empty state* carries the next step instead of a banner — see the risk note in Part 2. |
+| D5 | **Settings describe consequences, not mechanisms.** | "Runs 9B and 12B, picks the better one per language, never loads a heavy model" beats three radio buttons labelled with enum names. |
+| D6 | **Nothing new is locked behind the wizard.** | Every step must be reachable later from settings. Onboarding is a shortcut through the same actions, never a separate code path. |
+
+---
+
+## Part 1 — What the product is now
+
+One sentence the whole UI should be consistent with:
+
+> **LocalizePipe translates your app's strings with local AI models, picks the best one per language
+> from measured data, and never sends your text anywhere.**
+
+Three consequences that drive the rest:
+
+- There is exactly **one provider**. Any UI that offers a choice of provider is a lie after D1.
+- There is exactly **one recommended configuration**, and it is a *bundle* (two models + a routing
+  policy), not a dropdown of 231 languages or four model families.
+- The value the user is buying is **per-language quality decisions they cannot make themselves**. That
+  is what the language list and the evidence dialog are for, and onboarding should end there.
+
+---
+
+## Part 2 — Onboarding, end to end
+
+### Surface
+
+A modal wizard, six short pages, **auto-opened** the first time the tool window is used. Once per
+installation, never per project.
+
+### State machine (persisted in plugin state)
+
+```
+NEW ──▶ WELCOME ──▶ HARDWARE ──▶ MODELS ──▶ VERIFY ──▶ LANGUAGES ──▶ DONE
+          │            │            │           │            │
+          └────────────┴────────────┴───────────┴────────────┘
+                       any step may be abandoned; the
+                       banner resumes at the first incomplete step
+```
+
+`onboardingCompletedAt` (timestamp) and `onboardingDismissedAt` are stored. A dismissed banner is
+replaced by a single unobtrusive "Finish setup" action in the tool window toolbar — never a nag dialog.
+
+### Steps
+
+**1. Welcome** — what it does, in three lines, no jargon:
+
+```
+LocalizePipe
+Translate your app's strings with local models.
+
+ • Runs on your machine — nothing is uploaded.
+ • Picks the better model per language from measured results.
+ • Writes directly into your values-* / composeResources folders.
+
+                                        [ Not now ]  [ Get started ]
+```
+
+**2. Hardware** — the only step that can block. Detect: RAM, free disk, whether Ollama answers at the
+configured base URL, and which catalog models are already installed.
+
+```
+Checking your machine…
+
+  Ollama            ✓ running (0.40.7)
+  Memory            31 GB
+  Free disk         126 GB
+  Recommended       Small hybrid — 9B + 12B
+
+  Two models, about 14.5 GB. Picks the better one per language.
+
+                                        [ Back ]  [ Continue ]
+```
+
+Failure branches, each with one action:
+
+| state | message | action |
+| --- | --- | --- |
+| Ollama not reachable | "LocalizePipe needs Ollama running locally." | `Install Ollama` (opens site) / `Retry` |
+| Reachable, no models | "Ollama is running. The models are not downloaded yet." | Continue to step 3 |
+| RAM < 16 GB | "This machine runs the 9B model only. Quality is lower for some languages." | Continue (single-model preset) |
+| Disk < required | "Not enough space: 14.5 GB needed, 4.1 GB free." | `Choose smaller setup` (9B only) |
+
+**3. Models** — the only long step. One list, one button, real progress.
+
+```
+Models to download
+
+  index-translate:9b      6.4 GB   ████████████░░░░░  68%   12.4 MB/s
+  translategemma:12b      8.1 GB   waiting
+  ─────────────────────────────────────────────────────────────
+  Total 14.5 GB · 126 GB free
+
+  [ Download both models ]   [ Skip for now ]
+```
+
+Rules: **one click downloads both models** (operator decision) — the pair is the recommended configuration,
+so asking the user to choose between two files they cannot evaluate is a decision without information.
+Downloads still run sequentially (VRAM policy), progress is per model *and* overall, cancel leaves
+already-downloaded layers on disk so Ollama resumes, and re-entering the step shows what is missing.
+"Skip for now" is allowed and the empty state asks for it later — it must never silently produce a broken
+first translation.
+
+**4. Verify** — prove it works before the user meets a real project. A built-in sample string, one
+target language (the machine's own UI language if we can map it, otherwise `de`), the real pipeline:
+
+```
+Try it
+  Source   "Settings"
+  Target   German
+  Result   "Einstellungen"          1.2 s · 9B
+
+  [ Translate again ]  [ Looks right ]
+```
+
+Failure here is the single most useful diagnostic in the product: it says whether the problem is the
+daemon, the model, or the string. Every failure must name which.
+
+**5. Languages** — this is where the measured data earns its keep, and where onboarding becomes
+project-specific.
+
+```
+Which languages does this project need?
+
+  Detected in project   de, fr
+  Suggested from data   de · Good      fr · Not measured
+  Add language…         [ 231 languages, searchable ]
+
+  ▸ de   German         Good (12B 7.9 / 9B 7.4)      ✓ will translate
+  ▸ fr   French         Not measured                  ✓ best effort, 9B
+```
+
+Measured tiers appear here for the first time, as *recommendations*, never as blocks. A language the
+data says is bad says so plainly and still lets the user proceed — with the per-language reason carried
+into the tool window row.
+
+**6. Done** — one line and a door:
+
+```
+You're set up. Small hybrid, 2 models, 2 languages.
+
+[ Open LocalizePipe ]
+```
+
+### When the wizard is closed early
+
+Operator decision: no banner. The wizard auto-opens, and if it is abandoned the *empty state* of the
+tool window carries the same information, in the place the user is already looking:
+
+```
+  No models installed yet.
+  LocalizePipe needs the 9B and 12B models (about 14.5 GB) before it can translate.
+
+  [ Open setup ]        [ Settings ]
+```
+
+**Risk accepted, stated plainly:** without a banner, a user who closes the wizard mid-way may never
+finish. The empty state mitigates it because an unconfigured tool window cannot silently look "done" —
+it has no rows to show. `Finish setup` stays in the toolbar so the wizard is always one click away.
+
+---
+
+## Part 3 — Settings, redesigned
+
+### Shape
+
+One plugin page with four short sections and a collapsed Advanced group. The provider concept is gone.
+
+```
+Settings ▸ Tools ▸ LocalizePipe (plugin-wide)
+
+  Translation quality
+    (•) Small hybrid  [recommended]   9B + 12B, best per language, never heavy.  14.5 GB
+    ( ) Extended hybrid        Adds 27B and 35B for the languages where they win.  up to 47 GB
+
+    Will run:  index-translate:9b · translategemma:12b
+
+  Models
+    index-translate:9b      installed · 6.4 GB · tuned here (num_gpu 999)     [ Remove ]
+    translategemma:12b      installed · 8.1 GB                               [ Remove ]
+    translategemma:27b      not installed · 17.4 GB                          [ Download ]
+    index-translate:35b     not installed · 22.3 GB                          [ Download ]
+
+  Languages
+    de   German      Good      12B 7.9 / 9B 7.4     steering: supplied      [ Details ]
+    fr   French      —         never measured       steering: supplied      [ Details ]
+    …                                                                        [ Add language ]
+
+  Test
+    "Settings" → German                                     [ Translate ]  Einstellungen · 1.2 s
+
+  ▸ Advanced
+      Connection     Ollama base URL  http://127.0.0.1:11434
+                     Runtime         [ Auto (Ollama decides) | CPU only | GPU preferred ]
+      Routing        Single model — use one model for everything (constrained machines)
+      Generation     Temperature 0.1 · Timeout 45 s · Retries 1 · Remove trailing "."
+      Quality        [ ] Allow translating languages measured below the quality bar
+```
+
+Project-scoped page stays separate and keeps only what is genuinely per project: scan scope, source
+locale, source-change markers.
+
+### What moves, and why
+
+| today | after | why |
+| --- | --- | --- |
+| Provider combo | **deleted** | One provider (D1). |
+| HF base URL / model / token | **deleted** | D1; also removes a secret-bearing field entirely. |
+| Routing mode combo with enum names | three labelled choices with consequences and a size | D2/D5. |
+| Ollama model combo + availability label + pull button | Models section: one row per family, state and action inline | The combo asked the user to pick one model when the product's value is picking per language. |
+| Runtime mode | Advanced ▸ Connection | Correctly an override, not a decision. |
+| RAM guidance paragraph (6 lines) | one line under Translation quality: "14.5 GB — fits this machine" | Guidance belongs next to the choice it justifies. |
+| Test panel | Test section, unchanged behaviour | It is the best support tool we have; keep it, but stop making it the third thing on the page. |
+| Allow-below-bar checkbox | Advanced ▸ Quality | It is an override with a quality warning; it should not compete with the default. |
+
+---
+
+## Part 4 — Removing Hugging Face
+
+Surface: 66 references across `LocalizePipeSettingsConfigurable`, `TranslationSettingsService`,
+`TranslateGemmaSizingGuide`, `LocalAiTranslationService`, plus tests.
+
+Order of work, so nothing is half-removed:
+
+1. **State migration first.** `providerType` is persisted. Keep reading it once: any stored
+   `HUGGING_FACE` becomes `OLLAMA`, and the one-time notification fires ("Hugging Face support was
+   removed; LocalizePipe now uses local models only"). Store a `providerMigratedAt` marker so it happens
+   once, not on every load.
+2. **Request path.** `requestHuggingFace` and its retry branch go; `LocalAiTranslationService` keeps one
+   provider path. `providerType` disappears from the payload decision.
+3. **Sizing guide.** `recommendedModelId(providerType, size)` loses its provider parameter; HF repo ids
+   disappear from the display strings.
+4. **Settings UI.** Fields deleted, not hidden.
+5. **Tests.** `TranslationSettingsServiceTest` loses its HF cases; the render gallery loses the HF page
+   and gains the new sections. `InstalledModelsTest`/`ModelRoutingTest` references are fixture names
+   (`hf.co/...` tags) — those stay: they are about Ollama tags, not the provider.
+
+Risk to state plainly: a user who chose HF loses their configured path. The migration notice is the
+whole apology; there is no fallback, which is the point.
+
+---
+
+## Part 5 — How this gets built, and how it gets verified
+
+| phase | content | verification |
+| --- | --- | --- |
+| 1 | Remove HF: migration, request path, sizing, settings fields, tests | Full suite; `SettingsPanelRenderTest` no longer renders an HF page; manual migration test with a stored HF value. |
+| 2 | Defaults: hardware-driven preset, explicit `routingMode` independent of model selection | `SeverityFamilyScopeTest`, `ModelRoutingTest`; a test that a fresh state on 16 GB yields small hybrid and on 8 GB yields single 9B. |
+| 3 | Settings rebuild: four sections + Advanced | Render every section through `.pi/ui` and look at it; assertions on section order and that no HF control exists. |
+| 4 | Wizard: six steps, state machine, hardware detection, model download with progress | Each step rendered via the platform harness (`SettingsPanelRenderTest` pattern); a state-machine test for resume paths; a failure-path test per row of the failure table. |
+| 5 | Checklist banner + "Finish setup" action | Rendered in the gallery in each of its three states. |
+| 6 | Language step wiring: detected locales, measured tiers, searchable add | Render with 0, 2 and 231 languages. |
+
+The `.pi/ui` toolkit is the verification loop throughout: every new screen gets a scenario, and I look at
+it before claiming it works. That is now cheap, and the last two rounds proved it catches things
+assertions cannot (raw enum names, an unmasked token, a tree collapsed to one row).
+
+---
+
+## Answers (2026-11-19)
+
+1. **First run:** auto-open the wizard. No banner; the empty state carries an abandoned setup.
+2. **Downloads:** one click for both models.
+3. **Single model:** Advanced only. Machines below 16 GB still *receive* that preset automatically, but it
+   is not presented as a peer of the two hybrids.
+4. **Test translation:** stays in settings, unchanged.
+
+Consequence of (3) worth carrying into implementation: because single-model is no longer a visible peer,
+the hardware fallback must still be *explainable* when it happens — the settings page shows which
+configuration the machine got and a one-line reason ("16 GB or more is needed for two models; this
+machine has 8 GB"), rather than silently showing a different radio selected.
