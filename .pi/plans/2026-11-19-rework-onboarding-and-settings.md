@@ -226,13 +226,13 @@ These LLMs are available in multiple variants.
   (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
       TranslateGemma:12B and Index-Translate:9B cover a lot of
       languages, while not being modest with resources.
-      - 14GB RAM ok - 15GB disk ok
+      - 14GB RAM ✅ - 15GB disk ✅
 
   ( ) Extended Hybrid (32GB+ RAM required)
       Adds TranslateGemma:27B and Index-Translate:35B to make
       less covered languages viable and improve the output of
       other languages.
-      - 30GB RAM ok - 55GB disk ok
+      - 30GB RAM ✅ - 55GB disk ✅
 ```
 
 Operator copy verbatim. Two numbers are filled in, both measured rather than estimated:
@@ -257,20 +257,24 @@ measured floor the check uses. Where they differ, the chip is the truth and the 
   ( ) Small Hybrid (sweet spot, 16GB RAM, recommended)
       TranslateGemma:12B and Index-Translate:9B cover a lot of
       languages, while not being modest with resources.
-      - 14GB RAM ok - 15GB disk ok
+      - 14GB RAM ✅ - 15GB disk ✅
 
   (•) Extended Hybrid (32GB+ RAM required)
       Adds TranslateGemma:27B and Index-Translate:35B to make
       less covered languages viable and improve the output of
       other languages.
-      - 30GB RAM short (31GB available) - 55GB disk ok
-      unavailable — needs 30GB RAM, this machine has 16GB
+      - 30GB RAM ❌ - 55GB disk ✅
 ```
 
-- The failing chip says `short` **and** the figure it found, so the gap is visible without mental arithmetic.
-- The mode stays in the list, greyed, with one sentence. It is never removed.
+- **The chips carry the whole verdict: ✅ or ❌, nothing else.** Every entry has its chips, so a red mark
+  needs no explanation — `30GB RAM ❌` is not ambiguous, and a sentence repeating it is noise.
+- The mode stays in the list, greyed, with its chips intact. It is never removed, and no extra text is added.
 - `Continue` is disabled while the selected mode does not fit; the other mode stays selectable.
-- If the stored mode no longer fits, the page falls back to the mode that does and says so.
+- If the stored mode no longer fits, the page falls back to the mode that does, silently and without a
+  notice — the chips already explain why.
+- Each chip carries a **tooltip** with the requirement and the measured value ("needs 30GB, this machine has
+  16GB"). That keeps the figures available to assistive tech and to anyone who wants them, without printing
+  them on the page.
 
 ### Remote: the same chips, without the marks
 
@@ -305,7 +309,8 @@ become selectable without touching anything.
 - **In-flight guard** and a 2 s timeout per probe, so a slow filesystem cannot stack requests.
 - **Only changed chips repaint**; text never re-wraps between states, so there is no flicker or jump.
 - **No timestamps or counters** on screen; the page changes only when a fact changes.
-- **Words, not colour alone**: `ok` and `short` carry the meaning, and an icon may accompany them.
+- **Marks are icons only** (✅ / ❌), as the operator specified; the numbers live in the chip labels and the
+  detail lives in tooltips, so nothing on the page needs to be read twice.
 - If a transition changes what may be selected, the greying and the primary button update in the same pass.
 
 **4 · Models** — now the set is known.
