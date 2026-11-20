@@ -269,9 +269,29 @@ measured floor the check uses. Where they differ, the chip is the truth and the 
 - **The chips carry the whole verdict: ✅ or ❌, nothing else.** Every entry has its chips, so a red mark
   needs no explanation — `30GB RAM ❌` is not ambiguous, and a sentence repeating it is noise.
 - The mode stays in the list, greyed, with its chips intact. It is never removed, and no extra text is added.
-- `Continue` is disabled while the selected mode does not fit; the other mode stays selectable.
-- If the stored mode no longer fits, the page falls back to the mode that does, silently and without a
-  notice — the chips already explain why.
+- **The block is the selection, not the button.** An unfit mode cannot be chosen, so `Continue` is enabled
+  whenever something is selected. Disabling `Continue` on top of that would be a second lock on a door that
+  never opens.
+- If the stored mode no longer fits, the page falls back to the mode that does, silently — the chips explain
+  why.
+- **Nothing fits** is the one state where `Continue` is disabled, and it must not be a dead end:
+
+```
+  Ollama mode: Local · 127.0.0.1:11434
+
+  Neither mode fits this machine.
+
+  ( ) Small Hybrid (sweet spot, 16GB RAM, recommended)
+      - 14GB RAM ❌ - 15GB disk ❌
+  ( ) Extended Hybrid (32GB+ RAM required)
+      - 30GB RAM ❌ - 55GB disk ❌
+
+  [ Use a remote Ollama ]                 [ Back ]  [ Continue ]
+```
+
+  `Use a remote Ollama` returns to page 2 with Remote preselected. There is no "continue anyway": a
+  configuration below the floor is not offered, and polling means the state resolves itself the moment the
+  machine qualifies.
 - Each chip carries a **tooltip** with the requirement and the measured value ("needs 30GB, this machine has
   16GB"). That keeps the figures available to assistive tech and to anyone who wants them, without printing
   them on the page.
