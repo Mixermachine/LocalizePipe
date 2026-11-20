@@ -274,24 +274,33 @@ measured floor the check uses. Where they differ, the chip is the truth and the 
   never opens.
 - If the stored mode no longer fits, the page falls back to the mode that does, silently — the chips explain
   why.
-- **Nothing fits** is the one state where `Continue` is disabled, and it must not be a dead end:
+- **Nothing fits** is the one state where `Continue` is disabled, and it must not be a dead end. A warning
+  box appears **below the selection**, carrying the whole message:
 
 ```
   Ollama mode: Local · 127.0.0.1:11434
-
-  Neither mode fits this machine.
 
   ( ) Small Hybrid (sweet spot, 16GB RAM, recommended)
       - 14GB RAM ❌ - 15GB disk ❌
   ( ) Extended Hybrid (32GB+ RAM required)
       - 30GB RAM ❌ - 55GB disk ❌
 
-  [ Use a remote Ollama ]                 [ Back ]  [ Continue ]
+  +--------------------------------------------------------------+
+  | ! Your machine sadly does not satisfy the LLM requirements.  |
+  |   Please navigate back and choose a remote Ollama host which |
+  |   has enough resources.                                      |
+  +--------------------------------------------------------------+
+
+                                     [ Back ]  [ Continue ]
 ```
 
-  `Use a remote Ollama` returns to page 2 with Remote preselected. There is no "continue anyway": a
-  configuration below the floor is not offered, and polling means the state resolves itself the moment the
-  machine qualifies.
+  - The box is placed below the options, not above them: the marks explain themselves first, the box is the
+    conclusion.
+  - `Back` is the way out, exactly as the box says, and it is the only action. There is no "continue
+    anyway" and no separate shortcut button — the sentence does the navigating.
+  - The box carries a warning icon and a plain border; it is not a modal and does not steal focus.
+  - Hardware gate remains absolute: a configuration below the floor is not offered, and polling clears the
+    box by itself the moment both disk and memory qualify on this machine.
 - Each chip carries a **tooltip** with the requirement and the measured value ("needs 30GB, this machine has
   16GB"). That keeps the figures available to assistive tech and to anyone who wants them, without printing
   them on the page.
