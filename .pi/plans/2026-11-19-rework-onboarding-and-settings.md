@@ -342,26 +342,77 @@ become selectable without touching anything.
   detail lives in tooltips, so nothing on the page needs to be read twice.
 - If a transition changes what may be selected, the greying and the primary button update in the same pass.
 
-**4 · Models** — now the set is known.
+**4 · Models** — the set is known now, and it comes from the committed mode. Nothing here is hardcoded.
+
+### Local
 
 ```
-  Small hybrid needs two models, about 14.5 GB.
+Models
+Small Hybrid needs two models, 14.5 GB in total.
 
-  index-translate:9b     6.4 GB    installed
-  translategemma:12b     8.1 GB    not installed
+  index-translate:9b       6.4 GB    installed
+  translategemma:12b       8.1 GB    not installed
 
-  Disk: 14.5 GB needed of 20 GB required, 126 GB free.
+  - 15GB disk ✅
 
-  [ Download missing ]        [ Skip for now ]
+  [ Download missing ]                       [ Back ]  [ Continue ]
 ```
 
-- The list is **derived from the committed mode**, never hardcoded: extended lists four rows and its own
-  total, and the disk check compares against that total.
-- Rows show state and, when the machine cannot run one well, the reason ("needs 22 GB, 31 GB system memory —
-  runs from RAM at reduced speed").
-- One primary action downloads everything missing, sequentially, with per-model and overall progress; the
-  primary becomes `Cancel download` while running, then `Continue`.
-- `Skip for now` is allowed; the tool window then refuses to translate and names the missing model.
+- Rows are derived from `routingMode`: Small lists two, Extended lists four and says 54.2 GB in total.
+- `Continue` is disabled until every row reads `installed`. There is no `Skip for now` — the models are a
+  hard requirement, and a wizard that lets the user leave with nothing installed has wasted their time.
+  `Back` is available, so changing to a smaller mode is the way out.
+- The disk chip is the same mark vocabulary as page 3, and it is the chip for **the whole set**, not per row.
+
+Downloading:
+
+```
+  index-translate:9b       6.4 GB    installed
+  translategemma:12b       8.1 GB    ████████████░░░░░  62%   12.4 MB/s
+
+  - 15GB disk ✅
+
+  [ Cancel download ]                        [ Back ]
+```
+
+- Sequential, one model at a time, as the VRAM policy requires; the second row stays `waiting` until the
+  first completes.
+- Per-row progress **and** throughput; the button owns the busy state and says `Cancel download`.
+- Cancel stops after the current request. Completed layers stay on disk, so resuming later continues rather
+  than restarting.
+- `Back` is disabled while downloading; `Cancel download` is the way out.
+- A finished row flips to `installed` in place and the label never reflows.
+
+Disk short:
+
+```
+  index-translate:9b       6.4 GB    not installed
+  translategemma:12b       8.1 GB    not installed
+
+  - 15GB disk ❌
+
+  [ Download missing ]                       [ Back ]  [ Continue ]
+```
+
+`Download missing` and `Continue` are both disabled; the red chip is the whole explanation, and freeing space
+flips it without leaving the page.
+
+### Remote
+
+```
+Models
+Small Hybrid needs two models, 14.5 GB in total. They download to that host.
+
+  index-translate:9b       6.4 GB    installed
+  translategemma:12b       8.1 GB    missing
+
+  [ Download missing ]                       [ Back ]  [ Continue ]
+```
+
+- **No disk chip.** The remote host's storage is not ours to read, and printing this machine's free disk next
+  to a download that happens elsewhere would be a lie.
+- The pull targets the configured base URL, so `Download missing` fills the remote host.
+- Row state comes from that host's `/api/tags`, which is authoritative for what is really there.
 
 **5 · Verify** — proves the pipeline with the real code.
 
