@@ -646,6 +646,37 @@ say so. The Models step then pulls to that server. Advanced ▸ Connection keeps
 Deliberately not decided yet: whether remote mode is a separate routing mode or an endpoint setting. It
 should stay an endpoint setting — routing answers "which model", not "which machine".
 
+## Defects found by the reinstall E2E (2026-11-20)
+
+The 9B was backed up, deleted (all three spellings), and reinstalled through the plugin's own pull
+path. Evidence: `build/tmp/model-reinstall-e2e.txt`, test `ModelReinstallLiveTest` (opt-in).
+
+What worked: missing model detected, routing fell back to `translategemma:12b` for `hi`, the pull path
+reported progress, and after reinstall `hi` routed back to `index-translate-9b` and translated
+"Settings" to `सेटिंग्स` through `translateRows`.
+
+**Defect 1 — the catalog tag is not pullable upstream.** `index-translate:9b` exists only on machines
+where someone created it; the downloadable artefact is `hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M`.
+A clean machine answers `pull model manifest: file does not exist`. Both the settings pull button and
+page 4's `Download missing` use the catalog tag, so onboarding on a fresh machine fails at exactly the
+step that must not fail.
+
+Fix, and it belongs in phase 1 because page 4 depends on it:
+
+| family | registry tag | install reference |
+| --- | --- | --- |
+| `translategemma:*` | `translategemma:12b` | the tag itself |
+| `index-translate:*` | none | `hf.co/<hfRepoId>:Q4_K_M` |
+
+The generated catalog needs an `installReference` field (exporter change, `generate_routing_kotlin.js`),
+the pull call sites need to use it, and the UI keeps printing the friendly tag while pulling the
+reference that exists.
+
+**Finding 2 — after a clean install the called tag is the HF spelling.** `tagFor` correctly returns
+`hf.co/IndexTeam/...:Q4_K_M`, and `familyForTag` maps it back to the family, so templates and labels
+stay right. The UI must not claim `index-translate:9b` is installed when the tag that exists is the HF
+one; the Models section should print the reference actually present.
+
 ## Part 7 — File-level implementation plan
 
 Each phase is one commit, reviewable on its own, and leaves the suite green.
