@@ -122,8 +122,8 @@ output is not committed — `nextIncomplete()` is pure logic with its own test.
 Two rules that follow from the ordering, and that the earlier draft broke:
 
 - No page before `MODE` names a model, a model size, or a free-disk figure, **and no page before `MODE`
-  evaluates a requirement**. 16 GB and 20 GB are Small Hybrid's requirements; evaluating them before the
-  mode exists is presuming the answer. Page 2 reports only whether a daemon answers.
+  evaluates a requirement**. 14 GB RAM and 15 GB disk are Small Hybrid's requirements; evaluating them
+  before the mode exists is presuming the answer. Page 2 reports only whether a daemon answers.
 - No page before `MODELS` claims a model is missing or installed. "Installed" is only meaningful against
   the set the chosen mode requires.
 
@@ -209,10 +209,9 @@ Local with Ollama missing — the install guide:
 and awaits, not a number that drifts.
 
 **3 · Operating mode** — the first page that evaluates a requirement, because it is the page that creates
-one. It must also say **which Ollama mode is in force**, because that is what decides whether limits are
-enforced at all.
+one. It states **which Ollama mode is in force**, since that decides whether limits are evaluated at all.
 
-### Local: limits are enforced, with a warning above the options
+### Local: limits enforced, chips on the options
 
 ```
 How should LocalizePipe choose models?
@@ -224,106 +223,90 @@ These LLMs are available in multiple variants.
 
   Ollama mode: Local · 127.0.0.1:11434
 
-  16GB memory required      31 GB available           ok
-  20GB free disk required   126 GB available          ok
-
   (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
-      TranslateGemma:12B and Index-Translate:9B cover a lot of languages,
-      don't take too much storage space (14.5GB) and can run on 16GB RAM.
+      TranslateGemma:12B and Index-Translate:9B cover a lot of
+      languages, while not being modest with resources.
+      - 14GB RAM ok - 15GB disk ok
 
   ( ) Extended Hybrid (32GB+ RAM required)
-      Adds TranslateGemma:27B and Index-Translate:35B to make less covered
-      languages viable and improve the output of other languages.
-      Please note that 60GB free disk space and at least 32GB RAM is
-      required to run these models.
+      Adds TranslateGemma:27B and Index-Translate:35B to make
+      less covered languages viable and improve the output of
+      other languages.
+      - 30GB RAM ok - 55GB disk ok
 ```
 
-**Your copy is used verbatim and in full.** The intro ("Not all LLMs are equally good in all languages"), the
-evaluation sentence, the variants sentence, and both option blocks — label, parenthetical, and body — appear
-exactly as written. The single open value in it, `XGB free disk space`, is filled with **60 GB**: 54.2 GB of
-weights measured from `/api/tags` (9B 6.4, 12B 8.1, 27B 17.4, 35B 22.3) plus headroom for a variant and
-Ollama's own overhead.
+Operator copy verbatim. Two numbers are filled in, both measured rather than estimated:
 
-Requirements per mode, which is what the band and the greying are computed from:
-
-| mode | memory | free disk | weights |
+| option | RAM | disk | why |
 | --- | --- | --- | --- |
-| Small Hybrid | 16 GB | 20 GB | 9B + 12B = 14.5 GB |
-| Extended Hybrid | 32 GB | 60 GB | 9B + 12B + 27B + 35B = 54.2 GB |
+| Small Hybrid | 14 GB | 15 GB | 12B is 7.82 GB resident, plus OS and IDE headroom |
+| Extended Hybrid | 30 GB | 55 GB | 35B is 22.3 GB resident, plus headroom |
 
-**The option copy never changes between states.** Local-satisfied, Local-short and Remote all render the same
-two option blocks with the same wording; only the band above them differs. The `…` in the sketches below is
-shorthand in this document, never truncation in the UI — the page shows full text always.
+Weights on disk: 9B 6.4, 12B 8.1, 27B 17.4, 35B 22.3 GB, from `/api/tags`. Disk figures are the two or four
+files rounded up. **One model is resident at a time** — the chips describe a single model plus buffers, not
+a sum.
 
-When the machine cannot hold the mode under consideration, the warning sits **above the options**, the
-offending row is marked, and the option is greyed with its reason:
+The option label still says `16GB RAM` because that is operator copy; the chip says `14GB`, which is the
+measured floor the check uses. Where they differ, the chip is the truth and the label is the recommendation.
+
+### Local where a mode does not fit
 
 ```
   Ollama mode: Local · 127.0.0.1:11434
 
-  32GB memory required      31 GB available           SHORT
-  60GB free disk required   126 GB available          ok
+  ( ) Small Hybrid (sweet spot, 16GB RAM, recommended)
+      TranslateGemma:12B and Index-Translate:9B cover a lot of
+      languages, while not being modest with resources.
+      - 14GB RAM ok - 15GB disk ok
 
-  ! Extended Hybrid needs 32 GB of memory. This machine has 31 GB.
-    Choose Small Hybrid, or switch to a remote Ollama.
-
-  (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
-      …
-
-  ( ) Extended Hybrid (32GB+ RAM required)   unavailable — needs 32 GB
-      …
+  (•) Extended Hybrid (32GB+ RAM required)
+      Adds TranslateGemma:27B and Index-Translate:35B to make
+      less covered languages viable and improve the output of
+      other languages.
+      - 30GB RAM short (31GB available) - 55GB disk ok
+      unavailable — needs 30GB RAM, this machine has 16GB
 ```
 
-- The band compares **the mode the pointer or selection is on**, so hovering Extended shows Extended's
-  requirements; the row that fails is the row that is marked.
-- A mode that does not fit is greyed, still visible, and carries its reason inline. It is never removed.
-- If the stored mode no longer fits, the page falls back to the mode that does and says so in one line.
-- `Continue` is disabled while the selected mode does not fit.
+- The failing chip says `short` **and** the figure it found, so the gap is visible without mental arithmetic.
+- The mode stays in the list, greyed, with one sentence. It is never removed.
+- `Continue` is disabled while the selected mode does not fit; the other mode stays selectable.
+- If the stored mode no longer fits, the page falls back to the mode that does and says so.
 
-### Remote: an obligation instead of numbers
-
-No local figure appears at all — this machine's memory and disk are irrelevant once another host runs the
-models, and printing them would be actively misleading.
+### Remote: the same chips, without the marks
 
 ```
   Ollama mode: Remote · http://192.168.1.50:11434
 
-  The remote machine must meet these requirements itself. This page
-  cannot verify them: it checks only that the address answers.
-
-    Small Hybrid     16GB RAM · 20GB free disk · 14.5GB of models
-    Extended Hybrid  32GB RAM · 60GB free disk · 54.2GB of models
+  The remote machine must meet these requirements itself.
+  This page only checks that the address answers.
 
   (•) Small Hybrid (sweet spot, 16GB RAM, recommended)
-      …
+      TranslateGemma:12B and Index-Translate:9B cover a lot of
+      languages, while not being modest with resources.
+      - 14GB RAM - 15GB disk
 
   ( ) Extended Hybrid (32GB+ RAM required)
-      …
+      Adds TranslateGemma:27B and Index-Translate:35B to make
+      less covered languages viable and improve the output of
+      other languages.
+      - 30GB RAM - 55GB disk
 ```
 
-- The info block is **persistent**, not a one-off toast, and replaces the band rather than sitting beside it.
-- Nothing is greyed in this mode: we have no basis to grey anything, so every mode stays selectable and the
-  operator of the remote host is responsible for capacity.
-- `Continue` is enabled once the address answers, for either mode.
+No `ok`, no `short`, no colour — we cannot see that host's memory or disk, and a mark we cannot justify is
+worse than no mark. Nothing is greyed in Remote either; capacity is the remote operator's business.
 
-### The band polls every 2 seconds — only when Local is in force
+### The chips re-evaluate every 2 seconds — only when Local is in force
 
-The three facts are cheap and drifting (one `FileStore.usableSpace`, one total-memory read, one daemon
-`GET /api/version` on loopback), so they are re-evaluated **every 2 seconds while the page is open**, with no
-`Recheck` button. The user who frees disk space in Explorer watches `SHORT` turn into `ok` and the option
+Cheap, drifting facts: one `FileStore.usableSpace`, one total-memory read. Polling runs while the page is
+open, with no `Recheck` button, so a user who frees disk space watches `short` become `ok` and the mode
 become selectable without touching anything.
 
-Polling stops entirely when the mode is Remote — there is nothing local left to watch.
-
-Rules, so it cannot become a nuisance:
-
-- One timer per page, owned by the page, **stopped when the page is left or the wizard closes**.
-- **In-flight guard**: a probe is skipped while the previous one is outstanding, each with a 2 s timeout.
-- **Only changed rows repaint**, and row text never re-wraps between states — no flicker, no layout jump.
-- **No timestamps or counters** on screen. The band changes only when a fact changes.
-- **Transitions are announced in words** (`ok` → `SHORT`), never by colour alone.
-- A transition that changes what may be selected updates the greyed state and the primary button in the same
-  pass; the primary button never sits disabled without the sentence explaining why.
+- One timer per page, **stopped when the page is left or the wizard closes**.
+- **In-flight guard** and a 2 s timeout per probe, so a slow filesystem cannot stack requests.
+- **Only changed chips repaint**; text never re-wraps between states, so there is no flicker or jump.
+- **No timestamps or counters** on screen; the page changes only when a fact changes.
+- **Words, not colour alone**: `ok` and `short` carry the meaning, and an icon may accompany them.
+- If a transition changes what may be selected, the greying and the primary button update in the same pass.
 
 **4 · Models** — now the set is known.
 
@@ -523,7 +506,7 @@ assertions cannot (raw enum names, an unmasked token, a tree collapsed to one ro
    is not presented as a peer of the two hybrids.
 4. **Test translation:** stays in settings, unchanged.
 
-Amended 2026-11-19: **there is no hardware fallback at all.** 16 GB RAM and 20 GB free disk (32 GB / 60 GB for Extended) are a hard
+Amended 2026-11-19: **there is no hardware fallback at all.** 14 GB RAM and 15 GB free disk (30 GB / 55 GB for Extended) are a hard
 requirement; below either, the wizard cannot continue and the tool window states the requirement instead
 of translating. Single-model mode remains in Advanced as a quality choice for machines that already meet
 the gate, never as a way around it.
@@ -597,10 +580,10 @@ Each phase is one commit, reviewable on its own, and leaves the suite green.
 
 | file | change |
 | --- | --- |
-| new `settings/HardwareRequirements.kt` | Per-mode constants: Small Hybrid 16 GB memory / 20 GB disk / 14.5 GB of weights; Extended Hybrid 32 GB / 60 GB / 54.2 GB. One function per mode returning `Met`, `ShortOfRam(have, need)` or `ShortOfDisk(have, need)`, each carrying its user-facing sentence. |
+| new `settings/HardwareRequirements.kt` | Per-mode constants: Small Hybrid 14 GB memory / 15 GB disk; Extended Hybrid 30 GB / 55 GB. Values are measured (12B resident 7.82 GB, 35B 22.3 GB) rather than derived. One function per mode returning `Met`, `ShortOfRam(have, need)` or `ShortOfDisk(have, need)`, each carrying its user-facing sentence. |
 | `settings/TranslationSettingsService.kt` | `routingMode` defaults to `SMALL_HYBRID` unconditionally; the "manual model ⇒ SPECIFIC" inference goes. Single-model becomes an explicit stored choice, reachable only from Advanced. |
 | `ui/toolwindow/LocalizePipeToolWindowController.kt` | Refuse to start a run when the gate fails, with the gate's sentence on the status line and on every row's message; do not silently translate. |
-| new `test/.../HardwareRequirementsTest.kt` | Both modes at their boundaries: 15.9 GB refused for Small, 31.9 GB for Extended, 19.9 GB / 59.9 GB disk refused, and the wording of each refusal. |
+| new `test/.../HardwareRequirementsTest.kt` | Both modes at their boundaries: 13.9 GB refused for Small, 29.9 GB for Extended, 14.9 GB / 54.9 GB disk refused, plus the `short` chip wording. |
 
 ### Phase 3 — Settings rebuild
 
