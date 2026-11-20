@@ -136,9 +136,9 @@ Welcome to LocalizePipe.
 This plugin helps you to translate your app in many languages.
 
 During development multiple local LLMs were evaluated for their
-output quality and consistence.
+output quality and consistency.
 A proper system prompt and custom language-specific steering
-message were created, lifting the quality of the output.
+messages were created, lifting the quality of the output.
 Placeholders in messages are preserved as well as possible.
 Please note that for languages with limited popularity output
 quality might vary.
@@ -147,9 +147,9 @@ On the following pages you will be able to select the operating
 mode for this plugin.
 ```
 
-Operator copy, used verbatim. Three grammar points are left exactly as written rather than silently
-edited — "consistence", "steering message were", and "languages with limited popularity" — and are listed
-for approval instead: *consistency*, *steering messages were*, *less common languages*.
+Operator copy. Two typographical corrections applied at the operator's request — *consistence* ->
+*consistency*, and *steering message were* -> *steering messages were*. Wording is otherwise verbatim,
+including "languages with limited popularity".
 
 `Not now` closes the wizard; the tool window empty state carries the requirement, and the toolbar
 `Finish setup` reopens at `nextIncomplete()`.
