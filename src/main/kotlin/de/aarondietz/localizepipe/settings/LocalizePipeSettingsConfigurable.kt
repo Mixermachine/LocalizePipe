@@ -772,10 +772,19 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong()
         val generation = ++ollamaAvailabilityCheckGeneration
 
+        // What is called and what is pulled are not always the same reference: index-translate is
+        // published only as a Hugging Face GGUF, so its catalog tag does not exist on the registry
+        // and pulling it answers "pull model manifest: file does not exist" (measured 2026-11-20).
+        val installReference = ModelCatalogGenerated.byProviderReference(model)?.installReference ?: model
+
         isOllamaPullRunning = true
         updateOllamaPullButtonEnabled()
         ollamaModelAvailabilityLabel.foreground = JBColor.foreground()
-        ollamaModelAvailabilityLabel.text = "Pulling '$model' from Ollama..."
+        ollamaModelAvailabilityLabel.text = if (installReference == model) {
+            "Pulling '$model' from Ollama..."
+        } else {
+            "Pulling '$installReference' from the Ollama registry..."
+        }
 
         ProgressManager.getInstance().run(object : Task.Backgroundable(
             project,
@@ -789,7 +798,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
                 val result = OllamaModelAvailabilityChecker.pullWithProgress(
                     baseUrl = baseUrl,
-                    requestedModel = model,
+                    requestedModel = installReference,
                     timeoutSeconds = timeoutSeconds,
                     onProgress = { update ->
                         if (indicator.isCanceled) {

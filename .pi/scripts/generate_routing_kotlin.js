@@ -123,6 +123,8 @@ data class GeneratedModelFamily(
     val size: String,
     val ollamaTag: String,
     val hfRepoId: String,
+    /** The reference to pull. Differs from [ollamaTag] for families that are not on the registry. */
+    val installReference: String,
     val aliases: List<String>,
     val storageGb: Double,
     val runtimeGb: Double?,
@@ -137,6 +139,23 @@ data class GeneratedModelFamily(
   const cat = data.modelCatalog;
   const families = cat.families || [];
   const modes = cat.modes || {};
+
+  /**
+   * Installable reference per family.
+   *
+   * `ollamaTag` is what the plugin calls once a model is present, but it is not always what can be
+   * pulled: `index-translate` is distributed only as a Hugging Face GGUF, and the local tags
+   * `index-translate:9b` / `:35b` exist on a machine only because somebody created them there.
+   * Measured 2026-11-20 against Ollama 0.40.7: pulling `index-translate:9b` answers
+   * "pull model manifest: file does not exist", while `hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M`
+   * pulls normally. `translategemma` is published to the registry and installs by tag.
+   */
+  const HF_ONLY_TAG_PREFIXES = ['index-translate:'];
+  const HF_QUANTISATION = 'Q4_K_M';
+  const installReferenceFor = f =>
+    HF_ONLY_TAG_PREFIXES.some(p => f.ollamaTag.startsWith(p))
+      ? `hf.co/${f.hfRepoId}:${HF_QUANTISATION}`
+      : f.ollamaTag;
 
   // ---- generator-side assertions (plan B-2): catch a bad export before it becomes Kotlin
   const deprecatedInModes = [];
@@ -156,6 +175,7 @@ data class GeneratedModelFamily(
         size = ${kString(f.size)},
         ollamaTag = ${kString(f.ollamaTag)},
         hfRepoId = ${kString(f.hfRepoId)},
+        installReference = ${kString(installReferenceFor(f))},
         aliases = listOf(${(f.aliases || []).map(kString).join(', ')}),
         storageGb = ${kDouble(f.storageGb)},
         runtimeGb = ${kDouble(f.runtimeGb)},

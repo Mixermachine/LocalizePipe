@@ -103,8 +103,9 @@ class ModelReinstallLiveTest {
         // "pull model manifest: file does not exist". Page 4 of the wizard must therefore pull the
         // HF reference for these families; recorded as a defect, asserted here so it cannot regress
         // silently.
-        val hfReference = nineB.hfRepoId?.let { "hf.co/$it:Q4_K_M" }
-        val attempts = listOfNotNull(nineB.ollamaTag, hfReference)
+        // The catalog now knows which reference is installable; the tag goes first only so the
+        // failure of the alias stays visible in the evidence.
+        val attempts = listOf(nineB.ollamaTag, nineB.installReference).distinct()
         var pullMessage = ""
         var usedReference = ""
         var updateCount = 0

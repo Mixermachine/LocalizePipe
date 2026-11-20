@@ -49,6 +49,8 @@ data class GeneratedModelFamily(
     val size: String,
     val ollamaTag: String,
     val hfRepoId: String,
+    /** The reference to pull. Differs from [ollamaTag] for families that are not on the registry. */
+    val installReference: String,
     val aliases: List<String>,
     val storageGb: Double,
     val runtimeGb: Double?,

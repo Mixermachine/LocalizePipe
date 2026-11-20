@@ -661,7 +661,12 @@ A clean machine answers `pull model manifest: file does not exist`. Both the set
 page 4's `Download missing` use the catalog tag, so onboarding on a fresh machine fails at exactly the
 step that must not fail.
 
-Fix, and it belongs in phase 1 because page 4 depends on it:
+**Fixed 2026-11-20.** The generated catalog now carries `installReference` per family, derived in
+`generate_routing_kotlin.js` (registry families install by tag, `index-translate` installs from
+`hf.co/<hfRepoId>:Q4_K_M`), and the settings pull uses it. Guarded by `ModelInstallReferenceTest`.
+Page 4 must use the same field.
+
+The mapping, and why it belongs in phase 1 because page 4 depends on it:
 
 | family | registry tag | install reference |
 | --- | --- | --- |
