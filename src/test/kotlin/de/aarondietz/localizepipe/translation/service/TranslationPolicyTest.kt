@@ -4,7 +4,6 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.settings.RoutingMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
 import org.junit.Assert.assertEquals
@@ -87,7 +86,6 @@ class TranslationPolicyTest {
     }
 
     private fun settings(): TranslationSettingsService = TranslationSettingsService().apply {
-        state.providerType = TranslationProviderType.OLLAMA
         state.routingModeName = RoutingMode.SMALL_HYBRID.name
         state.ollamaModel = "translategemma:12b"
         state.ollamaModelManuallySelected = true

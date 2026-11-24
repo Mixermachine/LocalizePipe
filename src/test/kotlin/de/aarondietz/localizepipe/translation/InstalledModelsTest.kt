@@ -74,6 +74,18 @@ class InstalledModelsTest {
     }
 
     @Test
+    fun aLocallyCopiedTagStillSatisfiesItsFamily() {
+        // `ollama cp index-translate:9b index-translate:9b-copy` keeps the family in the prefix, so
+        // familyForTag routes to it. Install detection must agree, or a machine with the model on
+        // disk is told to download it again.
+        val copied = InstalledModels.Known(setOf("index-translate:9b-copy"))
+        val nineB = ModelCatalogGenerated.family("index-translate-9b") ?: error("missing 9b")
+
+        assertTrue(copied.hasAnyOf(nineB))
+        assertEquals("index-translate:9b-copy", copied.tagFor(nineB))
+    }
+
+    @Test
     fun exactTagStillResolvesAndUnknownNeverClaimsAnything() {
         val exact = InstalledModels.Known(setOf("translategemma:12b"))
         val twelveB = ModelCatalogGenerated.family("translategemma-12b") ?: error("missing 12b")

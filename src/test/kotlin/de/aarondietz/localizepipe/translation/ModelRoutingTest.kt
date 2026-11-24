@@ -3,7 +3,6 @@ package de.aarondietz.localizepipe.translation
 import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.settings.RoutingMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -361,14 +360,13 @@ class ModelRoutingTest {
     }
 
     @Test
-    fun providerSwitchDoesNotHideTheSelectedFamily() {
+    fun theSelectedFamilyFollowsTheChosenModel() {
         val service = TranslationSettingsService()
         service.ollamaModel = "index-translate:9b"
         assertEquals("index-translate-9b", service.selectedFamilyId())
-        service.huggingFaceModel = "google/translategemma-27b-it"
-        service.toggleProvider()
+
+        service.ollamaModel = "translategemma:27b"
         assertEquals("translategemma-27b", service.selectedFamilyId())
-        assertNotEquals(TranslationProviderType.OLLAMA, service.providerType)
     }
 
     @Test

@@ -5,7 +5,6 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import de.aarondietz.localizepipe.settings.RoutingMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
 import org.junit.Assert.assertEquals
@@ -42,7 +41,6 @@ class HeavyModelSpilloverLiveTest {
         assumeTrue("$model is not installed", installedTags().any { it == model || it.startsWith("$model:") })
 
         val settings = TranslationSettingsService().apply {
-            state.providerType = TranslationProviderType.OLLAMA
             state.routingModeName = RoutingMode.SPECIFIC.name
             state.ollamaModel = model
             state.ollamaModelManuallySelected = true

@@ -65,7 +65,12 @@ sealed class InstalledModels {
             val pulls = if (repo == null) emptyList() else ordered.filter {
                 matches(it) { name -> name == repo || name.startsWith("$repo:") }
             }
-            return (exact + byAlias + variants + pulls).distinct()
+            // Last tier: the same resolver routing uses for a call tag, so a reference this plugin
+            // would happily ROUTE to can never read as "not installed". `ollama cp index-translate:9b
+            // index-translate:9b-copy` is the case that exposed the gap: familyForTag matches it,
+            // the four tiers above did not.
+            val byFamily = ordered.filter { reference -> ModelRouting.familyForTag(reference)?.familyId == family.familyId }
+            return (exact + byAlias + variants + pulls + byFamily).distinct()
         }
 
         fun hasAnyOf(family: GeneratedModelFamily): Boolean = resolveReference(family) != null

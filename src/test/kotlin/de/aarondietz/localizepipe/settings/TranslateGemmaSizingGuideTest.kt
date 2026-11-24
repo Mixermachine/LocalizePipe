@@ -37,7 +37,6 @@ class TranslateGemmaSizingGuideTest {
     @Test
     fun belowTheFloorTheGuidanceNamesTheMinimumAndAnEvaluatedAlternative() {
         val html = TranslateGemmaSizingGuide.guidanceHtml(
-            providerType = TranslationProviderType.OLLAMA,
             totalSystemRamGb = 8,
             recommendedSize = TranslateGemmaSizingGuide.recommendedSize(8),
             availableStorageGb = 40,
@@ -59,14 +58,12 @@ class TranslateGemmaSizingGuideTest {
         assertFalse(TranslateGemmaSizingGuide.recommendedSizes.contains(TranslateGemmaSize.SIZE_4B))
         assertNull(
             TranslateGemmaSizingGuide.recommendedModelId(
-                TranslationProviderType.OLLAMA,
                 TranslateGemmaSizingGuide.recommendedSize(8),
             ),
         )
         assertEquals(
             "translategemma:12b",
             TranslateGemmaSizingGuide.recommendedModelId(
-                TranslationProviderType.OLLAMA,
                 TranslateGemmaSizingGuide.recommendedSize(16),
             ),
         )
@@ -75,7 +72,6 @@ class TranslateGemmaSizingGuideTest {
     @Test
     fun rendersGuidanceHtmlWithRecommendedModel() {
         val html = TranslateGemmaSizingGuide.guidanceHtml(
-            providerType = TranslationProviderType.OLLAMA,
             totalSystemRamGb = 24,
             recommendedSize = TranslateGemmaSize.SIZE_12B,
             availableStorageGb = 40,
@@ -95,7 +91,6 @@ class TranslateGemmaSizingGuideTest {
     @Test
     fun rendersStorageWarningWhenSelectedModelExceedsFreeSpace() {
         val html = TranslateGemmaSizingGuide.guidanceHtml(
-            providerType = TranslationProviderType.OLLAMA,
             totalSystemRamGb = 32,
             recommendedSize = TranslateGemmaSize.SIZE_27B,
             availableStorageGb = 10,

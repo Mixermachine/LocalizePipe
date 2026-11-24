@@ -4,7 +4,6 @@ import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.settings.RoutingMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.BatchPhase
 import de.aarondietz.localizepipe.translation.BatchState
@@ -40,7 +39,6 @@ class BatchLifecycleLiveTest {
             installed.any { it.startsWith("translategemma:12b") })
 
         val settings = TranslationSettingsService().apply {
-            state.providerType = TranslationProviderType.OLLAMA
             state.routingModeName = RoutingMode.SMALL_HYBRID.name
             state.ollamaModelManuallySelected = false
             state.sourceLocaleTag = "en"

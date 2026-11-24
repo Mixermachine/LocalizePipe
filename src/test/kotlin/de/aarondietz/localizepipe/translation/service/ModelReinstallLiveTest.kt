@@ -8,7 +8,6 @@ import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaModelPullStatus
 import de.aarondietz.localizepipe.settings.OllamaPullProgressUpdate
 import de.aarondietz.localizepipe.settings.RoutingMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
@@ -160,7 +159,6 @@ class ModelReinstallLiveTest {
 
         // 5. A real translation through the production path, with `hi` routed to the reclaimed 9B.
         val settings = TranslationSettingsService().apply {
-            state.providerType = TranslationProviderType.OLLAMA
             state.routingModeName = RoutingMode.SMALL_HYBRID.name
             state.ollamaModelManuallySelected = false
             state.sourceLocaleTag = "en"

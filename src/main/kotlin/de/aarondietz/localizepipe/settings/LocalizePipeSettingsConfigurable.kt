@@ -11,7 +11,6 @@ import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBScrollPane
-import com.intellij.ui.components.JBPasswordField
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import de.aarondietz.localizepipe.apply.SourceChangeMarkerManager
@@ -60,22 +59,17 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var populateSourceChangeMarkersButton: JButton
     private lateinit var removeSourceChangeMarkersButton: JButton
 
-    private lateinit var providerCombo: ComboBox<TranslationProviderType>
     private lateinit var routingModeCombo: ComboBox<RoutingMode>
     private lateinit var sourceLocaleCombo: ComboBox<String>
     private lateinit var ollamaBaseUrlField: JBTextField
     private lateinit var ollamaModelCombo: ComboBox<String>
     private lateinit var ollamaRuntimeModeCombo: ComboBox<OllamaRuntimeMode>
-    private lateinit var huggingFaceBaseUrlField: JBTextField
-    private lateinit var huggingFaceModelCombo: ComboBox<String>
-    private lateinit var huggingFaceTokenField: JBPasswordField
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
     private lateinit var removeAddedTrailingPeriodCheckBox: JCheckBox
     private lateinit var allowBelowBarCheckBox: JCheckBox
     private lateinit var ollamaProviderPanel: JPanel
-    private lateinit var huggingFaceProviderPanel: JPanel
     private lateinit var modelGuidanceLabel: JLabel
     private lateinit var ollamaModelAvailabilityLabel: JLabel
     private lateinit var ollamaPullModelButton: JButton
@@ -110,16 +104,12 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         populateSourceChangeMarkersButton = JButton("Populate source change hashes")
         removeSourceChangeMarkersButton = JButton("Remove source change hashes")
 
-        providerCombo = ComboBox(TranslationProviderType.entries.toTypedArray())
         routingModeCombo = ComboBox(RoutingMode.entries.toTypedArray())
         sourceLocaleCombo = ComboBox<String>().apply {
             maximumRowCount = 18
         }
         refreshSourceLocaleOptions()
         ollamaBaseUrlField = JBTextField()
-        huggingFaceBaseUrlField = JBTextField()
-        // A token field in a field of plain text: the settings page showed the secret in clear.
-        huggingFaceTokenField = JBPasswordField()
         timeoutSecondsSpinner = JSpinner(SpinnerNumberModel(45L, 5L, 600L, 1L))
         retryCountSpinner = JSpinner(SpinnerNumberModel(1, 0, 10, 1))
         temperatureSpinner = JSpinner(SpinnerNumberModel(0.1, 0.0, 2.0, 0.1))
@@ -141,10 +131,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             "index-translate:35b",
         )
         ollamaRuntimeModeCombo = ComboBox(OllamaRuntimeMode.entries.toTypedArray())
-        huggingFaceModelCombo = editableModelCombo(
-            "google/translategemma-12b-it",
-            "google/translategemma-27b-it",
-        )
         testSourceTextLabel = JLabel()
         testSourceTextField = JBTextField("Settings")
         testTargetLocaleCombo = ComboBox<String>().apply {
@@ -166,7 +152,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             isRepeats = false
         }
         applyRecommendationRenderer(ollamaModelCombo)
-        applyRecommendationRenderer(huggingFaceModelCombo)
 
         val sourceChangeActionsPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
             add(trackSourceChangesCheckBox)
@@ -198,12 +183,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             .addLabeledComponent("Ollama runtime", ollamaRuntimeModeCombo)
             .addComponent(ollamaModelAvailabilityLabel)
             .addComponent(ollamaPullModelButton)
-            .panel
-
-        huggingFaceProviderPanel = FormBuilder.createFormBuilder()
-            .addLabeledComponent("Hugging Face base URL", huggingFaceBaseUrlField)
-            .addLabeledComponent("Hugging Face model", huggingFaceModelCombo)
-            .addLabeledComponent("Hugging Face token", huggingFaceTokenField)
             .panel
 
         modelGuidanceLabel = JLabel().apply {
@@ -238,12 +217,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             border = BorderFactory.createTitledBorder("Plugin-wide (shared across all projects)")
             add(
                 FormBuilder.createFormBuilder()
-                    .addLabeledComponent("Provider", providerCombo)
                     .addLabeledComponent("Model routing", routingModeCombo)
                     .panel,
             )
             add(ollamaProviderPanel)
-            add(huggingFaceProviderPanel)
             add(modelGuidancePanel)
             add(translationTestPanel)
             add(
@@ -271,7 +248,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             }
         }
 
-        providerCombo.addActionListener { updateProviderSpecificVisibility() }
         populateSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = true) }
         removeSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = false) }
         testTranslateButton.addActionListener { runTestTranslation() }
@@ -280,7 +256,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             scheduleOllamaModelAvailabilityCheck()
             updateModelGuidance()
         }
-        huggingFaceModelCombo.addActionListener { updateModelGuidance() }
         addTextChangeListener(ollamaBaseUrlField) { scheduleOllamaModelAvailabilityCheck() }
         sourceLocaleCombo.addActionListener { updateTestSourceLabel() }
         (ollamaModelCombo.editor.editorComponent as? JTextComponent)?.let { editor ->
@@ -288,9 +263,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 scheduleOllamaModelAvailabilityCheck()
                 updateModelGuidance()
             }
-        }
-        (huggingFaceModelCombo.editor.editorComponent as? JTextComponent)?.let { editor ->
-            addTextChangeListener(editor) { updateModelGuidance() }
         }
 
         reset()
@@ -312,14 +284,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 includeIdenticalToBaseCheckBox.isSelected != projectSettings.includeIdenticalToBase ||
                 trackSourceChangesCheckBox.isSelected != projectSettings.trackSourceChanges ||
                 selectedSourceLocaleTag() != projectSettings.sourceLocaleTag() ||
-                providerCombo.selectedItem != appSettings.providerType ||
                 routingModeCombo.selectedItem != appSettings.routingMode ||
                 ollamaBaseUrlField.text.trim() != appSettings.ollamaBaseUrl() ||
                 selectedModel(ollamaModelCombo).ifBlank { null } != appSettings.ollamaModel() ||
                 ollamaRuntimeModeCombo.selectedItem != appSettings.ollamaRuntimeMode() ||
-                huggingFaceBaseUrlField.text.trim() != appSettings.huggingFaceBaseUrl() ||
-                selectedModel(huggingFaceModelCombo) != appSettings.huggingFaceModel() ||
-                huggingFaceTokenField.text.trim() != appSettings.huggingFaceToken() ||
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
                 allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
                 (timeoutSecondsSpinner.value as Number).toLong() != appSettings.requestTimeoutSeconds() ||
@@ -337,7 +305,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         projectSettings.trackSourceChanges = trackSourceChangesCheckBox.isSelected
         projectSettings.sourceLocaleTag = selectedSourceLocaleTag()
 
-        appSettings.providerType = providerCombo.selectedItem as TranslationProviderType
         appSettings.routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
         // D10: write exactly what the user chose. Substituting the machine recommendation here
@@ -346,9 +313,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         appSettings.setOllamaModelFromUi(selectedModel(ollamaModelCombo))
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
-        appSettings.huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim()
-        appSettings.huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" }
-        appSettings.huggingFaceToken = huggingFaceTokenField.text.trim()
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
         appSettings.setAllowBelowBarTranslationsFromUi(allowBelowBarCheckBox.isSelected)
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
@@ -366,15 +330,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         trackSourceChangesCheckBox.isSelected = projectSettings.trackSourceChanges
         selectSourceLocale(projectSettings.sourceLocaleTag())
 
-        providerCombo.selectedItem = appSettings.providerType
         routingModeCombo.selectedItem = appSettings.routingMode
         ollamaBaseUrlField.text = appSettings.ollamaBaseUrl()
         // A null model is a real state; the combo shows nothing rather than inventing a default.
         ollamaModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
         ollamaRuntimeModeCombo.selectedItem = appSettings.ollamaRuntimeMode()
-        huggingFaceBaseUrlField.text = appSettings.huggingFaceBaseUrl()
-        huggingFaceModelCombo.selectedItem = appSettings.huggingFaceModel()
-        huggingFaceTokenField.text = appSettings.huggingFaceToken()
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
         allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
         timeoutSecondsSpinner.value = appSettings.requestTimeoutSeconds()
@@ -385,7 +345,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         selectTestTargetLocale(defaultTestTargetLocaleTag())
         testResultArea.text = ""
         testStatusLabel.foreground = JBColor.foreground()
-        testStatusLabel.text = "Run a test translation with the current provider settings."
+        testStatusLabel.text = "Run a test translation with the current settings."
         setTestUiBusy(false)
         isOllamaPullRunning = false
         latestOllamaCheckStatus = null
@@ -489,26 +449,17 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     private fun updateProviderSpecificVisibility() {
-        val provider = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA
-        ollamaProviderPanel.isVisible = provider == TranslationProviderType.OLLAMA
-        huggingFaceProviderPanel.isVisible = provider == TranslationProviderType.HUGGING_FACE
+        ollamaProviderPanel.isVisible = true
         updateModelGuidance()
-        if (provider == TranslationProviderType.OLLAMA) {
-            scheduleOllamaModelAvailabilityCheck()
-        }
+        scheduleOllamaModelAvailabilityCheck()
         updateOllamaPullButtonEnabled()
         panel?.revalidate()
         panel?.repaint()
     }
 
     private fun updateModelGuidance() {
-        val provider = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA
-        val selectedModel = when (provider) {
-            TranslationProviderType.OLLAMA -> selectedModel(ollamaModelCombo)
-            TranslationProviderType.HUGGING_FACE -> selectedModel(huggingFaceModelCombo)
-        }
+        val selectedModel = selectedModel(ollamaModelCombo)
         modelGuidanceLabel.text = TranslateGemmaSizingGuide.guidanceHtml(
-            providerType = provider,
             totalSystemRamGb = detectedSystemRamGb,
             recommendedSize = recommendedGemmaSize,
             availableStorageGb = detectedAvailableStorageGb,
@@ -583,15 +534,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun settingsSnapshotFromUi(): SettingsSnapshot {
         return SettingsSnapshot(
-            providerType = providerCombo.selectedItem as? TranslationProviderType ?: TranslationProviderType.OLLAMA,
             routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
             ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null },
             ollamaRuntimeMode = ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO,
-            huggingFaceBaseUrl = huggingFaceBaseUrlField.text.trim().ifBlank { "https://api-inference.huggingface.co" },
-            huggingFaceModel = selectedModel(huggingFaceModelCombo).ifBlank { "google/translategemma-12b-it" },
-            huggingFaceToken = huggingFaceTokenField.text.trim(),
             removeAddedTrailingPeriod = removeAddedTrailingPeriodCheckBox.isSelected,
             timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong(),
             retryCount = (retryCountSpinner.value as Number).toInt(),
@@ -605,13 +552,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         targetLocale: String,
     ): TestTranslationResult {
         val tempSettings = TranslationSettingsService().apply {
-            providerType = snapshot.providerType
             ollamaBaseUrl = snapshot.ollamaBaseUrl
             snapshot.ollamaModel?.let { ollamaModel = it }
             ollamaRuntimeMode = snapshot.ollamaRuntimeMode
-            huggingFaceBaseUrl = snapshot.huggingFaceBaseUrl
-            huggingFaceModel = snapshot.huggingFaceModel
-            huggingFaceToken = snapshot.huggingFaceToken
             removeAddedTrailingPeriodConfig = snapshot.removeAddedTrailingPeriod
             timeoutSecondsConfig = snapshot.timeoutSeconds
             retryCountConfig = snapshot.retryCount
@@ -640,19 +583,15 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             .installedModelNames(snapshot.ollamaBaseUrl, timeoutSeconds = 5)
             ?.let { InstalledModels.Known(it) }
             ?: InstalledModels.Unknown
-        val feasibility = if (snapshot.providerType == TranslationProviderType.OLLAMA) {
-            ModelRouting.feasibility(
-                mode = snapshot.routingMode,
-                installed = installedForTest,
-                freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
-                totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
-                selectedFamilyId = ModelCatalogGenerated.byProviderReference(snapshot.ollamaModel ?: "")
-                    ?.familyId,
-            )
-        } else {
-            null
-        }
-        if (feasibility != null && !feasibility.feasible) {
+        val feasibility = ModelRouting.feasibility(
+            mode = snapshot.routingMode,
+            installed = installedForTest,
+            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+            selectedFamilyId = ModelCatalogGenerated.byProviderReference(snapshot.ollamaModel ?: "")
+                ?.familyId,
+        )
+        if (!feasibility.feasible) {
             return TestTranslationResult(
                 statusText = "${snapshot.routingMode.label} cannot run here: ${feasibility.detail}",
                 outputText = "",
@@ -698,9 +637,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         if (!::ollamaAvailabilityDebounceTimer.isInitialized) {
             return
         }
-        if ((providerCombo.selectedItem as? TranslationProviderType) != TranslationProviderType.OLLAMA) {
-            return
-        }
         latestOllamaCheckStatus = null
         updateOllamaPullButtonEnabled()
         ollamaModelAvailabilityLabel.foreground = JBColor.foreground()
@@ -709,9 +645,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     private fun runOllamaModelAvailabilityCheck() {
-        if ((providerCombo.selectedItem as? TranslationProviderType) != TranslationProviderType.OLLAMA) {
-            return
-        }
         val baseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" }
         val model = selectedModel(ollamaModelCombo)
         // H1: no model is a legitimate state below the RAM floor, not an input error. Without this
@@ -757,9 +690,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun pullSelectedOllamaModel() {
         if (isOllamaPullRunning) {
-            return
-        }
-        if ((providerCombo.selectedItem as? TranslationProviderType) != TranslationProviderType.OLLAMA) {
             return
         }
         val model = selectedModel(ollamaModelCombo).trim()
@@ -855,10 +785,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         if (!::ollamaPullModelButton.isInitialized) {
             return
         }
-        val isOllamaProvider =
-            (providerCombo.selectedItem as? TranslationProviderType) == TranslationProviderType.OLLAMA
         val modelIsMissing = latestOllamaCheckStatus == OllamaModelCheckStatus.MISSING
-        ollamaPullModelButton.isEnabled = isOllamaProvider && modelIsMissing && !isOllamaPullRunning
+        ollamaPullModelButton.isEnabled = modelIsMissing && !isOllamaPullRunning
     }
 
     private fun addTextChangeListener(textComponent: JTextComponent, onChange: () -> Unit) {
@@ -966,16 +894,12 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     private data class SettingsSnapshot(
-        val providerType: TranslationProviderType,
         val routingMode: RoutingMode,
         val sourceLocaleTag: String,
         val ollamaBaseUrl: String,
         /** Null means "no model selected" (D10): a snapshot must be able to say that. */
         val ollamaModel: String?,
         val ollamaRuntimeMode: OllamaRuntimeMode,
-        val huggingFaceBaseUrl: String,
-        val huggingFaceModel: String,
-        val huggingFaceToken: String,
         val removeAddedTrailingPeriod: Boolean,
         val timeoutSeconds: Long,
         val retryCount: Int,

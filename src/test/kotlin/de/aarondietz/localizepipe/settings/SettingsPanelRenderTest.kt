@@ -28,57 +28,50 @@ class SettingsPanelRenderTest : BasePlatformTestCase() {
         Files.createDirectories(outDir)
         val report = StringBuilder()
 
-        // A dummy token so the render shows whether the field masks it.
-        appSettings.huggingFaceToken = "hf_example_secret_value"
+        val configurable = LocalizePipeSettingsConfigurable(project).apply {
+            settingsOverride = appSettings
+            scanSettingsOverride = scanSettings
+        }
+        // createComponent() must come first: reset() writes into widgets that do not exist yet.
+        val component = configurable.createComponent()
+        configurable.reset()
 
-        for (provider in listOf(TranslationProviderType.OLLAMA, TranslationProviderType.HUGGING_FACE)) {
-            appSettings.providerType = provider
-            val configurable = LocalizePipeSettingsConfigurable(project).apply {
-                settingsOverride = appSettings
-                scanSettingsOverride = scanSettings
-            }
-            // createComponent() must come first: reset() writes into widgets that do not exist yet.
-            val component = configurable.createComponent()
-            configurable.reset()
+        // The page is taller than a dialog; render what a 920px-wide settings dialog would show.
+        val width = 920
+        // preferredSize before layout underestimated the page and clipped the last controls, so
+        // take the larger of preferred and what the component asks for once laid out.
+        val preferred = component.preferredSize
 
-            // The page is taller than a dialog; render what a 920px-wide settings dialog would show.
-            val width = 920
-            // preferredSize before layout underestimated the page and clipped the last controls, so
-            // take the larger of preferred and what the component asks for once laid out.
-            val preferred = component.preferredSize
+        val frame = javax.swing.JFrame("settings-preview")
+        frame.contentPane.add(component)
+        frame.setSize(width, preferred.height + 8)
+        if (!frame.isDisplayable) frame.addNotify()
+        frame.validate()
+        // preferredSize alone cut the last two rows off. Lay everything out generously, then ask
+        // the deepest child how far down it actually sits.
+        frame.setSize(width, 3000)
+        frame.validate()
+        val height = maxBottom(component, component) + 12
+        frame.setSize(width, height)
+        frame.validate()
+        component.setSize(width, height)
 
-            val frame = javax.swing.JFrame("settings-preview")
-            frame.contentPane.add(component)
-            frame.setSize(width, preferred.height + 8)
-            if (!frame.isDisplayable) frame.addNotify()
-            frame.validate()
-            // preferredSize alone cut the last two rows off. Lay everything out generously, then ask
-            // the deepest child how far down it actually sits.
-            frame.setSize(width, 3000)
-            frame.validate()
-            val height = maxBottom(component, component) + 12
-            frame.setSize(width, height)
-            frame.validate()
-            component.setSize(width, height)
-
-            val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
-            val graphics = image.createGraphics()
-            try {
-                component.paint(graphics)
-            } finally {
-                graphics.dispose()
-            }
-
-            val name = "settings-${provider.name.lowercase()}.png"
-            javax.imageio.ImageIO.write(image, "png", outDir.resolve(name).toFile())
-            report.append(
-                "%-14s %dx%d  preferred=%dx%d  components=%d".format(
-                    provider.name, width, height, preferred.width, preferred.height, count(component),
-                ),
-            ).append(System.lineSeparator())
-            frame.dispose()
+        val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
+        val graphics = image.createGraphics()
+        try {
+            component.paint(graphics)
+        } finally {
+            graphics.dispose()
         }
 
+        val name = "settings-ollama.png"
+        javax.imageio.ImageIO.write(image, "png", outDir.resolve(name).toFile())
+        report.append(
+            "%-14s %dx%d  preferred=%dx%d  components=%d".format(
+                "ollama", width, height, preferred.width, preferred.height, count(component),
+            ),
+        ).append(System.lineSeparator())
+        frame.dispose()
         Files.writeString(outDir.resolve("report.txt"), report.toString())
         assertTrue("expected a settings render", Files.exists(outDir.resolve("settings-ollama.png")))
     }

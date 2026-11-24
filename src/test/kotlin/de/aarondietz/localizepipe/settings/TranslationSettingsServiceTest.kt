@@ -9,32 +9,18 @@ class TranslationSettingsServiceTest {
         val service = TranslationSettingsService()
         service.ollamaModel = "translategemma:4b"
 
-        assertEquals(TranslationProviderType.OLLAMA, service.providerType)
         assertEquals("translategemma:4b", service.activeModel())
         assertEquals("http://127.0.0.1:11434/api/generate", service.activeEndpoint())
         assertEquals(OllamaRuntimeMode.AUTO, service.ollamaRuntimeMode())
         assertTrue(service.removeAddedTrailingPeriod())
-        assertFalse(service.hasHuggingFaceToken())
+        assertFalse(service.wasMigratedFromHuggingFace())
     }
 
     @Test
-    fun togglesProviderAndSwitchesActiveEndpointAndModel() {
+    fun thereIsOneEndpointAndTheModelDecidesIt() {
         val service = TranslationSettingsService()
         service.ollamaModel = "translategemma:12b"
 
-        service.toggleProvider()
-
-        assertEquals(TranslationProviderType.HUGGING_FACE, service.providerType)
-        // D8: the Hugging Face default is the 12B family, never the deprecated 4B.
-        assertEquals("google/translategemma-12b-it", service.activeModel())
-        assertEquals(
-            "https://api-inference.huggingface.co/models/google/translategemma-12b-it",
-            service.activeEndpoint(),
-        )
-
-        service.toggleProvider()
-
-        assertEquals(TranslationProviderType.OLLAMA, service.providerType)
         assertEquals("translategemma:12b", service.activeModel())
         assertEquals("http://127.0.0.1:11434/api/generate", service.activeEndpoint())
     }
@@ -117,18 +103,51 @@ class TranslationSettingsServiceTest {
     }
 
     @Test
-    fun theLegacyHuggingFaceDefaultRepositoryIsNotUsedAnyMore() {
+    fun aStoredHuggingFaceProviderIsMigratedOnceAndItsSecretIsErased() {
         val service = TranslationSettingsService()
-        // Persisted by the previous release as the state default.
-        service.state.huggingFaceModel = "google/translategemma-4b-it"
-        assertEquals("google/translategemma-12b-it", service.huggingFaceModel)
-        service.toggleProvider()
-        assertTrue(service.activeEndpoint().contains("google/translategemma-12b-it"))
-        assertFalse(service.activeEndpoint().contains("4b"))
+        val legacy = TranslationSettingsService.TranslationState().apply {
+            providerType = "HUGGING_FACE"
+            huggingFaceBaseUrl = "https://api-inference.huggingface.co"
+            huggingFaceModel = "google/translategemma-12b-it"
+            huggingFaceApiToken = "hf_secret"
+            ollamaModel = "translategemma:12b"
+        }
+
+        service.loadState(legacy)
+
+        assertTrue("the one-time notice must be reachable", service.wasMigratedFromHuggingFace())
+        assertEquals("translategemma:12b", service.activeModel())
+        // The removed provider's keys are gone from the file, token included.
+        assertNull(legacy.providerType)
+        assertNull(legacy.huggingFaceModel)
+        assertNull(legacy.huggingFaceApiToken)
+        assertNull(legacy.huggingFaceBaseUrl)
     }
 
     @Test
-    fun neitherProviderSelectorOffersADeprecatedModel() {
+    fun migrationIsIdempotentAndALocalFileIsUntouched() {
+        val service = TranslationSettingsService()
+        val local = TranslationSettingsService.TranslationState().apply {
+            ollamaModel = "translategemma:27b"
+        }
+        service.loadState(local)
+        assertFalse(service.wasMigratedFromHuggingFace())
+
+        val migrated = TranslationSettingsService.TranslationState().apply {
+            providerType = "HUGGING_FACE"
+            huggingFaceApiToken = "hf_secret"
+        }
+        service.loadState(migrated)
+        val stamp = migrated.providerMigratedAt
+        assertTrue(stamp > 0L)
+
+        val again = TranslationSettingsService()
+        again.loadState(migrated)
+        assertEquals("a second load must not restamp", stamp, migrated.providerMigratedAt)
+    }
+
+    @Test
+    fun noDeprecatedModelCanBecomeActive() {
         // Gate review 6, H3/C1: nothing inspected the combo lists, so a 4B could be reintroduced
         // without a failing test.
         for (reference in listOf("translategemma:4b", "google/translategemma-4b-it")) {

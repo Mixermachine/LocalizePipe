@@ -100,18 +100,19 @@ object TranslateGemmaSizingGuide {
         }
     }
 
-    fun recommendedModelId(providerType: TranslationProviderType, size: TranslateGemmaSize?): String? {
+    /**
+     * There is one provider (D1), so there is one spelling of a model id here. `index-translate`
+     * families install from Hugging Face, but that is `installReference` in the catalogue, not a
+     * second provider the sizing guide has to know about.
+     */
+    fun recommendedModelId(size: TranslateGemmaSize?): String? {
         if (size == null) {
             return null
         }
-        return when (providerType) {
-            TranslationProviderType.OLLAMA -> "translategemma:${size.shortLabel.lowercase()}"
-            TranslationProviderType.HUGGING_FACE -> "google/translategemma-${size.shortLabel.lowercase()}-it"
-        }
+        return "translategemma:${size.shortLabel.lowercase()}"
     }
 
     fun guidanceHtml(
-        providerType: TranslationProviderType,
         totalSystemRamGb: Long?,
         recommendedSize: TranslateGemmaSize?,
         availableStorageGb: Long?,
@@ -119,9 +120,9 @@ object TranslateGemmaSizingGuide {
     ): String {
         val ramText = totalSystemRamGb?.let { "$it GB" } ?: "unknown"
         val storageText = availableStorageGb?.let { "$it GB free" } ?: "unknown"
-        val recommendedModel = recommendedSize?.let { recommendedModelId(providerType, it) }
+        val recommendedModel = recommendedSize?.let { recommendedModelId(it) }
         val selectedSize = sizeForModelId(selectedModelId)
-        val warning = buildStorageWarning(providerType, selectedModelId, selectedSize, availableStorageGb)
+        val warning = buildStorageWarning(selectedModelId, selectedSize, availableStorageGb)
         val rows = recommendedSizes.joinToString("<br>") { size ->
             "${size.shortLabel}: model storage ~${trimGb(size.ollamaModelSizeGb)} GB, " +
                     "runtime memory ~${trimGb(size.gemmaQ4MemoryGb)} GB (Q4), " +
@@ -181,7 +182,6 @@ object TranslateGemmaSizingGuide {
     }
 
     private fun buildStorageWarning(
-        providerType: TranslationProviderType,
         selectedModelId: String?,
         selectedSize: TranslateGemmaSize?,
         availableStorageGb: Long?,
@@ -193,7 +193,7 @@ object TranslateGemmaSizingGuide {
             return null
         }
         val modelLabel = selectedModelId?.takeIf { it.isNotBlank() }
-            ?: recommendedModelId(providerType, size)
+            ?: recommendedModelId(size)
             ?: size.shortLabel
         return "Model '$modelLabel' needs about ${trimGb(size.ollamaModelSizeGb)} GB, but only $storage GB is available."
     }

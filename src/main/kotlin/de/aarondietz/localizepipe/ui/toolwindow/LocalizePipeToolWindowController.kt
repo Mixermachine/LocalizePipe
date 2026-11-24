@@ -31,7 +31,6 @@ import de.aarondietz.localizepipe.scan.StringsXmlScanner
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import java.util.concurrent.CopyOnWriteArrayList
@@ -455,20 +454,16 @@ class LocalizePipeToolWindowController(
         val mode = settings.routingMode
         installedModelsCache = null
         val installed = currentInstalledModels()
-        // Feasibility is a statement about local hardware, so it only applies when the request
-        // would actually run locally (gate review 7, finding 9).
-        val feasibility = if (settings.providerType == TranslationProviderType.OLLAMA) {
-            ModelRouting.feasibility(
-                mode = mode,
-                installed = installed,
-                freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
-                totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
-                selectedFamilyId = settings.selectedFamilyId(),
-            )
-        } else {
-            null
-        }
-        if (feasibility != null && !feasibility.feasible) {
+        // Feasibility is a statement about local hardware, and every request runs locally now that
+        // there is one provider (D1).
+        val feasibility = ModelRouting.feasibility(
+            mode = mode,
+            installed = installed,
+            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+            selectedFamilyId = settings.selectedFamilyId(),
+        )
+        if (!feasibility.feasible) {
             LOG.warn("Translation blocked: mode ${mode.name} is infeasible (${feasibility.detail})")
             mutateState {
                 copy(
@@ -481,8 +476,8 @@ class LocalizePipeToolWindowController(
         }
 
         LOG.info(
-            "Starting translation (rows=${rowsToTranslate.size}, provider=${settings.providerType}, " +
-                "mode=$mode, model=${settings.activeModel()})",
+            "Starting translation (rows=${rowsToTranslate.size}, mode=$mode, " +
+                "model=${settings.activeModel()})",
         )
 
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, "LocalizePipe translating", true) {

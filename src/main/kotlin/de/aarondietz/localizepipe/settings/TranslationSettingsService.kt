@@ -3,14 +3,6 @@ package de.aarondietz.localizepipe.settings
 import com.intellij.openapi.components.*
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 
-enum class TranslationProviderType(val label: String) {
-    OLLAMA("Ollama"),
-    HUGGING_FACE("Hugging Face");
-
-    // Combo boxes render toString(); without this the settings page showed "HUGGING_FACE".
-    override fun toString(): String = label
-}
-
 enum class OllamaRuntimeMode(val label: String) {
     AUTO("Auto (Ollama decides)"),
     CPU_ONLY("CPU only"),
@@ -28,18 +20,25 @@ class TranslationSettingsService :
     SimplePersistentStateComponent<TranslationSettingsService.TranslationState>(TranslationState()) {
     companion object {
         private const val LEGACY_OLLAMA_DEFAULT_MODEL = "translategemma:4b"
-        /** The Hugging Face default shipped before Step C; the same legacy sentinel, in repo form. */
-        private const val LEGACY_HF_DEFAULT_MODEL = "google/translategemma-4b-it"
+        private const val LEGACY_PROVIDER_HUGGING_FACE = "HUGGING_FACE"
 
         fun defaultOllamaModelForMachine(): String? {
             val totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
             val recommendedSize = TranslateGemmaSizingGuide.recommendedSize(totalRamGb)
-            return TranslateGemmaSizingGuide.recommendedModelId(TranslationProviderType.OLLAMA, recommendedSize)
+            return TranslateGemmaSizingGuide.recommendedModelId(recommendedSize)
         }
     }
 
     class TranslationState : BaseState() {
-        var providerType by enum(TranslationProviderType.OLLAMA)
+        /**
+         * LEGACY. The file used to store an enum here. It is read once by
+         * [migrateHuggingFaceProvider] and then cleared, because a value this plugin no longer
+         * honours must not stay in the file pretending to mean something.
+         */
+        var providerType by string()
+
+        /** When the provider migration ran; 0 means it never had to. Read by the one-time notice. */
+        var providerMigratedAt by property(0L)
 
         /**
          * Stored raw so an absent value can be distinguished from an explicit choice: that is what
@@ -54,10 +53,12 @@ class TranslationSettingsService :
         var ollamaModelManuallySelected by property(false)
         var ollamaRuntimeMode by enum(OllamaRuntimeMode.AUTO)
 
-        // Hugging Face defaults
-        var huggingFaceBaseUrl by string("https://api-inference.huggingface.co")
+        // LEGACY, erased on load: the removed second provider's three keys. Declared so the values
+        // can be DELETED from existing files — dropping the properties would leave a stored API
+        // token in localizepipe.xml forever, unread and unerasable.
+        var huggingFaceBaseUrl by string()
         var huggingFaceModel by string()
-        var huggingFaceApiToken by string("")
+        var huggingFaceApiToken by string()
 
         /**
          * D18: languages the dataset measures as below the accepted bar are refused by default.
@@ -72,12 +73,6 @@ class TranslationSettingsService :
         var retryCount by property(1)
         var removeAddedTrailingPeriod by property(true)
     }
-
-    var providerType: TranslationProviderType
-        get() = state.providerType
-        set(value) {
-            state.providerType = value
-        }
 
     var sourceLocaleTag: String
         get() = state.sourceLocaleTag ?: "en"
@@ -149,32 +144,12 @@ class TranslationSettingsService :
             state.ollamaRuntimeMode = value
         }
 
-    var huggingFaceBaseUrl: String
-        get() = state.huggingFaceBaseUrl ?: "https://api-inference.huggingface.co"
-        set(value) {
-            state.huggingFaceBaseUrl = value
-        }
+    /** True once; the settings page shows the one-time "provider removed" notice and clears it. */
+    fun wasMigratedFromHuggingFace(): Boolean = state.providerMigratedAt > 0L
 
-    var huggingFaceModel: String
-        get() {
-            val stored = state.huggingFaceModel?.trim().orEmpty()
-            // The old hardcoded default was the 4B repository, so a user who never touched this
-            // field is still pointed at a family we never evaluated. A hand-typed custom 4B repo
-            // is left alone: it is indistinguishable from a manual choice.
-            if (stored == LEGACY_HF_DEFAULT_MODEL) {
-                return "google/translategemma-12b-it"
-            }
-            return stored.ifBlank { "google/translategemma-12b-it" }
-        }
-        set(value) {
-            state.huggingFaceModel = value
-        }
-
-    var huggingFaceToken: String
-        get() = state.huggingFaceApiToken ?: ""
-        set(value) {
-            state.huggingFaceApiToken = value
-        }
+    fun acknowledgeProviderMigration() {
+        state.providerMigratedAt = 0L
+    }
 
     var timeoutSecondsConfig: Long
         get() = state.timeoutSeconds
@@ -228,34 +203,34 @@ class TranslationSettingsService :
             }?.familyId
     }
 
-    fun activeModel(): String? {
-        return when (providerType) {
-            TranslationProviderType.OLLAMA -> ollamaModel
-            TranslationProviderType.HUGGING_FACE -> huggingFaceModel
-        }
+    fun activeModel(): String? = ollamaModel
+
+    fun activeEndpoint(): String = "${state.ollamaBaseUrl ?: "http://127.0.0.1:11434"}/api/generate"
+
+    /**
+     * D1: one provider. A file written while the plugin still offered Hugging Face is migrated on
+     * load, once, and the removed provider's keys are erased rather than left behind.
+     */
+    override fun loadState(state: TranslationState) {
+        super.loadState(state)
+        migrateHuggingFaceProvider()
     }
 
-    fun activeEndpoint(): String {
-        return when (providerType) {
-            TranslationProviderType.OLLAMA -> "${state.ollamaBaseUrl ?: "http://127.0.0.1:11434"}/api/generate"
-            TranslationProviderType.HUGGING_FACE -> {
-                val baseUrl = state.huggingFaceBaseUrl ?: "https://api-inference.huggingface.co"
-                // Read through the property, not the raw state: the getter is what applies the
-                // legacy-4B migration and the blank fallback (gate review 6, minor).
-                "$baseUrl/models/$huggingFaceModel"
-            }
+    private fun migrateHuggingFaceProvider() {
+        val stored = state.providerType?.trim()?.uppercase().orEmpty()
+        val hadHuggingFaceSettings = !state.huggingFaceModel.isNullOrBlank() ||
+            !state.huggingFaceApiToken.isNullOrBlank() ||
+            !state.huggingFaceBaseUrl.isNullOrBlank()
+        if (stored.isEmpty() && !hadHuggingFaceSettings) return
+        if (stored == LEGACY_PROVIDER_HUGGING_FACE && state.providerMigratedAt == 0L) {
+            state.providerMigratedAt = System.currentTimeMillis()
         }
-    }
-
-    fun toggleProvider() {
-        providerType = when (providerType) {
-            TranslationProviderType.OLLAMA -> TranslationProviderType.HUGGING_FACE
-            TranslationProviderType.HUGGING_FACE -> TranslationProviderType.OLLAMA
-        }
-    }
-
-    fun hasHuggingFaceToken(): Boolean {
-        return !state.huggingFaceApiToken.isNullOrBlank()
+        // Cleared either way, and not only when the provider was Hugging Face: the token is a
+        // secret, and the plugin that could use it no longer exists.
+        state.providerType = null
+        state.huggingFaceBaseUrl = null
+        state.huggingFaceModel = null
+        state.huggingFaceApiToken = null
     }
 
     fun sourceLocaleTag(): String {
@@ -272,18 +247,6 @@ class TranslationSettingsService :
 
     fun ollamaRuntimeMode(): OllamaRuntimeMode {
         return ollamaRuntimeMode
-    }
-
-    fun huggingFaceBaseUrl(): String {
-        return huggingFaceBaseUrl
-    }
-
-    fun huggingFaceModel(): String {
-        return huggingFaceModel
-    }
-
-    fun huggingFaceToken(): String {
-        return huggingFaceToken
     }
 
     fun requestTimeoutSeconds(): Long {

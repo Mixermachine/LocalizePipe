@@ -13,7 +13,6 @@ import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
-import de.aarondietz.localizepipe.settings.TranslationProviderType
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.BatchPhase
@@ -74,11 +73,7 @@ class LocalAiTranslationService(
         // A hybrid resolves per language and never uses the configured model, so requiring one
         // here refused translation on exactly the sub-16 GB machines the hybrids exist for
         // (gate review 7, finding 1).
-        val routingMode = if (settings.providerType == TranslationProviderType.OLLAMA) {
-            settings.routingMode
-        } else {
-            RoutingMode.SPECIFIC
-        }
+        val routingMode = settings.routingMode
         val needsConfiguredModel = routingMode == RoutingMode.SPECIFIC
         val activeModel = settings.activeModel()
         if (needsConfiguredModel && activeModel.isNullOrBlank()) {
@@ -93,7 +88,7 @@ class LocalAiTranslationService(
         }
 
         LOG.info(
-            "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=$activeModel, source=$sourceLangCode)",
+            "Translate request started (rows=${rows.size}, model=$activeModel, source=$sourceLangCode)",
         )
 
         // E-5 residency policy: route every row first, then run them grouped by the concrete model
@@ -263,11 +258,9 @@ class LocalAiTranslationService(
             // Nothing more in this batch needs this model, so evict it now instead of hoping the
             // server does it when the next one loads.
             plan.unloadAfter[index]?.let { tag ->
-                if (settings.providerType == TranslationProviderType.OLLAMA) {
-                    runCatching { unload(tag) }
-                        .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
-                    completedUnloads.add(index)
-                }
+                runCatching { unload(tag) }
+                    .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
+                completedUnloads.add(index)
                 if (batchPosition >= 0) {
                     batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.DONE)
                     publishBatchStates()
@@ -277,7 +270,7 @@ class LocalAiTranslationService(
         } finally {
             // Cancellation must not leave a model resident: unload whatever is still loaded.
             val unfinished = plan.unloadAfter.entries.firstOrNull { it.key !in completedUnloads }
-            if (unfinished != null && settings.providerType == TranslationProviderType.OLLAMA) {
+            if (unfinished != null) {
                 runCatching { unload(unfinished.value) }
                     .onFailure { LOG.warn("Could not unload '${unfinished.value}' on exit: ${it.message}") }
             }
@@ -292,7 +285,6 @@ class LocalAiTranslationService(
      * to the server's eviction behaviour.
      */
     private fun unloadModel(tag: String) {
-        if (settings.providerType != TranslationProviderType.OLLAMA) return
         val baseUrl = settings.ollamaBaseUrl() ?: "http://127.0.0.1:11434"
         val ok = OllamaModelAvailabilityChecker.unload(baseUrl, tag, timeoutSeconds = 10)
         if (ok) {
@@ -427,26 +419,17 @@ class LocalAiTranslationService(
         var lastError: String? = null
 
         repeat(attempts) {
-            val providerResult = when (settings.providerType) {
-                TranslationProviderType.OLLAMA -> requestOllama(
-                    baseText,
-                    translationContext,
-                    sourceLangCode,
-                    targetLangCode,
-                    promptTarget = promptTarget,
-                    suppressThinking = suppressThinking,
-                    languageInstructions = languageInstructions,
-                    modelOverride = modelOverride,
-                    onChunk = onChunk,
-                )
-                TranslationProviderType.HUGGING_FACE -> requestHuggingFace(
-                    baseText,
-                    translationContext,
-                    sourceLangCode,
-                    targetLangCode,
-                    languageInstructions = languageInstructions,
-                )
-            }
+            val providerResult = requestOllama(
+                baseText,
+                translationContext,
+                sourceLangCode,
+                targetLangCode,
+                promptTarget = promptTarget,
+                suppressThinking = suppressThinking,
+                languageInstructions = languageInstructions,
+                modelOverride = modelOverride,
+                onChunk = onChunk,
+            )
 
             when (providerResult) {
                 is ProviderResult.Success -> return TranslationOutcome(text = providerResult.text, errorMessage = null)
@@ -648,129 +631,6 @@ class LocalAiTranslationService(
         }
     }
 
-    private fun requestHuggingFace(
-        baseText: String,
-        translationContext: String?,
-        sourceLangCode: String,
-        targetLangCode: String,
-        languageInstructions: String? = null,
-        onChunk: (String) -> Unit = {},
-    ): ProviderResult {
-        val baseTimeout = settings.requestTimeoutSeconds()
-        val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())
-        val startTime = System.currentTimeMillis()
-        val timerExecutor = Executors.newSingleThreadScheduledExecutor()
-        val timerTask = timerExecutor.scheduleAtFixedRate({
-            val elapsedSec = (System.currentTimeMillis() - startTime) / 1000
-            onChunk("Processing ${elapsedSec}s/${effectiveTimeoutSeconds}s")
-        }, 0, 1, TimeUnit.SECONDS)
-
-        val payload = buildJsonObject {
-            put("inputs", buildPrompt(baseText, sourceLangCode, targetLangCode, translationContext, languageInstructions))
-            put("parameters", buildJsonObject {
-                put("return_full_text", JsonPrimitive(false))
-            })
-        }
-
-        try {
-            val response = executePostJson(
-                url = "${settings.huggingFaceBaseUrl().trimEnd('/')}/models/${settings.huggingFaceModel()}",
-                body = payload.toString(),
-                bearerToken = settings.huggingFaceToken().ifBlank { null },
-                timeoutSeconds = effectiveTimeoutSeconds,
-            )
-
-            if (response.statusCode == null) {
-                val detail = response.errorMessage?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: ""
-                LOG.warn("Hugging Face is unreachable$detail")
-                return ProviderResult.Failure("Could not reach Hugging Face: $detail".removeSuffix(": "))
-            }
-            val responseBody =
-                response.body ?: return ProviderResult.Failure("Hugging Face returned an empty response body")
-            if (response.statusCode !in 200..299) {
-                LOG.warn("Hugging Face request failed with status ${response.statusCode}")
-                return parseHuggingFaceResponse(responseBody)
-            }
-
-            return parseHuggingFaceResponse(responseBody)
-        } finally {
-            timerTask.cancel(true)
-            timerExecutor.shutdownNow()
-        }
-    }
-
-    private fun parseHuggingFaceResponse(rawResponse: String): ProviderResult {
-        return try {
-            val element = json.parseToJsonElement(rawResponse)
-            when {
-                element is JsonArray && element.isNotEmpty() -> {
-                    val first = element.firstOrNull()?.jsonObject
-                    val text = first?.get("generated_text")?.jsonPrimitive?.content
-                    if (text.isNullOrBlank()) {
-                        ProviderResult.Failure("Unexpected Hugging Face array response")
-                    } else {
-                        ProviderResult.Success(text)
-                    }
-                }
-
-                element is JsonObject -> {
-                    val error = element["error"]?.jsonPrimitive?.content
-                    if (!error.isNullOrBlank()) {
-                        ProviderResult.Failure(error)
-                    } else {
-                        val generated = element["generated_text"]?.jsonPrimitive?.content
-                            ?: element["translation_text"]?.jsonPrimitive?.content
-                        if (generated.isNullOrBlank()) {
-                            ProviderResult.Failure("Unexpected Hugging Face response format")
-                        } else {
-                            ProviderResult.Success(generated)
-                        }
-                    }
-                }
-
-                else -> ProviderResult.Failure("Unexpected Hugging Face response type")
-            }
-        } catch (error: Throwable) {
-            LOG.warn("Failed to parse Hugging Face response", error)
-            ProviderResult.Failure("Failed to parse Hugging Face response: ${error.message}")
-        }
-    }
-
-    private fun executePostJson(
-        url: String,
-        body: String,
-        bearerToken: String?,
-        timeoutSeconds: Long = settings.requestTimeoutSeconds(),
-    ): HttpCallResult {
-        return try {
-            val client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(timeoutSeconds))
-                .build()
-
-            val requestBuilder = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .header("Content-Type", "application/json")
-                .timeout(Duration.ofSeconds(timeoutSeconds))
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-
-            if (!bearerToken.isNullOrBlank()) {
-                requestBuilder.header("Authorization", "Bearer $bearerToken")
-            }
-
-            val response = client.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString())
-            HttpCallResult(
-                statusCode = response.statusCode(),
-                body = response.body(),
-                errorMessage = null,
-            )
-        } catch (error: Throwable) {
-            HttpCallResult(
-                statusCode = null,
-                body = null,
-                errorMessage = error.message,
-            )
-        }
-    }
 
     private fun shouldAbortRemainingRows(message: String?): Boolean {
         if (message.isNullOrBlank()) {
@@ -783,12 +643,6 @@ class LocalAiTranslationService(
         data class Success(val text: String) : ProviderResult
         data class Failure(val message: String) : ProviderResult
     }
-
-    private data class HttpCallResult(
-        val statusCode: Int?,
-        val body: String?,
-        val errorMessage: String?,
-    )
 
     private data class TranslationOutcome(
         val text: String?,
