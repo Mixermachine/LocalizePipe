@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.settings
 
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.*
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 
@@ -19,8 +20,10 @@ enum class OllamaRuntimeMode(val label: String) {
 class TranslationSettingsService :
     SimplePersistentStateComponent<TranslationSettingsService.TranslationState>(TranslationState()) {
     companion object {
-        private const val LEGACY_OLLAMA_DEFAULT_MODEL = "translategemma:4b"
         private const val LEGACY_PROVIDER_HUGGING_FACE = "HUGGING_FACE"
+
+        /** `providerMigratedAt` value meaning "migrated, notice already shown". */
+        private const val ACKNOWLEDGED = -1L
 
         fun defaultOllamaModelForMachine(): String? {
             val totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
@@ -144,11 +147,19 @@ class TranslationSettingsService :
             state.ollamaRuntimeMode = value
         }
 
-    /** True once; the settings page shows the one-time "provider removed" notice and clears it. */
+    /**
+     * True when a file was migrated away from Hugging Face and the notice has not been dismissed.
+     *
+     * NOT WIRED YET: no surface calls this. The settings rebuild (phase 3) shows the one-time notice
+     * and calls [acknowledgeProviderMigration]; until then the flag is written and unread, which is
+     * why the state value distinguishes the two cases rather than reusing 0.
+     */
     fun wasMigratedFromHuggingFace(): Boolean = state.providerMigratedAt > 0L
 
     fun acknowledgeProviderMigration() {
-        state.providerMigratedAt = 0L
+        // -1, not 0: "migrated and dismissed" must stay distinguishable from "never migrated", or a
+        // second migration event would be silently unshowable.
+        state.providerMigratedAt = ACKNOWLEDGED
     }
 
     var timeoutSecondsConfig: Long
@@ -190,7 +201,10 @@ class TranslationSettingsService :
             val stored = state.routingModeName?.trim()?.takeIf { it.isNotEmpty() }
                 ?: return RoutingMode.SMALL_HYBRID
             return RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
-                ?: RoutingMode.SMALL_HYBRID
+                // A non-blank value that does not parse (renamed constant, hand-edited file, a value
+                // from a newer build) must not silently drop a manually chosen model into a hybrid
+                // it will never be read from. Same rule as the migration, applied on read.
+                ?: if (state.ollamaModelManuallySelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID
         }
         set(value) {
             state.routingModeName = value.name
@@ -215,8 +229,14 @@ class TranslationSettingsService :
      */
     override fun loadState(state: TranslationState) {
         super.loadState(state)
-        migrateHuggingFaceProvider()
-        migrateManuallySelectedModelToSpecific()
+        val migrated = migrateHuggingFaceProvider()
+        val materialised = migrateManuallySelectedModelToSpecific()
+        if (migrated || materialised) {
+            // Writing state during load is only half the job: without a flush the erased token and
+            // the materialised mode live in memory until the platform's next save, so a crash
+            // would resurrect both - the token included, which is the one thing this must not do.
+            runCatching { ApplicationManager.getApplication()?.saveSettings() }
+        }
     }
 
     /**
@@ -224,19 +244,28 @@ class TranslationSettingsService :
      * their behaviour unchanged while it is still true, and afterwards the mode is whatever the
      * user sets — which is what makes Settings able to offer the two hybrids.
      */
-    private fun migrateManuallySelectedModelToSpecific() {
-        if (!state.routingModeName.isNullOrBlank()) return
-        if (!state.ollamaModelManuallySelected) return
+    private fun migrateManuallySelectedModelToSpecific(): Boolean {
+        if (!state.routingModeName.isNullOrBlank()) return false
+        if (!state.ollamaModelManuallySelected) return false
+        // The manual flag with a blank model is the explicit "nothing selected" state (D10). It is
+        // not a request for SPECIFIC: materialising it there would create a mode that can never
+        // translate a row.
+        if (state.ollamaModel.isNullOrBlank()) return false
         state.routingModeName = RoutingMode.SPECIFIC.name
+        return true
     }
 
-    private fun migrateHuggingFaceProvider() {
+    private fun migrateHuggingFaceProvider(): Boolean {
         val stored = state.providerType?.trim()?.uppercase().orEmpty()
         val hadHuggingFaceSettings = !state.huggingFaceModel.isNullOrBlank() ||
             !state.huggingFaceApiToken.isNullOrBlank() ||
             !state.huggingFaceBaseUrl.isNullOrBlank()
-        if (stored.isEmpty() && !hadHuggingFaceSettings) return
-        if (stored == LEGACY_PROVIDER_HUGGING_FACE && state.providerMigratedAt == 0L) {
+        if (stored.isEmpty() && !hadHuggingFaceSettings) return false
+        // A user who configured Hugging Face but had switched the radio back to Ollama still owned
+        // a token, and the removal still affected them; gating the notice on the radio alone hid it.
+        if ((stored == LEGACY_PROVIDER_HUGGING_FACE || hadHuggingFaceSettings) &&
+            state.providerMigratedAt == 0L
+        ) {
             state.providerMigratedAt = System.currentTimeMillis()
         }
         // Cleared either way, and not only when the provider was Hugging Face: the token is a
@@ -245,6 +274,7 @@ class TranslationSettingsService :
         state.huggingFaceBaseUrl = null
         state.huggingFaceModel = null
         state.huggingFaceApiToken = null
+        return true
     }
 
     fun sourceLocaleTag(): String {

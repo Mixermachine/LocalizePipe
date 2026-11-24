@@ -138,7 +138,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
         refreshTestTargetLocaleOptions()
         testTranslateButton = JButton("Test translation")
-        testStatusLabel = JLabel("Run a test translation with the current provider settings.")
+        testStatusLabel = JLabel()
         testResultArea = JTextArea(1, 20).apply {
             isEditable = false
             lineWrap = true
@@ -266,7 +266,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
 
         reset()
-        updateProviderSpecificVisibility()
+        refreshOllamaUi()
         rootComponent = JBScrollPane(panel).apply {
             border = BorderFactory.createEmptyBorder()
             horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
@@ -305,7 +305,12 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         projectSettings.trackSourceChanges = trackSourceChangesCheckBox.isSelected
         projectSettings.sourceLocaleTag = selectedSourceLocaleTag()
 
-        appSettings.routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID
+        // Only when the user actually changed it. Writing the combo's current value unconditionally
+        // stamped SMALL_HYBRID over an absent mode on the first OK, so a freshly picked model was
+        // stored, displayed and never used - the hybrid resolves per language and never reads it.
+        (routingModeCombo.selectedItem as? RoutingMode)?.let { chosen ->
+            if (chosen != appSettings.routingMode) appSettings.routingMode = chosen
+        }
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
         // D10: write exactly what the user chose. Substituting the machine recommendation here
         // made "no model selected" unreachable from the UI and flipped auto-derived users to
@@ -350,7 +355,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         isOllamaPullRunning = false
         latestOllamaCheckStatus = null
         scheduleOllamaModelAvailabilityCheck()
-        updateProviderSpecificVisibility()
+        refreshOllamaUi()
     }
 
     override fun disposeUIResources() {
@@ -448,8 +453,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         return if (value.isBlank()) comboBox.selectedItem?.toString()?.trim().orEmpty() else value
     }
 
-    private fun updateProviderSpecificVisibility() {
-        ollamaProviderPanel.isVisible = true
+    private fun refreshOllamaUi() {
         updateModelGuidance()
         scheduleOllamaModelAvailabilityCheck()
         updateOllamaPullButtonEnabled()

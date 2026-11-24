@@ -86,6 +86,17 @@ class InstalledModelsTest {
     }
 
     @Test
+    fun aTagThatOnlySharesAPrefixIsNotACopyOfThisFamily() {
+        // `index-translate:9b-35b-trial` starts with the 9B tag but is a different model. The copy
+        // tier matches this family's own tag shapes, and familyForTag's looser prefix rule is not
+        // used here for exactly this reason.
+        val other = InstalledModels.Known(setOf("translategemma:12b-27b-merge"))
+        val twelveB = ModelCatalogGenerated.family("translategemma-12b") ?: error("missing 12b")
+
+        assertFalse("a merge of two families must not satisfy the smaller one", other.hasAnyOf(twelveB))
+    }
+
+    @Test
     fun exactTagStillResolvesAndUnknownNeverClaimsAnything() {
         val exact = InstalledModels.Known(setOf("translategemma:12b"))
         val twelveB = ModelCatalogGenerated.family("translategemma-12b") ?: error("missing 12b")

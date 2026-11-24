@@ -156,6 +156,79 @@ class TranslationSettingsServiceTest {
     }
 
     @Test
+    fun aMigratedHuggingFaceUserWithAManualModelGetsBothAnswers() {
+        // The two migrations compose: the keys are erased AND the manual model is kept as SPECIFIC.
+        val service = TranslationSettingsService()
+        val legacy = TranslationSettingsService.TranslationState().apply {
+            providerType = "HUGGING_FACE"
+            huggingFaceApiToken = "hf_secret"
+            ollamaModel = "translategemma:27b"
+            ollamaModelManuallySelected = true
+        }
+
+        service.loadState(legacy)
+
+        assertNull(legacy.huggingFaceApiToken)
+        assertTrue(service.wasMigratedFromHuggingFace())
+        assertEquals(RoutingMode.SPECIFIC, service.routingMode)
+        assertEquals("translategemma:27b", service.activeModel())
+    }
+
+    @Test
+    fun aManualFlagWithNoModelIsNotMaterialisedAsSpecific() {
+        val service = TranslationSettingsService()
+        val blankSelection = TranslationSettingsService.TranslationState().apply {
+            ollamaModelManuallySelected = true
+            ollamaModel = ""
+        }
+
+        service.loadState(blankSelection)
+
+        // SPECIFIC with no model is a mode that can never translate a row.
+        assertEquals(RoutingMode.SMALL_HYBRID, service.routingMode)
+        assertNull(blankSelection.routingModeName)
+    }
+
+    @Test
+    fun anUnparseableStoredModeKeepsAManualModelInUse() {
+        val service = TranslationSettingsService()
+        val corrupt = TranslationSettingsService.TranslationState().apply {
+            routingModeName = "SOME_FUTURE_MODE"
+            ollamaModel = "translategemma:27b"
+            ollamaModelManuallySelected = true
+        }
+
+        service.loadState(corrupt)
+
+        // Falling back to a hybrid would silently stop using the chosen model.
+        assertEquals(RoutingMode.SPECIFIC, service.routingMode)
+    }
+
+    @Test
+    fun choosingAModelThroughTheUiDoesNotChooseAMode() {
+        val service = TranslationSettingsService()
+        service.setOllamaModelFromUi("translategemma:27b")
+
+        // The mode stays stored-or-absent; it is the settings apply() that must not stamp one.
+        assertNull(service.state.routingModeName)
+        assertEquals(RoutingMode.SMALL_HYBRID, service.routingMode)
+    }
+
+    @Test
+    fun acknowledgingTheNoticeIsDistinguishableFromNeverMigrating() {
+        val service = TranslationSettingsService()
+        service.loadState(
+            TranslationSettingsService.TranslationState().apply { providerType = "HUGGING_FACE" },
+        )
+        assertTrue(service.wasMigratedFromHuggingFace())
+
+        service.acknowledgeProviderMigration()
+
+        assertFalse("an acknowledged notice must not resurface", service.wasMigratedFromHuggingFace())
+        assertEquals(-1L, service.state.providerMigratedAt)
+    }
+
+    @Test
     fun migrationIsIdempotentAndALocalFileIsUntouched() {
         val service = TranslationSettingsService()
         val local = TranslationSettingsService.TranslationState().apply {

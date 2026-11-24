@@ -16,7 +16,7 @@ class SettingsPanelRenderTest : BasePlatformTestCase() {
 
     private val outDir = Path.of("build", "tmp", "settings-preview")
 
-    fun testRendersTheSettingsPageForBothProviders() {
+    fun testRendersTheSettingsPage() {
         installLookAndFeel()
 
         // `@Service` classes are not discovered in a light test and this platform exposes no

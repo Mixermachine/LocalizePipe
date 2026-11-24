@@ -33,6 +33,7 @@ import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.scan.StringsXmlScanner
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
+import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
@@ -468,12 +469,17 @@ class LocalizePipeToolWindowController(
             selectedFamilyId = settings.selectedFamilyId(),
         )
         val requirements = HardwareRequirements.forMode(mode, settings.selectedFamilyId())
+        val selectedFamilyId = settings.selectedFamilyId()
         val runDecision = RunGate.decide(
             mode = mode,
             requirements = requirements,
             memoryAvailableGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble(),
             diskAvailableGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble(),
-            missingModels = feasibility.missingFamilies,
+            // Feasibility reports the families the MODE wants; a hybrid stays usable while any of
+            // them is installed, and SPECIFIC only ever considers the one model it selected.
+            missingFamilies = feasibility.missingFamilies,
+            consideredFamilies = if (mode == RoutingMode.SPECIFIC) 1 else mode.familyIds.size,
+            configuredModelMissing = mode == RoutingMode.SPECIFIC && selectedFamilyId == null,
         )
         val requirementNote = when (runDecision) {
             is RunDecision.Block -> {
@@ -604,10 +610,20 @@ class LocalizePipeToolWindowController(
                             // A failed attempt on a machine that does not meet the mode's
                             // requirement explains itself here; a successful one says nothing
                             // about requirements at all.
-                            lastMessage = if (errors > 0 && requirementNote != null) {
-                                "Translation failed — $requirementNote. Open Settings › LocalizePipe for a smaller mode."
-                            } else {
-                                "Translation + write complete: $writtenCount written, $errors translation errors, $writeErrors write errors"
+                            // The requirement note explains a run that failed as a whole. A row that
+                            // failed for its own reason (unsupported locale, below-bar refusal, a
+                            // daemon 500) must not be blamed on the machine, and a mostly successful
+                            // run must not be called "complete" when it wasn't.
+                            lastMessage = when {
+                                errors == 0 && writeErrors == 0 ->
+                                    "Translation + write complete: $writtenCount written"
+                                requirementNote != null && errors == rowsToTranslate.size ->
+                                    "Translation failed — $requirementNote. " +
+                                        "($errors of ${rowsToTranslate.size} rows) " +
+                                        "Open Settings › LocalizePipe for a smaller mode."
+                                else ->
+                                    "Translation finished with errors: $writtenCount written, " +
+                                        "$errors of ${rowsToTranslate.size} translation errors, $writeErrors write errors"
                             },
                         )
                     }

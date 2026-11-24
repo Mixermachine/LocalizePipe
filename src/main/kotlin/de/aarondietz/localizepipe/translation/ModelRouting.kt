@@ -21,6 +21,12 @@ sealed class InstalledModels {
         val profiles: Map<String, OllamaModelProfile> = emptyMap(),
     ) : InstalledModels() {
         private val ordered: List<String> = references.toList()
+        /**
+         * `planExecution` asks per row, and each answer scans every installed reference. This class
+         * already carries a note about that shape of cost being a measured bug once (a /api/tags
+         * request per comparison), so the result is cached per family: the instance is immutable.
+         */
+        private val candidatesCache = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
         /** Normalized references: lower-case, `hf.co/` stripped, so HF pulls match their repo id. */
         private val normalized: List<String> = ordered.map { normalize(it) }
         private val profilesByNormalized: Map<String, OllamaModelProfile> =
@@ -52,7 +58,10 @@ sealed class InstalledModels {
          * before profiles existed: exact tag, then aliases, then `-opt` variants, then HF pulls.
          * Keeping that order is what makes the tuned-first rule the only behavioural change.
          */
-        private fun candidatesFor(family: GeneratedModelFamily): List<String> {
+        private fun candidatesFor(family: GeneratedModelFamily): List<String> =
+            candidatesCache.getOrPut(family.familyId) { computeCandidates(family) }
+
+        private fun computeCandidates(family: GeneratedModelFamily): List<String> {
             val repo = family.hfRepoId?.let { normalize(it) }
             val tag = normalize(family.ollamaTag)
             val aliases = family.aliases.map { normalize(it) }.toSet()
@@ -65,18 +74,30 @@ sealed class InstalledModels {
             val pulls = if (repo == null) emptyList() else ordered.filter {
                 matches(it) { name -> name == repo || name.startsWith("$repo:") }
             }
-            // Last tier: the same resolver routing uses for a call tag, so a reference this plugin
-            // would happily ROUTE to can never read as "not installed". `ollama cp index-translate:9b
-            // index-translate:9b-copy` is the case that exposed the gap: familyForTag matches it,
-            // the four tiers above did not.
-            val byFamily = ordered.filter { reference -> ModelRouting.familyForTag(reference)?.familyId == family.familyId }
-            return (exact + byAlias + variants + pulls + byFamily).distinct()
+            // Last tier: a local copy of THIS family's own tag (`index-translate:9b-copy`), which
+            // routing's familyForTag accepts and the four tiers above did not. Deliberately keyed on
+            // this family's tag rather than delegating to familyForTag, whose final rule is a bare
+            // prefix: `index-translate:9b-35b-trial` would otherwise be installed as the 9B and then
+            // called, which is a different model than the measured row.
+            val copies = ordered.filter { reference ->
+                matches(reference) { name ->
+                    name.startsWith("$tag-") &&
+                        // `translategemma:12b-27b-merge` is a merge, not a copy: a suffix that
+                        // names another family's size is a different model, and calling it would
+                        // run something the catalogue never measured.
+                        !OTHER_SIZE_TOKEN.containsMatchIn(name.removePrefix("$tag"))
+                }
+            }
+            return (exact + byAlias + variants + pulls + copies).distinct()
         }
 
         fun hasAnyOf(family: GeneratedModelFamily): Boolean = resolveReference(family) != null
 
         private fun normalize(reference: String): String =
             reference.trim().lowercase().removePrefix("hf.co/")
+
+        /** `-9b`, `:27b`, `_12b` … anywhere in a tag suffix. */
+        private val OTHER_SIZE_TOKEN = Regex("""(^|[-:_])(4b|9b|12b|27b|35b)([-:_]|$)""")
     }
 
     object Unknown : InstalledModels()
