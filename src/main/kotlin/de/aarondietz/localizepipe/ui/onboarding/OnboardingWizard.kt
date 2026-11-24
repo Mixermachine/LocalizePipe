@@ -27,6 +27,7 @@ import de.aarondietz.localizepipe.onboarding.Page
 import de.aarondietz.localizepipe.onboarding.Requirements
 import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.SetupTarget
+import de.aarondietz.localizepipe.onboarding.TranslationSanity
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
@@ -554,9 +555,10 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         if (result.status == de.aarondietz.localizepipe.model.RowStatus.ERROR || text.isBlank()) {
             throw IllegalStateException(result.message ?: "the pipeline returned no text")
         }
-        // A model that answers with its own reasoning is exactly the failure this exists to catch.
-        if (text.length > 60 || text.contains("```")) {
-            throw IllegalStateException("the model answered with more than a translation")
+        // A model that answers with its own reasoning is exactly the failure this exists to catch,
+        // and the rule is shared with its test rather than inlined here.
+        if (!TranslationSanity.looksLikeTranslation(text)) {
+            throw IllegalStateException("the model answered with something other than a translation")
         }
         return text
     }
