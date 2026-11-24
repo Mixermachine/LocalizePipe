@@ -94,6 +94,26 @@ internal object OllamaModelAvailabilityChecker {
     }
 
     /**
+     * The answering daemon's version, or null when nothing answers or the payload is unexpected.
+     *
+     * A version is a fact about a program, unlike a machine measurement, so onboarding treats it as
+     * a gate (0.35.0) rather than advice.
+     */
+    internal fun daemonVersion(baseUrl: String, timeoutSeconds: Long): String? {
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/version",
+            timeoutSeconds = timeout,
+            postJsonBody = null,
+        ).getOrElse { return null }
+        if (response.statusCode() !in 200..299) return null
+        return runCatching {
+            json.parseToJsonElement(response.body()).jsonObject["version"]?.jsonPrimitive?.contentOrNull
+        }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    /**
      * Ask Ollama to evict a model now. `keep_alive: 0` on `/api/generate` is Ollama's documented
      * unload, and a resident model is VRAM the next family cannot use.
      *
@@ -320,6 +340,8 @@ internal object OllamaModelAvailabilityChecker {
                 OllamaPullProgressUpdate(
                     status = parsed.status.ifBlank { "Downloading..." },
                     fraction = parsed.fraction,
+                    completedBytes = parsed.completedBytes,
+                    totalBytes = parsed.totalBytes,
                 ),
             )
             if (!shouldContinue) {
@@ -352,6 +374,10 @@ internal object OllamaModelAvailabilityChecker {
             ParsedPullProgressLine(
                 status = status,
                 fraction = fraction,
+                // Kept, not just divided: the downloader derives a throughput from them and the
+                // bars print "12.4 of 17.4 GB". Discarding them was why no rate could exist.
+                completedBytes = completed,
+                totalBytes = total,
                 errorMessage = errorMessage,
             )
         }.getOrNull()
@@ -396,6 +422,8 @@ internal enum class OllamaModelPullStatus {
 internal data class OllamaPullProgressUpdate(
     val status: String,
     val fraction: Double?,
+    val completedBytes: Long? = null,
+    val totalBytes: Long? = null,
 )
 
 private data class ParsedTagsPayload(
@@ -406,6 +434,8 @@ private data class ParsedTagsPayload(
 internal data class ParsedPullProgressLine(
     val status: String,
     val fraction: Double?,
+    val completedBytes: Long? = null,
+    val totalBytes: Long? = null,
     val errorMessage: String?,
 )
 

@@ -49,7 +49,22 @@ class OllamaModelAvailabilityCheckerTest {
 
         assertEquals("downloading", parsed?.status)
         assertEquals(0.5, parsed?.fraction ?: 0.0, 0.0001)
+        // Kept, not only divided: the downloader derives a rate from these two.
+        assertEquals(50L, parsed?.completedBytes)
+        assertEquals(100L, parsed?.totalBytes)
         assertNull(parsed?.errorMessage)
+    }
+
+    @Test
+    fun statusWithoutBytesHasNoFractionAndNoCounts() {
+        val parsed = OllamaModelAvailabilityChecker.parsePullProgressLine(
+            """{"status":"verifying sha256 digest"}""",
+        )
+
+        assertEquals("verifying sha256 digest", parsed?.status)
+        assertNull(parsed?.fraction)
+        assertNull(parsed?.completedBytes)
+        assertNull(parsed?.totalBytes)
     }
 
     @Test
