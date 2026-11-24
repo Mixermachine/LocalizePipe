@@ -26,7 +26,6 @@ import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import java.awt.*
 import java.util.*
 import javax.swing.*
-import javax.swing.Timer
 import javax.swing.event.DocumentEvent
 import javax.swing.event.DocumentListener
 import javax.swing.text.JTextComponent
@@ -46,6 +45,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     internal var settingsOverride: TranslationSettingsService? = null
     internal var scanSettingsOverride: ProjectScanSettingsService? = null
 
+    /** Render seam: installed model tags to draw, so the "installed" states appear in a preview. */
+    internal var installedModelsPreview: Set<String>? = null
+
     private fun appSettings(): TranslationSettingsService =
         settingsOverride ?: service<TranslationSettingsService>()
 
@@ -59,20 +61,18 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var populateSourceChangeMarkersButton: JButton
     private lateinit var removeSourceChangeMarkersButton: JButton
 
-    private lateinit var routingModeCombo: ComboBox<RoutingMode>
     private lateinit var sourceLocaleCombo: ComboBox<String>
     private lateinit var ollamaBaseUrlField: JBTextField
-    private lateinit var ollamaModelCombo: ComboBox<String>
+    private lateinit var specificModelCombo: ComboBox<String>
+    private lateinit var hybridRoutingRadio: JRadioButton
+    private lateinit var specificRoutingRadio: JRadioButton
+    private lateinit var specificModelRow: JPanel
     private lateinit var ollamaRuntimeModeCombo: ComboBox<OllamaRuntimeMode>
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
     private lateinit var removeAddedTrailingPeriodCheckBox: JCheckBox
     private lateinit var allowBelowBarCheckBox: JCheckBox
-    private lateinit var ollamaProviderPanel: JPanel
-    private lateinit var modelGuidanceLabel: JLabel
-    private lateinit var ollamaModelAvailabilityLabel: JLabel
-    private lateinit var ollamaPullModelButton: JButton
     private lateinit var testSourceTextLabel: JLabel
     private lateinit var testSourceTextField: JBTextField
     private lateinit var testTargetLocaleCombo: ComboBox<String>
@@ -81,14 +81,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var testResultArea: JTextArea
     private val sourceLocaleOptionByTag = linkedMapOf<String, String>()
     private val testTargetLocaleOptionByTag = linkedMapOf<String, String>()
-    private lateinit var ollamaAvailabilityDebounceTimer: Timer
     private var isTestTranslationRunning: Boolean = false
-    private var isOllamaPullRunning: Boolean = false
-    private var ollamaAvailabilityCheckGeneration: Int = 0
-    private var latestOllamaCheckStatus: OllamaModelCheckStatus? = null
-    private var detectedSystemRamGb: Long? = null
-    private var detectedAvailableStorageGb: Long? = null
-    private var recommendedGemmaSize: TranslateGemmaSize? = null
+    private var modelsPanel: SettingsModelsPanel? = null
 
     override fun getDisplayName(): String = "LocalizePipe"
 
@@ -104,7 +98,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         populateSourceChangeMarkersButton = JButton("Populate source change hashes")
         removeSourceChangeMarkersButton = JButton("Remove source change hashes")
 
-        routingModeCombo = ComboBox(RoutingMode.entries.toTypedArray())
         sourceLocaleCombo = ComboBox<String>().apply {
             maximumRowCount = 18
         }
@@ -121,15 +114,19 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             toolTipText = "Off by default: a language the evaluation measures as failing is refused, " +
                 "with a per-language reason. Turn this on to translate it anyway."
         }
-        detectedSystemRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()
-        detectedAvailableStorageGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()
-        recommendedGemmaSize = TranslateGemmaSizingGuide.recommendedSize(detectedSystemRamGb)
-        ollamaModelCombo = editableModelCombo(
-            "translategemma:12b",
-            "translategemma:27b",
-            "index-translate:9b",
-            "index-translate:35b",
+        specificModelCombo = editableModelCombo(
+            *ModelCatalogGenerated.families.filter { it.evaluated && !it.deprecated }.map { it.ollamaTag }.toTypedArray(),
         )
+        hybridRoutingRadio = JRadioButton("Use the hybrid choice above", true)
+        specificRoutingRadio = JRadioButton("Single model")
+        ButtonGroup().apply {
+            add(hybridRoutingRadio)
+            add(specificRoutingRadio)
+        }
+        specificModelRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+            isOpaque = false
+            add(specificModelCombo)
+        }
         ollamaRuntimeModeCombo = ComboBox(OllamaRuntimeMode.entries.toTypedArray())
         testSourceTextLabel = JLabel()
         testSourceTextField = JBTextField("Settings")
@@ -144,14 +141,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             lineWrap = true
             wrapStyleWord = true
         }
-        ollamaModelAvailabilityLabel = JLabel("Checking Ollama model availability...")
-        ollamaPullModelButton = JButton("Pull model from Ollama").apply {
-            isEnabled = false
-        }
-        ollamaAvailabilityDebounceTimer = Timer(350) { runOllamaModelAvailabilityCheck() }.apply {
-            isRepeats = false
-        }
-        applyRecommendationRenderer(ollamaModelCombo)
 
         val sourceChangeActionsPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
             add(trackSourceChangesCheckBox)
@@ -177,22 +166,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 border = BorderFactory.createTitledBorder("Project-specific (saved per project)")
             }
 
-        ollamaProviderPanel = FormBuilder.createFormBuilder()
-            .addLabeledComponent("Ollama base URL", ollamaBaseUrlField)
-            .addLabeledComponent("Ollama model", ollamaModelCombo)
-            .addLabeledComponent("Ollama runtime", ollamaRuntimeModeCombo)
-            .addComponent(ollamaModelAvailabilityLabel)
-            .addComponent(ollamaPullModelButton)
-            .panel
-
-        modelGuidanceLabel = JLabel().apply {
-            horizontalAlignment = JLabel.LEFT
-            verticalAlignment = JLabel.TOP
-        }
-        val modelGuidancePanel = JPanel(BorderLayout()).apply {
-            border = BorderFactory.createEmptyBorder(4, 0, 6, 0)
-            add(modelGuidanceLabel, BorderLayout.CENTER)
-        }
         val testResultScroll = JBScrollPane(testResultArea).apply {
             preferredSize = Dimension(560, 52)
         }
@@ -212,27 +185,70 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             .addLabeledComponent("Test result", testResultScroll)
             .panel
 
+        // Part 3: Models is the page. The old single model combo, its availability label and its
+        // pull button are gone — the section owns one row per family a mode needs.
+        val models = SettingsModelsPanel(project, appSettings())
+        models.installedTagsOverride = installedModelsPreview
+        modelsPanel = models
+
+        val testPanel = JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            border = BorderFactory.createTitledBorder("Test")
+            add(testSourceTextPanel)
+            add(FormBuilder.createFormBuilder().addLabeledComponent("Test target locale", testTargetLocaleCombo).panel)
+            add(testActionRow)
+            add(FormBuilder.createFormBuilder().addLabeledComponent("Test result", testResultScroll).panel)
+        }
+
+        // Advanced: correctly an override area, not a decision. Collapsed by default.
+        val connectionPanel = FormBuilder.createFormBuilder()
+            .addLabeledComponent("Ollama base URL", ollamaBaseUrlField)
+            .addLabeledComponent("Ollama runtime", ollamaRuntimeModeCombo)
+            .panel
+        val generationPanel = FormBuilder.createFormBuilder()
+            .addLabeledComponent("Temperature (fixed, for reproducibility)", temperatureSpinner)
+            .addLabeledComponent("Request timeout (seconds)", timeoutSecondsSpinner)
+            .addLabeledComponent("Retry count", retryCountSpinner)
+            .addComponent(removeAddedTrailingPeriodCheckBox)
+            .panel
+        val qualityPanel = FormBuilder.createFormBuilder()
+            .addComponent(allowBelowBarCheckBox)
+            .panel
+        val routingPanel = FormBuilder.createFormBuilder()
+            .addComponent(hybridRoutingRadio)
+            .addComponent(specificRoutingRadio)
+            .addComponent(specificModelRow)
+            .panel
+
+        val advancedBody = JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            isOpaque = false
+            add(titled("Routing", routingPanel))
+            add(titled("Connection", connectionPanel))
+            add(titled("Generation", generationPanel))
+            add(titled("Quality", qualityPanel))
+        }
+        val advancedToggle = JCheckBox("Advanced")
+        advancedBody.isVisible = false
+        advancedToggle.addActionListener {
+            advancedBody.isVisible = advancedToggle.isSelected
+            panel?.revalidate()
+            panel?.repaint()
+        }
+        val advancedPanel = JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            border = BorderFactory.createTitledBorder("Advanced")
+            add(advancedToggle)
+            add(advancedBody)
+        }
+
         val pluginPanel = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             border = BorderFactory.createTitledBorder("Plugin-wide (shared across all projects)")
-            add(
-                FormBuilder.createFormBuilder()
-                    .addLabeledComponent("Model routing", routingModeCombo)
-                    .panel,
-            )
-            add(ollamaProviderPanel)
-            add(modelGuidancePanel)
-            add(translationTestPanel)
-            add(
-                FormBuilder.createFormBuilder()
-                    .addSeparator()
-                    .addComponent(removeAddedTrailingPeriodCheckBox)
-                    .addComponent(allowBelowBarCheckBox)
-                    .addLabeledComponent("Request timeout (seconds)", timeoutSecondsSpinner)
-                    .addLabeledComponent("Retry count", retryCountSpinner)
-                    .addLabeledComponent("Temperature", temperatureSpinner)
-                    .panel,
-            )
+            add(models.component)
+            add(testPanel)
+            add(advancedPanel)
+            components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
         }
 
         panel = JPanel().apply {
@@ -251,22 +267,12 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         populateSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = true) }
         removeSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = false) }
         testTranslateButton.addActionListener { runTestTranslation() }
-        ollamaPullModelButton.addActionListener { pullSelectedOllamaModel() }
-        ollamaModelCombo.addActionListener {
-            scheduleOllamaModelAvailabilityCheck()
-            updateModelGuidance()
-        }
-        addTextChangeListener(ollamaBaseUrlField) { scheduleOllamaModelAvailabilityCheck() }
+        addTextChangeListener(ollamaBaseUrlField) { modelsPanel?.reload() }
         sourceLocaleCombo.addActionListener { updateTestSourceLabel() }
-        (ollamaModelCombo.editor.editorComponent as? JTextComponent)?.let { editor ->
-            addTextChangeListener(editor) {
-                scheduleOllamaModelAvailabilityCheck()
-                updateModelGuidance()
-            }
-        }
+        hybridRoutingRadio.addActionListener { updateSpecificModelVisibility() }
+        specificRoutingRadio.addActionListener { updateSpecificModelVisibility() }
 
         reset()
-        refreshOllamaUi()
         rootComponent = JBScrollPane(panel).apply {
             border = BorderFactory.createEmptyBorder()
             horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
@@ -284,9 +290,12 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 includeIdenticalToBaseCheckBox.isSelected != projectSettings.includeIdenticalToBase ||
                 trackSourceChangesCheckBox.isSelected != projectSettings.trackSourceChanges ||
                 selectedSourceLocaleTag() != projectSettings.sourceLocaleTag() ||
-                routingModeCombo.selectedItem != appSettings.routingMode ||
+                modelsPanel?.isModified() == true ||
+                hybridRoutingRadio.isSelected != appSettings.routingMode.isHybrid ||
+                (specificRoutingRadio.isSelected &&
+                    selectedModel(specificModelCombo).ifBlank { null } != appSettings.ollamaModel()) ||
                 ollamaBaseUrlField.text.trim() != appSettings.ollamaBaseUrl() ||
-                selectedModel(ollamaModelCombo).ifBlank { null } != appSettings.ollamaModel() ||
+
                 ollamaRuntimeModeCombo.selectedItem != appSettings.ollamaRuntimeMode() ||
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
                 allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
@@ -308,14 +317,18 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         // Only when the user actually changed it. Writing the combo's current value unconditionally
         // stamped SMALL_HYBRID over an absent mode on the first OK, so a freshly picked model was
         // stored, displayed and never used - the hybrid resolves per language and never reads it.
-        (routingModeCombo.selectedItem as? RoutingMode)?.let { chosen ->
-            if (chosen != appSettings.routingMode) appSettings.routingMode = chosen
-        }
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
         // D10: write exactly what the user chose. Substituting the machine recommendation here
         // made "no model selected" unreachable from the UI and flipped auto-derived users to
         // manual just by pressing OK (gate review 6, C1).
-        appSettings.setOllamaModelFromUi(selectedModel(ollamaModelCombo))
+        // The Models section writes the hybrid choice; Advanced ▸ Routing writes SPECIFIC plus the
+        // family behind it. Neither writes the other's mode, so a hybrid selection cannot silently
+        // replace a stored single-model choice (or the reverse).
+        modelsPanel?.applyMode()
+        if (specificRoutingRadio.isSelected) {
+            if (appSettings.routingMode != RoutingMode.SPECIFIC) appSettings.routingMode = RoutingMode.SPECIFIC
+            appSettings.setOllamaModelFromUi(selectedModel(specificModelCombo))
+        }
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
@@ -335,10 +348,14 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         trackSourceChangesCheckBox.isSelected = projectSettings.trackSourceChanges
         selectSourceLocale(projectSettings.sourceLocaleTag())
 
-        routingModeCombo.selectedItem = appSettings.routingMode
         ollamaBaseUrlField.text = appSettings.ollamaBaseUrl()
         // A null model is a real state; the combo shows nothing rather than inventing a default.
-        ollamaModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
+        modelsPanel?.reload()
+        val storedMode = appSettings.routingMode
+        hybridRoutingRadio.isSelected = storedMode.isHybrid
+        specificRoutingRadio.isSelected = !storedMode.isHybrid
+        specificModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
+        updateSpecificModelVisibility()
         ollamaRuntimeModeCombo.selectedItem = appSettings.ollamaRuntimeMode()
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
         allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
@@ -352,16 +369,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         testStatusLabel.foreground = JBColor.foreground()
         testStatusLabel.text = "Run a test translation with the current settings."
         setTestUiBusy(false)
-        isOllamaPullRunning = false
-        latestOllamaCheckStatus = null
-        scheduleOllamaModelAvailabilityCheck()
-        refreshOllamaUi()
     }
 
     override fun disposeUIResources() {
-        if (::ollamaAvailabilityDebounceTimer.isInitialized) {
-            ollamaAvailabilityDebounceTimer.stop()
-        }
         panel = null
         rootComponent = null
     }
@@ -442,6 +452,25 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         removeSourceChangeMarkersButton.isEnabled = isEnabled
     }
 
+    /**
+     * Advanced ▸ Routing: the single-model family is only reachable, and only editable, while the
+     * single-model radio is chosen. Choosing it with an empty combo creates a mode that cannot
+     * translate, so the combo shows the stored family rather than inventing one.
+     */
+    private fun updateSpecificModelVisibility() {
+        specificModelRow.isVisible = specificRoutingRadio.isSelected
+        specificModelCombo.isEnabled = specificRoutingRadio.isSelected
+        panel?.revalidate()
+        panel?.repaint()
+    }
+
+    private fun titled(title: String, body: JPanel): JPanel = JPanel(BorderLayout()).apply {
+        isOpaque = false
+        border = BorderFactory.createTitledBorder(title)
+        add(body, BorderLayout.CENTER)
+        alignmentX = Component.LEFT_ALIGNMENT
+    }
+
     private fun editableModelCombo(vararg options: String): ComboBox<String> {
         return ComboBox(options).apply {
             isEditable = true
@@ -451,49 +480,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private fun selectedModel(comboBox: ComboBox<String>): String {
         val value = comboBox.editor.item?.toString()?.trim().orEmpty()
         return if (value.isBlank()) comboBox.selectedItem?.toString()?.trim().orEmpty() else value
-    }
-
-    private fun refreshOllamaUi() {
-        updateModelGuidance()
-        scheduleOllamaModelAvailabilityCheck()
-        updateOllamaPullButtonEnabled()
-        panel?.revalidate()
-        panel?.repaint()
-    }
-
-    private fun updateModelGuidance() {
-        val selectedModel = selectedModel(ollamaModelCombo)
-        modelGuidanceLabel.text = TranslateGemmaSizingGuide.guidanceHtml(
-            totalSystemRamGb = detectedSystemRamGb,
-            recommendedSize = recommendedGemmaSize,
-            availableStorageGb = detectedAvailableStorageGb,
-            selectedModelId = selectedModel,
-        )
-    }
-
-    private fun applyRecommendationRenderer(comboBox: ComboBox<String>) {
-        comboBox.renderer = object : DefaultListCellRenderer() {
-            override fun getListCellRendererComponent(
-                list: JList<*>?,
-                value: Any?,
-                index: Int,
-                isSelected: Boolean,
-                cellHasFocus: Boolean,
-            ): Component {
-                val label = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus) as JLabel
-                val rawValue = value?.toString().orEmpty()
-                val valueSize = TranslateGemmaSizingGuide.sizeForModelId(rawValue)
-                val recommended = recommendedGemmaSize
-                if (recommended != null && valueSize == recommended && rawValue.isNotBlank()) {
-                    label.text = "$rawValue  ★ Recommended for ${recommended.recommendedSystemRamGb}+ GB RAM"
-                    if (!isSelected) {
-                        label.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
-                    }
-                    label.font = label.font.deriveFont(label.font.style or Font.BOLD)
-                }
-                return label
-            }
-        }
     }
 
     private fun runTestTranslation() {
@@ -538,10 +524,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun settingsSnapshotFromUi(): SettingsSnapshot {
         return SettingsSnapshot(
-            routingMode = routingModeCombo.selectedItem as? RoutingMode ?: RoutingMode.SMALL_HYBRID,
+            routingMode = if (specificRoutingRadio.isSelected) RoutingMode.SPECIFIC else modelsPanel?.selectedMode() ?: appSettings().routingMode,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
-            ollamaModel = selectedModel(ollamaModelCombo).ifBlank { null },
+            ollamaModel = selectedModel(specificModelCombo).ifBlank { null },
             ollamaRuntimeMode = ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO,
             removeAddedTrailingPeriod = removeAddedTrailingPeriodCheckBox.isSelected,
             timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong(),
@@ -635,162 +621,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun setTestUiBusy(isBusy: Boolean) {
         testTranslateButton.isEnabled = !isBusy
-    }
-
-    private fun scheduleOllamaModelAvailabilityCheck() {
-        if (!::ollamaAvailabilityDebounceTimer.isInitialized) {
-            return
-        }
-        latestOllamaCheckStatus = null
-        updateOllamaPullButtonEnabled()
-        ollamaModelAvailabilityLabel.foreground = JBColor.foreground()
-        ollamaModelAvailabilityLabel.text = "Checking Ollama model availability..."
-        ollamaAvailabilityDebounceTimer.restart()
-    }
-
-    private fun runOllamaModelAvailabilityCheck() {
-        val baseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" }
-        val model = selectedModel(ollamaModelCombo)
-        // H1: no model is a legitimate state below the RAM floor, not an input error. Without this
-        // the settings panel opened red for exactly the users Step C is meant to help.
-        if (model.isBlank()) {
-            ollamaAvailabilityCheckGeneration++
-            latestOllamaCheckStatus = null
-            ollamaModelAvailabilityLabel.foreground = JBColor.GRAY
-            ollamaModelAvailabilityLabel.text = "No model selected."
-            updateOllamaPullButtonEnabled()
-            return
-        }
-        val timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong()
-        val generation = ++ollamaAvailabilityCheckGeneration
-
-        ApplicationManager.getApplication().executeOnPooledThread {
-            val result = OllamaModelAvailabilityChecker.check(
-                baseUrl = baseUrl,
-                requestedModel = model,
-                timeoutSeconds = timeoutSeconds,
-            )
-            SwingUtilities.invokeLater {
-                if (generation != ollamaAvailabilityCheckGeneration) {
-                    return@invokeLater
-                }
-                latestOllamaCheckStatus = result.status
-                when (result.status) {
-                    OllamaModelCheckStatus.AVAILABLE -> ollamaModelAvailabilityLabel.foreground =
-                        JBColor(0x1F7A1F, 0x7ACF7A)
-
-                    OllamaModelCheckStatus.MISSING -> ollamaModelAvailabilityLabel.foreground =
-                        JBColor(0xAD6800, 0xE6B450)
-
-                    OllamaModelCheckStatus.UNREACHABLE,
-                    OllamaModelCheckStatus.PARSE_ERROR,
-                    OllamaModelCheckStatus.INVALID_INPUT -> ollamaModelAvailabilityLabel.foreground = JBColor.RED
-                }
-                ollamaModelAvailabilityLabel.text = result.message
-                updateOllamaPullButtonEnabled()
-            }
-        }
-    }
-
-    private fun pullSelectedOllamaModel() {
-        if (isOllamaPullRunning) {
-            return
-        }
-        val model = selectedModel(ollamaModelCombo).trim()
-        if (model.isBlank()) {
-            ollamaModelAvailabilityLabel.foreground = JBColor.RED
-            ollamaModelAvailabilityLabel.text = "Enter an Ollama model before pulling."
-            return
-        }
-        val baseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" }
-        val timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong()
-        val generation = ++ollamaAvailabilityCheckGeneration
-
-        // What is called and what is pulled are not always the same reference: index-translate is
-        // published only as a Hugging Face GGUF, so its catalog tag does not exist on the registry
-        // and pulling it answers "pull model manifest: file does not exist" (measured 2026-11-20).
-        val installReference = ModelCatalogGenerated.byProviderReference(model)?.installReference ?: model
-
-        isOllamaPullRunning = true
-        updateOllamaPullButtonEnabled()
-        ollamaModelAvailabilityLabel.foreground = JBColor.foreground()
-        ollamaModelAvailabilityLabel.text = if (installReference == model) {
-            "Pulling '$model' from Ollama..."
-        } else {
-            "Pulling '$installReference' from the Ollama registry..."
-        }
-
-        ProgressManager.getInstance().run(object : Task.Backgroundable(
-            project,
-            "LocalizePipe: Pull Ollama Model ($model)",
-            true,
-        ) {
-            override fun run(indicator: ProgressIndicator) {
-                indicator.isIndeterminate = true
-                indicator.text = "Pulling $model from Ollama"
-                indicator.text2 = "Connecting..."
-
-                val result = OllamaModelAvailabilityChecker.pullWithProgress(
-                    baseUrl = baseUrl,
-                    requestedModel = installReference,
-                    timeoutSeconds = timeoutSeconds,
-                    onProgress = { update ->
-                        if (indicator.isCanceled) {
-                            return@pullWithProgress false
-                        }
-                        indicator.text = "Pulling $model from Ollama"
-                        indicator.text2 = update.status
-                        val fraction = update.fraction
-                        if (fraction != null) {
-                            indicator.isIndeterminate = false
-                            indicator.fraction = fraction
-                        } else {
-                            indicator.isIndeterminate = true
-                        }
-                        !indicator.isCanceled
-                    },
-                )
-
-                SwingUtilities.invokeLater {
-                    if (generation != ollamaAvailabilityCheckGeneration) {
-                        return@invokeLater
-                    }
-                    isOllamaPullRunning = false
-                    when (result.status) {
-                        OllamaModelPullStatus.PULLED -> {
-                            ollamaModelAvailabilityLabel.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
-                            ollamaModelAvailabilityLabel.text = result.message
-                            scheduleOllamaModelAvailabilityCheck()
-                        }
-
-                        OllamaModelPullStatus.FAILED -> {
-                            ollamaModelAvailabilityLabel.foreground = JBColor(0xAD6800, 0xE6B450)
-                            ollamaModelAvailabilityLabel.text = result.message
-                        }
-
-                        OllamaModelPullStatus.CANCELLED -> {
-                            ollamaModelAvailabilityLabel.foreground = JBColor(0xAD6800, 0xE6B450)
-                            ollamaModelAvailabilityLabel.text = "Pull cancelled."
-                        }
-
-                        OllamaModelPullStatus.UNREACHABLE,
-                        OllamaModelPullStatus.INVALID_INPUT -> {
-                            ollamaModelAvailabilityLabel.foreground = JBColor.RED
-                            ollamaModelAvailabilityLabel.text = result.message
-                        }
-                    }
-                    updateOllamaPullButtonEnabled()
-                }
-            }
-        })
-    }
-
-    private fun updateOllamaPullButtonEnabled() {
-        if (!::ollamaPullModelButton.isInitialized) {
-            return
-        }
-        val modelIsMissing = latestOllamaCheckStatus == OllamaModelCheckStatus.MISSING
-        ollamaPullModelButton.isEnabled = modelIsMissing && !isOllamaPullRunning
     }
 
     private fun addTextChangeListener(textComponent: JTextComponent, onChange: () -> Unit) {

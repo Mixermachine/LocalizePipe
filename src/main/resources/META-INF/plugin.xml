@@ -37,9 +37,19 @@
             <className>de.aarondietz.localizepipe.intentions.OpenLocalizePipeIntentionAction</className>
             <category>LocalizePipe</category>
         </intentionAction>
+        <!-- The wizard is reachable without it being open: `Finish setup` reopens at the first
+             page whose output is not committed, and the empty tool window points at it (D4/D6). -->
+        <postStartupActivity implementation="de.aarondietz.localizepipe.ui.onboarding.OnboardingStartupActivity"/>
+        <notificationGroup id="LocalizePipe.Setup" displayType="BALLOON" key="onboarding.title"/>
         <projectConfigurable id="de.aarondietz.localizepipe.settings.project"
                              key="settings.display.name"
                              bundle="messages.LocalizePipeBundle"
                              instance="de.aarondietz.localizepipe.settings.LocalizePipeSettingsConfigurable"/>
     </extensions>
+    <actions>
+        <action id="LocalizePipe.FinishSetup"
+                class="de.aarondietz.localizepipe.ui.onboarding.FinishSetupAction"
+                text="Finish setup"
+                description="Open the LocalizePipe setup pages"/>
+    </actions>
 </idea-plugin>

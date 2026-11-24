@@ -94,6 +94,26 @@ internal object OllamaModelAvailabilityChecker {
     }
 
     /**
+     * Delete an installed model. `DELETE /api/delete` is Ollama's own removal; there is no
+     * "uninstall" that leaves the blob behind.
+     *
+     * Returns true when the daemon accepted it. A failure is reported to the caller rather than
+     * thrown: a removal problem must never take the settings page down.
+     */
+    internal fun deleteModel(baseUrl: String, requestedModel: String, timeoutSeconds: Long): Boolean {
+        val trimmedModel = requestedModel.trim()
+        if (trimmedModel.isBlank()) return false
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val body = "{\"model\":" + JsonPrimitive(trimmedModel) + "}"
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/delete",
+            timeoutSeconds = timeoutSeconds.coerceIn(3L, 30L),
+            postJsonBody = body,
+        ).getOrElse { return false }
+        return response.statusCode() in 200..299
+    }
+
+    /**
      * The answering daemon's version, or null when nothing answers or the payload is unexpected.
      *
      * A version is a fact about a program, unlike a machine measurement, so onboarding treats it as

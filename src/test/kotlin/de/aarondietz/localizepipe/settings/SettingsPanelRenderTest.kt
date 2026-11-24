@@ -31,6 +31,12 @@ class SettingsPanelRenderTest : BasePlatformTestCase() {
         val configurable = LocalizePipeSettingsConfigurable(project).apply {
             settingsOverride = appSettings
             scanSettingsOverride = scanSettings
+            // Both hybrids installed, one of them only under its Hugging Face reference: the states
+            // Part 3 draws (installed / not installed / reference line) without a live daemon.
+            installedModelsPreview = setOf(
+                "translategemma:12b",
+                "hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M",
+            )
         }
         // createComponent() must come first: reset() writes into widgets that do not exist yet.
         val component = configurable.createComponent()

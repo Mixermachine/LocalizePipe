@@ -61,6 +61,8 @@ class LocalizePipeSwingPanel(
     private val modelExpansion = ModelPlanTree.ExpansionState()
     private var suppressTreeEvents = false
     private val progressBar = JProgressBar()
+    private val emptyStatePanel = JPanel()
+    private lateinit var tableHost: JPanel
 
     // Details card components
     private val detailsCardPanel = JBPanel<JBPanel<*>>(GridBagLayout())
@@ -91,6 +93,7 @@ class LocalizePipeSwingPanel(
             add(TranslateSelectedAction())
             add(DeleteTranslationAction())
             add(LanguageSettingsAction())
+            add(FinishSetupAction())
             add(SettingsAction())
         }
         val toolbar = ActionManager.getInstance().createActionToolbar(
@@ -196,6 +199,30 @@ class LocalizePipeSwingPanel(
         val scrollPane = JBScrollPane(table)
         scrollPane.border = BorderFactory.createEmptyBorder()
 
+        // Empty project: the table has nothing to say, so the panel says what to do instead. This is
+        // the only place a dismissed wizard can be reached from without a populated table (D4).
+        emptyStatePanel.layout = BoxLayout(emptyStatePanel, BoxLayout.Y_AXIS)
+        emptyStatePanel.border = BorderFactory.createEmptyBorder(24, 16, 24, 16)
+        emptyStatePanel.add(JBLabel("Nothing scanned yet.").apply {
+            font = font.deriveFont(Font.BOLD, font.size2D.toFloat() + 2f)
+        })
+        emptyStatePanel.add(JBLabel("LocalizePipe needs a scanned project with resource folders."))
+        emptyStatePanel.add(JBLabel("If you have not finished setup, start there.").apply {
+            border = BorderFactory.createEmptyBorder(8, 0, 0, 0)
+        })
+        emptyStatePanel.add(JButton("Finish setup").apply {
+            alignmentX = Component.LEFT_ALIGNMENT
+            addActionListener {
+                de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(project)
+            }
+        })
+        emptyStatePanel.isVisible = false
+        components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
+
+        tableHost = JPanel(BorderLayout())
+        tableHost.add(scrollPane, BorderLayout.CENTER)
+        tableHost.add(emptyStatePanel, BorderLayout.NORTH)
+
         // Details Panel at bottom
         setupDetailsCard()
 
@@ -205,7 +232,7 @@ class LocalizePipeSwingPanel(
         // tree is a summary block rather than something to resize per session.
         val centerPanel = JPanel(BorderLayout())
         centerPanel.add(modelPlanHost, BorderLayout.NORTH)
-        centerPanel.add(scrollPane, BorderLayout.CENTER)
+        centerPanel.add(tableHost, BorderLayout.CENTER)
         centerPanel.add(detailsCardPanel, BorderLayout.SOUTH)
         add(centerPanel, BorderLayout.CENTER)
 
@@ -270,6 +297,13 @@ class LocalizePipeSwingPanel(
         detailsCardPanel.isVisible = false
     }
 
+    /** Toolbar entry to the wizard: the affordance D4 leaves for a dismissed setup. */
+    private inner class FinishSetupAction : AnAction("Finish setup") {
+        override fun actionPerformed(e: AnActionEvent) {
+            de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(project)
+        }
+    }
+
     private fun updateState(newState: ToolWindowUiState) {
         currentState = newState
         groupedRows = GroupedStringRows.fromRows(newState.rows)
@@ -284,6 +318,11 @@ class LocalizePipeSwingPanel(
                 table.setRowSelectionInterval(selectedIndex, selectedIndex)
             }
         }
+
+        val showEmptyState = newState.rows.isEmpty() && !newState.isBusy && newState.lastMessage.isNullOrBlank()
+        emptyStatePanel.isVisible = showEmptyState
+        tableHost.isVisible = !showEmptyState
+        tableHost.revalidate()
 
         // Update Locales Summary
         localesLabel.text = if (newState.detectedLocales.isEmpty()) {
