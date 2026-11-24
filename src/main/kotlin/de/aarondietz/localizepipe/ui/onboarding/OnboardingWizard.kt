@@ -120,12 +120,54 @@ private fun htmlPanel(html: String): JComponent = JEditorPane().apply {
     contentType = "text/html"
     isEditable = false
     isOpaque = false
-    text = "<html><body style='width:520px;font-family:sans-serif'>$html</body></html>"
+    putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, true)
+    text = "<html><body style='width:540px;font-family:sans-serif'>$html</body></html>"
     border = JBUI.Borders.empty()
+    alignmentX = Component.LEFT_ALIGNMENT
 }
 
-private fun paragraph(text: String): JComponent =
-    htmlPanel(text.split("\n\n").joinToString("") { "<p>${it.replace("\n", "<br>")}</p>" })
+/**
+ * A page is a column with a left edge. Swing's vertical BoxLayout centres children horizontally by
+ * default, which is what put the first wizard render's radios in the middle of a 620px page and cut
+ * the labels off at the right edge.
+ */
+private fun <T : JPanel> T.leftAligned(): T {
+    components.forEach { child ->
+        when (child) {
+            is JRadioButton -> child.isOpaque = false
+            is JCheckBox -> child.isOpaque = false
+            else -> Unit
+        }
+        if (child is JComponent) child.alignmentX = Component.LEFT_ALIGNMENT
+    }
+    return this
+}
+
+/**
+ * Plain wrapped text. A JEditorPane honoured neither its body width nor the dialog width - the first
+ * renders cut every intro line at the page edge - while a non-editable JTextArea wraps to whatever
+ * width it is given.
+ */
+private fun paragraph(text: String): JComponent = javax.swing.JTextArea(text).apply {
+    isEditable = false
+    isOpaque = false
+    lineWrap = true
+    wrapStyleWord = true
+    border = JBUI.Borders.empty()
+    font = UIUtil.getLabelFont()
+    foreground = UIUtil.getLabelForeground()
+    alignmentX = Component.LEFT_ALIGNMENT
+    // The height has to count the WRAPPED lines: a one-line preferred height clipped the second
+    // line of every intro in the render.
+    val metrics = getFontMetrics(font)
+    val charsPerLine = (540 / metrics.charWidth('m')).coerceAtLeast(20)
+    val wrappedLines = text.lines().sumOf { line ->
+        maxOf(1, kotlin.math.ceil(line.length.toDouble() / charsPerLine).toInt())
+    }
+    val height = wrappedLines * metrics.height
+    preferredSize = Dimension(540, height)
+    maximumSize = Dimension(620, height)
+}
 
 private fun bold(text: String): String = "<b>$text</b>"
 
@@ -133,7 +175,9 @@ internal class WelcomePage(private val session: WizardSession) : WizardPage {
     override val page = Page.WELCOME
     override fun title(): String = message("onboarding.welcome.title")
     override fun component(): JComponent =
-        JPanel(BorderLayout()).apply { add(paragraph(session.copy(Page.WELCOME, "body")), BorderLayout.NORTH) }
+        JPanel(BorderLayout()).apply {
+            add(paragraph(session.copy(Page.WELCOME, "body")), BorderLayout.NORTH)
+        }
 }
 
 /**
@@ -171,6 +215,8 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             add(JLabel(message("onboarding.target.installWindows")).apply { foreground = JBColor.GRAY })
             add(JLabel(message("onboarding.target.installLinux")).apply { foreground = JBColor.GRAY })
         }
+        local.isOpaque = false
+        remote.isOpaque = false
         return JPanel(BorderLayout(0, 8)).apply {
             add(JPanel().apply {
                 layout = BoxLayout(this, BoxLayout.Y_AXIS)
@@ -178,6 +224,7 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 add(JLabel(message("onboarding.target.question")).apply { font = font.deriveFont(Font.BOLD) })
                 add(radios)
                 add(install)
+                leftAligned()
             }, BorderLayout.NORTH)
             add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
                 isOpaque = false
@@ -270,6 +317,7 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
             add(paragraph(session.copy(Page.MODE, "intro")))
             add(options)
             add(adviceBox)
+            leftAligned()
         }
     }
 
@@ -277,12 +325,18 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
         layout = BoxLayout(this, BoxLayout.Y_AXIS)
         isOpaque = false
         alignmentX = Component.LEFT_ALIGNMENT
+        radio.isOpaque = false
         add(JPanel(FlowLayout(FlowLayout.LEFT, 6, 0)).apply {
             isOpaque = false
+            alignmentX = Component.LEFT_ALIGNMENT
             add(radio)
             add(chips)
         })
-        add(JLabel("    $detail").apply { foreground = JBColor.GRAY })
+        add(JLabel("    $detail").apply {
+            foreground = JBColor.GRAY
+            alignmentX = Component.LEFT_ALIGNMENT
+        })
+        border = JBUI.Borders.emptyBottom(6)
     }
 
     override fun onEnter() {
@@ -328,14 +382,14 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
             }
             is Advice.Operator -> {
                 val report = session.report()
-                adviceBox.text = "<html><body style='width:480px'>" +
+                adviceBox.text = "<html><body style='width:520px'>" +
                     bold(message("onboarding.mode.adviceOperator", selectedLabel, RunGate.describeShortfall(session.mode, report).removePrefix("$selectedLabel needs "))) +
                     "<br><i>${message("onboarding.mode.adviceUnknown")}</i></body></html>"
                 adviceBox.foreground = JBColor(0xAD6800, 0xE6B450)
                 adviceBox.isVisible = true
             }
             is Advice.ModeNamed -> {
-                adviceBox.text = "<html><body style='width:480px'>" +
+                adviceBox.text = "<html><body style='width:520px'>" +
                     message("onboarding.mode.adviceMode", selectedLabel, message("onboarding.mode.small")) +
                     "<br><i>${message("onboarding.mode.adviceUnknown")}</i></body></html>"
                 adviceBox.foreground = JBColor(0xAD6800, 0xE6B450)
@@ -486,18 +540,25 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
         targetsPanel.layout = BoxLayout(targetsPanel, BoxLayout.Y_AXIS)
         targetsPanel.isOpaque = false
         for (tag in COMMON_TARGETS) {
-            val check = JCheckBox("${localeDisplayLabel(tag)} ($tag)")
+            // localeDisplayLabel already ends with the tag; appending it again read "German (de) (de)".
+            val check = JCheckBox(localeDisplayLabel(tag)).apply { isOpaque = false }
             check.isSelected = session.targets.contains(tag)
             targetChecks[tag] = check
             targetsPanel.add(check)
         }
         val scroller = JBScrollPane(targetsPanel).apply {
-            preferredSize = Dimension(520, 180)
+            preferredSize = Dimension(540, 200)
             border = JBUI.Borders.empty()
+            // The viewport painted the default white in the render, which is unreadable on the
+            // dialog's dark background.
+            viewport.isOpaque = false
+            isOpaque = false
+            targetsPanel.isOpaque = false
         }
         return JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
+            border = JBUI.Borders.empty(8)
             add(paragraph(session.copy(Page.LANGUAGES, "intro")))
             add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
                 isOpaque = false
@@ -505,7 +566,9 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 add(source.apply { preferredSize = Dimension(120, preferredSize.height) })
                 add(JLabel("English (recommended)").apply { foreground = JBColor.GRAY })
             })
-            add(JLabel(message("onboarding.languages.sourceHint")).apply {
+            add(JLabel(
+                "<html><body style='width:540px'>${message("onboarding.languages.sourceHint")}</body></html>",
+            ).apply {
                 foreground = JBColor.GRAY
                 font = font.deriveFont(font.size2D - 1f)
             })
@@ -514,6 +577,7 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 border = JBUI.Borders.emptyTop(8)
             })
             add(scroller)
+            leftAligned()
         }
     }
 
@@ -566,6 +630,7 @@ internal class FilesPage(private val session: WizardSession) : WizardPage {
         add(paragraph(session.copy(Page.FILES, "intro")))
         add(JLabel("• " + message("onboarding.files.settings")))
         add(JLabel("• " + message("onboarding.files.hashes")))
+        leftAligned()
     }
 }
 
@@ -577,10 +642,11 @@ internal class ContextPage(private val session: WizardSession) : WizardPage {
         isOpaque = false
         add(paragraph(session.copy(Page.CONTEXT, "intro")))
         add(monospace(message("onboarding.context.example")))
-        add(JLabel("<html><body style='width:480px'>${message("onboarding.context.exampleDetail")}</body></html>"))
-        add(JLabel("<html><body style='width:480px'>${message("onboarding.context.bad")}</body></html>").apply {
+        add(JLabel("<html><body style='width:520px'>${message("onboarding.context.exampleDetail")}</body></html>"))
+        add(JLabel("<html><body style='width:520px'>${message("onboarding.context.bad")}</body></html>").apply {
             foreground = JBColor.GRAY
         })
+        leftAligned()
     }
 
     private fun monospace(text: String): JComponent = JLabel(text).apply {
@@ -603,6 +669,7 @@ internal class DonePage(private val session: WizardSession) : WizardPage {
                 session.targets.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "—",
             ),
         ).apply { border = JBUI.Borders.emptyTop(8) })
+        leftAligned()
     }
 
     override fun primaryLabel(): String = message("onboarding.finish")
