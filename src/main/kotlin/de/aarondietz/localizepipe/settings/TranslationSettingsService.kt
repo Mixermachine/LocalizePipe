@@ -176,19 +176,21 @@ class TranslationSettingsService :
         }
 
     /**
-     * E-1: the routing mode, with one-time migration for settings files written before modes
-     * existed. A user who had explicitly picked a model is migrated to SPECIFIC with that model
-     * unchanged (D8: manual selections are never silently changed); anyone on auto-derivation
-     * lands on SMALL_HYBRID, the recommended default.
+     * The stored routing mode, with no read-time inference.
+     *
+     * "A manually chosen model means SPECIFIC" used to be recomputed on every read. That made the
+     * mode a function of an unrelated field, so it could not be set explicitly in Settings and
+     * could not be read back — and `SMALL_HYBRID` silently stopped using a model the user had
+     * chosen. The inference is now materialised ONCE, on load, by
+     * [migrateManuallySelectedModelToSpecific] (D8: a manual choice is never silently changed), and
+     * a fresh installation gets the recommended default.
      */
     var routingMode: RoutingMode
         get() {
             val stored = state.routingModeName?.trim()?.takeIf { it.isNotEmpty() }
-            if (stored != null) {
-                return RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
-                    ?: RoutingMode.SMALL_HYBRID
-            }
-            return if (state.ollamaModelManuallySelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID
+                ?: return RoutingMode.SMALL_HYBRID
+            return RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
+                ?: RoutingMode.SMALL_HYBRID
         }
         set(value) {
             state.routingModeName = value.name
@@ -214,6 +216,18 @@ class TranslationSettingsService :
     override fun loadState(state: TranslationState) {
         super.loadState(state)
         migrateHuggingFaceProvider()
+        migrateManuallySelectedModelToSpecific()
+    }
+
+    /**
+     * Before modes were stored, "the user picked a model" implied SPECIFIC. Storing that once keeps
+     * their behaviour unchanged while it is still true, and afterwards the mode is whatever the
+     * user sets — which is what makes Settings able to offer the two hybrids.
+     */
+    private fun migrateManuallySelectedModelToSpecific() {
+        if (!state.routingModeName.isNullOrBlank()) return
+        if (!state.ollamaModelManuallySelected) return
+        state.routingModeName = RoutingMode.SPECIFIC.name
     }
 
     private fun migrateHuggingFaceProvider() {

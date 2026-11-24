@@ -337,11 +337,16 @@ class ModelRoutingTest {
         // Nothing stored and no manual flag: the recommended default.
         assertEquals(RoutingMode.SMALL_HYBRID, fresh.routingMode)
 
-        // A manual model choice written before modes existed migrates to SPECIFIC, model unchanged.
-        fresh.ollamaModel = "translategemma:12b"
+        // A file written before modes existed, by a user who had picked a model, migrates to
+        // SPECIFIC once on load - the model is never silently dropped from the request.
+        val legacy = TranslationSettingsService.TranslationState().apply {
+            ollamaModel = "translategemma:12b"
+            ollamaModelManuallySelected = true
+        }
+        fresh.loadState(legacy)
         assertEquals(RoutingMode.SPECIFIC, fresh.routingMode)
 
-        // An explicit mode is stored and wins over the migration heuristic.
+        // An explicit mode is stored and wins over the migration.
         fresh.routingMode = RoutingMode.EXTENDED_HYBRID
         assertEquals(RoutingMode.EXTENDED_HYBRID, fresh.routingMode)
         fresh.routingMode = RoutingMode.SMALL_HYBRID
@@ -352,7 +357,12 @@ class ModelRoutingTest {
     @Test
     fun aManualLegacyFourBUserIsNotMovedIntoAModeThatExcludesIt() {
         val service = TranslationSettingsService()
-        service.ollamaModel = "translategemma:4b"
+        service.loadState(
+            TranslationSettingsService.TranslationState().apply {
+                ollamaModel = "translategemma:4b"
+                ollamaModelManuallySelected = true
+            },
+        )
         assertEquals(RoutingMode.SPECIFIC, service.routingMode)
         // SPECIFIC's family set is the whole catalog, so a 4B selection is representable.
         assertTrue(RoutingMode.SPECIFIC.familyIds.isNotEmpty())

@@ -125,6 +125,37 @@ class TranslationSettingsServiceTest {
     }
 
     @Test
+    fun aFreshInstallDefaultsToSmallHybridRegardlessOfTheModel() {
+        val service = TranslationSettingsService()
+        service.ollamaModel = "translategemma:27b"
+
+        // The mode is a stored decision, not a function of the model field.
+        assertEquals(RoutingMode.SMALL_HYBRID, service.routingMode)
+    }
+
+    @Test
+    fun aLegacyManualModelIsMaterialisedAsSpecificOnce() {
+        val service = TranslationSettingsService()
+        val legacy = TranslationSettingsService.TranslationState().apply {
+            ollamaModel = "translategemma:27b"
+            ollamaModelManuallySelected = true
+        }
+
+        service.loadState(legacy)
+        assertEquals(
+            "a manual choice must keep its behaviour instead of silently becoming hybrid",
+            RoutingMode.SPECIFIC,
+            service.routingMode,
+        )
+        assertEquals(RoutingMode.SPECIFIC.name, legacy.routingModeName)
+
+        // And afterwards the stored mode is authoritative: setting a hybrid sticks.
+        service.routingMode = RoutingMode.SMALL_HYBRID
+        val reloaded = TranslationSettingsService().apply { loadState(legacy) }
+        assertEquals(RoutingMode.SMALL_HYBRID, reloaded.routingMode)
+    }
+
+    @Test
     fun migrationIsIdempotentAndALocalFileIsUntouched() {
         val service = TranslationSettingsService()
         val local = TranslationSettingsService.TranslationState().apply {

@@ -24,6 +24,9 @@ import de.aarondietz.localizepipe.translation.BatchState
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.model.*
+import de.aarondietz.localizepipe.onboarding.HardwareRequirements
+import de.aarondietz.localizepipe.onboarding.RunDecision
+import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
@@ -449,8 +452,9 @@ class LocalizePipeToolWindowController(
                 lastMessage = "Translating 0 / ${rowsToTranslate.size}",
             )
         }
-        // E-7/D10: an infeasible mode is refused up front, with the reason, rather than being
-        // silently downgraded to whatever happens to fit.
+        // D3 amended: requirements are advice. An installed-model gap blocks (a fact); a short
+        // requirement does NOT, because detection can be wrong and a wrong red mark must never
+        // stop the product. A failed attempt is explained afterwards instead.
         val mode = settings.routingMode
         installedModelsCache = null
         val installed = currentInstalledModels()
@@ -463,16 +467,35 @@ class LocalizePipeToolWindowController(
             totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
             selectedFamilyId = settings.selectedFamilyId(),
         )
-        if (!feasibility.feasible) {
-            LOG.warn("Translation blocked: mode ${mode.name} is infeasible (${feasibility.detail})")
-            mutateState {
-                copy(
-                    isBusy = false,
-                    activeOperation = UiOperation.IDLE,
-                    lastMessage = "${mode.label} cannot run here: ${feasibility.detail}",
-                )
+        val requirements = HardwareRequirements.forMode(mode, settings.selectedFamilyId())
+        val runDecision = RunGate.decide(
+            mode = mode,
+            requirements = requirements,
+            memoryAvailableGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble(),
+            diskAvailableGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble(),
+            missingModels = feasibility.missingFamilies,
+        )
+        val requirementNote = when (runDecision) {
+            is RunDecision.Block -> {
+                LOG.warn("Translation blocked: ${runDecision.message}")
+                mutateState {
+                    copy(
+                        isBusy = false,
+                        activeOperation = UiOperation.IDLE,
+                        lastMessage = runDecision.message,
+                    )
+                }
+                return
             }
-            return
+
+            // Attempting is the point: a spill-over success must never be turned into an error by
+            // a measurement. The note is used only if the attempt actually fails.
+            is RunDecision.Attempt -> {
+                LOG.info("Requirements not met for ${mode.name}, attempting anyway: ${runDecision.note}")
+                runDecision.note
+            }
+
+            RunDecision.Proceed -> null
         }
 
         LOG.info(
@@ -578,7 +601,14 @@ class LocalizePipeToolWindowController(
                             activeOperation = UiOperation.IDLE,
                             progressCurrent = 0,
                             progressTotal = 0,
-                            lastMessage = "Translation + write complete: $writtenCount written, $errors translation errors, $writeErrors write errors",
+                            // A failed attempt on a machine that does not meet the mode's
+                            // requirement explains itself here; a successful one says nothing
+                            // about requirements at all.
+                            lastMessage = if (errors > 0 && requirementNote != null) {
+                                "Translation failed — $requirementNote. Open Settings › LocalizePipe for a smaller mode."
+                            } else {
+                                "Translation + write complete: $writtenCount written, $errors translation errors, $writeErrors write errors"
+                            },
                         )
                     }
                     LOG.info(

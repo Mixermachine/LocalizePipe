@@ -3,6 +3,7 @@ package de.aarondietz.localizepipe.translation.service
 import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
+import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import kotlinx.serialization.json.int
@@ -18,6 +19,10 @@ class LocalAiTranslationServiceTest {
         // carrying the actionable text, and progress is still reported per row so the tool window
         // does not claim "0 written" with the reason hidden in row details.
         val settings = TranslationSettingsService()
+        // SPECIFIC is the mode that needs a configured model. A hybrid does not: it resolves one
+        // per language from the measured table, which is why "no model selected" no longer blocks
+        // a Small Hybrid install (E-1, gate review 7).
+        settings.routingMode = RoutingMode.SPECIFIC
         settings.setOllamaModelFromUi("")
         settings.state.ollamaModelManuallySelected = true
         settings.state.ollamaModel = ""
