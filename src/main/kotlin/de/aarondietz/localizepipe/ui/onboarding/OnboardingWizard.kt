@@ -78,7 +78,12 @@ internal class WizardSession(
 ) {
     var target: SetupTarget = SetupTarget.LOCAL
     var baseUrl: String = OnboardingProgressDefaults.BASE_URL
-    var mode: RoutingMode = RoutingMode.SMALL_HYBRID
+    /**
+     * Seeded from the stored mode: a resumed run (VERIFY / LANGUAGES / FILES) may never enter page 3,
+     * and would otherwise verify - and rebuild the Models page - against Small Hybrid on an Extended
+     * installation.
+     */
+    var mode: RoutingMode = settings.routingMode.takeIf { it.isHybrid } ?: RoutingMode.SMALL_HYBRID
     var verifyPassed: Boolean = false
     var sourceLocale: String = "en"
     val targets: MutableSet<String> = linkedSetOf()
@@ -113,6 +118,9 @@ internal interface WizardPage {
     fun commit() {}
 
     fun primaryLabel(): String = message("onboarding.next")
+
+    /** The sentence beside a disabled primary button, or null when the page is not blocking. */
+    fun blockReason(): String? = null
 
     fun dispose() {}
 }
@@ -239,12 +247,19 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 
     override fun onEnter() = probe()
 
-    /** The wizard re-evaluates the primary button after an asynchronous answer. */
+    /**
+     * The wizard re-evaluates the primary button after an asynchronous answer. Without this,
+     * "Check again" could turn the status green while Continue stayed disabled.
+     */
+    private var onGateChanged: () -> Unit = {}
+
     fun gateCallback(callback: () -> Unit) {
         onGateChanged = callback
     }
 
     override fun canLeave(): Boolean = versionOk
+
+    override fun blockReason(): String? = status.text
 
     override fun commit() {
         session.target = SetupTarget.LOCAL
@@ -282,11 +297,7 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
         }
     }
 
-    private var onGateChanged: () -> Unit = {}
 
-    fun onGateChanged(callback: () -> Unit) {
-        onGateChanged = callback
-    }
 }
 
 /**
@@ -300,6 +311,7 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
     private val smallChips = JLabel()
     private val extendedChips = JLabel()
     private val adviceBox = JLabel().apply { isVisible = false }
+    private val storedNote = JLabel().apply { isVisible = false; foreground = JBColor.GRAY }
 
     override fun title(): String = message("onboarding.mode.title")
 
@@ -325,6 +337,7 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
             add(paragraph(session.copy(Page.MODE, "intro")))
             add(options)
             add(adviceBox)
+            add(storedNote)
             leftAligned()
         }
     }
@@ -351,17 +364,20 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
         // A stored single-model choice is shown as a fact, not as a selectable option: the wizard
         // never writes SPECIFIC (Part 3 rule 14).
         val stored = session.settings.routingMode
-        if (!stored.isHybrid) {
-            adviceBox.text = message("onboarding.mode.singleStored")
-            adviceBox.isVisible = true
-        }
+        // Its OWN label: writing it into adviceBox was overwritten by renderAdvice one line later,
+        // so a single-model user saw "Small hybrid" selected with no explanation at all.
+        storedNote.isVisible = !stored.isHybrid
+        storedNote.text = if (stored.isHybrid) "" else message("onboarding.mode.singleStored")
         // An explicit choice wins: entering the page with Small preselected over a stored Extended
         // meant Continue silently downgraded it.
         session.mode = stored.takeIf { it.isHybrid } ?: session.mode
         select(session.mode)
     }
 
+    private var modeTouched = false
+
     private fun select(mode: RoutingMode) {
+        if (session.mode != mode) modeTouched = true
         session.mode = mode
         small.isSelected = mode == RoutingMode.SMALL_HYBRID
         extended.isSelected = mode == RoutingMode.EXTENDED_HYBRID
@@ -415,7 +431,10 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
     override fun commit() {
         // The mode the wizard proposes is recorded; the product's routing mode is written by the
         // settings page, never by a wizard run over a stored SPECIFIC (Part 3 rule 14).
-        if (session.settings.routingMode.isHybrid) {
+        // Only a choice the user actually made is written. Guarding on the STORED mode instead
+        // discarded an explicit Extended selection on a single-model install, and the wizard then
+        // recorded a mode the product never received.
+        if (modeTouched && session.mode.isHybrid) {
             session.settings.routingMode = session.mode
         }
     }
@@ -457,6 +476,9 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
     private val run = JButton(message("onboarding.verify.run"))
     private var passed = false
 
+    @Volatile
+    private var cancelled = false
+
     override fun title(): String = message("onboarding.verify.title")
 
     override fun component(): JComponent {
@@ -475,7 +497,14 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         if (!passed) runVerification()
     }
 
+    override fun dispose() {
+        // A silent daemon must not leave the dialog stuck on "Translating …" with no way out.
+        cancelled = true
+    }
+
     override fun canLeave(): Boolean = passed || session.settings.routingMode != RoutingMode.SPECIFIC
+
+    override fun blockReason(): String? = status.text
 
     override fun commit() {
         session.verifyPassed = passed
@@ -508,11 +537,15 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
     }
 
     private fun verify(): String {
-        val tags = session.probe.installedTags(session.baseUrl).orEmpty()
+        // null means "could not ask", which must not be reported as "nothing installed".
+        val tags = session.probe.installedTags(session.baseUrl)
+            ?: throw IllegalStateException("Nothing answers at ${session.baseUrl}. Is Ollama running?")
         val installed = InstalledModels.Known(tags)
+        // The SMALLEST installed family, because the page promises not to test the heavy models.
         val family = session.mode.familyIds
             .mapNotNull { ModelCatalogGenerated.family(it) }
-            .firstOrNull { installed.hasAnyOf(it) }
+            .filter { installed.hasAnyOf(it) }
+            .minByOrNull { it.storageGb }
             ?: throw IllegalStateException("No model of ${session.mode.label} is installed yet.")
         val tag = installed.tagFor(family)
 
@@ -522,6 +555,13 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         val tempSettings = TranslationSettingsService().apply {
             ollamaBaseUrl = session.baseUrl
             routingMode = session.mode
+            // A user who raised the timeout for a 27B must not be told the pipeline is broken by a
+            // 45 s default.
+            timeoutSecondsConfig = session.settings.requestTimeoutSeconds()
+            retryCountConfig = session.settings.retryCount()
+            temperatureConfig = session.settings.temperature()
+            removeAddedTrailingPeriodConfig = session.settings.removeAddedTrailingPeriod()
+            setAllowBelowBarTranslationsFromUi(session.settings.allowBelowBarTranslations())
             if (session.mode == RoutingMode.SPECIFIC) {
                 setOllamaModelFromUi(tag)
             } else {
@@ -532,14 +572,16 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
             tempSettings,
             installedModelsProvider = { installed },
         ) { session.sourceLocale }
+        // The first chosen target, never the source itself: verifying en→en would prove nothing.
+        val verifyTarget = session.targets.firstOrNull { it != session.sourceLocale } ?: "de"
         val row = de.aarondietz.localizepipe.model.StringEntryRow(
             id = "__verify__",
             key = "__verify__",
             baseText = "Settings",
             localizedText = null,
             proposedText = null,
-            localeTag = "de",
-            localeQualifierRaw = "de",
+            localeTag = verifyTarget,
+            localeQualifierRaw = verifyTarget,
             localeFilePath = null,
             resourceRootPath = "",
             moduleName = null,
@@ -549,7 +591,7 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         val result = service.translateRows(
             rows = listOf(row),
             onProgress = { _, _, _ -> },
-            shouldCancel = { false },
+            shouldCancel = { cancelled },
         ).first()
         val text = result.proposedText?.trim().orEmpty()
         if (result.status == de.aarondietz.localizepipe.model.RowStatus.ERROR || text.isBlank()) {
@@ -583,13 +625,23 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
     override fun title(): String = message("onboarding.languages.title")
 
     override fun component(): JComponent {
+        // A resumed run must show what the project already has: the previous version showed "en"
+        // and no ticks, and Continue then wrote that over a project whose source is something else.
+        session.sourceLocale = session.scanSettings.sourceLocaleTag.ifBlank { session.sourceLocale }
         source.text = session.sourceLocale
+        if (session.targets.isEmpty()) session.targets.addAll(existingTargets())
         chosen.addAll(session.targets)
         targetsPanel.layout = BoxLayout(targetsPanel, BoxLayout.Y_AXIS)
         targetsPanel.isOpaque = false
         refill()
-        // Filtering must not lose a choice that is currently hidden.
-        search.addCaretListener { refill() }
+        // Filtering must not lose a choice that is currently hidden. A CaretListener fires on every
+        // caret MOVE and rebuilt all 231 checkboxes per arrow key; this debounces actual typing.
+        val filterDebounce = javax.swing.Timer(150) { refill() }.apply { isRepeats = false }
+        search.document.addDocumentListener(object : javax.swing.event.DocumentListener {
+            override fun insertUpdate(e: javax.swing.event.DocumentEvent?) = filterDebounce.restart()
+            override fun removeUpdate(e: javax.swing.event.DocumentEvent?) = filterDebounce.restart()
+            override fun changedUpdate(e: javax.swing.event.DocumentEvent?) = filterDebounce.restart()
+        })
 
         // No nested scroll pane: the wizard body is already scrolled, and a nested viewport
         // rendered its content OUTSIDE itself in the gallery. The search box is what makes 231 rows
@@ -663,8 +715,10 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
      * default, so writing `LanguageSettings()` produced `"languages": {}` and lost the whole page.
      */
     private fun writeTargets(): Unit = blockOnWrite {
-        if (session.targets.isEmpty()) return@blockOnWrite
-        val rootPath = projectResourceRoot() ?: return@blockOnWrite
+        val rootPath = projectResourceRoot()
+        if (rootPath == null) {
+            throw IllegalStateException("No resource folder was found in this project; languages were not saved.")
+        }
         val path = LocalizePipeSettingsStore.settingsFilePath(rootPath)
         val file = File(path)
         val existingText = if (file.exists()) file.readText() else ""
@@ -680,34 +734,71 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
             parsed
         }
         val merged = LinkedHashMap(existing.languages)
+        // Removing a tick removes the target: an add-only merge made the page unable to ever drop a
+        // language, while still looking like it had.
+        merged.keys.retainAll { tag ->
+            tag in session.targets || merged.getValue(tag).instructions != null || merged.getValue(tag).disabled
+        }
         for (tag in session.targets) {
             merged[tag] = merged[tag] ?: LanguageSettings(translationLocaleTag = tag)
         }
         val target = File(path)
         target.parentFile?.mkdirs()
-        // Write-then-rename: a crash mid-write must not leave invalid JSON in the project.
+        // Files.move, not File.renameTo: the latter cannot replace an existing file on Windows, so
+        // every update silently fell back to a truncate-then-write.
         val temp = File(path + ".tmp")
         temp.writeText(LocalizePipeSettingsStore.serialize(LocalizePipeSettings(languages = merged)))
-        if (!temp.renameTo(target)) {
-            target.writeText(temp.readText())
-            temp.delete()
+        runCatching {
+            java.nio.file.Files.move(
+                temp.toPath(),
+                target.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+                java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+            )
+        }.onFailure {
+            java.nio.file.Files.move(temp.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         }
         VirtualFileManager.getInstance().syncRefresh()
     }
 
+    private fun existingTargets(): Set<String> {
+        val rootPath = projectResourceRoot() ?: return emptySet()
+        val file = File(LocalizePipeSettingsStore.settingsFilePath(rootPath))
+        if (!file.exists()) return emptySet()
+        return runCatching { LocalizePipeSettingsStore.parse(file.readText()).languages.keys }.getOrDefault(emptySet())
+    }
+
     /** Off the EDT: this runs inside a dialog button handler, and it touches the file system. */
     private fun blockOnWrite(action: () -> Unit) {
+        val report: (Throwable) -> Unit = { failure ->
+            ApplicationManager.getApplication().invokeLater {
+                Messages.showErrorDialog(
+                    session.project,
+                    failure.message ?: failure.javaClass.simpleName,
+                    "LocalizePipe: languages not saved",
+                )
+            }
+        }
         if (SwingUtilities.isEventDispatchThread()) {
-            ApplicationManager.getApplication().executeOnPooledThread { runCatching(action) }
+            ApplicationManager.getApplication().executeOnPooledThread { runCatching(action).onFailure(report) }
         } else {
-            runCatching(action)
+            runCatching(action).onFailure(report)
         }
     }
 
+    /**
+     * The folder the scanner would use. No fallback to the project root: `settingsFilePath()` takes
+     * the parent of whatever it is given, so a fallback wrote `localizepipe-settings.json` NEXT TO the
+     * repository - the exact opposite of what the Files page promises.
+     */
     private fun projectResourceRoot(): String? = session.project.basePath?.let { base ->
-        val candidates = listOf("$base/src/main/res", "$base/app/src/main/res", "$base/composeApp/src/commonMain/composeResources")
-        candidates.firstOrNull { File(it).isDirectory }
-    } ?: session.project.basePath
+        listOf(
+            "$base/src/main/res",
+            "$base/app/src/main/res",
+            "$base/composeApp/src/commonMain/composeResources",
+            "$base/src/commonMain/composeResources",
+        ).firstOrNull { File(it).isDirectory }
+    }
 }
 
 internal class FilesPage(private val session: WizardSession) : WizardPage {
@@ -825,7 +916,7 @@ internal class OnboardingWizard(
         }
         // Wire the asynchronous gate: without this, "Check again" could turn the status green while
         // Continue stayed disabled until the page was re-entered.
-        (pages[1] as? TargetPage)?.gateCallback { updateGate() }
+        pages.filterIsInstance<TargetPage>().firstOrNull()?.gateCallback { updateGate() }
         showPage(index)
         return body
     }
@@ -854,7 +945,8 @@ internal class OnboardingWizard(
     private fun updateGate() {
         val canLeave = pages[index].canLeave()
         next.isEnabled = canLeave
-        gateHint.text = if (canLeave) "" else message("onboarding.target.checking").let { "" }
+        // A disabled Continue with no sentence is exactly what the page contract forbids.
+        gateHint.text = if (canLeave) "" else pages[index].blockReason().orEmpty()
     }
 
     private fun goBack() {
