@@ -36,6 +36,9 @@ class OllamaVersionRequirementTest {
         assertTrue(OllamaVersionRequirement.isSupported("v0.40.7"))
         assertTrue(OllamaVersionRequirement.isSupported("0.40.7-rc1"))
         assertTrue(OllamaVersionRequirement.isSupported("0.35.0+build.7"))
+        // A release candidate of the floor is not the floor: the fix ships in the release.
+        assertFalse(OllamaVersionRequirement.isSupported("0.35.0-rc1"))
+        assertTrue("a suffix above the floor is irrelevant", OllamaVersionRequirement.isSupported("0.40.7-rc1"))
     }
 
     @Test

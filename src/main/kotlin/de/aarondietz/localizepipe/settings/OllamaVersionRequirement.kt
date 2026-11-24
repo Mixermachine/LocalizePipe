@@ -14,8 +14,19 @@ object OllamaVersionRequirement {
 
     /** Segment-wise numeric compare, so 0.4.10 is OLDER than 0.35.0 (a string compare says the reverse). */
     fun isSupported(version: String?): Boolean {
-        val parsed = parse(version) ?: return false
-        return compare(parsed, parse(MINIMUM) ?: return false) >= 0
+        val raw = version ?: return false
+        val parsed = parse(raw) ?: return false
+        val minimum = parse(MINIMUM) ?: return false
+        val comparison = compare(parsed, minimum)
+        // A pre-release of the floor is NOT the floor: the fix and the CVE patch exist in the
+        // release, not in its candidate. Above the floor, a suffix is irrelevant.
+        if (comparison == 0 && isPreRelease(raw)) return false
+        return comparison >= 0
+    }
+
+    private fun isPreRelease(version: String): Boolean {
+        val suffix = version.trim().substringAfter('-', "")
+        return suffix.isNotBlank()
     }
 
     /** The version without a leading `v` or a `-rc1` suffix, as displayed. */

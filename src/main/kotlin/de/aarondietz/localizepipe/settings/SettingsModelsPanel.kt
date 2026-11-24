@@ -83,6 +83,12 @@ internal class SettingsModelsPanel(
     @Volatile
     private var isOperationRunning = false
 
+    /** Last outcome per family, painted instead of "not installed" until the next attempt. */
+    private val failures = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    @Volatile
+    private var disposed = false
+
     private var generation = 0
 
     private data class Row(
@@ -188,6 +194,7 @@ internal class SettingsModelsPanel(
     }
 
     fun dispose() {
+        disposed = true
         generation++
     }
 
@@ -200,6 +207,13 @@ internal class SettingsModelsPanel(
     // ---------------------------------------------------------------- rows
 
     private fun familiesFor(mode: RoutingMode): Pair<List<GeneratedModelFamily>, List<GeneratedModelFamily>> {
+        if (modeOverride == null && !mode.isHybrid) {
+            // A stored single-model choice needs ONE family, and that family need not be one of the
+            // hybrids' - drawing Small's pair here said "Required by Small hybrid" about the wrong
+            // models.
+            val chosen = settings.selectedFamilyId()?.let { ModelCatalogGenerated.family(it) }
+            return listOfNotNull(chosen) to emptyList()
+        }
         val requiredIds = mode.familyIds
         val required = requiredIds.mapNotNull { ModelCatalogGenerated.family(it) }
         val optional = if (mode == RoutingMode.SMALL_HYBRID) {
@@ -219,7 +233,11 @@ internal class SettingsModelsPanel(
         requiredRows.removeAll()
         optionalRows.removeAll()
 
-        requiredHeader.text = "Required by ${mode.label.replace(" (recommended)", "")}"
+        requiredHeader.text = if (modeOverride == null && !mode.isHybrid) {
+            "Required by Single model"
+        } else {
+            "Required by ${mode.label.replace(" (recommended)", "")}"
+        }
         requiredHeader.font = requiredHeader.font.deriveFont(Font.BOLD)
         optionalHeader.font = optionalHeader.font.deriveFont(Font.BOLD)
         for (family in required) requiredRows.add(buildRow(family))
@@ -292,7 +310,9 @@ internal class SettingsModelsPanel(
             val hfSpelling = tags.firstOrNull {
                 it.startsWith("hf.co/") && ModelRouting.familyForTag(it)?.familyId == row.family.familyId
             }
+            val failure = failures[row.family.familyId]
             row.state.text = when {
+                failure != null -> failure
                 !present -> "not installed"
                 hfSpelling != null -> "installed · from Hugging Face"
                 else -> "installed"
@@ -336,6 +356,12 @@ internal class SettingsModelsPanel(
     private fun refreshMachineLine() {
         val memory = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble()
         val disk = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble()
+        machineSummary.toolTipText = TranslateGemmaSizingGuide.guidanceHtml(
+            totalSystemRamGb = memory?.toLong(),
+            recommendedSize = TranslateGemmaSizingGuide.recommendedSize(memory?.toLong()),
+            availableStorageGb = disk?.toLong(),
+            selectedModelId = null,
+        )
         machineSummary.text = buildString {
             append(memory?.let { "${trimGb(it)} GB memory" } ?: "memory unknown")
             append(" · ")
@@ -358,6 +384,7 @@ internal class SettingsModelsPanel(
     // ---------------------------------------------------------------- installed state
 
     private fun refreshInstalledModels() {
+        if (disposed) return
         installedTagsOverride?.let { preview ->
             installedTags = preview
             refreshRowStates()
@@ -378,6 +405,18 @@ internal class SettingsModelsPanel(
 
     private fun downloadFamily(family: GeneratedModelFamily) {
         if (isOperationRunning) return
+        failures.remove(family.familyId)
+        // G3: a pull from Hugging Face is broken before the floor, and the daemon carries a critical
+        // download vulnerability. The wizard enforces it; a download started here must too.
+        val version = runCatching {
+            OllamaModelAvailabilityChecker.daemonVersion(settings.ollamaBaseUrl(), settings.requestTimeoutSeconds())
+        }.getOrNull()
+        if (!OllamaVersionRequirement.isSupported(version)) {
+            failures[family.familyId] = "failed — Ollama ${version ?: "is not answering"}; " +
+                "${OllamaVersionRequirement.MINIMUM} or newer is needed"
+            refreshRowStates()
+            return
+        }
         setRunning(true)
         val downloader = OllamaModelDownloader(
             baseUrl = { settings.ollamaBaseUrl() },
@@ -389,6 +428,7 @@ internal class SettingsModelsPanel(
             true,
         ) {
             private var lastLabel = "starting…"
+            private var lastFailure: String? = null
 
             override fun run(indicator: ProgressIndicator) {
                 indicator.isIndeterminate = true
@@ -409,16 +449,17 @@ internal class SettingsModelsPanel(
                     SwingUtilities.invokeLater { setRowState(family, lastLabel) }
                     true
                 }
-                SwingUtilities.invokeLater {
-                    indicator.text2 = when (result) {
-                        DownloadResult.Downloaded -> "installed"
-                        is DownloadResult.Failed -> "failed — ${result.message}"
-                        DownloadResult.Cancelled -> "cancelled"
-                    }
+                // Recorded, not written to the indicator: the indicator is gone by the time the
+                // row is read, and refreshInstalledModels would overwrite the row from /api/tags.
+                lastFailure = when (result) {
+                    DownloadResult.Downloaded -> null
+                    is DownloadResult.Failed -> "failed — ${result.message}"
+                    DownloadResult.Cancelled -> "cancelled"
                 }
             }
 
             override fun onFinished() {
+                lastFailure?.let { failures[family.familyId] = it }
                 setRunning(false)
                 refreshInstalledModels()
             }
@@ -437,18 +478,22 @@ internal class SettingsModelsPanel(
             "LocalizePipe: Remove ${family.displayName}",
             true,
         ) {
+            private var failed: String? = null
+
             override fun run(indicator: ProgressIndicator) {
                 for (spelling in spellings) {
                     indicator.text2 = "Removing $spelling"
-                    OllamaModelAvailabilityChecker.deleteModel(
+                    val ok = OllamaModelAvailabilityChecker.deleteModel(
                         baseUrl = settings.ollamaBaseUrl(),
                         requestedModel = spelling,
                         timeoutSeconds = settings.requestTimeoutSeconds(),
                     )
+                    if (!ok) failed = "could not be removed — $spelling"
                 }
             }
 
             override fun onFinished() {
+                failed?.let { failures[family.familyId] = it }
                 setRunning(false)
                 refreshInstalledModels()
             }

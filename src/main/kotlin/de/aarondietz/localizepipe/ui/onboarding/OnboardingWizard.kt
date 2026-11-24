@@ -36,6 +36,7 @@ import de.aarondietz.localizepipe.settings.SettingsModelsPanel
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
+import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import de.aarondietz.localizepipe.settings.OllamaVersionRequirement
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import com.intellij.openapi.vfs.VfsUtil
@@ -236,6 +237,11 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 
     override fun onEnter() = probe()
 
+    /** The wizard re-evaluates the primary button after an asynchronous answer. */
+    fun gateCallback(callback: () -> Unit) {
+        onGateChanged = callback
+    }
+
     override fun canLeave(): Boolean = versionOk
 
     override fun commit() {
@@ -347,6 +353,9 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
             adviceBox.text = message("onboarding.mode.singleStored")
             adviceBox.isVisible = true
         }
+        // An explicit choice wins: entering the page with Small preselected over a stored Extended
+        // meant Continue silently downgraded it.
+        session.mode = stored.takeIf { it.isHybrid } ?: session.mode
         select(session.mode)
     }
 
@@ -504,25 +513,51 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
             .firstOrNull { installed.hasAnyOf(it) }
             ?: throw IllegalStateException("No model of ${session.mode.label} is installed yet.")
         val tag = installed.tagFor(family)
-        val baseUrl = session.baseUrl
-        val body = """{"model":"$tag","prompt":"Translate 'Settings' into German. Answer with the translation only.","stream":false,"think":false,"options":{"temperature":0.1}}"""
-        val response = java.net.http.HttpClient.newHttpClient().send(
-            java.net.http.HttpRequest.newBuilder()
-                .uri(java.net.URI.create("$baseUrl/api/generate"))
-                .header("Content-Type", "application/json")
-                .timeout(java.time.Duration.ofSeconds(120))
-                .POST(java.net.http.HttpRequest.BodyPublishers.ofString(body))
-                .build(),
-            java.net.http.HttpResponse.BodyHandlers.ofString(),
-        )
-        if (response.statusCode() !in 200..299) {
-            throw IllegalStateException("Ollama answered ${response.statusCode()}")
+
+        // D1: a bare /api/generate call proved only that Ollama answers, not that LocalizePipe
+        // works. The settings Test panel already runs translateRows; verification does the same, so
+        // a broken template, steering string or routing decision fails here instead of in a batch.
+        val tempSettings = TranslationSettingsService().apply {
+            ollamaBaseUrl = session.baseUrl
+            routingMode = session.mode
+            if (session.mode == RoutingMode.SPECIFIC) {
+                setOllamaModelFromUi(tag)
+            } else {
+                ollamaModel = tag
+            }
         }
-        val text = Regex("\"response\"\\s*:\\s*\"(.*?)\"", RegexOption.DOT_MATCHES_ALL)
-            .find(response.body())?.groupValues?.get(1)?.trim().orEmpty()
-        if (text.isBlank()) throw IllegalStateException("Ollama returned no text")
-        session.settings.ollamaModel ?: run { /* verification does not pin a model */ }
-        return text.take(60)
+        val service = LocalAiTranslationService(
+            tempSettings,
+            installedModelsProvider = { installed },
+        ) { session.sourceLocale }
+        val row = de.aarondietz.localizepipe.model.StringEntryRow(
+            id = "__verify__",
+            key = "__verify__",
+            baseText = "Settings",
+            localizedText = null,
+            proposedText = null,
+            localeTag = "de",
+            localeQualifierRaw = "de",
+            localeFilePath = null,
+            resourceRootPath = "",
+            moduleName = null,
+            originKind = de.aarondietz.localizepipe.model.ResourceKind.ANDROID_RES,
+            status = de.aarondietz.localizepipe.model.RowStatus.MISSING,
+        )
+        val result = service.translateRows(
+            rows = listOf(row),
+            onProgress = { _, _, _ -> },
+            shouldCancel = { false },
+        ).first()
+        val text = result.proposedText?.trim().orEmpty()
+        if (result.status == de.aarondietz.localizepipe.model.RowStatus.ERROR || text.isBlank()) {
+            throw IllegalStateException(result.message ?: "the pipeline returned no text")
+        }
+        // A model that answers with its own reasoning is exactly the failure this exists to catch.
+        if (text.length > 60 || text.contains("```")) {
+            throw IllegalStateException("the model answered with more than a translation")
+        }
+        return text
     }
 }
 
@@ -594,20 +629,50 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
      * directives arrive from the dataset on the first translation, and inventing one here would
      * store a CUSTOM provenance the user never chose.
      */
-    private fun writeTargets() {
-        if (session.targets.isEmpty()) return
-        val rootPath = projectResourceRoot() ?: return
+    /**
+     * Persists the chosen targets as identity mappings. `translationLocaleTag = tag` is what makes
+     * the entry survive serialisation at all: the store drops languages whose every field is the
+     * default, so writing `LanguageSettings()` produced `"languages": {}` and lost the whole page.
+     */
+    private fun writeTargets(): Unit = blockOnWrite {
+        if (session.targets.isEmpty()) return@blockOnWrite
+        val rootPath = projectResourceRoot() ?: return@blockOnWrite
         val path = LocalizePipeSettingsStore.settingsFilePath(rootPath)
         val file = File(path)
-        val existing = runCatching {
-            if (file.exists()) LocalizePipeSettingsStore.parse(file.readText()) else LocalizePipeSettings()
-        }.getOrElse { LocalizePipeSettings() }
+        val existingText = if (file.exists()) file.readText() else ""
+        val existing = if (existingText.isBlank()) {
+            LocalizePipeSettings()
+        } else {
+            // An unreadable file is NOT treated as empty: overwriting it would delete the user's
+            // steering strings because of a BOM or a hand-edited comma.
+            val parsed = LocalizePipeSettingsStore.parse(existingText)
+            if (parsed.languages.isEmpty() && existingText.contains("languages")) {
+                throw IllegalStateException("$path could not be read; nothing was written")
+            }
+            parsed
+        }
         val merged = LinkedHashMap(existing.languages)
-        for (tag in session.targets) merged.putIfAbsent(tag, LanguageSettings())
-        runCatching {
-            file.parentFile?.mkdirs()
-            file.writeText(LocalizePipeSettingsStore.serialize(LocalizePipeSettings(languages = merged)))
-            VirtualFileManager.getInstance().syncRefresh()
+        for (tag in session.targets) {
+            merged[tag] = merged[tag] ?: LanguageSettings(translationLocaleTag = tag)
+        }
+        val target = File(path)
+        target.parentFile?.mkdirs()
+        // Write-then-rename: a crash mid-write must not leave invalid JSON in the project.
+        val temp = File(path + ".tmp")
+        temp.writeText(LocalizePipeSettingsStore.serialize(LocalizePipeSettings(languages = merged)))
+        if (!temp.renameTo(target)) {
+            target.writeText(temp.readText())
+            temp.delete()
+        }
+        VirtualFileManager.getInstance().syncRefresh()
+    }
+
+    /** Off the EDT: this runs inside a dialog button handler, and it touches the file system. */
+    private fun blockOnWrite(action: () -> Unit) {
+        if (SwingUtilities.isEventDispatchThread()) {
+            ApplicationManager.getApplication().executeOnPooledThread { runCatching(action) }
+        } else {
+            runCatching(action)
         }
     }
 
@@ -734,6 +799,9 @@ internal class OnboardingWizard(
                 add(buttons, BorderLayout.EAST)
             }, BorderLayout.SOUTH)
         }
+        // Wire the asynchronous gate: without this, "Check again" could turn the status green while
+        // Continue stayed disabled until the page was re-entered.
+        (pages[1] as? TargetPage)?.gateCallback { updateGate() }
         showPage(index)
         return body
     }
@@ -786,9 +854,9 @@ internal class OnboardingWizard(
         }
         // Info pages are skipped once the explanation has been read.
         var nextIndex = index + 1
-        while (nextIndex < pages.lastIndex - 1 && !store.progress().shouldShow(pages[nextIndex].page) &&
-            store.progress().explainedAt != null
-        ) {
+        // `pages.lastIndex` is DONE, which is never skipped: stopping at lastIndex - 1 made the loop
+        // skip FILES but then re-show CONTEXT, which had already been read.
+        while (nextIndex < pages.lastIndex && !store.progress().shouldShow(pages[nextIndex].page)) {
             nextIndex++
         }
         showPage(nextIndex)
@@ -833,6 +901,8 @@ internal fun openOnboardingWizard(
 internal fun maybeAutoOpenOnboarding(project: Project) {
     val store = OnboardingStore.instance()
     if (!store.progress().shouldAutoOpen) return
-    store.markAutoOpened(System.currentTimeMillis())
-    openOnboardingWizard(project)
+    // Marked only after the wizard actually opened: an exception while building it would otherwise
+    // consume the one automatic offer for this installation.
+    runCatching { openOnboardingWizard(project) }
+        .onSuccess { store.markAutoOpened(System.currentTimeMillis()) }
 }

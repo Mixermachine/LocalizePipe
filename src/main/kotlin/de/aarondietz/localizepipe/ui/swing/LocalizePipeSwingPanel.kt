@@ -63,6 +63,7 @@ class LocalizePipeSwingPanel(
     private val progressBar = JProgressBar()
     private val emptyStatePanel = JPanel()
     private lateinit var tableHost: JPanel
+    private lateinit var tableScroll: JBScrollPane
 
     // Details card components
     private val detailsCardPanel = JBPanel<JBPanel<*>>(GridBagLayout())
@@ -213,12 +214,16 @@ class LocalizePipeSwingPanel(
         emptyStatePanel.add(JButton("Finish setup").apply {
             alignmentX = Component.LEFT_ALIGNMENT
             addActionListener {
-                de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(project)
+                de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
+                    project,
+                    startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
+                )
             }
         })
         emptyStatePanel.isVisible = false
         components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
 
+        tableScroll = scrollPane
         tableHost = JPanel(BorderLayout())
         tableHost.add(scrollPane, BorderLayout.CENTER)
         tableHost.add(emptyStatePanel, BorderLayout.NORTH)
@@ -297,10 +302,22 @@ class LocalizePipeSwingPanel(
         detailsCardPanel.isVisible = false
     }
 
-    /** Toolbar entry to the wizard: the affordance D4 leaves for a dismissed setup. */
-    private inner class FinishSetupAction : AnAction("Finish setup") {
+    /**
+     * Toolbar entry to the wizard: the affordance D4 leaves for a dismissed setup. It starts where
+     * the registered action starts, which is `finishSetupPage()` - a completed run starts again
+     * instead of reopening the Done page.
+     */
+    private inner class FinishSetupAction : AnAction("Finish setup", "Open the LocalizePipe setup pages", null), CustomComponentAction {
+        override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
+
+        override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent =
+            ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+
         override fun actionPerformed(e: AnActionEvent) {
-            de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(project)
+            de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
+                project,
+                startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
+            )
         }
     }
 
@@ -319,10 +336,15 @@ class LocalizePipeSwingPanel(
             }
         }
 
-        val showEmptyState = newState.rows.isEmpty() && !newState.isBusy && newState.lastMessage.isNullOrBlank()
+        // F1: the empty panel is a CHILD of tableHost, so hiding the host hid the message too.
+        // F2: after a completed scan the controller always sets lastMessage, so the old condition
+        // could only fire before the first scan. "Nothing to show" is what matters here.
+        val showEmptyState = newState.rows.isEmpty() && !newState.isBusy &&
+            newState.detectedLocales.isEmpty()
         emptyStatePanel.isVisible = showEmptyState
-        tableHost.isVisible = !showEmptyState
+        tableScroll.isVisible = !showEmptyState
         tableHost.revalidate()
+        tableHost.repaint()
 
         // Update Locales Summary
         localesLabel.text = if (newState.detectedLocales.isEmpty()) {

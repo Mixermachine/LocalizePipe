@@ -82,6 +82,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private val sourceLocaleOptionByTag = linkedMapOf<String, String>()
     private val testTargetLocaleOptionByTag = linkedMapOf<String, String>()
     private var isTestTranslationRunning: Boolean = false
+    private val disposables = mutableListOf<javax.swing.Timer>()
     private var modelsPanel: SettingsModelsPanel? = null
 
     override fun getDisplayName(): String = "LocalizePipe"
@@ -267,7 +268,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         populateSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = true) }
         removeSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = false) }
         testTranslateButton.addActionListener { runTestTranslation() }
-        addTextChangeListener(ollamaBaseUrlField) { modelsPanel?.reload() }
+        // Debounced: reload() probes /api/tags, and reloading per keystroke parked one pool thread
+        // per character for up to the request timeout.
+        val baseUrlDebounce = javax.swing.Timer(600) { modelsPanel?.reload() }.apply { isRepeats = false }
+        addTextChangeListener(ollamaBaseUrlField) { baseUrlDebounce.restart() }
+        disposables += baseUrlDebounce
         sourceLocaleCombo.addActionListener { updateTestSourceLabel() }
         hybridRoutingRadio.addActionListener { updateSpecificModelVisibility() }
         specificRoutingRadio.addActionListener { updateSpecificModelVisibility() }
@@ -372,6 +377,10 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     }
 
     override fun disposeUIResources() {
+        disposables.forEach { it.stop() }
+        disposables.clear()
+        modelsPanel?.dispose()
+        modelsPanel = null
         panel = null
         rootComponent = null
     }
