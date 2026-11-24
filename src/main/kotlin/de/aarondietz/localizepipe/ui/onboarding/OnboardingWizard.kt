@@ -10,6 +10,7 @@ import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.UIUtil
 import de.aarondietz.localizepipe.LocalizePipeBundle.message
 import de.aarondietz.localizepipe.generated.GeneratedModelFamily
+import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.model.LanguageTagResolver
 import de.aarondietz.localizepipe.model.localeDisplayLabel
@@ -561,35 +562,37 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
     }
 }
 
-/** Page 6: the project's languages. Source first, then targets. */
+/**
+ * Page 6: the project's languages. Source first, then a searchable target list over the whole
+ * catalogue — the page must not offer a curated subset of the languages the plugin can translate.
+ */
 internal class LanguagesPage(private val session: WizardSession) : WizardPage {
     override val page = Page.LANGUAGES
     private val source = JTextField()
-    private val targetChecks = linkedMapOf<String, JCheckBox>()
+    private val search = JTextField()
     private val targetsPanel = JPanel()
+    private val chosen = linkedSetOf<String>()
+    private val allTags: List<String> = LanguageRoutingGenerated.all
+        .filter { it.aliasOf == null }
+        .map { it.tag }
+        .distinct()
+        .sorted()
 
     override fun title(): String = message("onboarding.languages.title")
 
     override fun component(): JComponent {
         source.text = session.sourceLocale
+        chosen.addAll(session.targets)
         targetsPanel.layout = BoxLayout(targetsPanel, BoxLayout.Y_AXIS)
         targetsPanel.isOpaque = false
-        for (tag in COMMON_TARGETS) {
-            // localeDisplayLabel already ends with the tag; appending it again read "German (de) (de)".
-            val check = JCheckBox(localeDisplayLabel(tag)).apply { isOpaque = false }
-            check.isSelected = session.targets.contains(tag)
-            targetChecks[tag] = check
-            targetsPanel.add(check)
-        }
-        val scroller = JBScrollPane(targetsPanel).apply {
-            preferredSize = Dimension(540, 200)
-            border = JBUI.Borders.empty()
-            // The viewport painted the default white in the render, which is unreadable on the
-            // dialog's dark background.
-            viewport.isOpaque = false
-            isOpaque = false
-            targetsPanel.isOpaque = false
-        }
+        refill()
+        // Filtering must not lose a choice that is currently hidden.
+        search.addCaretListener { refill() }
+
+        // No nested scroll pane: the wizard body is already scrolled, and a nested viewport
+        // rendered its content OUTSIDE itself in the gallery. The search box is what makes 231 rows
+        // navigable.
+
         return JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
@@ -611,24 +614,47 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 font = font.deriveFont(Font.BOLD)
                 border = JBUI.Borders.emptyTop(8)
             })
-            add(scroller)
+            add(search.apply {
+                toolTipText = "Search ${allTags.size} languages"
+                preferredSize = Dimension(240, preferredSize.height)
+                alignmentX = Component.LEFT_ALIGNMENT
+            })
+            add(targetsPanel)
             leftAligned()
         }
+    }
+
+    /** Rebuilds the visible checkboxes for the current filter, keeping hidden choices in [chosen]. */
+    private fun refill() {
+        val query = search.text.trim().lowercase()
+        targetsPanel.removeAll()
+        for (tag in allTags) {
+            val label = localeDisplayLabel(tag)
+            if (query.isNotEmpty() && !label.lowercase().contains(query) && !tag.lowercase().contains(query)) {
+                continue
+            }
+            val check = JCheckBox(label).apply {
+                isOpaque = false
+                isSelected = chosen.contains(tag)
+                alignmentX = Component.LEFT_ALIGNMENT
+                addActionListener {
+                    if (isSelected) chosen.add(tag) else chosen.remove(tag)
+                }
+            }
+            targetsPanel.add(check)
+        }
+        targetsPanel.revalidate()
+        targetsPanel.repaint()
     }
 
     override fun commit() {
         session.sourceLocale = source.text.trim().ifBlank { "en" }
         session.targets.clear()
-        targetChecks.filterValues { it.isSelected }.keys.forEach { session.targets.add(it) }
+        session.targets.addAll(chosen)
         session.scanSettings.sourceLocaleTag = session.sourceLocale
         writeTargets()
     }
 
-    /**
-     * Targets are written into the project's settings file, with no steering text: the measured
-     * directives arrive from the dataset on the first translation, and inventing one here would
-     * store a CUSTOM provenance the user never chose.
-     */
     /**
      * Persists the chosen targets as identity mappings. `translationLocaleTag = tag` is what makes
      * the entry survive serialisation at all: the store drops languages whose every field is the
@@ -680,10 +706,6 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
         val candidates = listOf("$base/src/main/res", "$base/app/src/main/res", "$base/composeApp/src/commonMain/composeResources")
         candidates.firstOrNull { File(it).isDirectory }
     } ?: session.project.basePath
-
-    private companion object {
-        val COMMON_TARGETS = listOf("de", "fr", "es", "it", "pt", "nl", "pl", "sv", "da", "fi", "cs", "sk", "hu", "ro", "tr", "ru", "uk", "ar", "hi", "ja", "ko", "zh-CN", "zh-TW")
-    }
 }
 
 internal class FilesPage(private val session: WizardSession) : WizardPage {
