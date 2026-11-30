@@ -962,7 +962,7 @@ internal class OnboardingWizard(
 
     private fun wrap(page: WizardPage): JComponent = JPanel(BorderLayout(0, 8)).apply {
         isOpaque = false
-        add(JLabel(page.title()).apply { font = font.deriveFont(Font.BOLD, font.size2D.toFloat() + 3f) }, BorderLayout.NORTH)
+        add(JLabel(page.title()).apply { font = font.deriveFont(Font.BOLD, font.size2D + 3f) }, BorderLayout.NORTH)
         add(JBScrollPane(page.component()).apply {
             border = JBUI.Borders.empty()
             preferredSize = Dimension(560, 360)

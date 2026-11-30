@@ -112,7 +112,7 @@ class LocalizePipeSwingPanel(
         }
         toolbar.targetComponent = this
         // Without this the toolbar measures as an empty strip on first layout.
-        toolbar.updateActionsImmediately()
+        toolbar.updateActionsAsync()
 
         val topPanel = JPanel()
         topPanel.layout = BoxLayout(topPanel, BoxLayout.Y_AXIS)
@@ -227,7 +227,7 @@ class LocalizePipeSwingPanel(
         emptyStatePanel.layout = BoxLayout(emptyStatePanel, BoxLayout.Y_AXIS)
         emptyStatePanel.border = BorderFactory.createEmptyBorder(24, 16, 24, 16)
         emptyStatePanel.add(JBLabel("Nothing scanned yet.").apply {
-            font = font.deriveFont(Font.BOLD, font.size2D.toFloat() + 2f)
+            font = font.deriveFont(Font.BOLD, font.size2D + 2f)
         })
         emptyStatePanel.add(JBLabel("LocalizePipe needs a scanned project with resource folders."))
         emptyStatePanel.add(JBLabel("If you have not finished setup, start there.").apply {
