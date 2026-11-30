@@ -74,6 +74,29 @@ class ThroughputMeterTest {
     }
 
     @Test
+    fun aStallIsLabelledInsteadOfPrintedAsZero() {
+        // The meter reports 0.0 for a stalled window; the row must not print "0.0 MB/s" - and must
+        // not go silent either, which reads as a hang while the percentage sits still.
+        assertEquals("stalled", throughputLabel(bytesPerSecond = 0.0, fraction = 0.42))
+        assertEquals("stalled", throughputLabel(bytesPerSecond = 0.0, fraction = null))
+        // A zero at the end is finished, not stalled.
+        assertNull(throughputLabel(bytesPerSecond = 0.0, fraction = 1.0))
+    }
+
+    @Test
+    fun noMeasurementYetSaysNothing() {
+        assertNull(throughputLabel(bytesPerSecond = null, fraction = null))
+        assertNull(throughputLabel(bytesPerSecond = null, fraction = 0.1))
+    }
+
+    @Test
+    fun aRealRateIsFormattedForHumans() {
+        assertEquals("1.5 MB/s", throughputLabel(bytesPerSecond = 1.5 * 1024 * 1024, fraction = 0.5))
+        assertEquals("512 KB/s", throughputLabel(bytesPerSecond = 512.0 * 1024, fraction = 0.5))
+        assertEquals("900 B/s", throughputLabel(bytesPerSecond = 900.0, fraction = 0.5))
+    }
+
+    @Test
     fun aStalledTransferReportsZeroRatherThanNull() {
         val meter = ThroughputMeter(minimumSpanMillis = 400)
 

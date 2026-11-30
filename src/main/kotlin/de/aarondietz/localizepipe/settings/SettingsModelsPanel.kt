@@ -15,6 +15,7 @@ import de.aarondietz.localizepipe.onboarding.HardwareReport
 import de.aarondietz.localizepipe.onboarding.HardwareRequirements
 import de.aarondietz.localizepipe.onboarding.OllamaModelDownloader
 import de.aarondietz.localizepipe.onboarding.RunGate
+import de.aarondietz.localizepipe.onboarding.throughputLabel
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
 import java.awt.BorderLayout
@@ -441,8 +442,10 @@ internal class SettingsModelsPanel(
                         indicator.fraction = fraction
                     }
                     val percent = fraction?.let { "${(it * 100).toInt()}%" }
-                    val rate = progress.bytesPerSecond?.takeIf { it > 0 }?.let { " · ${formatRate(it)}" }
-                    lastLabel = listOfNotNull(progress.status.takeIf { percent == null }, percent, rate?.trim())
+                    // "stalled" instead of a silently dropped rate: a frozen percentage with no
+                    // explanation is indistinguishable from a hang.
+                    val rate = throughputLabel(progress.bytesPerSecond, progress.fraction)
+                    lastLabel = listOfNotNull(progress.status.takeIf { percent == null }, percent, rate)
                         .joinToString(" · ")
                         .trim()
                     indicator.text2 = lastLabel
@@ -541,9 +544,4 @@ internal class SettingsModelsPanel(
     private fun trimGb(value: Double): String =
         if (value % 1.0 == 0.0) "${value.toInt()}" else String.format(java.util.Locale.ROOT, "%.1f", value)
 
-    private fun formatRate(bytesPerSecond: Double): String = when {
-        bytesPerSecond >= 1024 * 1024 -> String.format(java.util.Locale.ROOT, "%.1f MB/s", bytesPerSecond / (1024 * 1024))
-        bytesPerSecond >= 1024 -> String.format(java.util.Locale.ROOT, "%.0f KB/s", bytesPerSecond / 1024)
-        else -> String.format(java.util.Locale.ROOT, "%.0f B/s", bytesPerSecond)
-    }
 }

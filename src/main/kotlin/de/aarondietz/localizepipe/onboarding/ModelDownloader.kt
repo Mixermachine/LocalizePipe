@@ -86,6 +86,28 @@ class ThroughputMeter(
 }
 
 /**
+ * The rate a row should show, or null when there is nothing worth saying.
+ *
+ * A measured zero is not "no information": during a stall the percentage stops moving, and a row
+ * that silently drops the rate looks frozen. Saying "stalled" distinguishes it from the seconds
+ * before the first measurement, when `bytesPerSecond` is null rather than zero.
+ */
+fun throughputLabel(bytesPerSecond: Double?, fraction: Double?): String? {
+    if (bytesPerSecond == null) return null
+    if (bytesPerSecond <= 0.0) {
+        // A zero at the very end is "finished", not "stalled".
+        return if (fraction != null && fraction >= 1.0) null else "stalled"
+    }
+    return when {
+        bytesPerSecond >= 1024 * 1024 ->
+            String.format(java.util.Locale.ROOT, "%.1f MB/s", bytesPerSecond / (1024 * 1024))
+        bytesPerSecond >= 1024 ->
+            String.format(java.util.Locale.ROOT, "%.0f KB/s", bytesPerSecond / 1024)
+        else -> String.format(java.util.Locale.ROOT, "%.0f B/s", bytesPerSecond)
+    }
+}
+
+/**
  * The real downloader. Resolves the family to the reference to PULL — `installReference`, not the
  * friendly tag — because a non-registry family installs from Hugging Face and pulling its Ollama
  * tag answers "pull model manifest: file does not exist" (measured 2026-11-20).
