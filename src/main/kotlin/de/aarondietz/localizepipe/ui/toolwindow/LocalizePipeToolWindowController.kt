@@ -62,7 +62,8 @@ class LocalizePipeToolWindowController(
     private val translationService = LocalAiTranslationService(
         settings = settings,
         installedModelsProvider = { currentInstalledModels() },
-    ) { projectScanSettings.sourceLocaleTag() }
+        sourceLocaleTagProvider = { projectScanSettings.sourceLocaleTag() },
+    )
 
     /**
      * Snapshot for the UI. Never queries Ollama on the caller's thread: an unreachable daemon

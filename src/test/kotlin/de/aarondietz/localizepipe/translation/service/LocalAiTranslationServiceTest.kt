@@ -28,7 +28,7 @@ class LocalAiTranslationServiceTest {
         settings.state.ollamaModel = ""
         assertNull(settings.activeModel())
 
-        val service = LocalAiTranslationService(settings) { "en" }
+        val service = LocalAiTranslationService(settings, sourceLocaleTagProvider = { "en" })
         val progress = mutableListOf<Int>()
         val rows = listOf(row("a"), row("b"), row("c"))
 
@@ -288,7 +288,7 @@ class LocalAiTranslationServiceTest {
         )
 
         val settings = de.aarondietz.localizepipe.settings.TranslationSettingsService()
-        val service = LocalAiTranslationService(settings) { "en" }
+        val service = LocalAiTranslationService(settings, sourceLocaleTagProvider = { "en" })
 
         val translatedReadyRows = mutableListOf<de.aarondietz.localizepipe.model.StringEntryRow>()
         service.translateRows(

@@ -48,7 +48,8 @@ class BatchLifecycleLiveTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { InstalledModels.Unknown },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         val events = ArrayList<List<BatchState>>()
         service.translateRows(

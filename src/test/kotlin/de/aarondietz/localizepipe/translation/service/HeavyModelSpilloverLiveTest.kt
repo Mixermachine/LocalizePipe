@@ -67,7 +67,8 @@ class HeavyModelSpilloverLiveTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { installed },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         // 'be' is measured GOOD (8.44) for this family, so the quality gate is not what is under test.
         val rows = listOf(row("k1", "be"))

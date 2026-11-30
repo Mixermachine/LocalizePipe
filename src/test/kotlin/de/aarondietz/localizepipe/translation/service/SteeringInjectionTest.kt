@@ -18,7 +18,7 @@ class SteeringInjectionTest {
     // resolveInstructions takes the language settings as a parameter and never touches the
     // service's own settings, so a default instance is enough to reach it.
     private val service: LocalAiTranslationService by lazy {
-        LocalAiTranslationService(TranslationSettingsService()) { "en" }
+        LocalAiTranslationService(TranslationSettingsService(), sourceLocaleTagProvider = { "en" })
     }
 
     @Test

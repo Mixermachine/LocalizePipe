@@ -597,7 +597,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 isError = true,
             )
         }
-        val translatedRow = LocalAiTranslationService(tempSettings) { snapshot.sourceLocaleTag }
+        val translatedRow = LocalAiTranslationService(tempSettings, sourceLocaleTagProvider = { snapshot.sourceLocaleTag })
             .translateRows(
                 rows = listOf(probeRow),
                 onProgress = { _, _, _ -> },

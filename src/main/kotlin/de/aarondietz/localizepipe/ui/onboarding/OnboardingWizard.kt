@@ -607,7 +607,8 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         val service = LocalAiTranslationService(
             tempSettings,
             installedModelsProvider = { installed },
-        ) { session.sourceLocale }
+            sourceLocaleTagProvider = { session.sourceLocale },
+        )
         // The first chosen target, never the source itself: verifying en→en would prove nothing.
         val verifyTarget = session.targets.firstOrNull { it != session.sourceLocale } ?: "de"
         val row = de.aarondietz.localizepipe.model.StringEntryRow(

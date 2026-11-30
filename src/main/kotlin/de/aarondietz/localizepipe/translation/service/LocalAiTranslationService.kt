@@ -39,16 +39,22 @@ class LocalAiTranslationService(
     private val settings: TranslationSettingsService,
     /**
      * E-2: installed models. Unknown by default so an unreachable Ollama never blocks a mode.
-     * Declared before [sourceLocaleTagProvider] so existing `LocalAiTranslationService(settings) { tag }`
-     * trailing-lambda call sites keep binding to the source-tag provider.
      */
     private val installedModelsProvider: () -> InstalledModels = { InstalledModels.Unknown },
-    private val sourceLocaleTagProvider: () -> String = { settings.sourceLocaleTag() },
     /**
      * E-5: unload a model the batch no longer needs. Injected so tests can record the calls, and
      * so nothing here silently depends on Ollama evicting a model on its own.
      */
     private val modelUnloader: ((String) -> Unit)? = null,
+    /**
+     * The language a run translates FROM.
+     *
+     * Declared last so `LocalAiTranslationService(settings) { tag }` binds here, and passed by name
+     * at every call site anyway: while this sat in the middle, that trailing lambda bound to
+     * [modelUnloader] instead and the provider silently fell back to the settings' own tag - a bug
+     * the compiler reported only as "Expression is unused".
+     */
+    private val sourceLocaleTagProvider: () -> String = { settings.sourceLocaleTag() },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 

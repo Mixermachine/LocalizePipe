@@ -167,7 +167,8 @@ class ModelReinstallLiveTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { after },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         val result = service.translateRows(
             rows = listOf(row("reinstall-1", "hi")),

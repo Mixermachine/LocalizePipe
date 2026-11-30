@@ -23,7 +23,8 @@ class TranslationPolicyTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { InstalledModels.Unknown },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         // 'be' at 9B is NOT_RECOMMENDED with a knockout; the default policy must refuse it.
         val result = service.translateRows(
@@ -47,7 +48,8 @@ class TranslationPolicyTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { InstalledModels.Unknown },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         val result = service.translateRows(
             rows = listOf(row("k1", "be")),
@@ -69,7 +71,8 @@ class TranslationPolicyTest {
         val service = LocalAiTranslationService(
             settings,
             installedModelsProvider = { InstalledModels.Unknown },
-        ) { "en" }
+            sourceLocaleTagProvider = { "en" },
+        )
 
         // A language nobody measured: the row must not be refused for being unmeasured.
         val result = service.translateRows(
