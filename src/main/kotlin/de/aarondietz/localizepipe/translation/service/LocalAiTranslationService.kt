@@ -285,7 +285,7 @@ class LocalAiTranslationService(
      * to the server's eviction behaviour.
      */
     private fun unloadModel(tag: String) {
-        val baseUrl = settings.ollamaBaseUrl() ?: "http://127.0.0.1:11434"
+        val baseUrl = settings.ollamaBaseUrl()
         val ok = OllamaModelAvailabilityChecker.unload(baseUrl, tag, timeoutSeconds = 10)
         if (ok) {
             LOG.info("Unloaded '$tag' after its batch")
