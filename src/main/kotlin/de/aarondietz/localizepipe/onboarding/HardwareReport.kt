@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.onboarding
 
+import de.aarondietz.localizepipe.LocalizePipeBundle.message
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.settings.RoutingMode
 import kotlin.math.ceil
@@ -56,6 +57,26 @@ data class Requirements(val memoryGb: Double, val diskGb: Double) {
         const val EPSILON = 0.0001
     }
 }
+
+/**
+ * The line the Models page shows when the whole mode does not fit on disk.
+ *
+ * Advisory, and only about disk: a machine can be short on RAM and still install everything, and the
+ * Models page is the one place where the user is committing space. Downloading one model at a time
+ * works either way, so this informs a choice instead of gating it (D3 amended 2026-11-20).
+ */
+fun diskShortNote(report: HardwareReport): String? {
+    val short = report.disk as? AxisResult.Short ?: return null
+    return message(
+        "onboarding.models.diskShort",
+        whole(short.needGb),
+        whole(short.haveGb),
+    )
+}
+
+/** Gigabytes as the user sees them: 9.06 is "9", 9.5 is "10" at the rounded chip level. */
+private fun whole(gb: Double): String =
+    if (gb == kotlin.math.floor(gb)) gb.toLong().toString() else String.format(java.util.Locale.ROOT, "%.1f", gb)
 
 object HardwareRequirements {
     /**

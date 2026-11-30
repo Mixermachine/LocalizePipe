@@ -30,6 +30,7 @@ import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.SetupTarget
 import de.aarondietz.localizepipe.onboarding.TranslationSanity
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
+import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
@@ -449,15 +450,28 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
     override val page = Page.MODELS
     private var panel: SettingsModelsPanel? = null
     private val host = JPanel(BorderLayout())
+    /** Shown only when the whole mode does not fit; downloading one model at a time still works. */
+    private val diskNote = JLabel("").apply {
+        foreground = JBColor(0xAD6800, 0xE6B450)
+        isVisible = false
+    }
+
+    @Volatile
+    private var disposed = false
 
     override fun title(): String = message("onboarding.models.title")
 
     override fun component(): JComponent = JPanel(BorderLayout()).apply {
-        add(paragraph(session.copy(Page.MODELS, "intro")), BorderLayout.NORTH)
+        add(JPanel(BorderLayout()).apply {
+            isOpaque = false
+            add(paragraph(session.copy(Page.MODELS, "intro")), BorderLayout.NORTH)
+            add(diskNote, BorderLayout.SOUTH)
+        }, BorderLayout.NORTH)
         add(host, BorderLayout.CENTER)
     }
 
     override fun onEnter() {
+        refreshDiskNote()
         // Rebuilt per entry: the required set is a function of the mode chosen on the previous page.
         panel?.dispose()
         val models = SettingsModelsPanel(session.project, session.settings, session.mode)
@@ -468,7 +482,25 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
         host.repaint()
     }
 
+    /**
+     * Measured off the EDT: the probe touches the file system, and a frozen first frame is how a page
+     * looks broken. The answer arrives a moment later or not at all - a missing measurement is not a
+     * warning (D3 amended).
+     */
+    private fun refreshDiskNote() {
+        diskNote.isVisible = false
+        ApplicationManager.getApplication().executeOnPooledThread {
+            val note = runCatching { diskShortNote(session.report(session.mode)) }.getOrNull()
+            SwingUtilities.invokeLater {
+                if (disposed) return@invokeLater
+                diskNote.text = note.orEmpty()
+                diskNote.isVisible = note != null
+            }
+        }
+    }
+
     override fun dispose() {
+        disposed = true
         panel?.dispose()
     }
 }

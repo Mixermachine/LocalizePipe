@@ -4,6 +4,7 @@ import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.settings.RoutingMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.ceil
@@ -108,5 +109,36 @@ class HardwareRequirementsTest {
 
         assertFalse(report.isMet)
         assertEquals(setOf(Axis.DISK), report.axes)
+    }
+
+    @Test
+    fun aDiskThatIsTooSmallIsSaidSoWithNumbers() {
+        val report = HardwareRequirements.forMode(RoutingMode.EXTENDED_HYBRID)
+            .evaluate(memoryAvailableGb = 31.0, diskAvailableGb = 20.0)
+
+        val note = diskShortNote(report)!!
+
+        // Advice, not a shrug: both numbers are in the sentence, so it answers "how much".
+        assertTrue(note, note.contains("20 GB is free"))
+        assertTrue(note, note.contains("needs about"))
+        assertTrue("the escape hatch must stay", note.contains("one at a time"))
+    }
+
+    @Test
+    fun aDiskThatFitsSaysNothing() {
+        val report = HardwareRequirements.forMode(RoutingMode.SMALL_HYBRID)
+            .evaluate(memoryAvailableGb = 31.0, diskAvailableGb = 500.0)
+
+        assertNull(diskShortNote(report))
+    }
+
+    @Test
+    fun theNoteIsAboutDiskOnly() {
+        // Short on RAM is not a reason to talk about disk on the page where models are installed.
+        val shortOnMemory = Requirements(memoryGb = 30.0, diskGb = 10.0)
+            .evaluate(memoryAvailableGb = 8.0, diskAvailableGb = 500.0)
+
+        assertTrue(shortOnMemory.axes.contains(Axis.MEMORY))
+        assertNull(diskShortNote(shortOnMemory))
     }
 }
