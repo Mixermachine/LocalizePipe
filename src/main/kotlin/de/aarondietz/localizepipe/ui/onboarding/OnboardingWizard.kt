@@ -197,9 +197,17 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
     override val page = Page.TARGET
     private val local = JRadioButton(message("onboarding.target.local"), true)
     private val remote = JRadioButton(message("onboarding.target.remoteDisabled")).apply { isEnabled = false }
-    private val status = JLabel(message("onboarding.target.checking")).apply { foreground = JBColor.GRAY }
+    private val status = JLabel(message("onboarding.target.checking")).apply {
+        foreground = JBColor.GRAY
+        // Two pixels of breathing room: the label is laid out at exactly its text width, so the
+        // last glyph of "answering" was painted against the border and lost its edge.
+        border = JBUI.Borders.emptyRight(4)
+    }
     private val checkAgain = JButton(message("onboarding.target.checkAgain"))
     private var versionOk = false
+    /** Install instructions are advice for a failure state, not furniture: hidden while it answers. */
+    private var install: JPanel? = null
+    private val installIntro = JLabel()
 
     override fun title(): String = message("onboarding.target.title")
 
@@ -216,11 +224,11 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             add(JLabel("    " + message("onboarding.target.localDetail")).apply { foreground = JBColor.GRAY })
             add(remote)
         }
-        val install = JPanel().apply {
+        install = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
             border = JBUI.Borders.emptyTop(8)
-            add(JLabel(message("onboarding.target.installIntro")))
+            add(installIntro)
             // Wrapped, not a JLabel: the macOS line is longer than the page and was clipped at
             // "...ollama.com/downloa" in the render.
             add(WrappingText(message("onboarding.target.installWindows"), wrapWidth = 560).apply {
@@ -241,11 +249,21 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 add(install)
                 // The answer sits under the instructions: pinned to the bottom of the dialog it
                 // read as a footer, 400 px away from the thing it answers.
-                add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+                // A horizontal BoxLayout row: the label takes the space it needs and the button
+                // keeps its own width. FlowLayout clipped the answer ("Ollama 0.40.7 answerin")
+                // because it lays the row out at the width measured while the label was still empty.
+                add(JPanel().apply {
+                    layout = BoxLayout(this, BoxLayout.X_AXIS)
                     isOpaque = false
                     border = JBUI.Borders.emptyTop(8)
                     add(status)
-                    add(checkAgain)
+                    add(javax.swing.Box.createHorizontalStrut(8))
+                    add(checkAgain.apply {
+                        maximumSize = preferredSize
+                        alignmentY = Component.CENTER_ALIGNMENT
+                    })
+                    alignmentX = Component.LEFT_ALIGNMENT
+                    maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
                 })
                 leftAligned()
             }, BorderLayout.NORTH)
@@ -264,6 +282,9 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
         onGateChanged = callback
     }
 
+    /** Test seam: whether the page is telling the user to install or update Ollama. */
+    internal fun instructionsVisible(): Boolean = install?.isVisible == true
+
     override fun canLeave(): Boolean = versionOk
 
     override fun blockReason(): String? = status.text
@@ -276,6 +297,8 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
         status.text = message("onboarding.target.checking")
         status.foreground = JBColor.GRAY
         versionOk = false
+        install?.isVisible = false
+        install?.parent?.revalidate()
         val baseUrl = session.baseUrl
         ApplicationManager.getApplication().executeOnPooledThread {
             val version = session.probe.daemonVersion(baseUrl)
@@ -295,11 +318,14 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 status.text = message("onboarding.target.notAnswering", session.baseUrl)
                 status.foreground = JBColor(0xAD6800, 0xE6B450)
                 versionOk = false
+                installIntro.text = message("onboarding.target.installIntro")
             }
             !OllamaVersionRequirement.isSupported(version) -> {
                 status.text = message("onboarding.target.tooOld", version, OllamaVersionRequirement.MINIMUM)
                 status.foreground = JBColor(0xAD6800, 0xE6B450)
                 versionOk = false
+                // "Install it" would be wrong advice for a version that is merely old.
+                installIntro.text = message("onboarding.target.updateIntro", OllamaVersionRequirement.MINIMUM)
             }
             else -> {
                 status.text = message("onboarding.target.answering", version)
@@ -307,6 +333,10 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 versionOk = true
             }
         }
+        install?.isVisible = !versionOk
+        status.revalidate()
+        install?.parent?.revalidate()
+        install?.parent?.repaint()
         onGateChanged()
     }
 

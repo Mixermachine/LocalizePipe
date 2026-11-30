@@ -52,10 +52,12 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         /** Runs after onEnter and before paint: the place for an answer that normally arrives async. */
         after: ((T) -> Unit)? = null,
     ): Path {
+        // Built before anything is applied to it: a page creates its widgets in component(), so an
+        // answer applied first found nothing to update.
+        val component = page.component()
         // VerifyPage runs a real translation on entry; painting its layout must not wait on a daemon.
         if (enter) page.onEnter()
         after?.invoke(page)
-        val component = page.component()
         val width = 620
         val frame = javax.swing.JFrame("wizard-preview")
         frame.contentPane.add(component)
@@ -104,17 +106,24 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         assertTrue("the languages page must not render as an empty box", Files.size(image) > 8_000)
     }
 
-    fun testTargetPageRendersWithAnAnsweringDaemon() {
-        assertTrue(
-            Files.exists(render("target", TargetPage(session()), after = { it.applyVersion("0.40.7") })),
-        )
+    fun testTargetPageHasNoInstallInstructionsWhileItAnswers() {
+        val page = TargetPage(session())
+
+        assertTrue(Files.exists(render("target", page, after = { it.applyVersion("0.40.7") })))
+        // Advice for a failure state is not furniture: with 0.40.7 answering there is nothing to install.
+        assertFalse("instructions must be hidden while Ollama answers", page.instructionsVisible())
     }
 
     fun testTargetPageRendersTheTwoWaysItCanFail() {
         // The state a new user actually lands in: nothing installed, nothing answering. The answer
         // has to be applied AFTER onEnter, which resets the line to "Checking…".
-        assertTrue(Files.exists(render("target-not-answering", TargetPage(session()), after = { it.applyVersion(null) })))
-        assertTrue(Files.exists(render("target-too-old", TargetPage(session()), after = { it.applyVersion("0.30.0") })))
+        val absent = TargetPage(session())
+        val old = TargetPage(session())
+
+        assertTrue(Files.exists(render("target-not-answering", absent, after = { it.applyVersion(null) })))
+        assertTrue(Files.exists(render("target-too-old", old, after = { it.applyVersion("0.30.0") })))
+        assertTrue("install advice belongs to the failure state", absent.instructionsVisible())
+        assertTrue("an old version needs an update line", old.instructionsVisible())
     }
 
     fun testModelsPageRendersRowsForTheChosenMode() {
