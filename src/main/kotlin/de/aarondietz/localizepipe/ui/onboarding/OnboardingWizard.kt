@@ -98,6 +98,9 @@ internal class WizardSession(
         message("onboarding.${page.name.lowercase()}.$key", *params)
 }
 
+/** The one string the verification translates; the echo check compares against it. */
+private const val VERIFY_SOURCE_TEXT = "Settings"
+
 private object OnboardingProgressDefaults {
     const val BASE_URL = "http://127.0.0.1:11434"
 }
@@ -577,7 +580,7 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         val row = de.aarondietz.localizepipe.model.StringEntryRow(
             id = "__verify__",
             key = "__verify__",
-            baseText = "Settings",
+            baseText = VERIFY_SOURCE_TEXT,
             localizedText = null,
             proposedText = null,
             localeTag = verifyTarget,
@@ -599,7 +602,7 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         }
         // A model that answers with its own reasoning is exactly the failure this exists to catch,
         // and the rule is shared with its test rather than inlined here.
-        if (!TranslationSanity.looksLikeTranslation(text)) {
+        if (!TranslationSanity.verifies(VERIFY_SOURCE_TEXT, text)) {
             throw IllegalStateException("the model answered with something other than a translation")
         }
         return text

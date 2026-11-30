@@ -41,6 +41,30 @@ class TranslationSanityTest {
     }
 
     @Test
+    fun anEchoOfTheSourceDoesNotVerify() {
+        // A model that answers "Settings" for "Settings" produced plausible output and proved
+        // nothing; the length-and-markers rule alone let this through.
+        assertFalse(TranslationSanity.verifies("Settings", "Settings"))
+        assertFalse(TranslationSanity.verifies("Settings", "  settings  "))
+        assertFalse(TranslationSanity.verifies("Settings", "SETTINGS"))
+    }
+
+    @Test
+    fun aRealTranslationVerifies() {
+        assertTrue(TranslationSanity.verifies("Settings", "Einstellungen"))
+        assertTrue(TranslationSanity.verifies("Settings", "Podešavanja"))
+        // An answer that is merely "close to" the source is still a different string.
+        assertTrue(TranslationSanity.verifies("Settings", "Setting"))
+    }
+
+    @Test
+    fun anUnusableAnswerDoesNotVerifyEvenWhenItDiffers() {
+        assertFalse(TranslationSanity.verifies("Settings", null))
+        assertFalse(TranslationSanity.verifies("Settings", "   "))
+        assertFalse(TranslationSanity.verifies("Settings", "Okay, the user wants me to translate Settings."))
+    }
+
+    @Test
     fun aLongerButLegitimateLabelStillPasses() {
         // 60 characters is the ceiling; a long compound German label must not be rejected by length
         // alone at a shorter mark.

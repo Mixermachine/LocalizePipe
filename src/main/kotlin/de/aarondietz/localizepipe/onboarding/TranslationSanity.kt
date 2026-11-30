@@ -19,6 +19,18 @@ object TranslationSanity {
         "```",
     )
 
+    /**
+     * A verification passes only when the answer is a translation AND differs from the source.
+     *
+     * The echo case is the one a length-and-markers check misses entirely: a model that answers
+     * `Settings` for `Settings` has produced plausible-looking output and proved nothing. The
+     * comparison ignores case and surrounding whitespace, because those are not translations either.
+     */
+    fun verifies(source: String, answer: String?): Boolean {
+        if (!looksLikeTranslation(answer)) return false
+        return !answer.orEmpty().trim().equals(source.trim(), ignoreCase = true)
+    }
+
     fun looksLikeTranslation(text: String?): Boolean {
         val trimmed = text?.trim().orEmpty()
         if (trimmed.isEmpty()) return false
