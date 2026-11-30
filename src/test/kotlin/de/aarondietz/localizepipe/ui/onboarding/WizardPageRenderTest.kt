@@ -114,6 +114,15 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         assertFalse("instructions must be hidden while Ollama answers", page.instructionsVisible())
     }
 
+    fun testTargetPageRendersTheFallbackLineForAnUnknownOs() {
+        // FreeBSD and Solaris reach this branch: SystemInfo answers "not Windows, not Mac, not
+        // Linux", and the page still has to say something with an address in it.
+        val page = TargetPage(session()).apply { previewOs = de.aarondietz.localizepipe.onboarding.Os.OTHER }
+
+        assertTrue(Files.exists(render("target-other", page, after = { it.applyVersion(null) })))
+        assertTrue(page.instructionsVisible())
+    }
+
     fun testTargetPageRendersTheLinuxCommand() {
         // The command line is a different component from the link line: it has to be seen, not
         // assumed, and Linux is not the machine running this test.
