@@ -18,6 +18,11 @@ class ProviderRemovalNoticeTest {
         assertTrue(body, body.contains("sorry", ignoreCase = true))
         assertTrue(body, body.contains("Hugging Face"))
         assertTrue("it must say what now happens instead", body.contains("Ollama"))
+        // The notice has to motivate, not only apologise: the replacement is the tuned local models.
+        assertTrue("it must say the local models were tuned", body.contains("tuning the local models"))
+        assertTrue("it must name the new mode", body.contains("Small hybrid"))
+        assertTrue("it must claim what the mode is good for", body.contains("most popular languages"))
+        assertTrue("it must stay short enough to read in a balloon", body.length < 400)
     }
 
     @Test
