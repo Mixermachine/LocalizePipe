@@ -15,6 +15,7 @@ import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.model.LanguageTagResolver
 import de.aarondietz.localizepipe.model.localeDisplayLabel
 import de.aarondietz.localizepipe.onboarding.Advice
+import de.aarondietz.localizepipe.onboarding.CancelBehavior
 import de.aarondietz.localizepipe.onboarding.AdvicePolicy
 import de.aarondietz.localizepipe.onboarding.Axis
 import de.aarondietz.localizepipe.onboarding.AxisResult
@@ -941,6 +942,9 @@ internal class OnboardingWizard(
         (cards.layout as CardLayout).show(cards, "p$index")
         pages[index].onEnter()
         back.isEnabled = index > 0
+        // "Not now" completes on the last page rather than asking to abandon a finished run, so the
+        // button is hidden there instead of lying about what it does.
+        cancelAction.isEnabled = pages[index].page != Page.DONE
         next.text = pages[index].primaryLabel()
         pageCounter.text = message("onboarding.pageOf", index + 1, pages.size)
         updateGate()
@@ -985,6 +989,24 @@ internal class OnboardingWizard(
     }
 
     override fun doCancelAction() {
+        if (store.progress().cancelBehavior(pages[index].page) == CancelBehavior.FINISH) {
+            // Nothing left to skip on the last page: verification passed, models are installed. A run
+            // that got this far is finished even when the dialog is closed instead of confirmed.
+            pages[index].commit()
+            store.commit(
+                Page.DONE,
+                System.currentTimeMillis(),
+                store.progress().copy(
+                    target = session.target,
+                    baseUrl = session.baseUrl,
+                    mode = session.mode,
+                    verifyPassedAt = if (session.verifyPassed) System.currentTimeMillis() else store.progress().verifyPassedAt,
+                ),
+            )
+            close(OK_EXIT_CODE)
+            onFinished()
+            return
+        }
         // Leaving setup is allowed, but not silently: the plugin still works, yet nothing is
         // installed or configured, so a translation will refuse until the user returns.
         val choice = Messages.showYesNoDialog(

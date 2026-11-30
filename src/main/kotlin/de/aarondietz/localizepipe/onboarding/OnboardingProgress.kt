@@ -7,6 +7,9 @@ enum class Page { WELCOME, TARGET, MODE, MODELS, VERIFY, LANGUAGES, FILES, CONTE
 
 enum class SetupTarget { LOCAL, REMOTE }
 
+/** See [OnboardingProgress.cancelBehavior]. */
+enum class CancelBehavior { FINISH, ASK_TO_SKIP }
+
 /**
  * The eight persisted onboarding keys as one value, with no IntelliJ types, so the resume rules are
  * testable without a platform.
@@ -60,6 +63,16 @@ data class OnboardingProgress(
         Page.FILES, Page.CONTEXT -> if (explainedAt != null) Page.DONE else Page.CONTEXT
         Page.DONE -> Page.DONE
     }
+
+    /**
+     * What leaving through the dismiss button means on [current].
+     *
+     * On DONE there is nothing left to skip: verification passed and the models are installed, so
+     * asking "skip setup?" would discard a finished run. Everywhere else the user really is
+     * abandoning setup, which is what the confirmation is for.
+     */
+    fun cancelBehavior(current: Page): CancelBehavior =
+        if (current == Page.DONE) CancelBehavior.FINISH else CancelBehavior.ASK_TO_SKIP
 
     /**
      * FILES is informational and skipped once the user has read the explanation. CONTEXT commits

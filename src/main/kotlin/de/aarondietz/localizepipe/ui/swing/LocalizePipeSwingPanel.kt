@@ -62,6 +62,9 @@ class LocalizePipeSwingPanel(
     private var suppressTreeEvents = false
     private val progressBar = JProgressBar()
     private val emptyStatePanel = JPanel()
+    /** One line, only while setup is unfinished: the panel keeps saying so without a popup. */
+    private val setupHintPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
+    private val setupHintLabel = JBLabel("Setup is not finished.")
     private lateinit var tableHost: JPanel
     private lateinit var tableScroll: JBScrollPane
 
@@ -136,6 +139,15 @@ class LocalizePipeSwingPanel(
         gbc.gridy++
         summaryLabel.foreground = summaryLabel.foreground.darker()
         infoPanel.add(summaryLabel, gbc)
+
+        gbc.gridy++
+        setupHintPanel.isOpaque = false
+        setupHintPanel.add(setupHintLabel)
+        setupHintPanel.add(JButton("Finish setup").apply {
+            addActionListener { openWizard() }
+        })
+        setupHintPanel.isVisible = false
+        infoPanel.add(setupHintPanel, gbc)
 
         topPanel.add(infoPanel)
         add(topPanel, BorderLayout.NORTH)
@@ -213,12 +225,7 @@ class LocalizePipeSwingPanel(
         })
         emptyStatePanel.add(JButton("Finish setup").apply {
             alignmentX = Component.LEFT_ALIGNMENT
-            addActionListener {
-                de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
-                    project,
-                    startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
-                )
-            }
+            addActionListener { openWizard() }
         })
         emptyStatePanel.isVisible = false
         components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
@@ -302,6 +309,26 @@ class LocalizePipeSwingPanel(
         detailsCardPanel.isVisible = false
     }
 
+    /** The wizard was closed: whatever it committed decides whether the hint stays. */
+    private fun openWizard() {
+        de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
+            project,
+            startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
+            onFinished = { SwingUtilities.invokeLater { refreshSetupHint() } },
+        )
+    }
+
+    /**
+     * A dismissed setup keeps being visible as one line, not as a dialogue. It disappears the moment
+     * the run is completed, and it is the only thing a populated project sees (D4).
+     */
+    private fun refreshSetupHint() {
+        val unfinished = runCatching {
+            de.aarondietz.localizepipe.onboarding.OnboardingStore.instance().progress().completedAt == null
+        }.getOrDefault(false)
+        setupHintPanel.isVisible = unfinished
+    }
+
     /**
      * Toolbar entry to the wizard: the affordance D4 leaves for a dismissed setup. It starts where
      * the registered action starts, which is `finishSetupPage()` - a completed run starts again
@@ -314,10 +341,7 @@ class LocalizePipeSwingPanel(
             ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
 
         override fun actionPerformed(e: AnActionEvent) {
-            de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
-                project,
-                startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
-            )
+            openWizard()
         }
     }
 
@@ -345,6 +369,8 @@ class LocalizePipeSwingPanel(
         tableScroll.isVisible = !showEmptyState
         tableHost.revalidate()
         tableHost.repaint()
+
+        refreshSetupHint()
 
         // Update Locales Summary
         localesLabel.text = if (newState.detectedLocales.isEmpty()) {

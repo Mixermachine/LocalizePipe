@@ -99,6 +99,21 @@ class OnboardingProgressTest {
     }
 
     @Test
+    fun dismissingOnTheLastPageFinishesInsteadOfSkipping() {
+        // Nothing is left to skip there: verification passed and the models are installed. Asking
+        // "skip setup?" would discard a finished run.
+        assertEquals(CancelBehavior.FINISH, OnboardingProgress().cancelBehavior(Page.DONE))
+        assertFalse(OnboardingProgress().cancelBehavior(Page.DONE) == CancelBehavior.ASK_TO_SKIP)
+    }
+
+    @Test
+    fun dismissingAnywhereElseReallyIsAbandoningSetup() {
+        for (page in Page.entries.filter { it != Page.DONE }) {
+            assertEquals("$page must ask before abandoning setup", CancelBehavior.ASK_TO_SKIP, OnboardingProgress().cancelBehavior(page))
+        }
+    }
+
+    @Test
     fun nextIncompleteTerminatesForEveryStage() {
         val byStage = Page.entries.associateWith { stage ->
             OnboardingProgress(stage = stage, verifyPassedAt = 1L, explainedAt = 2L).nextIncomplete()
