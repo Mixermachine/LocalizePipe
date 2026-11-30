@@ -29,6 +29,7 @@ import de.aarondietz.localizepipe.onboarding.Requirements
 import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.SetupTarget
 import de.aarondietz.localizepipe.onboarding.TranslationSanity
+import de.aarondietz.localizepipe.onboarding.InstallGuide
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
 import de.aarondietz.localizepipe.ui.swing.WrappingText
 import de.aarondietz.localizepipe.scan.LanguageSettings
@@ -229,12 +230,9 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             isOpaque = false
             border = JBUI.Borders.emptyTop(8)
             add(installIntro)
-            // Wrapped, not a JLabel: the macOS line is longer than the page and was clipped at
-            // "...ollama.com/downloa" in the render.
-            add(WrappingText(message("onboarding.target.installWindows"), wrapWidth = 560).apply {
-                foreground = JBColor.GRAY
-            })
-            add(WrappingText(message("onboarding.target.installLinux"), wrapWidth = 560).apply {
+            // One line, for this machine, and selectable: a command the user has to type is worth
+            // being copyable, and three platform lines at once read as a manual, not an instruction.
+            add(WrappingText(InstallGuide.lineFor(InstallGuide.currentOs()), wrapWidth = 560).apply {
                 foreground = JBColor.GRAY
             })
         }
