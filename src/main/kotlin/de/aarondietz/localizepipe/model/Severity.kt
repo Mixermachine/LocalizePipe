@@ -157,10 +157,10 @@ object SeverityEvaluator {
         ) {
             return Severity(state = SeverityState.NOT_MEASURED, reason = "not measured on this model")
         }
-        val cause = if (cell?.knockout == true) SeverityCause.KNOCKOUT else SeverityCause.SCORE
+        val cause = if (cell.knockout) SeverityCause.KNOCKOUT else SeverityCause.SCORE
         // Some non-knockout cells still carry a knockoutReason; quoting it under cause=SCORE made a
         // RED read like a knockout (gate review 7, minor).
-        val reason = cell?.knockoutReason?.takeIf { it.isNotBlank() && cell.knockout }
+        val reason = cell.knockoutReason?.takeIf { it.isNotBlank() && cell.knockout }
             ?: "Below the accepted quality bar (score ${fmt(resolved.score)})"
 
         if (tier == GeneratedTier.EXCELLENT || tier == GeneratedTier.GOOD || tier == GeneratedTier.ACCEPTABLE) {
@@ -169,7 +169,7 @@ object SeverityEvaluator {
             val better = language.cells
                 .filter { it.familyId != resolved.family.familyId && it.familyId in mode.familyIds }
                 .filter { it.evidence == GeneratedEvidence.MEASURED && it.score != null }
-                .filter { tierRankOf(it.tier) > tierRankOf(tier) || (tierRankOf(it.tier) == tierRankOf(tier) && (it.score ?: 0.0) > (resolved.score ?: 0.0)) }
+                .filter { tierRankOf(it.tier) > tierRankOf(tier) || (tierRankOf(it.tier) == tierRankOf(tier) && (it.score ?: 0.0) > resolved.score) }
                 .maxWithOrNull(compareBy<GeneratedCell> { tierRankOf(it.tier) }.thenBy { it.score ?: 0.0 })
             return Severity(
                 state = if (better != null) SeverityState.HINT else SeverityState.NONE,
@@ -219,7 +219,7 @@ object SeverityEvaluator {
         if (alternativeIsMissing) {
             return Severity(
                 SeverityState.RED_UPGRADE, tier, resolved.score, cause,
-                "$reason. ${ModelCatalogGenerated.family(inModeAlternative!!.familyId)?.displayName ?: inModeAlternative.familyId} " +
+                "$reason. ${ModelCatalogGenerated.family(inModeAlternative.familyId)?.displayName ?: inModeAlternative.familyId} " +
                     "measures ${fmt(inModeAlternative.score)} here but is not installed",
                 betterFamilyId = inModeAlternative.familyId,
             )
