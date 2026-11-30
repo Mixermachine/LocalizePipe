@@ -65,6 +65,9 @@ class LocalizePipeSwingPanel(
     /** One line, only while setup is unfinished: the panel keeps saying so without a popup. */
     private val setupHintPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
     private val setupHintLabel = JBLabel("Setup is not finished.")
+    /** Only shown when something failed BECAUSE a model is missing (see SetupHint). */
+    private val openSetupPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
+    private val openSetupButton = JButton("Open setup")
     private lateinit var tableHost: JPanel
     private lateinit var tableScroll: JBScrollPane
 
@@ -148,6 +151,13 @@ class LocalizePipeSwingPanel(
         })
         setupHintPanel.isVisible = false
         infoPanel.add(setupHintPanel, gbc)
+
+        gbc.gridy++
+        openSetupPanel.isOpaque = false
+        openSetupButton.addActionListener { openWizard() }
+        openSetupPanel.add(openSetupButton)
+        openSetupPanel.isVisible = false
+        infoPanel.add(openSetupPanel, gbc)
 
         topPanel.add(infoPanel)
         add(topPanel, BorderLayout.NORTH)
@@ -319,6 +329,20 @@ class LocalizePipeSwingPanel(
     }
 
     /**
+     * A missing model is the one failure setup can fix, so it gets a button. Everything else (a
+     * below-bar language, a template, an unreachable daemon) has its own sentence and no shortcut.
+     */
+    private fun refreshOpenSetup(state: ToolWindowUiState) {
+        val rowsWithModelProblem = state.rows
+            .filter { it.status == RowStatus.ERROR }
+            .map { it.message }
+        openSetupPanel.isVisible = de.aarondietz.localizepipe.onboarding.SetupHint.needsSetup(
+            rowMessages = rowsWithModelProblem,
+            lastMessage = state.lastMessage,
+        )
+    }
+
+    /**
      * A dismissed setup keeps being visible as one line, not as a dialogue. It disappears the moment
      * the run is completed, and it is the only thing a populated project sees (D4).
      */
@@ -371,6 +395,7 @@ class LocalizePipeSwingPanel(
         tableHost.repaint()
 
         refreshSetupHint()
+        refreshOpenSetup(newState)
 
         // Update Locales Summary
         localesLabel.text = if (newState.detectedLocales.isEmpty()) {
