@@ -221,8 +221,20 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             ),
         )
 
+        // The two rows the panel adds without a user action: "setup is not finished" (always, until
+        // the run is completed) and "Open setup" (only when a model is missing).
+        val missingModel = idle.copy(
+            statusText = "Idle",
+            lastMessage = "Small hybrid (recommended) needs a model that is not installed: " +
+                "Index-Translate 9B (hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M). Open Settings to download it.",
+            rows = sampleRows(6, withWork = false).mapIndexed { index, row ->
+                if (index == 0) row.copy(status = RowStatus.ERROR, message = "not installed yet: Index-Translate 9B") else row
+            },
+        )
+
         return listOf(
             Scenario("idle", idle),
+            Scenario("missing-model", missingModel),
             Scenario("queued", queued),
             Scenario("loading", loading),
             Scenario("generating", generating),
@@ -232,6 +244,7 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             Scenario("language-expanded", generating, expandedLanguages = setOf("de", "nl")),
             // The narrow case: does anything get clipped when the tool window is dragged small?
             Scenario("narrow", generating, width = 420, height = 700),
+            Scenario("narrow-missing-model", missingModel, width = 420, height = 700),
         )
     }
 

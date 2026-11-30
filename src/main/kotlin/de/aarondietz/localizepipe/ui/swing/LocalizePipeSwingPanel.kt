@@ -62,12 +62,18 @@ class LocalizePipeSwingPanel(
     private var suppressTreeEvents = false
     private val progressBar = JProgressBar()
     private val emptyStatePanel = JPanel()
-    /** One line, only while setup is unfinished: the panel keeps saying so without a popup. */
+    /**
+     * One line, one button, both hidden unless setup needs the user.
+     *
+     * Two rows were tried and rendered wrong: "Setup is not finished [Finish setup]" sat directly
+     * above "[Open setup]", which is two doors to the same room with different labels. The row now
+     * says whichever reason applies - unfinished setup, or a missing model - and keeps one button.
+     */
     private val setupHintPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
-    private val setupHintLabel = JBLabel("Setup is not finished.")
-    /** Only shown when something failed BECAUSE a model is missing (see SetupHint). */
-    private val openSetupPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
-    private val openSetupButton = JButton("Open setup")
+    private val setupHintLabel = JBLabel()
+    private val setupHintButton = JButton()
+    /** A long block message belongs in its own wrapping row, not glued to the status counters. */
+    private val messageArea = WrappingText()
     private lateinit var tableHost: JPanel
     private lateinit var tableScroll: JBScrollPane
 
@@ -144,20 +150,16 @@ class LocalizePipeSwingPanel(
         infoPanel.add(summaryLabel, gbc)
 
         gbc.gridy++
-        setupHintPanel.isOpaque = false
-        setupHintPanel.add(setupHintLabel)
-        setupHintPanel.add(JButton("Finish setup").apply {
-            addActionListener { openWizard() }
-        })
-        setupHintPanel.isVisible = false
-        infoPanel.add(setupHintPanel, gbc)
+        messageArea.isVisible = false
+        infoPanel.add(messageArea, gbc)
 
         gbc.gridy++
-        openSetupPanel.isOpaque = false
-        openSetupButton.addActionListener { openWizard() }
-        openSetupPanel.add(openSetupButton)
-        openSetupPanel.isVisible = false
-        infoPanel.add(openSetupPanel, gbc)
+        setupHintPanel.isOpaque = false
+        setupHintPanel.add(setupHintLabel)
+        setupHintButton.addActionListener { openWizard() }
+        setupHintPanel.add(setupHintButton)
+        setupHintPanel.isVisible = false
+        infoPanel.add(setupHintPanel, gbc)
 
         topPanel.add(infoPanel)
         add(topPanel, BorderLayout.NORTH)
@@ -324,33 +326,38 @@ class LocalizePipeSwingPanel(
         de.aarondietz.localizepipe.ui.onboarding.openOnboardingWizard(
             project,
             startAt = de.aarondietz.localizepipe.ui.onboarding.OnboardingEntryPoint.startPage(),
-            onFinished = { SwingUtilities.invokeLater { refreshSetupHint() } },
+            onFinished = { SwingUtilities.invokeLater { refreshSetupRow(currentState) } },
         )
     }
 
     /**
-     * A missing model is the one failure setup can fix, so it gets a button. Everything else (a
-     * below-bar language, a template, an unreachable daemon) has its own sentence and no shortcut.
+     * One row, one reason, one button.
+     *
+     * A missing model wins over "setup is not finished": it is the cause the user can act on right
+     * now, and a completed installation can lose a model later. Everything else - a below-bar
+     * language, a template, an unreachable daemon - has its own sentence in [messageArea] and no
+     * shortcut, because sending someone to setup for those is how a button stops being read.
      */
-    private fun refreshOpenSetup(state: ToolWindowUiState) {
-        val rowsWithModelProblem = state.rows
-            .filter { it.status == RowStatus.ERROR }
-            .map { it.message }
-        openSetupPanel.isVisible = de.aarondietz.localizepipe.onboarding.SetupHint.needsSetup(
-            rowMessages = rowsWithModelProblem,
+    private fun refreshSetupRow(state: ToolWindowUiState) {
+        val missingModel = de.aarondietz.localizepipe.onboarding.SetupHint.needsSetup(
+            rowMessages = state.rows.filter { it.status == RowStatus.ERROR }.map { it.message },
             lastMessage = state.lastMessage,
         )
-    }
-
-    /**
-     * A dismissed setup keeps being visible as one line, not as a dialogue. It disappears the moment
-     * the run is completed, and it is the only thing a populated project sees (D4).
-     */
-    private fun refreshSetupHint() {
         val unfinished = runCatching {
             de.aarondietz.localizepipe.onboarding.OnboardingStore.instance().progress().completedAt == null
         }.getOrDefault(false)
-        setupHintPanel.isVisible = unfinished
+
+        setupHintPanel.isVisible = missingModel || unfinished
+        when {
+            missingModel -> {
+                setupHintLabel.text = de.aarondietz.localizepipe.LocalizePipeBundle.message("onboarding.panel.modelMissing")
+                setupHintButton.text = de.aarondietz.localizepipe.LocalizePipeBundle.message("onboarding.panel.openSetup")
+            }
+            else -> {
+                setupHintLabel.text = de.aarondietz.localizepipe.LocalizePipeBundle.message("onboarding.panel.incomplete")
+                setupHintButton.text = de.aarondietz.localizepipe.LocalizePipeBundle.message("onboarding.panel.finish")
+            }
+        }
     }
 
     /**
@@ -394,8 +401,7 @@ class LocalizePipeSwingPanel(
         tableHost.revalidate()
         tableHost.repaint()
 
-        refreshSetupHint()
-        refreshOpenSetup(newState)
+        refreshSetupRow(newState)
 
         // Update Locales Summary
         localesLabel.text = if (newState.detectedLocales.isEmpty()) {
@@ -416,8 +422,14 @@ class LocalizePipeSwingPanel(
         // statusText is the richer string (it names the model and its phase); the operation name was
         // shown whenever the panel was busy, which hid exactly that information during a run.
         val headline = newState.statusText.ifBlank { newState.activeOperation.displayName }
-        val msgSuffix = if (newState.isBusy || newState.lastMessage.isNullOrBlank()) "" else " | ${newState.lastMessage}"
-        statusLabel.text = "Status: $headline$progressText | Ready: $ready | Errors: $errors$msgSuffix"
+        statusLabel.text = "Status: $headline$progressText | Ready: $ready | Errors: $errors"
+
+        // A block message is a whole sentence, sometimes two. Appended to the counters it was cut
+        // off mid-word at the panel edge ("...Index-Translate 9B (hf.co/IndexTe"), which is worse
+        // than not showing it: the reason a run refused is the useful part.
+        val message = newState.lastMessage.takeIf { !newState.isBusy && !it.isNullOrBlank() }
+        messageArea.text = message.orEmpty()
+        messageArea.isVisible = message != null
 
         if (newState.isBusy) {
             progressBar.isVisible = true
@@ -839,5 +851,31 @@ class LocalizePipeSwingPanel(
         }
 
         override fun isCellEditable(rowIndex: Int, columnIndex: Int): Boolean = false
+    }
+}
+
+/**
+ * A label that wraps instead of clipping.
+ *
+ * JLabel clips a long sentence at the panel edge; JTextArea with lineWrap needs the width it will be
+ * given, which only the parent knows. Preferred width follows the parent, so the panel can be
+ * dragged narrow without the text disappearing.
+ */
+private class WrappingText(text: String = "") : javax.swing.JTextArea(text) {
+    init {
+        isEditable = false
+        isOpaque = false
+        lineWrap = true
+        wrapStyleWord = true
+        border = com.intellij.util.ui.JBUI.Borders.empty()
+        font = com.intellij.util.ui.UIUtil.getLabelFont()
+        foreground = com.intellij.util.ui.UIUtil.getLabelForeground()
+    }
+
+    override fun getPreferredSize(): java.awt.Dimension {
+        val available = (parent?.width?.takeIf { it > 0 } ?: 600) - insets.left - insets.right
+        setSize(available.coerceAtLeast(80), Short.MAX_VALUE.toInt())
+        val wrapped = super.getPreferredSize()
+        return java.awt.Dimension(available.coerceAtLeast(80), wrapped.height)
     }
 }
