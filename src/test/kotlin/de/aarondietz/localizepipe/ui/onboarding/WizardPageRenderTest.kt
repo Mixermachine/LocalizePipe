@@ -114,6 +114,15 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         assertFalse("instructions must be hidden while Ollama answers", page.instructionsVisible())
     }
 
+    fun testTargetPageRendersTheLinuxCommand() {
+        // The command line is a different component from the link line: it has to be seen, not
+        // assumed, and Linux is not the machine running this test.
+        val page = TargetPage(session()).apply { previewOs = de.aarondietz.localizepipe.onboarding.Os.LINUX }
+
+        assertTrue(Files.exists(render("target-linux", page, after = { it.applyVersion(null) })))
+        assertTrue(page.instructionsVisible())
+    }
+
     fun testTargetPageRendersTheTwoWaysItCanFail() {
         // The state a new user actually lands in: nothing installed, nothing answering. The answer
         // has to be applied AFTER onEnter, which resets the line to "Checking…".

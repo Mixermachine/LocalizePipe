@@ -42,4 +42,40 @@ class InstallGuideTest {
         assertEquals(InstallGuide.lineFor(InstallGuide.currentOs()), line)
         assertTrue(line.isNotBlank())
     }
+
+    @Test
+    fun theAddressIsTheLinkAndTheButtonCopiesIt() {
+        // Windows and macOS: the sentence keeps its word order and the address between the halves.
+        for (os in listOf(Os.WINDOWS, Os.MAC, Os.OTHER)) {
+            val line = InstallGuide.partsFor(os)
+
+            assertEquals("ollama.com/download", line.link)
+            assertEquals(InstallGuide.DOWNLOAD_URL, line.copyText)
+            assertEquals(
+                "the sentence must be exactly prefix + link + suffix",
+                InstallGuide.lineFor(os),
+                line.prefix + line.link + line.suffix,
+            )
+        }
+    }
+
+    @Test
+    fun linuxCopiesTheCommandAndHasNothingToClick() {
+        val line = InstallGuide.partsFor(Os.LINUX)
+
+        assertEquals(null, line.link)
+        assertEquals("curl -fsSL https://ollama.com/install.sh | sh", line.copyText)
+        assertEquals("curl -fsSL https://ollama.com/install.sh | sh", line.command)
+        // The sentence keeps its shape: "In a terminal, run:" + the command.
+        assertEquals(InstallGuide.lineFor(Os.LINUX), line.prefix + " " + line.command)
+    }
+
+    @Test
+    fun theCopyTargetsAreTheOnesAUserNeeds() {
+        // Copying the whole sentence would make the button useless: what is wanted is the address,
+        // and on Linux the command.
+        assertTrue(InstallGuide.copyTextFor(Os.WINDOWS).startsWith("https://"))
+        assertTrue(InstallGuide.copyTextFor(Os.MAC).startsWith("https://"))
+        assertTrue(InstallGuide.copyTextFor(Os.LINUX).startsWith("curl "))
+    }
 }

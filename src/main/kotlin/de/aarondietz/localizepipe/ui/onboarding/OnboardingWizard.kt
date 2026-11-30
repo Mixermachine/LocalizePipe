@@ -30,6 +30,7 @@ import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.SetupTarget
 import de.aarondietz.localizepipe.onboarding.TranslationSanity
 import de.aarondietz.localizepipe.onboarding.InstallGuide
+import de.aarondietz.localizepipe.onboarding.Os
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
 import de.aarondietz.localizepipe.ui.swing.WrappingText
 import de.aarondietz.localizepipe.scan.LanguageSettings
@@ -230,10 +231,14 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             isOpaque = false
             border = JBUI.Borders.emptyTop(8)
             add(installIntro)
-            // One line, for this machine, and selectable: a command the user has to type is worth
-            // being copyable, and three platform lines at once read as a manual, not an instruction.
-            add(WrappingText(InstallGuide.lineFor(InstallGuide.currentOs()), wrapWidth = 560).apply {
-                foreground = JBColor.GRAY
+            // One line for this machine, with the address clickable where there is an address and a
+            // Copy button to its right: the button copies the URL, or the command on Linux.
+            add(JPanel(BorderLayout(8, 0)).apply {
+                isOpaque = false
+                add(installLine(), BorderLayout.CENTER)
+                add(copyButton(), BorderLayout.EAST)
+                maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
+                alignmentX = Component.LEFT_ALIGNMENT
             })
         }
         local.isOpaque = false
@@ -278,6 +283,59 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 
     fun gateCallback(callback: () -> Unit) {
         onGateChanged = callback
+    }
+
+    /** Render seam: this machine is one platform, and every line has to be seen before shipping. */
+    internal var previewOs: Os? = null
+
+    private fun currentOs(): Os = previewOs ?: InstallGuide.currentOs()
+
+    private fun installLine(): JComponent {
+        val line = InstallGuide.partsFor(currentOs())
+        if (line.link == null) {
+            return JPanel().apply {
+                layout = BoxLayout(this, BoxLayout.X_AXIS)
+                isOpaque = false
+                add(JLabel("${line.prefix} ").apply { foreground = JBColor.GRAY })
+                // The command itself in the normal ink: it is code, and it is selectable so it can
+                // be copied by hand as well as by the button.
+                add(WrappingText(line.command ?: line.prefix, wrapWidth = 420))
+            }
+        }
+        // Prefix, clickable address, suffix: the address acts the way an address should, and the
+        // sentence around it still reads as a sentence.
+        return JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.X_AXIS)
+            isOpaque = false
+            add(JLabel(line.prefix).apply { foreground = JBColor.GRAY })
+            add(com.intellij.ui.components.labels.LinkLabel<Any?>(line.link, null, { _, _ ->
+                com.intellij.ide.BrowserUtil.browse(InstallGuide.DOWNLOAD_URL)
+            }).apply {
+                // Laid out at exactly its text width, the last glyph was painted against the edge.
+                border = JBUI.Borders.emptyRight(2)
+                // The link underlines on hover by default; the tooltip says where it goes, for the
+                // readers who do not hover.
+                toolTipText = InstallGuide.DOWNLOAD_URL
+            })
+            add(JLabel(line.suffix).apply { foreground = JBColor.GRAY })
+        }
+    }
+
+    private fun copyButton(): JButton {
+        val os = currentOs()
+        return JButton(message("onboarding.target.copy")).apply {
+            toolTipText = InstallGuide.copyTextFor(os)
+            addActionListener {
+                val clipboard = java.awt.Toolkit.getDefaultToolkit().systemClipboard
+                clipboard.setContents(java.awt.datatransfer.StringSelection(InstallGuide.copyTextFor(os)), null)
+                text = message("onboarding.target.copied")
+                // Back to "Copy" so the button stays usable; a permanent "Copied" is a dead button.
+                javax.swing.Timer(1200) { text = message("onboarding.target.copy") }.apply {
+                    isRepeats = false
+                    start()
+                }
+            }
+        }
     }
 
     /** Test seam: whether the page is telling the user to install or update Ollama. */
