@@ -30,6 +30,7 @@ import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.SetupTarget
 import de.aarondietz.localizepipe.onboarding.TranslationSanity
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
+import de.aarondietz.localizepipe.ui.swing.WrappingText
 import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
@@ -164,26 +165,12 @@ private fun <T : JPanel> T.leftAligned(): T {
  * renders cut every intro line at the page edge - while a non-editable JTextArea wraps to whatever
  * width it is given.
  */
-private fun paragraph(text: String): JComponent = javax.swing.JTextArea(text).apply {
-    isEditable = false
-    isOpaque = false
-    lineWrap = true
-    wrapStyleWord = true
-    border = JBUI.Borders.empty()
-    font = UIUtil.getLabelFont()
-    foreground = UIUtil.getLabelForeground()
-    alignmentX = Component.LEFT_ALIGNMENT
-    // The height has to count the WRAPPED lines: a one-line preferred height clipped the second
-    // line of every intro in the render.
-    val metrics = getFontMetrics(font)
-    val charsPerLine = (540 / metrics.charWidth('m')).coerceAtLeast(20)
-    val wrappedLines = text.lines().sumOf { line ->
-        maxOf(1, kotlin.math.ceil(line.length.toDouble() / charsPerLine).toInt())
-    }
-    val height = wrappedLines * metrics.height
-    preferredSize = Dimension(540, height)
-    maximumSize = Dimension(620, height)
-}
+/**
+ * Page prose. The width is the dialog's content width, because the wizard's pages are laid out at a
+ * fixed size; [WrappingText] turns that into the wrapped height the page needs.
+ */
+private fun paragraph(text: String): JComponent =
+    WrappingText(text, wrapWidth = 540, maximumWidth = 620)
 
 private fun bold(text: String): String = "<b>$text</b>"
 

@@ -853,29 +853,3 @@ class LocalizePipeSwingPanel(
         override fun isCellEditable(rowIndex: Int, columnIndex: Int): Boolean = false
     }
 }
-
-/**
- * A label that wraps instead of clipping.
- *
- * JLabel clips a long sentence at the panel edge; JTextArea with lineWrap needs the width it will be
- * given, which only the parent knows. Preferred width follows the parent, so the panel can be
- * dragged narrow without the text disappearing.
- */
-private class WrappingText(text: String = "") : javax.swing.JTextArea(text) {
-    init {
-        isEditable = false
-        isOpaque = false
-        lineWrap = true
-        wrapStyleWord = true
-        border = com.intellij.util.ui.JBUI.Borders.empty()
-        font = com.intellij.util.ui.UIUtil.getLabelFont()
-        foreground = com.intellij.util.ui.UIUtil.getLabelForeground()
-    }
-
-    override fun getPreferredSize(): java.awt.Dimension {
-        val available = (parent?.width?.takeIf { it > 0 } ?: 600) - insets.left - insets.right
-        setSize(available.coerceAtLeast(80), Short.MAX_VALUE.toInt())
-        val wrapped = super.getPreferredSize()
-        return java.awt.Dimension(available.coerceAtLeast(80), wrapped.height)
-    }
-}
