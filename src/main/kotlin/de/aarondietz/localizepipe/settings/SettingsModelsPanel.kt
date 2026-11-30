@@ -9,12 +9,14 @@ import com.intellij.ui.JBColor
 import com.intellij.util.ui.FormBuilder
 import de.aarondietz.localizepipe.generated.GeneratedModelFamily
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
+import de.aarondietz.localizepipe.onboarding.AxisResult
 import de.aarondietz.localizepipe.onboarding.DownloadProgress
 import de.aarondietz.localizepipe.onboarding.DownloadResult
 import de.aarondietz.localizepipe.onboarding.HardwareReport
 import de.aarondietz.localizepipe.onboarding.HardwareRequirements
 import de.aarondietz.localizepipe.onboarding.OllamaModelDownloader
 import de.aarondietz.localizepipe.onboarding.RunGate
+import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.onboarding.throughputLabel
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
@@ -56,6 +58,19 @@ internal class SettingsModelsPanel(
      * yet. Null means "the stored mode", which is what the settings page wants.
      */
     private val modeOverride: RoutingMode? = null,
+    /**
+     * False in the wizard, where the mode was chosen on the previous page: radios there could be
+     * switched without the session learning about it, so the list would contradict the mode the run
+     * goes on to commit.
+     */
+    private val showModeSelector: Boolean = true,
+    /**
+     * The wizard's own measurements, so the machine line and the page's advice cannot disagree.
+     *
+     * The wizard measures the PROJECT volume; the fallback here measures the home volume. Two
+     * numbers on one page - "3 GB is free" above "143 GB free" - is worse than no number.
+     */
+    private val machineOverride: Pair<Double?, Double?>? = null,
 ) {
     private val machineSummary = JLabel()
     private val machineWarning = JLabel()
@@ -121,11 +136,13 @@ internal class SettingsModelsPanel(
         otherModelsPanel.isVisible = false
         otherModelsToggle.addActionListener { otherModelsPanel.isVisible = otherModelsToggle.isSelected; component.revalidate(); component.repaint() }
 
-        val models = JPanel().apply {
+        val models = ClampedPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
             border = BorderFactory.createTitledBorder("Models")
             add(FormBuilder.createFormBuilder().addComponent(JLabel("How models are chosen")).panel)
+            add(JLabel("Each language uses the smallest installed model that measures well enough."))
+            selector.isVisible = showModeSelector
             add(selector)
             add(javax.swing.JSeparator())
             add(requiredHeader)
@@ -136,11 +153,12 @@ internal class SettingsModelsPanel(
             add(optionalRows)
             add(otherModelsToggle)
             add(otherModelsPanel)
+            add(javax.swing.Box.createVerticalGlue())
             components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
             otherModelsToggle.alignmentX = Component.LEFT_ALIGNMENT
         }
 
-        val machine = JPanel(BorderLayout(0, 2)).apply {
+        val machine = ClampedPanel(BorderLayout(0, 2)).apply {
             isOpaque = false
             border = BorderFactory.createTitledBorder("This machine")
             add(machineSummary, BorderLayout.NORTH)
@@ -151,9 +169,16 @@ internal class SettingsModelsPanel(
         return JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
+            border = javax.swing.BorderFactory.createEmptyBorder(6, 0, 0, 0)
             add(machine)
             add(models)
-            components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
+            // A vertical BoxLayout hands the leftover height to its children, which is what the two
+            // empty 90 px bands were. Glue takes it instead - clamping maximumSize to a preferred
+            // height measured before layout was worse: the groups collapsed onto their contents.
+            add(javax.swing.Box.createVerticalGlue())
+            components.filterIsInstance<JComponent>().forEach {
+                it.alignmentX = Component.LEFT_ALIGNMENT
+            }
         }
     }
 
@@ -261,14 +286,13 @@ internal class SettingsModelsPanel(
 
         val name = JLabel(family.displayName)
         val size = JLabel("${trimGb(family.storageGb)} GB").apply { foreground = JBColor.GRAY }
-        // The state word sits under the name, as ONE string: a second label for the provenance was
-        // clipped at its own bounds no matter what it contained.
+        // Name above, state under it. A single HTML label would have solved nothing: the layout
+        // gives this row 36 px and the two lines need 32, measured. HTML would also have frozen the
+        // colours, and a fixed grey name on a light theme is unreadable.
         val detail = JPanel(FlowLayout(FlowLayout.LEFT, 0, 0)).apply {
             isOpaque = false
             add(state)
         }
-        // BorderLayout, not BoxLayout: a wide BoxLayout panel centres its children, which is what
-        // pushed the name towards the middle of the row and the state word to the far edge.
         val left = JPanel(BorderLayout()).apply {
             isOpaque = false
             add(name, BorderLayout.NORTH)
@@ -279,15 +303,18 @@ internal class SettingsModelsPanel(
             add(size)
             add(action)
         }
-        return JPanel(BorderLayout()).apply {
+        return object : JPanel(BorderLayout()) {
+            // Asked at layout time: an unclamped row is stretched by the vertical BoxLayout, and one
+            // clamped to a height measured a line too early had its second line cut.
+            override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
+
+            override fun getMinimumSize(): Dimension = Dimension(0, preferredSize.height)
+        }.apply {
             isOpaque = false
             add(left, BorderLayout.CENTER)
             add(right, BorderLayout.EAST)
             alignmentX = Component.LEFT_ALIGNMENT
             border = BorderFactory.createEmptyBorder(2, 0, 2, 0)
-            // Clamped after the children exist: an unclamped row is stretched by the vertical
-            // BoxLayout to fill the whole section.
-            maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height.coerceAtLeast(36))
         }
     }
 
@@ -355,8 +382,9 @@ internal class SettingsModelsPanel(
     // ---------------------------------------------------------------- machine line
 
     private fun refreshMachineLine() {
-        val memory = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble()
-        val disk = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble()
+        val (memory, disk) = machineOverride
+            ?: (TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble() to
+                TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble())
         machineSummary.toolTipText = TranslateGemmaSizingGuide.guidanceHtml(
             totalSystemRamGb = memory?.toLong(),
             recommendedSize = TranslateGemmaSizingGuide.recommendedSize(memory?.toLong()),
@@ -377,7 +405,15 @@ internal class SettingsModelsPanel(
             machineWarning.text = ""
             return
         }
-        machineWarning.text = "${RunGate.describeShortfall(selectedMode(), report)}."
+        // One sentence per short axis, and the disk half keeps the escape hatch: the wizard used to
+        // repeat this fact in its own line above, so the page said "3 GB is free" twice.
+        machineWarning.text = buildString {
+            if (report.memory is AxisResult.Short) {
+                append(RunGate.describeShortfall(selectedMode(), report.copy(disk = AxisResult.Met)))
+                append(". ")
+            }
+            diskShortNote(report)?.let { append(it) }
+        }.trim()
         machineWarning.foreground = JBColor(0xAD6800, 0xE6B450)
         machineWarning.isVisible = true
     }
@@ -529,6 +565,9 @@ internal class SettingsModelsPanel(
 
     internal fun totalsText(): String = groupTotals.text
 
+    /** Test seam: the one shortfall sentence, empty when the machine meets the mode's requirement. */
+    internal fun machineWarningText(): String = if (machineWarning.isVisible) machineWarning.text else ""
+
     /** Test seam: what a radio click does, without reaching into Swing from the test. */
     internal fun select(mode: RoutingMode) {
         extendedRadio.isSelected = mode == RoutingMode.EXTENDED_HYBRID
@@ -544,4 +583,16 @@ internal class SettingsModelsPanel(
     private fun trimGb(value: Double): String =
         if (value % 1.0 == 0.0) "${value.toInt()}" else String.format(java.util.Locale.ROOT, "%.1f", value)
 
+}
+
+/**
+ * A panel that keeps its preferred height inside a vertical BoxLayout.
+ *
+ * `getMaximumSize()` is asked when the layout runs, not when the panel is built: clamping a captured
+ * preferred size at construction collapsed these groups onto their contents.
+ */
+private class ClampedPanel(layout: java.awt.LayoutManager = java.awt.BorderLayout()) : JPanel(layout) {
+    override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
+
+    override fun getMinimumSize(): Dimension = Dimension(0, preferredSize.height)
 }

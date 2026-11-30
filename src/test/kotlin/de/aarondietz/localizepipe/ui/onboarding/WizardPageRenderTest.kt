@@ -45,8 +45,16 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         }
     }
 
-    private fun render(name: String, page: WizardPage): Path {
-        page.onEnter()
+    private fun <T : WizardPage> render(
+        name: String,
+        page: T,
+        enter: Boolean = true,
+        /** Runs after onEnter and before paint: the place for an answer that normally arrives async. */
+        after: ((T) -> Unit)? = null,
+    ): Path {
+        // VerifyPage runs a real translation on entry; painting its layout must not wait on a daemon.
+        if (enter) page.onEnter()
+        after?.invoke(page)
         val component = page.component()
         val width = 620
         val frame = javax.swing.JFrame("wizard-preview")
@@ -94,6 +102,61 @@ class WizardPageRenderTest : BasePlatformTestCase() {
 
         assertTrue(Files.exists(image))
         assertTrue("the languages page must not render as an empty box", Files.size(image) > 8_000)
+    }
+
+    fun testTargetPageRendersWithAnAnsweringDaemon() {
+        assertTrue(
+            Files.exists(render("target", TargetPage(session()), after = { it.applyVersion("0.40.7") })),
+        )
+    }
+
+    fun testTargetPageRendersTheTwoWaysItCanFail() {
+        // The state a new user actually lands in: nothing installed, nothing answering. The answer
+        // has to be applied AFTER onEnter, which resets the line to "Checking…".
+        assertTrue(Files.exists(render("target-not-answering", TargetPage(session()), after = { it.applyVersion(null) })))
+        assertTrue(Files.exists(render("target-too-old", TargetPage(session()), after = { it.applyVersion("0.30.0") })))
+    }
+
+    fun testModelsPageRendersRowsForTheChosenMode() {
+        val page = ModelsPage(session()).apply {
+            installedTagsOverride = setOf("translategemma:12b")
+        }
+        val image = render("models", page)
+
+        assertTrue(Files.exists(image))
+        // The page was two empty boxes while nothing called reload(); a byte count proved nothing
+        // about that (removing dead space made the image smaller, not larger).
+        assertTrue("rows must be built: ${page.requiredFamilyIds()}", page.requiredFamilyIds().isNotEmpty())
+    }
+
+    fun testModelsPageSaysWhenTheModeDoesNotFit() {
+        // 3 GB free against Small's ~15 GB: the sentence exists to be seen in exactly this state.
+        val tight = WizardSession(
+            project = project,
+            settings = TranslationSettingsService().apply { routingMode = RoutingMode.SMALL_HYBRID },
+            scanSettings = ProjectScanSettingsService(),
+            probe = FakeProbe(memoryGb = 16.0, diskGb = 3.0),
+        ).apply { mode = RoutingMode.SMALL_HYBRID }
+
+        // The machine group owns the sentence: the page used to repeat it above, in other words.
+        val page = ModelsPage(tight).apply { installedTagsOverride = emptySet() }
+        assertTrue(Files.exists(render("models-disk-short", page)))
+        assertTrue(
+            "the shortfall sentence must carry the numbers: '${page.machineWarningText()}'",
+            page.machineWarningText().contains("GB"),
+        )
+        assertTrue(
+            "and the escape hatch: '${page.machineWarningText()}'",
+            page.machineWarningText().contains("one at a time"),
+        )
+    }
+
+    fun testVerifyPageLayoutDoesNotNeedADaemon() {
+        assertTrue(Files.exists(render("verify", VerifyPage(session()), enter = false)))
+    }
+
+    fun testDonePageRenders() {
+        assertTrue(Files.exists(render("done", DonePage(session()))))
     }
 
     fun testInfoPagesRenderCopy() {

@@ -31,7 +31,6 @@ import de.aarondietz.localizepipe.onboarding.SetupTarget
 import de.aarondietz.localizepipe.onboarding.TranslationSanity
 import de.aarondietz.localizepipe.onboarding.SystemHardwareProbe
 import de.aarondietz.localizepipe.ui.swing.WrappingText
-import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
@@ -174,6 +173,13 @@ private fun paragraph(text: String): JComponent =
 
 private fun bold(text: String): String = "<b>$text</b>"
 
+/** "fr" -> "French". The wizard has to name a language the user picked, not a fixed one. */
+internal fun languageName(tag: String): String =
+    runCatching { java.util.Locale.forLanguageTag(tag).getDisplayLanguage(java.util.Locale.ENGLISH) }
+        .getOrNull()
+        ?.takeIf { it.isNotBlank() && !it.equals(tag, ignoreCase = true) }
+        ?: tag
+
 internal class WelcomePage(private val session: WizardSession) : WizardPage {
     override val page = Page.WELCOME
     override fun title(): String = message("onboarding.welcome.title")
@@ -215,8 +221,14 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             isOpaque = false
             border = JBUI.Borders.emptyTop(8)
             add(JLabel(message("onboarding.target.installIntro")))
-            add(JLabel(message("onboarding.target.installWindows")).apply { foreground = JBColor.GRAY })
-            add(JLabel(message("onboarding.target.installLinux")).apply { foreground = JBColor.GRAY })
+            // Wrapped, not a JLabel: the macOS line is longer than the page and was clipped at
+            // "...ollama.com/downloa" in the render.
+            add(WrappingText(message("onboarding.target.installWindows"), wrapWidth = 560).apply {
+                foreground = JBColor.GRAY
+            })
+            add(WrappingText(message("onboarding.target.installLinux"), wrapWidth = 560).apply {
+                foreground = JBColor.GRAY
+            })
         }
         local.isOpaque = false
         remote.isOpaque = false
@@ -227,13 +239,16 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 add(JLabel(message("onboarding.target.question")).apply { font = font.deriveFont(Font.BOLD) })
                 add(radios)
                 add(install)
+                // The answer sits under the instructions: pinned to the bottom of the dialog it
+                // read as a footer, 400 px away from the thing it answers.
+                add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+                    isOpaque = false
+                    border = JBUI.Borders.emptyTop(8)
+                    add(status)
+                    add(checkAgain)
+                })
                 leftAligned()
             }, BorderLayout.NORTH)
-            add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
-                isOpaque = false
-                add(status)
-                add(checkAgain)
-            }, BorderLayout.SOUTH)
         }
     }
 
@@ -264,38 +279,39 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
         val baseUrl = session.baseUrl
         ApplicationManager.getApplication().executeOnPooledThread {
             val version = session.probe.daemonVersion(baseUrl)
-            SwingUtilities.invokeLater {
-                when {
-                    version == null -> {
-                        status.text = message("onboarding.target.notAnswering", baseUrl)
-                        status.foreground = JBColor(0xAD6800, 0xE6B450)
-                    }
-                    !OllamaVersionRequirement.isSupported(version) -> {
-                        status.text = message(
-                            "onboarding.target.tooOld",
-                            version,
-                            OllamaVersionRequirement.MINIMUM,
-                        )
-                        status.foreground = JBColor(0xAD6800, 0xE6B450)
-                    }
-                    else -> {
-                        status.text = message("onboarding.target.answering", version)
-                        status.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
-                        versionOk = true
-                    }
-                }
-                onGateChanged()
-            }
+            SwingUtilities.invokeLater { applyVersion(version) }
         }
     }
 
+    /**
+     * Everything the answer changes, in one place.
+     *
+     * Also a render seam: the answer is posted to the EDT, which a render test is holding, so the
+     * page would otherwise only ever be photographed in its "Checking…" state.
+     */
+    internal fun applyVersion(version: String?) {
+        when {
+            version == null -> {
+                status.text = message("onboarding.target.notAnswering", session.baseUrl)
+                status.foreground = JBColor(0xAD6800, 0xE6B450)
+                versionOk = false
+            }
+            !OllamaVersionRequirement.isSupported(version) -> {
+                status.text = message("onboarding.target.tooOld", version, OllamaVersionRequirement.MINIMUM)
+                status.foreground = JBColor(0xAD6800, 0xE6B450)
+                versionOk = false
+            }
+            else -> {
+                status.text = message("onboarding.target.answering", version)
+                status.foreground = JBColor(0x2E7D32, 0x4CAF50)
+                versionOk = true
+            }
+        }
+        onGateChanged()
+    }
 
 }
 
-/**
- * Page 3 is the first page that evaluates anything, and it is advisory: Continue is always enabled,
- * and which box shows is [AdvicePolicy]'s answer, never the page's own arithmetic.
- */
 internal class ModePage(private val session: WizardSession) : WizardPage {
     override val page = Page.MODE
     private val small = JRadioButton(message("onboarding.mode.small"), true)
@@ -437,14 +453,9 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
     override val page = Page.MODELS
     private var panel: SettingsModelsPanel? = null
     private val host = JPanel(BorderLayout())
-    /** Shown only when the whole mode does not fit; downloading one model at a time still works. */
-    private val diskNote = JLabel("").apply {
-        foreground = JBColor(0xAD6800, 0xE6B450)
-        isVisible = false
-    }
 
-    @Volatile
-    private var disposed = false
+    /** Render seam, mirroring the settings page: rows without a live daemon. */
+    internal var installedTagsOverride: Set<String>? = null
 
     override fun title(): String = message("onboarding.models.title")
 
@@ -452,16 +463,25 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
         add(JPanel(BorderLayout()).apply {
             isOpaque = false
             add(paragraph(session.copy(Page.MODELS, "intro")), BorderLayout.NORTH)
-            add(diskNote, BorderLayout.SOUTH)
         }, BorderLayout.NORTH)
         add(host, BorderLayout.CENTER)
     }
 
     override fun onEnter() {
-        refreshDiskNote()
         // Rebuilt per entry: the required set is a function of the mode chosen on the previous page.
         panel?.dispose()
-        val models = SettingsModelsPanel(session.project, session.settings, session.mode)
+        // Same probe, same volume: the machine line must not contradict the advice next to it.
+        val models = SettingsModelsPanel(
+            session.project,
+            session.settings,
+            session.mode,
+            showModeSelector = false,
+            machineOverride = session.probe.totalMemoryGb() to session.probe.freeDiskGb(session.project.basePath),
+        )
+        models.installedTagsOverride = installedTagsOverride
+        // Without this the page was two empty boxes: the panel builds its rows on reload(), and no
+        // caller in the wizard had one.
+        models.reload()
         panel = models
         host.removeAll()
         host.add(models.component, BorderLayout.CENTER)
@@ -469,25 +489,13 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
         host.repaint()
     }
 
-    /**
-     * Measured off the EDT: the probe touches the file system, and a frozen first frame is how a page
-     * looks broken. The answer arrives a moment later or not at all - a missing measurement is not a
-     * warning (D3 amended).
-     */
-    private fun refreshDiskNote() {
-        diskNote.isVisible = false
-        ApplicationManager.getApplication().executeOnPooledThread {
-            val note = runCatching { diskShortNote(session.report(session.mode)) }.getOrNull()
-            SwingUtilities.invokeLater {
-                if (disposed) return@invokeLater
-                diskNote.text = note.orEmpty()
-                diskNote.isVisible = note != null
-            }
-        }
-    }
+    /** Test seam: what the machine group says, so a render can assert content instead of bytes. */
+    internal fun machineWarningText(): String = panel?.machineWarningText().orEmpty()
+
+    /** Test seam: the rows the page built. Empty was the bug: nothing called the panel's reload(). */
+    internal fun requiredFamilyIds(): List<String> = panel?.requiredFamilyIds().orEmpty()
 
     override fun dispose() {
-        disposed = true
         panel?.dispose()
     }
 }
@@ -533,9 +541,16 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         session.verifyPassed = passed
     }
 
+    /**
+     * The language this page proves: the first chosen target, never the source itself (en -> en
+     * proves nothing). Named, because the old copy said "into German" no matter what was chosen.
+     */
+    private val verifyTarget: String
+        get() = session.targets.firstOrNull { it != session.sourceLocale } ?: "de"
+
     private fun runVerification() {
         run.isEnabled = false
-        status.text = message("onboarding.verify.running")
+        status.text = message("onboarding.verify.running", languageName(verifyTarget))
         status.foreground = JBColor.GRAY
         val started = System.currentTimeMillis()
         ApplicationManager.getApplication().executeOnPooledThread {
@@ -545,7 +560,12 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
                 val outcome = result.getOrNull()
                 if (outcome != null) {
                     passed = true
-                    status.text = message("onboarding.verify.passed", ((System.currentTimeMillis() - started) / 1000).toString(), outcome)
+                    status.text = message(
+                        "onboarding.verify.passed",
+                        languageName(verifyTarget),
+                        ((System.currentTimeMillis() - started) / 1000).toString(),
+                        outcome,
+                    )
                     status.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
                 } else {
                     passed = false
@@ -596,8 +616,6 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
             installedModelsProvider = { installed },
             sourceLocaleTagProvider = { session.sourceLocale },
         )
-        // The first chosen target, never the source itself: verifying en→en would prove nothing.
-        val verifyTarget = session.targets.firstOrNull { it != session.sourceLocale } ?: "de"
         val row = de.aarondietz.localizepipe.model.StringEntryRow(
             id = "__verify__",
             key = "__verify__",
