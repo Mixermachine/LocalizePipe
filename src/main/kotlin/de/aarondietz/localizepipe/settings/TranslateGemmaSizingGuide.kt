@@ -132,7 +132,7 @@ object TranslateGemmaSizingGuide {
             append("<html>")
             appendLine("<b>TranslateGemma RAM guidance</b>")
             appendLine("Detected system RAM: $ramText, Detected free storage: $storageText")
-            if (recommendedModel != null && recommendedSize != null) {
+            if (recommendedModel != null) {
                 appendLine("<b>Recommended now: $recommendedModel (based on system RAM)</b>")
             } else {
                 appendLine(
