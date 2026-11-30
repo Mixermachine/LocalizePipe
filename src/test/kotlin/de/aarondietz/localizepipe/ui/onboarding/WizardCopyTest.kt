@@ -34,7 +34,11 @@ class WizardCopyTest {
 
     @Test
     fun theWizardButtonsAreTranslatedKeysToo() {
-        for (key in listOf("back", "next", "finish", "notNow", "title", "pageOf")) {
+        for (key in listOf(
+            "back", "next", "finish", "notNow", "title", "pageOf",
+            // The skip confirmation: a user who leaves setup must be told what that means.
+            "skip.title", "skip.body", "skip.confirm", "skip.cancel",
+        )) {
             assertTrue(key, message("onboarding.$key").isNotBlank())
         }
     }

@@ -894,6 +894,9 @@ internal class OnboardingWizard(
     init {
         title = message("onboarding.title")
         init()
+        // The platform's "Cancel" reads like "nothing was decided"; the truth is that this wizard
+        // will not offer itself again for this installation.
+        setCancelButtonText(message("onboarding.notNow"))
     }
 
     override fun createCenterPanel(): JComponent {
@@ -982,6 +985,17 @@ internal class OnboardingWizard(
     }
 
     override fun doCancelAction() {
+        // Leaving setup is allowed, but not silently: the plugin still works, yet nothing is
+        // installed or configured, so a translation will refuse until the user returns.
+        val choice = Messages.showYesNoDialog(
+            project,
+            message("onboarding.skip.body"),
+            message("onboarding.skip.title"),
+            message("onboarding.skip.confirm"),
+            message("onboarding.skip.cancel"),
+            Messages.getWarningIcon(),
+        )
+        if (choice != Messages.YES) return
         // `Not now` is a durable choice: it is recorded so the wizard is not offered again.
         store.markAutoOpened(System.currentTimeMillis())
         super.doCancelAction()
