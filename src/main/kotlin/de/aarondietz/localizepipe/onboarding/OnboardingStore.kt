@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.onboarding
 
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.BaseState
 import com.intellij.openapi.components.RoamingType
 import com.intellij.openapi.components.Service
@@ -58,6 +59,25 @@ class OnboardingStore : SimplePersistentStateComponent<OnboardingStore.Onboardin
     @Synchronized
     fun markAutoOpened(nowMillis: Long) {
         state.autoOpenedAt = nowMillis
+        flush()
+    }
+
+    /**
+     * Writes the component to disk now.
+     *
+     * Without this, `Not now` and a completed run exist only in memory until the platform's next
+     * save: killing the IDE in that window would re-offer the wizard and re-show "setup is not
+     * finished", which is the opposite of what both promises say.
+     */
+    private fun flush() {
+        val application = ApplicationManager.getApplication() ?: return
+        // A unit test has no file store behind the component, and saving there is pointless.
+        if (application.isUnitTestMode) return
+        if (application.isDispatchThread) {
+            application.saveSettings()
+        } else {
+            application.invokeLater { application.saveSettings() }
+        }
     }
 
     /**
@@ -85,6 +105,9 @@ class OnboardingStore : SimplePersistentStateComponent<OnboardingStore.Onboardin
             Page.DONE -> state.completedAt = nowMillis
         }
         state.stage = page.name
+        // The pages that decide whether the wizard reopens or the hint stays are worth persisting
+        // immediately; the intermediate ones would only add writes.
+        if (page == Page.DONE || page == Page.CONTEXT) flush()
     }
 
     companion object {
