@@ -60,7 +60,7 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         val height = maxOf(component.preferredSize.height + 16, 560)
         frame.setSize(width, height)
         frame.validate()
-        (component as JComponent).setSize(width, height)
+        component.setSize(width, height)
         val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
         val graphics = image.createGraphics()
         try {

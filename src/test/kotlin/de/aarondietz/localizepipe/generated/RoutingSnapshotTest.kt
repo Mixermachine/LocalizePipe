@@ -47,7 +47,7 @@ class RoutingSnapshotTest {
                         installed = InstalledModels.Unknown,
                         sourceLocaleTag = "en",
                     )
-                    val state = severity?.state?.name ?: "-"
+                    val state = severity.state.name
                     append(language.tag).append('|').append(mode.name).append('|')
                     append(family).append('|').append(tier).append('|').append(state).append('\n')
                 }
