@@ -17,6 +17,9 @@ internal class OnboardingStartupActivity : ProjectActivity {
         if (ApplicationManager.getApplication().isUnitTestMode) return
         ApplicationManager.getApplication().invokeLater {
             if (project.isDisposed) return@invokeLater
+            // The apology comes first: if the wizard also opens, the user should already know why
+            // the provider field they configured is gone.
+            runCatching { ProviderRemovalNotifier.notifyIfNeeded(project) }
             runCatching { maybeAutoOpenOnboarding(project) }
         }
     }

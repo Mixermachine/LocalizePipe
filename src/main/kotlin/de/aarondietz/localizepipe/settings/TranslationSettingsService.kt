@@ -160,6 +160,15 @@ class TranslationSettingsService :
         // -1, not 0: "migrated and dismissed" must stay distinguishable from "never migrated", or a
         // second migration event would be silently unshowable.
         state.providerMigratedAt = ACKNOWLEDGED
+        // The notice is shown once; that promise must survive a kill right after it appears, which is
+        // the same reason the onboarding store flushes on its own decisions.
+        val application = ApplicationManager.getApplication() ?: return
+        if (application.isUnitTestMode) return
+        if (application.isDispatchThread) {
+            application.saveSettings()
+        } else {
+            application.invokeLater { application.saveSettings() }
+        }
     }
 
     var timeoutSecondsConfig: Long
