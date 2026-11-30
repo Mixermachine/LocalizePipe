@@ -62,7 +62,7 @@ sealed class InstalledModels {
             candidatesCache.getOrPut(family.familyId) { computeCandidates(family) }
 
         private fun computeCandidates(family: GeneratedModelFamily): List<String> {
-            val repo = family.hfRepoId?.let { normalize(it) }
+            val repo = normalize(family.hfRepoId)
             val tag = normalize(family.ollamaTag)
             val aliases = family.aliases.map { normalize(it) }.toSet()
             fun matches(reference: String, predicate: (String) -> Boolean): Boolean =
@@ -71,7 +71,7 @@ sealed class InstalledModels {
             val exact = ordered.filter { matches(it) { name -> name == tag } }
             val byAlias = ordered.filter { matches(it) { name -> name in aliases } }
             val variants = ordered.filter { matches(it) { name -> name == "$tag-opt" } }
-            val pulls = if (repo == null) emptyList() else ordered.filter {
+            val pulls = ordered.filter {
                 matches(it) { name -> name == repo || name.startsWith("$repo:") }
             }
             // Last tier: a local copy of THIS family's own tag (`index-translate:9b-copy`), which
@@ -314,8 +314,8 @@ object ModelRouting {
 
         val detail = when {
             offerAlternative ->
-                "$ramProblem. ${alternative!!.displayName} (${fmt(alternative.storageGb)} GB storage, " +
-                    "about ${fmt(alternativeRam!!)} GB RAM) is a valid specific-model choice on this machine."
+                "$ramProblem. ${alternative.displayName} (${fmt(alternative.storageGb)} GB storage, " +
+                    "about ${fmt(alternativeRam)} GB RAM) is a valid specific-model choice on this machine."
             diskProblem != null -> diskProblem
             ramProblem != null -> ramProblem
             missing.isNotEmpty() -> "not installed yet: ${missing.joinToString(", ")}"
