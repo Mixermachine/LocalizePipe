@@ -1,0 +1,185 @@
+{
+  "ruleVersion": "sev-v2",
+  "at": "2026-12-10T00:00:00.000Z",
+  "supersedes": "sev-v1 (never applied: rejected as hindsight-fitted, see whyNot)",
+  "ladder": {
+    "file": "eval/steering/severity_ladder.json",
+    "version": "severity-ladder-v1",
+    "note": "Weights and ranks are read from the ladder, never restated here. The ladder is analysis policy; the judge instrument is frozen separately and bound into every verdict by sha."
+  },
+  "endpoints": {
+    "safety": {
+      "name": "unreadable rows do not rise",
+      "statistic": "paired difference in count of rank-0 rows (wrong_language, untranslated, not_translation), candidate minus baseline",
+      "margin": 0,
+      "test": "observed direction: a rise of one row is refused",
+      "passes": "delta_rank0 <= 0",
+      "reported_not_gated": "the 97.5% bound on the count difference, stored as endpoints.safety.ucb",
+      "why_not_a_bound": "a margin-0 interval on a 44-row count is unpowered: with the real indicator sd it demands a 4-row drop before a cell can even be non-inferior, which refused 143 of 160 cells for arithmetic reasons in the first re-score run. The bound is reported so a reader can see whether a cell cleared safety by a millimetre or by ten rows.",
+      "field": "endpoints.safety.delta_rank0"
+    },
+    "benefit": {
+      "name": "severity-weighted harm falls by more than noise",
+      "statistic": "d_i = harm_baseline,i - harm_candidate,i for each confirmation pair i; pairs sharing baseline BYTES count as one",
+      "minimum_pairs": 3,
+      "test": "paired t interval on the per-pair drops",
+      "passes": "LCB99 > MDES, where LCB99 = mean(d) - t(0.995, n-1) * s/sqrt(n) and MDES = (t(0.995,n-1) + t(0.80,n-1)) * s/sqrt(n)",
+      "no_floor_gate": "there is no max(floor, MDES). Judge noise is already inside the observed across-pair variance; a separate floor double-counts it or, worse, becomes a threshold that can be consulted from whichever round is friendliest.",
+      "judge_noise": "reported as a diagnostic only: 343 identical-byte re-judgements give mean|delta| 132, sigma_hat 165, q95 335. It never enters the gate.",
+      "field": "endpoints.benefit.lcb99"
+    }
+  },
+  "structure": {
+    "dominance": "unchanged from the ladder: for every rank k, H_cand[k] <= H_base[k] + sum_{j<k}(H_base[j] - H_cand[j])",
+    "rankOneMustNotRise": "the count of rank <= 1 rows (unreadable + meaning) must not increase; a candidate may not buy unreadable reductions with meaning rows",
+    "field": "structure"
+  },
+  "estimator": {
+    "level": "generation",
+    "point": "mean over generation replicates per side of the paired harm difference",
+    "sigma": "max(sigma_prior_from_stored_replicates, sigma_judge_from_floor). sigma_judge is a lower bound on the generation sigma because re-judging identical bytes removes generation variance",
+    "sigma_prior_basis": "the CV of paired harm differences across stored baseline replicate pairs (A0 vs A0r2 per round), computed by the re-score and stored with its n",
+    "permutation": "reported only, never gated: sign-flip over rows with |delta harm| >= 10 (n_eff), because unweighted row flips are blind to a large harm change built from symmetric rank moves"
+  },
+  "inference": {
+    "discovery": "exploratory; a discovery p-value may not certify",
+    "certification": "confirmation rounds only, Holm over the frozen finalists",
+    "k_max": 5,
+    "alpha_per_finalist": 0.01,
+    "fwer": 0.05,
+    "frozen_before_calls": [
+      "finalist set",
+      "k",
+      "alpha",
+      "endpoint definitions",
+      "rule sha",
+      "instrument sha"
+    ]
+  },
+  "mdes": {
+    "formula": "MDES = (t(0.995, n-1) + t(0.80, n-1)) * s / sqrt(n), with s the sample sd of the per-pair drops",
+    "why_not_2_80": "2.80 = z(0.975)+z(0.80) assumes alpha 0.05 and known sigma. The rule certifies at alpha 0.01 per finalist and the sigma is ESTIMATED from 2-5 pairs, so both the alpha and the knowledge assumption were wrong.",
+    "published": "per cell, with its df; 'inconclusive' must carry its number"
+  },
+  "verdicts": {
+    "certified": {
+      "condition": "safety.ucb <= 0 AND dominance OK AND rankOneMustNotRise AND benefit.lcb > max(judgeFlipFloor, mdes)",
+      "requires": "confirmation round"
+    },
+    "rejected-for-harm": {
+      "condition": "delta_rank0 > 0 OR dominance fails OR rank <= 1 count rises OR harm-drop interval lies entirely below zero (ucb < 0)",
+      "requires": "any evidence",
+      "note": "'harmful' means confidently harmful. A -1 harm change on a cell whose noise is +-200 is not harm, it is no evidence of benefit; the first re-score called that rejected-for-harm, which reads as a finding."
+    },
+    "no-worthwhile-benefit": {
+      "condition": "safety.ucb <= 0 AND structure OK AND benefit.ucb < mdes",
+      "requires": "any evidence; the upper bound excludes a worthwhile gain, so more rows would not change the decision"
+    },
+    "inconclusive": {
+      "condition": "none of the above; the confidence interval spans the decision threshold",
+      "closeout": "report the observed drop and mdes; one re-entry allowed with a larger n declared in advance, never by re-peeking at the same data"
+    },
+    "rejected-for-noncompliance": {
+      "condition": "the tag names a script (explicit-script tag) and the delivered text is in that script for <= 50% of rows",
+      "requires": "stored translations; no judge call",
+      "why": "harm can only see what the judge can name. The judge's SCRIPT_RANGES has no U+19xx block, so Limbu is invisible: a cell delivering Devanagari for 86% of its rows while the directive says 'Use Limbu letters throughout' was promoted on a 3205 harm drop. Script fidelity is therefore measured from the text, not from the verdict.",
+      "field": "scriptCompliance.rate"
+    }
+  },
+  "versioning": {
+    "stamp": "every decision and every re-score record carries ruleVersion, ruleSha256, ladderVersion, ladderSha256, instrumentSha",
+    "no_pooling": "verdicts are never pooled across rule versions, ladder versions or instrument shas"
+  },
+  "workedExamples": {
+    "basis": "Every number below already existed in stored decision files before this rule was written. No example was computed with the new rule, so the rule is not fitted to them.",
+    "rows": [
+      {
+        "cell": "wo / translategemma-12b / T1c",
+        "harmDrop": 960,
+        "judgeFlipFloor": 163,
+        "ratio": 5.9,
+        "note": "largest drop in the corpus that failed the old rank-sign test; safety endpoint decides it, not the ratio"
+      },
+      {
+        "cell": "mg / index-translate-9b / T1a",
+        "harmDrop": 287,
+        "judgeFlipFloor": 96,
+        "ratio": 3.0
+      },
+      {
+        "cell": "sd-Deva / translategemma-12b / T1a",
+        "harmDrop": 551,
+        "judgeFlipFloor": 456,
+        "ratio": 1.2
+      },
+      {
+        "cell": "ha / translategemma-12b / T1b",
+        "harmDrop": 300,
+        "judgeFlipFloor": 163,
+        "ratio": 1.8
+      },
+      {
+        "cell": "tt-Latn / translategemma-12b / T1b",
+        "harmDrop": 2012,
+        "judgeFlipFloor": 240,
+        "ratio": 8.4,
+        "note": "the only cell the old rule accepted; its confirmation failed on 1 pair, so it is unproven, not disproved"
+      },
+      {
+        "cell": "pa-Arab / translategemma-12b",
+        "harmDrop": -1180,
+        "judgeFlipFloor": null,
+        "ratio": null,
+        "note": "negative control: must land in rejected-for-harm"
+      }
+    ]
+  },
+  "whyNot": [
+    {
+      "rejected": "max-over-pairs floor",
+      "reason": "a max over an arbitrary number of replicate pairs grows with paires, so the floor would be a function of how often I sampled, not of noise"
+    },
+    {
+      "rejected": "2x floor constant",
+      "reason": "a constant picked after seeing which cells sat just above 1x is the definition of hindsight fitting"
+    },
+    {
+      "rejected": "permutation test as the gate",
+      "reason": "it counts rank steps, not harm magnitude: a 960-harm improvement made of symmetric rank moves produced p 1.000"
+    },
+    {
+      "rejected": "top-k of the discovery round as multiplicity control",
+      "reason": "a frozen top-k is not control; the selection already saw the data, so certification must come from fresh generations with its own Holm over k"
+    },
+    {
+      "rejected": "CV = 0.09 as a family constant",
+      "reason": "it was a prior over about five samples, not a measured quantity; the re-score measures CV per family and reports n"
+    },
+    {
+      "rejected": "binary row McNemar as the deciding statistic",
+      "reason": "it is blind to severity: it counts flips, so an ok->form regression weighs the same as wrong_language->ok"
+    },
+    {
+      "rejected": "margin-0 confidence bound as the safety gate",
+      "reason": "unpowered at 44 rows: it converted 'no rise' into 'a 4-row drop', and rejected 143/160 cells. The observed count is the gate; the bound is context. This was changed after the first re-score run and is recorded in the report, not hidden."
+    },
+    {
+      "rejected": "trusting the harm drop alone as evidence a tag is deliverable",
+      "reason": "the judge scores scripts it can name. For scripts it cannot name (Limbu, and any block absent from SCRIPT_RANGES) a large harm drop can coexist with text in the wrong writing system. Compliance must be read from the delivered text."
+    },
+    {
+      "rejected": "known-sigma z interval with a pooled judge quantile",
+      "reason": "q95 is a quantile of judge discrepancies, not a known generation sd. Treating it as sigma ignores generation variance and clears cells that the observed across-pair sd does not support (tt-Latn: LCB 1244 vs 447 on the same three pairs)."
+    },
+    {
+      "rejected": "max(judgeFloor, MDES) as the gate",
+      "reason": "the floor was 2x a single self-flip draw and varied 240/954/370 by round; a gate that can be consulted from the friendliest round is a selection mechanism, not a threshold."
+    }
+  ],
+  "revisionNote": [
+    "r2 (same day): safety gate redefined from a margin-0 interval to the observed count; the interval is reported, not gated. The first run had rejected 143/160 cells for arithmetic reasons.",
+    "r3 (same day): rejected-for-harm requires the harm-drop interval to lie entirely below zero. The first run classified a -1 harm change (noise +-200) as harm.",
+    "r4 (same day, after the promotions analysis): added rejected-for-noncompliance, a fifth verdict gated on the delivered script rather than on the judge. It demotes lif-Limb/T1b, the only blind promotion, so the rule's blind generalisation is NOT demonstrated on the current corpus.",
+    "r5 (2026-12-10, after two independent kimi-k3.1-pro reviews that reached the same conclusion): benefit endpoint rewritten as a paired t interval on independent generation pairs, n>=3, no floor gate, MDES with t(0.995)+t(0.80). The earlier 2.80 multiplier assumed alpha 0.05 and known sigma; the 3.42 correction was still wrong because q95=335 is a quantile, not a standard deviation."
+  ]
+}

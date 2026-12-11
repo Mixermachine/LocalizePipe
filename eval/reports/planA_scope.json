@@ -1,0 +1,1967 @@
+{
+  "generatedAt": "2026-12-11T00:47:10.135Z",
+  "note": "Plan A wave A0. Classification only; no judge call was made. A tier is a statement about what a tuned baseline could buy, not about quality.",
+  "totals": {
+    "configurations": 72,
+    "byTier": {
+      "language-defect": 11,
+      "unmeasurable": 18,
+      "script-unproducible": 42,
+      "comparable": 1
+    },
+    "callsIfRun": {
+      "comparable": 44,
+      "language-defect": 484,
+      "script-unproducible": 0,
+      "unmeasurable": 1584
+    },
+    "recommendedPathCalls": 528,
+    "note": "script-unproducible closes at 0 calls by registry; unmeasurable needs both sides generated and is not part of the recommended path. language-defect is funded only after comparable has produced a reading."
+  },
+  "cells": [
+    {
+      "tag": "lif-Deva",
+      "family": "translategemma-12b",
+      "round": "ms15",
+      "tier": "comparable",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9545454545454546,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 2,
+        "pairedRows": 44
+      },
+      "admitted": true,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm is language-correct (2/44 wrong_language), script Devanagari deliverable: minimal directive vs shipped directive is a fair comparison"
+    },
+    {
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "round": "ms13",
+      "tier": "language-defect",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.9545454545454546,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 7,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 7/44 rows (16%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "ff-Adlm",
+      "family": "translategemma-12b",
+      "round": "ms10",
+      "tier": "language-defect",
+      "scripts": [
+        "Adlam"
+      ],
+      "deliveredShare": 0.5454545454545454,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 17,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 17/44 rows (39%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "iu",
+      "family": "index-translate-9b",
+      "round": "ms5",
+      "tier": "language-defect",
+      "scripts": [
+        "Other"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1b",
+      "candidate": {
+        "arm": "T1b",
+        "rows": 44,
+        "wrong": 33,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": true,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 33/44 rows (75%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "ks",
+      "family": "index-translate-9b",
+      "round": "ms1",
+      "tier": "language-defect",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.8863636363636364,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 31,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 31/44 rows (70%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "round": "ms1",
+      "tier": "language-defect",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9772727272727273,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1b",
+      "candidate": {
+        "arm": "T1b",
+        "rows": 44,
+        "wrong": 26,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 26/44 rows (59%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "ku-Cyrl",
+      "family": "translategemma-12b",
+      "round": "ms14",
+      "tier": "language-defect",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0.6136363636363636,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1b",
+      "candidate": {
+        "arm": "T1b",
+        "rows": 44,
+        "wrong": 32,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 32/44 rows (73%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "mg-Arab",
+      "family": "translategemma-12b",
+      "round": "ms10",
+      "tier": "language-defect",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.9090909090909091,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 22,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 22/44 rows (50%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "pi-Deva",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "language-defect",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.8409090909090909,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 13,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 13/44 rows (30%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "pi-Thai",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "language-defect",
+      "scripts": [
+        "Thai"
+      ],
+      "deliveredShare": 0.8863636363636364,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 31,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 31/44 rows (70%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "tk-Cyrl",
+      "family": "translategemma-12b",
+      "round": "ms14",
+      "tier": "language-defect",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0.8409090909090909,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 8,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 8/44 rows (18%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "unr-Deva",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "language-defect",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9545454545454546,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 6,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm delivers wrong_language on 6/44 rows (14%): a minimal directive wins here by naming the language, so this tests whether the SHIPPED directive fixes the language, not whether the minimal one suffices"
+    },
+    {
+      "tag": "az-Arab",
+      "family": "index-translate-9b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.29545454545454547,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 31,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 30% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "az-Arab",
+      "family": "translategemma-12b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.3181818181818182,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 31,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 32% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "az-Cyrl",
+      "family": "translategemma-12b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0.3181818181818182,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 32,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Cyrillic is delivered on only 32% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "round": "ms13",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Tfng"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1b",
+      "candidate": {
+        "arm": "T1b",
+        "rows": 44,
+        "wrong": 20,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": true,
+      "baselineRows": 0,
+      "why": "script Tfng is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "bm-Nkoo",
+      "family": "index-translate-9b",
+      "round": "ms3",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Nko"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Nko is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ff-Adlm",
+      "family": "index-translate-9b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Adlam"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Adlam is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ff-Arab",
+      "family": "index-translate-9b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.06818181818181818,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1c",
+      "candidate": {
+        "arm": "T1c",
+        "rows": 44,
+        "wrong": 23,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 7% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ff-Arab",
+      "family": "translategemma-12b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.4318181818181818,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 28,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 43% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ha-Arab",
+      "family": "index-translate-9b",
+      "round": "ms9",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "kk-Arab",
+      "family": "index-translate-9b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "kk-Arab",
+      "family": "translategemma-12b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ku-Cyrl",
+      "family": "index-translate-9b",
+      "round": "ms14",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0.3409090909090909,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Cyrillic is delivered on only 34% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ku-Yezi",
+      "family": "index-translate-9b",
+      "round": "ms14",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Yezidi"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Yezidi is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ku-Yezi",
+      "family": "translategemma-12b",
+      "round": "ms14",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Yezidi"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1c",
+      "candidate": {
+        "arm": "T1c",
+        "rows": 44,
+        "wrong": 6,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Yezidi is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ky-Arab",
+      "family": "index-translate-9b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ky-Arab",
+      "family": "translategemma-12b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.11363636363636363,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 11% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ky-Latn",
+      "family": "index-translate-9b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 0.06818181818181818,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Latin is delivered on only 7% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ky-Latn",
+      "family": "translategemma-12b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 0.045454545454545456,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Latin is delivered on only 5% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "lif-Limb",
+      "family": "index-translate-9b",
+      "round": "ms15",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Limbu"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": true,
+      "baselineRows": 1,
+      "why": "script Limbu is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "mg-Arab",
+      "family": "index-translate-9b",
+      "round": "ms10",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1b",
+      "candidate": {
+        "arm": "T1b",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "mn-Mong",
+      "family": "index-translate-9b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Mongolian"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Mongolian is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "mn-Mong",
+      "family": "translategemma-12b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Mongolian"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Mongolian is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ms-Arab",
+      "family": "translategemma-12b",
+      "round": "ms4",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.29545454545454547,
+      "unproducible": true,
+      "baseline": {
+        "status": "scored",
+        "rows": 44
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 44,
+      "why": "script Arabic is delivered on only 30% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "pa-Arab",
+      "family": "index-translate-9b",
+      "round": "ms4",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "pi",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 0.09090909090909091,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Latin is delivered on only 9% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "pi",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 0.2727272727272727,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 19,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Latin is delivered on only 27% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "sd-Deva",
+      "family": "index-translate-9b",
+      "round": "msfix",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.09090909090909091,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Devanagari is delivered on only 9% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "sd-Khoj",
+      "family": "index-translate-9b",
+      "round": "ms2",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Khojki"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 0,
+        "pairedRows": 44
+      },
+      "admitted": true,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Khojki is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "sd-Khoj",
+      "family": "translategemma-12b",
+      "round": "ms2",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Khojki"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 0,
+        "pairedRows": 44
+      },
+      "admitted": true,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Khojki is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "sd-Sind",
+      "family": "index-translate-9b",
+      "round": "ms2",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Sindhi"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 0,
+        "pairedRows": 44
+      },
+      "admitted": true,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Sindhi is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "sd-Sind",
+      "family": "translategemma-12b",
+      "round": "ms2",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Sindhi"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 0,
+        "pairedRows": 44
+      },
+      "admitted": true,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Sindhi is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "so-Arab",
+      "family": "index-translate-9b",
+      "round": "ms9",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "so-Arab",
+      "family": "translategemma-12b",
+      "round": "ms9",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.2727272727272727,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 27% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "tg-Arab",
+      "family": "index-translate-9b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.022727272727272728,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 2% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "tg-Arab",
+      "family": "translategemma-12b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "tt-Latn",
+      "family": "index-translate-9b",
+      "round": "ms8",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 0.06818181818181818,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Latin is delivered on only 7% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ug-Cyrl",
+      "family": "index-translate-9b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "missing",
+        "rows": 0
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 0,
+      "why": "script Cyrillic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "ug-Cyrl",
+      "family": "translategemma-12b",
+      "round": "ms11",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Cyrillic"
+      ],
+      "deliveredShare": 0.2727272727272727,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Cyrillic is delivered on only 27% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "uz-Arab",
+      "family": "index-translate-9b",
+      "round": "ms14",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 0% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "uz-Arab",
+      "family": "translategemma-12b",
+      "round": "ms14",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.11363636363636363,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 11% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "wo-Arab",
+      "family": "index-translate-9b",
+      "round": "ms9",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.09090909090909091,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 9% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "wo-Arab",
+      "family": "translategemma-12b",
+      "round": "ms9",
+      "tier": "script-unproducible",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.29545454545454547,
+      "unproducible": true,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 44,
+        "wrong": 30,
+        "pairedRows": 44
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "script Arabic is delivered on only 30% of the reference arm's rows (measured), so it closes as script-undeliverable"
+    },
+    {
+      "tag": "bjn-Arab",
+      "family": "index-translate-9b",
+      "round": "ms13",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "bjn-Latn",
+      "family": "index-translate-9b",
+      "round": "ms13",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 1,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "ha-Arab",
+      "family": "translategemma-12b",
+      "round": "ms9",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.8636363636363636,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "iu-Cans",
+      "family": "index-translate-9b",
+      "round": "ms5",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Other"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "scored",
+        "rows": 44
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": true,
+      "baselineRows": 44,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "iu-Latn",
+      "family": "index-translate-9b",
+      "round": "ms14",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Latin"
+      ],
+      "deliveredShare": 1,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "ks-Deva",
+      "family": "index-translate-9b",
+      "round": "ms1",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "ku-Arab",
+      "family": "index-translate-9b",
+      "round": "ms14",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.9090909090909091,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "lif-Deva",
+      "family": "index-translate-9b",
+      "round": "ms15",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "ms-Arab",
+      "family": "index-translate-9b",
+      "round": "ms4",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Arabic"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Deva",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9545454545454546,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Mymr",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Myanmar"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Mymr",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Myanmar"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1c",
+      "candidate": {
+        "arm": "T1c",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Sinh",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Sinhala"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Sinh",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Sinhala"
+      ],
+      "deliveredShare": null,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "pi-Thai",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Thai"
+      ],
+      "deliveredShare": 0.9090909090909091,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "unr-Beng",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Bengali"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "unr-Beng",
+      "family": "translategemma-12b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Bengali"
+      ],
+      "deliveredShare": 0.9772727272727273,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    },
+    {
+      "tag": "unr-Deva",
+      "family": "index-translate-9b",
+      "round": "ms12",
+      "tier": "unmeasurable",
+      "scripts": [
+        "Devanagari"
+      ],
+      "deliveredShare": 0.9318181818181818,
+      "unproducible": false,
+      "baseline": {
+        "status": "language_failure",
+        "rows": 1
+      },
+      "referenceArm": "T1a",
+      "candidate": {
+        "arm": "T1a",
+        "rows": 1,
+        "wrong": 0,
+        "pairedRows": 0
+      },
+      "admitted": false,
+      "familyBlocked": false,
+      "detectorGap": false,
+      "baselineRows": 1,
+      "why": "reference arm has 1 rows"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "ladderVersion": "severity-ladder-v1",
+  "at": "2026-12-06T00:00:00.000Z",
+  "rationale": "Operator's product order, 2026-12-06: a wrong-language string cannot be understood at all, so it is the worst outcome; a right-language string with grammar problems is usable; a meaning error is more serious than a grammar problem but still better than the wrong language, because meaning can often be inferred from context. This order is analysis policy, not judge instrumentation: the judge policy (eval/judge_policy_v3.json) is frozen and its sha is bound into every stored verdict, so encoding the order there would fork the instrument that produced the evidence.",
+  "rank": [
+    {
+      "rank": 0,
+      "label": "unreadable",
+      "codes": [
+        "wrong_language",
+        "untranslated",
+        "not_translation"
+      ]
+    },
+    {
+      "rank": 1,
+      "label": "meaning",
+      "codes": [
+        "meaning",
+        "hallucination",
+        "mistranslation"
+      ]
+    },
+    {
+      "rank": 2,
+      "label": "grammar",
+      "codes": [
+        "grammar",
+        "register",
+        "script",
+        "orthography"
+      ]
+    },
+    {
+      "rank": 3,
+      "label": "form",
+      "codes": [
+        "omission",
+        "truncation",
+        "format_markup",
+        "currency-detached",
+        "currency_or_number",
+        "positional-index-mismatch",
+        "placeholder",
+        "length",
+        "other",
+        "unverifiable_evidence",
+        "tag-count-mismatch",
+        "missing",
+        "tag-mismatch",
+        "added-tag",
+        "icu-structure-mismatch",
+        "added-token",
+        "positional-conversion-mismatch",
+        "reordered",
+        "abstain"
+      ]
+    },
+    {
+      "rank": 4,
+      "label": "ok",
+      "codes": []
+    }
+  ],
+  "cost": {
+    "0": 100,
+    "1": 10,
+    "2": 3,
+    "3": 1,
+    "4": 0,
+    "note": "Monotone by construction: a rank may never cost less than a worse rank. The absolute scale is irrelevant to dominance and harm drop; only the order and the gaps matter, and the gaps encode the operator's statement that unreadable is far worse than anything readable."
+  },
+  "rules": {
+    "rowRank": "the worst rank among the row's judge codes; a row with no critical codes is rank 4",
+    "dominance": "for every rank k: H_cand[k] <= H_base[k] + sum_{j<k}(H_base[j] - H_cand[j]). A rise at a rank must be paid for by a fall at a strictly worse rank.",
+    "harmDrop": "sum over ranks of cost[k] * (H_base[k] - H_cand[k]) must exceed the family's measured harm floor",
+    "abstention": "U_cand <= U_base. A tolerance band would need its own measured noise floor; until that exists, a rise is refused.",
+    "signTest": "row-paired McNemar over rows that moved down (better) versus up (worse) the ladder, Holm over the declared family",
+    "brevityGuard": "a row that did not carry omission/truncation at baseline and does now is not counted as an improvement, and if its rank rose it counts as a regression. Without this, 'output less' is the cheapest way to buy an unreadable->form transfer.",
+    "targetedFalls": "reported, never gated: it is claim integrity ('the arm did what its label says'), not user experience"
+  }
+}

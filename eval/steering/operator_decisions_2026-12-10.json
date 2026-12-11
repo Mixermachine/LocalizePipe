@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-10",
+  "note": "Operator decisions taken in one interview. A decision is recorded here so a later reader can tell a policy choice from a measurement.",
+  "decided": [
+    {
+      "id": "routing-re-export",
+      "decision": "Re-export routing from all 271 targets, including the 40 tags added for script coverage on 2026-12-08.",
+      "consequences_accepted": [
+        "40 tags appear with evidence:not_measured and best-effort fallback",
+        "hard-coded 231 in LanguageRoutingTest becomes 271",
+        "redFloorRequiresAllFourFamiliesMeasured 75 -> 73 (sa and bjn-Latn lose their previously counted cells)",
+        "SteeringGenerated count assertion 123 must be re-derived, not assumed",
+        "RoutingSnapshotTest must be regenerated"
+      ],
+      "why": "A routing table that omits a target the product accepts is a false statement about coverage."
+    },
+    {
+      "id": "spend-176",
+      "decision": "Authorise 176 judge calls for two fresh generation pairs with INDEPENDENT baseline generations.",
+      "basis": "Generation is local and free; judging is 44 rows per cell, 4 cells per pair (2 pairs x 2 sides) = 176.",
+      "must_not": [
+        "re-judging identical bytes is not a pair: it has zero generation variance",
+        "reusing an existing baseline generation is not a pair: ms8c-A0 and ms8c2-A0 are byte-identical"
+      ]
+    },
+    {
+      "id": "limbu-drop",
+      "decision": "Drop Lifu/Limbu for now: no lif1 round, no judge instrument v4 with U+1900-194F.",
+      "recorded_reason": "bare 'lif' is not a target (nothing consumes it), lif-Deva's baseline is a 1-row whole-cell language_failure, and the non-compliance fact (Devanagari for a Limbu tag) was already established at zero calls."
+    }
+  ],
+  "pending": [
+    {
+      "id": "variance-model",
+      "question": "Known-sigma (z) vs estimated-sigma (t) for certification.",
+      "state": "under review by two kimi-k3.1-pro:low reviewers, 2026-12-10",
+      "blocks": "the certification verdict for tt-Latn, which is LCB 1244 vs MDES 661 under known-sigma and 446 vs 446 under a t interval",
+      "operator_words": "I have no idea if this is good or bad"
+    }
+  ]
+}

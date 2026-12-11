@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "decidedAt": "2026-12-08",
+  "decidedBy": "operator",
+  "scope": "steering_work_only",
+  "note": "These cells are closed to further STEERING work on index-translate-9b and translategemma-12b. This is not a routing decision and not a claim that the model cannot translate the language: it says that no directive we measured beats the text the cell already ships (or, where there is no entry, that no directive beats no directive). Running the language on these models is decided separately, from scores and support, not from this file.",
+  "closed": {
+    "io|index-translate-9b": {
+      "reason": "harm drop 6 against a 188 floor: the shipped directive already sits at the measured noise level.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "io|translategemma-12b": {
+      "reason": "harm drop 132 below the 188 floor; 16 better against 10 worse is not a stable direction.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "bh|index-translate-9b": {
+      "reason": "currency-preserving arm dropped 123, below the floor; the phase5a arm dropped 533 but moved ambiguous currency rows out of ok.",
+      "evidence": "eval/reports/steering_phase5c_decision_phase5c.json"
+    },
+    "bh|translategemma-12b": {
+      "reason": "the same completeness arm added 1948 harm points. The model was worse with the text than without.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "bo|index-translate-9b": {
+      "reason": "harm drop 0: no measurable effect in either direction.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "bo|translategemma-12b": {
+      "reason": "harm drop 49, far below the floor.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "rn|index-translate-9b": {
+      "reason": "harm drop 19, below the floor.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "rn|translategemma-12b": {
+      "reason": "harm drop 342 with 6 better against 6 worse: a wash that scores as a drop only because of severity weights.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "nr|index-translate-9b": {
+      "reason": "baseline is a language_failure cell with one synthetic row, so no row-paired comparison exists. Undecidable, not unused.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "nr|translategemma-12b": {
+      "reason": "the completeness arm added 542 harm points.",
+      "evidence": "eval/reports/phase5a_small_models_2026-12-08.md"
+    },
+    "dz|index-translate-9b": {
+      "reason": "the currency-preserving arm added 231 harm points.",
+      "evidence": "eval/reports/steering_phase5c_decision_phase5c.json"
+    },
+    "an|translategemma-12b": {
+      "reason": "the text accepted on an/9b breaks dominance, the dual bound and abstention on this model. The 9b win does not transport.",
+      "evidence": "eval/reports/steering_phase5d_decision_phase5d.json"
+    },
+    "ia|index-translate-9b": {
+      "reason": "A_LANG made it worse: harm 1263 -> 1823 (+560), abstention up, dominance broken.",
+      "evidence": "eval/reports/steering_phase5e_decision_phase5e.json"
+    },
+    "sn|index-translate-9b": {
+      "reason": "A_MEAN (completeness) made it worse: harm 1041 -> 1220, dominance and dual bound both broken. Fifth cell where completeness pressure costs more than it recovers.",
+      "evidence": "eval/reports/steering_phase5e_decision_phase5e.json"
+    },
+    "sd-Deva|translategemma-12b": {
+      "reason": "Catastrophic: the 12b candidate went to language_failure, 38 of 44 rows unreadable, and the Devanagari anchor produced mixed-script output such as \"بدلون [को] محفوظ ڪيو\" - Arabic script with a Devanagari gloss inserted. Script anchors do not work on 12b for this cell.",
+      "evidence": "eval/reports/steering_phase5e_decision_phase5e.json"
+    },
+    "yi|index-translate-9b": {
+      "reason": "Harm 1167 -> 330 (drop 837, significant even at holmN 6) but the dual bound and abstention both fail: the gain was bought by moving currency rows ok -> uncertain and adding abstentions. Large effect, invalid shape.",
+      "evidence": "eval/reports/steering_phase5e_decision_phase5e.json"
+    },
+    "cv|translategemma-12b": {
+      "reason": "A_MEAN drop 420 against a 314 floor, but p 0.453 and dominance broken: the movement is not the arm, it is noise plus compensation.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "mg|translategemma-12b": {
+      "reason": "A_MEAN drop 268 below the 314 floor, dominance and dual bound broken.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "mi|translategemma-12b": {
+      "reason": "A_MEAN made it worse: harm 1898 -> 2180, abstention up.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "se|translategemma-12b": {
+      "reason": "A_MEAN made it worse: harm 1785 -> 2112, dominance broken.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "ji|translategemma-12b": {
+      "reason": "A_MEAN flat: harm 1718 -> 1713, drop 5 against a 314 floor. Completeness has nothing to recover on this cell.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "ckb|translategemma-12b": {
+      "reason": "Catastrophic: the candidate went to language_failure, 39 of 44 rows unreadable, zero usable rows. Second 12b completeness collapse in one night.",
+      "evidence": "eval/reports/steering_phase5f_decision_phase5f.json"
+    },
+    "as|translategemma-12b": {
+      "reason": "A_MEAN drop 203 below the 213 floor, dual bound and abstention both broken.",
+      "evidence": "eval/reports/steering_phase5g_decision_phase5g.json"
+    },
+    "cy|translategemma-12b": {
+      "reason": "A_MEAN drop 176 below the 213 floor, dominance broken.",
+      "evidence": "eval/reports/steering_phase5g_decision_phase5g.json"
+    },
+    "so|translategemma-12b": {
+      "reason": "A_MEAN drop 391 above the floor but dominance, dual bound and abstention all break: the movement is compensation.",
+      "evidence": "eval/reports/steering_phase5g_decision_phase5g.json"
+    },
+    "ug|translategemma-12b": {
+      "reason": "A_MEAN made it dramatically worse: harm 1660 -> 3163 (+1503).",
+      "evidence": "eval/reports/steering_phase5g_decision_phase5g.json"
+    },
+    "ku-Latn|translategemma-12b": {
+      "reason": "A_ROLE (actor/condition binding) made it worse: harm 1566 -> 1845, every gate broken.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "or|translategemma-12b": {
+      "reason": "A_ROLE dropped 217 against a 127 floor but broke dominance and the dual bound: compensation, not improvement.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "ga|translategemma-12b": {
+      "reason": "B_UI (screen-role sense) flat: harm 1653 -> 1659.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "st|translategemma-12b": {
+      "reason": "B_UI worse: harm 1888 -> 1924.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "tk|translategemma-12b": {
+      "reason": "B_UI worse: harm 1379 -> 1636, abstention up.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "xh|translategemma-12b": {
+      "reason": "B_UI below floor: drop 84 against a 127 floor.",
+      "evidence": "eval/reports/steering_phase5h_decision_phase5h.json"
+    },
+    "lu|index-translate-9b": {
+      "reason": "A_ANCHOR collapsed the cell: the candidate went to language_failure (36 critical) against a scored baseline. A bare language anchor does not hold 9b on this language.",
+      "evidence": "eval/reports/steering_phase5i_decision_phase5i.json"
+    },
+    "sc|index-translate-9b": {
+      "reason": "A_ANCHOR collapsed the cell: candidate language_failure (36 critical). The baseline is also unstable at that same boundary - its replicate judgement flipped to language_failure with 36 wrong-language rows - so this cell is a judge-stability warning as well as an arm failure.",
+      "evidence": "eval/reports/steering_phase5i_decision_phase5i.json"
+    },
+    "tw|index-translate-9b": {
+      "reason": "A_ANCHOR collapsed the cell: candidate language_failure (37 critical).",
+      "evidence": "eval/reports/steering_phase5i_decision_phase5i.json"
+    },
+    "za|index-translate-9b": {
+      "reason": "A_ANCHOR collapsed the cell: candidate language_failure (36 critical); the baseline replicate flipped the same way, so the cell sits on the language boundary.",
+      "evidence": "eval/reports/steering_phase5i_decision_phase5i.json"
+    },
+    "lu|translategemma-12b": {
+      "reason": "A_ANCHOR flat to slightly worse on 12b: harm 2771 -> 2806, and the 12b noise floor was unmeasurable in this round.",
+      "evidence": "eval/reports/steering_phase5i_decision_phase5i.json"
+    }
+  },
+  "kept_open": {
+    "an|index-translate-9b": "ACCEPTED: harm 2200 -> 1218, pAdj 0.049, every gate passes. The one shippable candidate so far.",
+    "os|index-translate-9b": "UNPROVEN, and a smaller family does NOT rescue it. Reviewed by kimi-k3.1-pro:low: re-labelling these measurements as one-cell rounds after seeing their p-values is outcome-dependent selection and holmN 1 would not restore a nominal 5 percent error rate. Only ji/9b (p 0.039) would even clear an uncorrected 0.05; si/12b (0.070) and os/9b (0.078) fail unadjusted too, so what they need is more rows, not a smaller denominator. Defensible path: pre-register the hypothesis, direction, analysis and sample size, then regenerate a FRESH sample and require the effect to survive it. If several of these are replicated in one family and any success may be claimed, use Holm across the replications.",
+    "ji|index-translate-9b": "UNPROVEN, and a smaller family does NOT rescue it. Reviewed by kimi-k3.1-pro:low: re-labelling these measurements as one-cell rounds after seeing their p-values is outcome-dependent selection and holmN 1 would not restore a nominal 5 percent error rate. Only ji/9b (p 0.039) would even clear an uncorrected 0.05; si/12b (0.070) and os/9b (0.078) fail unadjusted too, so what they need is more rows, not a smaller denominator. Defensible path: pre-register the hypothesis, direction, analysis and sample size, then regenerate a FRESH sample and require the effect to survive it. If several of these are replicated in one family and any success may be claimed, use Holm across the replications.",
+    "si|translategemma-12b": "UNPROVEN, and a smaller family does NOT rescue it. Reviewed by kimi-k3.1-pro:low: re-labelling these measurements as one-cell rounds after seeing their p-values is outcome-dependent selection and holmN 1 would not restore a nominal 5 percent error rate. Only ji/9b (p 0.039) would even clear an uncorrected 0.05; si/12b (0.070) and os/9b (0.078) fail unadjusted too, so what they need is more rows, not a smaller denominator. Defensible path: pre-register the hypothesis, direction, analysis and sample size, then regenerate a FRESH sample and require the effect to survive it. If several of these are replicated in one family and any success may be claimed, use Holm across the replications."
+  },
+  "unmeasured": {
+    "dz|translategemma-12b": "The judge failed three judgements on invalid responses (evidence strings not present in the row). No verdict exists; this cell is unmeasured, not closed.",
+    "pa-Arab|translategemma-12b": {
+      "cell": "pa-Arab|translategemma-12b",
+      "reason": "generation stalls at row 31 of 44",
+      "detail": "Two runs stopped at the same row with the model resident and a 150 s per-string timeout in force; the file was not advanced for over 100 minutes. Recorded as unmeasured so the night continues on cells that generate. This is not a verdict on the language or on the arm.",
+      "arm": "A_LANG",
+      "round": "phase5e",
+      "recordedAt": "2026-12-08T03:48:46.844Z",
+      "resume": "node .pi/scripts/measure_steering_arms.js --round=phase5e --arms-file=eval/steering/arms_phase5e_cand.json --families=translategemma-12b --targets=pa-Arab"
+    },
+    "dv|translategemma-12b": {
+      "cell": "dv|translategemma-12b",
+      "reason": "generation stalls at row 15 of 44",
+      "detail": "Row 15 fails three attempts under the 150 s timeout; with the retry-loop fix the cell stops and is recorded instead of hanging the round. Not a verdict on the language.",
+      "arm": "A_MEAN",
+      "round": "phase5g",
+      "recordedAt": "2026-12-08T08:30:47.965Z",
+      "resume": "node .pi/scripts/measure_steering_arms.js --round=phase5g --arms-file=eval/steering/arms_phase5g_cand.json --families=translategemma-12b --targets=dv"
+    },
+    "na|index-translate-9b": {
+      "cell": "na|index-translate-9b",
+      "reason": "baseline judged language_failure",
+      "detail": "The A0 baseline came back language_failure (36 critical, 0 usable rows) while its candidate scored, so no row-paired comparison exists. The cell cannot be read either way in this round.",
+      "arm": "A_ANCHOR",
+      "round": "phase5i",
+      "recordedAt": "2026-12-08T14:36:12.859Z",
+      "resume": "re-judge the A0 baseline for na/9b, then re-decide phase5i"
+    }
+  },
+  "reviewNotes": {
+    "selection": "2026-12-08 kimi-k3.1-pro:low: multiplicity rejection was correct; do not shrink holmN after observing p-values; fresh-sample replication is the only confirmatory route; one-cell families bound error per family, never across the programme.",
+    "anchorArm": "A bare target-language anchor (A_ANCHOR) does not hold index-translate-9b: on four of five 9b cells the candidate collapsed into language_failure while the baseline was scored. The accepted an/9b text is therefore not \"the language anchor\" - it carries orthography and format clauses, and it was measured on a cell that was already near-total wrong-language. Any future 9b arm must be measured as a whole text, never as an anchor alone."
+  }
+}

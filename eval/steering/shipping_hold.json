@@ -1,0 +1,54 @@
+{
+  "note": "Accepted, MEASURED and productised, but deliberately NOT shipped: the operator has not released it. The per-model mechanism exists in src/ and is inert while this file holds the only per-family text. Shipping is a data change: move the entry under `instructionByFamily` in eval/dataset/custom_steering_instructions.json and regenerate SteeringGenerated.kt. Nothing else is required. On 2026-12-10 the operator released three DIFFERENT entries (tt-Latn, bjn-Latn, uz-Cyrl) as explicit product decisions; they are recorded in eval/steering/operator_releases.json with certified:false and do not release the an/9b hold below.",
+  "status": "accepted-not-released",
+  "releasedBy": null,
+  "releasedAt": null,
+  "entries": {
+    "an": {
+      "instructionByFamily": {
+        "index-translate-9b": {
+          "text": "Translate into Aragonese, written in Latin script with its standard orthography. Keep the whole string in the target form from the first word to the last. Write every natural word in the target script, and leave format tokens in Latin letters.",
+          "words": 41
+        }
+      },
+      "evidence": {
+        "decision": "eval/reports/steering_phase5b_decision_phase5b.json",
+        "acceptedCells": [
+          {
+            "arm": "A_LANG",
+            "tag": "an",
+            "family": "index-translate-9b",
+            "effect": 982,
+            "words": 41
+          }
+        ],
+        "harm": "2200 -> 1218",
+        "noiseFloor": 188.25,
+        "pAdjusted": 0.04904,
+        "holmN": 1,
+        "rule": "ladder",
+        "round": "phase5b",
+        "decidedAt": "2026-12-07T23:06:55.746Z"
+      },
+      "whyItIsCellSpecific": "Anchoring alone does not reproduce this: wave i measured a bare language anchor on six wrong-language-dominant cells and it pushed four of five index-translate-9b cells INTO language_failure. The an/9b text carries orthography and format clauses and was measured on a cell whose baseline was already 24 of 44 rows wrong-language. Do not generalise it to another language, and do not assume it holds for another model family.",
+      "shippingRisk": "Production sends this text to index-translate-9b for every `an` row. That is the exact configuration measured, so the evidence transfers; it has not been re-measured on the shipping build.",
+      "releaseChecklist": [
+        "operator approval",
+        "move the entry into the dataset under instructionByFamily (from eval/steering/pending_shipping.json -> not yet created; the text lives in this file)",
+        "regenerate SteeringGenerated.kt and confirm the familyDirectives chunk contains one Triple",
+        "run SteeringInjectionTest, LanguageRoutingTest, RoutingSnapshotTest",
+        "re-measure on the shipping build before claiming an end-to-end effect"
+      ]
+    }
+  },
+  "operatorReleases": {
+    "at": "2026-12-10T13:54:33.840Z",
+    "entries": [
+      "tt-Latn",
+      "bjn-Latn",
+      "uz-Cyrl"
+    ],
+    "certified": false,
+    "record": "eval/steering/operator_releases.json"
+  }
+}

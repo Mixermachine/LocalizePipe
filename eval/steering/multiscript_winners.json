@@ -1,0 +1,177 @@
+{
+  "updatedAt": "2026-12-10T12:17:55.944Z",
+  "note": "Multi-script selections and their confirmation. A selection is a maximum of three shapes and is biased upward; only the confirmation number may be reported, and only when every gate passes on it.",
+  "configurations": [
+    {
+      "tag": "tt-Latn",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": {
+        "round": "ms8",
+        "harmBase": 3466,
+        "harmCand": 1454,
+        "harmDrop": 2012,
+        "floor": 240.4,
+        "pRaw": 0.00006604194641113291,
+        "pAdj": 0.0001981258392333987,
+        "holmThreshold": 0.00625,
+        "holmPass": true,
+        "gatesOk": true
+      },
+      "confirmation": {
+        "round": "msconf",
+        "baselineJudgeDefects": 26,
+        "candidateJudgeDefects": 11,
+        "drop": 15,
+        "floor": 14,
+        "pRaw": 0.00006103515625000003,
+        "pAdj": 0.01463,
+        "gates": {
+          "dropHalf": true,
+          "aboveFloor": true,
+          "significant": false,
+          "targetedFalls": true,
+          "secondaryCodesDoNotRise": false,
+          "noJudgeIncrease": true,
+          "floorMeasured": false,
+          "abstentionAndCompensationBothBounds": false,
+          "codeTotalsNotUp": true,
+          "evaluable": true,
+          "gate7": true
+        },
+        "accepted": false
+      },
+      "extraGenerationSamples": [
+        {
+          "round": "ms8c",
+          "arm": "A0",
+          "wrongLanguageRows": 24
+        },
+        {
+          "round": "ms8c",
+          "arm": "C1",
+          "wrongLanguageRows": 1
+        },
+        {
+          "round": "ms8c2",
+          "arm": "A0",
+          "note": "second fresh baseline sample"
+        },
+        {
+          "round": "ms8c2",
+          "arm": "A0b",
+          "note": "third fresh baseline sample"
+        },
+        {
+          "round": "ms8c2",
+          "arm": "C1"
+        },
+        {
+          "round": "ms8c2",
+          "arm": "C1b"
+        }
+      ],
+      "verdict": "reproducible-direction-not-certified",
+      "why": "The direction reproduces on three independent fresh pairs: the candidate removes the wrong-script output (24 wrong_language rows -> 1 in ms8c) and cuts judge defects 26 -> 11 in msconf with pAdj 0.0146. It is not certified because the confirmation round has a single replicate pair, so the noise floor cannot be measured (floorMeasured:false), and the abstention/dual-bound and secondary-code gates fail. No shipping claim is made.",
+      "shipping": "none",
+      "decisionAccepted": true,
+      "decisionFile": "eval/reports/steering_ms8_decision_ms8.json",
+      "certified": false,
+      "certification": null,
+      "certifiedAt": "2026-12-10",
+      "certificationSummary": "2026-12-10 (second pass): the tt-Latn certification was retracted. The confirmation rounds store floorHarm 954 and 370, not the selection round 240; at the confirming round floor the 99% LCB is negative. Zero cells are certified. See eval/steering/certifications.json retractions[0]."
+    },
+    {
+      "tag": "bjn-Latn",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": {
+        "round": "ms13",
+        "harmBase": 2584,
+        "harmCand": 810,
+        "harmDrop": 1774,
+        "floor": 192.66666666666666,
+        "pRaw": 0.0002212524414062494,
+        "pAdj": 0.0006637573242187483,
+        "holmThreshold": 0.00625,
+        "holmPass": true,
+        "gatesOk": true
+      },
+      "confirmation": {
+        "round": "ms13c",
+        "baselineJudgeDefects": 22,
+        "candidateJudgeDefects": 14,
+        "drop": 8,
+        "floor": 6,
+        "pRaw": 0.057373046875000125,
+        "pAdj": 0.6776,
+        "gates": {
+          "dropHalf": false,
+          "aboveFloor": true,
+          "significant": false,
+          "targetedFalls": true,
+          "secondaryCodesDoNotRise": false,
+          "noJudgeIncrease": true,
+          "floorMeasured": false,
+          "abstentionAndCompensationBothBounds": false,
+          "codeTotalsNotUp": true,
+          "evaluable": true,
+          "gate7": true
+        },
+        "accepted": false
+      },
+      "verdict": "not-certified-effect-shrinks-on-fresh-sample",
+      "why": "The selection drop was 1774 harm against a floor of 193, pAdj 0.0007. On fresh samples the same text moves judge defects 22 -> 14 with a drop of 8 against a floor of 6: pAdj 0.68, gates dropHalf/secondary/abstention/floorMeasure fail. The selection effect was inflated by the baseline draw - the same script lottery seen on tt-Latn. No shipping claim.",
+      "shipping": "none",
+      "decisionAccepted": false,
+      "decisionFile": "eval/reports/steering_ms13_decision_ms13.json"
+    },
+    {
+      "tag": "uz-Cyrl",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": {
+        "round": "ms14",
+        "harmBase": 2186,
+        "harmCand": 828,
+        "harmDrop": 1358,
+        "floor": 235,
+        "pRaw": 0.0013122558593749933,
+        "pAdj": 0.00393676757812498,
+        "holmThreshold": 0.005555555555555556,
+        "gatesOk": true,
+        "attemptsUsed": 3
+      },
+      "confirmation": {
+        "round": "ms14c",
+        "baselineJudgeDefects": 21,
+        "candidateJudgeDefects": 9,
+        "drop": 12,
+        "floor": 5,
+        "pRaw": 0.007537841796874977,
+        "pAdj": 0.02266,
+        "gates": {
+          "dropHalf": true,
+          "aboveFloor": true,
+          "significant": false,
+          "targetedFalls": true,
+          "secondaryCodesDoNotRise": false,
+          "noJudgeIncrease": true,
+          "floorMeasured": false,
+          "abstentionAndCompensationBothBounds": false,
+          "codeTotalsNotUp": false,
+          "evaluable": true,
+          "gate7": true
+        },
+        "accepted": false
+      },
+      "verdict": "not-certified-direction-reproduces",
+      "why": "Selection drop 1358 harm (pAdj 0.0026-0.004 across attempt counts, all gates). Fresh samples: judge defects 21 -> 9, drop 12 vs floor 5, pAdj 0.023, but floorMeasured/secondaryCodesDoNotRise/abstention/codeTotals fail, so the acceptance rule does not certify it. Third configuration where a large selection effect shrinks on fresh samples.",
+      "shipping": "none",
+      "decisionAccepted": false,
+      "decisionFile": "eval/reports/steering_ms14_decision_ms14b.json"
+    }
+  ],
+  "correction": "2026-12-10: the selection reports quoted the binary row statistic while the rule decided on a rank-move sign test, and the reporting script omitted the significance gate. Re-derived against the decision files: tt-Latn was ACCEPTED by the rule (acceptedCells, pAdj 0.0116); bjn-Latn (ladder p 0.061) and uz-Cyrl (significant false) were not. All three still ship as operator decisions with certified:false.",
+  "certificationNote": "2026-12-10 (second pass): the tt-Latn certification was retracted. The confirmation rounds store floorHarm 954 and 370, not the selection round 240; at the confirming round floor the 99% LCB is negative. Zero cells are certified. See eval/steering/certifications.json retractions[0]."
+}

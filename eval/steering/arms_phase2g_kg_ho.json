@@ -1,0 +1,39 @@
+{
+  "note": "Phase 2g: per-model steering. kg and ho on four families. A3PL carries a family-scoped directive: gemma models get a descriptive script/orthography directive, index-translate models get an imperative one. A0 is empty by construction. No texted arm reuses another arm text.",
+  "arms": {
+    "A0": {
+      "kg": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "ho": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      }
+    },
+    "A3PL": {
+      "kg": {
+        "axis": "script+completeness-per-model",
+        "textByFamily": {
+          "translategemma-12b": "Write Kikongo in Latin script with standard Kikongo orthography, using everyday Kongo words for buttons, menus, alerts and settings. Translate every string in full, keeping all of its meaning, and keep numbers, %s and ICU keywords in Latin letters.",
+          "translategemma-27b": "Write Kikongo in Latin script with standard Kikongo orthography, using everyday Kongo words for buttons, menus, alerts and settings. Translate every string in full, keeping all of its meaning, and keep numbers, %s and ICU keywords in Latin letters.",
+          "index-translate-9b": "Translate into Kikongo using Latin script and standard Kikongo spelling. Keep interface phrasing short and natural, translate every string completely, and keep numbers, %s and ICU keywords in Latin letters.",
+          "index-translate-35b": "Translate into Kikongo using Latin script and standard Kikongo spelling. Keep interface phrasing short and natural, translate every string completely, and keep numbers, %s and ICU keywords in Latin letters."
+        },
+        "words": 39
+      },
+      "ho": {
+        "axis": "script+completeness-per-model",
+        "textByFamily": {
+          "translategemma-12b": "Write Hiri Motu in Latin script with everyday Hiri Motu words for buttons, settings, alerts and menus. Translate every string in full, keeping every part of its meaning, and keep numbers, %s and ICU keywords in Latin letters.",
+          "translategemma-27b": "Write Hiri Motu in Latin script with everyday Hiri Motu words for buttons, settings, alerts and menus. Translate every string in full, keeping every part of its meaning, and keep numbers, %s and ICU keywords in Latin letters.",
+          "index-translate-9b": "Translate into Hiri Motu using Latin script and ordinary Hiri Motu phrasing. Keep interface wording short, translate each string completely, and keep numbers, %s and ICU keywords in Latin letters.",
+          "index-translate-35b": "Translate into Hiri Motu using Latin script and ordinary Hiri Motu phrasing. Keep interface wording short, translate each string completely, and keep numbers, %s and ICU keywords in Latin letters."
+        },
+        "words": 38
+      }
+    }
+  }
+}
