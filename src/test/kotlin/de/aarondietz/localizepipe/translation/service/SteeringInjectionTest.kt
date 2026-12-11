@@ -61,4 +61,42 @@ class SteeringInjectionTest {
         }
         assertEquals(SteeringGenerated.count, reached)
     }
+
+    @Test
+    fun aPerModelDirectiveIsUsedForItsOwnModelOnly() {
+        // A directive is a property of one (model, language) pair, so the accessor must answer per pair and fall
+        // back to the language-level text. The data is deliberately empty right now: the one accepted per-model
+        // text is held in eval/steering/shipping_hold.json and is NOT released, so this test asserts the contract
+        // on whatever data exists rather than assuming a particular entry is live.
+        for ((tag, familyId, text) in SteeringGenerated.familyDirectives) {
+            assertEquals(text, service.resolveInstructions(null, tag, tag, familyId))
+            assertEquals(text, SteeringGenerated.directive(tag, familyId))
+        }
+        if (SteeringGenerated.familyDirectives.isEmpty()) {
+            // With no released per-model text, every model must receive exactly the language-level directive:
+            // a held text that leaked into production would fail here.
+            for ((tag, directive) in SteeringGenerated.directives) {
+                for (familyId in listOf("index-translate-9b", "translategemma-12b", "translategemma-27b")) {
+                    assertEquals("held per-model text must not be live for $tag/$familyId", directive, SteeringGenerated.directive(tag, familyId))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun aFamilyTextIsNeverReturnedForAnotherFamily() {
+        // The guard, stated positively: every per-model entry answers for its own pair and for nothing else, and
+        // every other family gets the same answer the language-level path gives.
+        for ((tag, familyId, text) in SteeringGenerated.familyDirectives) {
+            assertEquals(text, SteeringGenerated.directive(tag, familyId))
+            for (other in listOf("translategemma-12b", "translategemma-27b", "index-translate-35b", "index-translate-9b")) {
+                if (other == familyId) continue
+                assertEquals(
+                    "$tag/$other must not receive the $familyId text",
+                    SteeringGenerated.directive(tag),
+                    SteeringGenerated.directive(tag, other),
+                )
+            }
+        }
+    }
 }

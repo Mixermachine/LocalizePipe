@@ -219,7 +219,11 @@ class LocalAiTranslationService(
                 targetLangCode = targetLangCode,
                 promptTarget = targetLabelFor(rowTemplateId, targetLangCode, effectiveLocaleTag),
                 suppressThinking = rowTemplateId?.contains("think") == true,
-                languageInstructions = resolveInstructions(langSettings, effectiveLocaleTag, row.localeTag),
+                languageInstructions = resolveInstructions(
+                    langSettings, effectiveLocaleTag, row.localeTag,
+                    // The measured text is a property of this model, not of the language alone.
+                    ModelRouting.familyForTag(modelForRow)?.familyId,
+                ),
                 modelOverride = modelForRow,
                 onChunk = { partialText, speed ->
                     if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.LOADING) {
@@ -316,12 +320,16 @@ class LocalAiTranslationService(
         langSettings: LanguageSettings?,
         effectiveLocaleTag: String,
         rowLocaleTag: String,
+        familyId: String? = null,
     ): String? {
         val explicit = langSettings?.instructions?.takeIf { it.isNotBlank() }
         if (explicit != null) return explicit
-        val generated = SteeringGenerated.directive(effectiveLocaleTag)
-            ?: SteeringGenerated.directive(rowLocaleTag)
-            ?: LanguageTagResolver.displayTag(effectiveLocaleTag)?.let { SteeringGenerated.directive(it) }
+        // Per-model first: the same language can ship two different texts, one per model family, because the text
+        // that beats the incumbent on one is often the text that loses on the other. directive(tag, null) is the
+        // language-level text, so the older language-only path keeps its exact behaviour.
+        val generated = SteeringGenerated.directive(effectiveLocaleTag, familyId)
+            ?: SteeringGenerated.directive(rowLocaleTag, familyId)
+            ?: LanguageTagResolver.displayTag(effectiveLocaleTag)?.let { SteeringGenerated.directive(it, familyId) }
         if (generated != null) {
             LOG.debug("Using measured steering directive for '$effectiveLocaleTag' from ${SteeringGenerated.DATASET_VERSION}")
         }

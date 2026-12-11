@@ -1,9 +1,9 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: .pi/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-cc32c1dc9b372bf4
-// export contentHash: cc32c1dc9b372bf43dcb9d040d664b08e87d33eb24fdb9457c1ab0f766c00140
+// datasetVersion: dsv-91e8553521d67b24
+// export contentHash: 91e8553521d67b240ea0baa733f1e29c5987c8807d379b342ac19149aecabcdc
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
-// Supplied per-language directives, separate from the routing table because they change on a different cadence (D6).
+// Supplied per-language directives, separate from the routing table because they change on a different cadence (D6). Per-model entries follow the language-level fallback.
 package de.aarondietz.localizepipe.generated
 
 private object SteeringChunk0 {
@@ -20,6 +20,7 @@ private object SteeringChunk0 {
         "be" to "Translate into standard Belarusian written in the Cyrillic alphabet (using specific letters ў, і). Use standard Belarusian UI microcopy for actions and dialogs. Keep format specifiers in Latin ASCII.",
         "bg" to "Translate into contemporary Bulgarian written in the Cyrillic alphabet. Use standard Bulgarian terminology for mobile buttons, dialogs, and alerts. Write all natural language in Cyrillic letters.",
         "bh" to "Translate into natural standard Bhojpuri/Bihari mobile UI microcopy in Devanagari script. Use concise polite imperative forms for action buttons and keep all format specifiers in Latin ASCII.",
+        "bjn-Latn" to "Translate into natural standard Banjar in Latin script as concise mobile interface microcopy. Use the established Banjar terms for actions, settings and alerts, with the case endings and agreement that ordinary Banjar writing uses. Keep the register consistent with short app labels.",
         "bn" to "Translate into standard Bengali written in the Bengali script. Use natural phrasing for mobile buttons and alerts. Keep format tokens (such as %s, %1\$s, %.1f) and ICU keywords (#, count) in Latin ASCII.",
         "bo" to "Translate into natural standard Tibetan mobile UI microcopy in Tibetan script with standard tsheg punctuation. Use concise polite phrasing for buttons and keep all format specifiers in Latin ASCII.",
         "ca" to "Translate into natural standard Catalan mobile UI microcopy. Use concise imperative verb forms for action buttons and standard infinitive for dialogs. Apply standard apostrophe elision before vowels and specifiers, and preserve all format specifiers and HTML tags intact.",
@@ -47,12 +48,12 @@ private object SteeringChunk0 {
         "gu" to "Translate into natural standard Gujarati mobile UI microcopy in Gujarati script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs. Keep all format specifiers (%s, %1\$s, %d) and HTML markup intact in Latin ASCII.",
         "ha" to "Translate into standard Hausa mobile UI microcopy written in Latin Boko script using the hooked glottal and implosive letters. Use concise imperative verb forms for action buttons.",
         "he" to "Translate into standard modern Hebrew mobile UI microcopy written in Hebrew script. Use concise masculine imperative forms for buttons and accurate context disambiguation for dialogs.",
-        "hi" to "Translate into natural standard Hindi mobile UI microcopy in Devanagari script. Use concise respectful polite imperative forms for action buttons and clear phrasing for alerts. Copy every placeholder token, format specifier, XML tag and currency symbol character for character in Latin ASCII.",
     )
 }
 
 private object SteeringChunk1 {
     val entries: List<Pair<String, String>> = listOf(
+        "hi" to "Translate into natural standard Hindi mobile UI microcopy in Devanagari script. Use concise respectful polite imperative forms for action buttons and clear phrasing for alerts. Copy every placeholder token, format specifier, XML tag and currency symbol character for character in Latin ASCII.",
         "ht" to "Translate into standard Haitian Creole (Kreyòl Ayisyen) mobile UI microcopy. Use concise active imperative verb forms for buttons and clear standard phrasing for system dialogs.",
         "hu" to "Translate into standard Hungarian (Magyar) mobile UI microcopy. Use concise infinitive or imperative verb forms for buttons and accurate agglutinative case suffixes for dialogs.",
         "hy" to "Translate into natural standard Armenian mobile UI microcopy in Armenian script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Keep all format specifiers and HTML markup intact in Latin ASCII.",
@@ -92,14 +93,15 @@ private object SteeringChunk1 {
         "pa-Arab" to "Translate strictly into Western Punjabi written exclusively in Shahmukhi Perso-Arabic script (اردو/شاہ مکھی) right-to-left. Every word must be written in Arabic/Nastaliq letters. Use concise polite imperatives for buttons.",
         "pl" to "Translate into natural standard Polish mobile UI microcopy. Use concise polite imperative forms (-cie) or standard infinitive for buttons and alerts. Preserve grammatical case endings after numbers and keep all format specifiers and HTML tags intact.",
         "ps" to "Translate into standard Pashto mobile UI microcopy written in Pashto Arabic script. Use concise imperative verb forms for action buttons and clear dialog phrasing.",
-        "rm" to "Translate into standard Romansh (Rumantsch Grischun) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for system notifications.",
     )
 }
 
 private object SteeringChunk2 {
     val entries: List<Pair<String, String>> = listOf(
+        "rm" to "Translate into standard Romansh (Rumantsch Grischun) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for system notifications.",
         "rn" to "Translate into natural standard Rundi (Kirundi) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
         "rw" to "Translate into natural standard Kinyarwanda mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
+        "sa" to "Write Sanskrit in Devanagari script with classical Sanskrit vocabulary. Translate every string in full, preserving all of its meaning in concise interface phrasing, and keep numbers, %s and ICU keywords in Latin letters.",
         "sd-Arab" to "Translate into standard Sindhi written exclusively in the Sindhi Arabic-Persian alphabet. Use concise active imperative verb forms for buttons and clear phrasing for system dialogs.",
         "sd-Deva" to "Translate strictly into standard Sindhi mobile UI microcopy written exclusively in Devanagari script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Preserve all format specifiers and HTML tags intact in Latin ASCII.",
         "se" to "Translate into natural standard Northern Sami mobile UI microcopy with standard orthography (č, đ, ŋ, š, ŧ, ž). Use concise imperative verb forms for buttons and preserve format specifiers intact.",
@@ -125,23 +127,34 @@ private object SteeringChunk2 {
         "tk-Latn" to "Translate into standard Turkmen written exclusively in the official Latin alphabet using Turkmen letters (ý, ž, ä, ö, ü, ş, ç, ň). Write all natural words in Latin script; never introduce Cyrillic or Arabic letters. Use clear, modern Turkmen mobile application terminology for UI buttons, alerts, and settings. Keep all ASCII format tokens intact.",
         "tl" to "Translate into natural standard Tagalog (Filipino) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Preserve all format specifiers and HTML tags in their exact ASCII form.",
         "tt" to "Translate into standard Tatar mobile UI microcopy written in the full Tatar Cyrillic alphabet. Use concise imperative verb forms for buttons and dialogs.",
+        "tt-Latn" to "Translate into natural standard Tatar in Latin script as concise mobile interface microcopy. Use the established Tatar terms for actions, settings and alerts, with the case endings and agreement that ordinary Tatar writing uses. Keep the register consistent with short app labels.",
         "ug" to "Translate into standard Uyghur mobile UI microcopy written exclusively in Uyghur Arabic script. Use concise imperative forms for buttons and accurate grammatical suffixes.",
         "ur" to "Translate into natural contemporary Urdu written in the Nastaliq / Arabic script right-to-left. Use standard mobile UI terminology for actions and dialogs. Keep format specifiers in Latin ASCII.",
         "uz" to "Translate into natural standard Uzbek mobile UI microcopy in Latin script with standard modifier letters (oʻ, gʻ). Use concise imperative verb forms for action buttons and preserve all format specifiers and HTML markup intact.",
+        "uz-Cyrl" to "Translate into natural standard Uzbek in Cyrillic script as concise mobile interface microcopy. Use the established Uzbek terms for actions, settings and alerts, with the case endings and agreement that ordinary Uzbek writing uses. Keep the register consistent with short app labels.",
         "uz-Latn" to "Translate into natural standard Uzbek (Latin) mobile UI microcopy. Use concise 2nd-person imperative forms for action buttons and standard infinitive for dialogs.",
         "xh" to "Translate into standard isiXhosa mobile UI microcopy. Use concise active imperative verb forms for buttons and accurate noun-class concords for system alerts and notifications.",
         "xsr-Tibt" to "Translate into natural standard Sherpa mobile UI microcopy in Tibetan script. Use concise polite phrasing for action buttons and keep all format specifiers intact in Latin ASCII.",
         "yi" to "Translate strictly into standard Yiddish mobile UI microcopy written exclusively in the Hebrew alphabet with standard YIVO orthography. Use concise imperative verb forms for action buttons and clear right-to-left phrasing. Preserve all format specifiers and HTML tags intact in Latin ASCII.",
         "yo" to "Translate into natural standard Yoruba mobile UI microcopy with standard diacritics and tone marks (ẹ, ọ, ṣ). Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
         "zh" to "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and alerts. Preserve all English format specifiers (%s, %1\$s, %d) and HTML markup intact without spaces.",
+    )
+}
+
+private object SteeringChunk3 {
+    val entries: List<Pair<String, String>> = listOf(
         "zh-CN" to "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and dialogs. Copy every placeholder token, format specifier, XML tag and currency symbol exactly character for character without spaces.",
         "zh-TW" to "Translate strictly into standard Traditional Chinese for Taiwan (繁體中文/正體字). Write all characters in Traditional Chinese glyphs using standard Taiwanese mobile UI terminology (選填、本機、執行、線上、儲存、長度).",
         "zu" to "Translate into natural standard Zulu mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Maintain accurate noun class prefix concord and preserve all format specifiers and HTML markup intact.",
     )
 }
 
+private object SteeringFamilyChunk0 {
+    val entries: List<Triple<String, String, String>> = emptyList()
+}
+
 object SteeringGenerated {
-    const val DATASET_VERSION: String = "dsv-cc32c1dc9b372bf4"
+    const val DATASET_VERSION: String = "dsv-91e8553521d67b24"
 
     private val byTag: Map<String, String> by lazy {
         directives.associateBy({ it.first }, { it.second })
@@ -150,10 +163,28 @@ object SteeringGenerated {
     val directives: List<Pair<String, String>> =
         SteeringChunk0.entries +
             SteeringChunk1.entries +
-            SteeringChunk2.entries
+            SteeringChunk2.entries +
+            SteeringChunk3.entries
+
+    /** (tag, familyId, text) only where a text was measured for that model and beat the fallback. */
+    val familyDirectives: List<Triple<String, String, String>> =
+        SteeringFamilyChunk0.entries
+
+    private val byTagFamily: Map<String, String> by lazy {
+        familyDirectives.associateBy({ it.first + "|" + it.second }, { it.third })
+    }
 
     /** Directive for a tag, or null when none was ever measured (112 of 231 today). */
     fun directive(tag: String): String? = byTag[tag]
+
+    /**
+     * Directive for one model: the per-model text when one was measured, otherwise the language-level text.
+     * Never answers with another family's text, because a per-model win is evidence about that pair only.
+     */
+    fun directive(tag: String, familyId: String?): String? {
+        if (familyId != null) byTagFamily[tag + "|" + familyId]?.let { return it }
+        return byTag[tag]
+    }
 
     val count: Int get() = directives.size
 }
