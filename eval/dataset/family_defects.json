@@ -1,0 +1,21 @@
+{
+  "note": "A family-level defect is a recorded measurement that a language does NOT work on a particular model family. It exists so that a language which works on one family is not silently run on another that was measured as broken for it. Policy file: eval/language_status.json. Routing: eval/dataset/routing_dataset.json.",
+  "updatedAt": "2026-12-10",
+  "defects": [
+    {
+      "tag": "cnr-Cyrl",
+      "language": "cnr",
+      "allowedFamilies": ["translategemma-27b"],
+      "blockedFamilies": ["index-translate-9b", "translategemma-12b", "index-translate-35b"],
+      "measured": {
+        "translategemma-27b": { "tier": "GOOD", "score": 7.71 },
+        "translategemma-12b": { "tier": "NOT_RECOMMENDED", "score": 6.89, "knockout": "script fidelity 7.5 < 9.0" },
+        "index-translate-9b": { "tier": "NOT_RECOMMENDED", "score": 5.98 },
+        "index-translate-35b": { "tier": "NOT_RECOMMENDED", "score": 7.11 }
+      },
+      "instrument": "ec907e04beca07b5",
+      "decidedBy": "operator 2026-12-10: 'When cnr-Cyrl works on 27b this is a very good sign. When it is defective on 9b or 12b we should just write this down. It should not run on 12b or 9b then.'",
+      "runtimeState": "RECORDED ONLY. The generated table carries bestFamily and minSufficientFamily, but no runtime gate refuses a family whose cell is NOT_RECOMMENDED for a language: minSufficientFamily is display-only (LanguageEvidenceReport). Enforcing the block needs a routing change."
+    }
+  ]
+}

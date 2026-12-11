@@ -20,8 +20,8 @@ class LanguageRoutingTest {
 
     @Test
     fun datasetCarriesAllTargetLanguages() {
-        assertEquals(231, LanguageRoutingGenerated.all.size)
-        assertEquals(231, LanguageRoutingGenerated.all.map { it.tag }.toSet().size)
+        assertEquals(271, LanguageRoutingGenerated.all.size)
+        assertEquals(271, LanguageRoutingGenerated.all.map { it.tag }.toSet().size)
         // Four families per language, always emitted together: a language without its four
         // cells would make "not measured" indistinguishable from "family missing".
         for (language in LanguageRoutingGenerated.all) {
@@ -115,8 +115,11 @@ class LanguageRoutingTest {
                 assertFalse("${language.tag} is INDETERMINATE but a family reaches ACCEPTABLE", reaches)
             }
         }
-        // 75 all-four-measured-and-bad languages; the other 53 that reach nothing lack data.
-        assertEquals(75, redFloor)
+        // 73 all-four-measured-and-bad languages; the other 198 that reach nothing lack data. The count moved from
+        // 75 when routing was re-exported over all 271 targets on 2026-12-10: sa and bjn-Latn lost the measured cells
+        // that had been counted for them, and the 40 script-coverage tags enter as INDETERMINATE (no data), not as
+        // UNSUPPORTED_LOCAL, because UNSUPPORTED_LOCAL is a claim about measurement, not about expectation.
+        assertEquals(73, redFloor)
     }
 
     @Test
@@ -188,9 +191,13 @@ class LanguageRoutingTest {
 
     @Test
     fun steeringCoversOnlyMeasuredDirectives() {
-        // 119 of 231 tags shipped a measured directive; the rest resolve to null, which is the
-        // honest answer for a language nobody ever measured steering on (D6).
-        assertEquals(119, SteeringGenerated.count)
+        // 123 of 271 tags ship a directive; the rest resolve to null, which is the honest answer for a language
+        // nobody ever measured steering on (D6). 119 -> 120 when `sa` was promoted from the steering programme, and
+        // 120 -> 123 when the operator released tt-Latn, bjn-Latn and uz-Cyrl on 2026-12-10. Those three are NOT
+        // certified: they reproduced their direction on fresh samples but failed the acceptance gates, and the release
+        // is recorded in eval/steering/operator_releases.json so the decision stays reviewable against its evidence.
+        // The dataset is the source of truth, so the fixture follows it rather than the reverse.
+        assertEquals(123, SteeringGenerated.count)
         assertNull(SteeringGenerated.directive("aa"))
         val ar = SteeringGenerated.directive("ar")
         assertNotNull(ar)
