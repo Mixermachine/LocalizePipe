@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-12T01:16:19.358Z",
+  "note": "Scoring for one round. One generation pair per tag: keep/revert/undetermined, never a certification. Band is the judge q95; safety is the rank-0 count compared with the judge flip q95, with both reported.",
+  "round": "planC2b",
+  "armsFile": "eval\\steering\\arms_planC2b.json",
+  "band": 335,
+  "rank0FlipQ95": 3,
+  "judgeNoiseN": 343,
+  "family": "translategemma-12b",
+  "promptGate": "STAGED under this promptVersion; the field is written by the stager, so a mismatch is a staging error and cannot prove a cell was measured under a different prompt. Real evidence for provenance is modelGate + the directive hashes.",
+  "modelGate": "translategemma:12b-opt",
+  "instrument": "ec907e04beca07b5",
+  "totals": {
+    "tags": 2,
+    "byVerdict": {
+      "keep": 1,
+      "undetermined": 1
+    }
+  },
+  "revertsWithoutLine": [],
+  "undetermined": [
+    "uz-Cyrl"
+  ],
+  "rows": [
+    {
+      "tag": "tt-Latn",
+      "verdict": "keep",
+      "why": "harm falls 2117 (> band 335) with rank-0 32->10 and dominance intact",
+      "shippedWords": 42,
+      "revertLine": "operator_releases.json",
+      "instrument": "ec907e04beca07b5",
+      "rows": 44,
+      "sameRows": true,
+      "Hb": [
+        32,
+        6,
+        2,
+        2,
+        2
+      ],
+      "Hc": [
+        10,
+        12,
+        7,
+        10,
+        5
+      ],
+      "harmBase": 3268,
+      "harmCand": 1151,
+      "drop": 2117,
+      "rank0Base": 32,
+      "rank0Cand": 10,
+      "rank0Delta": -22,
+      "better": 25,
+      "worse": 2,
+      "dominance": true
+    },
+    {
+      "tag": "uz-Cyrl",
+      "verdict": "undetermined",
+      "why": "harm change -186 is inside the band 335",
+      "shippedWords": 42,
+      "revertLine": "operator_releases.json",
+      "instrument": "ec907e04beca07b5",
+      "rows": 44,
+      "sameRows": true,
+      "Hb": [
+        8,
+        12,
+        6,
+        6,
+        12
+      ],
+      "Hc": [
+        10,
+        12,
+        1,
+        7,
+        14
+      ],
+      "harmBase": 944,
+      "harmCand": 1130,
+      "drop": -186,
+      "rank0Base": 8,
+      "rank0Cand": 10,
+      "rank0Delta": 2,
+      "better": 8,
+      "worse": 12,
+      "dominance": false
+    }
+  ]
+}
