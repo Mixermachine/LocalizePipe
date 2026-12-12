@@ -1,0 +1,1319 @@
+{
+  "rule": "ladder",
+  "round": "ms15",
+  "baseline": "A0",
+  "baselineReplicate": "A0r2",
+  "candidates": [
+    "T1a",
+    "T1b",
+    "T1c"
+  ],
+  "selectionFamilies": [
+    "index-translate-9b",
+    "translategemma-12b"
+  ],
+  "identity": {
+    "instrument": "ec907e04beca07b5",
+    "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a"
+  },
+  "armsFile": "eval\\steering\\arms_ms15.json",
+  "armsSha256": "af28e77bfa3075c6359ea81706e3e9f036b36020da54eb954da945aa9a611d26",
+  "lintRecord": "eval\\reports\\steering_arms_lint_arms_ms15.json",
+  "lintTextsChecked": 12,
+  "holmN": 12,
+  "holmPadding": 0,
+  "declaredHolmN": null,
+  "plannedComparisons": 18,
+  "gatedComparisons": 12,
+  "diagnosticComparisons": 0,
+  "shipping": {
+    "lif-Deva": [
+      "index-translate-9b",
+      "translategemma-12b"
+    ],
+    "lif-Limb": [
+      "index-translate-9b",
+      "translategemma-12b"
+    ]
+  },
+  "acceptedCells": [],
+  "acceptedCellCount": 0,
+  "familywiseFalseAcceptProbabilityUnderGlobalNull": 0.05,
+  "expectedFalsePassesWithoutMultiplicityControl": 0.6,
+  "noiseFloor": {
+    "index-translate-9b": {
+      "rows": 44,
+      "flips": 0,
+      "pairs": 1,
+      "skippedLanguageFailure": 1,
+      "rate": 0,
+      "floorRows": 5,
+      "floorMeasured": false,
+      "harmPairs": 1,
+      "harmDiffSum": 0,
+      "harmDiffMax": 0,
+      "floorHarm": 1,
+      "harmFloorMeasured": false
+    },
+    "translategemma-12b": {
+      "rows": 88,
+      "flips": 3,
+      "pairs": 2,
+      "skippedLanguageFailure": 1,
+      "rate": 0.03409090909090909,
+      "floorRows": 5,
+      "floorMeasured": true,
+      "harmPairs": 2,
+      "harmDiffSum": 294,
+      "harmDiffMax": 187,
+      "floorHarm": 294,
+      "harmFloorMeasured": true
+    }
+  },
+  "weakFloors": [
+    "index-translate-9b"
+  ],
+  "unreplicatedCells": [],
+  "comparisons": 12,
+  "acceptedComparisons": 0,
+  "acceptedTargets": [],
+  "acceptedCellList": [],
+  "numericWinnersNotSelected": [],
+  "inconsistentAccepted": 0,
+  "provisional": true,
+  "comparisons_detail": [
+    {
+      "arm": "T1a",
+      "tag": "lif-Deva",
+      "family": "index-translate-9b",
+      "targeted": "wrong_language",
+      "axis": "script-language",
+      "ladder": null,
+      "wordsForComparison": 46,
+      "baseline": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 0,
+      "relDrop": 0,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": true,
+        "noJudgeIncrease": true,
+        "floorMeasured": false,
+        "abstentionAndCompensationBothBounds": true,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "T1a",
+      "tag": "lif-Deva",
+      "family": "translategemma-12b",
+      "targeted": "wrong_language",
+      "axis": "script-language",
+      "ladder": null,
+      "wordsForComparison": 46,
+      "baseline": {
+        "J": 36,
+        "ok": 0,
+        "m": 0,
+        "U": 7,
+        "codes": {
+          "wrong_language": 36,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 7
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 7
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 9,
+        "ok": 0,
+        "m": 0,
+        "U": 30,
+        "codes": {
+          "not_translation": 3,
+          "wrong_language": 2,
+          "meaning": 3,
+          "omission": 1,
+          "format_markup": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 5,
+            "m": 0,
+            "U": 30
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 5,
+            "m": 0,
+            "U": 30
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 27,
+      "relDrop": 0.75,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": true,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "T1a",
+      "tag": "lif-Limb",
+      "family": "index-translate-9b",
+      "invalid": "baseline cell missing",
+      "accepted": false,
+      "gates": null,
+      "targeted": "wrong_language",
+      "p": null,
+      "pAdj": 1,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "diagnostic": false,
+      "holmN": 12
+    },
+    {
+      "arm": "T1a",
+      "tag": "lif-Limb",
+      "family": "translategemma-12b",
+      "targeted": "wrong_language",
+      "axis": "script-language",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            36,
+            1,
+            2,
+            1,
+            4
+          ],
+          "candidate": [
+            15,
+            1,
+            1,
+            2,
+            25
+          ]
+        },
+        "harmBase": 3617,
+        "harmCand": 1515,
+        "harmDrop": 2102,
+        "floorHarm": 294,
+        "harmFloorMeasured": true,
+        "dominanceOk": true,
+        "better": 23,
+        "worse": 2,
+        "brevitySuppressed": 2,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": 0.583,
+        "pRaw": 0.00001943111419677733,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": true,
+          "harmDrop": true,
+          "abstention": false,
+          "significant": true,
+          "provenance": true
+        },
+        "p": 0.00001943
+      },
+      "wordsForComparison": 46,
+      "baseline": {
+        "J": 36,
+        "ok": 0,
+        "m": 0,
+        "U": 4,
+        "codes": {
+          "wrong_language": 31,
+          "format_markup": 4,
+          "meaning": 5,
+          "not_translation": 4,
+          "omission": 1,
+          "other": 1,
+          "untranslated": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 1,
+            "M": 3,
+            "m": 0,
+            "U": 4
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 3,
+            "m": 0,
+            "U": 5
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 15,
+        "ok": 0,
+        "m": 1,
+        "U": 24,
+        "codes": {
+          "not_translation": 10,
+          "wrong_language": 2,
+          "omission": 4,
+          "meaning": 3,
+          "format_markup": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 3,
+            "m": 1,
+            "U": 24
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 3,
+            "m": 1,
+            "U": 24
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 21,
+      "relDrop": 0.583,
+      "floor": 5,
+      "improved": 21,
+      "worsened": 0,
+      "p": 9.537e-7,
+      "pRaw": 9.536743164062499e-7,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": true,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 0.0001943,
+      "accepted": false
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Deva",
+      "family": "index-translate-9b",
+      "targeted": "meaning",
+      "axis": "terminology",
+      "ladder": null,
+      "wordsForComparison": 42,
+      "baseline": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 0,
+      "relDrop": 0,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": true,
+        "noJudgeIncrease": true,
+        "floorMeasured": false,
+        "abstentionAndCompensationBothBounds": true,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Deva",
+      "family": "translategemma-12b",
+      "targeted": "meaning",
+      "axis": "terminology",
+      "ladder": null,
+      "wordsForComparison": 42,
+      "baseline": {
+        "J": 36,
+        "ok": 0,
+        "m": 0,
+        "U": 7,
+        "codes": {
+          "wrong_language": 36,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 7
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 7
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 3,
+        "ok": 0,
+        "m": 0,
+        "U": 38,
+        "codes": {
+          "not_translation": 2,
+          "meaning": 1,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 1,
+            "M": 2,
+            "m": 0,
+            "U": 38
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 2,
+            "m": 0,
+            "U": 39
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 33,
+      "relDrop": 0.917,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": true,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Limb",
+      "family": "index-translate-9b",
+      "invalid": "baseline cell missing",
+      "accepted": false,
+      "gates": null,
+      "targeted": "meaning",
+      "p": null,
+      "pAdj": 1,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "diagnostic": false,
+      "holmN": 12
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Limb",
+      "family": "translategemma-12b",
+      "targeted": "meaning",
+      "axis": "terminology",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            36,
+            1,
+            2,
+            1,
+            4
+          ],
+          "candidate": [
+            4,
+            0,
+            3,
+            3,
+            34
+          ]
+        },
+        "harmBase": 3617,
+        "harmCand": 412,
+        "harmDrop": 3205,
+        "floorHarm": 294,
+        "harmFloorMeasured": true,
+        "dominanceOk": true,
+        "better": 34,
+        "worse": 3,
+        "brevitySuppressed": 2,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": 0.861,
+        "pRaw": 1.2331292964518076e-7,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": true,
+          "harmDrop": true,
+          "abstention": false,
+          "significant": true,
+          "provenance": true
+        },
+        "p": 1.233e-7
+      },
+      "wordsForComparison": 42,
+      "baseline": {
+        "J": 36,
+        "ok": 0,
+        "m": 0,
+        "U": 4,
+        "codes": {
+          "wrong_language": 31,
+          "format_markup": 4,
+          "meaning": 5,
+          "not_translation": 4,
+          "omission": 1,
+          "other": 1,
+          "untranslated": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 1,
+            "M": 3,
+            "m": 0,
+            "U": 4
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 3,
+            "m": 0,
+            "U": 5
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 5,
+        "ok": 0,
+        "m": 1,
+        "U": 33,
+        "codes": {
+          "format_markup": 1,
+          "not_translation": 2,
+          "meaning": 2,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 4,
+            "m": 1,
+            "U": 33
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 4,
+            "m": 1,
+            "U": 33
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 31,
+      "relDrop": 0.861,
+      "floor": 5,
+      "improved": 32,
+      "worsened": 1,
+      "p": 7.916e-9,
+      "pRaw": 7.916241884231637e-9,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": true,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": true,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 0.00000148,
+      "accepted": false
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Deva",
+      "family": "index-translate-9b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": null,
+      "wordsForComparison": 39,
+      "baseline": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 42,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 42,
+          "untranslated": 0
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 0,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 0,
+      "relDrop": 0,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": true,
+        "noJudgeIncrease": true,
+        "floorMeasured": false,
+        "abstentionAndCompensationBothBounds": true,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Deva",
+      "family": "translategemma-12b",
+      "invalid": "candidate cell missing",
+      "accepted": false,
+      "gates": null,
+      "targeted": "omission",
+      "p": null,
+      "pAdj": 1,
+      "gate7": {
+        "provenancePresent": false,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "diagnostic": false,
+      "holmN": 12
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Limb",
+      "family": "index-translate-9b",
+      "invalid": "baseline cell missing",
+      "accepted": false,
+      "gates": null,
+      "targeted": "omission",
+      "p": null,
+      "pAdj": 1,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "diagnostic": false,
+      "holmN": 12
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Limb",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            36,
+            1,
+            2,
+            1,
+            4
+          ],
+          "candidate": [
+            5,
+            0,
+            5,
+            6,
+            28
+          ]
+        },
+        "harmBase": 3617,
+        "harmCand": 521,
+        "harmDrop": 3096,
+        "floorHarm": 294,
+        "harmFloorMeasured": true,
+        "dominanceOk": true,
+        "better": 34,
+        "worse": 4,
+        "brevitySuppressed": 2,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": false,
+        "relDropReported": 0.778,
+        "pRaw": 6.038535502739201e-7,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": true,
+          "harmDrop": true,
+          "abstention": false,
+          "significant": true,
+          "provenance": true
+        },
+        "p": 6.039e-7
+      },
+      "wordsForComparison": 39,
+      "baseline": {
+        "J": 36,
+        "ok": 0,
+        "m": 0,
+        "U": 4,
+        "codes": {
+          "wrong_language": 31,
+          "format_markup": 4,
+          "meaning": 5,
+          "not_translation": 4,
+          "omission": 1,
+          "other": 1,
+          "untranslated": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 1,
+            "M": 3,
+            "m": 0,
+            "U": 4
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 3,
+            "m": 0,
+            "U": 5
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 8,
+        "ok": 0,
+        "m": 2,
+        "U": 26,
+        "codes": {
+          "other": 3,
+          "not_translation": 4,
+          "format_markup": 1,
+          "meaning": 1,
+          "omission": 3
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 6,
+            "m": 2,
+            "U": 26
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 6,
+            "m": 2,
+            "U": 26
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 28,
+      "relDrop": 0.778,
+      "floor": 5,
+      "improved": 30,
+      "worsened": 2,
+      "p": 2.463e-7,
+      "pRaw": 2.463348209857932e-7,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": true,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 12,
+      "pAdj": 0.000006642,
+      "accepted": false
+    }
+  ],
+  "targets": [
+    {
+      "arm": "T1a",
+      "tag": "lif-Deva",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 27,
+      "words": 46,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        }
+      ],
+      "why": "index-translate-9b: language_failure cell cannot be row-paired; translategemma-12b: language_failure cell cannot be row-paired",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "T1a",
+      "tag": "lif-Limb",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 21,
+      "words": 46,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "baseline cell missing",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": true,
+            "harmDrop": true,
+            "abstention": false,
+            "significant": true,
+            "provenance": true
+          },
+          "harmDrop": 2102,
+          "p": 0.00001943,
+          "pAdj": 0.0001943
+        }
+      ],
+      "why": "index-translate-9b: baseline cell missing; translategemma-12b: dualBound,abstention",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Deva",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 33,
+      "words": 42,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        }
+      ],
+      "why": "index-translate-9b: language_failure cell cannot be row-paired; translategemma-12b: language_failure cell cannot be row-paired",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "T1b",
+      "tag": "lif-Limb",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 31,
+      "words": 42,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "baseline cell missing",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": true,
+            "harmDrop": true,
+            "abstention": false,
+            "significant": true,
+            "provenance": true
+          },
+          "harmDrop": 3205,
+          "p": 1.233e-7,
+          "pAdj": 0.00000148
+        }
+      ],
+      "why": "index-translate-9b: baseline cell missing; translategemma-12b: dualBound,abstention",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Deva",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 0,
+      "words": 39,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": "candidate cell missing",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        }
+      ],
+      "why": "index-translate-9b: language_failure cell cannot be row-paired; translategemma-12b: candidate cell missing",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "T1c",
+      "tag": "lif-Limb",
+      "gatedFamilies": 2,
+      "accepted": false,
+      "totalDrop": 28,
+      "words": 39,
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "accepted": false,
+          "invalid": "baseline cell missing",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        },
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": true,
+            "harmDrop": true,
+            "abstention": false,
+            "significant": true,
+            "provenance": true
+          },
+          "harmDrop": 3096,
+          "p": 6.039e-7,
+          "pAdj": 0.000006642
+        }
+      ],
+      "why": "index-translate-9b: baseline cell missing; translategemma-12b: dualBound,abstention",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    }
+  ],
+  "at": "2026-12-10T13:13:45.614Z"
+}

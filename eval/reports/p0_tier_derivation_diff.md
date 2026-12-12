@@ -1,11 +1,11 @@
 # P0-2/P0-3 Sign-off: tier derivation and selection audit
 
-Dataset: `dsv-cc32c1dc9b372bf4`
+Dataset: `dsv-91e8553521d67b24`
 
 | Metric | Value |
 | :--- | :---: |
-| Cells measured under shipped config | 704 / 924 |
-| Cells not measured | 220 |
+| Cells measured under shipped config | 696 / 1084 |
+| Cells not measured | 388 |
 | stored tier ≠ derived tier | 27 |
 | Cells where a discarded variant outranked the selected run | 48 |
 

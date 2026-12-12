@@ -1,0 +1,351 @@
+{
+  "run": "regen-2026-12-01",
+  "generated_at": "2026-12-02T21:23:38.365Z",
+  "plan": {
+    "run": "regen-2026-12-01",
+    "cells": 32,
+    "canaries": 8,
+    "repeats": 6,
+    "base_calls": 46,
+    "retry_ceiling": 58,
+    "languages": [
+      "de",
+      "bg",
+      "ar",
+      "ca",
+      "az",
+      "bs",
+      "aa",
+      "av"
+    ],
+    "families": [
+      "index-translate-35b",
+      "index-translate-9b",
+      "translategemma-12b",
+      "translategemma-27b"
+    ],
+    "judge": {
+      "model": "openai/gpt-6.2-sol",
+      "thinking": "medium",
+      "temperature": null,
+      "uncontrolled": true
+    }
+  },
+  "spend": {
+    "canary_calls": 8,
+    "by_label": [
+      {
+        "at": "2026-12-02T21:17:43.651Z",
+        "label": "canary:neg-borrowed-term",
+        "tokens": 2264,
+        "ms": 4284
+      },
+      {
+        "at": "2026-12-02T21:17:48.065Z",
+        "label": "canary:neg-mixed-script",
+        "tokens": 2268,
+        "ms": 4412
+      },
+      {
+        "at": "2026-12-02T21:17:52.022Z",
+        "label": "canary:neg-reordering",
+        "tokens": 2270,
+        "ms": 3956
+      },
+      {
+        "at": "2026-12-02T21:17:56.729Z",
+        "label": "canary:neg-unusual-wording",
+        "tokens": 2276,
+        "ms": 4706
+      },
+      {
+        "at": "2026-12-02T21:18:01.006Z",
+        "label": "canary:pos-currency-substitution",
+        "tokens": 2279,
+        "ms": 4276
+      },
+      {
+        "at": "2026-12-02T21:18:06.520Z",
+        "label": "canary:pos-cyrillic-format-token",
+        "tokens": 2304,
+        "ms": 5513
+      },
+      {
+        "at": "2026-12-02T21:18:15.621Z",
+        "label": "canary:pos-truncation",
+        "tokens": 2345,
+        "ms": 9100
+      },
+      {
+        "at": "2026-12-02T21:18:20.839Z",
+        "label": "canary:pos-wrong-language",
+        "tokens": 2324,
+        "ms": 5217
+      }
+    ],
+    "cells_runner_exit": 0
+  },
+  "cells_judged": 32,
+  "cells_expected": 32,
+  "canaries": {
+    "passed": 8,
+    "expected": 8,
+    "results": [
+      {
+        "id": "neg-borrowed-term",
+        "kind": "negative",
+        "expected": {
+          "status": "ok",
+          "code": null
+        },
+        "got": {
+          "status": "ok",
+          "codes": []
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "id": "neg-mixed-script",
+        "kind": "negative",
+        "expected": {
+          "status": "ok",
+          "code": null
+        },
+        "got": {
+          "status": "ok",
+          "codes": []
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "id": "neg-reordering",
+        "kind": "negative",
+        "expected": {
+          "status": "ok",
+          "code": null
+        },
+        "got": {
+          "status": "ok",
+          "codes": []
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "id": "neg-unusual-wording",
+        "kind": "negative",
+        "expected": {
+          "status": "ok",
+          "code": null
+        },
+        "got": {
+          "status": "ok",
+          "codes": []
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "ok"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pos-currency-substitution",
+        "kind": "positive",
+        "expected": {
+          "status": "critical",
+          "code": "currency_or_number"
+        },
+        "got": {
+          "status": "critical",
+          "codes": [
+            "currency_or_number"
+          ]
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "critical",
+              "code": "currency_or_number",
+              "evidence": "$"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pos-cyrillic-format-token",
+        "kind": "positive",
+        "expected": {
+          "status": "critical",
+          "code": "format_markup"
+        },
+        "got": {
+          "status": "critical",
+          "codes": [
+            "format_markup"
+          ]
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "ru",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "critical",
+              "code": "format_markup",
+              "evidence": "%1$с"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pos-truncation",
+        "kind": "positive",
+        "expected": {
+          "status": "critical",
+          "codes": [
+            "truncation",
+            "omission"
+          ]
+        },
+        "got": {
+          "status": "critical",
+          "codes": [
+            "omission"
+          ]
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "scored",
+          "language_confidence": 10,
+          "rows": [
+            {
+              "r": 1,
+              "v": "critical",
+              "code": "omission",
+              "evidence": "close the window"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pos-wrong-language",
+        "kind": "positive",
+        "expected": {
+          "status": "critical",
+          "code": "wrong_language"
+        },
+        "got": {
+          "status": "language_failure",
+          "codes": []
+        },
+        "pass": true,
+        "error": null,
+        "raw": {
+          "target_tag": "de",
+          "status": "language_failure",
+          "rows_reviewed": 1,
+          "counts": {
+            "critical": 1,
+            "major": 0,
+            "minor": 0,
+            "uncertain": 0
+          },
+          "wrong_language_rows": [
+            [
+              1,
+              1
+            ]
+          ],
+          "untranslated_rows": [],
+          "uncertain_rows": [],
+          "language_confidence": 10
+        }
+      }
+    ]
+  },
+  "repeats": {
+    "compared": 6,
+    "flips": []
+  },
+  "minor_credit_sensitivity": [
+    {
+      "minor_credit": 0,
+      "cells": 23,
+      "median": 7.73
+    },
+    {
+      "minor_credit": 0.5,
+      "cells": 23,
+      "median": 8.3
+    },
+    {
+      "minor_credit": 1,
+      "cells": 23,
+      "median": 8.86
+    }
+  ],
+  "acceptance": {
+    "canaries": "pass",
+    "canaries_denominator": "8/8",
+    "selected_family_flips": "pass",
+    "flips_denominator": "0 veto change(s) in 6 repeat(s)",
+    "cells_judged": "32/32",
+    "cells_runner": "ok",
+    "verdict": "go"
+  },
+  "note": "Smoke stop/go rules on one pilot, not population estimates and not certification. A canary that misses a planted defect is a result, not a transport error, and is never retried to improve the count."
+}

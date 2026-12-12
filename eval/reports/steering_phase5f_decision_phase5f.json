@@ -1,0 +1,1092 @@
+{
+  "rule": "ladder",
+  "round": "phase5f",
+  "baseline": "A0",
+  "baselineReplicate": "A0r2",
+  "candidates": [
+    "A_MEAN"
+  ],
+  "selectionFamilies": [
+    "translategemma-12b"
+  ],
+  "identity": {
+    "instrument": "ec907e04beca07b5",
+    "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a"
+  },
+  "armsFile": "eval\\steering\\arms_phase5f_broad.json",
+  "armsSha256": "a8375e4df29c89903f95ab11b74d1683d5f476fc243482d9d474c6409b8a4f5a",
+  "lintRecord": "eval\\reports\\steering_arms_lint_arms_phase5f_broad.json",
+  "lintTextsChecked": 6,
+  "holmN": 6,
+  "holmPadding": 0,
+  "declaredHolmN": null,
+  "plannedComparisons": 6,
+  "gatedComparisons": 6,
+  "diagnosticComparisons": 0,
+  "shipping": {
+    "se": [
+      "translategemma-12b"
+    ],
+    "cv": [
+      "translategemma-12b"
+    ],
+    "mi": [
+      "translategemma-12b"
+    ],
+    "ji": [
+      "translategemma-12b"
+    ],
+    "ckb": [
+      "translategemma-12b"
+    ],
+    "mg": [
+      "translategemma-12b"
+    ]
+  },
+  "acceptedCells": [],
+  "acceptedCellCount": 0,
+  "familywiseFalseAcceptProbabilityUnderGlobalNull": 0.05,
+  "expectedFalsePassesWithoutMultiplicityControl": 0.3,
+  "noiseFloor": {
+    "translategemma-12b": {
+      "rows": 264,
+      "flips": 10,
+      "pairs": 6,
+      "skippedLanguageFailure": 0,
+      "rate": 0.03787878787878788,
+      "floorRows": 5,
+      "floorMeasured": true,
+      "harmPairs": 6,
+      "harmDiffSum": 943,
+      "harmDiffMax": 278,
+      "floorHarm": 314.3333333333333,
+      "harmFloorMeasured": true
+    }
+  },
+  "weakFloors": [],
+  "unreplicatedCells": [],
+  "comparisons": 6,
+  "acceptedComparisons": 0,
+  "acceptedTargets": [],
+  "acceptedCellList": [],
+  "numericWinnersNotSelected": [],
+  "inconsistentAccepted": 0,
+  "provisional": false,
+  "comparisons_detail": [
+    {
+      "arm": "A_MEAN",
+      "tag": "ckb",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": null,
+      "wordsForComparison": 46,
+      "baseline": {
+        "J": 18,
+        "ok": 5,
+        "m": 2,
+        "U": 0,
+        "codes": {
+          "meaning": 13,
+          "not_translation": 4,
+          "omission": 2,
+          "format_markup": 2,
+          "currency_or_number": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 5,
+            "M": 19,
+            "m": 2,
+            "U": 0
+          },
+          "unknown_uncertain": {
+            "ok": 5,
+            "M": 19,
+            "m": 2,
+            "U": 0
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 39,
+        "ok": 0,
+        "m": 0,
+        "U": 2,
+        "codes": {
+          "wrong_language": 38,
+          "untranslated": 1
+        },
+        "status": "language_failure",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 1,
+            "m": 0,
+            "U": 2
+          }
+        },
+        "unRanged": 2
+      },
+      "drop": -21,
+      "relDrop": -1.167,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 0,
+      "p": null,
+      "pRaw": null,
+      "invalid": "language_failure cell cannot be row-paired",
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "unpaired: candidate cell failed outright",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": false,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": false,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "cv",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            18,
+            13,
+            3,
+            4,
+            6
+          ],
+          "candidate": [
+            13,
+            21,
+            3,
+            4,
+            3
+          ]
+        },
+        "harmBase": 1943,
+        "harmCand": 1523,
+        "harmDrop": 420,
+        "floorHarm": 314.3333333333333,
+        "harmFloorMeasured": true,
+        "dominanceOk": false,
+        "better": 6,
+        "worse": 15,
+        "brevitySuppressed": 5,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": false,
+        "relDropReported": 0.167,
+        "pRaw": 0.0783538818359374,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": true,
+          "dominance": false,
+          "harmDrop": true,
+          "abstention": true,
+          "significant": false,
+          "provenance": true
+        },
+        "p": 0.07835
+      },
+      "wordsForComparison": 45,
+      "baseline": {
+        "J": 18,
+        "ok": 3,
+        "m": 1,
+        "U": 3,
+        "codes": {
+          "meaning": 17,
+          "wrong_language": 1,
+          "not_translation": 1,
+          "omission": 5
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 3,
+            "M": 19,
+            "m": 1,
+            "U": 3
+          },
+          "unknown_uncertain": {
+            "ok": 3,
+            "M": 19,
+            "m": 1,
+            "U": 3
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 15,
+        "ok": 2,
+        "m": 2,
+        "U": 1,
+        "codes": {
+          "meaning": 13,
+          "omission": 5,
+          "truncation": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 2,
+            "M": 23,
+            "m": 2,
+            "U": 1
+          },
+          "unknown_uncertain": {
+            "ok": 2,
+            "M": 23,
+            "m": 2,
+            "U": 1
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 3,
+      "relDrop": 0.167,
+      "floor": 5,
+      "improved": 5,
+      "worsened": 2,
+      "p": 0.4531,
+      "pRaw": 0.4531250000000003,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": true,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 0.3918,
+      "accepted": false
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "ji",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            16,
+            11,
+            2,
+            2,
+            13
+          ],
+          "candidate": [
+            16,
+            10,
+            2,
+            7,
+            9
+          ]
+        },
+        "harmBase": 1718,
+        "harmCand": 1713,
+        "harmDrop": 5,
+        "floorHarm": 314.3333333333333,
+        "harmFloorMeasured": true,
+        "dominanceOk": false,
+        "better": 13,
+        "worse": 14,
+        "brevitySuppressed": 0,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": 0,
+        "pRaw": 1,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": false,
+          "harmDrop": false,
+          "abstention": false,
+          "significant": false,
+          "provenance": true
+        },
+        "p": 1
+      },
+      "wordsForComparison": 45,
+      "baseline": {
+        "J": 16,
+        "ok": 10,
+        "m": 5,
+        "U": 0,
+        "codes": {
+          "meaning": 16,
+          "other": 3,
+          "wrong_language": 4,
+          "omission": 6,
+          "grammar": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 10,
+            "M": 10,
+            "m": 5,
+            "U": 0
+          },
+          "unknown_uncertain": {
+            "ok": 10,
+            "M": 10,
+            "m": 5,
+            "U": 0
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 16,
+        "ok": 6,
+        "m": 9,
+        "U": 1,
+        "codes": {
+          "wrong_language": 5,
+          "meaning": 14,
+          "not_translation": 3,
+          "grammar": 2
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 6,
+            "M": 12,
+            "m": 9,
+            "U": 1
+          },
+          "unknown_uncertain": {
+            "ok": 6,
+            "M": 12,
+            "m": 9,
+            "U": 1
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 0,
+      "relDrop": 0,
+      "floor": 5,
+      "improved": 6,
+      "worsened": 6,
+      "p": 1,
+      "pRaw": 1,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "mg",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            18,
+            13,
+            1,
+            2,
+            10
+          ],
+          "candidate": [
+            15,
+            15,
+            4,
+            5,
+            5
+          ]
+        },
+        "harmBase": 1935,
+        "harmCand": 1667,
+        "harmDrop": 268,
+        "floorHarm": 314.3333333333333,
+        "harmFloorMeasured": true,
+        "dominanceOk": false,
+        "better": 5,
+        "worse": 6,
+        "brevitySuppressed": 0,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": 0.167,
+        "pRaw": 1,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": false,
+          "harmDrop": false,
+          "abstention": true,
+          "significant": false,
+          "provenance": true
+        },
+        "p": 1
+      },
+      "wordsForComparison": 45,
+      "baseline": {
+        "J": 18,
+        "ok": 9,
+        "m": 3,
+        "U": 0,
+        "codes": {
+          "meaning": 21,
+          "not_translation": 5,
+          "currency_or_number": 1,
+          "omission": 3,
+          "grammar": 2,
+          "truncation": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 9,
+            "M": 13,
+            "m": 3,
+            "U": 0
+          },
+          "unknown_uncertain": {
+            "ok": 9,
+            "M": 13,
+            "m": 3,
+            "U": 0
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 15,
+        "ok": 4,
+        "m": 6,
+        "U": 0,
+        "codes": {
+          "meaning": 16,
+          "other": 1,
+          "not_translation": 2,
+          "currency_or_number": 1,
+          "format_markup": 1,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 4,
+            "M": 17,
+            "m": 6,
+            "U": 0
+          },
+          "unknown_uncertain": {
+            "ok": 4,
+            "M": 17,
+            "m": 6,
+            "U": 0
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 3,
+      "relDrop": 0.167,
+      "floor": 5,
+      "improved": 4,
+      "worsened": 1,
+      "p": 0.375,
+      "pRaw": 0.37500000000000006,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "mi",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            17,
+            19,
+            2,
+            2,
+            4
+          ],
+          "candidate": [
+            20,
+            18,
+            0,
+            0,
+            6
+          ]
+        },
+        "harmBase": 1898,
+        "harmCand": 2180,
+        "harmDrop": -282,
+        "floorHarm": 314.3333333333333,
+        "harmFloorMeasured": true,
+        "dominanceOk": false,
+        "better": 5,
+        "worse": 7,
+        "brevitySuppressed": 0,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": false,
+        "relDropReported": -0.053,
+        "pRaw": 0.7744140625000022,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": false,
+          "dominance": false,
+          "harmDrop": false,
+          "abstention": false,
+          "significant": false,
+          "provenance": true
+        },
+        "p": 0.7744
+      },
+      "wordsForComparison": 45,
+      "baseline": {
+        "J": 19,
+        "ok": 3,
+        "m": 3,
+        "U": 0,
+        "codes": {
+          "meaning": 23,
+          "currency_or_number": 1,
+          "grammar": 3,
+          "omission": 3
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 3,
+            "M": 19,
+            "m": 3,
+            "U": 0
+          },
+          "unknown_uncertain": {
+            "ok": 3,
+            "M": 19,
+            "m": 3,
+            "U": 0
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 20,
+        "ok": 3,
+        "m": 2,
+        "U": 1,
+        "codes": {
+          "meaning": 23,
+          "untranslated": 1,
+          "grammar": 2,
+          "omission": 3
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 3,
+            "M": 18,
+            "m": 2,
+            "U": 1
+          },
+          "unknown_uncertain": {
+            "ok": 3,
+            "M": 18,
+            "m": 2,
+            "U": 1
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": -1,
+      "relDrop": -0.053,
+      "floor": 5,
+      "improved": 2,
+      "worsened": 3,
+      "p": 1,
+      "pRaw": 1,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": false,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": false,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": false,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 1,
+      "accepted": false
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "se",
+      "family": "translategemma-12b",
+      "targeted": "omission",
+      "axis": "omission",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            16,
+            17,
+            4,
+            3,
+            4
+          ],
+          "candidate": [
+            19,
+            20,
+            4,
+            0,
+            1
+          ]
+        },
+        "harmBase": 1785,
+        "harmCand": 2112,
+        "harmDrop": -327,
+        "floorHarm": 314.3333333333333,
+        "harmFloorMeasured": true,
+        "dominanceOk": false,
+        "better": 0,
+        "worse": 12,
+        "brevitySuppressed": 2,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": -0.105,
+        "pRaw": 0.0004882812500000003,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": true,
+          "dominance": false,
+          "harmDrop": false,
+          "abstention": true,
+          "significant": true,
+          "provenance": true
+        },
+        "p": 0.0004883
+      },
+      "wordsForComparison": 46,
+      "baseline": {
+        "J": 19,
+        "ok": 1,
+        "m": 2,
+        "U": 3,
+        "codes": {
+          "meaning": 16,
+          "grammar": 1,
+          "omission": 6
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 1,
+            "M": 19,
+            "m": 2,
+            "U": 3
+          },
+          "unknown_uncertain": {
+            "ok": 1,
+            "M": 19,
+            "m": 2,
+            "U": 3
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 21,
+        "ok": 0,
+        "m": 2,
+        "U": 1,
+        "codes": {
+          "meaning": 20,
+          "grammar": 1,
+          "wrong_language": 1,
+          "truncation": 2,
+          "other": 1,
+          "not_translation": 1,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 0,
+            "M": 20,
+            "m": 2,
+            "U": 1
+          },
+          "unknown_uncertain": {
+            "ok": 0,
+            "M": 20,
+            "m": 2,
+            "U": 1
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": -2,
+      "relDrop": -0.105,
+      "floor": 5,
+      "improved": 0,
+      "worsened": 2,
+      "p": 0.5,
+      "pRaw": 0.5,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": false,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": false,
+        "floorMeasured": true,
+        "abstentionAndCompensationBothBounds": true,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 6,
+      "pAdj": 0.00293,
+      "accepted": false
+    }
+  ],
+  "targets": [
+    {
+      "arm": "A_MEAN",
+      "tag": "ckb",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": -21,
+      "words": 46,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": "language_failure cell cannot be row-paired",
+          "gated": true,
+          "gates": null,
+          "p": null,
+          "pAdj": 1
+        }
+      ],
+      "why": "translategemma-12b: language_failure cell cannot be row-paired",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "cv",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": 3,
+      "words": 45,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": true,
+            "dominance": false,
+            "harmDrop": true,
+            "abstention": true,
+            "significant": false,
+            "provenance": true
+          },
+          "harmDrop": 420,
+          "p": 0.07835,
+          "pAdj": 0.3918
+        }
+      ],
+      "why": "translategemma-12b: dominance,significant",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "ji",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": 0,
+      "words": 45,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": false,
+            "harmDrop": false,
+            "abstention": false,
+            "significant": false,
+            "provenance": true
+          },
+          "harmDrop": 5,
+          "p": 1,
+          "pAdj": 1
+        }
+      ],
+      "why": "translategemma-12b: dualBound,dominance,harmDrop,abstention,significant",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "mg",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": 3,
+      "words": 45,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": false,
+            "harmDrop": false,
+            "abstention": true,
+            "significant": false,
+            "provenance": true
+          },
+          "harmDrop": 268,
+          "p": 1,
+          "pAdj": 1
+        }
+      ],
+      "why": "translategemma-12b: dualBound,dominance,harmDrop,significant",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "mi",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": -1,
+      "words": 45,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": false,
+            "dominance": false,
+            "harmDrop": false,
+            "abstention": false,
+            "significant": false,
+            "provenance": true
+          },
+          "harmDrop": -282,
+          "p": 0.7744,
+          "pAdj": 1
+        }
+      ],
+      "why": "translategemma-12b: dualBound,dominance,harmDrop,abstention,significant",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    },
+    {
+      "arm": "A_MEAN",
+      "tag": "se",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": -2,
+      "words": 46,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": true,
+            "dualBound": true,
+            "dominance": false,
+            "harmDrop": false,
+            "abstention": true,
+            "significant": true,
+            "provenance": true
+          },
+          "harmDrop": -327,
+          "p": 0.0004883,
+          "pAdj": 0.00293
+        }
+      ],
+      "why": "translategemma-12b: dominance,harmDrop",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    }
+  ],
+  "at": "2026-12-08T04:27:34.253Z"
+}

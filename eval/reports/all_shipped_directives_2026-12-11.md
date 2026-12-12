@@ -107,3 +107,28 @@ hash and re-judging, a decision for the next round rather than a silent retry to
 **546 judge attempts** across the three rounds — 239 verdicts, 255 dispatched, 38 rejected by the validator, 14 errors —
 out of the 3,432 authorised. A call is one whole cell, not one row; retries count separately, which is why the attempt
 count exceeds the cell count (244 distinct run×tag cells). All-time judge calls on record: **7,898**.
+
+
+## Robustness: what the judge's own noise says about these 27 verdicts (added 2026-12-12)
+
+`analyse_null_rank.js` ranks each directional verdict against **217 comparable identical-byte re-judgements** — same
+translations judged twice, no text change — one-sided (a keep competes only with null pairs that improved as much). Cells
+with a refused side are excluded: their "delta" is a language_failure flip, not judge jitter.
+
+| | expected by chance among 123 | observed | reading |
+|---|---|---|---|
+| keeps | **2.3** | **22** | a real excess — the keep list is not noise |
+| reverts | **5.1** | **5** | **indistinguishable from chance** |
+
+So the two columns mean different things:
+
+- **22 keeps** stand as a group: chance alone would produce about two. Individually, only 9 of the 27 lie inside the
+  judge's 1 % reach and none survives a 27-cell multiplicity correction, so the **ordering** is informative and the
+  **individual labels are not**.
+- **5 reverts** are exactly what noise produces (5.1 expected). They are the weakest part of the table and **should not be
+  acted on** — the text should stay until a second pair exists, whatever the verdict says.
+
+Corrections made after two reviews of this analysis: the null was two-sided (wrong for a one-sided verdict — every share
+was overstated about twofold), and the denominator included refused cells (wrong — those flips produced the largest
+"deltas" and padded the pool). One reviewer also reported 119 single-row pairs with max |delta| 0; the data shows **121
+zero-row pairs whose max |delta| is 3419**, so the filter is by row count, not by that figure.

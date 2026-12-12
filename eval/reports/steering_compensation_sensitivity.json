@@ -1,0 +1,5895 @@
+{
+  "at": "2026-12-06T08:06:27.075Z",
+  "note": "Sensitivity analysis only. The pre-registered rule is unchanged; nothing here is an acceptance.",
+  "roundsRequested": [
+    "phase2a",
+    "phase2b",
+    "phase2c",
+    "phase2d"
+  ],
+  "roundsLoaded": [
+    "phase2a",
+    "phase2b",
+    "phase2c",
+    "phase2d"
+  ],
+  "inputs": {
+    "phase2a": {
+      "sha256": "14c429ea20a168b7bc947b6352518160d8f6df194814a32c850c816f1136f088",
+      "instrument": "ec907e04beca07b5",
+      "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+      "holmN": 48,
+      "holmPadding": 32,
+      "inconsistentAccepted": 0,
+      "comparisons": 16
+    },
+    "phase2b": {
+      "sha256": "845bee0acdf66787197272de3907fb1446ce1152cbe8e894407dd7e9eac03cfd",
+      "instrument": "ec907e04beca07b5",
+      "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+      "holmN": 48,
+      "holmPadding": 16,
+      "inconsistentAccepted": 0,
+      "comparisons": 32
+    },
+    "phase2c": {
+      "sha256": "187ba1eb29e74606209930593d431c467209b86a9f987d8c827c3a7593f87590",
+      "instrument": "ec907e04beca07b5",
+      "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+      "holmN": 48,
+      "holmPadding": 24,
+      "inconsistentAccepted": 0,
+      "comparisons": 24
+    },
+    "phase2d": {
+      "sha256": "c34442183e14e56e88655238215800b204cab2cd1dcad21c56f47f676dcce1ac",
+      "instrument": "ec907e04beca07b5",
+      "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+      "holmN": 48,
+      "holmPadding": 32,
+      "inconsistentAccepted": 0,
+      "comparisons": 16
+    }
+  },
+  "decideSha256": "6d5962bdf3f0c349d806555f630a4bd107e47dc8a01adfba1836eef27dc105c6",
+  "comparisons": 88,
+  "blockedForOtherReasons": 88,
+  "gateFailures": {
+    "dropHalf": 77,
+    "significant": 84,
+    "secondaryCodesDoNotRise": 67,
+    "codeTotalsNotUp": 74,
+    "aboveFloor": 45,
+    "floorMeasured": 24,
+    "evaluable": 18,
+    "targetedFalls": 32,
+    "noJudgeIncrease": 10,
+    "gate7": 8
+  },
+  "otherGateFailCountHistogram": {
+    "2": 4,
+    "3": 6,
+    "4": 25,
+    "5": 27,
+    "6": 14,
+    "7": 7,
+    "9": 5
+  },
+  "minOtherGateFailures": 2,
+  "failsOnlyCompensation": 0,
+  "pricedGateFailures": 76,
+  "wouldPassUnderCreditWeight": {
+    "0": [],
+    "1": [],
+    "0.5": []
+  },
+  "rows": [
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 30,
+      "drop": 10,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 3
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 3
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -4.5,
+          "unknown_uncertain": -5.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 7,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-27b",
+      "baselineJ": 43,
+      "candidateJ": 37,
+      "drop": 6,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 4
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 4
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 28,
+      "drop": 7,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 43,
+      "drop": 1,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 18,
+      "drop": 2,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": 2.5,
+          "unknown_uncertain": 2.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-27b",
+      "baselineJ": 42,
+      "candidateJ": 33,
+      "drop": 9,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 3
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 3
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        },
+        "0.5": {
+          "unknown_ok": -6.5,
+          "unknown_uncertain": -6.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 7,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 7,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 36,
+      "drop": 8,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "0.5": {
+          "unknown_ok": -7.5,
+          "unknown_uncertain": -7.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-27b",
+      "baselineJ": 41,
+      "candidateJ": 13,
+      "drop": 28,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 5
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 5
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -24,
+          "unknown_uncertain": -27
+        },
+        "1": {
+          "unknown_ok": -19,
+          "unknown_uncertain": -22
+        },
+        "0.5": {
+          "unknown_ok": -21.5,
+          "unknown_uncertain": -24.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 22,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 25,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 20,
+      "drop": 11,
+      "floor": 7,
+      "pAdj": 0.5854,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": -0.5,
+          "unknown_uncertain": -0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-27b",
+      "baselineJ": 31,
+      "candidateJ": 17,
+      "drop": 14,
+      "floor": 16,
+      "pAdj": 0.0249,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 10,
+          "majorCand": 18
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 10,
+          "majorCand": 18
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -10
+        },
+        "1": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 3,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 3,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 36,
+      "drop": 6,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "0.5": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 39,
+      "candidateJ": 39,
+      "drop": 0,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 2,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 2,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 14,
+      "drop": 14,
+      "floor": 7,
+      "pAdj": 0.2041,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 8,
+          "majorBase": 8,
+          "majorCand": 20
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 7,
+          "majorBase": 8,
+          "majorCand": 20
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -13,
+          "unknown_uncertain": -14
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -8
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-27b",
+      "baselineJ": 37,
+      "candidateJ": 7,
+      "drop": 30,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 5,
+          "cleanCand": 18,
+          "majorBase": 2,
+          "majorCand": 19
+        },
+        "unknown_uncertain": {
+          "cleanBase": 5,
+          "cleanCand": 17,
+          "majorBase": 2,
+          "majorCand": 19
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -17,
+          "unknown_uncertain": -18
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -8.5,
+          "unknown_uncertain": -9.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 1,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 36,
+      "drop": -12,
+      "floor": 7,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp",
+        "evaluable",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2a",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 44,
+      "drop": 0,
+      "floor": 16,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 39,
+      "candidateJ": 29,
+      "drop": 10,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 5,
+          "majorBase": 0,
+          "majorCand": 6
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 6
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 5,
+          "candU": 4,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 5,
+          "candU": 5,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-27b",
+      "baselineJ": 43,
+      "candidateJ": 38,
+      "drop": 5,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 4
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 4
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 36,
+      "candidateJ": 26,
+      "drop": 10,
+      "floor": 6.4,
+      "pAdj": 0.08984,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 17
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 17
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -10
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": -4.5,
+          "unknown_uncertain": -4.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 42,
+      "drop": 2,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -1.5,
+          "unknown_uncertain": -1.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 26,
+      "candidateJ": 16,
+      "drop": 10,
+      "floor": 6.4,
+      "pAdj": 0.5345,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 11
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 11
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "0.5": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 7,
+          "candU": 14,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 7,
+          "candU": 14,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-27b",
+      "baselineJ": 42,
+      "candidateJ": 32,
+      "drop": 10,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 4
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 4
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -10
+        },
+        "1": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "0.5": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 39,
+      "drop": 5,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        },
+        "1": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        },
+        "0.5": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-27b",
+      "baselineJ": 40,
+      "candidateJ": 12,
+      "drop": 28,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 5
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 5
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -25,
+          "unknown_uncertain": -28
+        },
+        "1": {
+          "unknown_ok": -20,
+          "unknown_uncertain": -23
+        },
+        "0.5": {
+          "unknown_ok": -22.5,
+          "unknown_uncertain": -25.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 24,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 27,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 30,
+      "candidateJ": 18,
+      "drop": 12,
+      "floor": 6.4,
+      "pAdj": 0.184,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 7,
+          "majorCand": 19
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 7,
+          "majorCand": 19
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -9,
+          "unknown_uncertain": -9
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 7,
+          "candU": 4,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 7,
+          "candU": 4,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-27b",
+      "baselineJ": 30,
+      "candidateJ": 20,
+      "drop": 10,
+      "floor": 6,
+      "pAdj": 0.5345,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 1,
+          "cleanCand": 4,
+          "majorBase": 9,
+          "majorCand": 15
+        },
+        "unknown_uncertain": {
+          "cleanBase": 1,
+          "cleanCand": 4,
+          "majorBase": 9,
+          "majorCand": 15
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 4,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 4,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 41,
+      "candidateJ": 41,
+      "drop": 0,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 3,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 3,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 40,
+      "candidateJ": 39,
+      "drop": 1,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 29,
+      "candidateJ": 16,
+      "drop": 13,
+      "floor": 6.4,
+      "pAdj": 0.1057,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 8,
+          "cleanCand": 11,
+          "majorBase": 6,
+          "majorCand": 15
+        },
+        "unknown_uncertain": {
+          "cleanBase": 8,
+          "cleanCand": 10,
+          "majorBase": 6,
+          "majorCand": 15
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -11
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -5.5,
+          "unknown_uncertain": -6.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-27b",
+      "baselineJ": 38,
+      "candidateJ": 10,
+      "drop": 28,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 6,
+          "cleanCand": 16,
+          "majorBase": 0,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 6,
+          "cleanCand": 16,
+          "majorBase": 0,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -18,
+          "unknown_uncertain": -18
+        },
+        "1": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -10
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 1,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 1,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 25,
+      "candidateJ": 36,
+      "drop": -11,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 4,
+          "cleanCand": 3,
+          "majorBase": 9,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 4,
+          "cleanCand": 3,
+          "majorBase": 9,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 10,
+          "unknown_uncertain": 10
+        },
+        "1": {
+          "unknown_ok": 2,
+          "unknown_uncertain": 2
+        },
+        "0.5": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp",
+        "evaluable",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 6,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 6,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 44,
+      "drop": 0,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 39,
+      "candidateJ": 32,
+      "drop": 7,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 6
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 6
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "1": {
+          "unknown_ok": 2,
+          "unknown_uncertain": 2
+        },
+        "0.5": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 5,
+          "candU": 2,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 5,
+          "candU": 2,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "bjn-Arab",
+      "family": "translategemma-27b",
+      "baselineJ": 43,
+      "candidateJ": 43,
+      "drop": 0,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 36,
+      "candidateJ": 32,
+      "drop": 4,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 10
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 10
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 43,
+      "drop": 1,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": -0.5,
+          "unknown_uncertain": -0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 26,
+      "candidateJ": 13,
+      "drop": 13,
+      "floor": 6.4,
+      "pAdj": 0.04688,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 11,
+          "majorCand": 7
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 11,
+          "majorCand": 7
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -12,
+          "unknown_uncertain": -12
+        },
+        "1": {
+          "unknown_ok": -16,
+          "unknown_uncertain": -16
+        },
+        "0.5": {
+          "unknown_ok": -14,
+          "unknown_uncertain": -14
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 7,
+          "candU": 23,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 7,
+          "candU": 23,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "ho",
+      "family": "translategemma-27b",
+      "baselineJ": 42,
+      "candidateJ": 31,
+      "drop": 11,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 2
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 2
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -11,
+          "unknown_uncertain": -11
+        },
+        "1": {
+          "unknown_ok": -9,
+          "unknown_uncertain": -9
+        },
+        "0.5": {
+          "unknown_ok": -10,
+          "unknown_uncertain": -10
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 11,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 11,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 37,
+      "drop": 7,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "0.5": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "hoc-Wara",
+      "family": "translategemma-27b",
+      "baselineJ": 40,
+      "candidateJ": 25,
+      "drop": 15,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -13,
+          "unknown_uncertain": -15
+        },
+        "1": {
+          "unknown_ok": -12,
+          "unknown_uncertain": -14
+        },
+        "0.5": {
+          "unknown_ok": -12.5,
+          "unknown_uncertain": -14.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 16,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 18,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 30,
+      "candidateJ": 19,
+      "drop": 11,
+      "floor": 6.4,
+      "pAdj": 0.5345,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 7,
+          "majorCand": 17
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 7,
+          "majorCand": 17
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": 2,
+          "unknown_uncertain": 2
+        },
+        "0.5": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 7,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 7,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "kg",
+      "family": "translategemma-27b",
+      "baselineJ": 30,
+      "candidateJ": 19,
+      "drop": 11,
+      "floor": 6,
+      "pAdj": 0.3176,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 1,
+          "cleanCand": 3,
+          "majorBase": 9,
+          "majorCand": 19
+        },
+        "unknown_uncertain": {
+          "cleanBase": 1,
+          "cleanCand": 3,
+          "majorBase": 9,
+          "majorCand": 19
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -9,
+          "unknown_uncertain": -9
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 41,
+      "candidateJ": 34,
+      "drop": 7,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 3
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 3
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -5
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -2.5,
+          "unknown_uncertain": -3.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 3,
+          "candU": 4,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 3,
+          "candU": 5,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "ks-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 40,
+      "candidateJ": 40,
+      "drop": 0,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 3,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 29,
+      "candidateJ": 16,
+      "drop": 13,
+      "floor": 6.4,
+      "pAdj": 0.04688,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 8,
+          "cleanCand": 16,
+          "majorBase": 6,
+          "majorCand": 9
+        },
+        "unknown_uncertain": {
+          "cleanBase": 8,
+          "cleanCand": 15,
+          "majorBase": 6,
+          "majorCand": 9
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -3
+        },
+        "0.5": {
+          "unknown_ok": -3.5,
+          "unknown_uncertain": -4.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "sa",
+      "family": "translategemma-27b",
+      "baselineJ": 38,
+      "candidateJ": 6,
+      "drop": 32,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 6,
+          "cleanCand": 26,
+          "majorBase": 0,
+          "majorCand": 11
+        },
+        "unknown_uncertain": {
+          "cleanBase": 6,
+          "cleanCand": 26,
+          "majorBase": 0,
+          "majorCand": 11
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -12,
+          "unknown_uncertain": -12
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -6.5,
+          "unknown_uncertain": -6.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 1,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 1,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 25,
+      "candidateJ": 21,
+      "drop": 4,
+      "floor": 6.4,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 4,
+          "cleanCand": 9,
+          "majorBase": 9,
+          "majorCand": 13
+        },
+        "unknown_uncertain": {
+          "cleanBase": 4,
+          "cleanCand": 9,
+          "majorBase": 9,
+          "majorCand": 13
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "1": {
+          "unknown_ok": 5,
+          "unknown_uncertain": 5
+        },
+        "0.5": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 6,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 6,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2b",
+      "arm": "A2",
+      "tag": "sd-Deva",
+      "family": "translategemma-27b",
+      "baselineJ": 44,
+      "candidateJ": 43,
+      "drop": 1,
+      "floor": 6,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "floorMeasured",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 30,
+      "drop": 10,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 3
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 3
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -4.5,
+          "unknown_uncertain": -5.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 7,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 28,
+      "drop": 7,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 18,
+      "drop": 2,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": 2.5,
+          "unknown_uncertain": 2.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 36,
+      "drop": 8,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "0.5": {
+          "unknown_ok": -7.5,
+          "unknown_uncertain": -7.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 20,
+      "drop": 11,
+      "floor": 6.8,
+      "pAdj": 0.5854,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": -0.5,
+          "unknown_uncertain": -0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 36,
+      "drop": 6,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "0.5": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 14,
+      "drop": 14,
+      "floor": 6.8,
+      "pAdj": 0.2041,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 8,
+          "majorBase": 8,
+          "majorCand": 20
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 7,
+          "majorBase": 8,
+          "majorCand": 20
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -13,
+          "unknown_uncertain": -14
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -8
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 36,
+      "drop": -12,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp",
+        "evaluable",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 41,
+      "drop": -1,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "noJudgeIncrease",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 32,
+      "drop": 3,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 12
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 12
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 36,
+      "drop": -16,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 17,
+          "unknown_uncertain": 17
+        },
+        "1": {
+          "unknown_ok": 12,
+          "unknown_uncertain": 12
+        },
+        "0.5": {
+          "unknown_ok": 14.5,
+          "unknown_uncertain": 14.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 7,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 7,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 41,
+      "drop": 3,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "0.5": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 22,
+      "drop": 9,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 4,
+          "majorCand": 15
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 4,
+          "majorCand": 15
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 4,
+          "unknown_uncertain": 4
+        },
+        "0.5": {
+          "unknown_ok": -1.5,
+          "unknown_uncertain": -1.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 4,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 4,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 39,
+      "drop": 3,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "0.5": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 5,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 5,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 18,
+      "drop": 10,
+      "floor": 6.8,
+      "pAdj": 0.5854,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 8,
+          "majorBase": 8,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 8,
+          "majorBase": 8,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -9,
+          "unknown_uncertain": -9
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A45",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 33,
+      "drop": -9,
+      "floor": 6.8,
+      "pAdj": 0.9658,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 5,
+          "majorBase": 11,
+          "majorCand": 2
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 5,
+          "majorBase": 11,
+          "majorCand": 2
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 5,
+          "unknown_uncertain": 5
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": 0.5,
+          "unknown_uncertain": 0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 42,
+      "drop": -2,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": true,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "noJudgeIncrease",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 32,
+      "drop": 3,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 9
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 9
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        },
+        "0.5": {
+          "unknown_ok": -1.5,
+          "unknown_uncertain": -1.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 18,
+      "drop": 2,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": 10,
+          "unknown_uncertain": 10
+        },
+        "0.5": {
+          "unknown_ok": 4.5,
+          "unknown_uncertain": 4.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 9,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 9,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 40,
+      "drop": 4,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 2,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 21,
+      "drop": 10,
+      "floor": 6.8,
+      "pAdj": 0.9359,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 4,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 4,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -9,
+          "unknown_uncertain": -9
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 6,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 6,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 37,
+      "drop": 5,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 2,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -2.5,
+          "unknown_uncertain": -2.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 17,
+      "drop": 11,
+      "floor": 6.8,
+      "pAdj": 0.1641,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 11,
+          "majorBase": 8,
+          "majorCand": 14
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 11,
+          "majorBase": 8,
+          "majorCand": 14
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "0.5": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2c",
+      "arm": "A60",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 25,
+      "drop": -1,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 8,
+          "majorBase": 11,
+          "majorCand": 8
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 7,
+          "majorBase": 11,
+          "majorCand": 8
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 0,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -1.5,
+          "unknown_uncertain": -2.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 30,
+      "drop": 10,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 3
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 0,
+          "majorCand": 3
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -4.5,
+          "unknown_uncertain": -5.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 7,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 28,
+      "drop": 7,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 16
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 18,
+      "drop": 2,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 5,
+          "majorCand": 12
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": 2.5,
+          "unknown_uncertain": 2.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 13,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 36,
+      "drop": 8,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "0.5": {
+          "unknown_ok": -7.5,
+          "unknown_uncertain": -7.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 5,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 20,
+      "drop": 11,
+      "floor": 6.8,
+      "pAdj": 0.5599,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 4,
+          "majorCand": 17
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -7
+        },
+        "1": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "0.5": {
+          "unknown_ok": -0.5,
+          "unknown_uncertain": -0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 3,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 36,
+      "drop": 6,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "0.5": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 8,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 14,
+      "drop": 14,
+      "floor": 6.8,
+      "pAdj": 0.1998,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 8,
+          "majorBase": 8,
+          "majorCand": 20
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 7,
+          "majorBase": 8,
+          "majorCand": 20
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -13,
+          "unknown_uncertain": -14
+        },
+        "1": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -7,
+          "unknown_uncertain": -8
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 2,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A1",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 36,
+      "drop": -12,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 3,
+          "majorBase": 11,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 6,
+          "unknown_uncertain": 6
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp",
+        "evaluable",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "bjn-Arab",
+      "family": "translategemma-12b",
+      "baselineJ": 40,
+      "candidateJ": 33,
+      "drop": 7,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 4
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 4,
+          "majorBase": 0,
+          "majorCand": 4
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": -1,
+          "unknown_uncertain": -1
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 4,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "bm-Nkoo",
+      "family": "translategemma-12b",
+      "baselineJ": 35,
+      "candidateJ": 32,
+      "drop": 3,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 11
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 6,
+          "majorCand": 11
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -3,
+          "unknown_uncertain": -3
+        },
+        "1": {
+          "unknown_ok": 2,
+          "unknown_uncertain": 2
+        },
+        "0.5": {
+          "unknown_ok": -0.5,
+          "unknown_uncertain": -0.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 1,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "ho",
+      "family": "translategemma-12b",
+      "baselineJ": 20,
+      "candidateJ": 9,
+      "drop": 11,
+      "floor": 6.8,
+      "pAdj": 0.3323,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 5,
+          "majorCand": 11
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 3,
+          "majorBase": 5,
+          "majorCand": 11
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -8,
+          "unknown_uncertain": -8
+        },
+        "1": {
+          "unknown_ok": -2,
+          "unknown_uncertain": -2
+        },
+        "0.5": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 19,
+          "candU": 21,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 19,
+          "candU": 21,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "hoc-Wara",
+      "family": "translategemma-12b",
+      "baselineJ": 44,
+      "candidateJ": 38,
+      "drop": 6,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "1": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        },
+        "0.5": {
+          "unknown_ok": -6,
+          "unknown_uncertain": -6
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp",
+        "evaluable"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 4,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "kg",
+      "family": "translategemma-12b",
+      "baselineJ": 31,
+      "candidateJ": 16,
+      "drop": 15,
+      "floor": 6.8,
+      "pAdj": 0.01318,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 4,
+          "majorCand": 21
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 1,
+          "majorBase": 4,
+          "majorCand": 21
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -14,
+          "unknown_uncertain": -14
+        },
+        "1": {
+          "unknown_ok": 3,
+          "unknown_uncertain": 3
+        },
+        "0.5": {
+          "unknown_ok": -5.5,
+          "unknown_uncertain": -5.5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 9,
+          "candU": 5,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 9,
+          "candU": 5,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "ks-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 42,
+      "candidateJ": 38,
+      "drop": 4,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        },
+        "unknown_uncertain": {
+          "cleanBase": 0,
+          "cleanCand": 0,
+          "majorBase": 0,
+          "majorCand": 0
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "1": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        },
+        "0.5": {
+          "unknown_ok": -4,
+          "unknown_uncertain": -4
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "codeTotalsNotUp"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 2,
+          "candU": 6,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 2,
+          "candU": 6,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "sa",
+      "family": "translategemma-12b",
+      "baselineJ": 28,
+      "candidateJ": 13,
+      "drop": 15,
+      "floor": 6.8,
+      "pAdj": 0.07001,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 7,
+          "cleanCand": 11,
+          "majorBase": 8,
+          "majorCand": 20
+        },
+        "unknown_uncertain": {
+          "cleanBase": 7,
+          "cleanCand": 11,
+          "majorBase": 8,
+          "majorCand": 20
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": -11,
+          "unknown_uncertain": -11
+        },
+        "1": {
+          "unknown_ok": 1,
+          "unknown_uncertain": 1
+        },
+        "0.5": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "significant",
+        "secondaryCodesDoNotRise"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        },
+        "unknown_uncertain": {
+          "baseU": 1,
+          "candU": 0,
+          "pass": true
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    },
+    {
+      "round": "phase2d",
+      "arm": "A3",
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "baselineJ": 24,
+      "candidateJ": 36,
+      "drop": -12,
+      "floor": 6.8,
+      "pAdj": 1,
+      "bounds": {
+        "unknown_ok": {
+          "cleanBase": 9,
+          "cleanCand": 2,
+          "majorBase": 11,
+          "majorCand": 1
+        },
+        "unknown_uncertain": {
+          "cleanBase": 9,
+          "cleanCand": 2,
+          "majorBase": 11,
+          "majorCand": 1
+        }
+      },
+      "headroom": {
+        "0": {
+          "unknown_ok": 5,
+          "unknown_uncertain": 5
+        },
+        "1": {
+          "unknown_ok": -5,
+          "unknown_uncertain": -5
+        },
+        "0.5": {
+          "unknown_ok": 0,
+          "unknown_uncertain": 0
+        }
+      },
+      "otherGatesPass": false,
+      "pricedClausePass": false,
+      "failingIndependentGates": [
+        "dropHalf",
+        "aboveFloor",
+        "significant",
+        "targetedFalls",
+        "secondaryCodesDoNotRise",
+        "noJudgeIncrease",
+        "codeTotalsNotUp",
+        "evaluable",
+        "gate7"
+      ],
+      "abstention": {
+        "unknown_ok": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        },
+        "unknown_uncertain": {
+          "baseU": 0,
+          "candU": 3,
+          "pass": false
+        }
+      },
+      "passesIf": {
+        "0": false,
+        "1": false,
+        "0.5": false
+      },
+      "storedAccepted": false
+    }
+  ]
+}

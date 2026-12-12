@@ -1,0 +1,77 @@
+{
+  "run": "regen-2026-12-01",
+  "generated_at": "2026-12-02T21:27:10.864Z",
+  "plan": {
+    "run": "regen-2026-12-01",
+    "cells": 32,
+    "canaries": 8,
+    "repeats": 6,
+    "base_calls": 46,
+    "retry_ceiling": 58,
+    "languages": [
+      "de",
+      "bg",
+      "ar",
+      "ca",
+      "az",
+      "bs",
+      "aa",
+      "av"
+    ],
+    "families": [
+      "index-translate-35b",
+      "index-translate-9b",
+      "translategemma-12b",
+      "translategemma-27b"
+    ],
+    "judge": {
+      "model": "openai/gpt-6.2-sol",
+      "thinking": "medium",
+      "temperature": null,
+      "uncontrolled": true
+    }
+  },
+  "spend": {
+    "canary_calls": 0,
+    "by_label": [],
+    "cells_runner_exit": 0
+  },
+  "cells_judged": 32,
+  "cells_expected": 32,
+  "canaries": {
+    "passed": 0,
+    "expected": 8,
+    "results": []
+  },
+  "repeats": {
+    "compared": 6,
+    "flips": []
+  },
+  "minor_credit_sensitivity": [
+    {
+      "minor_credit": 0,
+      "cells": 23,
+      "median": 7.73
+    },
+    {
+      "minor_credit": 0.5,
+      "cells": 23,
+      "median": 8.3
+    },
+    {
+      "minor_credit": 1,
+      "cells": 23,
+      "median": 8.86
+    }
+  ],
+  "acceptance": {
+    "canaries": "fail",
+    "canaries_denominator": "0/8",
+    "selected_family_flips": "pass",
+    "flips_denominator": "0 veto change(s) in 6 repeat(s)",
+    "cells_judged": "32/32",
+    "cells_runner": "ok",
+    "verdict": "no-go"
+  },
+  "note": "Smoke stop/go rules on one pilot, not population estimates and not certification. A canary that misses a planted defect is a result, not a transport error, and is never retried to improve the count."
+}
