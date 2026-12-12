@@ -140,31 +140,9 @@ const good = {
   const tooManyAlso = judgeV3.parseAnswer({ ...good, rows: good.rows.map((x, i) => (i === 0 ? { r: 1, v: 'major', code: 'meaning', evidence: 'row 1', also: [{ code: 'grammar', evidence: 'row 1' }, { code: 'register', evidence: 'row 1' }, { code: 'other', evidence: 'row 1' }] } : x)) }, { rowCount: 44, targets });
   check('more than two secondary codes is rejected', !tooManyAlso.ok, tooManyAlso.errors[0]);
 
-  // Row 37 of the corpus is placeholder-only. A format_markup finding there can only be anchored in the SOURCE, and the
-  // validator used to reject the whole verdict for it. Table-driven so a future refactor cannot silently revert this.
-  const src37 = 'Version %1$s available Release: %2$s';
-  const tgtDropped = 'row 37 text without the second token';      // %2$s missing
-  const tgtIntact = 'row 37 text %2$s keeps both %1$s tokens';
-  const withSrc = (code, evidence, targetText) => judgeV3.parseAnswer(
-    { ...good, rows: good.rows.map((x, i) => (i === 0 ? { r: 1, v: 'critical', code, evidence } : x)) },
-    { rowCount: 44, targets: [targetText, ...targets.slice(1)], sources: [src37, ...targets.slice(1)] },
-  );
-  const fmtDropped = withSrc('format_markup', 'available Release: %2$s', tgtDropped);
-  check('format_markup on a dropped placeholder may cite the source', fmtDropped.ok
-    && (fmtDropped.warnings || []).some(w => /evidenced from the source/.test(w)), (fmtDropped.errors || []).join('; '));
-  const fmtIntact = withSrc('format_markup', 'available Release: %2$s', tgtIntact);
-  check('format_markup is refused when the target keeps the token', !fmtIntact.ok
-    || (fmtIntact.rows || []).every(r => r.r !== 1 || r.v !== 'critical'), JSON.stringify(fmtIntact.rows && fmtIntact.rows[0]));
-  const fmtProse = withSrc('format_markup', 'available Release:', tgtDropped);
-  check('format_markup prose evidence still needs the target', !fmtProse.ok
-    || (fmtProse.rows || []).every(r => r.r !== 1 || r.v !== 'critical'), 'prose accepted from source');
-  const meaningSrc = withSrc('meaning', 'available Release: %2$s', tgtDropped);
-  check('other codes may not cite the source', !meaningSrc.ok
-    || (meaningSrc.rows || []).every(r => r.r !== 1 || r.v !== 'critical'), 'meaning accepted from source');
-  const currencySrc = withSrc('currency_or_number', 'available %2$s', tgtDropped);
-  check('currency_or_number is out of scope', !currencySrc.ok
-    || (currencySrc.rows || []).every(r => r.r !== 1 || r.v !== 'critical'), 'currency accepted from source');
-
+  // The row-37 / format_markup acceptance tests are NOT here on purpose: that change was reverted to keep the canonical
+  // instrument ec907e04beca07b5. The table-driven cases to add when it is applied live in
+  // eval/scripts/lib/judge_v3.INSTRUMENT-TODO.md.
   const absence = judgeV3.parseAnswer({ ...good, rows: good.rows.map((x, i) => (i === 0 ? { r: 1, v: 'critical', code: 'omission' } : x)) }, { rowCount: 44, targets });
   check('a defect of absence may omit a target span', absence.ok, absence.ok ? '' : absence.errors.join('; '));
 }

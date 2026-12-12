@@ -24,17 +24,6 @@ const CODES = [
 // A defect of absence cannot be evidenced by a span of the target: it is evidenced by the source, or by
 // the row being short. One cannot demand a target substring that does not exist.
 const ABSENCE_CODES = new Set(['omission', 'truncation']);
-// A finding about a FORMAT TOKEN is evidenced by the token, and that token may live only in the source: row 37 is
-// "Version %1$s available\nRelease: %2$s\n", and a target that translates the label can never contain the English span.
-// Demanding a target anchor there rejected the whole verdict - 42 attempts across 27 tags - and lost rows that were
-// correctly judged. Such evidence is accepted from either side, but ONLY when the cited span actually contains a
-// placeholder; a prose citation still has to be in the target.
-// Narrowed to `format_markup`: a currency/number span survives translation and always has a target anchor, so widening it
-// would let a pure markup citation be filed under a currency code.
-const FORMAT_CODES = new Set(['format_markup']);
-// `$5` was in the first version and matched any price in ordinary prose. Only placeholder syntax counts.
-const PLACEHOLDER = /(%\d*\$?[sdif]|\{\d+\}|<xliff:g\b)/;
-const isTokenEvidence = (needle) => PLACEHOLDER.test(needle);
 const RANK = { critical: 3, major: 2, minor: 1 };
 
 // ---------------------------------------------------------------- text and script facts
@@ -321,13 +310,6 @@ function parseAnswer(raw, { rowCount, targets, sources, policy, tag }) {
       if (inTarget && !target.includes(needle)) warnings.push(`row ${r}: evidence cited with extra punctuation around a real span`);
       if (ABSENCE_CODES.has(c.code)) {
         if (!inSource && !inTarget) errors.push(`row ${r}: absence evidence ${JSON.stringify(c.evidence)} is in neither the source nor the target row`);
-      } else if (FORMAT_CODES.has(c.code) && isTokenEvidence(needle) && inSource
-                 // The token must actually be in trouble: if every cited placeholder survives verbatim in the target, the
-                 // target IS citable and a source anchor would let a correct translation be labelled critical.
-                 && (needle.match(new RegExp(PLACEHOLDER.source, 'g')) || []).some(tok => !target.includes(tok))) {
-        // Accepted: a placeholder claim anchored in the source. Recorded as a warning so the corpus shows how often it
-        // happens rather than hiding the relaxation.
-        warnings.push(`row ${r}: ${c.code} evidenced from the source on a placeholder span`);
       } else if (!inTarget) {
         evidenceErrors.push({ row: r, message: `row ${r}: evidence ${JSON.stringify(c.evidence)} is not in the target row` });
       }
