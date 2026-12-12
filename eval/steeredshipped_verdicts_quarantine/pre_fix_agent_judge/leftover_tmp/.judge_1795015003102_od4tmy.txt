@@ -1,0 +1,116 @@
+You are an expert localization quality judge for French (fr).
+Evaluation Model: index-translate:9b
+Shipped Steering Directive: "Translate as concise, idiomatic French mobile UI microcopy. Maintain standard imperative forms for action buttons and accurate grammatical agreement in duration and plural patterns."
+
+DETERMINISTIC SLOT REPORT:
+WARNING: 5 strings had deterministic slot corruption:
+  - paywall_subscription_pricing: 
+  - fmt_percent_progress: 
+  - crypto_e2ee_identity_reset: 
+  - account_delete_xliff_fmt: 
+  - dialog_sync_conflict_long: 
+
+RUBRIC (0-10 each): lexical_ui_naturalness, grammar_morphology, script_fidelity, placeholder_markup_integrity.
+pure_linguistic_score = 0.55*lexical + 0.45*grammar
+overall_score = 0.35*placeholder + 0.25*lexical + 0.25*grammar + 0.15*script
+
+TIERS: EXCELLENT >=9.0 AND placeholder>=9.5 AND script>=9.5; GOOD >=7.5 AND placeholder>=8.5 AND script>=9.0; ACCEPTABLE >=6.0 AND script>=9.0; else NOT_RECOMMENDED.
+KNOCKOUT: placeholder<7.0 OR script<9.0 => knockout_triggered true and tier NOT_RECOMMENDED.
+
+TRANSLATIONS (TSV: id<TAB>source<TAB>target):
+btn_save	Save changes	Enregistrer les modifications
+btn_discard	Discard draft	Supprimer la ébauche
+toggle_notif	Turn on notifications	Activer les notifications
+badge_stock	In stock	En stock
+status_offline	Offline	Hors ligne
+status_active	Active now	Actif maintenant
+nav_close_verb	Close	Fermer
+label_close_adj	Close	Fermer
+search_loading	Searching…	Recherche en cours…
+fmt_greeting_single	Welcome back, %s!	Bienvenue à nouveau, %s !
+fmt_multi_hetero	Uploaded by %s • %d views	Téléchargé par %s • %d vues
+fmt_positional_reorder	%1$s invited %2$s to %3$s	%1$s a invité %2$s à %3$s
+fmt_onboarding_step	Step %1$d of %2$d: Enter your phone number	Étape %1$d sur %2$d : Entrez votre numéro de téléphone
+fmt_filesize_float	Download complete (%.1f MB)	Téléchargement terminé (%.1f Mo)
+fmt_relative_time	Last updated %s ago	Dernière mise à jour il y a %s
+fmt_plural_unread	You have %d unread messages	Vous avez %d messages non lus
+fmt_bidi_remaining	%1$s: %2$d items remaining	%1$s : %2$d éléments restants
+fmt_icu_items	{count, plural, one{# item} other{# items}}	{count, plural, one{# article} other{# articles}}
+hint_email	e.g. name@example.com	exemple@exemple.com
+err_required	This field is required.	Ce champ est obligatoire.
+err_password_rule	Password must be at least 8 characters and contain at least one number.	Le mot de passe doit comporter au moins 8 caractères et au moins un chiffre.
+dialog_delete_account	Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.	Supprimer le compte ? Toutes vos données personnelles et abonnements actifs seront définitivement supprimés. Cette action est irréversible.
+dialog_permission_location	Allow app to access your location while using the app?	Okay, the user wants me to translate the question "Allow app to access your location while using the app?" into French, specifically for a mobile application's UI. They mentioned it should be concise microcopy, using standard imperative forms for buttons and correct grammar.
+
+First, I need to make sure the translation is short and fits the typical UI style. The original question is asking for permission to access location data. In French, the standard way to phrase this would be "Autoriser l'application à accéder à votre localisation pendant son utilisation ?" 
+
+Wait, "pendant son utilisation" might be a bit wordy. Maybe "pendant l'utilisation" is better. Also, "autoriser" is the correct verb here. Let me check the grammar. "Autoriser l'application à accéder à votre localisation pendant l'utilisation ?" That sounds right. 
+
+Another option could be "Permettre à l'application d'accéder à votre localisation pendant son utilisation ?" But "autoriser" is more commonly used in such contexts. Also, "pendant l'utilisation" is more concise. 
+
+I should ensure that the imperative form is correct. Since it's a question, using "Autoriser" as the verb is appropriate. The structure
+paywall_subscription_pricing	$%s / month, cancel anytime	%$s par mois, annulation à tout moment
+legal_terms_html	By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.	En continuant, vous acceptez nos <b>Conditions d'utilisation</b> et notre <b>Politique de confidentialité</b>.
+nav_tab_profile	Profile	Profil
+btn_retry	Tap to retry	Okay, the user wants me to translate "Tap to retry" into French for a mobile app. Let me start by understanding the context. It's a button label, so it needs to be concise and idiomatic.
+
+First, "Tap" in French is usually "Appuyez" or "Tapez". "Appuyez" is more common for buttons, especially in UI contexts. "Retry" translates to "réessayer". So putting it together, "Appuyez pour réessayer" seems right. 
+
+Wait, but maybe "Tapez" is more like "tap" literally. However, in UI terms, "Appuyez" is standard. Let me check some examples. Yes, "Appuyez pour réessayer" is the typical translation. 
+
+Also, the user specified to use standard imperative forms. "Appuyez" is the correct imperative for "vous", which is appropriate here. No need for "Tu" since it's a formal or general instruction. 
+
+Is there a shorter way? Maybe "Réessayez" but that's a verb without the "tap" part. The original includes both actions, so keeping both is better. 
+
+So the final translation should be "Appuyez pour
+lbl_optional	Optional	Facultatif
+fmt_percent_progress	Syncing… %d%% complete	Synchronisation… %d % terminée
+fmt_named_tokens	Hello {username}, your order #{orderId} has shipped.	Bonjour {username}, votre commande #{orderId} a été expédiée.
+fmt_search_results	Showing %1$d of %2$d results for "%3$s"	Affichage de %1$d sur %2$d résultats pour "%3$s
+fmt_duration_split	%1$d hr %2$d min remaining	%1$d h %2$d min restants
+markup_inline_link	Need help? <a href="%s">Contact support</a>	Besoin d'aide ? <a href="%s">Contactez le support</a>
+dialog_discard_confirm	Keep editing	Okay, the user wants me to translate "Keep editing" into French for a mobile app. Let me think. The phrase is a button or prompt that encourages the user to continue editing. In French, "Keep editing" would be "Continuez à éditer" or "Editez encore". But since it's microcopy, it needs to be concise. "Continuez à éditer" is a bit long. Maybe "Editez encore" is shorter. Wait, "Editez encore" is "Edit again", but "Keep editing" is more like "Continue editing". So "Continuez à éditer" is more accurate. But maybe "Editez encore" is more natural in a mobile context. Let me check. "Continuez à éditer" is correct, but "Editez encore" is more like "Edit again". The user might prefer the more direct translation. Also, in mobile UI, they often use imperatives. So "Editez encore" is an imperative. But "Continuez à éditer" is also an imperative. Which is better? Maybe "Continuez à éditer" is more formal. But in mobile apps, they might use "Editez encore" for brevity. However, "Editez encore
+fmt_currency_range	From $%.2f to $%.2f	De $%.2f à $%.2f
+hint_empty_favorite	Tap the heart on any song to keep it here.	Tapez sur le cœur de n'importe quelle chanson pour la garder ici.
+fmt_update_release_notes	Version %1$s available
+Release: %2$s
+	Version %1$s disponible
+Version : %2$s
+state_disabled_parenthetical	Add to queue (disabled while a radio or mix is playing)	Ajouter à la file d'attente (désactivé pendant la lecture d'une radio ou d'un mix)
+desc_setting_technical_stream	Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.	Recherche automatique d'un flux audio à 320 kbps sur Internet, si disponible. Reviendra à la qualité par défaut en cas d'échec.
+dialog_lifecycle_warning	Changing language will close your app. Are you sure?	Okay, the user wants me to translate a message from English to French for a mobile app. The original message is: "Changing language will close your app. Are you sure?" 
+
+First, I need to make sure the translation is concise, as it's for microcopy in a mobile UI. The key points are the action of changing the language and the consequence of the app closing. Also, the question at the end needs to be a confirmation.
+
+Starting with the first part: "Changing language will close your app." In French, "Changing language" could be "Changer de langue" or "Modifier la langue." "Will close" is "fermera" or "va fermer." "Your app" is "votre application" or "votre app." So maybe "Changer de langue fermera votre application."
+
+Next, the second part: "Are you sure?" In French, that's "Êtes-vous sûr ?" or "Êtes-vous certain ?" But "sûr" is more common in this context.
+
+Now, combining them. The structure should be a question. So maybe "Changer de langue fermera votre application. Êtes-vous sûr ?" But the user wants it concise. Maybe combine into one
+a11y_voice_message_scrub	Voice message, duration: %1$s, current position: %2$s	Message vocal, durée : %1$s, position actuelle : %2$s
+crypto_e2ee_identity_reset	%1$s's digital identity was reset. %2$s	Okay, the user wants me to translate a specific string into French for a mobile app. The original text is: "%1$s's digital identity was reset. %2$s". They mentioned it's for a UI, so it needs to be concise and idiomatic.
+
+First, I need to handle the placeholders %1$s and %2$s. In French, these would remain as %1$s and %2$s since they're variables. The main part is the sentence structure.
+
+"Digital identity" translates to "identité numérique". "Was reset" – the past tense here. "Réinitialisée" is the correct past participle for "reset" in this context. Since "identité" is feminine, the past participle should agree in gender and number. So "a été réinitialisée".
+
+Putting it together: "L'identité numérique de %1$s a été réinitialisée. %2$s". Let me check if that's natural. Yes, that sounds right. The structure is clear and follows standard French grammar. The imperative forms aren't needed here since it's a statement, not a command. Also, the plural agreement is correct because "identité" is singular, so "réinitialisée" is correct.
+
+I should make
+account_delete_xliff_fmt	The account "<xliff:g id="account">%1$s</xliff:g>" will be removed from <xliff:g id="app_name">%2$s</xliff:g>.	Le compte « %1$s » sera supprimé de « %2$s ».
+dialog_sync_conflict_long	A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.	Okay, let's tackle this translation. The user wants a concise, idiomatic French translation for a mobile app UI. The original text is about synchronization between a local database and a server.
+
+First, I need to understand the key points: full synchronization is needed because the local and server databases have diverged. Choosing 'Upload' will overwrite remote data with the device's items. 'Download' will replace all local changes.
+
+Now, translating to French. "Full synchronization" could be "Une synchronisation complète est nécessaire". "Diverged significantly" might be "ont divergé de manière significative". 
+
+For the options: "Choisir 'Téléverser' remplacera vos données distantes par les %2$d éléments présents sur cet appareil." "Téléverser" is the correct term for upload in this context. 
+
+"Choisir 'Télécharger' remplacera toutes les modifications locales." "Télécharger" for download, and "modifications locales" for local changes.
+
+Check for imperative forms and grammatical agreement. Make sure the numbers are correctly formatted with %1$s and %2$d. Also, ensure the sentences are concise and fit mobile UI microcopy style. Avoid any extra commentary, just the translation.
+
+DO NOT REASON. Answer instantly.
+
+Respond with ONLY valid JSON:
+{"target_tag":"fr","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"pure_linguistic_score":n,"overall_score":n,"tier":"...","knockout_triggered":bool,"knockout_reason":null,"summary_notes":"..."}

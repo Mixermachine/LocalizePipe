@@ -1,0 +1,51 @@
+{
+  "round": "phase5a",
+  "rule": "ladder",
+  "createdAt": "2026-12-07T19:55:02.064Z",
+  "cohort": [
+    "nr",
+    "io",
+    "bh",
+    "dz",
+    "os",
+    "rn",
+    "bo",
+    "an"
+  ],
+  "families": [
+    "index-translate-9b",
+    "translategemma-12b"
+  ],
+  "arms": [
+    "A_LANG",
+    "A_MEAN"
+  ],
+  "shipping": [
+    "nr:index-translate-9b",
+    "nr:translategemma-12b",
+    "io:index-translate-9b",
+    "io:translategemma-12b",
+    "bh:index-translate-9b",
+    "bh:translategemma-12b",
+    "dz:index-translate-9b",
+    "dz:translategemma-12b",
+    "os:index-translate-9b",
+    "os:translategemma-12b",
+    "rn:index-translate-9b",
+    "rn:translategemma-12b",
+    "bo:index-translate-9b",
+    "bo:translategemma-12b",
+    "an:index-translate-9b",
+    "an:translategemma-12b"
+  ],
+  "holmN": 32,
+  "fwer": 0.05,
+  "budget": {
+    "base": 80,
+    "cap": 120,
+    "note": "2 baselines + 2 replicate cells + 4 arm cells + 2 confirmations per language = 10 calls; 8 languages = 80"
+  },
+  "armsFile": "eval/steering/arms_phase5a_small_models.json",
+  "armsSha256": "ad12cb2716cb380d448392aa2d00e994a5cce08087b85c9fbf02ca3085297cdf",
+  "note": "Written before translation. A0 is the shipped directive per language. Rule is ladder because every cell carries 5-33 criticals; clear belongs to cells with <=6 stable criticals."
+}

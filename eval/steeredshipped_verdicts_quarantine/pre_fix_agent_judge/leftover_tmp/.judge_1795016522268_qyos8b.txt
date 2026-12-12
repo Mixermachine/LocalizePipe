@@ -1,0 +1,69 @@
+You are an expert localization quality judge for Malagasy (mg).
+Evaluation Model: translategemma:27b
+Shipped Steering Directive: "Translate into standard Malagasy mobile UI microcopy. Use concise imperative verb forms for action buttons and clear natural phrasing for system alerts and dialogs."
+
+DETERMINISTIC SLOT REPORT:
+WARNING: 2 strings had deterministic slot corruption:
+  - paywall_subscription_pricing: 
+  - fmt_currency_range: ; 
+
+RUBRIC (0-10 each): lexical_ui_naturalness, grammar_morphology, script_fidelity, placeholder_markup_integrity.
+pure_linguistic_score = 0.55*lexical + 0.45*grammar
+overall_score = 0.35*placeholder + 0.25*lexical + 0.25*grammar + 0.15*script
+
+TIERS: EXCELLENT >=9.0 AND placeholder>=9.5 AND script>=9.5; GOOD >=7.5 AND placeholder>=8.5 AND script>=9.0; ACCEPTABLE >=6.0 AND script>=9.0; else NOT_RECOMMENDED.
+KNOCKOUT: placeholder<7.0 OR script<9.0 => knockout_triggered true and tier NOT_RECOMMENDED.
+
+TRANSLATIONS (TSV: id<TAB>source<TAB>target):
+btn_save	Save changes	Tazomy ny fanovana
+btn_discard	Discard draft	Esory ny drafa
+toggle_notif	Turn on notifications	Ampio ny fampandrenesana
+badge_stock	In stock	Misy ao anaty tahiry
+status_offline	Offline	Tsy mifandraika
+status_active	Active now	Misy ankehitriny
+nav_close_verb	Close	Hiditra
+label_close_adj	Close	Hiditra
+search_loading	Searching…	Mitady…
+fmt_greeting_single	Welcome back, %s!	Tonga soa indray, %s!
+fmt_multi_hetero	Uploaded by %s • %d views	Nampidirina tamin'ny %s • Nijery %d
+fmt_positional_reorder	%1$s invited %2$s to %3$s	%1$s nanasa an'i %2$s ho any %3$s
+fmt_onboarding_step	Step %1$d of %2$d: Enter your phone number	Dingana %1$d amin'ny %2$d: Ampidiro ny laharan-taratasinao
+fmt_filesize_float	Download complete (%.1f MB)	Nifaritra ny fampidinana (%.1f MB)
+fmt_relative_time	Last updated %s ago	Nivaotra farany %s lasa
+fmt_plural_unread	You have %d unread messages	Misy hafatra %d tsy mbola novakianao
+fmt_bidi_remaining	%1$s: %2$d items remaining	%1$s: Misy %2$d sisa
+fmt_icu_items	{count, plural, one{# item} other{# items}}	{count, plural, one{# zavatra} other{# zavatra}}
+hint_email	e.g. name@example.com	ohatra: name@example.com
+err_required	This field is required.	Ity saha ity dia tsy maintsy fenoina.
+err_password_rule	Password must be at least 8 characters and contain at least one number.	Ny teny miafina dia tokony ho 8 isa na mihoatra ary misy isa iray.
+dialog_delete_account	Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.	Manafaingana ny kaonty? Hanesorana tanteraka ny angon-drakitra manokana sy ny fivarotana mavitrika rehetra. Tsy azo averina intsony izany.
+dialog_permission_location	Allow app to access your location while using the app?	Mamela ny fampiharana hahazo ny toerana misy anao rehefa mampiasa azy?
+paywall_subscription_pricing	$%s / month, cancel anytime	%s / volana, azo hoferana amin'ny fotoana rehetra
+legal_terms_html	By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.	Raha manohy, dia manaiky ireo <b>Fehezan-dalàna</b> sy <b>Politika momba ny fiarovana</b>.
+nav_tab_profile	Profile	Momba anao
+btn_retry	Tap to retry	Tapaka indray
+lbl_optional	Optional	Tsy voatery
+fmt_percent_progress	Syncing… %d%% complete	Mifanaraka… %d%% vita
+fmt_named_tokens	Hello {username}, your order #{orderId} has shipped.	Salama {username}, efa nivoaka ny baiko nomeranao #{orderId}.
+fmt_search_results	Showing %1$d of %2$d results for "%3$s"	Miseho ny %1$d amin'ny %2$d vokatry ny fikarohana ho an'ny "%3$s
+fmt_duration_split	%1$d hr %2$d min remaining	Misy %1$d ora %2$d minitra sisa
+markup_inline_link	Need help? <a href="%s">Contact support</a>	Mila fanampiana ve ianao? <a href="%s">Midira amin'ny fanampiana</a>
+dialog_discard_confirm	Keep editing	Mbola hanohy manitsy
+fmt_currency_range	From $%.2f to $%.2f	Avy amin'ny %.2f ka hatramin'ny %.2f
+hint_empty_favorite	Tap the heart on any song to keep it here.	Tsindrio ny anaty amin'ny hira rehetra mba hitahiry azy eto.
+fmt_update_release_notes	Version %1$s available
+Release: %2$s
+	Misy ny dikan-teny %1$s
+Navoaka: %2$s
+state_disabled_parenthetical	Add to queue (disabled while a radio or mix is playing)	Ampio ao amin'ny lisitra (tsy azo atao rehefa miaina ny radio na ny rakitra)
+desc_setting_technical_stream	Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.	Mitadiava mandeha ny rakitra feo 320kbps rehefa misy amin'ny aterineto. Raha tsy misy dia miverina amin'ny kalitao ara-dalàna.
+dialog_lifecycle_warning	Changing language will close your app. Are you sure?	Ny fanovana ny fiteny dia hikatona ny fampiharana. Tena azonao atao ve izany?
+a11y_voice_message_scrub	Voice message, duration: %1$s, current position: %2$s	Hafatra feo, faharetana: %1$s, toerana ankehitriny: %2$s
+crypto_e2ee_identity_reset	%1$s's digital identity was reset. %2$s	Namboarina indray ny mombamomba an-tsary an'i %1$s. %2$s
+account_delete_xliff_fmt	The account "<xliff:g id="account">%1$s</xliff:g>" will be removed from <xliff:g id="app_name">%2$s</xliff:g>.	Ny kaonty "<xliff:g id="account">%1$s</xliff:g>" dia hoesorina avy amin'ny <xliff:g id="app_name">%2$s</xliff:g>.
+dialog_sync_conflict_long	A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.	Mila manao fametrahana vaovao feno ianao satria tsy mitovy intsony ny tahirin-drakitra eo an-toerana sy ny tahirin-drakitra ao amin'ny %1$s. Raha misafidy ny "Mampakatra" dia hofoanana ny angon-drakitra lavitra ary hosoloina ny %2$d angon-drakitra ao amin'ny fitaovana. Raha misafidy ny "Mampidina" dia hosoloina ny fanovana rehetra ao an-toerana.
+
+DO NOT REASON. Answer instantly.
+
+Respond with ONLY valid JSON:
+{"target_tag":"mg","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"pure_linguistic_score":n,"overall_score":n,"tier":"...","knockout_triggered":bool,"knockout_reason":null,"summary_notes":"..."}

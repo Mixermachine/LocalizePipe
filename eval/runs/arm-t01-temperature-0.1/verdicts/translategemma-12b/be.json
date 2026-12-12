@@ -1,0 +1,166 @@
+{
+  "target_tag": "be",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 8.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.5
+  },
+  "pure_linguistic_score": 7.42,
+  "overall_score": 8.575,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "malformed label",
+      "note": "«Чарнеці» is not the Belarusian noun for a draft. The question mark also turns an action button into a question."
+    },
+    {
+      "row": 5,
+      "severity": "minor",
+      "kind": "nonstandard spelling",
+      "note": "«Аўфлайн» is understandable, but the standard status label is «Афлайн»."
+    },
+    {
+      "row": 7,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "«Замкнуць» means to lock or fasten, not to dismiss a dialog. Use «Закрыць»."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "lost nuance",
+      "note": "The greeting is warm but welcomes the user without acknowledging that they have returned."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "ICU plural grammar",
+      "note": "The ICU syntax is intact, but the other branch produces forms such as «5 элементы» instead of «5 элементаў». Belarusian also needs a few branch for forms such as «2 элементы»."
+    },
+    {
+      "row": 19,
+      "severity": "critical",
+      "kind": "stray placeholder",
+      "note": "The email example is missing. In its place, the field would display a two-line instruction containing the literal text «[placeholder]»."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "wrong password requirement",
+      "note": "«Лічбавае значэнне» means a numeric value, not a digit. In a password validator, «хаця б адну лічбу» states the requirement unambiguously."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "nonstandard spelling",
+      "note": "«Аккаунт» uses Russian spelling. Standard Belarusian uses «акаўнт» or «уліковы запіс»."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "imprecise permission scope",
+      "note": "«Падчас працы» is vague about whose activity limits access. The source specifically limits it to while the user is using the app."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "awkward pricing copy",
+      "note": "«Адмена ў любы час» reads like a feature label rather than a clear statement that the user can cancel the subscription at any time."
+    },
+    {
+      "row": 27,
+      "severity": "major",
+      "kind": "wrong retry action",
+      "note": "«Паўторна спросіць» suggests asking again and uses a nonstandard verb. The action is to try again."
+    },
+    {
+      "row": 28,
+      "severity": "major",
+      "kind": "misspelled label",
+      "note": "«Неабявязкова» is malformed. The standard label is «Неабавязкова»."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "awkward progress wording",
+      "note": "The percentage and «завершана» are awkwardly joined. «Выканана %d%%» expresses partial progress directly."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "awkward fallback wording",
+      "note": "«Калі не знойдзена» leaves the object of the search implicit in an awkward way, and the fallback is described as the default bitrate rather than the default quality."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "kind": "accessibility label typo",
+      "note": "«Галсавое» is a misspelling of «галасавое» and would be read aloud in the accessibility announcement."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "security meaning changed",
+      "note": "«Была адноўлена» says the identity was restored. The alert needs to communicate that it was reset."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "wrong account term",
+      "note": "«Рахунак» suggests a bill or financial account. The object being removed is an app account, «уліковы запіс». The XLIFF markup is intact."
+    },
+    {
+      "row": 44,
+      "severity": "critical",
+      "kind": "invented warning and mistranslation",
+      "note": "The target adds a garbled warning heading absent from the source, replaces required synchronization with an update, and labels the upload action ambiguously as «Загрузка». It also contains the broken "
+    }
+  ],
+  "summary_notes": "Most short labels are recognizably Belarusian, and the required format tokens and markup are preserved. The stray pseudo-placeholder in row 19 is visible output despite the deterministic pass. The suggested tier reflects the numeric thresholds, not a shipping recommendation. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 9,
+    "minor": 7
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 19, 44 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:41:34.973Z",
+  "judge_usage": {
+    "input": 4099,
+    "output": 2026,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 697,
+    "totalTokens": 6125,
+    "cost": {
+      "input": 0.008198,
+      "output": 0.02026,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.028458,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

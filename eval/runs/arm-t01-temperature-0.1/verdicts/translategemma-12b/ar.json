@@ -1,0 +1,146 @@
+{
+  "target_tag": "ar",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.66,
+  "overall_score": 9.35,
+  "tier": "EXCELLENT",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "unclear destructive action",
+      "note": "«تجاهل المسودة» suggests ignoring the draft rather than discarding it permanently."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "imprecise stock status",
+      "note": "«متاح» means available generally; «متوفر في المخزون» explicitly indicates that stock is on hand."
+    },
+    {
+      "row": 6,
+      "severity": "major",
+      "kind": "wrong presence status",
+      "note": "«متاح الآن» signals availability, not current activity. «نشط الآن» preserves the intended distinction."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "grammatical spelling",
+      "note": "The indefinite predicate is «جارٍ», not «جاري»: «البحث جارٍ…»."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "ambiguous upload wording",
+      "note": "«التحميل» can mean downloading as well as uploading. «رفع الفيديو» makes the direction clear."
+    },
+    {
+      "row": 14,
+      "severity": "minor",
+      "kind": "awkward completion label",
+      "note": "«تنزيل مكتمل» reads like a literal descriptor. «اكتمل التنزيل» is more natural in a completion notification."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "awkward timestamp",
+      "note": "«تم التحديث الأخير منذ» is stiff for a refresh timestamp. «آخر تحديث قبل %s» is more idiomatic."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "Arabic plural coverage",
+      "note": "The ICU syntax is intact, but the «# عناصر» fallback also serves Arabic zero, dual, many, and other counts, producing forms such as «2 عناصر» and «11 عناصر»."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "misleading email example",
+      "note": "The all-Arabic address illustrates an internationalized email format that the field or mail system may not accept. It no longer demonstrates the broadly compatible syntax of the source example."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "awkward progress phrasing",
+      "note": "«جاري المزامنة» is nonstandard as written, and «%d%% مكتمل» reads awkwardly. «المزامنة جارية» is the natural opening; the format tokens are intact."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "ambiguous release label",
+      "note": "Both “Version” and “Release” become «الإصدار», obscuring what the second line identifies. The line break and both placeholders are preserved."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted availability detail",
+      "note": "The target says the stream is used when available but omits that availability is checked on the internet."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "misleading sync terminology",
+      "note": "«تحديث كامل» means a full update, not a full synchronization. «تحميل» also leaves the upload direction ambiguous in a dialog where the two actions overwrite data in opposite directions."
+    }
+  ],
+  "summary_notes": "Most strings are usable Modern Standard Arabic. Rows 24 and 35 retain all dollar signs and format specifiers; only their order changes, which the pricing context explicitly permits. The deterministic warnings therefore do not establish slot corruption. Verify rendered currency placement in the RTL UI. The tier follows the numeric thresholds and does not override the major defects listed above.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 7,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T10:35:45.071Z",
+  "judge_usage": {
+    "input": 3908,
+    "output": 1642,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 625,
+    "totalTokens": 5550,
+    "cost": {
+      "input": 0.007816,
+      "output": 0.01642,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024236,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

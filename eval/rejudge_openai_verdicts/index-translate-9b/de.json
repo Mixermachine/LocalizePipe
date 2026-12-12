@@ -1,0 +1,152 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 9.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.795,
+  "overall_score": 9.075,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Wrong sense",
+      "note": "The translation means dismissing a window, not being nearby."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "Putting the elapsed time after the participle makes the timestamp read like an afterthought."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "Unidiomatic status label",
+      "note": "The trailing participle sounds like a literal translation rather than natural German inventory microcopy."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "Omitted example cue",
+      "note": "The address still works as placeholder text, but the explicit indication that it is an example is lost."
+    },
+    {
+      "row": 20,
+      "severity": "minor",
+      "kind": "Awkward validation copy",
+      "note": "The bare predicate noun sounds clipped in a full validation sentence."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "kind": "Permission meaning obscured",
+      "note": "App-Bereitstellung introduces the unrelated notion of app provisioning, and the prompt no longer clearly asks whether to grant the app location access."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted legal phrasing",
+      "note": "The opening nominalization sounds unnatural for a consent footer."
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "Awkward retry prompt",
+      "note": "The purpose clause is cumbersome and leaves the action being retried implicit."
+    },
+    {
+      "row": 29,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The escaped literal percent token %% is reduced to a bare %, making the format string invalid.; escaped-percent-lost"
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "Unclosed quotation",
+      "note": "The closing quotation mark after %3$s is missing. The repeated von also makes the banner cumbersome."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "Abbreviation punctuation",
+      "note": "The minutes abbreviation is missing its period, inconsistent with the hours abbreviation."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Stiff help prompt",
+      "note": "The opening question sounds impersonal and literal for a help card."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Awkward control reference",
+      "note": "The phrasing makes the association between the heart control and the song sound unnatural."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "Awkward playback terminology",
+      "note": "The wording sounds as if a radio device is being played rather than a station or stream."
+    },
+    {
+      "row": 43,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Literal backslashes before the attribute quotes corrupt both XLIFF opening tags.; tag-mismatch"
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "kind": "Imprecise overwrite wording",
+      "note": "The download warning uses a vague verb for an irreversible overwrite, making the consequence less direct than it should be."
+    }
+  ],
+  "summary_notes": "Most short labels and actions are concise and idiomatic, and German script fidelity is intact. Two formatting defects prevent an EXCELLENT rating. The clearest meaning errors are the proximity label and the location permission prompt. Count agreement was excluded on all designated single-form rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 3,
+    "minor": 11
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 29, 43 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-11-30T21:42:06.131Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context"
+}

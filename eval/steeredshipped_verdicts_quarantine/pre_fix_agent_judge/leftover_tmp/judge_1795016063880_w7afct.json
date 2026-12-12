@@ -1,0 +1,15 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 9.5,
+    "grammar_morphology": 9.5,
+    "script_fidelity": 10.0,
+    "placeholder_markup_integrity": 6.5
+  },
+  "pure_linguistic_score": 9.5,
+  "overall_score": 8.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6.5 < 7.0: paywall_subscription_pricing drops the $ literal (renders bare %s pro Monat) and fmt_currency_range drops both $ literals (Von %.2f bis %.2f), both flagged by the deterministic slot report; format specifiers themselves survive but the currency symbol is systematically deleted.",
+  "summary_notes": "Marked improvement over the prior de run: infinitive buttons correct (Änderungen speichern, Entwurf verwerfen), %% escape intact in fmt_percent_progress, XLIFF tags preserved with proper „quotes“, ICU plural, positional, named and markup placeholders all clean, consistent Sie register, natural phrasing throughout. Only systematic defect is deletion of the $ currency literal in the two price strings; fixing those two would clear GOOD tier."
+}

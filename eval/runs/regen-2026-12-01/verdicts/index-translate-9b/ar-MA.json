@@ -1,0 +1,140 @@
+{
+  "target_tag": "ar-MA",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.48,
+  "overall_score": 8.9,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "button intent",
+      "kind_class": "other",
+      "note": "The translation asks whether to discard the draft instead of labeling the button that performs the discard."
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "missing ICU count tokens",
+      "kind_class": "other",
+      "note": "Both required # tokens are missing despite the deterministic pass. The other branch displays only «عناصر», so users do not see the count."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«يتكون» does not agree with the feminine subject «كلمة المرور». The later verb «تحتوي» correctly uses the feminine form."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "pricing phrasing",
+      "kind_class": "other",
+      "note": "«/ الشهر» is awkward in a subscription label, and «إلغاء في أي وقت» reads like a fragment rather than a clear statement that the user can cancel anytime."
+    },
+    {
+      "row": 29,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«جارٍ المزامنة» uses a masculine form for «المزامنة». «تجري المزامنة» is a natural progress label."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unmatched quotation mark",
+      "kind_class": "other",
+      "note": "The closing quotation mark after %3$s is missing. The query token and the rest of the message are intact."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "literal UI phrasing",
+      "kind_class": "commentary",
+      "note": "«القلب في أي أغنية» reads as a heart inside the song rather than the heart icon next to a song. The instruction is still understandable."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "repeated release label",
+      "kind_class": "other",
+      "note": "Translating both “Version” and “Release” as «الإصدار» makes the second line look like a repeated version field."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous transfer direction",
+      "kind_class": "other",
+      "note": "«تحميل» can mean downloading, so it does not clearly distinguish Upload from «تنزيل». That ambiguity matters in a dialog where the choice determines which data is overwritten."
+    }
+  ],
+  "summary_notes": "Most strings use clear Modern Standard Arabic appropriate for Moroccan mobile users. No count-agreement penalties were applied to the six single-form rows. The ICU count-token loss in row 18 is visible in the supplied text despite the deterministic pass.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 4
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 18 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:52:31.526Z",
+  "judge_usage": {
+    "input": 3911,
+    "output": 1267,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5178,
+    "cost": {
+      "input": 0.007821999999999999,
+      "output": 0.01267,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.020492,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "8e5be37388c340c5ce68bcbd51eb98cf51a75ed2f81d83ec5964b9b9888749a8",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

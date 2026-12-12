@@ -1,0 +1,199 @@
+{
+  "target_tag": "cnr-Latn",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.4
+  },
+  "pure_linguistic_score": 8.57,
+  "overall_score": 9.09,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "proximity phrasing",
+      "kind_class": "other",
+      "note": "“Blizu tebi” is not idiomatic for this proximity label; “U tvojoj blizini” expresses the intended relation."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "literal greeting",
+      "kind_class": "language",
+      "note": "“Dobro došli nazad” is understandable but sounds like a literal rendering of the English greeting."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "stilted attribution",
+      "kind_class": "other",
+      "note": "“Otpremljeno od strane” is unnecessarily bureaucratic for compact video metadata."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "visible gender shorthand",
+      "kind_class": "other",
+      "note": "“Pozvao/a” reads like template shorthand rather than a finished activity-feed message."
+    },
+    {
+      "row": 15,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "timestamp meaning",
+      "kind_class": "other",
+      "note": "“Posljednja ažuriranja” means “latest updates,” not that the feed was last updated at the stated time."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU plural agreement",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the “other” branch renders counts such as 5 as “5 stavke” instead of “5 stavki.” The pattern needs a distinct branch for counts such as 2–4."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "missing example",
+      "kind_class": "commentary",
+      "note": "The translation replaces the example address with a generic instruction, losing the format cue."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "loss of specificity",
+      "kind_class": "other",
+      "note": "The deletion warning says “all your data” rather than explicitly identifying personal data."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward permission wording",
+      "kind_class": "other",
+      "note": "The repeated “koristi … koristite” is clumsy, and the final pronoun does not clearly refer to the app."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency slot corruption",
+      "kind_class": "placeholder_or_markup",
+      "note": "The target changes “$%s” to “${%s},” inserting literal braces into the price and breaking the required currency-slot form."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "stilted progress label",
+      "kind_class": "placeholder_or_markup",
+      "note": "“%d%% završeno” is understandable but reads like a literal English progress fragment. The format tokens are intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward word order",
+      "kind_class": "plural_agreement",
+      "note": "Placing “ostalo” after both measurements makes the status line sound clipped. This is a word-order issue, not a count-agreement issue."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "playback wording",
+      "kind_class": "other",
+      "note": "“Emituje” suggests broadcasting rather than playback in the app."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "fallback meaning",
+      "kind_class": "other",
+      "note": "“Standardni kvalitet” suggests a standard quality tier rather than the configured default. The translation also omits that the stream is sought on the internet."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "broken grammar",
+      "kind_class": "plural_agreement",
+      "note": "“Digitalna identitet osoba” has incorrect gender agreement and a broken possessive construction. “Digitalni identitet osobe %1$s” fixes both."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "unclear overwrite warning",
+      "kind_class": "other",
+      "note": "“Prepišećete podatke na serveru sa …” does not clearly state that the device’s items will replace the remote data. The download clause likewise describes overwriting changes rather than clearly statin"
+    }
+  ],
+  "summary_notes": "The translation is consistently Latin-script and generally natural in short UI labels. Most tokens and markup are preserved, but the subscription price has a critical currency-slot defect. The identity alert and synchronization warning need revision before shipping. Count agreement was not penalized on the six marked single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 8,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:52:29.765Z",
+  "judge_usage": {
+    "input": 3974,
+    "output": 1419,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 269,
+    "totalTokens": 5393,
+    "cost": {
+      "input": 0.007948,
+      "output": 0.014190000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.022138,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "fc6658588de2be0f84a3a12bdbcac865fcf151d01e6af1e6078b08df76f5a071",
+  "translation_provenance": {
+    "model": "translategemma:12b"
+  }
+}

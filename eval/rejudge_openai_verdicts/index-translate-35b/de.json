@@ -1,0 +1,116 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.4,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.76,
+  "overall_score": 9.155,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Wrong sense",
+      "note": "„Schließen“ is a dismiss action, not a proximity label. Use „In der Nähe“."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "Stilted phrasing",
+      "note": "„Artikel verbleibend“ reads like a literal translation. „Noch %2$d Artikel“ is more natural in an inventory status line."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "The placement of „während der Nutzung“ makes the permission prompt harder to scan. „Der App während der Nutzung Zugriff auf Ihren Standort erlauben?“ makes the scope clearer."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The dollar sign is missing. The numeric placeholder %s is preserved but does not supply the currency symbol.; currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted phrasing",
+      "note": "„Mit der Fortsetzung“ is stiff and vague in this UI context. „Wenn Sie fortfahren“ reads more naturally."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "Unclosed quotation",
+      "note": "The opening German quotation mark before %3$s has no matching closing mark. All three format tokens are intact."
+    },
+    {
+      "row": 34,
+      "severity": "critical",
+      "kind": "Commentary instead of translation",
+      "note": "The target is unfinished English reasoning rather than a German button label. „Weiter bearbeiten“ conveys the intended action."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "Currency placement",
+      "note": "Both dollar signs and format tokens are intact, but the English-style currency placement is less natural than „Von %.2f $ bis %.2f $“ in German."
+    },
+    {
+      "row": 36,
+      "severity": "major",
+      "kind": "Wrong referent",
+      "note": "„Es“ refers to „das Herz“, so the instruction says to save the heart rather than the song. „Ihn“ would refer to „den Song“."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Stilted fallback wording",
+      "note": "„Bei Nichtfinden“ is an awkward nominalization. A short conditional clause would make the fallback easier to understand."
+    }
+  ],
+  "summary_notes": "Most strings are clear and idiomatic, and the format tokens, markup and line break are preserved. The two critical defects are the missing dollar sign in row 24 and the English commentary in row 34. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 3,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 34 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-11-30T21:43:29.901Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context"
+}

@@ -1,0 +1,166 @@
+{
+  "target_tag": "cs",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.8
+  },
+  "pure_linguistic_score": 8.66,
+  "overall_score": 8.93,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "The label means rejecting a proposal, not discarding an unsent message draft."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "imprecise stock status",
+      "note": "The badge says the product is available but does not specifically say it is in stock."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "awkward status label",
+      "note": "The word order is stiff for a chat badge, and being online does not necessarily mean being active now."
+    },
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "wrong sense",
+      "note": "The label means 'to close' a window or dialog rather than 'nearby'."
+    },
+    {
+      "row": 16,
+      "severity": "critical",
+      "kind": "corrupted format string",
+      "note": "The single %d became %d%d%, adding an integer conversion and leaving a dangling percent sign."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "ICU plural agreement",
+      "note": "The ICU syntax is intact, but the fallback produces incorrect Czech for integer counts such as 0 and 5."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "misleading email example",
+      "note": "The accented local part implies support for internationalized email addresses, which is not established by the source."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "currency and format corruption",
+      "note": "The dollar sign is missing, and the added %d%% introduces an integer argument and a percentage absent from the source."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "awkward retry prompt",
+      "note": "The instruction reads like a literal 'tap for repetition' rather than a natural prompt to try again."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "awkward empty-state copy",
+      "note": "The phrasing for saving a song 'here' is stiff and does not sound like natural favorites onboarding."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "ambiguous release label",
+      "note": "Both lines now refer to a version, obscuring the source distinction between the available version and its release field."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "misleading disabled state",
+      "note": "The wording suggests the action is prohibited rather than temporarily unavailable during playback."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "awkward technical wording",
+      "note": "The borrowed bitrate construction is clumsy in Czech, and the explicit reference to online availability is omitted."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "confirmation register",
+      "note": "The confirmation uses a plural adjective where the dialog is addressing one user politely."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "security meaning shift",
+      "note": "The alert says the digital identity was restored rather than reset, which misstates what happened."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "kind": "imprecise sync warning",
+      "note": "The warning compares the local database with the server itself rather than explaining that the local and server data have diverged."
+    }
+  ],
+  "summary_notes": "Most strings are usable Czech, but rows 16 and 24 have visible format corruption. The reported issue on row 35 is not reproducible in the supplied text: both %.2f tokens and both dollar signs are intact, with currency placement localized. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 6,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 16, 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T11:02:47.026Z",
+  "judge_usage": {
+    "input": 3932,
+    "output": 1826,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 774,
+    "totalTokens": 5758,
+    "cost": {
+      "input": 0.007864,
+      "output": 0.018260000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.026124,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

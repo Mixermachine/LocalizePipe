@@ -1,0 +1,140 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.96,
+  "overall_score": 9.15,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Wrong sense",
+      "note": "«Schließen» is a dismiss action, not a proximity label. «In der Nähe» fits this context."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Stilted word order",
+      "note": "«Zuletzt vor %s aktualisiert» reads more naturally as a timestamp."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "Awkward subscription wording",
+      "note": "«Aktive Abonnements werden dauerhaft entfernt» sounds like the subscription records disappear rather than explaining what happens to the active subscriptions."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Awkward permission wording",
+      "note": "The missing article before «App» makes the prompt read like a fragment, and «während der Nutzung» does not state explicitly what is being used."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The dollar sign is missing. The %s slot contains a price amount, not the currency.; currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted legal copy",
+      "note": "«Durch die Fortsetzung» is an unnatural nominalization here; «Wenn Sie fortfahren» reads more naturally."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward status phrasing",
+      "note": "«Synchronisiere…» reads like an instruction or an implied first-person statement. «Wird synchronisiert …» is clearer as a system status."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "Abbreviation punctuation",
+      "note": "The conventional abbreviation is «Min.»; the unit symbol «min» is also valid without a period."
+    },
+    {
+      "row": 35,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both dollar signs are missing, leaving the price range without a currency.; currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Omitted destination",
+      "note": "The translation tells users how to save a song but omits that it will appear here, the key cue for this empty view."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Playback condition mistranslated",
+      "note": "«Während eines Radiosenders oder einer Mischung» does not say that playback is active, and «Mischung» is not idiomatic for a music mix."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Clunky technical wording",
+      "note": "«320-kbps-Audiostream-Quelle» is cumbersome and introduces a distinction between the stream and its source that the original does not make."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Bureaucratic phrasing",
+      "note": "«Führt zum Schließen der App» is stiff for a confirmation dialog. «Wenn Sie die Sprache ändern, wird die App geschlossen» is more direct."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "kind": "Imprecise conflict explanation",
+      "note": "The first sentence compares the database with the server itself rather than explaining that the local and server data have diverged. The overwrite consequences remain clear."
+    }
+  ],
+  "summary_notes": "Most strings are clear, grammatically sound German UI copy. Format specifiers, markup, and the multiline layout are preserved, but rows 24 and 35 lose mandatory currency symbols. The two notable meaning errors are the proximity label in row 8 and the playback condition in row 38. Single-form count agreement was excluded as instructed.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 2,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 35 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-11-30T21:43:04.839Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context"
+}

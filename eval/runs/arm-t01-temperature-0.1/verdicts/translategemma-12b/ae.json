@@ -1,0 +1,160 @@
+{
+  "target_tag": "ae",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 8.1,
+  "overall_score": 8.8,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "destructive action wording",
+      "note": "The button says to ignore the draft, not to discard it. It does not clearly communicate that the draft will be lost."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "imprecise stock status",
+      "note": "The badge says the product is available without explicitly saying it is in stock."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "ambiguous upload wording",
+      "note": "The verb can also mean download. The uploader attribution is inferable from context but could be clearer."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "awkward timestamp",
+      "note": "The wording for 'last updated' is stiff and less idiomatic than a direct 'last update' label."
+    },
+    {
+      "row": 16,
+      "severity": "major",
+      "kind": "wrong message status",
+      "note": "The pill counts new messages rather than unread messages. Those states are not interchangeable."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "Arabic plural forms",
+      "note": "The ICU syntax is intact, but the English two-branch pattern renders counts such as 2 and 11 with the same Arabic plural noun, which is incorrect for both."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "email example clarity",
+      "note": "The example cue is omitted. The Arabic-script sample may also suggest a format the field does not accept if it lacks internationalized email support."
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "kind": "broken deletion warning",
+      "note": "The sentence runs 'all your data' into 'the active subscription' without coordination. It drops the personal-data qualifier and fails to state clearly that all active subscriptions will be removed."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "currency substitution",
+      "note": "The dollar sign is replaced with riyals, changing the currency of the subscription price. The %s token survives."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "legal UI phrasing",
+      "note": "The opening reads like a literal calque, and the conjunction is visibly detached before the second bold phrase. The tags are intact."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "progress label phrasing",
+      "note": "The ongoing-action form is nonstandard, and the completion adjective feels detached. The %d%% sequence is intact."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "kind": "wrong button action",
+      "note": "The label says 'pending edit' rather than inviting the user to continue editing."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "wrong playback mode",
+      "note": "The label refers to collections rather than a music mix, misidentifying when the queue action is disabled."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted stream source",
+      "note": "The translation omits that the stream is sought on the internet. The bitrate and fallback behavior are retained."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "accessibility terminology",
+      "note": "The screen reader announces an audio recording rather than specifically identifying a voice message."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "misleading sync warning",
+      "note": "The warning calls the required operation an update rather than a synchronization, weakens the description of divergence, and omits that the uploaded items are from this device. The upload label is als"
+    }
+  ],
+  "summary_notes": "Scores assume ae is the project's label for UAE Arabic. The output is largely usable Modern Standard Arabic, with intact format arguments and tags, but the currency substitution, destructive-action labels, and data-loss warnings need correction. Single-form rows were not penalized for count agreement. If ae denotes the ISO language code for Avestan, all 44 rows are in the wrong language and this Arabic verdict does not apply.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 8,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:30:50.365Z",
+  "judge_usage": {
+    "input": 3787,
+    "output": 2097,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 949,
+    "totalTokens": 5884,
+    "cost": {
+      "input": 0.007574,
+      "output": 0.020970000000000003,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.028544000000000003,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

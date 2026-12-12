@@ -1,0 +1,180 @@
+{
+  "target_tag": "ar-EG",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.96,
+  "overall_score": 9.26,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 6,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "presence nuance",
+      "kind_class": "other",
+      "note": "The label says the person is available now rather than that they are currently active."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "upload ambiguity",
+      "kind_class": "other",
+      "note": "التحميل can mean downloading as well as uploading, so the metadata does not clearly identify the uploader."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "stiff timestamp",
+      "kind_class": "placeholder_or_markup",
+      "note": "تم التحديث الأخير is understandable, but آخر تحديث منذ %s is more idiomatic for a feed timestamp."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Arabic plural coverage",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the other branch uses عناصر for every count except one. It produces forms such as 2 عناصر and 11 عناصر that do not follow Arabic count grammar."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "invalid email example",
+      "kind_class": "other",
+      "note": "The replacement is not a usable example email address: the domain contains an underscore and has no dot or suffix."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "progress phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "جاري المزامنة is nonstandard in this construction, and the standalone مكتمل reads awkwardly after the percentage. The progress tokens are intact."
+    },
+    {
+      "row": 35,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency-format corruption",
+      "kind_class": "placeholder_or_markup",
+      "note": "Both required $%.2f sequences were changed to %.2f$. The dollar signs and specifiers are individually present, but neither protected currency-format sequence is intact."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward phrasing",
+      "kind_class": "other",
+      "note": "لإضافتها إلى هنا is understandable but stilted for a short library hint."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "repeated release label",
+      "kind_class": "other",
+      "note": "Both 'Version' and 'Release' are rendered as الإصدار on consecutive lines, obscuring the distinction between the two fields."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "queue mistranslation",
+      "kind_class": "other",
+      "note": "قائمة التشغيل commonly means a playlist. The action adds a track to the current playback queue, not to a playlist."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "bitrate terminology",
+      "kind_class": "other",
+      "note": "بدقة describes resolution or precision rather than bitrate; بمعدل بت is more accurate. The explicit reference to internet availability is also omitted."
+    },
+    {
+      "row": 42,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "reset phrasing",
+      "kind_class": "other",
+      "note": "تم إعادة تعيين is common but less polished in formal Arabic than أُعيد تعيين."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous destructive action",
+      "kind_class": "other",
+      "note": "تحميل can mean download as well as upload. In an irreversible overwrite dialog, the upload action should explicitly indicate transfer to the server. The explanation gives the correct direction, but th"
+    }
+  ],
+  "summary_notes": "The set is generally clear and uses Modern Standard Arabic suitable for Egyptian mobile users. The main shipping risks are the altered currency-format sequences, incomplete Arabic ICU plural coverage, and ambiguous wording for the upload action in a destructive dialog. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 5,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 35 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:51:17.368Z",
+  "judge_usage": {
+    "input": 3959,
+    "output": 1373,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 408,
+    "totalTokens": 5332,
+    "cost": {
+      "input": 0.007918,
+      "output": 0.013730000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.021648,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "0f76251e63bb838770672070f369476c7045d42a2bd7b1dc15301267d728352e",
+  "translation_provenance": {
+    "model": "translategemma:12b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

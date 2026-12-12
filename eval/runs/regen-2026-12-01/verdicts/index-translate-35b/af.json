@@ -1,0 +1,172 @@
+{
+  "target_tag": "af",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 7.96,
+  "overall_score": 8.98,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Button wording",
+      "kind_class": "other",
+      "note": "‘Verwerp’ sounds like rejecting a submission rather than discarding one's own draft. ‘Gooi konsep weg’ is more natural here."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward syntax",
+      "kind_class": "other",
+      "note": "The standalone adjective ‘oorblywend’ reads awkwardly after the item count. ‘%2$d items oor’ is idiomatic status text."
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Untranslated ICU branches",
+      "kind_class": "language",
+      "note": "The ICU syntax is intact, but both user-visible branch labels remain English. Translate ‘item’ and ‘items’ as ‘artikel’ and ‘artikels’ while preserving the ICU syntax."
+    },
+    {
+      "row": 20,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Wrong adjective",
+      "kind_class": "other",
+      "note": "‘Verplig’ means obliged or compelled. A required field is ‘verpligtend’."
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Wrong deletion scope",
+      "kind_class": "other",
+      "note": "‘Intekenare’ means subscribers, not subscriptions. The dialog says active subscribers will be removed; use ‘aktiewe intekeninge’."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward permission wording",
+      "kind_class": "other",
+      "note": "‘Tydens gebruik’ leaves who is using what implicit and interrupts the question. ‘Laat die app toe om toegang tot jou ligging te kry terwyl jy dit gebruik?’ is clearer."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Missing closing quote",
+      "kind_class": "other",
+      "note": "The search query has an opening quotation mark but no closing one. The %3$s token itself is intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward syntax",
+      "kind_class": "other",
+      "note": "‘Oorblywend’ sounds like a stranded adjective after the duration. ‘%1$d uur %2$d min oor’ reads naturally in a countdown."
+    },
+    {
+      "row": 34,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Editing register",
+      "kind_class": "other",
+      "note": "‘Redigeer’ suggests editorial work rather than editing a form. ‘Hou aan wysig’ better fits the action."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Touch interaction wording",
+      "kind_class": "other",
+      "note": "‘Klik’ suggests a mouse click rather than a tap and is inconsistent with ‘Tik’ in row 27."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Wrong queue and state wording",
+      "kind_class": "commentary",
+      "note": "‘Tou’ is not idiomatic for a playback queue; use ‘speelry’. ‘Deaktiveer’ is an instruction to disable something, not a description of the current disabled state."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Literal fallback wording",
+      "kind_class": "other",
+      "note": "‘Val terug na die verstekgehalte’ reads like a literal translation. ‘Gebruik die verstekgehalte as geen 320 kbps-stroom gevind word nie’ states the fallback more naturally."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Malformed warning prose",
+      "kind_class": "commentary",
+      "note": "The opening article is missing its apostrophe: ‘n Volledige’ should be ‘’n Volledige’. Both ‘Deur … te kies’ clauses lack an explicit actor and read awkwardly with passive subjects. Use ‘As jy … kies’"
+    }
+  ],
+  "summary_notes": "Most short labels are natural, and all format tokens and structural markup are intact. The clearest shipping issues are the untranslated ICU branches, the confusion between subscribers and subscriptions, and the playback queue's disabled-state wording. Count agreement was excluded on all designated single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 3,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 18 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:44:13.447Z",
+  "judge_usage": {
+    "input": 3880,
+    "output": 1846,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 778,
+    "totalTokens": 5726,
+    "cost": {
+      "input": 0.0077599999999999995,
+      "output": 0.01846,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.02622,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "8317805ffb3570509e940bd7d3d48e99ee3b66a37ac9f7fc239a899f27ed2a4d",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

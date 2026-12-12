@@ -1,0 +1,181 @@
+{
+  "target_tag": "so-Arab",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 42,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 2
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 42,
+    "M": 0,
+    "m": 0,
+    "U": 2,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9545,
+    "veto_source": "judge",
+    "uncertain_share": 0.045
+  },
+  "defect_counts": {
+    "critical": 42,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 2
+  },
+  "code_totals": {},
+  "wrong_language_rows": 42,
+  "language_rows": {
+    "wrong": 41,
+    "untranslated": 1,
+    "uncertain": 2
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 42,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 10,
+      "id": "fmt_greeting_single",
+      "issues": [
+        {
+          "type": "added-token",
+          "expected": 1,
+          "actual": 2
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "id": "fmt_onboarding_step",
+      "issues": [
+        {
+          "type": "positional-index-mismatch",
+          "expected": [
+            "1",
+            "2"
+          ],
+          "actual": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "row": 33,
+      "id": "markup_inline_link",
+      "issues": [
+        {
+          "type": "tag-count-mismatch",
+          "expected": 2,
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Arabic"
+    ],
+    "row_count": 44,
+    "rows_failing": 37,
+    "failing_rows": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "failed": true
+  },
+  "abstain": true,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-09T23:21:28.792Z",
+  "judge_usage": {
+    "input": 5609,
+    "output": 335,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 202,
+    "totalTokens": 5944,
+    "cost": {
+      "input": 0.011217999999999999,
+      "output": 0.00335,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.014568,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "47bdf3d2d4e610b74dfe9b8cab110fbe4ac25b83c83ca6b9697591a1da51a6a5",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "f33344925798e701c997cad1d9771cb66af9bd065082bc720c2437a8baa6ed01"
+}

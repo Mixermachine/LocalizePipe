@@ -1,0 +1,132 @@
+{
+  "target_tag": "ar",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.825,
+  "overall_score": 9.18,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "button phrasing",
+      "kind_class": "other",
+      "note": "The translation is a confirmation question rather than a label for the button that discards the draft. Use «تجاهل المسودة»."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unnecessary addition",
+      "kind_class": "other",
+      "note": "«المستخدم» adds a label before the invitee’s name that the source does not specify."
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "missing ICU count tokens",
+      "kind_class": "other",
+      "note": "Both required # tokens are missing despite the deterministic pass report. The other branch displays no count at all."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "The feminine subject «كلمة المرور» requires «تتكون», not «يتكون»."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward progress phrasing",
+      "kind_class": "other",
+      "note": "«جارٍ المزامنة» is awkward as written. «المزامنة جارية» or «جارٍ إجراء المزامنة» is grammatical and natural."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unmatched quotation mark",
+      "kind_class": "other",
+      "note": "The closing quotation mark after %3$s is missing."
+    },
+    {
+      "row": 36,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "changed destination",
+      "kind_class": "commentary",
+      "note": "The translation says the song is added to Favorites instead of explaining that it will appear here, in the current library view."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous transfer direction",
+      "kind_class": "other",
+      "note": "«تحميل» can mean downloading and does not clearly distinguish Upload from «تنزيل» in an irreversible overwrite dialog. Use «رفع» for Upload."
+    }
+  ],
+  "summary_notes": "Most strings read naturally in Modern Standard Arabic and preserve the supplied formatting. The visible loss of both ICU # tokens in row 18 overrides the deterministic pass report for that row. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 3
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 18 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:50:14.245Z",
+  "judge_usage": {
+    "input": 3948,
+    "output": 1166,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5114,
+    "cost": {
+      "input": 0.007896,
+      "output": 0.01166,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019556,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "b2542fb87043aff4fe74df9ade52c70d08e7ef0e6c4a239a81620a8e08badc1d",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

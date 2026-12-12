@@ -1,0 +1,180 @@
+{
+  "target_tag": "af",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.38,
+  "overall_score": 8.96,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward action label",
+      "kind_class": "other",
+      "note": "“Verwerp konsep” sounds like rejecting a proposal rather than discarding an unfinished message. “Gooi konsep weg” makes the action clearer."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unnatural timestamp",
+      "kind_class": "placeholder_or_markup",
+      "note": "“Laaste opgedateer” is an English-like construction. “Laas %s gelede opgedateer” reads more naturally."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "reserved example domain changed",
+      "kind_class": "other",
+      "note": "Localizing the mailbox name is fine, but replacing the reserved example.com domain loses the guarantee that the sample address is illustrative."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "imprecise validation rule",
+      "kind_class": "other",
+      "note": "“Getal” means a number, not specifically a digit. “Syfer” states the password requirement precisely."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "missing currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The required dollar sign is missing before or after %s, so the price has no currency as rendered. “Enige tyd kanselleer” is also awkward as a statement of the cancellation policy."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "unclosed quotation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The search query has an opening quotation mark but no closing quotation mark after %3$s. All three format tokens are intact."
+    },
+    {
+      "row": 32,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "broken status phrasing",
+      "kind_class": "other",
+      "note": "The bare verb “oorbly” does not work after the duration in this standalone status label. Use “%1$d uur %2$d min oor”."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "literal support label",
+      "kind_class": "other",
+      "note": "“Kontak ondersteuning” is understandable but sounds literal. “Kontak die ondersteuningspan” identifies whom the user will reach."
+    },
+    {
+      "row": 34,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "wordy button label",
+      "kind_class": "other",
+      "note": "“Gaan voort om te wysig” is cumbersome for a button that returns to the form. “Wysig verder” is more direct."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "queue and playback mistranslation",
+      "kind_class": "commentary",
+      "note": "“Speellys” means playlist, not playback queue. The parenthesis is ungrammatical and fails to explain that the action is unavailable while a station or mix is playing."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward fallback wording",
+      "kind_class": "other",
+      "note": "“Indien nie gevind nie” is clipped in an otherwise full sentence. “As geen stroom gevind word nie” makes the fallback condition explicit."
+    },
+    {
+      "row": 40,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "misleading confirmation prompt",
+      "kind_class": "other",
+      "note": "“Die taal verander, en jou toepassing sal sluit” reads as though the change is already happening. The dialog should state that the app will close if the user changes the language."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unclear technical term",
+      "kind_class": "other",
+      "note": "“Afstanddata” is an awkward term in a warning about overwriting data. “Jou data op die bediener” states clearly what will be replaced."
+    }
+  ],
+  "summary_notes": "Most strings are clear Afrikaans UI copy. Format tokens, ICU syntax, and HTML/XLIFF tags are intact, but row 24 drops the currency symbol and row 31 leaves the query quotation open. The playback queue and language-change prompt contain noticeable meaning errors. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 6,
+    "minor": 7
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:43:51.855Z",
+  "judge_usage": {
+    "input": 3882,
+    "output": 1873,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 827,
+    "totalTokens": 5755,
+    "cost": {
+      "input": 0.007764,
+      "output": 0.01873,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.026494,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "2439440abfc6e16c802d2a39a19e14901cdf0daacbcb6d0ba070c6857b26daf9",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

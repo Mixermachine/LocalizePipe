@@ -1,0 +1,195 @@
+{
+  "target_tag": "ch",
+  "scores": {
+    "lexical_ui_naturalness": 6.6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 7.2,
+    "placeholder_markup_integrity": 9.6
+  },
+  "pure_linguistic_score": 6.69,
+  "overall_score": 7.79,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "word order",
+      "note": "草稿放弃 reverses the natural verb–object order for this action. Use 放弃草稿."
+    },
+    {
+      "row": 4,
+      "severity": "major",
+      "kind": "availability overstated",
+      "note": "库存充足 claims there is ample stock; the source only says the item is available."
+    },
+    {
+      "row": 6,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The status is in Hindi, not Chinese."
+    },
+    {
+      "row": 7,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The dismiss action is in Hindi, not Chinese."
+    },
+    {
+      "row": 8,
+      "severity": "critical",
+      "kind": "spurious placeholder",
+      "note": "The output adds a literal [distance_unit] absent from the source. 近你 is also unnatural as a proximity label."
+    },
+    {
+      "row": 12,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The invitation is in Hindi, although all three positional arguments are preserved."
+    },
+    {
+      "row": 15,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The update timestamp is in Arabic, not Chinese."
+    },
+    {
+      "row": 16,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The notification is in Arabic and says the messages are new rather than unread."
+    },
+    {
+      "row": 17,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The inventory status mixes Tamil and Telugu instead of using Chinese."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "partially localized example",
+      "note": "The example retains the English abbreviation e.g. and replaces the standard sample address with a Unicode address that some forms may not accept."
+    },
+    {
+      "row": 22,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The warning is in Arabic. Its heading also replaces the explicit account-deletion question with a generic confirmation."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "currency spacing",
+      "note": "The deterministic report flags this row. Both $ and %s are present, but the added space separates the dollar sign from the amount."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 28,
+      "severity": "minor",
+      "kind": "badge punctuation",
+      "note": "The full stop is unnecessary on a stand-alone field badge."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "progress phrasing",
+      "note": "The progress value is awkwardly placed before 完成. The %d and %% tokens are intact."
+    },
+    {
+      "row": 30,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The shipping notification is in Hindi, although both named variables are preserved."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "awkward results banner",
+      "note": "The fragmentary counts and trailing query read like separate facts rather than a single result summary tied to the search query."
+    },
+    {
+      "row": 32,
+      "severity": "major",
+      "kind": "broken word order",
+      "note": "剩余 is stranded at the end of the label. It should introduce the remaining duration."
+    },
+    {
+      "row": 34,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The keep-editing action is in Hindi, not Chinese."
+    },
+    {
+      "row": 37,
+      "severity": "major",
+      "kind": "release label mistranslated",
+      "note": "版本号 labels the second field as a version number rather than a release, obscuring its distinction from the first line. The newline and both placeholders are preserved."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "broken condition",
+      "note": "The parenthetical puts the playback condition after 禁用中 as a dangling clause, making the reason the action is unavailable harder to understand."
+    },
+    {
+      "row": 40,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The language-change confirmation is in Hindi, not Chinese."
+    },
+    {
+      "row": 44,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The irreversible synchronization warning is in Thai, not Chinese."
+    }
+  ],
+  "summary_notes": "Judged ch as Chinese. Eleven rows are in other languages, and the Chinese rows mix Simplified and Traditional conventions without a consistent locale. Most format tokens, named variables, ICU syntax, and markup survive. Row 8 introduces a spurious placeholder; row 24 retains both the currency symbol and the format token despite the reported slot warning. No row was penalized for plural agreement on a single-form count.",
+  "defect_counts": {
+    "critical": 12,
+    "major": 6,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "12 critical defect(s) on row(s) 6, 7, 8, 12, 15, 16, 17, 22, 30, 34, 40, 44 (threshold 1)",
+  "timestamp": "2026-12-01T10:54:51.641Z",
+  "judge_usage": {
+    "input": 3784,
+    "output": 1650,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 456,
+    "totalTokens": 5434,
+    "cost": {
+      "input": 0.007568,
+      "output": 0.0165,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024068,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

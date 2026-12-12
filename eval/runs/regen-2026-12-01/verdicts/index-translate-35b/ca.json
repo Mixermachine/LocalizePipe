@@ -1,0 +1,140 @@
+{
+  "target_tag": "ca",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 8.78,
+  "overall_score": 9.12,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "wrong UI term",
+      "kind_class": "other",
+      "note": "«Esbós» suggests a sketch or outline, not an unsent message. The label also omits the article; «Descartar l’esborrany» fits the dialog."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "missing currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The dollar sign is missing. The %s token supplies the amount, not the currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "«%d%% complet» reads like a literal calque rather than a natural Catalan progress label. The format token is intact."
+    },
+    {
+      "row": 30,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«El teu comanda» has incorrect gender agreement; «comanda» takes «la teva»."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unclosed quotation",
+      "kind_class": "other",
+      "note": "The search query has an opening quotation mark but no closing one. All three positional tokens are intact."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward support label",
+      "kind_class": "other",
+      "note": "«Contacta amb el suport» is understandable, but «Contacta amb el servei d’assistència» is more natural for a customer-facing link."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward playback terminology",
+      "kind_class": "other",
+      "note": "«Una barreja» sounds like a generic mixture rather than a playable music mix."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unclear server reference",
+      "kind_class": "other",
+      "note": "«El servidor %1$s» reads as if the token names the server; the source identifies its address. «El servidor a l’adreça %1$s» makes that relationship explicit."
+    }
+  ],
+  "summary_notes": "Most strings are clear and natural, and the format tokens, ICU syntax, and markup are preserved. The missing dollar sign is the most serious defect. Forms of address alternate between tu and vós across screens; either can work, but the app should use them consistently. No penalty was applied for count agreement on single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 3,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:32:56.426Z",
+  "judge_usage": {
+    "input": 3919,
+    "output": 1133,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 440,
+    "totalTokens": 5052,
+    "cost": {
+      "input": 0.007838,
+      "output": 0.011330000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019168,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "9ad5e2eac25df6906c487cdc52cc68dba2154ce62ffb361ed46007f800dd0272",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

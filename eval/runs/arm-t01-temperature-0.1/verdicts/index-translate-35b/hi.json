@@ -1,0 +1,150 @@
+{
+  "target_tag": "hi",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.335,
+  "overall_score": 9.175,
+  "tier": "EXCELLENT",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Lost nuance",
+      "note": "The generic greeting omits the acknowledgment that the user is returning."
+    },
+    {
+      "row": 13,
+      "severity": "major",
+      "kind": "Reversed step counts",
+      "note": "The current step and total appear in the wrong order for Hindi, so step 2 of 5 reads as step 5 out of 2."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Stilted timestamp",
+      "note": "The passive construction is unnecessarily formal for a short feed timestamp."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "Ambiguous password rules",
+      "note": "अक्षर can be read as letters rather than all characters, and संख्या refers to a number rather than specifying a digit."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Clumsy repetition",
+      "note": "Repeating ऐप in the same clause makes the permission prompt awkward, although its scope remains clear."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "Cancellation wording",
+      "note": "The imperative reads as an instruction to cancel rather than reassurance that cancellation is available at any time."
+    },
+    {
+      "row": 25,
+      "severity": "major",
+      "kind": "Broken legal phrasing",
+      "note": "हमारे does not agree with the feminine policy names, and शर्तें needs the oblique form शर्तों before से."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "Unbalanced quotation",
+      "note": "The search query has a closing quotation mark but no opening one. The query placeholder remains intact."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Awkward support link",
+      "note": "सहायता से संपर्क करें literally asks users to contact help rather than a support team."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Awkward tap instruction",
+      "note": "The doubled पर makes the tap target clumsy to parse, and वह can momentarily refer to either the song or the heart."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "Stilted disabled state",
+      "note": "चल रहा होने पर अक्षम is grammatical but stiff and unnatural for a context-menu explanation."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "Wrong actor",
+      "note": "The imperatives make searching and falling back sound like actions the user should take rather than behavior the setting performs automatically."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Stilted confirmation",
+      "note": "क्या आप निश्चित हैं? is a literal rendering that sounds stiff in a mobile confirmation dialog."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "Vague playback label",
+      "note": "वर्तमान स्थिति can suggest playback status rather than the current playback position in a screen-reader announcement."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "Unbalanced quotation",
+      "note": "The opening quotation mark around the account name is missing, leaving a dangling closing mark. The XLIFF tags remain intact."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "kind": "Imprecise overwrite warning",
+      "note": "The upload sentence makes the items themselves sound like the actor, and the download sentence describes deletion rather than replacement. The loss of local changes is still clear."
+    }
+  ],
+  "summary_notes": "The Hindi is generally clear, with consistent Devanagari and polite action labels. Placeholder and markup integrity matches the deterministic pass; the two unmatched quotes are punctuation defects, not token failures. No score deduction was made for count agreement on the six single-form rows. The tier follows the numeric thresholds and does not override the reported defects.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 6,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T08:05:27.210Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context"
+}

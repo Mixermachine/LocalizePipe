@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "updated": "2026-12-02",
+  "note": "v3 instrument policy. The severity of a mechanical finding is data, not code. currency-detached is MAJOR, not critical: a currency expressed as the target language's word ('\u062f\u0648\u0644\u0627\u0631' for $) is a correct localisation, and the verifier cannot distinguish that from a dropped symbol. One critical row is a shipping veto, so this finding must not veto on its own.",
+  "critical_defect_threshold": 1,
+  "deterministic_severity": {
+    "missing": "critical",
+    "added-token": "critical",
+    "added-tag": "critical",
+    "reordered": "critical",
+    "tag-mismatch": "critical",
+    "tag-count-mismatch": "critical",
+    "currency-detached": "major",
+    "positional-index-mismatch": "critical",
+    "icu-structure-mismatch": "critical",
+    "escaped-percent-lost": "major",
+    "positional-conversion-mismatch": "critical"
+  }
+}

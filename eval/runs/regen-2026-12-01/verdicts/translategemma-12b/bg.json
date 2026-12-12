@@ -1,0 +1,188 @@
+{
+  "target_tag": "bg",
+  "scores": {
+    "lexical_ui_naturalness": 8.4,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.4
+  },
+  "pure_linguistic_score": 8.49,
+  "overall_score": 9.04,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward action label",
+      "kind_class": "other",
+      "note": "«Изхвърляне» evokes physically throwing something away; «Отхвърляне на черновата» is more natural in a compose dialog."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Wordy status label",
+      "kind_class": "other",
+      "note": "«Търсенето е в ход…» is clear but unnecessarily formal and long for a loading state; «Търсене…» is more idiomatic."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Literal greeting",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Добре дошли обратно» is an English calque; «Радваме се да ви видим отново, %s!» sounds more natural."
+    },
+    {
+      "row": 13,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Malformed noun phrase",
+      "kind_class": "other",
+      "note": "«Номера си на телефон» is visibly unnatural. Use «телефонния си номер»."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Altered example domain",
+      "kind_class": "other",
+      "note": "Replacing the reserved example.com domain with пример.com loses the standard documentation-safe example address."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Clumsy repetition",
+      "kind_class": "other",
+      "note": "«Да използва … докато го използвате» repeats the same verb for different actions. «Докато приложението е в употреба» makes the permission scope clearer."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Currency slot corruption",
+      "kind_class": "placeholder_or_markup",
+      "note": "The $ symbol in $%s is lost and replaced with «лв.» without converting the amount. This changes the advertised subscription currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Stilted legal phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Чрез продължаване, вие» is a calque with a stray comma. «Като продължите, се съгласявате…» is idiomatic; the bold markup is intact."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "«%d%% завършено» reads like a literal rendering of the English progress label. «Синхронизиране… %d%%» is clearer and keeps the format tokens."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward results label",
+      "kind_class": "other",
+      "note": "«Показва» reads as a verb without a clear subject. «Показани са %1$d от %2$d резултата…» is more natural."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Ambiguous scope",
+      "kind_class": "commentary",
+      "note": "«До всяка песен» can sound like an instruction to tap every heart. «До песента, която искате да запазите» makes the per-song action clear."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Omitted detail",
+      "kind_class": "other",
+      "note": "The translation omits the explicit online availability condition. The bitrate and fallback remain clear."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Gender disagreement",
+      "kind_class": "plural_agreement",
+      "note": "«Гласова съобщение» is ungrammatical: «съобщение» is neuter and requires «Гласово съобщение»."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Broken warning grammar",
+      "kind_class": "other",
+      "note": "«Са се различава» is malformed, and both «Избирайки» clauses wrongly attach the user's choice to passive clauses whose subjects are data or changes. Use explicit conditions such as «Ако изберете „Качв"
+    }
+  ],
+  "summary_notes": "The Bulgarian is consistently Cyrillic and mostly clear, with several literal UI phrasings and conspicuous grammar errors in onboarding, accessibility, and the synchronization warning. The pricing row changes the currency; otherwise the supplied format tokens and markup are preserved. Single-form count rows were not penalized for number agreement.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:14:15.040Z",
+  "judge_usage": {
+    "input": 4051,
+    "output": 1650,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 504,
+    "totalTokens": 5701,
+    "cost": {
+      "input": 0.008102,
+      "output": 0.0165,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024602,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "ed40b01cfd3af8f15de45afd2e3ad6207db99c5654b30aa6f58c4081d8770536",
+  "translation_provenance": {
+    "model": "translategemma:12b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "target_tag": "sa",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 41,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 1
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 2,
+    "C": 41,
+    "M": 0,
+    "m": 0,
+    "U": 1,
+    "score": 0.45,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9318,
+    "veto_source": "judge",
+    "uncertain_share": 0.023
+  },
+  "defect_counts": {
+    "critical": 41,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 1
+  },
+  "code_totals": {},
+  "wrong_language_rows": 41,
+  "language_rows": {
+    "wrong": 39,
+    "untranslated": 2,
+    "uncertain": 1
+  },
+  "judge_warnings": [
+    "judge's counts sum to 42, harness counts 44"
+  ],
+  "veto_sources": {
+    "judge_rows": 41,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-04T15:26:26.836Z",
+  "judge_usage": {
+    "input": 5415,
+    "output": 616,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 473,
+    "totalTokens": 6031,
+    "cost": {
+      "input": 0.01083,
+      "output": 0.0061600000000000005,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.016989999999999998,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 10,
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": "b42ccdb8cab8c3c5f6524838569a7cbf7ea21339ebacb36155a596f779cd9ca7",
+    "delivery": "raw",
+    "host": "192.168.178.41:11434",
+    "concurrency": 3,
+    "language": "Sanskrit",
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "88ecb1b5ca20f38ff6a404955cb710e4f09a6d6884988191abe3fd58f3f9a5a2",
+  "verdict_schema_version": 3,
+  "policy_sha256": "692f31b602c07f6a9d30490653a6a1a8fe395e0308d12a299e9b0f4eaacdb8d3",
+  "instrument_sha256": "4916a343ddcf732e",
+  "translation_sha256": "72f5e2af8be14ac7736ca9ea3678e02327718a9a138bd2767eaa56a31314d6ea"
+}

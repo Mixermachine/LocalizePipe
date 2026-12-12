@@ -1,0 +1,196 @@
+{
+  "target_tag": "az",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 6.97,
+  "overall_score": 8.15,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 1,
+      "severity": "minor",
+      "kind": "save terminology",
+      "note": "The wording reads more like recording the changes than saving them. Saxla is the conventional UI verb."
+    },
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "ambiguous destructive action",
+      "note": "The label says Cancel without naming the draft. Inside a discard confirmation, users could mistake it for the action that keeps the draft."
+    },
+    {
+      "row": 5,
+      "severity": "minor",
+      "kind": "unlocalized status",
+      "note": "The English spelling Offline remains; Oflayn is the localized spelling for this status."
+    },
+    {
+      "row": 6,
+      "severity": "major",
+      "kind": "wrong presence status",
+      "note": "Hazır means Ready, not currently active or online."
+    },
+    {
+      "row": 12,
+      "severity": "major",
+      "kind": "broken invitation phrasing",
+      "note": "The text adds an event that the source does not specify, omits the required dative construction for the destination, and hardcodes an accusative ending that will not fit every invitee name."
+    },
+    {
+      "row": 13,
+      "severity": "major",
+      "kind": "wrong step relationship",
+      "note": "The wording presents the current step and total as a range from one value to the other, rather than as the current step out of the total."
+    },
+    {
+      "row": 19,
+      "severity": "critical",
+      "kind": "embedded context commentary",
+      "note": "The target includes an English description of the input field and recasts the example as a bracketed email label. It cannot ship as input placeholder text."
+    },
+    {
+      "row": 20,
+      "severity": "major",
+      "kind": "wrong validation message",
+      "note": "The text says the error is known and asks users to fill empty fields instead of identifying this specific field as required."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "wrong password requirements",
+      "note": "The minimum length is expressed in letters rather than characters, and the final clause does not clearly say that the password must contain a digit."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "awkward confirmation title",
+      "note": "Hesabınızı silmək? reads like a bare infinitive fragment rather than a natural confirmation question."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "kind": "wrong permission scope",
+      "note": "The wording refers to the app running rather than the user actively using it, and describes using the user's whereabouts instead of accessing location data."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "cancellation phrasing",
+      "note": "The imperative tells the user to cancel rather than reassuring them that cancellation is available at any time."
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both opening and closing bold tags are malformed.; tag-count-mismatch; tag-mismatch"
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "broken quotation and inflection",
+      "note": "The opening quote around the query is missing, and the fixed ending on %1$d will not fit arbitrary displayed numbers."
+    },
+    {
+      "row": 36,
+      "severity": "major",
+      "kind": "broken instruction",
+      "note": "The construction mahnıya üzərindəki is ungrammatical, and the second imperative makes saving the song sound like a separate step rather than the result of tapping the heart."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "awkward update terminology",
+      "note": "Rilis is an awkward transliteration for the release label, and the version announcement sounds literal."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "wrong queue action",
+      "note": "Sərsəngə does not convey a playback queue. The parenthetical also says something cannot work without clearly identifying the action as unavailable."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "unclear fallback phrasing",
+      "note": "The passive search clause and the switch to an unstated subject make the setting's behavior harder to follow."
+    },
+    {
+      "row": 40,
+      "severity": "major",
+      "kind": "broken confirmation register",
+      "note": "Dilini leaves the referent unclear, and Əminsiz? is a colloquial contraction out of place in this standard UI confirmation."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "kind": "wrong accessibility term",
+      "note": "Mövcud vəziyyət means current state or condition, not the current playback position."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "security terminology and inflection",
+      "note": "Rəqəmli identifikasiyası suggests identification rather than cryptographic identity, and the fixed genitive ending on %1$s will not fit every contact name."
+    },
+    {
+      "row": 43,
+      "severity": "minor",
+      "kind": "awkward account naming",
+      "note": "The account noun is placed before the quoted name where Azerbaijani would more naturally place it after the name. The XLIFF tags are intact."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "ambiguous overwrite actions",
+      "note": "Both opposing actions are labeled Yüklə, so users cannot tell which copy will be overwritten. The translation also omits that a full synchronization is required."
+    }
+  ],
+  "summary_notes": "Many short labels are usable, and the format arguments, ICU syntax, currency symbols, hyperlink, and XLIFF tags are preserved. The most serious defects are the embedded commentary in row 19 and malformed HTML in row 25. Several higher-stakes strings also misstate permissions, validation rules, or overwrite behavior. The tier reflects the numeric rubric, not a shipping recommendation. No single-form row was penalized for number agreement.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 14,
+    "minor": 7
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 19, 25 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:39:34.045Z",
+  "judge_usage": {
+    "input": 4000,
+    "output": 2077,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 659,
+    "totalTokens": 6077,
+    "cost": {
+      "input": 0.008,
+      "output": 0.02077,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.02877,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

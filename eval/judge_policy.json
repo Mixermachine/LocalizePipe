@@ -1,0 +1,17 @@
+{
+  "critical_defect_threshold": 1,
+  "updated": "2026-11-30",
+  "agreed": "2026-11-30",
+  "note": "A cell is knocked out when its count of CRITICAL defects reaches this threshold. Critical means a string is unusable as shipped: reasoning or commentary instead of a translation, corrupted or escaped markup, a lost format token (%d, %s, %1$s, %%), wrong language, or a truncated sentence. Threshold 1 was agreed on 2026-11-30 rather than raised to 2 or 3 because on the German evidence every family carried exactly 2 criticals: raising the count changes no outcome while weakening the veto for the case it exists for, a single catastrophic string. What discriminates is the severity of each defect kind, below. Every verdict records the threshold it was judged under.",
+  "slot_issue_severity": {
+    "missing": "critical",
+    "tag-mismatch": "critical",
+    "tag-count-mismatch": "critical",
+    "icu-structure-mismatch": "critical",
+    "positional-index-mismatch": "critical",
+    "escaped-percent-lost": "critical",
+    "reordered": "critical",
+    "currency-detached": "major"
+  },
+  "slot_issue_severity_note": "What the deterministic verifier's findings count as. The verifier reports facts; this file decides how much each fact weighs, so 'a dropped currency symbol is fatal' is a recorded decision rather than a side effect of which check happened to fire. currency-detached was demoted from critical to major on 2026-11-30: a price rendered without its symbol is visible and wrong, but it still parses and renders, whereas a lost %%/tag/placeholder or an agent transcript is unshippable at any score. Demoting it is also what keeps the veto discriminating instead of knocking out three of four families on one language."
+}

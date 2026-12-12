@@ -1,0 +1,170 @@
+{
+  "target_tag": "ar-MA",
+  "scores": {
+    "lexical_ui_naturalness": 8.7,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.88,
+  "overall_score": 9.21,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 6,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Presence terminology",
+      "kind_class": "other",
+      "note": "«متاح الآن» suggests availability rather than online presence. «متصل الآن» is clearer for a chat status."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Upload terminology",
+      "kind_class": "placeholder_or_markup",
+      "note": "«تم التحميل بواسطة» is ambiguous between uploading and downloading. «رفعه %s» makes the direction clear."
+    },
+    {
+      "row": 14,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Stilted status text",
+      "kind_class": "language",
+      "note": "«التنزيل اكتمل» reads like English word order carried over. «اكتمل التنزيل» is more natural in a notification."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Stilted timestamp",
+      "kind_class": "placeholder_or_markup",
+      "note": "«تم التحديث الأخير منذ %s» is unnecessarily heavy for a timestamp. «آخر تحديث منذ %s» is more idiomatic."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU branch wording",
+      "kind_class": "other",
+      "note": "The ICU syntax is intact, but «# عناصر» in the other branch produces unnatural Arabic for counts such as 0, 2, and 11. A count-neutral label in that branch would preserve the supplied structure."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Email example",
+      "kind_class": "other",
+      "note": "The all-Arabic example implies support for internationalized email addresses. Unless the field supports them, retaining the conventional ASCII example is safer."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Conjunction spacing",
+      "kind_class": "placeholder_or_markup",
+      "note": "The space after «و» makes it appear detached from the following word. The bold tags themselves are intact."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward progress text",
+      "kind_class": "placeholder_or_markup",
+      "note": "«جاري المزامنة» is nonstandard as a status phrase, and «مكتمل» has no clear masculine referent. «المزامنة جارية… اكتمل %d%%» reads naturally."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "Both dollar signs were moved after their format specifiers, changing both required `$%.2f` sequences to `%.2f$`. The two symbols and specifiers are still present, but the required slot form is not pre; currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward destination phrase",
+      "kind_class": "other",
+      "note": "«لإضافتها إلى هنا» is unnecessarily awkward. «لحفظها هنا» conveys the action naturally."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Music feature mistranslation",
+      "kind_class": "other",
+      "note": "«المجموعات الموسيقية» can mean musical groups or collections, not a playable mix. The wording misidentifies what disables the queue action."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Omitted qualifier",
+      "kind_class": "other",
+      "note": "The translation omits that the app searches for the stream online. The bitrate and fallback behavior are preserved."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Ambiguous destructive action",
+      "kind_class": "other",
+      "note": "«تحميل» is ambiguous for Upload in a dialog where transfer direction determines which data is overwritten. «رفع» clearly distinguishes it from «تنزيل»."
+    }
+  ],
+  "summary_notes": "Generally clear Modern Standard Arabic suitable for Moroccan mobile UI. Placeholders and markup are well preserved apart from the two required currency sequences in row 35, which keep the verdict below EXCELLENT. The most consequential wording issue is the ambiguous upload action in row 44. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 4,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-02T13:52:37.687Z",
+  "judge_usage": {
+    "input": 3960,
+    "output": 1718,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 751,
+    "totalTokens": 5678,
+    "cost": {
+      "input": 0.00792,
+      "output": 0.01718,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.0251,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "441fa4462b798417961789c05700a62ab581dd7a71d1f307d03faa7b734b7fb8",
+  "translation_provenance": {
+    "model": "translategemma:12b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

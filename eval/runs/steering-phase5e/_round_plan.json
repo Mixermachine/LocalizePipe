@@ -1,0 +1,42 @@
+{
+  "round": "phase5e",
+  "rule": "ladder",
+  "createdAt": "2026-12-08T04:46:58.498Z",
+  "writtenAfterMeasurement": true,
+  "provenanceNote": "The wave-e generator wrote round plans for f/g/h but not for e, so the pre-registration file was absent when the round was decided. This file is reconstructed from the arms file hash and the exact decide CLI used for the round. Nothing about the measurement changes: the arms text and its sha are the ones actually rendered, and holmN stays 6 as designed. The defect is recorded rather than hidden, because a pre-registration written after the fact cannot be evidence of foresight.",
+  "cohort": [
+    "sd-Deva",
+    "ia",
+    "pa-Arab",
+    "yi",
+    "ji",
+    "sn"
+  ],
+  "families": [
+    "translategemma-12b",
+    "index-translate-9b"
+  ],
+  "arms": [
+    "A_LANG",
+    "A_MEAN"
+  ],
+  "shipping": [
+    "sd-Deva:translategemma-12b",
+    "ia:index-translate-9b",
+    "yi:index-translate-9b",
+    "ji:index-translate-9b",
+    "sn:index-translate-9b"
+  ],
+  "holmN": 6,
+  "fwer": 0.05,
+  "armsFile": "eval/steering/arms_phase5e_broad.json",
+  "armsSha256": "66eb2dfcc46e1240612c78d147522e702ec2ae11285c2985f2d54349a85c7624",
+  "droppedCells": [
+    {
+      "cell": "pa-Arab:translategemma-12b",
+      "kind": "operational-failure",
+      "reason": "generation stalled at row 31 of 44 in two runs; recorded unmeasured in closed_cells_9b_12b.json"
+    }
+  ],
+  "note": "holmN is the number of cells the round was designed on, not the number that produced data. Dropping a stuck cell must not loosen the multiplicity bar."
+}

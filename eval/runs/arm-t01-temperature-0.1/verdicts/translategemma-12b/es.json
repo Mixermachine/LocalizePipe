@@ -1,0 +1,128 @@
+{
+  "target_tag": "es",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.96,
+  "overall_score": 9.5,
+  "tier": "EXCELLENT",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Gendered greeting",
+      "note": "The fixed masculine «Bienvenido» directly addresses the named user. «¡Qué alegría verte de nuevo, %s!» works regardless of gender."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Unclear agreement",
+      "note": "«Actualizada» assumes a feminine referent that is not established by the standalone label. «Última actualización: hace %s» avoids that assumption."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "Capitalization",
+      "note": "In this inline label, «quedan» would normally begin with a lowercase letter after the colon."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "Inconsistent register",
+      "note": "«Sus datos personales» switches to formal address, unlike the informal second person used elsewhere. «Tus datos personales» would keep the app voice consistent."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Inconsistent register",
+      "note": "In this legal statement, «acepta» reads as formal address. «Aceptas» would match the informal second person used elsewhere."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Percentage spacing",
+      "note": "Spanish typography calls for a space before the percent sign. «%d %%» provides it without changing either format token."
+    },
+    {
+      "row": 30,
+      "severity": "minor",
+      "kind": "Vocative punctuation",
+      "note": "The name should be set off as a vocative. «Hola, {username}. Tu pedido…» also separates the greeting from the shipping update."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "Unlocalized unit",
+      "note": "«hr» is not the standard Spanish symbol for hours; use «h»."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Wrong playback condition",
+      "note": "«Listas» suggests ordinary playlists rather than a mix, so the explanation tells users the action is disabled in the wrong playback mode."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Omitted qualifier",
+      "note": "The fallback is preserved, but the translation drops the detail that the app looks for the 320 kbps stream online."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Inconsistent register",
+      "note": "«¿Está seguro?» switches to formal address and uses a masculine adjective. «¿Quieres continuar?» matches the app's informal voice without assuming gender."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Incomplete overwrite warning",
+      "note": "The warning reduces significant divergence to a generic difference and omits that uploading overwrites the remote data with items from this device. Both details matter when choosing between irreversib"
+    }
+  ],
+  "summary_notes": "Most strings are clear and natural, and all placeholders and markup are intact. The most consequential issues are the playback condition in row 38 and the overwrite warning in row 44. Count agreement was not penalized on single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 2,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T11:11:59.274Z",
+  "judge_usage": {
+    "input": 3725,
+    "output": 1505,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 598,
+    "totalTokens": 5230,
+    "cost": {
+      "input": 0.00745,
+      "output": 0.015050000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.0225,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

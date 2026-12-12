@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "note": "Policy: which languages the plugin does not ship from local models. Read by .pi/scripts/lib/language_status.js. A language listed here is excluded from translation and steering runs and must not be routed; it is a decision, not a measurement, so this file is never regenerated from verdicts.",
+  "statuses": {
+    "cnr-Cyrl": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-10",
+      "decidedBy": "operator",
+      "excludeFromRuns": false,
+      "noteForStatus": "routed on translategemma-27b only",
+      "reason": "Reopened and closed on operator decision 2026-12-10. The 2026-12-07 non-working verdict rested on one family (35b) measured under a defective directive. All four families are now measured: translategemma-27b reaches GOOD 7.71, while index-translate-9b 5.98, translategemma-12b 6.89 (script-fidelity knockout 7.5 < 9.0) and index-translate-35b 7.11 are NOT_RECOMMENDED. Cyrillic Montenegrin works on the 27b family and is defective on the small families, so it is routed on 27b and must not run on 9b or 12b. The family restriction is recorded in eval/dataset/family_defects.json.",
+      "evidence": {
+        "instrument": "ec907e04beca07b5",
+        "cell": "cnr-Cyrl/translategemma-27b",
+        "derivedTier": "GOOD",
+        "score": 7.71,
+        "defectiveFamilies": [
+          "index-translate-9b",
+          "translategemma-12b",
+          "index-translate-35b"
+        ],
+        "reports": [
+          "eval/reports/multiscript_rescore_sev2.json",
+          "eval/reports/multiscript_final_2026-12-10.md"
+        ]
+      },
+      "reopenRequires": "a new measurement of the 27b cell on a different instrument version"
+    },
+    "az": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ff": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ha": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "kk": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ku": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ky": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "lif": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "mn": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "pi": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "sd": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "tg": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ug": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "unr": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "uz": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "zh": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "noteForStatus": "script-unrepresented is NOT a translation verdict: it says a script of this language has no tag, so it can be neither measured, routed nor refused. excludeFromRuns stays false; only the missing script is unavailable.",
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ber": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "mg": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "so": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "tk": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "tt": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "wo": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags + manual overrides vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ccp": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "crh": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "grt": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "hoc": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "mni": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "ndc": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "rhg": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "sat": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    },
+    "xsr": {
+      "status": "scripts-representable",
+      "decidedAt": "2026-12-08",
+      "decidedBy": "script registry (CLDR likelySubtags vs tag inventory)",
+      "excludeFromRuns": false,
+      "evidence": {
+        "registry": "eval/steering/script_profiles.json"
+      },
+      "scriptUnrepresentedResolved": {
+        "at": "2026-12-08",
+        "how": "missing script tags added to eval/dataset/all_supported_targets.json",
+        "evidence": "eval/steering/script_profiles.json"
+      }
+    }
+  }
+}

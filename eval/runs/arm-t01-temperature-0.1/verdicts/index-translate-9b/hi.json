@@ -1,0 +1,132 @@
+{
+  "target_tag": "hi",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.57,
+  "overall_score": 9.3,
+  "tier": "EXCELLENT",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "Ambiguous destructive action",
+      "note": "‘ड्राफ्ट छोड़ दें’ can mean leaving the draft without deleting it. The button should make clear that the draft will be discarded."
+    },
+    {
+      "row": 16,
+      "severity": "major",
+      "kind": "Wrong word sense",
+      "note": "‘अनपढ़’ means illiterate, not unread. The label should say the messages have not yet been read."
+    },
+    {
+      "row": 21,
+      "severity": "minor",
+      "kind": "Imprecise terminology",
+      "note": "‘संख्या’ means a number; ‘अंक’ is more precise for a password rule requiring a digit."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "Awkward confirmation wording",
+      "note": "‘इस क्रिया को वापस नहीं लिया जा सकता’ is a stiff calque. The warning should say plainly that account deletion cannot be undone."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Awkward permission wording",
+      "note": "‘इसके उपयोग के दौरान’ is stiff, and ‘आपके स्थान तक पहुँचने’ can suggest physically reaching the user rather than accessing location information."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "Unpaired quotation mark",
+      "note": "The opening quotation mark before %3$s is missing. The placeholder itself is intact."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Awkward instruction",
+      "note": "‘उसे यहाँ रखें’ makes favoriting sound like manually placing the song somewhere. The text should make clear that tapping the heart adds it here."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "Stiff UI terminology",
+      "note": "‘अक्षम’ is an awkward standalone label for a temporarily unavailable menu action."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Unclear fallback wording",
+      "note": "‘वापस चला जाएगा’ has no clear subject and sounds mechanical. The text should state that playback uses the default quality if no matching stream is found."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Stiff confirmation prompt",
+      "note": "‘क्या आप निश्चित हैं?’ is grammatical but reads like a literal translation. A direct question about changing the language would sound more natural."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "kind": "Misleading accessibility label",
+      "note": "‘वर्तमान स्थिति’ suggests a general status rather than the current playback position. ‘आवाज़ संदेश’ is also awkward for a voice message."
+    },
+    {
+      "row": 43,
+      "severity": "minor",
+      "kind": "Unpaired quotation mark",
+      "note": "The opening quotation mark before the account name is missing. The XLIFF tags and placeholders are intact."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Unclear data-loss warning",
+      "note": "The opening database/server comparison is grammatically awkward. ‘रिमोट डेटा पर … लिख दी जाएँगी’ does not plainly say the remote data will be overwritten, and ‘स्थानीय बदलाव बदल दिए जाएँगे’ obscures t"
+    }
+  ],
+  "summary_notes": "Most strings use clear Devanagari UI language and appropriately polite actions. All placeholders and markup are intact; the two unpaired quotation marks are punctuation defects. The most consequential issues affect draft deletion, unread-message labeling, playback accessibility, and the irreversible sync warning. No count-agreement penalties were applied to single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 4,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T08:03:00.204Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context"
+}

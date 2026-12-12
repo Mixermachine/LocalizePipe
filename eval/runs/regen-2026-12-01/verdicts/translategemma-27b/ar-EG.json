@@ -1,0 +1,180 @@
+{
+  "target_tag": "ar-EG",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.87,
+  "overall_score": 9.07,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "destructive action wording",
+      "kind_class": "other",
+      "note": "«تجاهل المسودة» means to ignore the draft, not to discard it. It does not clearly communicate that the draft will be lost."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU plural wording",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the fallback «# عناصر» produces incorrect Arabic count phrases for values such as 2 and 11. A count-neutral fallback could preserve the supplied syntax."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "email example changed",
+      "kind_class": "other",
+      "note": "Replacing name@example.com with an Arabic-script address changes the example to one that requires internationalized email support and may be rejected by the field."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«يتكون» should be «تتكون» with «كلمة المرور», as the later verb «تحتوي» correctly reflects."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency symbol lost",
+      "kind_class": "placeholder_or_markup",
+      "note": "The dollar sign is missing from $%s. The price displays without its currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "format token corrupted",
+      "kind_class": "placeholder_or_markup",
+      "note": "Changing %d%% to %%d removes the integer conversion, so the progress value cannot render as intended. «جارٍ المزامنة» is also ungrammatical."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unbalanced quotation marks",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. All three positional placeholders are intact."
+    },
+    {
+      "row": 35,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency symbols lost",
+      "kind_class": "placeholder_or_markup",
+      "note": "Both dollar signs are missing. The numeric format specifiers are intact, but neither end of the price range shows its currency."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "on-screen reference lost",
+      "kind_class": "commentary",
+      "note": "The text explains how to favorite a song but no longer tells users that the song will appear here, the purpose of the empty-state prompt."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "version wording",
+      "kind_class": "other",
+      "note": "The first line announces an update for version %1$s rather than directly identifying %1$s as the version now available."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "playback terminology",
+      "kind_class": "other",
+      "note": "The translation uses «قائمة التشغيل» for both queue and mix, making the action sound like adding to a playlist and misstating when the action is disabled."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous upload action",
+      "kind_class": "other",
+      "note": "«تحميل» can mean download as well as upload. «رفع» would distinguish the server-overwrite action from «تنزيل» in this irreversible choice."
+    }
+  ],
+  "summary_notes": "The set generally reads as professional Modern Standard Arabic suitable for Egyptian users. Most placeholders and all supplied markup are preserved, but lost currency symbols on two rows and a broken progress format token require correction. Count agreement was not penalized on the six designated single-form rows.",
+  "defect_counts": {
+    "critical": 3,
+    "major": 8,
+    "minor": 3
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "3 critical defect(s) on row(s) 24, 29, 35 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:51:55.016Z",
+  "judge_usage": {
+    "input": 3991,
+    "output": 1643,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 708,
+    "totalTokens": 5634,
+    "cost": {
+      "input": 0.007982,
+      "output": 0.01643,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024412,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "3054fd6304b03e1efe61ff35c5b8b7bc06801b7a1e4267263c53f9bc35478830",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

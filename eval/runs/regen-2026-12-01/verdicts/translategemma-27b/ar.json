@@ -1,0 +1,188 @@
+{
+  "target_tag": "ar",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 8.7,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 8.8
+  },
+  "pure_linguistic_score": 8.59,
+  "overall_score": 8.85,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Wrong action",
+      "kind_class": "other",
+      "note": "تجاهل المسودة means to ignore the draft, not discard it. The button does not clearly communicate that the draft will be lost."
+    },
+    {
+      "row": 8,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward proximity label",
+      "kind_class": "other",
+      "note": "بالقرب is understandable, but قريب is more natural as a standalone proximity label."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Spelling and added label",
+      "kind_class": "other",
+      "note": "The verb meaning ‘invited’ is spelled دعا, not دعى. Adding المستخدم also makes the feed item sound more mechanical than the source."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU plural wording",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the fallback wording produces incorrect Arabic for ordinary counts such as 2 and 11. Use count-neutral wording or locale-appropriate plural branches if the message struct"
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Email example",
+      "kind_class": "other",
+      "note": "Replacing the reserved example.com domain with مثال.com makes the sample less recognizable and no longer guarantees an example-only domain."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "كلمة المرور is feminine. The first verb should be تتكون, consistent with the correctly feminine تحتوي later in the sentence."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Missing currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The dollar sign is missing. The %s token supplies the numeric price, so the displayed price loses its currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "تم بنسبة %d%% reads like an incomplete clause. The percentage tokens themselves are intact."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Unmatched quotation mark",
+      "kind_class": "other",
+      "note": "The opening quotation mark before %3$s has no matching closing mark. All three positional tokens are intact."
+    },
+    {
+      "row": 35,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Missing currency symbols",
+      "kind_class": "placeholder_or_markup",
+      "note": "Both dollar signs are missing, leaving the two price endpoints without currency."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Destination changed",
+      "kind_class": "other",
+      "note": "The source directs users to save songs in the current view. The translation names a favorites list instead, which may not match the visible destination."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Playback mode mistranslated",
+      "kind_class": "other",
+      "note": "قائمة التشغيل means a playlist, not a mix. This misstates when adding to the queue is disabled."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Ambiguous destructive action",
+      "kind_class": "other",
+      "note": "تحميل does not unambiguously mean Upload; رفع would clearly distinguish it from تنزيل in this irreversible choice. The feminine dual اختلفتا also disagrees with the mixed-gender subjects, and the word"
+    }
+  ],
+  "summary_notes": "Most strings read naturally in Modern Standard Arabic, and the format specifiers, ICU syntax, HTML, and XLIFF markup are preserved. The most serious defects are the missing dollar signs in both pricing strings. Count agreement was not penalized on the six designated single-form rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 7,
+    "minor": 6
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 35 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:50:40.487Z",
+  "judge_usage": {
+    "input": 4004,
+    "output": 1418,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5422,
+    "cost": {
+      "input": 0.008008,
+      "output": 0.014180000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.022188,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "bb4f1f0e984d413fe209d25569201dc6e3dacfdd12e84c115dcd5fda2312e208",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "target_tag": "ca",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.6
+  },
+  "pure_linguistic_score": 8.725,
+  "overall_score": 8.885,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "gendered greeting",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Ben tornat» addresses the user in the masculine, but the first-name placeholder does not establish gender. A neutral welcome would work for everyone."
+    },
+    {
+      "row": 13,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "inconsistent address",
+      "kind_class": "plural_agreement",
+      "note": "«Introduïu el vostre» switches to vós or plural address, whereas most direct prompts use singular tu."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward timestamp",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Per última vegada» can suggest a final update rather than the most recent one. «Darrera actualització: fa %s» is clearer."
+    },
+    {
+      "row": 21,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "validation precision",
+      "kind_class": "other",
+      "note": "«Una xifra» expresses the single-digit requirement more precisely than «un número»."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "subject agreement",
+      "kind_class": "plural_agreement",
+      "note": "The singular «es suprimirà» sits awkwardly with the coordinated subject, which includes the plural «les subscripcions actives». Plural agreement would read more naturally."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "The required %s token is missing and «%.99» cannot substitute for it. Changing $ to € also changes the currency, not merely its position.; missing"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "inconsistent address",
+      "kind_class": "plural_agreement",
+      "note": "«Accepteu» switches away from the prevailing singular tu address. The legal text does not otherwise require a different form of address."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unbalanced quotation marks",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. All three format tokens are intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward duration label",
+      "kind_class": "language",
+      "note": "The bare adjective «restant» after the duration reads like an English calque. «Temps restant: %1$d h %2$d min» is clearer."
+    },
+    {
+      "row": 33,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing </a> tag is missing its final >, so the hyperlink markup is malformed.; tag-count-mismatch"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward preposition",
+      "kind_class": "other",
+      "note": "«El cor de qualsevol cançó» identifies the song's heart icon more naturally than «el cor a qualsevol cançó»."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "wrong playback mode",
+      "kind_class": "other",
+      "note": "«Llista de reproducció» broadens «mix» to any playlist, incorrectly suggesting that ordinary playlist playback also disables the action."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "omitted availability scope",
+      "kind_class": "other",
+      "note": "The translation omits «on the internet», leaving it implicit that the availability check is for an online stream."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "gendered confirmation",
+      "kind_class": "other",
+      "note": "«Estàs segur?» defaults to masculine. A neutral prompt such as «Vols continuar?» would fit this confirmation."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward replacement wording",
+      "kind_class": "other",
+      "note": "«Substituireu les dades del servidor pels … elements» is more idiomatic and clearer about what replaces what. «Trieu» also switches away from the prevailing tu address."
+    }
+  ],
+  "summary_notes": "Most strings are concise and natural, and Catalan orthography is strong. The most consequential findings are the broken subscription price, the malformed help link, and the change in meaning from mix to playlist. The remaining issues are primarily consistency and polish. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 1,
+    "minor": 12
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 33 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:32:49.544Z",
+  "judge_usage": {
+    "input": 3948,
+    "output": 1617,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5565,
+    "cost": {
+      "input": 0.007896,
+      "output": 0.01617,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024066,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "804559e4b5a768eaf7d6dae48474d059b3165e0c8a1346feee1f2ff505c260b2",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

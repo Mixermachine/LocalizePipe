@@ -1,0 +1,15 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 4.0,
+    "placeholder_markup_integrity": 2.0
+  },
+  "pure_linguistic_score": 3.5,
+  "overall_score": 3.05,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2.0 < 7.0 AND script_fidelity 4.0 < 9.0: 9 deterministic slot corruptions include dropped %s in fmt_relative_time and paywall_subscription_pricing, dropped <a href=\"%s\"> in markup_inline_link, dropped %1$d/%2$d in fmt_duration_split, stripped XLIFF tags in account_delete_xliff_fmt, and repeated-token degeneration destroying a11y_voice_message_scrub and dialog_sync_conflict_long. Foreign-script contamination throughout: Telugu సార్లు, Russian сердца and стиле=, Lao ໃມ, German 'Bestellung'.",
+  "summary_notes": "Generation-side collapse: token-repetition loops (a11y_voice_message_scrub reduced to ៕ colons, dialog_sync_conflict_long an unbroken repetition of តំណើរ), heavy cross-lingual script bleed (Telugu, Russian, Lao, German), and 9 corrupted slots per the deterministic report. Some short strings (btn_save aside, nav_tab_profile is wrong as 'personal project') are passable but the set is unusable; needs regeneration with repetition guard and script constraint."
+}

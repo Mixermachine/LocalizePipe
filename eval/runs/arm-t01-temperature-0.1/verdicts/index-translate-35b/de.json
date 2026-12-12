@@ -1,0 +1,104 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 9.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 9.115,
+  "overall_score": 9.225,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "minor",
+      "kind": "unidiomatic proximity label",
+      "note": "„Nahebei“ is understandable but uncommon in mobile UI; „In der Nähe“ is more natural."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "stilted status wording",
+      "note": "„Artikel verbleibend“ reads like a literal calque. „Noch %2$d Artikel“ is more idiomatic."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "awkward permission prompt",
+      "note": "The bare dative „App“ sounds clipped. „Der App“ would read naturally in a system prompt."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "„%$s“ is not a valid rendering of „%s“. The dollar sign is embedded in the broken conversion instead of appearing as a literal currency symbol.; missing"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "stilted legal copy",
+      "note": "„Durch die Fortsetzung“ is stiff, and „Datenschutzerklärung“ is the conventional label for a Privacy Policy link."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "missing closing quotation mark",
+      "note": "The quoted query opens with „ but lacks the closing “ after %3$s. The placeholders themselves are intact."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "awkward playback wording",
+      "note": "„Ein Radio … abgespielt“ sounds as though the device itself is being played. In context, „während ein Radiosender oder Mix läuft“ is clearer."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "stilted fallback wording",
+      "note": "„Fallback auf Standardqualität, falls nicht gefunden“ sounds like an implementation note and leaves the object of the search implicit."
+    }
+  ],
+  "summary_notes": "Most strings are concise, grammatical German UI copy. Row 24 breaks price formatting, and row 31 leaves the search query visibly unclosed. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 1,
+    "minor": 6
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T08:02:05.490Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context"
+}

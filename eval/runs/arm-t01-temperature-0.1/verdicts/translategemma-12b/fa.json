@@ -1,0 +1,164 @@
+{
+  "target_tag": "fa",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8,
+    "script_fidelity": 9.7,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 7.615,
+  "overall_score": 8.78,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 4,
+      "severity": "major",
+      "kind": "inventory status",
+      "note": "«در دسترس» means generally available; it does not explicitly indicate that the product is in stock. «موجود» is the standard catalog badge."
+    },
+    {
+      "row": 5,
+      "severity": "major",
+      "kind": "wrong network state",
+      "note": "«ایجاد اتصال» means establishing a connection, not being offline."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "awkward status label",
+      "note": "The word order in «فعال در حال حاضر» sounds translated and is unnecessarily bulky for a chat badge."
+    },
+    {
+      "row": 10,
+      "severity": "major",
+      "kind": "broken greeting",
+      "note": "«خوش آمدیم» is first-person plural, and «به بازگشتت» makes the greeting unidiomatic. The banner should welcome the named user back."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "count morphology",
+      "note": "The ICU syntax is intact, but «# موارد» is ungrammatical after a numeral in this quantity label. «مورد» works in both branches."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "misleading email example",
+      "note": "The translation drops the example cue and substitutes a space-containing string that does not model an ordinary email address."
+    },
+    {
+      "row": 21,
+      "severity": "minor",
+      "kind": "validation wording",
+      "note": "«یک عدد» means a number rather than specifically a digit. «یک رقم» states the password requirement more precisely."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "kind": "broken permission question",
+      "note": "«آیا ... اجازه دهید» uses the wrong verb form for a direct yes/no question. The text also describes receiving a location rather than asking for access to it."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "literal legal phrasing",
+      "note": "«با ادامه، شما ... موافق هستید» is understandable but stilted. A more idiomatic formulation would make clear that continuing constitutes acceptance."
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "awkward tap prompt",
+      "note": "«روی اینجا بزنید» is unnatural Persian and adds a redundant reference to 'here'."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "awkward progress label",
+      "note": "The final «کامل شده» makes the progress readout sound unfinished. The percentage tokens are preserved."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "orthography",
+      "note": "«باقی‌مانده» is the more polished spelling for this UI label."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "missing destination",
+      "note": "The translation explains how to save songs but omits that favorited songs will appear in the current view."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "wrong control and unclear condition",
+      "note": "«لیست پخش» means playlist, not playback queue. The parenthetical also reads like a broken status fragment rather than clearly stating when the action is disabled."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "incorrect bitrate unit",
+      "note": "«320 کیلوبیت» is a data quantity, not a bitrate; the translation omits 'per second'. The availability clause is also awkwardly placed."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "imprecise accessibility label",
+      "note": "«موقعیت فعلی» is generic and can suggest a physical location. Naming playback explicitly would make the screen-reader announcement clearer."
+    },
+    {
+      "row": 42,
+      "severity": "minor",
+      "kind": "security alert register",
+      "note": "«ریست شد» is understandable but colloquial for a security notice; «بازنشانی شد» is more appropriate."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "unclear overwrite warning",
+      "note": "The final sentence says the download will 'replace all local changes' without stating that those changes will be lost when server data overwrites the local copy. The irreversible consequence should be"
+    }
+  ],
+  "summary_notes": "Placeholders, currency symbols, and markup were preserved. Most routine UI strings are usable, but several prominent labels and warnings contain noticeable meaning or grammar errors. The single-form count rows were not penalized for number agreement.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 9,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T11:15:15.669Z",
+  "judge_usage": {
+    "input": 3877,
+    "output": 1611,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 352,
+    "totalTokens": 5488,
+    "cost": {
+      "input": 0.007754,
+      "output": 0.016110000000000003,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.023864000000000003,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

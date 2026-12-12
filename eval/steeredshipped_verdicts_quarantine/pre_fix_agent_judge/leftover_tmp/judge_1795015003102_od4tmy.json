@@ -1,0 +1,15 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.0,
+    "script_fidelity": 10.0,
+    "placeholder_markup_integrity": 3.0
+  },
+  "pure_linguistic_score": 5.73,
+  "overall_score": 5.4,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3.0 < 7.0: unstripped English chain-of-thought leaked into six targets (dialog_permission_location, btn_retry, dialog_discard_confirm, dialog_lifecycle_warning, crypto_e2ee_identity_reset, dialog_sync_conflict_long); paywall_subscription_pricing corrupts %s to %$s; fmt_percent_progress splits %% to '%d %'; fmt_search_results drops the closing quote; account_delete_xliff_fmt strips the XLIFF tags; hint_email alters the literal address to exemple@exemple.com.",
+  "summary_notes": "Clean strings (btn_save, err_required, dialog_delete_account, legal_terms_html, fmt_named_tokens) are idiomatic and register-consistent. But generation emitted unstripped reasoning in place of translations for six strings, corrupting the deliverable at the generation step - no steering directive can remediate this. Root cause is a missing post-generation reasoning-strip filter or overlong thinking budget; regenerate the six leaked strings plus the placeholder-corrupted paywall, percent, search-results, and XLIFF strings before re-judging."
+}

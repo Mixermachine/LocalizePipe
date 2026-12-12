@@ -1,0 +1,140 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 7.83,
+  "overall_score": 8.95,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 5,
+      "severity": "critical",
+      "kind": "Leaked context",
+      "note": "The chip shows an internal description of its purpose and placement instead of just the offline status."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "Ambiguous loading state",
+      "note": "„Suchen…“ can read as an action label rather than a status. „Suche läuft…“ makes the ongoing search clear."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "„Zuletzt vor %s aktualisiert“ reads more naturally as a standalone timestamp."
+    },
+    {
+      "row": 17,
+      "severity": "critical",
+      "kind": "Leaked context",
+      "note": "An internal description of the layout and token boundaries, followed by a „Text:“ label, appears before the inventory message."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "Awkward wording",
+      "note": "„Abonnements werden dauerhaft entfernt“ sounds like deleting subscription records rather than ending active subscriptions."
+    },
+    {
+      "row": 23,
+      "severity": "critical",
+      "kind": "Leaked context",
+      "note": "The permission question is prefixed with an internal description that also narrows location access to GPS."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted phrasing",
+      "note": "„Durch die Fortsetzung“ is bureaucratic for an in-app consent footer; „Wenn Sie fortfahren“ is more natural."
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "Awkward retry prompt",
+      "note": "„Um erneut zu versuchen“ sounds incomplete here; the idiomatic phrasing is „um es erneut zu versuchen“."
+    },
+    {
+      "row": 30,
+      "severity": "minor",
+      "kind": "Inconsistent address",
+      "note": "The informal „deine“ is natural on its own but clashes with the formal „Sie“ and „Ihre“ used elsewhere in the set."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "Unclosed quotation",
+      "note": "The closing quotation mark after the search query is missing. The wording „Anzeige von … von …“ is also clunky."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "Abbreviation punctuation",
+      "note": "In this abbreviated form, „Min“ should take a period, consistent with „Std.“."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Stilted help prompt",
+      "note": "„Hilfe benötigt?“ sounds mechanical for a customer-facing help card."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "Redundant added heading",
+      "note": "The added „App-Update verfügbar“ heading and blank line repeat the availability message and alter the source layout."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Misleading playback term",
+      "note": "„Ein Radio wird abgespielt“ suggests playing a device rather than an in-app radio stream or station."
+    }
+  ],
+  "summary_notes": "Most short labels and action buttons are clear and natural, and all format tokens and tags are preserved. The most serious defects are the three rows that expose internal context in user-facing text. The missing quotation mark in row 31 is a punctuation defect, not a damaged placeholder. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 3,
+    "major": 1,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "3 critical defect(s) on row(s) 5, 17, 23 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T07:41:49.041Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context"
+}

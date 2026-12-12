@@ -1,0 +1,172 @@
+{
+  "target_tag": "cnr-Latn",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 8.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 7.86,
+  "overall_score": 8.705,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Incorrect construction",
+      "note": "The proximity label is ungrammatical: «Blizu tebi» should be «Blizu vas» in a formal register, or simply «Blizu» for a compact badge."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "Awkward loading label",
+      "note": "«Traženje…» is understandable, but «Pretraživanje…» more naturally signals an in-progress search."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Literal greeting",
+      "note": "«Dobro došli nazad» is a literal calque that sounds stiff in a returning-user greeting."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "Stilted attribution",
+      "note": "«Otpremljeno od strane» is bureaucratic for a compact video byline. This is unrelated to count agreement."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "kind": "Visible gender shorthand",
+      "note": "«Pozvao/a» reads like draft shorthand in a social feed; a gender-neutral construction would read more smoothly."
+    },
+    {
+      "row": 15,
+      "severity": "major",
+      "kind": "Wrong timestamp meaning",
+      "note": "«Posljednja ažuriranja» means «the latest updates», not «last updated». The label should describe when the feed was last updated."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "Incorrect ICU plural forms",
+      "note": "The ICU syntax is intact, but the fallback produces forms such as «5 stavke». A Montenegrin integer rendering needs a «few» branch for forms such as «2 stavke» and an «other» branch that yields «5 sta"
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "Example replaced",
+      "note": "The source shows an example of a valid email address. The target replaces it with an instruction and no longer demonstrates the expected format."
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "kind": "Misleading deletion prompt",
+      "note": "«Brišete račun?» sounds as if deletion is already under way rather than asking whether to proceed. The warning also drops «personal», leaving the scope of «all your data» less precise."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Ambiguous permission scope",
+      "note": "The pronoun in «dok je koristite» can refer to either the app or the location. Repeating «aplikaciju» would make the while-in-use limit explicit."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "Format slot corruption",
+      "note": "The target wraps the preserved %s token in stray braces, changing the pricing template and exposing those braces in the displayed price."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted legal phrasing",
+      "note": "«Nastavljajući, pristajete» is grammatical but reads like a literal calque in a consent footer. The bold markup is intact."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward progress wording",
+      "note": "«%d%% završeno» reads like a literal fragment after «Sinhronizacija…». The format token and escaped percent sign are intact."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Reduced scope",
+      "note": "«Pored pjesme» does not explicitly convey that the user can choose any song, though the action is still understandable."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Broadcasting versus playback",
+      "note": "«Dok se emituje» describes a broadcast rather than playback in the app, which is the condition that disables the queue action."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "Setting behavior changed",
+      "note": "The translation omits that availability is checked online and renders «default quality» as «standard quality», which can suggest a fixed quality tier rather than the configured default."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "Gender agreement",
+      "note": "«Digitalna identitet» has incorrect adjective agreement: «identitet» is masculine and requires «digitalni»."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Unclear overwrite warning",
+      "note": "«Prepišećete … sa» can read as copying rather than replacing existing data. The warning should explicitly say what replaces the remote data on upload and that download discards all local changes."
+    }
+  ],
+  "summary_notes": "The set consistently uses Latin script and generally appropriate Montenegrin Ijekavian forms. Short controls are often natural, but several longer strings lose precision in confirmations, settings, and warnings. Row 24 is the deterministic format defect; row 18 preserves ICU syntax but has a linguistic plural defect. Count agreement was not penalized on the six single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 10,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:57:22.247Z",
+  "judge_usage": {
+    "input": 3921,
+    "output": 1885,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 513,
+    "totalTokens": 5806,
+    "cost": {
+      "input": 0.007842,
+      "output": 0.018850000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.026692,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

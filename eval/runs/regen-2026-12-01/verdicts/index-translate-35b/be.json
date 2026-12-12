@@ -1,0 +1,202 @@
+{
+  "target_tag": "be",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.29,
+  "overall_score": 9.15,
+  "tier": "EXCELLENT",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 3,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "UI terminology",
+      "kind_class": "other",
+      "note": "«Паведамленні» can be read as messages rather than notifications, especially in an app that uses the same term for unread messages. «Уключыць апавяшчэнні» makes the toggle's purpose clear."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward greeting",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Вітаем зноў» sounds literal. «Рады зноў вас бачыць, %s!» is a more natural welcome-back greeting."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Dynamic name case",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Загружана %s» expects an instrumental-case agent, but an inserted display name may be in its unchanged form. Use an uploader label that does not require the name to inflect."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Gender handling",
+      "kind_class": "other",
+      "note": "«Запрасіў(ла)» is clumsy in a feed item: the feminine form is «запрасіла», not «запрасіўла». Use a gender-neutral construction or complete gender-specific forms if the app supports them."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU plural grammar",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the fallback yields forms such as «2 элементаў» because it also catches Belarusian few values. Add the needed locale branches if the format contract permits, or use a cou"
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Confirmation wording",
+      "kind_class": "other",
+      "note": "«Безадзывальна выдалены» and «гэтую дзею» sound unnatural here. «Выдалены назаўсёды» and «гэта дзеянне» fit the confirmation dialog better."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Permission wording",
+      "kind_class": "other",
+      "note": "«Дазволіць праграме атрымліваць доступ» is unnecessarily heavy for a runtime prompt. «Дазволіць праграме доступ да вашага месцазнаходжання падчас яе выкарыстання?» is more direct."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Subscription wording",
+      "kind_class": "other",
+      "note": "The bare infinitive «скасаваць» can read as a separate action rather than a subscription condition. «Можна скасаваць у любы момант» makes the meaning explicit."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Сінхранізацыя… %d%% завершана» reads like a literal rendering of English progress wording. «Сінхранізацыя… %d%%» conveys the same progress more naturally and preserves the format tokens."
+    },
+    {
+      "row": 30,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Order terminology",
+      "kind_class": "other",
+      "note": "«Заказка» is not standard Belarusian for a customer order. Use «ваша замова #{orderId} адпраўлена» or «ваш заказ #{orderId} адпраўлены»."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Unclosed quotation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The query has an opening quotation mark but no closing one. This is visible punctuation damage, not a lost placeholder or broken markup."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Support terminology",
+      "kind_class": "other",
+      "note": "«Звяжыцеся з падтрымкай» is understandable but sounds literal. «Звяжыцеся са службай падтрымкі» is more natural."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Update headline",
+      "kind_class": "other",
+      "note": "«Даступная версія %1$s» reads like a noun phrase labeling an available version. «Даступна версія %1$s» more clearly announces the update."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Fallback wording",
+      "kind_class": "commentary",
+      "note": "«Калі не знойдзена, пераключыцца» leaves the fallback actor unclear and can read as an instruction to the user. «Калі такі паток не знойдзецца, будзе выкарыстана якасць па змаўчанні» makes the automat"
+    },
+    {
+      "row": 40,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Broken sentence grammar",
+      "kind_class": "other",
+      "note": "«Закроеце» is second person but the sentence subject is «змена мовы», and «ваша дадаток» is malformed. A natural warning is «Пры змене мовы праграма закрыецца. Вы ўпэўненыя?»."
+    },
+    {
+      "row": 43,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Terminology consistency",
+      "kind_class": "placeholder_or_markup",
+      "note": "«Карыстальніцкі акаўнт» is wordier than needed and inconsistent with «уліковы запіс» in row 22. The XLIFF tags are intact."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Grammar and action clarity",
+      "kind_class": "other",
+      "note": "«Разыйшліся» should be «разышліся», and «з гэтага прылады» should be «з гэтай прылады». In this destructive dialog, «Загрузіць» is also ambiguous in isolation; the action label should make the serverw"
+    }
+  ],
+  "summary_notes": "Most strings are clear, standard Belarusian UI copy, and all format tokens and markup are preserved. The missing quotation mark in row 31 is a punctuation defect. The score excludes count-agreement issues on the six designated single-form rows; row 18 is separate because it uses ICU plural selection. The numerical tier does not erase the visible defects in the order, language-change, and synchronization flows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 5,
+    "minor": 12
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-02T14:09:44.299Z",
+  "judge_usage": {
+    "input": 4062,
+    "output": 2667,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1134,
+    "totalTokens": 6729,
+    "cost": {
+      "input": 0.008124,
+      "output": 0.026670000000000003,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.034794000000000005,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "b416591c51e278736d85cb54e8fc7b325c3bfb0c69a95cee75a08400ae4e4f6e",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

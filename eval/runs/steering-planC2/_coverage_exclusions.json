@@ -1,0 +1,1808 @@
+{
+  "round": "planC2",
+  "family": "translategemma-12b",
+  "declaredAt": "2026-12-11T15:24:29.559Z",
+  "note": "Two of the 84 directives cannot be generated on this family. Both are instrument limits, reproduced outside the harness: the request returns HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"} after ~12.7 s, because the model enters a token repetition loop on a placeholder-only source row and the runner aborts it. Declared so the round gate accounts for them instead of reporting a silent hole (rule 25). The 252 remaining entries are the other three families for the same 84 tags: a recorded deferral, not an absence (project rule 4: a decision status never sets measurement scope).",
+  "exclusions": [
+    {
+      "tag": "yo",
+      "arm": "A0",
+      "kind": "instrument-limit",
+      "rowsKept": 36,
+      "rowsExpected": 44,
+      "stalledAtRow": 36,
+      "reason": "A0 row 36 (fmt_update_release_notes: \"Version %1$s available\nRelease: %2$s\n\") loops and is aborted by the runner repeat guard, 3 attempts at 90 s and 3 at 240 s. Placeholder-only source, no natural-language content for the model to anchor on.",
+      "family": "translategemma-12b",
+      "evidence": "reproduced 2026-12-11 with a direct POST /api/generate using the same prompt: HTTP 500, 12.7 s, error \"prediction aborted, token repeat limit reached\""
+    },
+    {
+      "tag": "ms-Arab",
+      "arm": "S1",
+      "kind": "instrument-limit",
+      "rowsKept": 41,
+      "rowsExpected": 44,
+      "stalledAtRow": 41,
+      "reason": "S1 row 41 (crypto_e2ee_identity_reset: \"%1$s's digital identity was reset. %2$s\") loops; the neighbouring rows show 512-char runaways (88.2 s, 67.6 s, 63.4 s) before the cap. 41 of 44 rows kept.",
+      "family": "translategemma-12b",
+      "evidence": "reproduced 2026-12-11 with a direct POST /api/generate using the same prompt: HTTP 500, 12.7 s, error \"prediction aborted, token repeat limit reached\""
+    },
+    {
+      "tag": "af",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "af",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "af",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-EG",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-EG",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-EG",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-MA",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-MA",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ar-MA",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "as",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "as",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "as",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "az",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "az",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "az",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ba",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ba",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ba",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "be",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "be",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "be",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bg",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bg",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bg",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "bn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ca",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ca",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ca",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ckb",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ckb",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ckb",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Cyrl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Cyrl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Cyrl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Latn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Latn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cnr-Latn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "co",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "co",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "co",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "crh-Latn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "crh-Latn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "crh-Latn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cs",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cs",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cs",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cv",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cv",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cv",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cy",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cy",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cy",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eo",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eo",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eo",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "et",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "et",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "et",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eu",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eu",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "eu",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fi",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fi",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fi",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fo",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fo",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fo",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fy",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fy",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "fy",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ga",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ga",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ga",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gd",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gd",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gd",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gu",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gu",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "gu",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ha",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ha",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ha",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "he",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "he",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "he",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hi",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hi",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hi",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ht",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ht",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ht",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hu",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hu",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hu",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hy",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hy",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "hy",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ia",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ia",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ia",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "iw",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "iw",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "iw",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ji",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ji",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ji",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "jv",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "jv",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "jv",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ka",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ka",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ka",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "kr",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "kr",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "kr",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ku-Latn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ku-Latn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ku-Latn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "la",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "la",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "la",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lb",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lb",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lb",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lo",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lo",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lo",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lv",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lv",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "lv",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mi",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mi",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mi",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ml",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ml",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ml",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mr",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mr",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mr",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ms-Arab",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ms-Arab",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ms-Arab",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mt",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mt",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "mt",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "nn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "om",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "om",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "om",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pa-Arab",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pa-Arab",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pa-Arab",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "pl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ps",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ps",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ps",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sd-Deva",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sd-Deva",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sd-Deva",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "si",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "si",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "si",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sk",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sk",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sk",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "so",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "so",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "so",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sq",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sq",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sq",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-Cyrl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-Cyrl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-Cyrl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-ME",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-ME",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sr-ME",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-KE",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-KE",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-KE",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-TZ",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-TZ",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "sw-TZ",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ta",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ta",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ta",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tg",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tg",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tg",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "th",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "th",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "th",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tk-Latn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tk-Latn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tk-Latn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tl",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tl",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "tl",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ug",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ug",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ug",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ur",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ur",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "ur",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz-Latn",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz-Latn",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "uz-Latn",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yi",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yi",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yi",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yo",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yo",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "yo",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-CN",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-CN",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-CN",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-TW",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-TW",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zh-TW",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zu",
+      "family": "index-translate-9b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zu",
+      "family": "index-translate-35b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "zu",
+      "family": "translategemma-27b",
+      "arm": "both",
+      "kind": "operator-deferral",
+      "reason": "Plan C measures the shipping family only. This round exists to answer whether the shipped text beats an empty prompt on translategemma-12b, where 194 routing cells are measured and 0 on index-translate-9b. The other three families are a separate round, not a silent gap."
+    },
+    {
+      "tag": "cy",
+      "family": "translategemma-12b",
+      "arm": "A0",
+      "kind": "instrument-limit",
+      "reason": "The judge validator rejects every attempt on corpus row 37 (fmt_update_release_notes, \"Version %1$s available\nRelease: %2$s\n\"): its evidence quote contains the embedded newlines and the response never reproduces them byte-exactly. 3 attempts, same rejection each time. This is a judge-instrument limit on one corpus row, not a translation failure."
+    },
+    {
+      "tag": "sd-Deva",
+      "family": "translategemma-12b",
+      "arm": "S1",
+      "kind": "instrument-limit",
+      "reason": "The judge validator rejects every attempt on corpus row 37 (fmt_update_release_notes, \"Version %1$s available\nRelease: %2$s\n\"): its evidence quote contains the embedded newlines and the response never reproduces them byte-exactly. 3 attempts, same rejection each time. This is a judge-instrument limit on one corpus row, not a translation failure."
+    }
+  ]
+}
