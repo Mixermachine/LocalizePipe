@@ -133,7 +133,7 @@ check('the manifest hash changes when the policy changes', () => {
 });
 
 check('the runner consults the blocklist before planning', () => {
-  const src = fs.readFileSync(path.join(ROOT, '.pi', 'scripts', 'translate_all_cells.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'eval', 'scripts', 'translate_all_cells.js'), 'utf8');
   const gate = src.indexOf('blocklistLib.load');
   const queue = src.indexOf('= buildQueue(cells, familyOrder)');
   assert.ok(gate > 0, 'the runner never loads the blocklist');
@@ -143,7 +143,7 @@ check('the runner consults the blocklist before planning', () => {
 });
 
 check('coverage reports blocked cells separately and never as complete', () => {
-  const src = fs.readFileSync(path.join(ROOT, '.pi', 'scripts', 'check_run_coverage.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'eval', 'scripts', 'check_run_coverage.js'), 'utf8');
   assert.ok(/blocklistLib\.load/.test(src), 'coverage ignores the blocklist');
   assert.ok(/SCHEDULING COMPLETE/.test(src) && /CORPUS INCOMPLETE/.test(src), 'coverage has no blocked-aware verdict');
   assert.ok(/remaining incomplete|scientific coverage/i.test(src), 'coverage does not state that a blocked cell stays incomplete');

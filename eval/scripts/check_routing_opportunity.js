@@ -424,7 +424,7 @@ check('mixed-instrument exclusion is disclosed with a count', () => {
 // A plan section or a night report that still quotes a retired figure is the most likely way a wrong number survives a
 // corrected measurement, so those documents are reconciled against the artefact rather than left to the reader.
 const DOCS = [
-  path.join(ROOT, '.pi', 'plans', '2026-12-05-steering-improvement-program.md'),
+  path.join(ROOT, 'eval', 'plans', '2026-12-05-steering-improvement-program.md'),
   path.join(ROOT, 'eval', 'reports', 'night_run_steering_2026-12-06.md'),
 ];
 check('the plan and the night report quote the current figures', () => {

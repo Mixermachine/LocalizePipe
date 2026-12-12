@@ -18,7 +18,7 @@ const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const ROUND = 'fxstage';
 const ROUND_DIR = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}`);
-const SCRIPT = path.join(ROOT, '.pi', 'scripts', 'stage_steering_arm_runs.js');
+const SCRIPT = path.join(ROOT, 'eval', 'scripts', 'stage_steering_arm_runs.js');
 const CORPUS = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval', 'dataset', 'mobile_ui_strings_44.json'), 'utf8'));
 
 let pass = 0;

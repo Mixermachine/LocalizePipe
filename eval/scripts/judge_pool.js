@@ -134,9 +134,9 @@ const UPGRADED_INSTRUMENTS = new Set();
 const V3_INSTRUMENT_SHA = INSTRUMENT === 'v3'
   ? crypto.createHash('sha256').update([
       'v3', poolV3.PROMPT_VERSION, JUDGE_MODEL, JUDGE_THINKING, V3_POLICY_SHA,
-      runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'judge_prompt_v3.js')),
-      runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'judge_v3.js')),
-      runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'token_slots.js')),
+      runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'judge_prompt_v3.js')),
+      runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'judge_v3.js')),
+      runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'token_slots.js')),
       runState.sha256File(V3_THRESHOLDS_PATH),
       `minor_credit=${V3_THRESHOLDS.minorCredit}`,
     ].join('|')).digest('hex').slice(0, 16)

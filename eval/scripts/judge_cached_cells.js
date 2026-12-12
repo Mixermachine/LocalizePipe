@@ -193,15 +193,15 @@ function judgeDry(prompt, file) {
   // Only the files that belong to *this* instrument: hashing v3 sources into a v2 run would make every
   // v2 tree invalidate itself the next time a v3 file is edited.
   if (INSTRUMENT === 'v3') {
-    instrumentParts.push(runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'judge_prompt_v3.js')));
-    instrumentParts.push(runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'judge_v3.js')));
+    instrumentParts.push(runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'judge_prompt_v3.js')));
+    instrumentParts.push(runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'judge_v3.js')));
     // The verifier and the decision thresholds change scores without changing the prompt, so they are
     // part of what this instrument *is*. Without them a repaired verifier silently re-labels a tree.
-    instrumentParts.push(runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'token_slots.js')));
+    instrumentParts.push(runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'token_slots.js')));
     instrumentParts.push(runState.sha256File(thresholdsFile));
     instrumentParts.push(`minor_credit=${MINOR_CREDIT}`);
   } else {
-    instrumentParts.push(runState.sha256File(path.join(ROOT, '.pi', 'scripts', 'lib', 'judge_prompt.js')));
+    instrumentParts.push(runState.sha256File(path.join(ROOT, 'eval', 'scripts', 'lib', 'judge_prompt.js')));
   }
   const instrumentSha = crypto.createHash('sha256').update(instrumentParts.join('|')).digest('hex').slice(0, 16);
   const corpus = runState.loadCorpus();

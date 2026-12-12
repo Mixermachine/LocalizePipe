@@ -41,7 +41,7 @@ function run(extra, attemptsOverride = null, timeoutMs = 90_000) {
   const attempts = attemptsOverride || path.join(RUN_ROOT, `check_attempts_${counter++}.json`);
   // Only a case-local store is cleared: an override is the state under test, not scratch space.
   if (!attemptsOverride) { try { fs.unlinkSync(attempts); } catch { /* fresh */ } }
-  const args = [path.join(ROOT, '.pi', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--simulate', '--no-ansi', '--console',
+  const args = [path.join(ROOT, 'eval', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--simulate', '--no-ansi', '--console',
     `--console-frame-dump=${path.relative(ROOT, FRAMES)}`, `--attempts=${path.relative(ROOT, attempts)}`,
     // Every case runs a slice of the corpus on purpose; without this the pool correctly refuses to call a
     // truncated run complete.
@@ -176,7 +176,7 @@ const effectiveIn = (frameText) => {
   const before = fs.existsSync(control) ? fs.readFileSync(control, 'utf8') : null;
   fs.mkdirSync(path.dirname(lock), { recursive: true });
   fs.writeFileSync(lock, JSON.stringify({ token: 'test', host: require('os').hostname(), pid: process.pid, judge: 'test' }));
-  const res = spawnSync(process.execPath, [path.join(ROOT, '.pi', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--stop'], { cwd: ROOT, encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [path.join(ROOT, 'eval', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--stop'], { cwd: ROOT, encoding: 'utf8' });
   check('--stop signals a running pool instead of being refused by the lock', res.status === 0, `exit ${res.status}`);
   const after = fs.existsSync(control) ? JSON.parse(fs.readFileSync(control, 'utf8')) : null;
   check('--stop wrote requested 0 to the control file', Boolean(after) && after.requested === 0, after ? `requested ${after.requested}` : 'no control file');
@@ -193,7 +193,7 @@ const effectiveIn = (frameText) => {
     version: 1,
     cells: { [entryKey]: { family: 'translategemma-12b', tag: 'aa', sha256: 'sim-aa', model: 'sim', dispatches: 2, judged: 1, classes: { timeout: 2 }, firstAt: new Date().toISOString(), lastAt: new Date().toISOString(), blocked: { at: new Date().toISOString(), reason: 'test', class: 'timeout', judge: 'test' } } },
   }, null, 2));
-  const res = spawnSync(process.execPath, [path.join(ROOT, '.pi', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--simulate', `--attempts=${path.relative(ROOT, store)}`, `--unblock=${entryKey}`], { cwd: ROOT, encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [path.join(ROOT, 'eval', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--simulate', `--attempts=${path.relative(ROOT, store)}`, `--unblock=${entryKey}`], { cwd: ROOT, encoding: 'utf8' });
   const after = runState.readJson(store);
   check('--unblock=<key> unblocks instead of starting a pool', res.status === 0 && after && !after.cells[entryKey].blocked, `exit ${res.status}`);
 }
@@ -204,7 +204,7 @@ const effectiveIn = (frameText) => {
   try { fs.unlinkSync(lock); } catch { /* fresh */ }
   // A non-simulated invocation that exits before the pool starts: the lock is taken, then refused input
   // ends the process. If the exit hook is registered too late, the lock survives and blocks every judge.
-  const res = spawnSync(process.execPath, [path.join(ROOT, '.pi', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--unblock=nonexistent'], { cwd: ROOT, encoding: 'utf8' });
+  const res = spawnSync(process.execPath, [path.join(ROOT, 'eval', 'scripts', 'judge_pool.js'), `--run=${RUN}`, '--unblock=nonexistent'], { cwd: ROOT, encoding: 'utf8' });
   check('an early exit releases the allowance lock', res.status === 1 && !fs.existsSync(lock), `exit ${res.status}, lock ${fs.existsSync(lock) ? 'left behind' : 'released'}`);
 }
 

@@ -31,7 +31,7 @@ const OUT = arg('out', path.join(ROOT, 'eval', 'reports', `translation_prompt_au
 const sha = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const shaFile = (p) => { try { return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'); } catch { return null; } };
 
-const BUILDER = path.join(ROOT, '.pi', 'scripts', 'lib', 'translate_prompt.js');
+const BUILDER = path.join(ROOT, 'eval', 'scripts', 'lib', 'translate_prompt.js');
 const builderNow = shaFile(BUILDER);
 const ds = runState.loadDataset();
 

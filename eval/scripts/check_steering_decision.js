@@ -16,7 +16,7 @@ const KEEP = !!process.env.KEEP_FX;   // debugging affordance: keep the fixture 
 const ROOT_FX = path.join(ROOT, 'build', 'tmp', 'steering_fx');
 const INSTR = 'a'.repeat(16);
 const POLICY = 'b'.repeat(64);
-const SCRIPT = path.join(ROOT, '.pi', 'scripts', 'decide_steering_arms.js');
+const SCRIPT = path.join(ROOT, 'eval', 'scripts', 'decide_steering_arms.js');
 const FAMILIES = ['translategemma-12b', 'translategemma-27b'];
 
 let pass = 0;

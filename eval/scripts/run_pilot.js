@@ -226,7 +226,7 @@ function streamChild(argv, label) {
   say('');
   say(`${C.b}step 2/3 · ${selection.cells.length} real cells${C.r} (${langs.join(',')})`);
   const cellsRun = REPEATS_ONLY ? { code: 0, tailOut: 'skipped', tailErr: '' } : await streamChild([
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', `--run=${RUN}`, `--cells=${langs.join(',')}`, `--family=${families.join(',')}`,
     '--trans=' + path.relative(ROOT, TRANS), '--out=' + path.relative(ROOT, VERDICTS),
     '--max-calls=' + (selection.cells.length + RETRIES), '--max-judges=3',
@@ -240,7 +240,7 @@ function streamChild(argv, label) {
   for (const [i, c] of repeatTargets.entries()) {
     say(`  repeat ${i + 1}/${REPEAT_COUNT}: ${c.tag}/${c.family}`);
     const r = await streamChild([
-      path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+      path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
       '--instrument=v3', `--run=${RUN}`, `--cells=${c.tag}`, `--family=${c.family}`,
       '--trans=' + path.relative(ROOT, TRANS), '--out=' + path.relative(ROOT, VERDICTS),
       // The flag takes the number; the writer prefixes `r` itself. Passing `r1` produced `de.rr1.json`,

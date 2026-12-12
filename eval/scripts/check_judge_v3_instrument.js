@@ -32,7 +32,7 @@ function fixtureRun() {
   if (fs2.existsSync(dst)) fs2.rmSync(dst, { recursive: true, force: true });
   fs2.mkdirSync(dst, { recursive: true });
   const { PROMPT_VERSION } = require('./lib/translate_prompt');
-  const builder = require('crypto').createHash('sha256').update(fs2.readFileSync(path2.join(ROOT, '.pi', 'scripts', 'lib', 'translate_prompt.js'))).digest('hex');
+  const builder = require('crypto').createHash('sha256').update(fs2.readFileSync(path2.join(ROOT, 'eval', 'scripts', 'lib', 'translate_prompt.js'))).digest('hex');
   for (const part of ['translations', 'meta']) {
     const from = path2.join(src, part);
     if (!fs2.existsSync(from)) continue;
@@ -278,7 +278,7 @@ const good = {
   fs.writeFileSync(ansFile, JSON.stringify(answer));
 
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--run=' + FIXTURE_RUN + '', '--cells=de', '--family=translategemma-27b',
     `--trans=${path.relative(ROOT, path.join(FIXTURE, 'translations'))}`,
     `--out=${path.relative(ROOT, out)}`, `--dry-answer=${path.relative(ROOT, ansFile)}`,
@@ -353,7 +353,7 @@ const good = {
   fs.mkdirSync(path.dirname(bad), { recursive: true });
   fs.writeFileSync(bad, JSON.stringify({ status: 'scored', rows: [{ r: 1, v: 'ok' }] }));
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--run=' + FIXTURE_RUN + '', '--cells=de', '--family=translategemma-27b',
     `--trans=${path.relative(ROOT, path.join(FIXTURE, 'translations'))}`,
     `--out=${path.relative(ROOT, out)}`, `--dry-answer=${path.relative(ROOT, bad)}`,
@@ -371,12 +371,12 @@ const good = {
 // ---------------------------------------------------------------- a test answer may not land in a real tree
 {
   const res = spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--cells=de', '--family=translategemma-27b', '--dry-answer=build/tmp/v3_answer.json',
   ], { cwd: ROOT, encoding: 'utf8', timeout: 60_000 });
   check('--dry-answer without --out is refused', res.status === 1 && /explicit --out|must never write a real verdict tree/.test(res.stderr || res.stdout), `exit ${res.status}`);
   const escape = spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--cells=de', '--family=translategemma-27b', '--dry-answer=build/tmp/v3_answer.json',
     '--out=eval/runs/regen-2026-12-01/verdicts_v3',
   ], { cwd: ROOT, encoding: 'utf8', timeout: 60_000 });
@@ -473,7 +473,7 @@ const good = {
   }));
 
   const runCase = (answerFile, extra = []) => spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--run=' + FIXTURE_RUN + '', '--cells=de', '--family=translategemma-27b',
     `--trans=${path.relative(ROOT, path.join(FIXTURE, 'translations'))}`,
     `--out=${path.relative(ROOT, out)}`, `--dry-answer=${path.relative(ROOT, answerFile)}`,
@@ -515,7 +515,7 @@ const good = {
   const modified = rows.map((r, i) => (i === 0 ? { ...r, normalized_translation: `${r.normalized_translation} (neu)` } : r));
   fs.writeFileSync(path.join(transCopy, 'translategemma-27b', 'de.json'), JSON.stringify(modified));
   const r5 = spawnSync(process.execPath, [
-    path.join(ROOT, '.pi', 'scripts', 'judge_cached_cells.js'),
+    path.join(ROOT, 'eval', 'scripts', 'judge_cached_cells.js'),
     '--instrument=v3', '--run=' + FIXTURE_RUN + '', '--cells=de', '--family=translategemma-27b',
     `--trans=${path.relative(ROOT, transCopy)}`, '--allow-foreign-trans',
     `--out=${path.relative(ROOT, out)}`, `--dry-answer=${path.relative(ROOT, badFile)}`,

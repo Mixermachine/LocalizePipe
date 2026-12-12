@@ -27,7 +27,7 @@ const EXPORT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
 const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
 const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
 const QUARANTINE = path.join(ROOT, 'eval', 'reports', 'quarantined_judge_cells.md');
-const EXPORTER = path.join(ROOT, '.pi', 'scripts', 'export_routing_dataset.js');
+const EXPORTER = path.join(ROOT, 'eval', 'scripts', 'export_routing_dataset.js');
 
 const ARGS = new Set(process.argv.slice(2));
 const STRICT = ARGS.has('--strict');

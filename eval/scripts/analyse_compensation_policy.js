@@ -143,7 +143,7 @@ const summary = {
   roundsRequested: ROUNDS,
   roundsLoaded: loadedRounds,
   inputs,
-  decideSha256: sha256File(path.join(ROOT, '.pi', 'scripts', 'decide_steering_arms.js')),
+  decideSha256: sha256File(path.join(ROOT, 'eval', 'scripts', 'decide_steering_arms.js')),
   comparisons: rows.length,
   blockedForOtherReasons: blocked,
   gateFailures,

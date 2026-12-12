@@ -37,7 +37,7 @@ function runChecks(name, json, md) {
   fs.writeFileSync(path.join(ROOT, 'eval', 'reports', `routing_opportunity_${name}.json`), JSON.stringify(json, null, 2));
   fs.writeFileSync(path.join(ROOT, 'eval', 'reports', `routing_opportunity_${name}.md`), md);
   try {
-    execFileSync(process.execPath, [path.join(ROOT, '.pi', 'scripts', 'check_routing_opportunity.js'),
+    execFileSync(process.execPath, [path.join(ROOT, 'eval', 'scripts', 'check_routing_opportunity.js'),
       `--run=${name}`, `--verdicts=${VERDICTS}`], { cwd: ROOT, stdio: 'pipe' });
     return { passed: true, output: '' };
   } catch (e) {
@@ -277,7 +277,7 @@ add('m32-exclusion-gap-collusion', () => {
 // M33: a narrative fold-agreement line inflated while every required token survives elsewhere. The document itself
 // must be falsified for a moment, then restored, or the check would only ever see a pristine copy.
 add('m33-narrative-agreement', d => d, undefined, () => {
-  const doc = path.join(ROOT, '.pi', 'plans', '2026-12-05-steering-improvement-program.md');
+  const doc = path.join(ROOT, 'eval', 'plans', '2026-12-05-steering-improvement-program.md');
   const original = fs.readFileSync(doc, 'utf8');
   fs.writeFileSync(doc, original.replace(/\| fold agreement \| .*\|/, '| fold agreement | 85 routed by either · 85 by both · same family in 129/129 |'));
   return () => fs.writeFileSync(doc, original);
