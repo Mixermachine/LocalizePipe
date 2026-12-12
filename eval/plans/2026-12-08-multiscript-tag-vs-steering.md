@@ -11,7 +11,7 @@ Routing selects two cells whose script score is **0** (`pa-Arab`/9b: asked for A
 `ms-Arab`/9b: asked for Arabic, returns Latin) and leaves a cell rated **9.8** unrouted (`sd-Arab`/9b). That is a
 live wrong-alphabet defect in the product, and it is fixed deterministically:
 
-1. `select()` in `.pi/scripts/export_routing_dataset.js` ignores `script_fidelity` entirely. Add the guard, regenerate,
+1. `select()` in `eval/scripts/export_routing_dataset.js` ignores `script_fidelity` entirely. Add the guard, regenerate,
    run the routing checks. No `src/` edit, no judge call.
 2. `sd-Arab`/9b becomes selectable; `pa-Arab`/9b and `ms-Arab`/9b stop being selected.
 3. The other 13 wrong-script cells need nothing: 10 are already `knockout: true`, 3 have no selected cell. They are

@@ -10,11 +10,11 @@ type: feature
 
 ## Overview
 A decoupled, two-phase pipeline designed for high resilience, unattended execution, exact production fidelity, and minimal orchestrator overhead:
-1. **Phase A: Ollama Translation Runner Script (`.pi/scripts/run_ollama_translations.js`)**:
+1. **Phase A: Ollama Translation Runner Script (`eval/scripts/run_ollama_translations.js`)**:
    - Executes all 25 mobile app test strings individually (strictly 1 string per prompt, no array batching) using LocalizePipe's exact production prompt template and post-normalization.
    - Worker pool concurrency = 3 (keeps 2 active GPU context slots saturated + 1 staged in Ollama's HTTP buffer with zero idle bubble).
    - Atomic per-language JSON output (`eval/translations/<target_tag>.json.tmp` $\to$ `.json`) with instant resume on restart.
-2. **Phase B: Bounded Subagent Review Dispatcher (`.pi/scripts/run_subagent_reviews.js`)**:
+2. **Phase B: Bounded Subagent Review Dispatcher (`eval/scripts/run_subagent_reviews.js`)**:
    - Spawns isolated `gemini-3.8-flash-high` subagents to evaluate each completed language translation file.
    - **Strict Concurrency Limit**: Exactly 3 subagents running concurrently at a time.
    - **Autonomous Self-Writing**: Each subagent writes its own structured verdict (`eval/verdicts/<target_tag>.json`).

@@ -63,7 +63,7 @@ Carry the empirical evaluation state into the plugin as **generated, compiled Ko
 
 Acceptance criteria are per ticket; Phase 1 may not start until P0-1…P0-5 are closed.
 
-- **P0-1 Export stamps (F1).** Extend `.pi/scripts/generate_dashboard.js` to emit, per (language, model) cell: `stamp` (run id + timestamp), `sourceRun` (`base|steered|remediated|elevated|salvage`), `evaluated`, `promptTemplateId`, `knockoutReason`, `subScores`. Plus a top-level `datasetVersion` and export SHA-256.
+- **P0-1 Export stamps (F1).** Extend `eval/scripts/generate_dashboard.js` to emit, per (language, model) cell: `stamp` (run id + timestamp), `sourceRun` (`base|steered|remediated|elevated|salvage`), `evaluated`, `promptTemplateId`, `knockoutReason`, `subScores`. Plus a top-level `datasetVersion` and export SHA-256.
   *Accept:* regenerating twice is byte-identical; `datasetVersion` present; every cell has `stamp` + `evaluated`.
 - **P0-2 Tier derivation (F2).** One `deriveTier(score, subScores, knockout)` in the exporter; publish `storedTier` and `derivedTier`; commit the discrepancy diff for sign-off. Current count: **27 cells**.
   *Accept:* zero cells where `derivedTier` contradicts A4 boundaries; every mismatch enumerated in the committed report.

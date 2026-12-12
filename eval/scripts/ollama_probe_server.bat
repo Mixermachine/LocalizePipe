@@ -45,7 +45,7 @@ goto parse
 echo [probe-server] host=%OLLAMA_HOST% parallel=%OLLAMA_NUM_PARALLEL% ctx=%OLLAMA_CONTEXT_LENGTH%
 if defined LLAMA_ARG_N_CPU_MOE echo [probe-server] LLAMA_ARG_N_CPU_MOE=%LLAMA_ARG_N_CPU_MOE%
 if defined LLAMA_ARG_CPU_MOE echo [probe-server] LLAMA_ARG_CPU_MOE=%LLAMA_ARG_CPU_MOE%
-echo [probe-server] log=%CD%\.pi\probe_server.log
-ollama serve > ".pi\probe_server.log" 2>&1
+echo [probe-server] log=%CD%\eval\reports\probe_server.log
+ollama serve > "eval\reports\probe_server.log" 2>&1
 echo [probe-server] ollama serve exited with %ERRORLEVEL%
 endlocal

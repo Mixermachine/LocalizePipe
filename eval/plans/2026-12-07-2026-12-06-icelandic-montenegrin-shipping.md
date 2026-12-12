@@ -215,7 +215,7 @@ before believing it.
   syntax rather than `%s` alone. Words: A_FULL/is 29, A_FULL/cnr-Latn 24, A_BTN 23, A_ICU 33 — all lint clean.
 - `lint_steering_arms.js` gained a single-word corpus check; it rejects `significantly` in a directive, which the
   n-gram check let through.
-- New `.pi/scripts/seed_round_from_translations.js`: carries translation bytes into a round's baseline arm so a
+- New `eval/scripts/seed_round_from_translations.js`: carries translation bytes into a round's baseline arm so a
   baseline can be re-judged on the live instrument without re-translating. Rows are index-keyed and corpus-checked
   by `stage_steering_arm_runs.js`.
 - Round 0 built as `steering-phase3a`: 7 baseline cells (added `cnr-Latn`/12b because `12b` needs two pairs) plus a

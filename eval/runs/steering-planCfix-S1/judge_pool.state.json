@@ -1,0 +1,101 @@
+{
+  "startedAt": "2026-12-12T22:19:22.989Z",
+  "simulate": false,
+  "run": "steering-planCfix-S1",
+  "requested": 2,
+  "ceiling": null,
+  "workers": {},
+  "inflight": {},
+  "attempts": {
+    "translategemma-12b/dz": 1,
+    "translategemma-12b/tt": 1,
+    "translategemma-12b/xsr-Tibt": 1
+  },
+  "done": [
+    "translategemma-12b/dz",
+    "translategemma-12b/tt"
+  ],
+  "failed": [],
+  "blocked": [],
+  "invalid": [
+    {
+      "key": "translategemma-12b/xsr-Tibt",
+      "error": "invalid v3 response: row 37: evidence \"Version %1$s available\\nRelease: %2$s\\n\" is not in the target row; row 38: evidence \"క్స\" is not in the target row",
+      "at": "2026-12-12T22:24:22.642Z"
+    }
+  ],
+  "retries": 0,
+  "spawned": 2,
+  "restarts": 0,
+  "stalls": 0,
+  "throttles": 0,
+  "stops": 0,
+  "idleAtZero": false,
+  "protocolErrors": 0,
+  "ledgerFailures": 0,
+  "restartExhausted": false,
+  "preBlocked": 0,
+  "excludedByTasks": 0,
+  "stackDepth": 0,
+  "spend": {
+    "calls": 6,
+    "tokensIn": 15341,
+    "tokensOut": 5214,
+    "tokens": 20555,
+    "cost": 0.082822
+  },
+  "durations": [
+    133757,
+    141528
+  ],
+  "lastOkAt": 1797114104597,
+  "stopped": {
+    "code": 3,
+    "reason": null,
+    "at": "2026-12-12T22:24:22.767Z"
+  },
+  "effective": 2,
+  "doneCount": 2,
+  "failedCount": 0,
+  "blockedCount": 0,
+  "judged": [
+    {
+      "key": "translategemma-12b/dz",
+      "index": {
+        "N": 44,
+        "ok": 1,
+        "C": 22,
+        "M": 16,
+        "m": 4,
+        "U": 1,
+        "score": 0.68,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.5,
+        "veto_source": "both",
+        "uncertain_share": 0.023
+      },
+      "veto": "both",
+      "instrument": "fbeb18725d15bb72"
+    },
+    {
+      "key": "translategemma-12b/tt",
+      "index": {
+        "N": 44,
+        "ok": 4,
+        "C": 11,
+        "M": 19,
+        "m": 9,
+        "U": 1,
+        "score": 1.93,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.25,
+        "veto_source": "judge",
+        "uncertain_share": 0.023
+      },
+      "veto": "judge",
+      "instrument": "fbeb18725d15bb72"
+    }
+  ]
+}

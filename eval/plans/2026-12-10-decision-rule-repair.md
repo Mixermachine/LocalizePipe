@@ -39,7 +39,7 @@ Facts established before writing this plan (verified, not assumed):
    - Emit the deciding gate set once, under one key, and delete or clearly rename the unused one so a reader cannot pick
      the wrong object. If `r.gates` must stay for backward comparison, name it `gatesLegacyBinary`.
 3. Cross-check between the two verdicts — **done as a separate script**, not a case in `check_steering_decision.js`
-   (deviation, recorded): `.pi/scripts/check_selection_consistency.js` walks every stored selection report, finds the
+   (deviation, recorded): `eval/scripts/check_selection_consistency.js` walks every stored selection report, finds the
    decision file that backs it, and fails when a winner is absent from `acceptedCells` or when an accepted cell is not
    that report's winner. A separate script was chosen because the mapping report → decision file is a filesystem
    convention (newest `steering_<round>_decision_*.json`), which does not belong inside a fixture-based unit suite.
@@ -48,9 +48,9 @@ Facts established before writing this plan (verified, not assumed):
    by the rule, `bjn-Latn` and `uz-Cyrl` shipped on operator decision only.
 
 **Verification**
-- `node .pi/scripts/select_tag_attempts.js --round=<r> ...` for every round; compare winners to `acceptedCells`; expect
+- `node eval/scripts/select_tag_attempts.js --round=<r> ...` for every round; compare winners to `acceptedCells`; expect
   **0 mismatches**.
-- `node .pi/scripts/check_steering_decision.js` → all pass, including the three new fixtures.
+- `node eval/scripts/check_steering_decision.js` → all pass, including the three new fixtures.
 - Re-run the multi-script selections already on disk and confirm exactly one material change: `bjn-Latn` and `uz-Cyrl`
   lose `WIN`, `tt-Latn` keeps it.
 
@@ -102,7 +102,7 @@ used to spend.
 
 **Goal:** know what the new rule says about all 160 stored configurations *before* paying for one call.
 
-1. `.pi/scripts/rescore_multiscript.js` (read-only): for every stored configuration, recompute from `verdicts_v3` —
+1. `eval/scripts/rescore_multiscript.js` (read-only): for every stored configuration, recompute from `verdicts_v3` —
    weighted harm on both sides, rank-0 counts, rank histogram, dominance, `n_eff`, and the two endpoint statistics.
    Output `eval/reports/multiscript_rescore_sev2.json` with the rule sha.
 2. Classify under `sev-v2` using the error bars named in Phase 2, and list: would-certify / inconclusive / rejected.
@@ -117,7 +117,7 @@ used to spend.
    the starting point and must be recomputed from the corpus, not quoted).
 
 **Verification**
-- `node .pi/scripts/rescore_multiscript.js` writes the report; document the sha of the rule it applied.
+- `node eval/scripts/rescore_multiscript.js` writes the report; document the sha of the rule it applied.
 - Every promoted configuration traces to a stored verdict file and prints its two endpoint numbers.
 - The blind-check section states how many promotions came from `blind` and names them.
 

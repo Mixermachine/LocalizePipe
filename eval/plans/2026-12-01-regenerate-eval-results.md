@@ -133,7 +133,7 @@ factual error, not a detached symbol.
 
 ## Phase 1 — the sweep (superseded by the two-worker design below)
 
-`.pi/scripts/translate_all_cells.js`, launched by `.pi/scripts/run_translate_all.bat`:
+`eval/scripts/translate_all_cells.js`, launched by `eval/scripts/run_translate_all.bat`:
 
 - **Pilot pass first, then bulk**: `am`, `de`, `hi` × all four families, then family-major
   (9B → 12B → 27B → 35B) for the remaining 908 cells; one model load per batch, eviction and
@@ -158,12 +158,12 @@ factual error, not a detached symbol.
 Started 07:45, so completion is expected late evening rather than before dawn. Each family is usable as
 soon as it finishes.
 
-**Restart after an interruption:** `.pi\scripts\run_translate_all.bat` — completed cells are skipped,
+**Restart after an interruption:** `eval\scripts\run_translate_all.bat` — completed cells are skipped,
 nothing is lost, and the summary records what was aborted.
 
 ## Phase 2 — analysis (written down, not asserted)
 
-`.pi/scripts/analyse_regen_run.js` → `eval/reports/regen-2026-11-30-analysis.md`:
+`eval/scripts/analyse_regen_run.js` → `eval/reports/regen-2026-11-30-analysis.md`:
 
 - **Coverage** per family and language: complete / partial / missing; the 220 previously unmeasured cells
   called out separately as new data.

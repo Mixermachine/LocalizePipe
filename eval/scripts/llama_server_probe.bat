@@ -66,11 +66,11 @@ if /I "%PROFILE%"=="embedcpu" set OTARG=-ot "token_embd.weight=CPU" -ot "output.
 
 echo [llama-probe] np=%NP% ngl=%NGL% %MOEARG% profile=%PROFILE% ctx=%CTX% threads=%THREADS% ub=%UB% loadmode=%LOADMODE%
 if defined OTARG echo [llama-probe] ot=%OTARG%
-echo [llama-probe] log=%CD%\.pi\llama_server_probe.log
+echo [llama-probe] log=%CD%\eval\reports\llama_server_probe.log
 
 "%BIN%" --model "%MODEL%" --host 127.0.0.1 --port 18080 --no-webui --jinja ^
   -c %CTX% -np %NP% -ngl %NGL% %MOEARG% %OTARG% -t %THREADS% -b 512 -ub %UB% ^
   --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --load-mode %LOADMODE% -nkvo ^
-  --log-verbosity 4 --no-log-prefix --no-log-timestamps > ".pi\llama_server_probe.log" 2>&1
+  --log-verbosity 4 --no-log-prefix --no-log-timestamps > "eval\reports\llama_server_probe.log" 2>&1
 echo [llama-probe] llama-server exited with %ERRORLEVEL%
 endlocal

@@ -23,7 +23,7 @@ Steps B–F (data + modes must be in place, otherwise the sample cannot be evalu
 
 ## Scope
 
-- **G-1 Port templates.** Move the harness prompt construction (`.pi/scripts/ab_steering_variants.js` `buildPrompt`, and the same shape in `run_pending_steered_measurements.js`) into `LocalAiTranslationService`:
+- **G-1 Port templates.** Move the harness prompt construction (`eval/scripts/ab_steering_variants.js` `buildPrompt`, and the same shape in `run_pending_steered_measurements.js`) into `LocalAiTranslationService`:
   - Index families → ChatML with `<think>\n</think>` suppression.
   - TranslateGemma families → `<start_of_turn>user … <end_of_turn>` envelope.
   - Steering directive appended in the same position and wording as the harness.
@@ -37,7 +37,7 @@ Steps B–F (data + modes must be in place, otherwise the sample cannot be evalu
 
 ## Files
 
-`translation/service/LocalAiTranslationService.kt` · `.pi/scripts/ab_steering_variants.js` (reference only) · the popup caveat string · tests around prompt construction
+`translation/service/LocalAiTranslationService.kt` · `eval/scripts/ab_steering_variants.js` (reference only) · the popup caveat string · tests around prompt construction
 ## Acceptance criteria
 
 - [ ] Prompt construction is unit-tested per family and byte-compared against the harness output for a fixture string.

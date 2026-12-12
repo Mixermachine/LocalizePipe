@@ -107,7 +107,7 @@ Total Global Targets: 231
 ---
 
 ## Next Steps
-1. Update `SALVAGE_STEERING` in `.pi/scripts/salvage_small_targets.js` with the refined Phase 8 directives.
-2. Launch execution via visible console window: `node .pi/scripts/salvage_small_targets.js --targets=sr-Cyrl,be,ckb,tk-Latn --force --window`.
+1. Update `SALVAGE_STEERING` in `eval/scripts/salvage_small_targets.js` with the refined Phase 8 directives.
+2. Launch execution via visible console window: `node eval/scripts/salvage_small_targets.js --targets=sr-Cyrl,be,ckb,tk-Latn --force --window`.
 3. Audit via Gemini 3.8 Flash.
 4. Promote passing targets, update `custom_steering_instructions.json`, and rebuild `dashboard.html`.

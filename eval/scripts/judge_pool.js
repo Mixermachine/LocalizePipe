@@ -680,8 +680,16 @@ if (INSTRUMENT === 'v3' && !SIM) {
       // side file. Verdicts from every listed id are then treated as already judged.
       const upgradesPath = path.join(OUT_DIR, '_manifest_upgrades.json');
       const prior = runState.readJson(upgradesPath) || { base: runState.readJson(manifestPath), upgrades: [] };
+      // The reason used to be a hardcoded sentence that was true once and then silently false for every later change:
+      // it claimed "same questions" while a validator change had altered which verdicts are accepted. An upgrade that
+      // cannot state its own reason is not an upgrade, it is a lost track of what the numbers mean.
+      const upgradeReason = String(arg('upgrade-reason', '') || '').trim();
+      if (!upgradeReason) {
+        console.error(`${C.red}Refusing: --allow-instrument-upgrade needs --upgrade-reason="<what changed and why it is comparable>".${C.r}`);
+        process.exit(2);
+      }
       if (!prior.upgrades.some(u => u.instrumentSha === current.instrumentSha)) {
-        prior.upgrades.push({ ...current, reason: 'parser tolerance and currency severity change; same questions', at: new Date().toISOString() });
+        prior.upgrades.push({ ...current, reason: upgradeReason, at: new Date().toISOString() });
       }
       atomicWrite(upgradesPath, prior);
       UPGRADED_INSTRUMENTS.add(current.instrumentSha);

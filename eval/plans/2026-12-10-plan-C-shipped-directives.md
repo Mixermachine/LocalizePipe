@@ -146,7 +146,7 @@ them: `A0` empty baseline + `S1` the shipped text verbatim, both generated under
 | generate | `run_planC2_generate.bat` (window PID 13908) | free, ~5 h GPU |
 | stage | inside the same launcher: `stage_steering_arm_runs.js --round=planC2 --arms=A0,S1` | free |
 | judge | `run_planC2_finish.bat` → completeness + union gate, then `--run=steering-planC2-A0` and `-S1`, `--max-calls=140` each | **~216 calls** (1.27–1.30 per cell from the ledger; retry ceiling 504, so 140/side is normal-path only) |
-| score | `node .pi/scripts/score_planC.js --round=planC2 --write` | free |
+| score | `node eval/scripts/score_planC.js --round=planC2 --write` | free |
 
 The scorer now refuses a wrong round and refuses to write a partial table, so the score step cannot repeat the defect
 that the reviews caught (`--round=planC2 --write` currently exits 2 and writes nothing).

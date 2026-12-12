@@ -88,7 +88,7 @@ Measured, instrument-bound, from the 909-cell judge run `regen-2026-12-04` (inst
   exceeds its shorter counterpart is rejected **regardless of its score**.
 - Script mechanism audited per target, not hard-coded: an A0 text that already fixes the writing system excludes
   the target. Known: `bm-Nkoo`, `sd-Deva`, `ks-Deva`, `ms-Arab`, `ber-Latn`, `pa-Arab`.
-- `src/` frozen; data in `eval/`; scripts in `.pi/scripts/`; frozen dataset unedited.
+- `src/` frozen; data in `eval/`; scripts in `eval/scripts/`; frozen dataset unedited.
 
 ## 3. Design: selection and confirmation by family (no row holdout)
 
@@ -198,7 +198,7 @@ replicate so a restart cannot exceed the ceiling.
 with A0 text and `sha256`; the unevaluable-cell list.
 
 ### Phase 1 — Harness and replicate identity (code before spend)
-`.pi/scripts/measure_steering_arms.js`: local, concurrency 1, `raw: true`, named-language resolution,
+`eval/scripts/measure_steering_arms.js`: local, concurrency 1, `raw: true`, named-language resolution,
 `keep_alive: 0`, pinned tags, `modelDigest` per cell, per-language ETA after 20 strings, per-row diff vs A0, writes
 to `eval/runs/steering-<round>/<arm>/`.
 
@@ -408,8 +408,8 @@ averaging the complementary halves. What the data supports is a direction: routi
 steering arm merely moved them around. It covers 129 of 230 languages, and the per-language choices disagree between
 halves, so the table itself is not shippable.
 
-**Regression cover.** The artefact is guarded by `.pi/scripts/check_routing_opportunity.js` (**15/15**) and attacked by
-`.pi/scripts/mutate_routing_checks.js` (**29/29 mutations caught**), including: worst-family denominator,
+**Regression cover.** The artefact is guarded by `eval/scripts/check_routing_opportunity.js` (**15/15**) and attacked by
+`eval/scripts/mutate_routing_checks.js` (**29/29 mutations caught**), including: worst-family denominator,
 mixed-instrument absorption, inverted delta signs, null bound, flipped `decisive`, folds added, routing without a
 selection gap, a self-attested selection half, fabricated sign-test p, deleted or inflated rendered rows, a falsified
 exclusion gap, an unexplained cohort gap, a reassigned cohort, a nothing-routed artefact claiming an effect, and two
@@ -539,11 +539,11 @@ What landed:
 | artefact | role |
 |---|---|
 | `eval/translation_blocklist.json` | the reviewed policy: 3 blocked pairs, 4 watch, with cited generations |
-| `.pi/scripts/build_translation_blocklist.js` | reproduces the policy from verdicts; `--write` only, and it prints a diff otherwise |
-| `.pi/scripts/lib/translation_blocklist.js` | load, validate, classify, partition, override parsing, verdict audit |
-| `.pi/scripts/translate_all_cells.js` | skips blocked **pending** cells before planning; logs `N cells, M calls avoided`; never counts a skip as a failure; requires `--allow-blocked=family:tag` to probe |
-| `.pi/scripts/check_run_coverage.js` | reports **scientific** coverage (blocked stay incomplete) and **scheduling** coverage separately; prints `SCHEDULING COMPLETE` + `CORPUS INCOMPLETE` rather than a false `COMPLETE` |
-| `.pi/scripts/check_translation_blocklist.js` | **14/14**: evidence reconciles with verdicts, `maxOkEver > 0` refused, short evidence refused, duplicates refused, watch never skipped, override explicit, partition lossless, runner wired before planning, coverage blocked-aware |
+| `eval/scripts/build_translation_blocklist.js` | reproduces the policy from verdicts; `--write` only, and it prints a diff otherwise |
+| `eval/scripts/lib/translation_blocklist.js` | load, validate, classify, partition, override parsing, verdict audit |
+| `eval/scripts/translate_all_cells.js` | skips blocked **pending** cells before planning; logs `N cells, M calls avoided`; never counts a skip as a failure; requires `--allow-blocked=family:tag` to probe |
+| `eval/scripts/check_run_coverage.js` | reports **scientific** coverage (blocked stay incomplete) and **scheduling** coverage separately; prints `SCHEDULING COMPLETE` + `CORPUS INCOMPLETE` rather than a false `COMPLETE` |
+| `eval/scripts/check_translation_blocklist.js` | **14/14**: evidence reconciles with verdicts, `maxOkEver > 0` refused, short evidence refused, duplicates refused, watch never skipped, override explicit, partition lossless, runner wired before planning, coverage blocked-aware |
 
 Blocked: `translategemma-12b × bm-Nkoo` (7 generations) · `translategemma-27b × bm-Nkoo` (4) ·
 `translategemma-12b × hoc-Wara` (7). Watch: `27b × hoc-Wara` (2 qualifying; the judge declined on the other two),

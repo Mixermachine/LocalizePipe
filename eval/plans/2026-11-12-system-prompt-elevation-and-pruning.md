@@ -126,7 +126,7 @@ The elevated system prompt and pruned steering instructions must satisfy the fol
 ## Execution Phases
 
 ### Phase 1: Canary Testbed & Pruned Registry Setup
-- Create an isolated test harness in `.pi/scripts/test_elevated_system_prompt.js`.
+- Create an isolated test harness in `eval/scripts/test_elevated_system_prompt.js`.
 - Construct the 16-target Canary Cohort representing all linguistic challenges:
   - **4 Unsteered Controls**: German (`de`), French (`fr`), Japanese (`ja`), Spanish (`es`).
   - **4 Script / Disambiguation Targets**: Traditional Chinese (`zh-TW`), Jawi Malay (`ms-Arab`), Shahmukhi Punjabi (`pa-Arab`), Assamese (`as`).

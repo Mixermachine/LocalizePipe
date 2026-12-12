@@ -30,11 +30,11 @@ Step A committed. Operator authorization for `src/` was granted for generated co
   - LF line endings pinned via `.gitattributes`.
   - CI: regenerate → `git diff --exit-code`.
 - **B-6 Fixture test** (`LanguageRoutingTest`): assert ~10 languages against the export, including `ar` (9.06), `be` (NOT_RECOMMENDED, knockout), `hi` (27B `not measured`), `am` (INDETERMINATE), `en` (SOURCE). **`hi` tie:** 9B = 9.25 EXCELLENT is the only measured side, 27B is unmeasured, so `bestFamily` must be `index-translate-9b` — never 27B.
-- **B-7 Generator script** `.pi/scripts/generate_routing_kotlin.js`, deterministic, refuses to run if the export's `datasetVersion` is absent.
+- **B-7 Generator script** `eval/scripts/generate_routing_kotlin.js`, deterministic, refuses to run if the export's `datasetVersion` is absent.
 
 ## Files
 
-`build.gradle.kts` · `src/generated/kotlin/…/ModelCatalogGenerated.kt` · `…/LanguageRoutingGenerated.kt` · `…/SteeringGenerated.kt` · `src/test/kotlin/…/LanguageRoutingTest.kt` · `.pi/scripts/generate_routing_kotlin.js` · `.gitattributes`
+`build.gradle.kts` · `src/generated/kotlin/…/ModelCatalogGenerated.kt` · `…/LanguageRoutingGenerated.kt` · `…/SteeringGenerated.kt` · `src/test/kotlin/…/LanguageRoutingTest.kt` · `eval/scripts/generate_routing_kotlin.js` · `.gitattributes`
 
 ## Acceptance criteria
 
@@ -51,7 +51,7 @@ Step A committed. Operator authorization for `src/` was granted for generated co
 
 ## Implementation record
 
-- **Generator**: `.pi/scripts/generate_routing_kotlin.js`, deterministic (no timestamps, stable ordering, LF pinned by `.gitattributes`). `--check` fails if the committed files drift from the export, which is the CI hook for the regen check.
+- **Generator**: `eval/scripts/generate_routing_kotlin.js`, deterministic (no timestamps, stable ordering, LF pinned by `.gitattributes`). `--check` fails if the committed files drift from the export, which is the CI hook for the regen check.
 - **Emitted**: `GeneratedTypes.kt` (data classes + `GeneratedTier` / `GeneratedEvidence` / `GeneratedSupport`), `ModelCatalogGenerated.kt` (4 active families + deprecated 4B, three mode lists, provider-reference lookup), `LanguageRoutingGenerated.kt` (231 languages, chunked 58 per private object so each `<clinit>` stays small), `SteeringGenerated.kt` (119 directives, chunked 40).
 - **Generator-side assertions**: throws if a mode references an unknown family, an unevaluated family, or a deprecated family. This is what keeps the 4B out of all three mode lists mechanically rather than by review.
 - **Bytecode shape**: the routing table is 582 KB of Kotlin across four chunk objects; it compiles in ~5 s and adds no runtime initialisation cost beyond the lazy `byTag` map.

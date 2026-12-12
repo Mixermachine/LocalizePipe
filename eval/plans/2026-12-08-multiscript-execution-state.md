@@ -128,7 +128,7 @@ Cost: 20 judge calls (12 candidates + 4 baselines + 4 replicates, including the 
 
 12. **After a reboot, Ollama is not running and old locks are stale.** The machine restarted mid-wave; ollama answered
     nothing, `judge.lock` could be left behind, and the candidate translation stopped at 8 of 14 cells per arm. Run
-    `node .pi/scripts/multiscript_preflight.js --round=<round>` FIRST on every turn: it reports ollama, the lock holder's
+    `node eval/scripts/multiscript_preflight.js --round=<round>` FIRST on every turn: it reports ollama, the lock holder's
     liveness, and cells-vs-verdicts per arm, and exits non-zero when something must be fixed before a paid call. Start
     ollama with the binary at `%LOCALAPPDATA%\Programs\Ollama\ollama.exe serve`.
 13. **`measure` resumes partial cells.** Re-running the same round regenerates only missing or empty rows, so a reboot
@@ -353,7 +353,7 @@ comparator and the judge-noise floor cannot see it.
 
 39. **Standing review rule (operator, 2026-12-10): every script change gets at least two independent
     `deepseek-v4.1-flash:high` reviewers, and every analysis of results gets two as well.** Script changes include
-    harness edits under `.pi/scripts/`, generator changes and any new analysis script; "analysis of results" includes any
+    harness edits under `eval/scripts/`, generator changes and any new analysis script; "analysis of results" includes any
     report that states a verdict, a ranking or a coverage claim. Reviews are recorded with their verdicts in the reply,
     and a reviewer claim is adopted only after it is reproduced against the files. This rule exists because three
     reviews on 2026-12-10 caught a retired interval still printing as MDES, a control tag that does not exist in the
@@ -536,7 +536,7 @@ comparator and the judge-noise floor cannot see it.
 
 
 70. **Two ways to destroy a .bat silently, both mine.** (a) bash strips backslashes when a script is written through a
-    double-quoted `node -e`, so `call .pi\scripts\x.bat` became `call .piscriptsx.bat` and the window closed instantly
+    double-quoted `node -e`, so `call eval\scripts\x.bat` became `call .piscriptsx.bat` and the window closed instantly
     with nothing to read; write launchers with PowerShell single-quoted literals instead. (b) `%~dp0` already ENDS with a
     backslash, so `cd /d "%~dp0..\.."` produces `scripts\\..\..` and `cd` fails, taking every following relative path with
     it. Do not use a `cd` line at all: `Start-Process -WorkingDirectory` already supplies the directory.

@@ -113,8 +113,8 @@ Preserve all format specifiers (%s, %1$s, %d, %.2f) and HTML/XML tags exactly.
 ### Phase 1: Testbed & Native Envelope Synchronization
 - Update `eval/dataset/custom_steering_instructions_pruned.json` with the 12 reinforced candidate instructions (all linter-clean positive canonical forms).
 - Synchronize prompt builders across test scripts:
-  - Update `.pi/scripts/test_elevated_system_prompt.js` with Google's streamlined TranslateGemma envelope and clean Index-Translate ChatML envelope.
-  - Update `buildSteeredPrompt` in `.pi/scripts/iterate_language_steering.js` to use identical dual-track native envelopes for Phase 4 iterations.
+  - Update `eval/scripts/test_elevated_system_prompt.js` with Google's streamlined TranslateGemma envelope and clean Index-Translate ChatML envelope.
+  - Update `buildSteeredPrompt` in `eval/scripts/iterate_language_steering.js` to use identical dual-track native envelopes for Phase 4 iterations.
 
 ### Phase 2: Canary GPU Generation (Round 1: 16 Targets $\times$ 2 Models)
 - Run translations across `translategemma:12b` and `index-translate:9b` (32 runs, 1,408 strings) in the visible desktop console window (`--window`).

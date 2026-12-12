@@ -71,7 +71,7 @@ Each candidate model is evaluated on efficiency and performance relative to the 
 
 ## Phases 1–4: Autonomous Multi-Round Steering Tuning Loop
 
-Once the fleet is locked from Pre-Phase B, the iterative tuning engine (`.pi/scripts/iterate_language_steering.js`) tunes stubborn languages on the surviving models.
+Once the fleet is locked from Pre-Phase B, the iterative tuning engine (`eval/scripts/iterate_language_steering.js`) tunes stubborn languages on the surviving models.
 
 ### Anti-Cheating Invariants & Automated Linter
 Before candidate prompts are dispatched to the GPU, `AntiCheatingLinter` enforces:
@@ -122,7 +122,7 @@ Before candidate prompts are dispatched to the GPU, `AntiCheatingLinter` enforce
 
 ## Required Script Updates for Pre-Phase A Execution (When Approved)
 When Pre-Phase A execution is greenlit, the following adjustments will be applied:
-1. Add `translate-hy30b:latest` (concurrency: 2) and `translate-eu22b:latest` (concurrency: 2) to `MODELS` in `.pi/scripts/run_steered_benchmark.js`.
+1. Add `translate-hy30b:latest` (concurrency: 2) and `translate-eu22b:latest` (concurrency: 2) to `MODELS` in `eval/scripts/run_steered_benchmark.js`.
 2. Add output template handling for EuroLLM ChatML and Hunyuan prompt wrappers.
 3. Update `run_subagent_reviews.js` to dispatch audits for the two new model slugs.
 

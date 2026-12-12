@@ -92,7 +92,7 @@ If any gate fails, the language **retains its control directive**.
 4. Output diff table for human inspection.
 
 ### Phase 1: Lean Evaluation Harness
-- Script `.pi/scripts/ab_steering_variants.js` supporting:
+- Script `eval/scripts/ab_steering_variants.js` supporting:
   - `--arms=C,B,N`, `--tags=...`, `--phase=pilot|full`, `--host=...`, `--window --wait`.
   - Storage isolation: Writes to `eval/absteer_translations/` and `eval/absteer_verdicts/` (never polluting baseline dirs).
   - Checkpoint resume via `eval/reports/ab_steering.partial.jsonl`.

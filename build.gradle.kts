@@ -107,7 +107,7 @@ tasks {
 }
 
 // Generated sources (alpha Step B). Machine output only: nothing hand-written lives here.
-// Regenerate with `.pi/scripts/generate_routing_kotlin.js`; CI checks it with --check.
+// Regenerate with `eval/scripts/generate_routing_kotlin.js`; CI checks it with --check.
 sourceSets {
     main {
         kotlin.srcDir("src/generated/kotlin")

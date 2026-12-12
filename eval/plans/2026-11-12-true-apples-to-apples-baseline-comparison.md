@@ -61,7 +61,7 @@ This plan establishes a **true, empirical, apples-to-apples "Before vs. After" b
 ### Phase 1: Testbed Implementation (`eval_true_baseline.js`)
 
 ### Phase 1: Testbed Implementation (`eval_true_baseline.js`)
-- Create dedicated script `.pi/scripts/eval_true_baseline.js`.
+- Create dedicated script `eval/scripts/eval_true_baseline.js`.
 - Implements:
   - Exact Kotlin production prompt builder (`buildProductionPrompt`).
   - Target filtering (`--targets=de,fr,zh-TW,fi,nl`).
@@ -70,7 +70,7 @@ This plan establishes a **true, empirical, apples-to-apples "Before vs. After" b
   - Subagent review fanout using `router-group/gemini-3.8-flash-high` with concurrency 3.
 
 ### Phase 2: True Baseline Generation & Audits
-- Run `node .pi/scripts/eval_true_baseline.js --targets=de,fr,zh-TW,fi,nl --force --window`.
+- Run `node eval/scripts/eval_true_baseline.js --targets=de,fr,zh-TW,fi,nl --force --window`.
 - Output: 10 translation files and 10 verdict files into `eval/true_baseline_*`.
 
 ### Phase 3: True Apples-to-Apples Comparison & Reporting

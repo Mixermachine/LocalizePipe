@@ -1,5 +1,5 @@
 import io
-p = r'C:\git\LocalizePipe-2026-10-29\.pi\plans\2026-12-05-steering-improvement-program.md'
+p = r'C:\git\LocalizePipe-2026-10-29\eval\plans\2026-12-05-steering-improvement-program.md'
 s = io.open(p, encoding='utf-8').read()
 marker = "## 11. Refined scope (2026-12-08)"
 idx = s.index(marker)

@@ -59,7 +59,7 @@ being fully visible to routing. This is the one point of Argon's architecture re
    family for each mode and language, so a tie-break change cannot slip through unnoticed.
 7. Leave `MODES` / `RoutingMode.familyIds` untouched: those are policy, this is inventory.
 
-8. **`bestFamily` gets the same tie-break — approved.** `.pi/scripts/export_routing_dataset.js` ranks by
+8. **`bestFamily` gets the same tie-break — approved.** `eval/scripts/export_routing_dataset.js` ranks by
    tier, score, then `familyId`, so on a tie it can name the bigger model while routing runs the smaller
    one. The sort becomes tier desc, score desc, `storageGb` asc, `familyId` asc.
 9. **`bestFamily` stays global on purpose, and must not be made mode-aware.** It is not decorative:
@@ -121,8 +121,8 @@ with no supplied steering even though one was once written.
 3. Only after the report, decide per language: restore, or record as deliberately dropped. Restoring
    changes the dataset, so it also changes `datasetVersion` and the generated tables.
 
-**Verification (report step):** `node .pi/scripts/audit_provenance.js`, `node .pi/scripts/verify_routing_contract.js`.
-**Verification (if anything is restored):** `node .pi/scripts/generate_routing_kotlin.js --check` must be
+**Verification (report step):** `node eval/scripts/audit_provenance.js`, `node eval/scripts/verify_routing_contract.js`.
+**Verification (if anything is restored):** `node eval/scripts/generate_routing_kotlin.js --check` must be
 byte-identical after regeneration, contract verifier must stay at 23 pass / 4 warn / 0 fail, provenance
 gaps must not increase, full suite green.
 
@@ -162,7 +162,7 @@ indefinitely.
 5. Do not write any summary file on the stall path.
 
 **Verification:**
-- `node --check .pi/scripts/watch_and_run_steering.js` (this file was part of the migration sweep; a syntax
+- `node --check eval/scripts/watch_and_run_steering.js` (this file was part of the migration sweep; a syntax
   error here is silent until run).
 - Stall path: point it at a fixture directory that never gains files, with the flag set to 1 minute,
   confirm a non-zero exit, the diagnostic line, and that no summary was written.

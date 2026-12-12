@@ -46,7 +46,7 @@ For each target, draft 3 distinct prompt archetypes:
 > "You are translating mobile UI microcopy into standard Montenegrin (cnr-Latn). Write strictly in the 30-letter Latin alphabet without archaic or non-standard characters. Use natural Montenegrin Ijekavian forms. Strictly avoid Serbian Ekavian vocabulary, Croatian purisms, and any drift into Romance languages. Keep concise button labels and active status phrasing."
 
 ### Phase 3: Automated A/B Evaluation Harness
-1. Extend `.pi/scripts/run_ollama_translations.js` with `--steering-prompt=<path-or-key>`.
+1. Extend `eval/scripts/run_ollama_translations.js` with `--steering-prompt=<path-or-key>`.
 2. Generate 25 test strings for each archetype across models:
    - `translategemma:12b`
    - `translategemma:27b`
