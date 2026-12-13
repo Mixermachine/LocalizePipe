@@ -1,6 +1,6 @@
 ---
 title: "Routing derivation repair: the surviving items"
-status: done — all five phases executed 2026-12-12; phase 5 returned no directive
+status: done — created 2026-12-12, all five phases executed 2026-12-13; phase 5 returned no directive
 created: "2026-12-12T00:00:00.000Z"
 type: chore
 ---
@@ -30,7 +30,7 @@ from files, and worth doing before any further steering work.
 
 All three block anything else, and all three were verified by running or reading the files, not assumed.
 
-### 1.1 `verify_routing_contract.js` is red, and its expectations are hardcoded — **DONE 2026-12-12**
+### 1.1 `verify_routing_contract.js` is red, and its expectations are hardcoded — **DONE 2026-12-13**
 
 The expectation now lives in `eval/steering/routing_small_hybrid_red_set.json` with a `.sha256` sidecar and the
 dataset's `contentHash`; the literal is gone. Checker: **23 pass, 4 warn, 0 fail**. Both tripwires proved by
@@ -57,7 +57,7 @@ Work: move the expectation out of the literal and into a recorded, versioned fil
 
 **Verify:** the checker passes, and a deliberate one-tag edit to the dataset still fails it.
 
-### 1.2 The routing snapshot golden file does not exist — **DONE 2026-12-12**
+### 1.2 The routing snapshot golden file does not exist — **DONE 2026-12-13**
 
 `src/test/resources/routing-snapshot.txt` committed: 542 lines, 271 tags × 2 modes, 430 resolved. The test was run
 for real (`--no-build-cache`; earlier attempts came back `FROM-CACHE`, which is not an execution) and passed 2/2.
@@ -74,7 +74,7 @@ fail before restoring.
 
 ### 1.3 Record the `src/` boundary before anyone trips over it
 
-**DONE 2026-12-12** — recorded as rules 87 and 88 in
+**DONE 2026-12-13** — recorded as rules 87 and 88 in
 `eval/plans/2026-12-08-multiscript-execution-state.md`. The text below is the standing constraint; there is no code to
 run for this item.
 
@@ -93,7 +93,7 @@ the same commit as the regenerated tables.
 **Verify:** nothing to run. This is a recorded constraint, and its test is that no later phase regenerates Kotlin
 without the operator saying so in those words.
 
-## Phase 2 — `bh` and `tw` have no expected script (0 calls) — **DONE 2026-12-12**
+## Phase 2 — `bh` and `tw` have no expected script (0 calls) — **DONE 2026-12-13**
 
 The root cause was the generator, not the data: `MANUAL_SCRIPTS` already listed `bh: [Deva]` and `tw: [Latn]`, but
 `expectedScripts` is built from `tagResolved || defaultScript` and neither entry had a `default`, so an override that
@@ -117,7 +117,7 @@ fill, and it is not in this plan.
 **Verify:** `node eval/scripts/check_script_profiles.js`, plus `check_script_consistency.js` reporting a real
 `allowed` set for `bh` instead of `[]`. This phase does **not** claim the v3 gate starts firing for `bh`.
 
-## Phase 3 — the 38 unmeasured script variants: a recorded decision (0 calls) — **DONE 2026-12-12**
+## Phase 3 — the 38 unmeasured script variants: a recorded decision (0 calls) — **DONE 2026-12-13**
 
 Recorded in `eval/steering/unmeasured_targets.json` (38 entries, decision `deferred-unmeasured`, each with parent,
 script and cause), gated by the new `eval/scripts/check_unmeasured_targets.js`: it fails if a never-measured target is
@@ -135,7 +135,7 @@ may be presented as "measured and found bad".
 
 **Verify:** `node eval/scripts/check_measurement_coverage.js` passes, and the exclusion file names all 38.
 
-## Phase 4 — `cnr`: close the question with a decision (0 calls) — **DONE 2026-12-12**
+## Phase 4 — `cnr`: close the question with a decision (0 calls) — **DONE 2026-12-13**
 
 Decision (a) recorded as `cnr-not-recovered` in `eval/steering/operator_decisions_2026-12-10.json`, with the basis,
 the canonical cell and instrument, an explicit *not part of this: `ku`* clause, and the reopen condition. Gated by the
@@ -158,9 +158,9 @@ tag — inadmissible under AGENTS §3 — and on canonical 12b it is harm **1491
 **Verify:** the decision is written in `eval/language_status.json` or the state file with its reason and its
 instrument sha, and no report claims `cnr` was recovered.
 
-## Phase 5 — `sc`, `ff`, `unr-Deva` — **DONE 2026-12-12: no directive ships**
+## Phase 5 — `sc`, `ff`, `unr-Deva` — **DONE 2026-12-13: no directive ships**
 
-Result in `eval/reports/planE_2026-12-12.md`. Nine cells, **9 judge calls of the 16 authorised**, none retried.
+Result in `eval/reports/planE_2026-12-13.md`. Nine cells, **9 judge calls of the 16 authorised**, none retried.
 
 | tag | harm A0 → C1 | control C0 | verdict |
 |---|---|---|---|
