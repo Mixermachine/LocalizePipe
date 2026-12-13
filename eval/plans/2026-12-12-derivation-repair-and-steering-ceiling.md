@@ -158,26 +158,45 @@ tag — inadmissible under AGENTS §3 — and on canonical 12b it is harm **1491
 **Verify:** the decision is written in `eval/language_status.json` or the state file with its reason and its
 instrument sha, and no report claims `cnr` was recovered.
 
-## Phase 5 — only if the operator wants it: `sc`, `ff`, `unr-Deva` (⏸️ 16 judge calls)
+## Phase 5 — `sc`, `ff`, `unr-Deva` (⏸️ authorised: 16 judge calls) — **RUNNING 2026-12-12**
 
-These are the only three no-directive targets whose harm is low enough that a measured directive gain could plausibly
-land them inside ACCEPTABLE, and whose dominant defect is one a directive can address:
+These are the only three no-directive targets whose harm is low enough on their best family that a measured gain
+could plausibly land them inside ACCEPTABLE, and whose dominant defect is one a directive can address:
 
-| tag | harm | wrong_language rows | family |
-|---|---|---|---|
-| `sc` | 748 | 6 | translategemma-27b |
-| `ff` | 1260 | 6 | index-translate-35b |
-| `unr-Deva` | 1639 | 12 | translategemma-27b |
+| tag | harm | wrong_language rows | family | model | pre-registered expectation |
+|---|---|---|---|---|---|
+| `sc` | 748 | 6 | translategemma-27b | `translategemma:27b` (no `-opt` exists) | moves only if the variety naming is what the judge wanted |
+| `ff` | 1260 | 6 | index-translate-35b | `index-translate:35b-opt` | **does not move** — its failures are `meaning`, i.e. comprehension |
+| `unr-Deva` | 1639 | 12 | translategemma-27b | `translategemma:27b` | moves — the model was emitting Hindi |
 
-The bar is **observed harm and observed wrong-language rows beating the baseline beyond the noise floor** — never a
-projection, because the harm→tier bridge does not exist in code and review showed the tier distributions overlap
-(NOT_RECOMMENDED's floor, 23, sits below ACCEPTABLE's floor, 37).
+### Why the design changed while executing it
 
-Pre-register before spending: base calls, retry ceiling, what the pilot decides. Gate on the runner's exit code and on
-the verdict files it wrote — a run that writes no verdicts is a failed run, not a cheap one.
+1. **A fresh empty baseline is required.** The `regen-2026-12-04` cells came from base tags with `top_p 0.9` /
+   `num_predict 256`; they are neither arm of an `-opt` comparison at temperature 0. So A0 is generated too.
+2. **The harness varies family per launch, not per tag** (`plan` is built from `FAMILIES × targets × arms`). One
+   launch over both families would have produced 18 cells instead of 9. Two launches: 27b for `sc`+`unr-Deva`
+   (6 cells) and 35b-opt for `ff` (3 cells).
+3. **A control arm was added** (`C0`, a same-length paraphrase over the same content). Without it, "C1 beat A0"
+   cannot be told apart from "any prompt change perturbs this tag". All six texts pass `lint_steering_arms.js`
+   (≤38 words, no negative priming, no corpus word or 3-gram).
+4. **27b will not load on the local GPU.** The harness recorded
+   `could not load on the GPU … llama-server startup failed … retrying with num_gpu=0`, and the model then loaded at
+   17.2 GB in RAM. So this round is CPU-only. That is admissible — Plan D's standard is that no *pair* is split
+   across devices, and here every arm of every cell is on the same device — but the report must say
+   `gpu_fallback: true` uniformly, and the wall-clock cost is hours rather than minutes.
 
-**Verify:** every verdict names its baseline arm and the sha of the text it compared against; the result is recorded
-even if the answer is "capability-bound, no directive".
+### Spend, pre-registered before the run
+
+9 cells × 44 rows = 396 local generations, no cloud cost. **Judge: 9 base calls, retry ceiling 50% = 13**, inside the
+16 authorised. Generation is local and free; the spend that needs the authorisation is the judging.
+
+**Bar:** observed ladder harm and observed `wrong_language` rows beating the *empty baseline* beyond the 335 band with
+dominance intact, **and** beating `C0`. Never a projection — the harm→tier bridge does not exist in code, and review
+showed the tier distributions overlap.
+
+**Verify:** every verdict names its baseline arm and the sha of the text it compared against; the round's exit code
+and the cells it actually wrote are both checked; a run that writes no verdicts is a failed run even if it produced
+files. A null result for `ff` is a result and is written up as one.
 
 ## Appendix A — refuted claims, do not re-propose
 
