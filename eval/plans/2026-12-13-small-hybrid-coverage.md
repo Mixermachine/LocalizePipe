@@ -1,179 +1,148 @@
-# Plan — small-hybrid coverage: the missing and the legacy (2026-12-13)
+# Plan v2 — small-hybrid coverage: the missing and the legacy (2026-12-13)
 
-Status: **draft for review.** Not approved, nothing spent.
+Status: **draft, rewritten after two blocking reviews. Nothing spent, nothing approved.**
+Review record with reproduced evidence: `eval/reports/small_hybrid_plan_review_2026-12-13.md`.
 
-## Why this plan exists
+## What changed from v1, and why
 
-Delivery is being considered for `SMALL_HYBRID`, which selects per language between exactly two families
-(`ModelCatalogGenerated.smallHybridFamilies` = `translategemma-12b`, `index-translate-9b`). The question asked was
-"did every language run on 9b and 12b, graded, and steered where a directive exists?".
+v1 was rejected by both reviewers and by my own reproduction. Three of its claims were false:
 
-**It did run — and the real finding is not a coverage gap, it is a contradiction.** Measured with
-`eval/scripts/audit_small_hybrid_coverage.js` (271 targets, both families, every v3 run tree plus the eight legacy
-trees the exporter reads):
+1. **`ms-Arab`/`pa-Arab` "routed as ACCEPTABLE"** — false. `derivedTier` is NOT_RECOMMENDED for both (script fidelity
+   **0**), the routing table uses the derived tier, and the legacy judge itself wrote NOT_RECOMMENDED. The real defect
+   is a `storedTier` label mismatch, already listed in `eval/reports/p0_tier_derivation_diff.md`. **No judge calls, and
+   no `src/` change, are needed for it.**
+2. **"247/190 scored, 187 on both"** — instrument-mixed. Canonical `ec907e04beca07b5` only: **181 / 149 / 145**.
+3. **"`language_failure` is stable"** — false. **8 cells flip status on byte-identical input under the same instrument.**
 
-| | 12B | 9B |
+Consequently v1's "7 calls" closed nothing, and its Phase 2 would have been judge-shopping among cells that were
+already judged.
+
+## The measurement model this plan runs on
+
+Five rules, each forced by a measured failure. No phase may deviate without a recorded reason.
+
+1. **Instrument pin.** Only verdicts with `instrument_sha256 = ec907e04beca07b5` count as current. `4916a343`,
+   `b44bf86c`, quarantine `fbeb1872` and fixture `aaaa…` are reported separately and never merged (AGENTS §1c).
+2. **Representative by hash.** A cell's status belongs to a named translation, identified by `translation_sha256` and
+   its `directive_sha256` — not to `tag|family`. Picking "any file in the directory" is how v1 lost track of which bytes
+   it was describing.
+3. **Status is a sample, not a property.** A cell is `settled` only when **two independent verdicts of the same
+   translation bytes, under the pinned instrument, agree**. Disagreement is resolved by a third judgement of the same
+   bytes; a persistent split is recorded `indeterminate`, never as a capability verdict.
+4. **Provenance beats assumption.** Options and model come from the sibling `meta/<family>/<tag>.json`, which is where
+   they are actually recorded (`planD-S1` records `-opt`, `t=0`, `top_p=1`, `num_predict=512`). A translation with no
+   provable provenance is regenerated, never promoted.
+5. **Two different questions stay separate.** *Language-level*: can this family render this language at all? Uses all
+   existing evidence, any bytes. *Cell-level*: what is the status of the translation we would route on? Needs rule 3 on
+   that translation. Conflating them is what allowed one arm's verdict to stand for another arm's bytes.
+
+## Corrected inventory (canonical instrument, 270 non-source tags, 540 cells)
+
+| measure | 12B | 9B |
 |---|---|---|
-| scored under v3 (current instrument) | 247 | 190 |
-| judged and **refused** `language_failure` | 20 | 78 |
-| no verdict of any kind | 4 | 3 |
-| scored on **both** small families | **187** | |
-| scored on this family only (other family has no scored cell) | 60 | 3 |
-| **total** | 271 | 271 |
+| tags with a scored verdict | 181 | 149 |
+| scored on both families | **145** | |
+| byte-identical status conflicts to resolve | 8 (see review record) | |
+| cells needing a second concordant verdict | derived by Phase 1, not assumed | |
 
-Of the 24/81 tags without a scored v3 verdict, **20/78 are refusals, not absences.** They were generated, judged, and
-the judge found no trace of the target language. Calling that "not measured" — as I did before writing this audit —
-was wrong, and the plan is built on the corrected picture.
-
-### The contradiction, and why it is first
-
-48 tags on 9B and 4 on 12B have **both** a v3 `language_failure` and a legacy v1/v2 score the exporter can route on.
-Two of them are routed as usable today:
-
-| tag | family | legacy score (2026-11-10/12) | v3 verdicts of the same cell |
-|---|---|---|---|
-| `ms-Arab` | index-translate-9b | **6.85 ACCEPTABLE** | `language_failure` × 11 runs |
-| `pa-Arab` | index-translate-9b | **7.00 ACCEPTABLE** | `language_failure` |
-| `sd-Deva` | index-translate-9b | 5.22 NOT_RECOMMENDED | `language_failure` |
-| `xsr-Tibt` | index-translate-9b | 5.16 NOT_RECOMMENDED | `language_failure` |
-| `li`, `nd` | index-translate-9b | 2.33 / 2.23 NOT_RECOMMENDED | `language_failure` |
-
-`ms-Arab` and `pa-Arab` are the delivery risk: a 34-row Arabic-script UI rendered by a 9B model that the current
-instrument says produces the wrong language, sold as ACCEPTABLE on a November score. Every other tag in this table is
-already `NOT_RECOMMENDED`, so the contradiction costs nothing there — but nothing in the pipeline would notice if a
-third one drifted up.
-
-### What is genuinely absent
-
-Five cells have no verdict of any kind: `fj`, `grt-Beng`, `ss` on 12B; `ik`, `rhg-Latn` on 9B. (`en` is `SOURCE` and is
-excluded from every count here.)
-
-### Steering
-
-- **12B: complete.** All 123 directive tags have a steered v3 cell.
-- **9B: 116 of 123.** Seven directive tags were never scored steered on 9B:
-  `ms-Arab pa-Arab sd-Deva li nd xsr-Tibt tt-Latn` — six of the seven are the contradiction tags above, and `tt-Latn`
-  is refused `language_failure`.
-
-## Objective
-
-Deliver a small hybrid in which **every one of the 271 targets has an explicit, current, single-instrument status on
-both small families**, and no language is routed on evidence the current instrument contradicts. "Explicit status" may
-be `supported`, `measured-and-refused`, or `unmeasurable-with-cause` — absence of a record is the only failure.
-
-## Non-goals
-
-- Not four-family coverage. AGENTS §4 requires every *measured* language on all four families; this plan closes the
-  two-family gap that delivery needs and must **declare** the two heavy families as exclusions for these tags
-  (`_coverage_exclusions.json`), not silently omit them.
-- Not a new instrument decision. The v3-vs-legacy split is treated as a fixed input: **v3 governs going forward.**
-  Adopting a new instrument is a separate decision and is out of scope.
-- Not a tier-policy change. `TIER_BOUNDS` / `KNOCKOUT` / `deriveTier` stay untouched.
+`en` is `SOURCE`: recorded as such and excluded from every count (v1 counted it while claiming not to).
 
 ## Phases
 
-### Phase 1 — Freeze the inventory as a gate (0 calls)
+### Phase 1 — Rebuild the audit so its numbers mean something (0 calls)
 
-`audit_small_hybrid_coverage.js` exists and writes `eval/reports/small_hybrid_coverage.json`. Add
-`check_small_hybrid_coverage.js` that fails when:
-1. a target's small-family state is absent from the record (a new tag appears and nothing notices);
-2. a tag is routed `ACCEPTABLE`+ in the dataset on a legacy score while any v3 judgement of that cell is
-   `language_failure` — the `ms-Arab`/`pa-Arab` condition, asserted by injection;
-3. a directive tag has no steered v3 cell on a small family without a declared exclusion.
+`audit_small_hybrid_coverage.js` currently reports zero admissible translations and cannot distinguish refusal from
+absence. It becomes:
 
-**Verification:** both directions proved by injection (add a fake tag → fails; remove a contradiction from the record →
-fails; restore byte-exact).
+- instrument-pinned, with other-instrument verdicts reported in their own column;
+- reading provenance from the sibling `meta/<family>/<tag>.json`, not from the translation JSON;
+- six states: `SETTLED_SCORED`, `SETTLED_REFUSED`, `SINGLE_VERDICT`, `CONFLICT`, `UNJUDGED_TRANSLATION`,
+  `NOTHING`, plus `SOURCE`;
+- carrying `translation_sha256` and `directive_sha256` on every cell, so no status can be attributed to the wrong bytes;
+- listing, not guessing, the work: which cells need one more judgement, which need a tiebreak, which need generation.
 
-### Phase 2 — Resolve the two routed contradictions (≤6 calls)
+**Verification:** the state distribution must be derivable two ways (script and an independent recount) and agree. The
+`105 generation cells` of v1 must be shown to decompose into 98 refused + 5 unjudged + 2 source, or the difference
+explained.
 
-For `ms-Arab` and `pa-Arab` on 9B, in this order:
+### Phase 2 — Settle the stored-label mismatch (0 calls)
 
-1. Take the existing 44-row translations from the runs that already produced them (6–11 cells exist). Check
-   admissibility against the shipping configuration: `index-translate:9b-opt`, temperature 0, top_p 1,
-   `num_predict >= 512`. `meta.options` is recorded as `null` on the ms waves ("recorded profile as run"), so
-   admissibility is established from the run's launcher, not assumed.
-2. If admissible → judge one cell with v3 (**1 call each**). If it scores, the contradiction resolves in favour of
-   "the language works and the old judge was harsh"; if it refuses `language_failure` again, the legacy score is
-   retired and the tag is recorded as refused.
-3. If not admissible → regenerate (44 rows, local, free) and judge (**1 call each**).
-4. Re-derive the dataset cell through `generate_routing_kotlin.js` **only if** a tier actually changes — and that
-   touches tracked `src/generated/kotlin/` files, which needs explicit operator authorisation (AGENTS §2, rules 87–88).
-   Until then the tag stays as-is and the contradiction is recorded as known.
+Assert in a checker that **no cell's `storedTier` is used for routing**: the compiled table must equal `derivedTier`
+everywhere, and the 27 mismatches in `p0_tier_derivation_diff.md` must be listed, not silently tolerated. This is the
+real content of v1's "contradiction" phase and it costs nothing.
 
-**Verification:** the audit's contradiction count for `ACCEPTABLE`+ goes to zero or every remaining case has a written
-refusal. Spend: 2 judge calls base, ceiling 6.
+**Verification:** fails by injection if a stored ACCEPTABLE label with script < 9 is treated as routable.
 
-### Phase 3 — Record the refusals as decisions, not gaps (0 calls)
+### Phase 3 — Resolve the eight byte-identical conflicts (8 calls)
 
-46 tags are `language_failure` on a small family with no legacy score claiming otherwise (12B: 16, 9B: 30). They are
-**measured**. For each, record in `eval/steering/operator_decisions_2026-12-10.json` (or a dedicated
-`small_hybrid_status.json` read by the Phase 1 gate) that the family is measured-and-refused, citing the run and the
-v3 status — so the next person asking "did it run?" gets "yes, and here is why it is not routed" instead of a blank.
+For each of the 8 cells, one further judgement of the **same translation bytes**. Two-of-three decides; a 1-1-1 split is
+recorded `indeterminate`. No new generation: the bytes are already fixed, which is the point.
 
-**Verification:** the Phase 1 gate reports `0` unrecorded refusals; a re-run of the audit reproduces the same 46.
+**Verification:** the conflict list is empty or every remaining entry carries three verdicts and a written outcome.
+Spend: 8 calls, ceiling 12.
 
-### Phase 4 — Close the five absent cells (≤5 calls + 5 local generations)
+### Phase 4 — Second judgement where a single verdict is all there is (bounded, decided after Phase 1)
 
-`fj`, `grt-Beng`, `ss` (12B) and `ik`, `rhg-Latn` (9B). Generate 44 rows each on the `-opt` tag, judge each once.
-A generation that fails outright is recorded `unmeasurable` with the failure text, per rule 25, not retried into
-agreement.
+`SINGLE_VERDICT` cells on either small family get one more judgement of the same bytes. **The count is not stated here
+because the old audit could not produce it**; Phase 1 produces it, and this phase does not start until that number
+exists and the operator approves it as a spend. Estimate from the corrected data: the cells where the routed tier
+currently depends on one judgement are the 119 RED languages, so expect the low tens, not hundreds.
 
-**Verification:** `check_round_complete` per cell; the audit reports no `NO_VERDICT_AT_ALL` for the small families.
-Spend: 5 calls, ceiling 10.
+### Phase 5 — The five cells with nothing on that family (≤5 generations, ≤10 calls)
 
-### Phase 5 — Decide the seven steered directive tags (≤7 calls)
+`fj`, `grt-Beng`, `ss` (12B); `ik`, `rhg-Latn` (9B). Three of these already have a verdict on the *other* family, so the
+language-level question is partly answered; the missing side is a cell question. Generate on the `-opt` tag at
+`temperature 0`, `top_p 1`, `num_predict 512`, then two concordant verdicts per rule 3. A generation that fails outright
+is recorded `unmeasurable` with the failure text (rule 25), not retried into agreement.
 
-Of the seven directive tags with no steered 9B cell, six are the Phase 2/3 contradiction tags and one (`tt-Latn`) is
-refused. After Phase 2–4, each has either a v3 verdict or a recorded refusal. **No new text is authored in this plan.**
-A directive whose family is measured-and-refused is *retained* (the directive is per tag, not per family) but recorded
-as unsteered on that family with the cause.
+**Verification:** `check_round_complete` per cell, then the Phase 1 audit shows no `NOTHING` cell.
 
-**Verification:** the Phase 1 gate's steered-cell assertion passes for all 123 directive tags or lists declared
-exclusions.
+### Phase 6 — Declare the heavy-family exclusions (0 calls)
 
-### Phase 6 — Publish the delivery statement (0 calls)
+AGENTS §4 requires every measured language to be measured on all four families, or have a declared exclusion. Write
+`_coverage_exclusions.json` for the round(s) this plan touches, covering the two heavy families, and run
+`check_measurement_coverage.js` against that round until it passes. v1 named this requirement and assigned it to nobody.
 
-`eval/reports/small_hybrid_delivery_2026-12-13.md`: 271 targets, each with a status per small family, the routed tier
-per language, an explicit list of the languages routed on evidence older than the current instrument (should be zero
-after Phase 2), and the honest statement of what is not covered — the two heavy families and the 84 tags whose second
-family is refused.
+**Verification:** the checker passes on the real tree and fails by injection when an exclusion is deleted.
+
+### Phase 7 — The delivery question, stated as a question (0 calls)
+
+A status for every cell does not make SMALL_HYBRID deliverable. Publish
+`eval/reports/small_hybrid_delivery_2026-12-13.md` containing: the 145 both-family-scored languages; the 119 RED and 57
+unmeasurable languages from `routing_small_hybrid_red_set.json` by name; the runtime behaviour currently compiled for a
+RED language; and the three things that do not exist in code and therefore block a delivery decision —
+**acceptance rule for RED languages, fallback behaviour, and a v3-evidence-to-tier mapping**. This phase recommends; it
+does not decide.
 
 ## Spend, stated before the first call
 
 | phase | judge calls | generations |
 |---|---|---|
-| 1 | 0 | 0 |
-| 2 | 2 (ceiling 6) | 0–2 cells |
-| 3 | 0 | 0 |
-| 4 | 5 (ceiling 10) | 5 cells |
-| 5 | 0 (reads 2–4) | 0 |
-| 6 | 0 | 0 |
-| **total** | **7 base, 16 ceiling** | **≤7 cells** |
+| 1–2 | 0 | 0 |
+| 3 | 8 (ceiling 12) | 0 |
+| 4 | **not authorised by this plan** — count produced by Phase 1, approved as its own spend | 0 |
+| 5 | 10 (ceiling 20) | 5 |
+| 6–7 | 0 | 0 |
 
-All generation runs launch in a visible titled console (AGENTS §1), teed to a log, and are never waited on from the
-agent shell (§1b). Judging goes through the judge pool with `--max-calls` set to the phase ceiling (§1c).
+Generation runs launch in a visible titled console, teed to a log, never waited on from the agent shell (AGENTS §1,
+§1b). Judging runs launch the same way and carry `--max-calls` at the phase ceiling (§1c). Estimated cost at the
+project's per-call rate is stated with the phase, not in the plan's prose.
 
-## Risks and how each is handled
+## Non-goals
 
-1. **Re-judging to get the answer we want.** Phase 2 is capped at one call per tag; a second call is a new spend with a
-   stated reason, not a retry. A refusal that repeats is a decision.
-2. **Inadmissible legacy translations being laundered as current.** Admissibility is asserted from the run launcher and
-   the `-opt` tag (AGENTS §3); anything unverified goes to regeneration instead of judgement.
-3. **The gate becoming a record nothing reads.** Phase 1's gate is wired into the same invocation as
-   `check_measurement_coverage.js` and proved by injection in both directions — the failure mode this repository keeps
-   paying for is a checker that fires on nothing.
-4. **Scope creep into tier policy.** No `TIER_BOUNDS`, `KNOCKOUT` or `deriveTier` change; any tier that moves does so
-   only through a recorded operator decision.
-5. **A single draw being read as a measurement.** The `sc` replicate proved a re-judgement of identical bytes moves
-   harm by 284. Phase 2 and 4 verdicts are therefore used as **status** (`scored` / `language_failure`), never as a
-   ranking between candidates.
+- No tier policy change, no `src/` edit, no routing regeneration: `deriveTier` already excludes every cell this plan
+  touches.
+- No new steering text. All 123 directive tags already have steered cells on both small families; seven are
+  steered-and-refused on 9B, which is an outcome, not a gap.
+- No four-family measurement. Exclusions are declared (Phase 6), not implied.
 
 ## Definition of done
 
-- Every one of the 271 targets has a recorded status on `translategemma-12b` and `index-translate-9b`: scored,
-  measured-and-refused, or unmeasurable-with-cause.
-- No language is routed at ACCEPTABLE or above on a score the current instrument contradicts.
-- All 123 directive tags have a steered small-family cell or a declared exclusion.
-- `check_small_hybrid_coverage.js` fails by injection in all three directions and passes on the real tree.
-- The delivery report exists, states by name the 63 half-covered tags (60 scored on 12B only, 3 on 9B only) and the 20
-  with no cell on either family, and names the two heavy families as declared exclusions.
+1. Every one of the 270 non-source targets carries a status per small family that is `settled` under rule 3, or an
+   explicit `indeterminate`/`unmeasurable` with the evidence attached.
+2. No status is attributed to a translation other than the one named by its hash.
+3. Zero unresolved byte-identical conflicts.
+4. No cell's `storedTier` can reach routing; the derived/stored mismatch list is asserted, not assumed.
+5. Heavy-family exclusions exist as `_coverage_exclusions.json` and `check_measurement_coverage.js` passes.
+6. The delivery report names the RED and unmeasurable languages and the three missing mechanisms — and says plainly
+   that this plan does **not** establish that SMALL_HYBRID is deliverable.
