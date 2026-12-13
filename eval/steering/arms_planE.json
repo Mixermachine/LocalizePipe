@@ -1,0 +1,56 @@
+{
+  "note": "Plan E: the three no-directive targets whose harm is low enough on their best family that a measured gain could plausibly reach ACCEPTABLE, measured against a FRESH empty baseline. Both arms are generated: the regen-2026-12-04 cells use base tags with top_p 0.9 / num_predict 256, so they can serve as neither arm for an -opt comparison. C1 is the candidate; C0 is a same-length cosmetic paraphrase over the same content, so a C1 win can be told apart from any prompt change having an effect. A0 is empty text by definition.",
+  "arms": {
+    "A0": {
+      "unr-Deva": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "sc": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "ff": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      }
+    },
+    "C1": {
+      "unr-Deva": {
+        "text": "Translate into Mundari (unr) written in Devanagari script, the Munda variety of Jharkhand and Odisha. Use concise imperative verb forms for buttons, and keep the Mundari case markers and verb endings in running sentences.",
+        "axis": "candidate",
+        "words": 34
+      },
+      "sc": {
+        "text": "Translate into standard Sardinian written in the Latin alphabet, using the common Sardinian orthography, its own articles and its own plural forms. Use concise imperative verb forms for buttons and short natural phrasing for dialogs.",
+        "axis": "candidate",
+        "words": 35
+      },
+      "ff": {
+        "text": "Translate into standard Fula (Fulfulde) written in the Latin alphabet, using the letters ɓ ɗ ƴ and the full set of Fula noun-class markers on modifiers. Use concise imperative verb forms for buttons and full sentences for dialogs.",
+        "axis": "candidate",
+        "words": 38
+      }
+    },
+    "C0": {
+      "unr-Deva": {
+        "text": "Translate into the Mundari variety (unr), written with Devanagari letters, as spoken in Jharkhand and Odisha. For buttons use short command forms, and preserve Mundari case marking and verb endings inside longer running text.",
+        "axis": "control-paraphrase",
+        "words": 34
+      },
+      "sc": {
+        "text": "Translate into Sardinian, the standard variety, in Latin script, with common Sardinian spelling, Sardinian articles and Sardinian plurals. For buttons use brief command forms; for dialogs use natural short phrasing.",
+        "axis": "control-paraphrase",
+        "words": 30
+      },
+      "ff": {
+        "text": "Translate into Fula (Fulfulde), the standard form, in Latin script, with the letters ɓ ɗ ƴ and full Fula noun-class agreement on modifiers. For buttons use brief command forms; for dialogs use full phrasing.",
+        "axis": "control-paraphrase",
+        "words": 34
+      }
+    }
+  }
+}

@@ -27,6 +27,19 @@
       "id": "limbu-drop",
       "decision": "Drop Lifu/Limbu for now: no lif1 round, no judge instrument v4 with U+1900-194F.",
       "recorded_reason": "bare 'lif' is not a target (nothing consumes it), lif-Deva's baseline is a 1-row whole-cell language_failure, and the non-compliance fact (Devanagari for a Limbu tag) was already established at zero calls."
+    },
+    {
+      "id": "cnr-not-recovered",
+      "decision": "Leave cnr as UNSUPPORTED_LOCAL. Do not re-tier it from the December v3 cell, and do not treat ku the same way.",
+      "basis": "The canonical cell is clean: cnr/translategemma-12b, instrument ec907e04beca07b5, harm 60 with 0 rank-0 rows over 44. But there is no function anywhere that turns v3 harm into a GeneratedTier (generate_routing_kotlin.js stamps a stored c.tier; neither it nor export_routing_dataset.js imports harmOf), and the v3 judge does not script-gate (script_gate.applicable false), so a clean v3 verdict says nothing about script fidelity - which is exactly what the November cell failed on. The dataset says UNSUPPORTED_LOCAL 5.55 from a November base cell, all four families, pre-v3.",
+      "recorded_reason": "Phase 4 of eval/plans/2026-12-12-derivation-repair-and-steering-ceiling.md, 2026-12-12. Option (a) of that phase, chosen because option (b) - defining a harm-to-tier conversion - is an instrument decision that would re-tier every tag, not a local repair.",
+      "consequences_accepted": [
+        "cnr stays unrouted locally even though its canonical cell looks clean",
+        "the near-clean cell is recorded here rather than acted on",
+        "no report may describe cnr as recovered"
+      ],
+      "not_part_of_this": "ku. Its favourable 177 came from index-translate-35b, the base tag rather than -opt (AGENTS 3) under instrument 4916a343; on the canonical 12b cell ku is harm 1491 with 13 rank-0 rows.",
+      "reopenRequires": "Either a scored cell for cnr under the shipping rule (score >= 6.0, script >= 9.0, ph >= 7.0), or a deliberate harm-to-tier conversion defined for all tags."
     }
   ],
   "pending": [

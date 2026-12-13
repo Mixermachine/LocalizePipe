@@ -71,8 +71,11 @@ const MANUAL_SCRIPTS = {
   tk: { add: ['Cyrl'], why: 'Turkmen Cyrillic remains in use in some regions; CLDR lists only Latn' },
   zh: { add: ['Hant'], why: 'Traditional Chinese is a distinct written form, tagged by region only' },
   cnr: { add: ['Cyrl', 'Latn'], why: 'Montenegrin is written in both scripts', default: 'Latn', defaultWhy: 'Latin is the everyday script in official use; the Cyrillic tag is marked non-working in this build' },
-  bh: { add: ['Deva'], why: 'Bhojpuri is written in Devanagari; CLDR has no bh entry (Bihari is split into bho/mai/mag)' },
-  tw: { add: ['Latn'], why: 'Twi is written in Latin; CLDR deprecates tw in favour of ak' },
+  // CLDR has no bh/tw entry at all, so nothing supplies the DEFAULT script: an override that only widens the set
+  // (`add`) left `expectedScripts` empty for both, and every reader silently skipped them. Each language has exactly
+  // one attested script, so that script is the default; there is no choice being made here.
+  bh: { add: ['Deva'], why: 'Bhojpuri is written in Devanagari; CLDR has no bh entry (Bihari is split into bho/mai/mag)', default: 'Deva', defaultWhy: 'the only script the override lists and the only one any family measures (0.886-0.955 Devanagari)' },
+  tw: { add: ['Latn'], why: 'Twi is written in Latin; CLDR deprecates tw in favour of ak', default: 'Latn', defaultWhy: 'the only script the override lists; all four families measure 1.0 Latin' },
   ber: { add: ['Latn', 'Tfng'], why: 'Berber is written in Latin and Tifinagh; CLDR has no ber entry' },
 };
 

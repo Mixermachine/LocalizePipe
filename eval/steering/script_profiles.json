@@ -632,13 +632,17 @@
       "add": [
         "Deva"
       ],
-      "why": "Bhojpuri is written in Devanagari; CLDR has no bh entry (Bihari is split into bho/mai/mag)"
+      "why": "Bhojpuri is written in Devanagari; CLDR has no bh entry (Bihari is split into bho/mai/mag)",
+      "default": "Deva",
+      "defaultWhy": "the only script the override lists and the only one any family measures (0.886-0.955 Devanagari)"
     },
     "tw": {
       "add": [
         "Latn"
       ],
-      "why": "Twi is written in Latin; CLDR deprecates tw in favour of ak"
+      "why": "Twi is written in Latin; CLDR deprecates tw in favour of ak",
+      "default": "Latn",
+      "defaultWhy": "the only script the override lists; all four families measure 1.0 Latin"
     },
     "ber": {
       "add": [
@@ -1589,8 +1593,12 @@
     "bh": {
       "language": "bh",
       "kind": "bare-tag",
-      "expectedScripts": [],
-      "expectedScriptCodes": [],
+      "expectedScripts": [
+        "Devanagari"
+      ],
+      "expectedScriptCodes": [
+        "Deva"
+      ],
       "cldrAllScripts": [
         "Deva"
       ],
@@ -1625,7 +1633,7 @@
           "band": "consistent"
         }
       ],
-      "measuredMatchesCldr": false
+      "measuredMatchesCldr": true
     },
     "bi": {
       "language": "bi",
@@ -10907,8 +10915,12 @@
     "tw": {
       "language": "tw",
       "kind": "bare-tag",
-      "expectedScripts": [],
-      "expectedScriptCodes": [],
+      "expectedScripts": [
+        "Latin"
+      ],
+      "expectedScriptCodes": [
+        "Latn"
+      ],
       "cldrAllScripts": [
         "Latn"
       ],
@@ -10943,7 +10955,7 @@
           "band": "consistent"
         }
       ],
-      "measuredMatchesCldr": false
+      "measuredMatchesCldr": true
     },
     "ty": {
       "language": "ty",

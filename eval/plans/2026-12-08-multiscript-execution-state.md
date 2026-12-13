@@ -612,6 +612,16 @@ comparator and the judge-noise floor cannot see it.
 86. **A field added to a return value must be propagated at the call site.** Moving the unreadable rule into `classify()`
     added `notMeasuredCause` to its return, but the caller destructured only `{verdict, why}`, so seven rows emitted
     `undefined`. Re-reading the emitted JSON, not the code, is what caught it - the same lesson as rule 45.
+87. **A dataset edit is a `src/` change.** `generate_routing_kotlin.js:28` rewrites **four git-tracked** files under
+    `src/generated/kotlin/de/aarondietz/localizepipe/generated/` from `datasetVersion`/`contentHash`, and it refuses to
+    generate without them. So regenerating after any dataset edit is a committed `src/` diff that needs explicit
+    operator authorisation under AGENTS §2; approval of a *scoring policy* is not that authorisation. The tier
+    assertions (`SeverityTest.kt`, `LanguageRoutingTest.kt`, `RoutingSnapshotTest`) move in the same commit as the
+    regenerated tables, never after.
+88. **A verdict is only as good as the generation it was computed from.** `ko`/12b carries a stored `ph = 5.0` from the
+    2026-11-10 generation, where `%.1f` became the format-equivalent `%1.1f`; the current generation emits `%1.f` and
+    really does lose the decimal. The verdict is right about a generation it did not measure. Before calling a stored
+    cell wrong, check which translation file produced it - and before trusting it, check that the file still exists.
 
 ## Notes for the next turn
 
@@ -620,3 +630,6 @@ comparator and the judge-noise floor cannot see it.
 - A stalled cell (three failed generation attempts on one row) is recorded `unmeasured` and the round continues.
 - Long runs: visible titled console via `Start-Process cmd.exe /c`, watched with `bg_run`; never sleep in the agent
   shell.
+- The gradle suite is **red for a missing golden**, not for a code defect: `src/test/resources/routing-snapshot.txt`
+  does not exist and `RoutingSnapshotTest` throws on its absence. Fix it by running the test, copying
+  `build/tmp/routing-snapshot.generated.txt` to the resource, reading the diff, then re-running.

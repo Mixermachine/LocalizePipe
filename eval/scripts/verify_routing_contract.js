@@ -28,6 +28,7 @@ const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.j
 const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
 const QUARANTINE = path.join(ROOT, 'eval', 'reports', 'quarantined_judge_cells.md');
 const EXPORTER = path.join(ROOT, 'eval', 'scripts', 'export_routing_dataset.js');
+const RECORDED_RED_SET = path.join(ROOT, 'eval', 'steering', 'routing_small_hybrid_red_set.json');
 
 const ARGS = new Set(process.argv.slice(2));
 const STRICT = ARGS.has('--strict');
@@ -65,6 +66,26 @@ function check(id, fn) {
   }
 }
 const pass = (detail = '') => ({ status: 'PASS', detail });
+
+// The RED-set expectation is RECORDED, not a literal in this file. A literal cannot tell drift in the dataset
+// apart from drift in the checker -- which is how `unmeasurable 15 -> 57` sat unnoticed until someone read it.
+// The sidecar sha is what makes the recording tamper-evident: editing the counts to match a drifted dataset
+// fails here instead of quietly blessing the drift.
+function readRecordedRedSet() {
+  try {
+    const raw = fs.readFileSync(RECORDED_RED_SET);
+    const sha = crypto.createHash('sha256').update(raw).digest('hex');
+    const sidecar = fs.readFileSync(RECORDED_RED_SET + '.sha256', 'utf8').trim().split(/\s+/)[0];
+    if (sidecar !== sha) {
+      return { error: `${path.basename(RECORDED_RED_SET)} sha ${sha.slice(0, 12)} does not match its sidecar ${String(sidecar).slice(0, 12)} - the recording was edited` };
+    }
+    const j = JSON.parse(raw.toString('utf8'));
+    if (!j.counts || typeof j.counts !== 'object') return { error: 'recorded red set has no counts' };
+    return { counts: j.counts, sha, datasetId: j.datasetId || null };
+  } catch (e) {
+    return { error: `cannot read ${path.basename(RECORDED_RED_SET)}: ${e.message}` };
+  }
+}
 const warn = (detail = '') => ({ status: 'WARN', detail });
 const fail = (detail = '') => ({ status: 'FAIL', detail });
 
@@ -336,11 +357,21 @@ check('lang.small-hybrid RED set (definition + cardinality)', () => {
   const capped = red.length - reachNothing; // heavy reaches ACCEPTABLE
   const expected = { red: 121, withDirective: 47, redFloor: 75, partial: 38, capped: 8, unmeasurable: 15 };
   const got = { red: red.length, withDirective, redFloor, partial, capped, unmeasurable: unmeasurable.length };
-  const drift = Object.keys(expected).filter(k => expected[k] !== got[k]);
   const detail = `RED ${got.red} (${got.withDirective} with directive) = ${got.redFloor} red-floor + ${got.partial} unmeasured-family + ${got.capped} capped by heavy; ${got.unmeasurable} unmeasurable`;
+  // The partition is an invariant of the definition above, so it is checked before the recording: if it breaks,
+  // the groups are no longer a partition and comparing counts against anything is meaningless.
+  if (got.red !== got.redFloor + got.partial + got.capped) {
+    return fail(`${detail} | cardinality broken: red != redFloor + partial + capped`);
+  }
+  const recorded = readRecordedRedSet();
+  if (recorded.error) return fail(`${detail} | ${recorded.error}`);
+  if (recorded.datasetId && data.contentHash && recorded.datasetId !== data.contentHash) {
+    return fail(`${detail} | recorded against dataset ${String(recorded.datasetId).slice(0, 12)}, this is ${String(data.contentHash).slice(0, 12)} - re-record it`);
+  }
+  const drift = Object.keys(got).filter(k => recorded.counts[k] !== got[k]);
   return drift.length
-    ? fail(`${detail} | index/step plans must be updated: ${drift.map(k => `${k} ${expected[k]}→${got[k]}`).join(', ')}`)
-    : pass(detail);
+    ? fail(`${detail} | differs from the recorded set (sha ${recorded.sha.slice(0, 12)}): ${drift.map(k => `${k} ${recorded.counts[k]}->${got[k]}`).join(', ')} | re-record it and review the change`)
+    : pass(`${detail} (recorded sha ${recorded.sha.slice(0, 12)})`);
 });
 
 check('lang.reaches-nothing partitions into UNSUPPORTED_LOCAL and INDETERMINATE', () => {
