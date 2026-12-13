@@ -37,7 +37,11 @@ verdicts**.
 **Required.**
 - A.1 One recorded decision: the shipping model per family is `translategemma:12b-opt` / `index-translate:9b-opt`
   (AGENTS §3), and the catalog + `ModelRouting` are corrected to match — a `src/` change under §2.
-- A.2 Every measured cell records `modelDigest` (the sha256 of the pulled manifest), not just a tag.
+- A.2 `modelDigest` is absent in **3,609 of 3,609** metas **including `-opt` cells**, so **no historical cell carries a
+  model identity** — a mutable tag is what every existing verdict rests on. There are only two honest options:
+  **(i)** record an operator decision that tag-level identity is the accepted standard for this delivery claim, or
+  **(ii)** re-measure every cell with a digest bound at measurement time. A.2 cannot be limited to base-tag cells; that
+  was wrong in this plan's previous version.
 - A.3 Cells measured on the base tag are marked inadmissible for delivery and re-measured on `-opt` where they carry a
   routing decision.
 
@@ -82,9 +86,14 @@ measurement.
 
 **Measured defect.** v3 carries no `overall_score` and no `scores{script_fidelity, placeholder_markup_integrity}`, which
 is what `deriveTier` consumes — so nothing from v3 is routable. But the conversion is **not missing**: every canonical
-verdict carries **`index.score` (0–9.55, harm-derived via `severity_rank.js`) and `index.veto`** (1,782 / 1,730).
-Writing a second conversion would recreate exactly the two-implementations defect this programme already paid for
-(`severity_rank.js:5-12`).
+verdict carries **`index.score` and `index.veto`** (1,782 / 1,782 — all boolean).
+
+**Correction after review.** `index.score` is **not** harm-derived and `severity_rank.js` does not compute it.
+`judge_v3.indexOf` scores `10 × (ok + 0.5 × minor) / N` (`eval/scripts/lib/judge_v3.js:394-435`; sample verdict
+`6.59 = 10 × (25 + 0.5 × 8) / 44`), i.e. a permissive pass-credit score in which a minor defect costs half a row.
+`severity_rank.js` exports `harmOf` and ladder ranking — a different quantity. **The repository therefore holds two
+incommensurable scores and no decision about which one a tier may consume.** That is the real state of D, and it is a
+decision, not a copy.
 
 The consequence is already measured: applying the harm→tier mapping naively **demotes 47 currently-SUPPORTED
 languages** (`eval/plans/2026-12-06-2026-12-06-routing-dataset-v3-ingestion.md:24,74-82`), and the v3 knockout is a
@@ -93,8 +102,12 @@ languages** (`eval/plans/2026-12-06-2026-12-06-routing-dataset-v3-ingestion.md:2
 **Required.**
 - D.1 `export_routing_dataset.js` consumes `index.score` + `index.veto` from v3 verdicts, with **one** implementation
   (`severity_rank.js`), no copy.
-- D.2 The tier consequences are decided before implementation: the 47 demotions are either accepted (and the languages
-  re-measured/unships recorded) or the mapping is tuned and the tuning itself measured.
+- D.2 The tier consequences are decided before implementation — **but not from the figure this plan previously quoted.**
+  The "47 currently-SUPPORTED languages demoted" line is **not a measurement**: the repository's own reviews of that
+  proposal report 8 demoted/12 promoted under one mapping, then 46/2 under the plan's own veto, then **118 changes
+  (1 down, 117 up)**, and `routing_plan_review1.md` states outright that "the 47-demotion premise does not reproduce".
+  The consequence of any chosen mapping must be **recomputed and reported as part of the decision**, not inherited
+  from a refuted number.
 - D.3 The knockout semantics are renamed to what they are (veto-based), not presented as the old script/ph knockout.
 
 **Cost: 0 calls for D.1; D.2 is a policy decision whose measurement cost is set by which of the 47 the operator wants
@@ -115,9 +128,13 @@ cannot supply a cell's status.
 ## F. Status settlement (the judging)
 
 **Measured defect.** **8 cells flip `scored` ↔ `language_failure` on byte-identical input under the same instrument**
-(`sc`, `bm`, `iu-Cans`, `az-Cyrl` ×2, `bjn-Latn`, `tk-Cyrl`, `za`). Separately 88 refusal cells sit at 36–37 of 44 rows
-where `language_failure` needs ≥80 %. Under a concordance rule, **187 settled / 197 single / 7 conflicting / 149 with no
-canonical verdict** → **495–502 calls**.
+(`sc`, `bm`, `iu-Cans`, `az-Cyrl` ×2, `bjn-Latn`, `tk-Cyrl`, `za`). Separately **72 canonical refusal records (36 distinct cells)** sit at 36–37 of 44 rows
+where `language_failure` needs ≥80 %. The earlier "88 cells" counted records across all instruments, 45 unique cells. Under a concordance rule with a **declared representative** (as E requires), the partition is
+**176 settled / 208 single / 7 conflicting / 149 with no canonical verdict** → **506–513 calls**.
+
+**Correction after review.** The previously stated 187/197 came from counting a cell settled if *any* translation sha
+reached two concordant verdicts — the post-hoc sha selection that E forbids. The number this plan may quote is the one
+consistent with its own rule: **176**.
 
 **Required.** A cell is settled only by two independent verdicts of the *representative* bytes agreeing; a third on
 disagreement; a persistent split is `indeterminate`, never a capability verdict.
@@ -151,14 +168,14 @@ languages take a best-effort fallback (`:191-199`). RED is 119 = **73 red-floor 
 
 | item | judge calls | generations | decision needed |
 |---|---|---|---|
-| A model identity + digest | 0 (+ base-tag re-measure) | some | **shipping model = `-opt`** |
+| A model identity + digest | 0, or 540 if A.2(i) is refused | some | **tag identity accepted, or re-measure all** |
 | B register v3 source | 0 | 0 | — |
 | C judge cohort | **0 or 1,782** | 0 | **accept gpt-6.2-sol, or re-judge** |
-| D score/tier policy | 0 | 0 | **accept or tune the 47 demotions** |
+| D score/tier policy | 0 | 0 | **which score a tier consumes; recompute the mapping's consequence** |
 | E representative cell | 0 | 0 | — |
-| F status settlement | **~502** | 1 | — |
+| F status settlement | **506–513** | 1 | — |
 | G coverage/rules/counts | 0 | 0 | **RED upgrade rule** |
-| **total** | **~502 – 2,284** | small | 4 decisions |
+| **total** | **506 – 2,284** | small | 4 decisions |
 
 ## Why this is the answer to "no shortcuts"
 
@@ -172,7 +189,7 @@ Spent today, in the current order, all 502 calls would produce verdicts that:
 - are attributed to one of several translations of the same cell, chosen by directory order (E).
 
 That is the state the repository is in now, with 2,891 verdicts already in it. **The judging is the last mile, not the
-first.** A well-evaluated small hybrid is reachable at roughly 502 calls **only after** A–E are decided and built; before
+first.** A well-evaluated small hybrid is reachable at roughly 506–513 calls **only after** A–E are decided and built; before
 them, more judging adds archive, not evidence.
 
 ## Three things this plan will not decide for you
