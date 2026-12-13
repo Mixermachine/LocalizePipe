@@ -1,148 +1,164 @@
-# Plan v2 — small-hybrid coverage: the missing and the legacy (2026-12-13)
+# Requirements — a well-evaluated state for SMALL_HYBRID (9B + 12B)
 
-Status: **draft, rewritten after two blocking reviews. Nothing spent, nothing approved.**
-Review record with reproduced evidence: `eval/reports/small_hybrid_plan_review_2026-12-13.md`.
+**This is a requirement set, not a menu.** Each item exists because a measured defect makes the delivery claim false
+without it. Cost is stated per item; nothing here is optional, and no item is "covered by" another.
 
-## What changed from v1, and why
+SMALL_HYBRID selects per language between `translategemma-12b` and `index-translate-9b`.
+Cohort: 270 non-source targets × 2 families = **540 cells**. `en` is `SOURCE` and out of scope by definition.
 
-v1 was rejected by both reviewers and by my own reproduction. Three of its claims were false:
+---
 
-1. **`ms-Arab`/`pa-Arab` "routed as ACCEPTABLE"** — false. `derivedTier` is NOT_RECOMMENDED for both (script fidelity
-   **0**), the routing table uses the derived tier, and the legacy judge itself wrote NOT_RECOMMENDED. The real defect
-   is a `storedTier` label mismatch, already listed in `eval/reports/p0_tier_derivation_diff.md`. **No judge calls, and
-   no `src/` change, are needed for it.**
-2. **"247/190 scored, 187 on both"** — instrument-mixed. Canonical `ec907e04beca07b5` only: **181 / 149 / 145**.
-3. **"`language_failure` is stable"** — false. **8 cells flip status on byte-identical input under the same instrument.**
+## R1 — One instrument, pinned, with a recorded disposition for every other one
 
-Consequently v1's "7 calls" closed nothing, and its Phase 2 would have been judge-shopping among cells that were
-already judged.
+**Measured defect.** Verdicts exist under five instrument hashes: `ec907e04` (canonical), `4916a343`, `b44bf86c`,
+quarantine `fbeb1872` (8 orphan verdicts), fixture `aaaa…`. The audit records the hash and then ignores it.
 
-## The measurement model this plan runs on
+**Done when.** Only `ec907e04beca07b5` counts toward the claim. Every verdict under another hash has a recorded
+disposition: re-judged under canonical, or excluded with a reason. Fixture and simulated verdicts are excluded by
+construction.
 
-Five rules, each forced by a measured failure. No phase may deviate without a recorded reason.
+**Verified by.** A gate that fails if any cell's status comes from a non-canonical verdict, proved by injection.
+**Cost: 0 calls.**
 
-1. **Instrument pin.** Only verdicts with `instrument_sha256 = ec907e04beca07b5` count as current. `4916a343`,
-   `b44bf86c`, quarantine `fbeb1872` and fixture `aaaa…` are reported separately and never merged (AGENTS §1c).
-2. **Representative by hash.** A cell's status belongs to a named translation, identified by `translation_sha256` and
-   its `directive_sha256` — not to `tag|family`. Picking "any file in the directory" is how v1 lost track of which bytes
-   it was describing.
-3. **Status is a sample, not a property.** A cell is `settled` only when **two independent verdicts of the same
-   translation bytes, under the pinned instrument, agree**. Disagreement is resolved by a third judgement of the same
-   bytes; a persistent split is recorded `indeterminate`, never as a capability verdict.
-4. **Provenance beats assumption.** Options and model come from the sibling `meta/<family>/<tag>.json`, which is where
-   they are actually recorded (`planD-S1` records `-opt`, `t=0`, `top_p=1`, `num_predict=512`). A translation with no
-   provable provenance is regenerated, never promoted.
-5. **Two different questions stay separate.** *Language-level*: can this family render this language at all? Uses all
-   existing evidence, any bytes. *Cell-level*: what is the status of the translation we would route on? Needs rule 3 on
-   that translation. Conflating them is what allowed one arm's verdict to stand for another arm's bytes.
+## R2 — A v3 → tier bridge (the hard blocker)
 
-## Corrected inventory (canonical instrument, 270 non-source tags, 540 cells)
+**Measured defect.** `0 of 2,891` v3 verdicts carry `overall_score` or `scores`. `export_routing_dataset.js:144` skips
+every verdict without `overall_score`, and `deriveTier` reads `scores.script_fidelity` /
+`scores.placeholder_markup_integrity`. **No v3 measurement can currently change a routing decision.** Two thousand
+verdicts of work are architecturally invisible to the product.
 
-| measure | 12B | 9B |
-|---|---|---|
-| tags with a scored verdict | 181 | 149 |
-| scored on both families | **145** | |
-| byte-identical status conflicts to resolve | 8 (see review record) | |
-| cells needing a second concordant verdict | derived by Phase 1, not assumed | |
+**Done when.** A reviewed, implemented conversion from v3 evidence (per-row codes, severities, deterministic findings,
+`script_gate`) to the exact quantities `deriveTier` consumes — `overall_score`, `script_fidelity`,
+`placeholder_markup_integrity` — with the existing knockout rule preserved (`script ≥ 9.0`, `ph ≥ 7.0`) and
+`TIER_BOUNDS` untouched. It must be deterministic and reproducible from the verdict file alone.
 
-`en` is `SOURCE`: recorded as such and excluded from every count (v1 counted it while claiming not to).
+**Verified by.** Recomputing known cells and showing the derived tier matches the rule applied to the converted numbers;
+boundary cases (script 8.9/9.0, ph 6.9/7.0, score 5.99/6.0) tested explicitly; injection tests for each knockout.
 
-## Phases
+**Cost: 0 judge calls, but it is an instrument decision that needs operator sign-off before it is implemented.**
 
-### Phase 1 — Rebuild the audit so its numbers mean something (0 calls)
+## R3 — Measure the configuration the product actually runs
 
-`audit_small_hybrid_coverage.js` currently reports zero admissible translations and cannot distinguish refusal from
-absence. It becomes:
+**Measured defect.** Production sends `temperature` (default **0.1**) and optionally `num_gpu`
+(`LocalAiTranslationService.kt:740-748`); it sends **no** `top_p`, **no** `num_predict`, **no** `num_ctx`. Evaluation
+measures `temperature 0, top_p 1, num_predict 512, num_ctx 2048`. Every claim in this repository is therefore about a
+profile the product does not use.
 
-- instrument-pinned, with other-instrument verdicts reported in their own column;
-- reading provenance from the sibling `meta/<family>/<tag>.json`, not from the translation JSON;
-- six states: `SETTLED_SCORED`, `SETTLED_REFUSED`, `SINGLE_VERDICT`, `CONFLICT`, `UNJUDGED_TRANSLATION`,
-  `NOTHING`, plus `SOURCE`;
-- carrying `translation_sha256` and `directive_sha256` on every cell, so no status can be attributed to the wrong bytes;
-- listing, not guessing, the work: which cells need one more judgement, which need a tiebreak, which need generation.
+**Done when** one of the two branches is chosen, recorded, and reflected everywhere:
 
-**Verification:** the state distribution must be derivable two ways (script and an independent recount) and agree. The
-`105 generation cells` of v1 must be shown to decompose into 98 refused + 5 unjudged + 2 source, or the difference
-explained.
+- **R3a — change the product to the measured profile** (temperature 0, and send the same options). Generation becomes
+  deterministic, which also removes the draw-to-draw ambiguity from R5. Requires a `src/` change and operator
+  authorisation (AGENTS §2).
+- **R3b — measure at the production profile** (temperature 0.1). Non-deterministic generation, so every cell needs
+  repeated samples, and the judged cell is a distribution, not a draw. This multiplies R6's cost by the number of
+  repeats and must be budgeted as such.
 
-### Phase 2 — Settle the stored-label mismatch (0 calls)
+**Verified by.** A gate asserting the options recorded on the measured cells equal the options the product sends.
+**Cost: 0 calls for R3a; R3b is a multiplier on R6, not an addend.**
 
-Assert in a checker that **no cell's `storedTier` is used for routing**: the compiled table must equal `derivedTier`
-everywhere, and the 27 mismatches in `p0_tier_derivation_diff.md` must be listed, not silently tolerated. This is the
-real content of v1's "contradiction" phase and it costs nothing.
+## R4 — Provenance-keyed cells
 
-**Verification:** fails by injection if a stored ACCEPTABLE label with script < 9 is treated as routable.
+**Measured defect.** Cells are keyed `tag|family`. Translations carry `translation_sha256`; the audit discards it and
+picks "the first file in the directory". Options and model live in the sibling `meta/<family>/<tag>.json`, which the
+audit never reads — hence its false "0 admissible translations" and its 105-cell generation figure that was an artifact.
 
-### Phase 3 — Resolve the eight byte-identical conflicts (8 calls)
+**Done when.** Every cell record names `(tag, family, translation_sha256, directive_sha256, model, instrument_sha256,
+options)` and the status belongs to those exact bytes. Selection of a representative translation is deterministic and
+declared before judging.
 
-For each of the 8 cells, one further judgement of the **same translation bytes**. Two-of-three decides; a 1-1-1 split is
-recorded `indeterminate`. No new generation: the bytes are already fixed, which is the point.
+**Verified by.** A gate that fails when a status is attributed to a hash other than the one measured.
+**Cost: 0 calls.**
 
-**Verification:** the conflict list is empty or every remaining entry carries three verdicts and a written outcome.
-Spend: 8 calls, ceiling 12.
+## R5 — Status by concordance, never by a single verdict
 
-### Phase 4 — Second judgement where a single verdict is all there is (bounded, decided after Phase 1)
+**Measured defect.** **8 cells flip status on byte-identical input under the same instrument** (`sc`/9B `scored` in
+`phase5i-A0`, `language_failure` in `phase5i-A0r2`, same translation sha; same for `bm`, `iu-Cans`, `az-Cyrl`×2,
+`bili`-class B/C-class cases, `bjn-Latn`, `tk-Cyrl`, `za`). Separately, 88 refusal cells sit at 36–37 of 44 rows — one
+or two row flips from being scorable — and `language_failure` requires ≥80 %.
 
-`SINGLE_VERDICT` cells on either small family get one more judgement of the same bytes. **The count is not stated here
-because the old audit could not produce it**; Phase 1 produces it, and this phase does not start until that number
-exists and the operator approves it as a spend. Estimate from the corrected data: the cells where the routed tier
-currently depends on one judgement are the 119 RED languages, so expect the low tens, not hundreds.
+**Done when.** A cell is `settled` only when two independent verdicts of the **same bytes** under the canonical
+instrument agree. Disagreement → a third judgement of the same bytes. A persistent split is recorded
+`indeterminate`, never as a capability verdict. The 8 known conflicts and all marginal refusals are included.
 
-### Phase 5 — The five cells with nothing on that family (≤5 generations, ≤10 calls)
+**Verified by.** Zero unsettled cells without a recorded outcome; the conflict list reproduced by a checker.
+**Cost: inside R6's total (the 8 conflicts and the marginal refusals are cells R6 already pays for).**
 
-`fj`, `grt-Beng`, `ss` (12B); `ik`, `rhg-Latn` (9B). Three of these already have a verdict on the *other* family, so the
-language-level question is partly answered; the missing side is a cell question. Generate on the `-opt` tag at
-`temperature 0`, `top_p 1`, `num_predict 512`, then two concordant verdicts per rule 3. A generation that fails outright
-is recorded `unmeasurable` with the failure text (rule 25), not retried into agreement.
+## R6 — Every one of the 540 cells settled
 
-**Verification:** `check_round_complete` per cell, then the Phase 1 audit shows no `NOTHING` cell.
+**Measured defect.** Under R1+R5: **187 settled**, 193 with exactly one canonical verdict, 11 conflicting, 149 with no
+canonical verdict (144 of which have other-instrument evidence, 1 with nothing at all).
 
-### Phase 6 — Declare the heavy-family exclusions (0 calls)
+**Done when.** All 540 cells carry `settled` (scored/refused), `indeterminate`, or `unmeasurable` with cause.
 
-AGENTS §4 requires every measured language to be measured on all four families, or have a declared exclusion. Write
-`_coverage_exclusions.json` for the round(s) this plan touches, covering the two heavy families, and run
-`check_measurement_coverage.js` against that round until it passes. v1 named this requirement and assigned it to nobody.
+**Verified by.** The audit's state distribution is a partition of 540 and is reproduced by an independent recount.
+**Cost: 502 judge calls** (193 + 11 + 2×149), *recounted first by the rebuilt audit — the current 502 comes from a
+classifier the reviews proved misclassifies.* Generation for the cells with no output: **1 cell**, plus any of the 144
+whose other-instrument evidence is rejected.
 
-**Verification:** the checker passes on the real tree and fails by injection when an exclusion is deleted.
+## R7 — The directive measured is the directive shipped
 
-### Phase 7 — The delivery question, stated as a question (0 calls)
+**Measured defect.** "Steered" was inferred from the presence of any directive hash. The 123 shipped texts have been
+rewritten before (`REWRITTEN_TAGS`, 9 tags whose old wording survives only in git).
 
-A status for every cell does not make SMALL_HYBRID deliverable. Publish
-`eval/reports/small_hybrid_delivery_2026-12-13.md` containing: the 145 both-family-scored languages; the 119 RED and 57
-unmeasurable languages from `routing_small_hybrid_red_set.json` by name; the runtime behaviour currently compiled for a
-RED language; and the three things that do not exist in code and therefore block a delivery decision —
-**acceptance rule for RED languages, fallback behaviour, and a v3-evidence-to-tier mapping**. This phase recommends; it
-does not decide.
+**Done when.** For all 123 directive tags, on both families, the measured `directive_sha256` equals
+`sha256(current text in custom_steering_instructions.json)`. Cells measured with a superseded directive are marked and
+re-measured if the current text differs.
 
-## Spend, stated before the first call
+**Verified by.** A gate comparing measured hashes to current text; fails on a single mismatch.
+**Cost: 0 calls where hashes already match; the mismatched set must be enumerated first (0 calls) and then re-judged
+(1 call per cell, counted after enumeration).**
 
-| phase | judge calls | generations |
-|---|---|---|
-| 1–2 | 0 | 0 |
-| 3 | 8 (ceiling 12) | 0 |
-| 4 | **not authorised by this plan** — count produced by Phase 1, approved as its own spend | 0 |
-| 5 | 10 (ceiling 20) | 5 |
-| 6–7 | 0 | 0 |
+## R8 — Four-family coverage or declared exclusions
 
-Generation runs launch in a visible titled console, teed to a log, never waited on from the agent shell (AGENTS §1,
-§1b). Judging runs launch the same way and carry `--max-calls` at the phase ceiling (§1c). Estimated cost at the
-project's per-call rate is stated with the phase, not in the plan's prose.
+**Measured defect.** AGENTS §4 requires every measured language on all four families, or a recorded exclusion with a
+cause, checked by `check_measurement_coverage.js`. v1 of the plan named this and assigned it to no phase.
 
-## Non-goals
+**Done when.** The two heavy families are declared as exclusions for every round this work touches, the file exists in
+the schema the checker reads, and the checker passes on the real tree and fails by injection when an exclusion is
+deleted. **Cost: 0 calls.**
 
-- No tier policy change, no `src/` edit, no routing regeneration: `deriveTier` already excludes every cell this plan
-  touches.
-- No new steering text. All 123 directive tags already have steered cells on both small families; seven are
-  steered-and-refused on 9B, which is an outcome, not a gap.
-- No four-family measurement. Exclusions are declared (Phase 6), not implied.
+## R9 — The delivery decision itself, with its acceptance rule
 
-## Definition of done
+**Measured defect.** `routing_small_hybrid_red_set.json` records **119 RED** and **57 unmeasurable** languages. Nothing
+in code states what happens to a RED language at runtime, and no rule says which evidence makes a language routable.
+R1–R8 measure; none of them decides.
 
-1. Every one of the 270 non-source targets carries a status per small family that is `settled` under rule 3, or an
-   explicit `indeterminate`/`unmeasurable` with the evidence attached.
-2. No status is attributed to a translation other than the one named by its hash.
-3. Zero unresolved byte-identical conflicts.
-4. No cell's `storedTier` can reach routing; the derived/stored mismatch list is asserted, not assumed.
-5. Heavy-family exclusions exist as `_coverage_exclusions.json` and `check_measurement_coverage.js` passes.
-6. The delivery report names the RED and unmeasurable languages and the three missing mechanisms — and says plainly
-   that this plan does **not** establish that SMALL_HYBRID is deliverable.
+**Done when.** A written rule covers: what SMALL_HYBRID does with a RED/INDETERMINATE language (fallback to source?
+refuse? cloud?), what evidence upgrades a language out of RED, and the exact mapping from R2's bridge output to the
+compiled routing table. This is an operator decision, recorded, not an eval artefact.
+
+**Verified by.** The compiled table is re-derived and matches the decision for every language; a test asserts a RED
+language is never routed to a small family. **Cost: 0 calls; one product decision and a `src/` change with
+authorisation.**
+
+## R10 — One command reproduces the whole claim
+
+**Measured defect.** The current audit prints numbers that three separate reviewers and I each had to re-derive by hand,
+and it was wrong twice.
+
+**Done when.** A single documented command recomputes the 540-cell table, the tier derivation, the exclusion check and
+the directive-identity check, and fails on any drift. The report is generated from it, never typed.
+
+**Cost: 0 calls.**
+
+---
+
+## Total, with no shortcuts
+
+| item | judge calls | generations | blocking decision |
+|---|---|---|---|
+| R1 instrument pin | 0 | 0 | — |
+| R2 v3→tier bridge | 0 | 0 | **operator: adopt the bridge** |
+| R3 shipping configuration | 0 (R3a) / ×N (R3b) | 0 | **operator: R3a or R3b** |
+| R4 provenance keys | 0 | 0 | — |
+| R5 concordance rule | — (inside R6) | 0 | — |
+| R6 settle 540 cells | **502** (recounted) | 1–145 | — |
+| R7 directive identity | 0 + (1 × mismatches) | 0 | — |
+| R8 exclusions | 0 | 0 | — |
+| R9 delivery rule | 0 | 0 | **operator: acceptance rule** |
+| R10 reproducibility | 0 | 0 | — |
+| **total** | **≈502 + R7 mismatches** | **1–145** | 3 decisions |
+
+**The honest summary: the expensive part is not the judging.** 502 calls settle the cells. What actually stands between
+this repository and a well-evaluated small hybrid is **R2** — without a v3→tier bridge, the 502 calls produce an archive
+the product cannot read, which is precisely the state it is in today with 2,891 unused verdicts.
