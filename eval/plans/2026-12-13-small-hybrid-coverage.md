@@ -274,3 +274,50 @@ Recorded as unanswered. They change what users see, not what can be measured.
 | F status settlement | **506–513** |
 | G | 0 |
 | **total** | **506–513 judge calls**, one instrument decision (C.1 vs C.2), one tier-mapping decision (D) |
+
+---
+
+## Decisions answered (operator, 2026-12-13) and their measured scope
+
+| # | decision | answer |
+|---|---|---|
+| D | which score mapping | **neither yet — build both and show the per-language tier diff first** (0 calls) |
+| E | representative translation | **strict** — resolve 92 cells (1 stale `xsr-Tibt` + 91 unverifiable provenance) |
+| C | thinking pin | **C.1** — declare `thinking: medium` beside the policy, `judge_policy_v3.json` byte-identical, instrument `ec907e04` stays canonical |
+| 475 | null `meta.options` | **re-measure them** |
+
+### The 475 re-measurement is 6 cells, not 475 — measured
+
+`meta.options` is null on 475 metas, but a *cell* only needs re-measurement when **all** of its scored canonical
+evidence is unprovable. Measured across the 540 cells:
+
+| cell status | count |
+|---|---|
+| at least one options-bearing meta (temperature 0 provable) | **324** |
+| scored **only** from null-option cells → must be re-measured | **6** |
+| no canonical scored verdict at all | 210 |
+
+So the approved decision costs **6 generations and 12 judge calls** (two concordant verdicts each), not the ~475 cells
+and ~950 calls that the raw null count implies. Most of the 475 metas belong to cells that also carry a provable verdict.
+
+### Correction to a number produced while measuring this
+
+A supporting line of the same script reported a partition of "350 settled / 30 single / 11 conflict". **That is wrong
+and is discarded**: the script grouped verdicts by their options JSON instead of by `translation_sha256`, so two
+different arms sharing a decoding profile counted as the same bytes. The only partition this plan may quote is the one
+computed with a **declared representative** (section E), which is `176 / 208 / 7 / 149` under directory-order selection
+and must be **recounted** once strict E is implemented. No count in this document should be treated as final until
+that recount exists.
+
+### Cost after the four answers
+
+| item | judge calls |
+|---|---|
+| D mapping (both built, per-language diff, then decision) | 0 |
+| B register v3 source | 0 |
+| C.1 thinking declaration | 0 |
+| E strict representative + resolve 92 cells | 0 where inference proves the directive; the residue feeds the recount |
+| 475 → measured to 6 cells, re-measured | **12** |
+| F status settlement | **506–513, to be recounted under strict E** |
+| G | 0 |
+| **total** | **~518–525** until the strict-E recount replaces F's number |
