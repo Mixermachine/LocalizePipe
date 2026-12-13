@@ -27,6 +27,9 @@ const statusLib = require('./lib/language_status');
 const languageStatus = statusLib.load();
 const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
 const OUT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+// With v3 included the artifact is written beside it, never over it: the committed dataset stays the shipping input
+// until decision D (mapping + knockout) is made and the generated Kotlin is authorised to change.
+const OUT_V3 = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.v3.json');
 const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
 const DIFF_MD = path.join(ROOT, 'eval', 'reports', 'p0_tier_derivation_diff.md');
 
@@ -71,6 +74,20 @@ const SOURCES = [
 // The tier rule has exactly one implementation: eval/scripts/lib/tier_rule.js. A second copy here drifted from the
 // checker once already; this file now imports the rule instead of restating it.
 const { TIER_BOUNDS, KNOCKOUT, TIER_RANK, deriveTier } = require('./lib/tier_rule');
+const { quantities: v3Quantities } = require('./lib/v3_tier');
+const { loadLadder: loadV3Ladder } = require('./lib/severity_rank');
+
+// v3 is a REGISTERED source, but selection from it is opt-in until decision D (score mapping and knockout) is made.
+// Without --include-v3 this file behaves exactly as before, which is what keeps the committed dataset byte-identical.
+const INCLUDE_V3 = process.argv.includes('--include-v3');
+const v3arg = (n, d) => { const h = process.argv.find(a => a.startsWith(`--${n}=`)); return h ? h.slice(n.length + 3) : d; };
+const V3_INSTRUMENT = v3arg('v3-instrument', 'ec907e04beca07b5');
+const V3_MAPPING = v3arg('v3-mapping', 'quantile');
+const V3_KNOCKOUT = v3arg('v3-knockout', 'lang');
+// C (operator, 2026-12-13): the reviewer is declared by the instrument, not by a hardcoded legacy model name.
+const V3_DECLARED_REVIEWERS = new Set(['openai/gpt-6.2-sol']);
+const V3_LADDER = INCLUDE_V3 ? loadV3Ladder(path.join(ROOT, 'eval', 'steering', 'severity_ladder.json')) : null;
+
 const GEN_OF = { steeredshipped: 'gen4', steered: 'gen2', base: 'gen1', remediated: 'gen3', salvage: 'gen3', elevation: 'gen3', elevated: 'gen3', absteer: 'exp' };
 
 const ALIAS_OF = { iw: 'he', in: 'id', ji: 'yi' };
@@ -170,6 +187,72 @@ function collect() {
   return { cells, quarantined };
 }
 
+// ------------------------------------------------------------------ v3 source
+/**
+ * Walk every run tree for canonical-instrument v3 verdicts and add them as candidates.
+ *
+ * A v3 cell may only be selected if it was measured under the CURRENTLY SHIPPED directive (strict plan section E):
+ *   matching directive hash  -> kind 'steered'  (selectable when the tag has a directive)
+ *   superseded directive     -> kind 'variant'  (recorded, never selected)
+ *   no directive for the tag -> kind 'base'     (selectable when the tag has none)
+ * The score and knockout come from the declared mapping, so the dataset states which rule produced each tier.
+ */
+function collectV3(cells, steering) {
+  const sha = v => crypto.createHash('sha256').update(v, 'utf8').digest('hex');
+  const curHash = {};
+  for (const [t, d] of Object.entries(steering || {})) curHash[t] = sha((d && (d.instruction || d.text)) || '');
+  const runsDir = path.join(ROOT, 'eval', 'runs');
+  let added = 0, skippedInstrument = 0, skippedReviewer = 0, skippedSimulated = 0;
+  for (const run of listFiles(runsDir)) {
+    const base = path.join(runsDir, run, 'verdicts_v3');
+    if (!fs.existsSync(base)) continue;
+    for (const model of MODELS) {
+      const famDir = path.join(base, model.dir);
+      if (!fs.existsSync(famDir)) continue;
+      for (const file of fs.readdirSync(famDir)) {
+        if (!file.endsWith('.json')) continue;
+        const tag = file.replace(/\.json$/, '');
+        let v; try { v = JSON.parse(fs.readFileSync(path.join(famDir, file), 'utf8')); } catch { continue; }
+        if (v.simulated === true) { skippedSimulated++; continue; }
+        if (String(v.instrument_sha256 || '') !== V3_INSTRUMENT) { skippedInstrument++; continue; }
+        if (!V3_DECLARED_REVIEWERS.has(v.reviewer_model)) { skippedReviewer++; continue; }
+        if (v.status !== 'scored' && v.status !== 'language_failure') continue;
+        const q = v3Quantities(v, V3_MAPPING, V3_LADDER);
+        const knockout = V3_KNOCKOUT === 'any' ? q.veto : v.status === 'language_failure';
+        const metaPath = path.join(runsDir, run, 'meta', model.dir, `${tag}.json`);
+        let directiveSha = null, modelTag = null, options = null;
+        if (fs.existsSync(metaPath)) {
+          try { const m = JSON.parse(fs.readFileSync(metaPath, 'utf8')); directiveSha = m.directive_sha256 || m.directiveSha256 || null; modelTag = m.model || null; options = m.options || null; } catch { /* unrecorded */ }
+        }
+        const kind = curHash[tag] ? (directiveSha && directiveSha === curHash[tag] ? 'steered' : 'variant')
+                                  : 'base';
+        const cand = {
+          sourceRun: `v3:${run}`, kind, priority: 7, generation: 'gen5', arm: null,
+          score: Number(q.score.toFixed(2)), storedTier: null,
+          derivedTier: deriveTier(q.score, { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity }, knockout),
+          knockout, knockoutReason: knockout ? (v.status === 'language_failure' ? 'v3 language_failure' : 'v3 veto') : null,
+          subScores: { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity },
+          stamp: typeof v.timestamp === 'string' ? v.timestamp : null,
+          reviewerModel: v.reviewer_model || null,
+          promptTemplateId: model.promptTemplateId,
+          v3: {
+            run, instrument: v.instrument_sha256, mapping: V3_MAPPING, knockoutMode: V3_KNOCKOUT,
+            harm: q.harm, harmRate: q.harmRate,
+            translationSha256: v.translation_sha256 || null, directiveSha256: directiveSha,
+            modelTag, options, status: v.status,
+          },
+        };
+        const key = `${tag}|${model.familyId}`;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(cand);
+        added++;
+      }
+    }
+  }
+  console.log(`v3 source: ${added} candidate(s) added, skipped ${skippedInstrument} other-instrument, ${skippedReviewer} undeclared reviewer, ${skippedSimulated} simulated`);
+  return added;
+}
+
 // ------------------------------------------------------------------ selection
 function select(list, requireSteered) {
   const valid = requireSteered ? list.filter(c => c.kind === 'steered') : list.filter(c => c.kind === 'base');
@@ -183,6 +266,7 @@ function main() {
   const targets = readJson(TARGETS) || [];
   const steering = readJson(STEERING) || {};
   const { cells: corpus, quarantined } = collect();
+  if (INCLUDE_V3) collectV3(corpus, steering);
 
   const languages = {};
   const policyConflicts = [];
@@ -374,11 +458,19 @@ function main() {
   const datasetVersion = 'dsv-' + crypto.createHash('sha256').update(canonical).digest('hex').slice(0, 16);
   const contentHash = crypto.createHash('sha256').update(canonical).digest('hex');
 
-  fs.writeFileSync(OUT, JSON.stringify({ datasetVersion, contentHash, generatedBy: 'export_routing_dataset.js v2', tierRule, modelCatalog, stats, languages }, null, 2) + '\n', 'utf8');
+  const target = INCLUDE_V3 ? OUT_V3 : OUT;
+  fs.writeFileSync(target, JSON.stringify({
+    datasetVersion, contentHash,
+    generatedBy: INCLUDE_V3 ? `export_routing_dataset.js v3-source (${V3_MAPPING}/${V3_KNOCKOUT})` : 'export_routing_dataset.js v2',
+    tierRule, modelCatalog, stats, languages,
+    v3Source: INCLUDE_V3 ? { instrument: V3_INSTRUMENT, mapping: V3_MAPPING, knockout: V3_KNOCKOUT, reviewers: [...V3_DECLARED_REVIEWERS] } : undefined,
+  }, null, 2) + '\n', 'utf8');
 
   // Deterministic: no timestamps. The allowlist is frozen in content but its
   // datasetVersion pointer is refreshed so it can never go stale (review gap).
-  fs.writeFileSync(ALLOWLIST, JSON.stringify({
+  // The allowlist belongs to the SHIPPING dataset. A v3 experiment must not rewrite it, or the committed lint input
+  // changes as a side effect of looking at a candidate mapping.
+  if (!INCLUDE_V3) fs.writeFileSync(ALLOWLIST, JSON.stringify({
     rationale: 'Grandfathered negative-priming directives (D18). Generation fails on any tag outside this list.',
     datasetVersion,
     tags: [...allowed].sort(),

@@ -356,3 +356,21 @@ sits at 73 unsupported / 95 indeterminate.
 
 **Decision D remains open, and it is now a decision about the KNOCKOUT, not the score**: v3's `any critical row` veto is
 stricter than v2's `script >= 9 && ph >= 7`, and the diff shows that choice, not the score, sets the outcome.
+
+---
+
+## Progress log (night run)
+
+- **Phase 1 — done** (`3b86a3bf`). Single tier rule in `lib/tier_rule.js` (exporter + checker import it; exporter output
+  byte-identical, checker 23/4/0). `lib/v3_tier.js` bridges v3 → score/script/ph. `diff_tier_mappings.js` produced
+  `eval/reports/tier_mapping_diff_2026-12-13.{md,json}`. **Finding: the knockout decides, not the score** (naive vs
+  quantile move 68/54 vs 65/54). `naive × language-failure-only` promotes 160 and demotes 1 — unusable.
+- **Phase 2 — done.** v3 is a registered exporter source behind `--include-v3`; writes
+  `routing_dataset.v3.json`, never the shipping artifact. Directive identity decides `kind`: matching hash → `steered`,
+  superseded → `variant` (recorded, never selected), no directive → `base`. Declared reviewer
+  `openai/gpt-6.2-sol` (decision C). 2,046 candidates added, 482 cells selected from v3, 845 other-instrument
+  verdicts skipped. Default path verified **byte-identical**; `directive_lint_allowlist.json` no longer rewritten by a
+  v3 experiment. `check_v3_source.js` gates that the shipping dataset stays v3-free and that the candidate declares its
+  mapping/knockout — proved by injection (1 injected cell → FAIL), restored clean.
+- **Next: Phase 3** — strict-E representative rule inside the audit, then recount the settlement partition and replace
+  F's provisional 506–513.
