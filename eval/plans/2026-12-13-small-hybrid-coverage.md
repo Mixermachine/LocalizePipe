@@ -321,3 +321,38 @@ that recount exists.
 | F status settlement | **506–513, to be recounted under strict E** |
 | G | 0 |
 | **total** | **~518–525** until the strict-E recount replaces F's number |
+
+---
+
+## Phase 1 result — the score is a minor lever; the knockout is the decision
+
+`eval/scripts/diff_tier_mappings.js` → `eval/reports/tier_mapping_diff_2026-12-13.md` (+ `.json`). 270 non-source
+languages, canonical instrument, strict representative selection (**10 cells** rest on a verdict with no recorded
+directive hash and are flagged, not hidden).
+
+Language level, best of the two small families:
+
+| variant | up | down | unchanged | no v3 evidence |
+|---|---|---|---|---|
+| naive × any-veto | 68 | 54 | 81 | 67 |
+| **naive × language-failure-only** | **160** | **1** | 42 | 67 |
+| quantile × any-veto | 65 | 54 | 84 | 67 |
+| quantile × language-failure-only | 69 | 47 | 87 | 67 |
+
+**Three things this settles, none of them by argument:**
+
+1. **The score barely matters relative to the knockout.** Under v3's own veto, naive and quantile move almost the same
+   number of languages (68/54 vs 65/54) despite differing by ~4.5 points of median score. Whichever score is chosen, the
+   knockout is what decides.
+2. **The naive score with a lenient knockout is unusable**: **160 promotions against 1 demotion**. A mapping that
+   promotes 160 languages is not a policy, it is a rubber stamp — and it is the clearest evidence yet that the naive
+   formula (median 9.6) is too generous to ship.
+3. **`quantile × language-failure-only` is the only variant that moves both ways in a measured proportion** (69 up / 47
+   down). It is not thereby correct: its 47 demotions need the same scrutiny as its 69 promotions.
+
+**Also found:** 67 languages have **no v3 evidence on either small family**, and `cells[fam].selected` is null for a
+large share of the rest — so the "current tier" baseline itself is missing for many languages, which is why the dataset
+sits at 73 unsupported / 95 indeterminate.
+
+**Decision D remains open, and it is now a decision about the KNOCKOUT, not the score**: v3's `any critical row` veto is
+stricter than v2's `script >= 9 && ph >= 7`, and the diff shows that choice, not the score, sets the outcome.

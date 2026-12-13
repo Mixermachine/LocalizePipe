@@ -68,8 +68,9 @@ const SOURCES = [
   { name: 'absteer',        dir: 'eval/absteer_verdicts',        kind: 'variant', priority: 1 },
 ];
 
-const TIER_BOUNDS = { EXCELLENT: 9.0, GOOD: 7.5, ACCEPTABLE: 6.0 };
-const KNOCKOUT = { script: 9.0, placeholder: 7.0 };
+// The tier rule has exactly one implementation: eval/scripts/lib/tier_rule.js. A second copy here drifted from the
+// checker once already; this file now imports the rule instead of restating it.
+const { TIER_BOUNDS, KNOCKOUT, TIER_RANK, deriveTier } = require('./lib/tier_rule');
 const GEN_OF = { steeredshipped: 'gen4', steered: 'gen2', base: 'gen1', remediated: 'gen3', salvage: 'gen3', elevation: 'gen3', elevated: 'gen3', absteer: 'exp' };
 
 const ALIAS_OF = { iw: 'he', in: 'id', ji: 'yi' };
@@ -106,19 +107,6 @@ const DIRECTIVE_REWRITE_DATE = '2026-11-18T12:00:00.000Z';
 const REWRITTEN_TAGS = new Set(['ar-EG', 'ar-MA', 'hi', 'jv', 'lv', 'ml', 'sk', 'ta', 'zh-CN']);
 
 const sha256 = v => crypto.createHash('sha256').update(v, 'utf8').digest('hex');
-
-function deriveTier(score, sub, knockout) {
-  if (typeof score !== 'number') return 'NOT_EVALUATED';
-  const script = sub && typeof sub.script_fidelity === 'number' ? sub.script_fidelity : 10;
-  const ph = sub && typeof sub.placeholder_markup_integrity === 'number' ? sub.placeholder_markup_integrity : 10;
-  if (knockout || script < KNOCKOUT.script || ph < KNOCKOUT.placeholder) return 'NOT_RECOMMENDED';
-  if (score >= TIER_BOUNDS.EXCELLENT) return 'EXCELLENT';
-  if (score >= TIER_BOUNDS.GOOD) return 'GOOD';
-  if (score >= TIER_BOUNDS.ACCEPTABLE) return 'ACCEPTABLE';
-  return 'NOT_RECOMMENDED';
-}
-
-const TIER_RANK = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1, NOT_EVALUATED: 0 };
 
 function readJson(p) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } }
 function listFiles(dir) { try { return fs.readdirSync(dir).sort(); } catch { return []; } }

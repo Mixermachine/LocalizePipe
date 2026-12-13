@@ -35,8 +35,9 @@ const STRICT = ARGS.has('--strict');
 const REGENERATE = ARGS.has('--regenerate');
 
 // ---- contract constants (must mirror the exporter; divergence is the point of re-deriving)
-const TIER_BOUNDS = { EXCELLENT: 9.0, GOOD: 7.5, ACCEPTABLE: 6.0 };
-const KNOCKOUT = { script: 9.0, placeholder: 7.0 };
+// One implementation of the tier rule, shared with the exporter. This checker used to restate it, which is exactly
+// how a checker and the thing it checks drift apart: the copy cannot tell dataset drift from its own drift.
+const { TIER_BOUNDS, KNOCKOUT, deriveTier } = require('./lib/tier_rule');
 const TIER_RANK = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1, NOT_EVALUATED: 0 };
 const OK_TIERS = new Set(['ACCEPTABLE', 'GOOD', 'EXCELLENT']);
 const SMALL = ['translategemma-12b', 'index-translate-9b'];
@@ -91,16 +92,6 @@ function readRecordedRedSet() {
 const warn = (detail = '') => ({ status: 'WARN', detail });
 const fail = (detail = '') => ({ status: 'FAIL', detail });
 
-function deriveTier(score, sub, knockout) {
-  if (typeof score !== 'number') return 'NOT_EVALUATED';
-  const script = sub && typeof sub.script_fidelity === 'number' ? sub.script_fidelity : 10;
-  const ph = sub && typeof sub.placeholder_markup_integrity === 'number' ? sub.placeholder_markup_integrity : 10;
-  if (knockout || script < KNOCKOUT.script || ph < KNOCKOUT.placeholder) return 'NOT_RECOMMENDED';
-  if (score >= TIER_BOUNDS.EXCELLENT) return 'EXCELLENT';
-  if (score >= TIER_BOUNDS.GOOD) return 'GOOD';
-  if (score >= TIER_BOUNDS.ACCEPTABLE) return 'ACCEPTABLE';
-  return 'NOT_RECOMMENDED';
-}
 const readJson = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
 
 // ---------------------------------------------------------------- disk-anchored evidence
