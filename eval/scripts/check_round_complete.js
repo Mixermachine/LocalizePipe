@@ -18,9 +18,16 @@ const ROUND = argOf('round');
 const ARMS = argOf('arms', 'A0,S1').split(',').map(s => s.trim()).filter(Boolean);
 const EXPECT = Number(argOf('expect', '0')) || null;
 const FAMILY = argOf('family', 'translategemma-12b');
+// A round may share one arms file across several launches (planE measures 27b and 35b from arms_planE.json), so the
+// file is nameable instead of being derived from the round id. The default keeps every existing invocation working.
+const ARMS_FILE = argOf('arms-file', `arms_${ROUND}.json`);
+// One arms file may cover several launches (planE measures 27b and 35b from arms_planE.json), so a launch declares the
+// tags it actually measured instead of the gate demanding the whole file. Duplicating the file per family would put two
+// copies of the same text one edit away from disagreeing with each other.
+const TAGS = argOf('tags', '').split(',').map(s => s.trim()).filter(Boolean);
 if (!ROUND) { console.error('no --round'); process.exit(2); }
 
-const armsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval', 'steering', `arms_${ROUND}.json`), 'utf8'));
+const armsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval', 'steering', ARMS_FILE), 'utf8'));
 // A tag that cannot be generated at all must be DECLARED, not silently missing (rule 25). The declaration lives in the
 // round's own _coverage_exclusions.json, and the gate subtracts exactly those (tag, arm) pairs from what it demands.
 const exclusionsPath = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}`, '_coverage_exclusions.json');
@@ -34,9 +41,9 @@ if (exclusions.length) console.log(`declared exclusions in round ${ROUND}: ${exc
 let total = 0;
 for (const arm of ARMS) {
   const excluded = excludedFor(arm);
-  const allTags = Object.keys((armsDoc.arms || {})[arm] || {});
+  const allTags = Object.keys((armsDoc.arms || {})[arm] || {}).filter(t => !TAGS.length || TAGS.includes(t));
   const tags = allTags.filter(t => !excluded.has(t));
-  if (!tags.length) { problems.push(`arm ${arm} has no tags in arms_${ROUND}.json`); continue; }
+  if (!tags.length) { problems.push(`arm ${arm} has no tags in ${ARMS_FILE}`); continue; }
   if (excluded.size) console.log(`${arm}: ${excluded.size} declared exclusion(s) not required: ${[...excluded].join(',')}`);
   const dir = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}-${arm}`, 'translations', FAMILY);
   const have = new Set(fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')) : []);

@@ -1,6 +1,6 @@
 ---
 title: "Routing derivation repair: the surviving items"
-status: in_progress — phases 1–4 executed 2026-12-12; phase 5 running
+status: done — all five phases executed 2026-12-12; phase 5 returned no directive
 created: "2026-12-12T00:00:00.000Z"
 type: chore
 ---
@@ -158,7 +158,24 @@ tag — inadmissible under AGENTS §3 — and on canonical 12b it is harm **1491
 **Verify:** the decision is written in `eval/language_status.json` or the state file with its reason and its
 instrument sha, and no report claims `cnr` was recovered.
 
-## Phase 5 — `sc`, `ff`, `unr-Deva` (⏸️ authorised: 16 judge calls) — **RUNNING 2026-12-12**
+## Phase 5 — `sc`, `ff`, `unr-Deva` — **DONE 2026-12-12: no directive ships**
+
+Result in `eval/reports/planE_2026-12-12.md`. Nine cells, **9 judge calls of the 16 authorised**, none retried.
+
+| tag | harm A0 → C1 | control C0 | verdict |
+|---|---|---|---|
+| `sc` | 832 → 237 (595) | 441 | perturbation-only: the control moved it too, candidate-vs-control is inside the band |
+| `unr-Deva` | 1260 → 977 (283) | **502** | no-effect, and the control beat the candidate by 475 |
+| `ff` | 1693 → 2415 (**−722**) | 1350 | worse: rank-0 rows rose 15 → 23 |
+
+The pilot also measured a limit of the instrument: of 20 rows whose translation text is byte-identical across all
+three arms, **13 were judged differently**, including one identical string labelled `critical` in one arm and `minor`
+in the other two. Per-row codes are therefore not independent measurements of the row text, which bounds every
+per-row claim in this programme, not only these three tags.
+
+Original authorisation text follows, kept for the record.
+
+---
 
 These are the only three no-directive targets whose harm is low enough on their best family that a measured gain
 could plausibly land them inside ACCEPTABLE, and whose dominant defect is one a directive can address:
