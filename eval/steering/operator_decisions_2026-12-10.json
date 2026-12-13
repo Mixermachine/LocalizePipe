@@ -40,6 +40,18 @@
       ],
       "not_part_of_this": "ku. Its favourable 177 came from index-translate-35b, the base tag rather than -opt (AGENTS 3) under instrument 4916a343; on the canonical 12b cell ku is harm 1491 with 13 rank-0 rows.",
       "reopenRequires": "Either a scored cell for cnr under the shipping rule (score >= 6.0, script >= 9.0, ph >= 7.0), or a deliberate harm-to-tier conversion defined for all tags."
+    },
+    {
+      "id": "sc-round3-text",
+      "decision": "Adopt the round-3 LLM-authored steering text for sc (eval/steering/arms_sc_r3.json, arm R3) as the measured best text for the language, recorded as UNPROVEN and NOT shipped: sc has no routing tier, so the text cannot reach a user, and writing it into the generated Kotlin would modify tracked files under src/ for a language the product does not route to.",
+      "why": "Three measured rounds on translategemma-27b took sc from harm 832 (empty prompt) to 164 with rank-0 rows 8 -> 1/44 and critical rows 10 -> 1, monotone across rounds. The gain over the previous best (C1, 237) is 73, inside the 335 band, so this is a preference by the pre-registered ordering (rank-0, then critical, then grammar), not a certified improvement. It pays for the gain in meaning (6 vs C1 2) and register (5 vs 0), which is recorded as the first thing to revisit before any shipment.",
+      "consequences_accepted": [
+        "sc stays UNSUPPORTED_LOCAL: no tier change, no routing, no user-visible effect",
+        "the stored routing verdict for sc (score 1.0-3.45, script_fidelity 1-3.5) comes from a November base-tag run and no longer describes the model; it is recorded as stale, not corrected here",
+        "R3 is not certified and must not be quoted as an improvement over C1 beyond the pre-registered ordering",
+        "the source for a tier decision is a fresh scored cell under the shipping rule, not another text"
+      ],
+      "recorded_reason": "eval/reports/sc_three_rounds_2026-12-13.md; eval/steering/sc_rounds_2026-12-13.md"
     }
   ],
   "pending": [
