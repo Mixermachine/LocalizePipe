@@ -39,7 +39,7 @@ function discoverRounds() {
   const runs = path.join(ROOT, 'eval', 'runs');
   const out = {};
   for (const d of fs.readdirSync(runs)) {
-    const m = /^steering-sc-(r\d)-(.+)$/.exec(d);
+    const m = /^steering-sc-(r\d[b]*)-(.+)$/.exec(d);
     if (m) out[m[1].toUpperCase() + ':' + m[2]] = d;
   }
   return out;

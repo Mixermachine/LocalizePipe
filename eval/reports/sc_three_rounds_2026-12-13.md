@@ -17,9 +17,10 @@
 
 All counts are rows out of 44. harm is the severity-weighted total, lower is better.
 
-**R3 is adopted** under the pre-registered ordering (rank-0 first, then critical rows, then grammar). It is the lowest
-harm ever measured on `sc` by any arm, 73 below the previous best C1 — **inside the 335 band, so a preference, not a
-certified improvement.** Nothing here is certified.
+**WITHDRAWN, same day — see "Replicate" below.** R3 first searched as an adoption on a 73-point margin over C1, inside
+the band. A re-judgement of **byte-identical** input then scored the same cell at harm 448 instead of 164 (a 284-point
+swing on the same bytes), so R3 and C1 are indistinguishable and nothing selects one over the other. The three rounds
+cannot be ordered by harm at all; only "the round-3 text beats the empty prompt in both draws" survives.
 
 ## What the three rounds established
 
@@ -81,6 +82,28 @@ product routes on was measured before the model could do this, and no code path 
 **not** in `custom_steering_instructions.json`: `sc` has no routing tier, so the text would change nothing for a user,
 and writing it into the generated Kotlin would touch four tracked files under `src/` (AGENTS §2, rules 87–88) for a
 language the product does not route to.
+
+## Replicate: the 284-point same-bytes swing
+
+The R3 cell was regenerated and re-judged. Generation produced **44/44 byte-identical strings** (same `directive_sha256`,
+same `translation_sha256`, same options), so the second cell tested nothing but the judge.
+
+| arm | harm | rank-0 | wrong-language | grammar | critical |
+|---|---|---|---|---|---|
+| R3 (draw 1) | 164 | 1 | 1 | 5 | 1 |
+| R3B (draw 2, identical bytes) | **448** | 4 | 1 | 11 | 4 |
+
+Same severity on 38/44 rows, same code set on 33/44. Six rows changed severity, including
+`Automatically search for 320kbps…` **ok → major**, `A full synchronization…` **minor → critical**,
+`Hello {username}…` **major → critical**, `%1$s: %2$d items remaining` **major → uncertain**.
+
+**Consequences.**
+- The adoption of R3 over C1 is **withdrawn** (pre-registered rule: withdraw if harm differs by >100 or rank-0 by 2+).
+- Every cross-round delta (477 → 369 → 164; 73 vs C1) is smaller than this swing. They are **unresolved**, not refuted.
+- What survives: R3's text beats the empty prompt in **both** draws (832 vs 164 and 832 vs 448, both beyond the 335
+  band), with dominance failing in both.
+- Generation is deterministic at temperature 0, so all variance is judge variance. **One call per cell cannot compare
+  texts under ~300 harm.** Further `sc` comparisons need repeated judgements per cell — judge calls, not generations.
 
 ## Next action this result implies
 

@@ -43,15 +43,19 @@
     },
     {
       "id": "sc-round3-text",
-      "decision": "Adopt the round-3 LLM-authored steering text for sc (eval/steering/arms_sc_r3.json, arm R3) as the measured best text for the language, recorded as UNPROVEN and NOT shipped: sc has no routing tier, so the text cannot reach a user, and writing it into the generated Kotlin would modify tracked files under src/ for a language the product does not route to.",
+      "decision": "WITHDRAWN 2026-12-13, same day: the round-3 text is NOT adopted over C1. The R3 cell was re-judged from byte-identical input (44/44 identical target strings, identical translation_sha256, identical instrument ec907e04) and scored harm 448 instead of 164 - a 284-point swing on the same bytes. That is 4x the 73-point margin the adoption rested on, so R3 and C1 are indistinguishable on this evidence. The text remains the best-documented text for sc but nothing selects it over the previous best.",
       "why": "Three measured rounds on translategemma-27b took sc from harm 832 (empty prompt) to 164 with rank-0 rows 8 -> 1/44 and critical rows 10 -> 1, monotone across rounds. The gain over the previous best (C1, 237) is 73, inside the 335 band, so this is a preference by the pre-registered ordering (rank-0, then critical, then grammar), not a certified improvement. It pays for the gain in meaning (6 vs C1 2) and register (5 vs 0), which is recorded as the first thing to revisit before any shipment.",
       "consequences_accepted": [
-        "sc stays UNSUPPORTED_LOCAL: no tier change, no routing, no user-visible effect",
-        "the stored routing verdict for sc (score 1.0-3.45, script_fidelity 1-3.5) comes from a November base-tag run and no longer describes the model; it is recorded as stale, not corrected here",
-        "R3 is not certified and must not be quoted as an improvement over C1 beyond the pre-registered ordering",
-        "the source for a tier decision is a fresh scored cell under the shipping rule, not another text"
+        "sc stays UNSUPPORTED_LOCAL with no tier change - unchanged by this withdrawal",
+        "the three LLM-authored rounds cannot be ordered by harm: their deltas (477-369-164, and 73 vs C1) are all smaller than the judge swing on identical bytes",
+        "what survives is only that the round-3 text beats the empty prompt in BOTH draws (832 vs 164 and 832 vs 448, both beyond the 335 band)",
+        "one judgement per cell is not a measurement for margins below ~300; repeated judgements are required before any further text-to-text comparison on sc",
+        "the stored routing verdict for sc (score 1.0-3.45, script_fidelity 1-3.5, 2026-11-10) is stale and is recorded as stale, not corrected here"
       ],
-      "recorded_reason": "eval/reports/sc_three_rounds_2026-12-13.md; eval/steering/sc_rounds_2026-12-13.md"
+      "recorded_reason": "eval/reports/sc_three_rounds_2026-12-13.md; eval/steering/sc_rounds_2026-12-13.md",
+      "withdrawn": true,
+      "withdrawn_at": "2026-12-13",
+      "withdrawn_because": "eval/runs/steering-sc-r3b-R3B: identical bytes, second judgement, harm 448 vs 164; 6 of 44 rows changed severity and 11 changed code set under the same instrument."
     }
   ],
   "pending": [
