@@ -74,8 +74,10 @@ const pass = (detail = '') => ({ status: 'PASS', detail });
 function readRecordedRedSet() {
   try {
     const raw = fs.readFileSync(RECORDED_RED_SET);
-    const sha = crypto.createHash('sha256').update(raw).digest('hex');
-    const sidecar = fs.readFileSync(RECORDED_RED_SET + '.sha256', 'utf8').trim().split(/\s+/)[0];
+    // Hash the LF-normalised bytes. core.autocrlf rewrites this file to CRLF on checkout, so hashing the raw bytes
+    // would make the sidecar fail on a fresh clone for a reason that has nothing to do with the counts.
+    const sha = crypto.createHash('sha256').update(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+    const sidecar = fs.readFileSync(RECORDED_RED_SET + '.sha256', 'utf8').replace(/\r\n/g, '\n').trim().split(/\s+/)[0];
     if (sidecar !== sha) {
       return { error: `${path.basename(RECORDED_RED_SET)} sha ${sha.slice(0, 12)} does not match its sidecar ${String(sidecar).slice(0, 12)} - the recording was edited` };
     }
