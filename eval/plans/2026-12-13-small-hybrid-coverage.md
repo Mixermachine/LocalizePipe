@@ -37,24 +37,31 @@ boundary cases (script 8.9/9.0, ph 6.9/7.0, score 5.99/6.0) tested explicitly; i
 
 **Cost: 0 judge calls, but it is an instrument decision that needs operator sign-off before it is implemented.**
 
-## R3 — Measure the configuration the product actually runs
+## R3 — The product must run the reference profile, not the other way round
 
 **Measured defect.** Production sends `temperature` (default **0.1**) and optionally `num_gpu`
 (`LocalAiTranslationService.kt:740-748`); it sends **no** `top_p`, **no** `num_predict`, **no** `num_ctx`. Evaluation
-measures `temperature 0, top_p 1, num_predict 512, num_ctx 2048`. Every claim in this repository is therefore about a
-profile the product does not use.
+records `temperature 0, top_p 1, num_predict 512, num_ctx 2048`.
 
-**Done when** one of the two branches is chosen, recorded, and reflected everywhere:
+**The direction is not a choice.** The product's 0.1 default is a lagging artefact, and this repository has already
+ruled on it: `eval/runs/arm-t01-temperature-0.1/QUARANTINE.md` — *"temperature 0.1 is not reproducible. A benchmark whose
+purpose is to rank models per language must not carry a sampling draw it cannot replay, and quoting tiers to two
+decimals off such a draw is indefensible. The `-opt` Modelfiles in this repo already pin `temperature 0.0`; this arm does
+not."* An earlier attempt to run the benchmark at 0.1 is quarantined for exactly this reason. Adapting the evaluation to
+the product's default would re-open a decision that has already been closed, and would destroy the property that makes
+the rest of this requirement set possible: **generation at temperature 0 is deterministic** (measured — a regenerated
+cell was byte-identical on 44/44 rows, same `translation_sha256`).
 
-- **R3a — change the product to the measured profile** (temperature 0, and send the same options). Generation becomes
-  deterministic, which also removes the draw-to-draw ambiguity from R5. Requires a `src/` change and operator
-  authorisation (AGENTS §2).
-- **R3b — measure at the production profile** (temperature 0.1). Non-deterministic generation, so every cell needs
-  repeated samples, and the judged cell is a distribution, not a draw. This multiplies R6's cost by the number of
-  repeats and must be budgeted as such.
+**Done when.** The product sends the reference profile: `temperature 0`, and the same decoding options the evaluation
+records. This is a `src/` change requiring explicit operator authorisation (AGENTS §2), and it is the *only* sanctioned
+direction. The evaluation does not move.
 
-**Verified by.** A gate asserting the options recorded on the measured cells equal the options the product sends.
-**Cost: 0 calls for R3a; R3b is a multiplier on R6, not an addend.**
+**If sampling is genuinely wanted in the product**, that is a **candidate configuration to be measured as a variant arm**
+— the way `arm-t01` already exists as an arm — never a reason to lower the reference. A sampled product configuration
+would then have to earn its place against the deterministic one on measured evidence.
+
+**Verified by.** A gate asserting the request payload the product builds equals the options recorded on the measured
+cells, and a test asserting the default temperature is 0. **Cost: 0 judge calls; one `src/` change with authorisation.**
 
 ## R4 — Provenance-keyed cells
 
@@ -149,7 +156,7 @@ the directive-identity check, and fails on any drift. The report is generated fr
 |---|---|---|---|
 | R1 instrument pin | 0 | 0 | — |
 | R2 v3→tier bridge | 0 | 0 | **operator: adopt the bridge** |
-| R3 shipping configuration | 0 (R3a) / ×N (R3b) | 0 | **operator: R3a or R3b** |
+| R3 product runs the reference profile | 0 | 0 | **operator: authorise the `src/` change** |
 | R4 provenance keys | 0 | 0 | — |
 | R5 concordance rule | — (inside R6) | 0 | — |
 | R6 settle 540 cells | **502** (recounted) | 1–145 | — |
