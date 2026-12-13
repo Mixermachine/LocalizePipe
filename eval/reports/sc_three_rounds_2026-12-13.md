@@ -52,15 +52,19 @@ So the stored verdict is **stale**, not a measurement of the model in its curren
 recorded for `ko` and it affects **73 tags** whose stored `script_fidelity` is below the knockout while their December
 cell is essentially in the right language.
 
-**Therefore the answer to "should we stop trying to improve `sc`" is: stop writing text — it is now near its floor —
-and fix the verdict.** Three rounds have shown the language is not the obstacle. The obstacle is that the number the
-product routes on was measured before the model could do this, and no code path converts current harm into a tier
-(phase-4 finding: `deriveTier`/`KNOCKOUT`/`TIER_BOUNDS` read stored cells, and no harm→tier conversion exists).
+**Therefore the answer to "should we stop trying to improve `sc`" is: stop writing text — three unrelated texts land
+in a band the instrument cannot resolve, and the language is not the obstacle.** What the stored number says about the
+language is stale: it was measured before the model could do this (November 2026-11-10, `run: base`), and no code path
+converts current harm into a tier (phase-4 finding: `deriveTier`/`KNOCKOUT`/`TIER_BOUNDS` read stored cells, and no
+harm→tier conversion exists).
 
 ## Limits on this result
 
-- **Not certified.** 164 vs 237 is 73, far inside the 335 band. Adopting R3 is a preference expressed by the
-  pre-registered ordering, not a demonstrated improvement over C1.
+- **Withdrawn as a text choice.** R3 was briefly preferred over C1 on 164 vs 237; the replicate below scored the same
+  bytes at 448, so R3 and C1 are indistinguishable and nothing selects between them. See "Replicate".
+- **All three rounds are one judgement per cell.** Temperature 0 makes generation deterministic (proved by the
+  replicate: 44/44 identical strings), so the whole variance is judge variance — and a re-judgement of identical
+  bytes moved harm by 284. No cross-round delta here is larger than that.
 - **One draw per arm.** Temperature 0 gives one sample per cell; the judge re-judges identical text differently on
   65 % of rows, so a small code-count difference between arms is not necessarily attributable to the text.
 - **One family.** `index-translate-9b`, `12b` and `35b` all collapse to `language_failure` on `sc`; nothing here says
@@ -71,17 +75,18 @@ product routes on was measured before the model could do this, and no code path 
 - **R3 pays in register and semantic precision.** Meaning 6 vs C1's 2 is a real regression for user-facing text and is
   the first thing to look at if the text is ever shipped.
 
-## Adopted text (`sc`, unshipped)
+## Round-3 text (`sc`, withdrawn as a choice, unshipped)
 
 > Render into Sardinian on the Logudorese base, keeping every idea and carrying the original content words over as
 > they stand, so Sardinian arrives through endings, articles and agreement. Draw each word from Sardinian usage,
 > spelled Sardinian, with articles su, sa, sos, sas, plurals in -s, and that same article shape after a preposition.
 > Buttons take a short imperative.
 
-58 words. It lives in `eval/steering/arms_sc_r3.json` as arm `R3`, which is the record of what was measured. It is
-**not** in `custom_steering_instructions.json`: `sc` has no routing tier, so the text would change nothing for a user,
-and writing it into the generated Kotlin would touch four tracked files under `src/` (AGENTS §2, rules 87–88) for a
-language the product does not route to.
+58 words. It lives in `eval/steering/arms_sc_r3.json` as arm `R3`, which is the record of what was measured. **It is not
+adopted**: the decision `sc-round3-text` is marked withdrawn. Its one surviving property is that it beats the empty
+prompt in both draws. It is **not** in `custom_steering_instructions.json`: `sc` has no routing tier, so the text would
+change nothing for a user, and writing it into the generated Kotlin would touch four tracked files under `src/`
+(AGENTS §2, rules 87–88) for a language the product does not route to.
 
 ## Replicate: the 284-point same-bytes swing
 
