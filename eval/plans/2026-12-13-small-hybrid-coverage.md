@@ -198,3 +198,79 @@ them, more judging adds archive, not evidence.
 2. **Which model is the product** — `-opt` per AGENTS §3, which means the catalog and router must change.
 3. **Whether 47 currently-supported languages may be demoted** by an honest harm→tier mapping, and what a RED language
    may do at runtime beyond today's refuse-unless-overridden.
+
+---
+
+## Decisions recorded (operator, 2026-12-13)
+
+### A — tag identity accepted, temperature 0 fixed
+
+Model identity for this claim is the **model tag plus temperature 0**. No per-cell digest differentiation, no
+Modelfile-hash gating: the operator's position is that the tags are not differentiated and 0 is the fixed temperature.
+The product is to run **temperature 0** as well, later, in the plugin — which is R3, and it removes the only reason a
+digest would have been load-bearing (a mutable decoding profile). Consequence for this plan: A.2 and A.3 are **cancelled**;
+the report records tag identity as the accepted standard and says so plainly, so a later re-pull is a known and
+recorded limitation rather than a silent one. **Cost: 0 calls.**
+
+### C — `gpt-6.2-sol` accepted for v3; the thinking effort must be pinned
+
+`ELIGIBLE_REVIEWERS` is a hardcoded legacy allowlist naming `router-group/gemini-3.8-flash-high`; **0 of 2,891 v3
+verdicts** use it, and **2,891 of 2,891** use `openai/gpt-6.2-sol`. The allowlist is stale, not the judge. Eligibility
+becomes **declared by the instrument**, not by an old model name. **Cost: 0 calls, no re-judging.**
+
+The thinking effort is a real gap and it is not where a reader would look. `reviewer_thinking: medium` is recorded in
+**2,891 of 2,891** verdicts, but `eval/judge_policy_v3.json` has **no thinking field at all** — the value is a runtime
+parameter (`pool_v3.js:222`). So two runs at different efforts can claim the same policy and the same instrument hash.
+
+**Warning before this is actioned:** `judge_policy_v3.json` is part of the canonical instrument composite. Adding a
+`thinking: medium` field changes `policy_sha256` and therefore the instrument hash, which would orphan the 2,891
+verdicts that are currently canonical on `ec907e04beca07b5`. The same trap the `format_markup` revert already hit. So
+there are two honest ways to pin it, and the operator should choose:
+
+- **C.1 declare it beside the policy** in an instrument-composition file that the hash references, leaving
+  `judge_policy_v3.json` byte-identical — the instrument does not move, and a later effort change still moves it.
+- **C.2 amend `judge_policy_v3.json` and accept a new instrument hash**, re-declaring the 2,891 verdicts as produced by
+  the same prompt with the same effort, now explicitly stated.
+
+Also noted, unrelated but real: `eval_model_slug` is `undefined` on **16** verdicts.
+
+### D — the harm → 0–10 translation already exists; use it
+
+The operator asked whether one exists. **It does**, and it has been measured
+(`eval/reports/routing_score_calibration_regen-2026-12-04.json`, produced by
+`analyse_routing_score_calibration.js`):
+
+| mapping | formula / anchors | result |
+|---|---|---|
+| naive | `score = 10 × (1 − harm / (N × cost0))` | median **9.6**, **72.6 %** of cells ≥ 9 — far more generous than the reference |
+| **quantile-matched** | harmRate → v2 score: `0.0011→10`, `0.0075→8.89`, `0.0143→7.91`, `0.0398→5.09`, `0.1107→1.5`, `0.3464→1`, `0.8034→1` | reproduces the v2 distribution by construction (median 5.09) |
+
+**Measured consequence of the quantile mapping:** of 144 comparable languages, **73 change tier — 8 demoted**
+(`ba`, `fa-AF`, `gd`, `ha`, `ig`, `is`, `mi`, `om`) and **12 promoted** (`as`, `fo`, `fr`, `ji`, `ka`, `km`, `ky`, `ml`,
+`mn`, `mo`); **82 languages are excluded as mixed-instrument** and become comparable only once B and C are settled.
+
+So D is not "invent a score": it is **adopt the quantile mapping, accept or contest its 20 named language changes, and
+resolve the 82 mixed-instrument languages**. The naive formula is documented and rejected for being generous. The "47
+demotions" this plan previously quoted came from a different veto-based variant and is **not** this measurement.
+
+### G — three intents recorded as pending, no calls
+
+1. **38 partial** (RED because some family is unmeasured, possibly a heavy family small hybrid never selects): refuse, or
+   exempt from the four-family floor for a two-family delivery claim?
+2. **57 unmeasurable**: best-effort fallback (today's behaviour) or refusal? "Cannot measure" is not "is bad".
+3. **8 capped-by-heavy**: refuse in small hybrid when extended hybrid could serve them?
+
+Recorded as unanswered. They change what users see, not what can be measured.
+
+### Effect on the cost table
+
+| item | judge calls |
+|---|---|
+| A | **0** (cancelled) |
+| B register v3 source | 0 |
+| C judge cohort | **0** (declare, no re-judge) + thinking pin (0 calls, one instrument decision) |
+| D score policy | 0 + adopt quantile mapping, review 20 named changes, resolve 82 mixed-instrument |
+| E representative cell | 0 |
+| F status settlement | **506–513** |
+| G | 0 |
+| **total** | **506–513 judge calls**, one instrument decision (C.1 vs C.2), one tier-mapping decision (D) |
