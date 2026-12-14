@@ -631,11 +631,14 @@ All must record `options` (temperature 0) in meta.
   Operator decision A accepts tag identity; recorded as a limitation, not a blocker.
 - 1 unverified directive: `xsr-Tibt/12b`. ms-Arab/12b audit state is still `SETTLED_SCORED` from the unprovable
   `ms4-A0r2` run while Phase 6 recorded truncation — the retry decides which record stands.
-- **Legacy v2 temperature: 0.0, per the original plans.** `eval/plans/2026-11-09-translategemma-quality-evaluation-plan.md:151`
-  (`Options: temperature 0.0, num_predict 256`) and `eval/plans/2026-11-10-translategemma-quality-evaluation-plan.md:83`
-  (`PARAMETER temperature 0.0`); the Dec sweeps print `temperature=0` in their headers. The only 0.1 run in the tree is
-  `arm-t01-temperature-0.1`, quarantined. The v2 verdict files themselves carry no options field, so this rests on the
-  plan, not on per-cell provenance. A `cellState` hole remains: null `meta.options` skips the temperature check, so
+- **Legacy "v2" is two campaigns and its temperature is only partly recorded.** The 2026-11-09 plan is the **25-string**
+  campaign (eval/translations 25 rows, 2026-11-10; eval/verdicts 924 files reviewed by gemini-3.8-flash-high,
+  2026-11-10..12); its runner `run_ollama_translations.js:341` pins `temperature: 0.0`, and
+  `eval/plans/2026-11-10-translategemma-quality-evaluation-plan.md:83` says `PARAMETER temperature 0.0`. The
+  `steeredshipped` v2 evidence is a different **44-row** campaign (reviewer glm-5.3, Nov 18) whose translation files are
+  bare arrays with **no provenance at all** (no model/options/temperature). The Dec sweeps log `temperature=0`;
+  the only 0.1 run is `arm-t01-temperature-0.1` (quarantined). So v2 is not 0.1, but only the 25-row half is provable —
+  another reason it is not load-bearing for the delivery. A `cellState` hole remains: null `meta.options` skips the temperature check, so
   10 representative cells with `options: null` (8 settled, `sc`/`za` 9b staged) are not temperature-proven.
 
 **Generate (local, free): 9 stale-prompt cells + `grt-Beng/12b` + ms-Arab retry = 11 generations. Judge: 675 calls
