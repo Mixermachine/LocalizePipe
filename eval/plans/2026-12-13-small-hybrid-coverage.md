@@ -478,3 +478,37 @@ directive.
 **The flip rate on this small, clean sample is 2/5 = 40 %.** That is the number the settlement sweep has to be budgeted
 against: at that rate, roughly two in five cells needing a second draw will need a third, and some will end
 `INDETERMINATE`. The 674-call estimate is a floor, not a total.
+
+## FINAL RATING RULE (operator, 2026-12-13) — supersedes the 0–10 score in section D
+
+The 0–10 intermediate score is retired for the small-hybrid tier. The tier is decided directly from the harm budget
+of a cell. `harmRate = harm / (N × 100)` where `harm` comes from `severity_rank.rowRanks` and the declared ladder
+(`eval/steering/severity_ladder.json`: critical 100, major meaning 10, grammar 3, form 1, clean 0).
+
+**A cell is `NOT_RECOMMENDED` if any of:**
+- cell status is `language_failure` (whole cell wrong language / untranslated ≥ 80 % of rows);
+- `script_fidelity < 9.0` (script contamination or drift);
+- `placeholder_markup_integrity < 7.0`.
+
+**Otherwise, by harm budget:**
+
+| rating | harmRate | plain meaning on a 44-row cell |
+|---|---|---|
+| EXCELLENT | ≤ 0.0231 | ≤ ~1 critical defect equivalent (≤ 102 harm points) |
+| GOOD | ≤ 0.0687 | ≤ ~3 critical defect equivalents (≤ 302 harm points) |
+| ACCEPTABLE | ≤ 0.1205 | ≤ ~5 critical defect equivalents (≤ 530 harm points) |
+| NOT_RECOMMENDED | > 0.1205 | more than ~5 critical defect equivalents |
+
+The cut points are the rebuilt quantile anchors' score equivalents inverted at 9.0 / 7.5 / 6.0, so `6.0 ⇔ 0.1205`,
+`7.5 ⇔ 0.0687`, `9.0 ⇔ 0.0231`. The anchors were rebuilt with the production harm function (severity-adjusted
+`rowRanks`) over the canonical small-family population only; the earlier anchors (code-only ranking, mixed-instrument
+fit) are rejected and must not be used.
+
+**Deliberately NOT included:** the "strict gates" proposed by the flash reviewers and Kimi 1 (any critical unreadable
+or placeholder row → NOT_RECOMMENDED; U/N ≥ 0.1 → NOT_EVALUATED). That is the any-critical-row veto the operator
+already rejected when choosing *language-failure only* as the knockout. Decision: **no** — it would cost 13 languages
+(`cnr, cs, az, my, eu, jv, lo, ml, mt, tl, …`) and reinstate a veto by another name.
+
+**Caveat the delivery report must carry:** the cuts inherit v2's 6.0 / 7.5 / 9.0 placement in-sample on the canonical
+small-family population. The rating is a declared policy repricing in harm units, not an externally validated quality
+scale.
