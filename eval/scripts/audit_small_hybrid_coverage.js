@@ -110,6 +110,9 @@ function classify(tag, fam) {
     const st = sameBytes[0].status === 'scored' ? 'SETTLED_SCORED' : 'SETTLED_REFUSED';
     return { state: st, cost: 0, provenance };
   }
+  // The plan's rule: disagreement gets a third judgement, and a split that survives three is INDETERMINATE - a
+  // recorded outcome, not a missing one. bjn-Latn/9B is the first cell to reach it (2-1 on byte-identical input).
+  if (sameBytes.length >= 3) return { state: 'INDETERMINATE', cost: 0, provenance };
   if (sameBytes.length >= 2) return { state: 'CONFLICT', cost: 1, provenance };
   return { state: 'SINGLE', cost: 1, provenance };
 }
@@ -133,6 +136,7 @@ for (const r of rows) {
     cost += f.cost;
     if (f.state === 'SINGLE') work.single.push(`${r.tag}/${fam}`);
     if (f.state === 'CONFLICT') work.conflict.push(`${r.tag}/${fam}`);
+    if (f.state === 'INDETERMINATE') (work.indeterminate = work.indeterminate || []).push(`${r.tag}/${fam}`);
     if (f.state === 'NONCANON_ONLY') work.noncanon.push(`${r.tag}/${fam}`);
     if (f.state === 'NOTHING') work.nothing.push(`${r.tag}/${fam}`);
     if (f.provenance) {
@@ -145,7 +149,7 @@ const cellCount = rows.length * FAMILIES.length;
 
 console.log(`small-hybrid coverage — ${targets.length} targets (${targets.filter(t => !isSource(t)).length} non-source), ${FAMILIES.length} families, instrument ${INSTRUMENT}\n`);
 console.log('state distribution (non-source cells):');
-for (const s of ['SETTLED_SCORED', 'SETTLED_REFUSED', 'SINGLE', 'CONFLICT', 'NONCANON_ONLY', 'NOTHING']) {
+for (const s of ['SETTLED_SCORED', 'SETTLED_REFUSED', 'INDETERMINATE', 'SINGLE', 'CONFLICT', 'NONCANON_ONLY', 'NOTHING']) {
   console.log(`  ${s.padEnd(16)} ${String(counts[s] || 0).padStart(3)}`);
 }
 console.log(`  ${'SOURCE (excluded)'.padEnd(16)} ${String(rows.filter(r => isSource(r.tag)).length * FAMILIES.length).padStart(3)}`);
