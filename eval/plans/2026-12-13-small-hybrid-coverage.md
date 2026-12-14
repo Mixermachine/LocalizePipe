@@ -406,3 +406,17 @@ judged only by a superseded instrument.
 
 **Provenance gaps found:** 10 settled/single cells have no recorded options (they feed Phase 6), and 1 has an unverified
 directive.
+
+- **Phase 4 — driver built, BLOCKED at staging.** `settle_cells.js` selects the next settlement draws, copies the
+  representative translation **byte-for-byte** and records the expected `translation_sha256`; on a 3-cell pilot every
+  staged file hashed to the audited sha, which is the property the whole concordance rule depends on. It is blocked
+  because `stage_steering_arm_runs.js` **re-serialises** rows (`delivery: 'raw'`, model, renamed fields), so the staged
+  file's sha differs from the original and the draw would not be concordant. Along the way it exposed a real tooling
+  defect — `cellShape`/staging read only index-keyed objects, so **array-form translations could never be staged or
+  re-judged** ("0/44 rows"); fixed in `lib/cell_shape.js`. The viable path is identified and does not need staging at
+  all: drive the judge worker with explicit `--trans`/`--out`, exactly as `run_pilot.js:231` does. One more step.
+- **Phase 5 — done.** `eval/judge_instrument_declaration.json` declares `openai/gpt-6.2-sol @ medium` on
+  `ec907e04beca07b5`, with composition hashes for the prompt, policy and validator, and the reason the effort is
+  declared **beside** the policy rather than inside it (editing the policy would orphan all 2,891 verdicts).
+  `check_judge_effort.js` verifies the declaration against disk and against every canonical verdict: **2,046 checked, 0
+  contradicting**. Proved by injection — declaring `high` instead of `medium` failed **2,046 of 2,046**, then restored.

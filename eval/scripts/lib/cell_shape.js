@@ -19,6 +19,14 @@ function isEmptyRow(row) {
  * @returns {{complete: boolean, why: string|null, count: number}}
  */
 function cellShape(rows) {
+  // Two on-disk shapes exist: an index-keyed object (steering rounds) and a bare array of 44 rows (the ms waves and
+  // the legacy trees). Only the first could be staged, so a complete array-form cell was refused as "0/44 rows" and
+  // could never be re-judged - which blocks settlement of exactly the cells that need a second draw.
+  if (Array.isArray(rows)) {
+    const asObject = {};
+    rows.forEach((r, i) => { asObject[i] = r; });
+    rows = asObject;
+  }
   const indices = Object.keys(rows || {}).map(Number).sort((a, b) => a - b);
   if (indices.length !== corpus.length) {
     return { complete: false, why: `not row-complete (${indices.length}/${corpus.length} rows)`, count: indices.length };
