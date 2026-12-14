@@ -65,6 +65,24 @@
       "state": "under review by two kimi-k3.1-pro:low reviewers, 2026-12-10",
       "blocks": "the certification verdict for tt-Latn, which is LCB 1244 vs MDES 661 under known-sigma and 446 vs 446 under a t interval",
       "operator_words": "I have no idea if this is good or bad"
+    },
+    {
+      "id": "red-38-partial",
+      "question": "The 38 RED languages that are red only because a family is unmeasured - possibly a HEAVY family SMALL_HYBRID never selects - should they be refused in small hybrid, or exempted from the four-family floor for a two-family delivery claim?",
+      "blocks": "the RED population definition for the small-hybrid delivery statement",
+      "recorded_reason": "Measured: RED = 73 red-floor + 38 unmeasured-family + 8 capped-by-heavy (verify_routing_contract.js, red set 9184372a)."
+    },
+    {
+      "id": "red-57-unmeasurable",
+      "question": "The 57 languages no family can measure (no sourceable strings): best-effort fallback (today: NotMeasured -> fallbackTag) or refusal?",
+      "blocks": "the runtime contract for unmeasurable languages",
+      "recorded_reason": "Cannot-measure is not the same claim as is-bad; today they take the best-effort branch while below-bar languages are refused unless the operator enables the override."
+    },
+    {
+      "id": "red-8-capped",
+      "question": "The 8 languages where a heavy family reaches ACCEPTABLE but SMALL_HYBRID forbids heavy: refuse them in small hybrid, or surface them as a mode upgrade?",
+      "blocks": "whether a refusal is the right user experience when another mode could serve them",
+      "recorded_reason": "Small hybrid never loads 27B/35B by design (RoutingMode.neverEscalates), so a capped language is red in this mode only."
     }
   ]
 }

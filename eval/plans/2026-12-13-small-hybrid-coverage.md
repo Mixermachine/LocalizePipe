@@ -420,3 +420,26 @@ directive.
   declared **beside** the policy rather than inside it (editing the policy would orphan all 2,891 verdicts).
   `check_judge_effort.js` verifies the declaration against disk and against every canonical verdict: **2,046 checked, 0
   contradicting**. Proved by injection — declaring `high` instead of `medium` failed **2,046 of 2,046**, then restored.
+
+- **Phase 4 — UNBLOCKED and proven.** The settlement re-judge now works end to end via the worker's own `--trans`/`--out`
+  path (never through staging, which re-serialises and would change the bytes). Two real defects were found and fixed on
+  the way: `runState.cellState` requires an **array** translation while `cellShape` required an object, and the pool
+  silently dropped cells whose sibling `meta` was missing — `skipped.invalid` was not in its log line at all, so it
+  reported "drained to zero" when it meant "I could not read these". Both are fixed; the pool now says
+  "3 not stage-complete". A metas-path mismatch (`RUN_ROOT/meta` = `eval/runs/settle-1-V/meta`, not the steering-
+  prefixed dir) was the last piece.
+  **First real settlement draw spent 1 call**: `bjn-Latn`/9B re-judged from byte-identical bytes and the cell is a
+  **2–1 split** — the identical-bytes instability reproduced on a cell selected for exactly that reason. Under the plan's
+  rule a persistent split is `indeterminate`, so the audit still needs an `INDETERMINATE` state distinct from `CONFLICT`
+  (next small step, 0 calls).
+- **Phase 7 part 1 — done.** `eval/runs/steering-settle-1/_coverage_exclusions.json` declares the 9 gaps (per-tag other
+  small family + the two heavy families) with kinds and reasons; `check_measurement_coverage.js --round=settle-1`
+  passes: "every measured tag covers 4 families, or its gap is declared with a reason".
+- **Phase 7 part 2 — done.** The three RED intents are recorded as pending operator decisions
+  (`red-38-partial`, `red-57-unmeasurable`, `red-8-capped`); `check_operator_decisions.js` reports 5 decided / 4 pending.
+- **Phase 7 part 3 — blocked on D.** Re-recording the red-set sidecar and the pinned counts (`LanguageRoutingTest`,
+  `SteeringSnapshotTest`) requires a dataset change, which is exactly what decision D (mapping + knockout) has not yet
+  authorised.
+- **Remaining:** cost at the current 675 is the settlement sweep (each draw ~30 s, so the full sweep is a long run to be
+  launched deliberately in a visible console with its ceiling stated); `INDETERMINATE` state; Phase 6's 6 cells
+  (12 calls); Phase 7 part 3 after D; the delivery report.

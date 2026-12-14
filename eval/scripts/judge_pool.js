@@ -655,7 +655,9 @@ function buildStack() {
       stack.push(job);
     }
   }
-  if (skipped.blocked || skipped.staleArchived) log(`${C.d}stack: ${skipped.blocked} blocked, ${skipped.staleArchived} stale verdict(s) archived, ${skipped.judged} already judged${C.r}`);
+  // `invalid` was not in this line, so a cell whose meta was missing vanished from the queue with no message at all and
+  // the pool reported "drained to zero" as if there had been nothing to do. Silence is the failure mode here.
+  if (skipped.blocked || skipped.staleArchived || skipped.invalid) log(`${C.d}stack: ${skipped.blocked} blocked, ${skipped.staleArchived} stale verdict(s) archived, ${skipped.judged} already judged, ${skipped.invalid} not stage-complete${C.r}`);
   buildStack.skipped = skipped;
   return stack;
 }
