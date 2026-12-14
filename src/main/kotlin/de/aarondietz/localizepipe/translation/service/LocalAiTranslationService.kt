@@ -191,13 +191,24 @@ class LocalAiTranslationService(
             val modelForRow = when (decision) {
                 is ModelRouting.Decision.Resolved -> decision.callTag
                 is ModelRouting.Decision.NotMeasured -> {
+                    // Operator decision red-57-unmeasurable: "cannot measure" is not evidence of adequacy.
+                    // Refuse by default; the below-bar override lets the user opt into best-effort explicitly.
+                    if (!settings.allowBelowBarTranslations()) {
+                        LOG.info("Refusing '$effectiveLocaleTag': ${decision.reason}")
+                        mutableRows[index] = row.copy(
+                            status = RowStatus.ERROR,
+                            message = "${decision.reason}. Enable 'Allow translating below-bar languages' in Settings to override.",
+                        )
+                        onProgress(mutableRows.toList(), ++processedCount, null)
+                        continue
+                    }
                     val fallback = ModelRouting.fallbackTag(routingMode, settings.selectedFamilyId(), installedForPlan)
                     if (fallback == null) {
                         mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
                         onProgress(mutableRows.toList(), ++processedCount, null)
                         continue
                     }
-                    LOG.info("No measurement for '$effectiveLocaleTag'; best-effort with '$fallback'")
+                    LOG.info("No measurement for '$effectiveLocaleTag'; best-effort with '$fallback' (below-bar override)")
                     unmeasuredNote = "${decision.reason}; translated best-effort with $fallback"
                     fallback
                 }

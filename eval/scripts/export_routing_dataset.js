@@ -198,6 +198,22 @@ function collect() {
  */
 function collectV3(cells, steering) {
   const sha = v => crypto.createHash('sha256').update(v, 'utf8').digest('hex');
+  // The audit is the authority on which cell has SETTLED evidence and on which translation sha is the strict-E
+  // representative (complete cellState, temperature 0 options recorded, shipped directive hash). A v3 candidate is
+  // only selected when its cell is SETTLED (two concordant verdicts) on exactly that sha. INDETERMINATE, CONFLICT,
+  // SINGLE and NOTHING cells never become a capability verdict.
+  const auditPath = path.join(ROOT, 'eval', 'reports', 'small_hybrid_coverage.json');
+  const audit = readJson(auditPath);
+  if (!audit || !Array.isArray(audit.perTag)) {
+    console.error(`FAIL: ${path.relative(ROOT, auditPath)} is missing; run audit_small_hybrid_coverage.js --write first`);
+    process.exit(2);
+  }
+  if (audit.instrument !== V3_INSTRUMENT) {
+    console.error(`FAIL: audit instrument ${audit.instrument} != export instrument ${V3_INSTRUMENT}`);
+    process.exit(2);
+  }
+  const auditState = new Map();
+  for (const rec of audit.perTag) for (const [fam, f] of Object.entries(rec.families)) auditState.set(`${rec.tag}|${fam}`, f);
   const curHash = {};
   for (const [t, d] of Object.entries(steering || {})) curHash[t] = sha((d && (d.instruction || d.text)) || '');
   const runsDir = path.join(ROOT, 'eval', 'runs');
@@ -218,6 +234,10 @@ function collectV3(cells, steering) {
         if (String(v.instrument_sha256 || '') !== V3_INSTRUMENT) { skippedInstrument++; continue; }
         if (!V3_DECLARED_REVIEWERS.has(v.reviewer_model)) { skippedReviewer++; continue; }
         if (v.status !== 'scored' && v.status !== 'language_failure') continue;
+        const cellState = auditState.get(`${tag}|${model.familyId}`);
+        if (!cellState) continue;
+        if (cellState.state !== 'SETTLED_SCORED' && cellState.state !== 'SETTLED_REFUSED') continue;
+        if (!cellState.provenance || cellState.provenance.translationSha256 !== String(v.translation_sha256 || '')) continue;
         const q = v3Quantities(v, V3_LADDER);
         const knockout = q.knockout; // language-failure only (operator decision d-knockout)
         const metaPath = path.join(runsDir, run, 'meta', model.dir, `${tag}.json`);
@@ -251,7 +271,7 @@ function collectV3(cells, steering) {
       }
     }
   }
-  console.log(`v3 source: ${added} candidate(s) added, skipped ${skippedInstrument} other-instrument, ${skippedReviewer} undeclared reviewer, ${skippedSimulated} simulated`);
+  console.log(`v3 source: ${added} settled candidate(s) added, skipped ${skippedInstrument} other-instrument, ${skippedReviewer} undeclared reviewer, ${skippedSimulated} simulated`);
   return added;
 }
 

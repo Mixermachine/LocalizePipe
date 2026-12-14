@@ -1,15 +1,17 @@
 @echo off
-setlocal
-title LocalizePipe settlement sweep - 673 calls, ceiling 1011
+setlocal enabledelayedexpansion
+title LocalizePipe settlement sweep - qualified strict-E bytes, ceiling 1011
 cd /d "%~dp0..\.."
 cls
-echo Settlement sweep: 525 cells re-judged on BYTE-IDENTICAL translations.
-echo   arm V1: 525 draws (S1)   arm V2: 148 draws (S2, two-draw cells)
-echo   planned 673 calls, authorised ceiling 1011.
+node -e "const m=require('./eval/runs/steering-sweep-1/_sweep_manifest.json');require('fs').writeFileSync('eval/runs/steering-sweep-1/_sweep_counts.txt', m.cells.filter(c=>c.draws>=1).length+' '+m.cells.filter(c=>c.draws>=2).length+' '+m.plannedCalls)"
+for /f "tokens=1,2,3" %%a in (eval\runs\steering-sweep-1\_sweep_counts.txt) do (set N1=%%a& set N2=%%b& set NPLAN=%%c)
+echo Settlement sweep: qualified strict-E representative bytes re-judged on the SAME bytes.
+echo   arm V1: !N1! draws (S1)   arm V2: !N2! draws (S2, two-draw cells)   planned !NPLAN! calls, ceiling 1011.
+echo   judge_pool skips cells already judged on the same sha (the 3 earlier verdicts are kept, not re-bought).
 echo.
 if not exist "eval\runs\sweep-1-V1\meta" mkdir "eval\runs\sweep-1-V1\meta"
 xcopy /E /I /Y "eval\runs\steering-sweep-1\meta" "eval\runs\sweep-1-V1\meta" >nul
-node eval\scripts\judge_pool.js --run=sweep-1-V1 --trans=eval/runs/steering-sweep-1/S1 --out=eval/runs/steering-sweep-1-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=525
+node eval\scripts\judge_pool.js --run=sweep-1-V1 --trans=eval/runs/steering-sweep-1/S1 --out=eval/runs/steering-sweep-1-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=!N1!
 set RC1=%ERRORLEVEL%
 echo [V1] exit %RC1%
 if not "%RC1%"=="0" (
@@ -19,7 +21,7 @@ if not "%RC1%"=="0" (
 
 if not exist "eval\runs\sweep-1-V2\meta" mkdir "eval\runs\sweep-1-V2\meta"
 xcopy /E /I /Y "eval\runs\steering-sweep-1\meta" "eval\runs\sweep-1-V2\meta" >nul
-node eval\scripts\judge_pool.js --run=sweep-1-V2 --trans=eval/runs/steering-sweep-1/S2 --out=eval/runs/steering-sweep-1-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=148
+node eval\scripts\judge_pool.js --run=sweep-1-V2 --trans=eval/runs/steering-sweep-1/S2 --out=eval/runs/steering-sweep-1-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=!N2!
 set RC2=%ERRORLEVEL%
 echo [V2] exit %RC2%
 if not "%RC2%"=="0" (

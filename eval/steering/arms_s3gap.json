@@ -1,0 +1,27 @@
+{
+  "note": "S3 generation gaps (2026-12-13 runbook): the six cells with NO qualifying translation — complete under cellState (v5 prompt, options recorded, temperature 0) and strict-E (baseline for tags with no shipped directive). None of these six tags ships a directive, so the arm is the empty baseline at the reference profile (-opt tags, temperature 0, top_p 1, num_ctx 2048, num_predict 512).",
+  "referenceProfile": {
+    "temperature": 0,
+    "top_p": 1,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "cells": [
+    "ss/translategemma-12b",
+    "pi/translategemma-12b",
+    "grt-Beng/translategemma-12b",
+    "ik/index-translate-9b",
+    "rhg-Latn/index-translate-9b",
+    "ber-Tfng/index-translate-9b"
+  ],
+  "arms": {
+    "Gbase": {
+      "ss": { "text": "", "axis": "baseline-none", "words": 0 },
+      "pi": { "text": "", "axis": "baseline-none", "words": 0 },
+      "grt-Beng": { "text": "", "axis": "baseline-none", "words": 0 },
+      "ik": { "text": "", "axis": "baseline-none", "words": 0 },
+      "rhg-Latn": { "text": "", "axis": "baseline-none", "words": 0 },
+      "ber-Tfng": { "text": "", "axis": "baseline-none", "words": 0 }
+    }
+  }
+}

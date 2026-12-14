@@ -35,6 +35,6 @@ object LanguageSeverityIndicator {
     /** True when at least one family was measured for this language. */
     fun hasAnyMeasurement(localeTag: String?): Boolean {
         val language = LanguageTagResolver.language(localeTag) ?: return false
-        return language.cells.any { it.score != null }
+        return language.cells.any { it.harmRate != null }
     }
 }

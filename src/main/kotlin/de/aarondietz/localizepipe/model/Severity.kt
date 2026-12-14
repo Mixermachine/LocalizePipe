@@ -53,7 +53,8 @@ enum class SeverityCause { SCORE, KNOCKOUT }
 data class Severity(
     val state: SeverityState,
     val tier: GeneratedTier? = null,
-    val score: Double? = null,
+    /** harmRate, LOWER IS BETTER (operator decision runtime-contract). Null = not measured. */
+    val harmRate: Double? = null,
     val cause: SeverityCause? = null,
     val reason: String? = null,
     /** A family that measurably does better, when one exists. Never an installation claim in D. */
@@ -152,7 +153,7 @@ object SeverityEvaluator {
         val cell = language.cell(resolved.family.familyId)
         // A resolution without a measurement (or without a score) is an absence, not a quality
         // verdict: returning a RED here labelled the language "below the bar (score —)".
-        if (tier == GeneratedTier.NOT_EVALUATED || resolved.score == null ||
+        if (tier == GeneratedTier.NOT_EVALUATED || resolved.harmRate == null ||
             cell == null || cell.evidence != GeneratedEvidence.MEASURED
         ) {
             return Severity(state = SeverityState.NOT_MEASURED, reason = "not measured on this model")
@@ -161,32 +162,35 @@ object SeverityEvaluator {
         // Some non-knockout cells still carry a knockoutReason; quoting it under cause=SCORE made a
         // RED read like a knockout (gate review 7, minor).
         val reason = cell.knockoutReason?.takeIf { it.isNotBlank() && cell.knockout }
-            ?: "Below the accepted quality bar (score ${fmt(resolved.score)})"
+            ?: "Below the accepted quality bar (harm rate ${fmt(resolved.harmRate)})"
 
         if (tier == GeneratedTier.EXCELLENT || tier == GeneratedTier.GOOD || tier == GeneratedTier.ACCEPTABLE) {
-            // Tier first, score second, measured only: a knocked-out cell with a higher raw score
-            // is not a better model, which is the lesson betterMeasuredFamily already encodes.
+            // Tier first, harmRate second (LOWER is better), measured only: a knocked-out cell with a lower raw
+            // harmRate is not a better model, which is the lesson betterMeasuredFamily already encodes.
             val better = language.cells
                 .filter { it.familyId != resolved.family.familyId && it.familyId in mode.familyIds }
-                .filter { it.evidence == GeneratedEvidence.MEASURED && it.score != null }
-                .filter { tierRankOf(it.tier) > tierRankOf(tier) || (tierRankOf(it.tier) == tierRankOf(tier) && (it.score ?: 0.0) > resolved.score) }
-                .maxWithOrNull(compareBy<GeneratedCell> { tierRankOf(it.tier) }.thenBy { it.score ?: 0.0 })
+                .filter { it.evidence == GeneratedEvidence.MEASURED && it.harmRate != null }
+                .filter { tierRankOf(it.tier) > tierRankOf(tier) || (tierRankOf(it.tier) == tierRankOf(tier) && (it.harmRate ?: Double.MAX_VALUE) < resolved.harmRate) }
+                .minWithOrNull(compareByDescending<GeneratedCell> { tierRankOf(it.tier) }.thenBy { it.harmRate ?: Double.MAX_VALUE })
             return Severity(
                 state = if (better != null) SeverityState.HINT else SeverityState.NONE,
                 tier = tier,
-                score = resolved.score,
+                harmRate = resolved.harmRate,
                 betterFamilyId = better?.familyId,
                 reason = if (better != null) {
-                    "${resolved.family.displayName} scores ${fmt(resolved.score)}; " +
-                        "${ModelCatalogGenerated.family(better.familyId)?.displayName ?: better.familyId} measures ${fmt(better.score)}"
+                    "${resolved.family.displayName} harm rate ${fmt(resolved.harmRate)}; " +
+                        "${ModelCatalogGenerated.family(better.familyId)?.displayName ?: better.familyId} measures ${fmt(better.harmRate)}"
                 } else null,
             )
         }
 
         // Below ACCEPTABLE from here on.
-        val allFamiliesMeasured = SEVERITY_FAMILIES.all { familyId ->
+        // The floor is over the families THIS mode can use: heavy families carry no harmRate in the v3 delivery
+        // (operator decision heavy-families-contract), so a four-family requirement would make every below-bar
+        // language in SMALL_HYBRID look unmeasured.
+        val allFamiliesMeasured = mode.familyIds.all { familyId ->
             val c = language.cell(familyId)
-            c != null && c.evidence == GeneratedEvidence.MEASURED
+            c != null && c.evidence == GeneratedEvidence.MEASURED && c.harmRate != null
         }
         val noneReaches = !SEVERITY_FAMILIES.any { familyId ->
             val c = language.cell(familyId)
@@ -197,7 +201,7 @@ object SeverityEvaluator {
             // family while another one clears the bar, and claiming "no model works" there would
             // be flatly false (gate review 7, finding 3).
             return if (allFamiliesMeasured && noneReaches) {
-                Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
+                Severity(SeverityState.RED_FLOOR, tier, resolved.harmRate, cause, reason)
             } else {
                 Severity(
                     SeverityState.NOT_MEASURED,
@@ -211,16 +215,16 @@ object SeverityEvaluator {
         // withheld rather than guessed (gate review 7, finding 5).
         val inModeAlternative = language.cells
             .filter { it.familyId in mode.familyIds && it.familyId != resolved.family.familyId }
-            .filter { it.evidence == GeneratedEvidence.MEASURED && tierRankOf(it.tier) >= TIER_ACCEPTABLE }
-            .maxByOrNull { it.score ?: 0.0 }
+            .filter { it.evidence == GeneratedEvidence.MEASURED && it.harmRate != null && tierRankOf(it.tier) >= TIER_ACCEPTABLE }
+            .minWithOrNull(compareByDescending<GeneratedCell> { tierRankOf(it.tier) }.thenBy { it.harmRate ?: Double.MAX_VALUE })
         val installedSet = installed as? InstalledModels.Known
         val alternativeIsMissing = inModeAlternative != null && installedSet != null &&
             installedSet.isInstalled(ModelCatalogGenerated.family(inModeAlternative.familyId)!!) == false
         if (alternativeIsMissing) {
             return Severity(
-                SeverityState.RED_UPGRADE, tier, resolved.score, cause,
+                SeverityState.RED_UPGRADE, tier, resolved.harmRate, cause,
                 "$reason. ${ModelCatalogGenerated.family(inModeAlternative.familyId)?.displayName ?: inModeAlternative.familyId} " +
-                    "measures ${fmt(inModeAlternative.score)} here but is not installed",
+                    "measures ${fmt(inModeAlternative.harmRate)} here but is not installed",
                 betterFamilyId = inModeAlternative.familyId,
             )
         }
@@ -235,13 +239,13 @@ object SeverityEvaluator {
         if (otherModeReaches) {
             val heavy = SEVERITY_FAMILIES
                 .filter { it !in mode.familyIds }
-                .mapNotNull { id -> language.cell(id)?.takeIf { tierRankOf(it.tier) >= TIER_ACCEPTABLE }?.let { id to it } }
+                .mapNotNull { id -> language.cell(id)?.takeIf { it.evidence == GeneratedEvidence.MEASURED && tierRankOf(it.tier) >= TIER_ACCEPTABLE }?.let { id to it } }
                 // Prefer the family the export itself names as best, so the message agrees with the
-                // generated tables instead of picking a different family on a score tie.
+                // generated tables instead of picking a different family on a harm-rate tie.
                 .sortedWith(
                     compareByDescending<Pair<String, GeneratedCell>> { it.first == language.bestFamily }
-                        .thenByDescending { it.second.score ?: 0.0 }
-                        // Equal score, neither is the export's named best: run the smaller model.
+                        .thenBy { it.second.harmRate ?: Double.MAX_VALUE }
+                        // Equal harmRate, neither is the export's named best: run the smaller model.
                         .thenBy { ModelCatalogGenerated.family(it.first)?.storageGb ?: Double.MAX_VALUE }
                         .thenBy { it.first },
                 )
@@ -249,16 +253,16 @@ object SeverityEvaluator {
             return Severity(
                 state = SeverityState.RED_MODE_CAPPED,
                 tier = tier,
-                score = resolved.score,
+                harmRate = resolved.harmRate,
                 cause = cause,
                 reason = "$reason. A heavier mode does better" +
-                    (heavy?.let { " (${ModelCatalogGenerated.family(it.first)?.displayName ?: it.first} at ${fmt(it.second.score)})" } ?: ""),
+                    (heavy?.let { " (${ModelCatalogGenerated.family(it.first)?.displayName ?: it.first} at ${fmt(it.second.harmRate)})" } ?: ""),
                 betterFamilyId = heavy?.first,
             )
         }
 
         return if (allFamiliesMeasured) {
-            Severity(SeverityState.RED_FLOOR, tier, resolved.score, cause, reason)
+            Severity(SeverityState.RED_FLOOR, tier, resolved.harmRate, cause, reason)
         } else {
             Severity(SeverityState.NOT_MEASURED, reason = "not measured")
         }
@@ -267,11 +271,11 @@ object SeverityEvaluator {
     private fun floorOrNotMeasured(language: GeneratedLanguage, notMeasuredReason: String): Severity {
         val allFamiliesMeasured = SEVERITY_FAMILIES.all { familyId ->
             val c = language.cell(familyId)
-            c != null && c.evidence == GeneratedEvidence.MEASURED
+            c != null && c.evidence == GeneratedEvidence.MEASURED && c.harmRate != null
         }
         val anyReaches = SEVERITY_FAMILIES.any { familyId ->
             val c = language.cell(familyId)
-            c != null && tierRankOf(c.tier) >= TIER_ACCEPTABLE
+            c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
         }
         return if (allFamiliesMeasured && !anyReaches) {
             Severity(SeverityState.RED_FLOOR, reason = "no mode reaches the accepted quality bar")
@@ -343,7 +347,7 @@ object SeverityEvaluator {
             )
         }
         val cell = language.cell(family.familyId) ?: return Severity.NOT_MEASURED
-        if (cell.evidence != GeneratedEvidence.MEASURED || cell.score == null) {
+        if (cell.evidence != GeneratedEvidence.MEASURED || cell.harmRate == null) {
             return Severity.NOT_MEASURED
         }
 
@@ -357,19 +361,19 @@ object SeverityEvaluator {
                     Severity(
                         state = SeverityState.HINT,
                         tier = cell.tier,
-                        score = cell.score,
+                        harmRate = cell.harmRate,
                         betterFamilyId = better.familyId,
-                        reason = "${family.displayName} scores ${fmt(cell.score)}; " +
+                        reason = "${family.displayName} harm rate ${fmt(cell.harmRate)}; " +
                             "${better.displayName} measures ${fmt(better.measuredScore)} for this language",
                     )
                 } else {
-                    Severity(state = SeverityState.NONE, tier = cell.tier, score = cell.score)
+                    Severity(state = SeverityState.NONE, tier = cell.tier, harmRate = cell.harmRate)
                 }
             }
             else -> Severity(
                 state = SeverityState.WARN,
                 tier = cell.tier,
-                score = cell.score,
+                harmRate = cell.harmRate,
                 cause = cause,
                 reason = reason,
                 betterFamilyId = better?.familyId,
@@ -404,7 +408,7 @@ object SeverityEvaluator {
         familyId: String,
         current: GeneratedCell,
     ): BetterFamily? {
-        val currentScore = current.score ?: return null
+        val currentRate = current.harmRate ?: return null
         val currentRank = tierRank(current.tier)
         val candidates = language.cells
             .filter { it.familyId != familyId }
@@ -412,27 +416,26 @@ object SeverityEvaluator {
                 val family = ModelCatalogGenerated.family(cell.familyId) ?: return@mapNotNull null
                 if (family.deprecated) return@mapNotNull null
                 if (cell.evidence != GeneratedEvidence.MEASURED) return@mapNotNull null
-                val score = cell.score ?: return@mapNotNull null
+                val rate = cell.harmRate ?: return@mapNotNull null
                 val rank = tierRank(cell.tier)
                 if (rank < TIER_ACCEPTABLE) return@mapNotNull null
-                val better = rank > currentRank || (rank == currentRank && score > currentScore)
+                val better = rank > currentRank || (rank == currentRank && rate < currentRate)
                 if (!better) return@mapNotNull null
-                BetterFamily(family.familyId, family.displayName, score, rank)
+                BetterFamily(family.familyId, family.displayName, rate, rank)
             }
-        return candidates.maxWithOrNull(compareBy<BetterFamily> { it.tierRank }.thenBy { it.measuredScore })
+        return candidates.minWithOrNull(compareByDescending<BetterFamily> { it.tierRank }.thenBy { it.measuredScore })
     }
 
     private fun reasonText(cell: GeneratedCell, cause: SeverityCause): String {
-        val score = fmt(cell.score)
-        // Prefer the exporter's own wording: it names the sub-score that tripped, e.g.
-        // "Script fidelity failed (8.8 < 9.0)". A RED row must never be a bare number.
+        val rate = fmt(cell.harmRate)
+        // Prefer the exporter's own wording. A RED row must never be a bare number.
         cell.knockoutReason?.takeIf { it.isNotBlank() }?.let { return it }
         return when (cause) {
-            SeverityCause.KNOCKOUT -> "Knockout at score $score"
-            SeverityCause.SCORE -> "Below the accepted quality bar (score $score)"
+            SeverityCause.KNOCKOUT -> "Knockout at harm rate $rate"
+            SeverityCause.SCORE -> "Below the accepted quality bar (harm rate $rate)"
         }
     }
 
     private fun fmt(value: Double?): String =
-        if (value == null) "—" else String.format(java.util.Locale.ROOT, "%.2f", value)
+        if (value == null) "—" else String.format(java.util.Locale.ROOT, "%.4f", value)
 }

@@ -33,7 +33,8 @@ object LanguageEvidenceReport {
     data class Row(
         val familyId: String,
         val displayName: String,
-        val score: Double?,
+        /** harmRate, lower is better; null when the family is not measured. */
+        val harmRate: Double?,
         val tier: String,
         val evidence: String,
         val storageGb: Double,
@@ -94,11 +95,11 @@ object LanguageEvidenceReport {
             report.bestFamily?.let { append(" &middot; best measured: ${escape(displayNameOf(it))}") }
             report.minSufficientFamily?.let { append(" &middot; smallest sufficient: ${escape(displayNameOf(it))}") }
             append("<br><br><table cellspacing='0' cellpadding='2'>")
-            append("<tr><td><b>model</b></td><td><b>score</b></td><td><b>tier</b></td><td><b>footprint</b></td></tr>")
+            append("<tr><td><b>model</b></td><td><b>harm rate</b></td><td><b>tier</b></td><td><b>footprint</b></td></tr>")
             for (row in report.rows) {
                 append("<tr>")
                 append("<td>${escape(row.displayName)}${if (row.deprecated) " (deprecated)" else ""}</td>")
-                append("<td>${row.score?.let { fmt(it) } ?: "&mdash;"}</td>")
+                append("<td>${row.harmRate?.let { fmtHarmRate(it) } ?: "&mdash;"}</td>")
                 append("<td>${if (row.evidence == "measured") escape(row.tier) else "not measured"}</td>")
                 append("<td>${fmt(row.storageGb)} GB${row.runtimeGb?.let { " / " + fmt(it) + " GB runtime" } ?: ""}</td>")
                 append("</tr>")
@@ -128,7 +129,7 @@ object LanguageEvidenceReport {
         return Row(
             familyId = cell.familyId,
             displayName = family?.displayName ?: cell.familyId,
-            score = cell.score,
+            harmRate = cell.harmRate,
             tier = cell.tier.name,
             evidence = if (cell.evidence == GeneratedEvidence.MEASURED) "measured" else "not measured",
             storageGb = family?.storageGb ?: 0.0,
@@ -144,6 +145,8 @@ object LanguageEvidenceReport {
     }
 
     private fun fmt(value: Double): String = String.format(Locale.ROOT, "%.1f", value)
+
+    private fun fmtHarmRate(value: Double): String = String.format(Locale.ROOT, "%.4f", value)
 
     private fun escape(value: String): String = value
         .replace("&", "&amp;")

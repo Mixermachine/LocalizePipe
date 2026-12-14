@@ -36,6 +36,25 @@ const checkOnly = process.argv.includes('--check');
 const data = JSON.parse(fs.readFileSync(EXPORT, 'utf8'));
 const steering = JSON.parse(fs.readFileSync(STEERING, 'utf8'));
 
+// Rating-contract guard (operator decision runtime-contract): a measured cell carries harmRate, a not-measured
+// cell carries none. The runtime uses `harmRate != null` as the "is measured" test, so an export where a
+// measured cell has no harmRate would silently turn measured languages into NOT_MEASURED.
+for (const [tag, l] of Object.entries(data.languages || {})) {
+  for (const [familyId, c] of Object.entries(l.cells || {})) {
+    const s = c && c.selected;
+    const measured = c && c.evidence === 'measured';
+    if (measured && (!s || typeof s.harmRate !== 'number' || !Number.isFinite(s.harmRate))) {
+      throw new Error(`measured cell ${tag}/${familyId} carries no finite harmRate in the export`);
+    }
+    if (!measured && s && s.harmRate != null) {
+      throw new Error(`not-measured cell ${tag}/${familyId} carries harmRate ${s.harmRate}`);
+    }
+    if (measured && s && s.score != null) {
+      throw new Error(`measured cell ${tag}/${familyId} carries a 0-10 score; the contract is harmRate only`);
+    }
+  }
+}
+
 if (!data.datasetVersion || !data.contentHash) {
   console.error('FAIL: export has no datasetVersion/contentHash; refusing to generate from an unattributed dataset');
   process.exit(2);
@@ -79,7 +98,7 @@ const files = new Map(); // relative path -> content
 
 // ---------------------------------------------------------------- types
 files.set('GeneratedTypes.kt', `${header('GeneratedTypes.kt')}
-/** Tier derived from score + sub-scores + knockouts by the exporter. Never the judge's own tier. */
+/** Tier derived from harmRate + sub-scores + the language-failure knockout by the exporter. Never the judge's own tier. */
 enum class GeneratedTier { EXCELLENT, GOOD, ACCEPTABLE, NOT_RECOMMENDED, NOT_EVALUATED }
 
 /** Whether a cell has a shipped-configuration measurement at all. */
@@ -88,10 +107,10 @@ enum class GeneratedEvidence { MEASURED, NOT_MEASURED }
 /** Local-support verdict. SOURCE is the configured source language. */
 enum class GeneratedSupport { SOURCE, SUPPORTED, UNSUPPORTED_LOCAL, INDETERMINATE }
 
-/** One model family's measured result for one language. */
+/** One model family's measured result for one language. harmRate is the rating, LOWER IS BETTER; null = not measured. */
 data class GeneratedCell(
     val familyId: String,
-    val score: Double?,
+    val harmRate: Double?,
     val tier: GeneratedTier,
     val evidence: GeneratedEvidence,
     val stamp: String?,
@@ -227,7 +246,7 @@ ${familyLines}
         const s = c.selected;
         return {
           familyId,
-          score: s ? s.score : null,
+          harmRate: s ? s.harmRate : null,
           tier: s ? s.derivedTier : 'NOT_EVALUATED',
           evidence: c.evidence === 'measured' ? 'MEASURED' : 'NOT_MEASURED',
           stamp: s ? s.stamp : null,
@@ -260,7 +279,7 @@ ${familyLines}
             cells = listOf(${l.cells.map(c => `
                 GeneratedCell(
                     familyId = ${kString(c.familyId)},
-                    score = ${kDouble(c.score)},
+                    harmRate = ${kDouble(c.harmRate)},
                     tier = GeneratedTier.${c.tier},
                     evidence = GeneratedEvidence.${c.evidence},
                     stamp = ${kString(c.stamp)},

@@ -56,8 +56,10 @@ function stateOf(family, tag) {
       && String(t.normalized_translation || '').trim());
   if (!rowsOk) return { state: 'partial', meta };
   if (meta.promptVersion !== PROMPT_VERSION) return { state: `stale-prompt(${meta.promptVersion})`, meta };
-  if (tempWanted !== null && meta.options && Number(meta.options.temperature) !== tempWanted) {
-    return { state: `wrong-temperature(${meta.options.temperature})`, meta };
+  if (tempWanted !== null) {
+    // options: null is UNPROVEN, not a pass (same rule as runState.cellState).
+    if (!meta.options || typeof meta.options.temperature !== 'number') return { state: 'temperature-unrecorded', meta };
+    if (Number(meta.options.temperature) !== tempWanted) return { state: `wrong-temperature(${meta.options.temperature})`, meta };
   }
   return { state: 'complete', meta };
 }

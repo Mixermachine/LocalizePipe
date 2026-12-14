@@ -127,7 +127,7 @@ object ModelRouting {
     sealed class Decision {
         data class Resolved(
             val family: GeneratedModelFamily,
-            val score: Double?,
+            val harmRate: Double?,
             val tier: String,
             val installed: Boolean?,
             val reason: String,
@@ -183,12 +183,12 @@ object ModelRouting {
             // No measurement is not a quality verdict: return NotMeasured rather than a Resolved
             // carrying NOT_EVALUATED, which the severity machine would have turned into a RED
             // "below the accepted quality bar (score —)" (gate review 7, finding 7).
-            if (cell == null || cell.evidence != GeneratedEvidence.MEASURED || cell.score == null) {
+            if (cell == null || cell.evidence != GeneratedEvidence.MEASURED || cell.harmRate == null) {
                 return Decision.NotMeasured("${family.displayName} was never measured for this language")
             }
             return Decision.Resolved(
                 family = family,
-                score = cell.score,
+                harmRate = cell.harmRate,
                 tier = cell.tier.name,
                 installed = installed.isInstalled(family),
                 reason = "selected model",
@@ -200,8 +200,8 @@ object ModelRouting {
             val family = ModelCatalogGenerated.family(familyId) ?: return@mapNotNull null
             if (family.deprecated) return@mapNotNull null
             val cell = language.cell(familyId) ?: return@mapNotNull null
-            if (cell.evidence != GeneratedEvidence.MEASURED || cell.score == null) return@mapNotNull null
-            Triple(family, cell.score, cell.tier)
+            if (cell.evidence != GeneratedEvidence.MEASURED || cell.harmRate == null) return@mapNotNull null
+            Triple(family, cell.harmRate, cell.tier)
         }
 
         if (candidates.isEmpty()) {
@@ -215,14 +215,12 @@ object ModelRouting {
         // preference either way: it must not reorder the table.
         val installedCandidates = candidates.filter { installed.isInstalled(it.first) == true }
         val pool = installedCandidates.ifEmpty { candidates }
-        // Tier, then score, then the SMALLEST family: on a tie the cheaper model is the right
-        // default for a hybrid, and it is what keeps residency comfortable. Ascending keys with
-        // `first()` say that plainly; the old `maxWith` + `thenByDescending` was correct but read
-        // like the opposite, which is exactly how it got reported as a defect.
-        // `pool` is non-empty because `candidates.isEmpty()` returned above, so `first()` cannot throw.
+        // Tier, then harmRate (LOWER is better), then the SMALLEST family: on a tie the cheaper model is the right
+        // default for a hybrid, and it is what keeps residency comfortable. Ascending keys with `first()` say that
+        // plainly. `pool` is non-empty because `candidates.isEmpty()` returned above, so `first()` cannot throw.
         val best = pool.sortedWith(
             compareByDescending<Triple<GeneratedModelFamily, Double, GeneratedTier>> { rankOf(it.third) }
-                .thenByDescending { it.second }
+                .thenBy { it.second }
                 .thenBy { it.first.storageGb }
                 .thenBy { it.first.runtimeGb ?: it.first.storageGb }
                 .thenBy { it.first.familyId },
@@ -230,7 +228,7 @@ object ModelRouting {
 
         return Decision.Resolved(
             family = best.first,
-            score = best.second,
+            harmRate = best.second,
             tier = best.third.name,
             installed = installed.isInstalled(best.first),
             reason = if (installedCandidates.isNotEmpty()) "best measured installed model" else "best measured model",

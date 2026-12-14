@@ -447,7 +447,7 @@ async function main() {
                 }
                 const timedOut = /abort/i.test(String(e.message || '')) || e.name === 'AbortError';
                 if ((isRetryableGeneration(e.message) || timedOut) && attempt < 3) {
-                  logLine(`warn ${armId}/${family}/${tag} row ${row.index}: ${timedOut ? 'no answer within ' + Math.round(GENERATE_TIMEOUT_MS / 1000) + ' s' : 'generation fault'} (attempt ${attempt} of 3)`);
+                  logLine(`warn ${armId}/${family}/${tag} row ${row.index}: ${timedOut ? 'no answer within ' + Math.round(GENERATE_TIMEOUT_MS / 1000) + ' s' : 'generation fault'} (attempt ${attempt} of 3) err=${String(e.message || e.name || e).slice(0, 200)}`);
                   continue;
                 }
                 if (timedOut || isRetryableGeneration(e.message)) {
