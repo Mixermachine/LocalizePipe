@@ -548,7 +548,8 @@ every "blocked on D" or "pending" sentence written before the decisions of 2026-
 - **RED:** refuse the 38 partials (four-family floor stands); refuse the 57 unmeasurable; the 8 capped-by-heavy are
   refused in small hybrid with an extended-mode hint.
 - **Runtime contract:** `GeneratedCell` carries `harmRate` (lower better) instead of the 0–10 score; `ModelRouting` and
-  `Severity` rank and display by it.
+  `Severity` rank and display by it. **Heavy families (27b, 35b) carry no `harmRate` and are recorded unmeasured** in
+  the regenerated table until re-judged on v3 — extended hybrid has no measured heavy families at this delivery.
 - **ms-Arab:** one retry at `num_predict 1024`, then declare unmeasurable at the reference profile.
 - **`src/`:** authorised **after the sweep**.
 

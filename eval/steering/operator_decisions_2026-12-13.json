@@ -65,8 +65,14 @@
   },
   {
    "id": "execution-hold",
-   "decision": "Hold everything until the operator says go: no sweep, no generation, no src/ change. Current state is the SHIP RUNBOOK in eval/plans/2026-12-13-small-hybrid-coverage.md.",
+   "decision": "Hold everything until the operator says go: no sweep, no generation, no src/ change. Current state is the SHIP RUNBOOK in eval/plans/2026-12-13-small-hybrid-coverage.md. Reconfirmed 2026-12-13 after all decisions closed: still holding.",
    "why": "Operator ruling 2026-12-13: still in planning."
+  },
+  {
+   "id": "heavy-families-contract",
+   "decision": "GeneratedCell carries harmRate only (nullable); the heavy families (27b, 35b) have no harmRate and are recorded as unmeasured in the regenerated table until they are re-judged on v3. Extended hybrid therefore has no measured heavy families at this delivery.",
+   "why": "Operator ruling 2026-12-13: one honest scale, no invented conversion of the legacy 0-10 score.",
+   "consequence": "Extended hybrid degrades on the heavy families; 27b/35b cells show NOT_MEASURED until a v3 measurement exists."
   }
  ],
  "pending": []
