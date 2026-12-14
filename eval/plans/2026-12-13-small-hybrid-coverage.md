@@ -1,6 +1,8 @@
 # FINAL PLAN — what a well-evaluated SMALL_HYBRID (9B + 12B) actually requires
 
-Status: **final draft, for review.** Nothing spent, nothing approved. Supersedes every earlier version of this file.
+Status: **current plan is the SHIP RUNBOOK at the end of this file** (decisions recorded 2026-12-13; sweep paused at 3
+calls while planning). Sections above the runbook are history; where they contradict it, the runbook wins. Supersedes
+every earlier version of this file.
 Derived from measured facts only; each item names the defect that makes it necessary and the cost to close it.
 
 Scope: `SMALL_HYBRID` selects per language between `translategemma-12b` and `index-translate-9b`.
@@ -512,3 +514,100 @@ already rejected when choosing *language-failure only* as the knockout. Decision
 **Caveat the delivery report must carry:** the cuts inherit v2's 6.0 / 7.5 / 9.0 placement in-sample on the canonical
 small-family population. The rating is a declared policy repricing in harm units, not an externally validated quality
 scale.
+
+---
+
+## SHIP RUNBOOK — the plan as it must now be executed (2026-12-13 evening)
+
+This section is the current plan. Anything above that contradicts it is history (kept on purpose). It supersedes the
+`Status:` line at the top, the `D — the harm → 0–10 translation` section, the provisional 506–513/674/675 costs, and
+every "blocked on D" or "pending" sentence written before the decisions of 2026-12-13.
+
+### Current state, measured (not remembered)
+
+| fact | value | source |
+|---|---|---|
+| decisions recorded | 12 decided, 1 open (`red-8-capped`) + `variance-model` | `eval/steering/operator_decisions_2026-12-13.json` |
+| cell states (540 cells, canonical `ec907e04`) | SETTLED_SCORED 10, SETTLED_REFUSED 4, SINGLE 374, CONFLICT 2, INDETERMINATE 1, NONCANON_ONLY 144, NOTHING 5 | `eval/reports/small_hybrid_coverage.json` |
+| settlement staged | 525 cells, 673 calls planned, ceiling 1011 | `eval/runs/steering-sweep-1/_sweep_manifest.json` |
+| held back by the judge | **9 stale-prompt cells** (`v4-placement-in-system`), listed in `_stale_prompt_cells.json` | `cellState` returns `stale-prompt` |
+| held back, no translation anywhere | **1 cell** `grt-Beng/translategemma-12b` | `_sweep_manifest.json:missing` |
+| already spent on the sweep | 3 canonical verdicts (`aa`, `ab`, `ae` on 12b) — valid, count at re-audit | `eval/runs/steering-sweep-1-V1/verdicts_v3` |
+| same-bytes disagreement | 10 of 236 repeated-judgement pairs tree-wide (4.2 %); small fresh sample 2/5 | computed 2026-12-13 |
+| product side | `RoutingMode.SMALL_HYBRID` exists, is the default and never escalates | `RoutingMode.kt`, `TranslationSettingsService.kt` |
+
+### Decisions this runbook is built on (all operator, 2026-12-13)
+
+- **Rating:** no 0–10 score. `NOT_RECOMMENDED` if `language_failure`, `script_fidelity < 9.0` or
+  `placeholder_markup_integrity < 7.0`; else by `harmRate`: **EXCELLENT ≤ 0.0231, GOOD ≤ 0.0687, ACCEPTABLE ≤ 0.1205**,
+  above 0.1205 NOT_RECOMMENDED. Strict gates (critical unreadable/placeholder veto, U/N ≥ 0.1) are **not** adopted.
+- **Knockout:** language-failure only.
+- **Instrument:** `ec907e04`, reviewer `openai/gpt-6.2-sol` @ medium declared beside the policy; tag identity +
+  temperature 0 accepted (no digest).
+- **Settlement:** re-judge the 144 old-ruler cells and run the full sweep — 696 calls authorised, ceiling 1011.
+- **RED:** refuse the 38 partials (four-family floor stands); refuse the 57 unmeasurable; `red-8-capped` **OPEN**.
+- **ms-Arab:** one retry at `num_predict 1024`, then declare unmeasurable at the reference profile.
+- **`src/`:** authorised **after the sweep**.
+
+### Work still to do, in order
+
+**S1 — Finish the decisions (0 calls).** Answer `red-8-capped` (8 languages where a heavy family reaches ACCEPTABLE
+and SMALL_HYBRID forbids heavy): refuse with an extended-mode hint, or refuse plainly. Close `variance-model` or record
+it as not needed for this delivery.
+
+**S2 — Implement the final rating rule in code (0 calls; this is missing from every earlier phase).**
+- `eval/scripts/lib/v3_tier.js`: delete `scoreNaive`, `scoreQuantile` and the **rejected old anchors**
+  (`0.0011…0.8034`); return `harmRate`, the tier from the cuts, and the two sub-scores.
+- `eval/scripts/lib/tier_rule.js`: the three cuts live here once, exported; the exporter and the checker import it.
+- `export_routing_dataset.js`: v3 candidate carries `harmRate` and the tier; it must not invent a 0–10 score.
+- A checker that fails by injection if a cut, the knockout or the instrument drifts.
+- **Runtime consequence to settle here:** `GeneratedCell.score: Double?` is load-bearing —
+  `ModelRouting.kt:186,203` require `cell.score != null` for a measured cell, and `Severity.kt:155,171-181,215,221-223`
+  rank and display by it. With no 0–10 score these must move to `harmRate` (lower better) or the contract must carry a
+  declared presentation value. This is a `src/` change and needs the sweep authorisation to be in hand.
+
+**S3 — Close the generation gaps (local, free).** Regenerate the **9 stale-prompt cells** at the reference profile
+(they were generated under `v4-placement-in-system` and the judge refuses them): `ja/ko/ss/uk` on 12b and
+`ik/ja/ko/rhg-Latn/uk` on 9b. Generate `grt-Beng/translategemma-12b` (no translation in any run). Run the ms-Arab retry.
+All must record `options` (temperature 0) in meta.
+
+**S4 — Resume the settlement sweep (670 of the authorised 696 calls left; ceiling 1011).**
+- The launcher must read meta from `eval/runs/<run>/meta` (the bug that drained the first launch to zero);
+  the fixed `run_sweep_judge.bat` does this by copying `steering-sweep-1/meta` into `sweep-1-V1/meta` and `-V2/meta`.
+- Do **not** re-stage from scratch: `steering-sweep-1` holds 525 staged cells; the already written 3 verdicts must not be
+  re-bought (the pool skips judged cells). Add the freshly generated cells to the stage in their own round.
+- After the sweep: re-run `audit_small_hybrid_coverage.js --write`. Any cell still disagreeing after two draws takes a
+  third draw; a persistent 2–1 split is `INDETERMINATE`, never a capability verdict. Control the total against 1011.
+
+**S5 — Build and promote the shipping dataset (0 calls).**
+- `node eval/scripts/export_routing_dataset.js --include-v3` → `eval/dataset/routing_dataset.v3.json`.
+- Read the per-language result: tiers by the final rating rule, the 67 languages with no canonical evidence, the RED
+  populations. This is the review gate before the promotion.
+- Promote the v3 export to `eval/dataset/routing_dataset.json` — **this promotion is the ship act**. Update
+  `check_v3_source.js`, whose current job is "shipping dataset stays v3-free until D is made"; D is made, so its new job
+  is to assert the shipping dataset declares the v3 source, the instrument `ec907e04`, and the rating rule.
+
+**S6 — Regenerate Kotlin, tests and sidecar (`src/` authorised after the sweep).**
+- `node eval/scripts/generate_routing_kotlin.js` (determinism: `--check` clean, `git diff` reviewed).
+- Update the pinned assertions that will fail: `LanguageRoutingTest` (271 languages, redFloor 73, `SteeringGenerated`
+  123), `RoutingSnapshotTest`, `SteeringSnapshotTest`; re-record
+  `eval/steering/routing_small_hybrid_red_set.json` + `.sha256` with the new `datasetId`.
+- Runtime behaviour from the decisions: the 57 unmeasurable become refusals (today `LocalAiTranslationService.kt:191-199`
+  is a best-effort fallback — this flips); the 38 partials stay refused by the four-family floor; `red-8-capped` per S1.
+- Declare the exclusions for the shipping round and pass `check_measurement_coverage.js`.
+
+**S7 — Gates and delivery report.**
+- Run and record: `verify_routing_contract.js`, `check_v3_source.js`, `check_judge_effort.js`,
+  `check_operator_decisions.js`, `check_unmeasured_targets.js`, `check_measurement_coverage.js`,
+  `generate_routing_kotlin.js --check`, the Kotlin test suite.
+- Rewrite `eval/reports/small_hybrid_delivery_2026-12-13.md` as the **delivery claim**, not the earlier warning: what
+  shipped, the rating rule, the settled counts, the population statement (88/123 directives on 12b and 106/123 on 9b
+  move harm less than judge noise), and the limits — tag identity with no digest, cuts fitted in-sample, judge
+  same-bytes disagreement 10/236.
+
+### What this makes the realistic shipping path
+
+S1 (a decision) → S2 (code, no spend) → S3 (generation, free) → S4 (≈670 judge calls, hours, visible console) →
+S5 (export, review, promote) → S6 (Kotlin, tests, sidecar, runtime) → S7 (gates, delivery claim).
+
+No step is blocked on anything other than **`red-8-capped`** and the operator's go to restart S3/S4.
