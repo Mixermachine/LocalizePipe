@@ -56,21 +56,12 @@
    "withdrawn": true,
    "withdrawn_at": "2026-12-13",
    "withdrawn_because": "eval/runs/steering-sc-r3b-R3B: identical bytes, second judgement, harm 448 vs 164; 6 of 44 rows changed severity and 11 changed code set under the same instrument."
-  }
- ],
- "pending": [
-  {
-   "id": "variance-model",
-   "question": "Known-sigma (z) vs estimated-sigma (t) for certification.",
-   "state": "under review by two kimi-k3.1-pro:low reviewers, 2026-12-10",
-   "blocks": "the certification verdict for tt-Latn, which is LCB 1244 vs MDES 661 under known-sigma and 446 vs 446 under a t interval",
-   "operator_words": "I have no idea if this is good or bad"
   },
   {
-   "id": "red-8-capped",
-   "question": "The 8 languages where a heavy family reaches ACCEPTABLE but SMALL_HYBRID forbids heavy: refuse them in small hybrid, or surface them as a mode upgrade?",
-   "blocks": "whether a refusal is the right user experience when another mode could serve them",
-   "recorded_reason": "Small hybrid never loads 27B/35B by design (RoutingMode.neverEscalates), so a capped language is red in this mode only."
+   "id": "variance-model",
+   "decision": "Closed as not needed for the small-hybrid delivery: no known-sigma vs estimated-sigma certification model. The concordance rule (two verdicts per cell, a third on disagreement, persistent split = INDETERMINATE) replaces it.",
+   "why": "Operator ruling 2026-12-13; the delivery rests on concordant verdicts, not on a sigma model."
   }
- ]
+ ],
+ "pending": []
 }

@@ -1,7 +1,7 @@
 # FINAL PLAN — what a well-evaluated SMALL_HYBRID (9B + 12B) actually requires
 
-Status: **current plan is the SHIP RUNBOOK at the end of this file** (decisions recorded 2026-12-13; sweep paused at 3
-calls while planning). Sections above the runbook are history; where they contradict it, the runbook wins. Supersedes
+Status: **current plan is the SHIP RUNBOOK at the end of this file** (decisions recorded 2026-12-13; execution on hold by
+operator ruling, 3 sweep calls spent before the hold). Sections above the runbook are history; where they contradict it, the runbook wins. Supersedes
 every earlier version of this file.
 Derived from measured facts only; each item names the defect that makes it necessary and the cost to close it.
 
@@ -545,15 +545,17 @@ every "blocked on D" or "pending" sentence written before the decisions of 2026-
 - **Instrument:** `ec907e04`, reviewer `openai/gpt-6.2-sol` @ medium declared beside the policy; tag identity +
   temperature 0 accepted (no digest).
 - **Settlement:** re-judge the 144 old-ruler cells and run the full sweep — 696 calls authorised, ceiling 1011.
-- **RED:** refuse the 38 partials (four-family floor stands); refuse the 57 unmeasurable; `red-8-capped` **OPEN**.
+- **RED:** refuse the 38 partials (four-family floor stands); refuse the 57 unmeasurable; the 8 capped-by-heavy are
+  refused in small hybrid with an extended-mode hint.
+- **Runtime contract:** `GeneratedCell` carries `harmRate` (lower better) instead of the 0–10 score; `ModelRouting` and
+  `Severity` rank and display by it.
 - **ms-Arab:** one retry at `num_predict 1024`, then declare unmeasurable at the reference profile.
 - **`src/`:** authorised **after the sweep**.
 
 ### Work still to do, in order
 
-**S1 — Finish the decisions (0 calls).** Answer `red-8-capped` (8 languages where a heavy family reaches ACCEPTABLE
-and SMALL_HYBRID forbids heavy): refuse with an extended-mode hint, or refuse plainly. Close `variance-model` or record
-it as not needed for this delivery.
+**S1 — DONE (0 calls).** `red-8-capped` decided: refuse in small hybrid with an extended-mode hint. `variance-model`
+closed as not needed for this delivery.
 
 **S2 — Implement the final rating rule in code (0 calls; this is missing from every earlier phase).**
 - `eval/scripts/lib/v3_tier.js`: delete `scoreNaive`, `scoreQuantile` and the **rejected old anchors**
@@ -610,4 +612,5 @@ All must record `options` (temperature 0) in meta.
 S1 (a decision) → S2 (code, no spend) → S3 (generation, free) → S4 (≈670 judge calls, hours, visible console) →
 S5 (export, review, promote) → S6 (Kotlin, tests, sidecar, runtime) → S7 (gates, delivery claim).
 
-No step is blocked on anything other than **`red-8-capped`** and the operator's go to restart S3/S4.
+Nothing is blocked on a decision any more. **Execution is on hold by operator ruling**; the remaining input is the go to
+start S2 (code, 0 calls) and then S3/S4.

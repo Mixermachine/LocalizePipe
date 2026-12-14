@@ -52,6 +52,21 @@
    "basis": "eval/plans/2026-12-13-small-hybrid-coverage.md section FINAL RATING RULE; rebuilt quantile anchors inverted at 9.0/7.5/6.0",
    "caveat": "The cuts inherit the v2 6.0/7.5/9.0 placement in-sample on the canonical small-family population; they are a declared policy repricing, not externally validated quality thresholds. The delivery claim must say so.",
    "still_open": "red-8-capped only"
+  },
+  {
+   "id": "red-8-capped",
+   "decision": "The 8 languages where a heavy family reaches ACCEPTABLE but SMALL_HYBRID never loads heavy are refused in small hybrid, with a message pointing to extended hybrid.",
+   "why": "Keeps the never-escalate promise while telling the user why the language is unavailable."
+  },
+  {
+   "id": "runtime-contract",
+   "decision": "GeneratedCell carries harmRate (lower better) instead of the 0-10 score; ModelRouting and Severity rank and display by harmRate, and the tiers come from the harmRate cuts. Touches src/main + src/generated + pinned tests under the after-sweep authorisation.",
+   "why": "One honest scale: the decision quantity is the harm budget, not a display number."
+  },
+  {
+   "id": "execution-hold",
+   "decision": "Hold everything until the operator says go: no sweep, no generation, no src/ change. Current state is the SHIP RUNBOOK in eval/plans/2026-12-13-small-hybrid-coverage.md.",
+   "why": "Operator ruling 2026-12-13: still in planning."
   }
  ],
  "pending": []
