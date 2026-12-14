@@ -569,12 +569,15 @@ closed as not needed for this delivery.
   rank and display by it. With no 0–10 score these must move to `harmRate` (lower better) or the contract must carry a
   declared presentation value. This is a `src/` change and needs the sweep authorisation to be in hand.
 
-**S3 — Close the generation gaps (local, free).** Regenerate the **9 stale-prompt cells** at the reference profile
+**S3 — Close the generation gaps (local, free).** Generate the **64 v2-only languages** on both small families = **128 cells**
+(they have legacy v2 evidence only and would have no `harmRate` under the contract): 128 generations, two concordant
+verdicts each = **256 judge calls** on top of the 696 settle budget (693 left) → **949 planned**. Regenerate the **9 stale-prompt cells** at the reference profile
 (they were generated under `v4-placement-in-system` and the judge refuses them): `ja/ko/ss/uk` on 12b and
 `ik/ja/ko/rhg-Latn/uk` on 9b. Generate `grt-Beng/translategemma-12b` (no translation in any run). Run the ms-Arab retry.
 All must record `options` (temperature 0) in meta.
 
-**S4 — Resume the settlement sweep (670 of the authorised 696 calls left; ceiling 1011).**
+**S4 — Resume the settlement sweep (693 of the authorised 696 calls left; ceiling 1011 for that budget; the 256
+calls of S3's 64-language re-measure are separate and take the total to 949 planned).**
 - The launcher must read meta from `eval/runs/<run>/meta` (the bug that drained the first launch to zero);
   the fixed `run_sweep_judge.bat` does this by copying `steering-sweep-1/meta` into `sweep-1-V1/meta` and `-V2/meta`.
 - Do **not** re-stage from scratch: `steering-sweep-1` holds 525 staged cells; the already written 3 verdicts must not be
