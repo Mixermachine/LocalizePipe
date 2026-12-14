@@ -40,7 +40,7 @@ const MODEL_BY_FAMILY = {
   'index-translate-35b': 'index-translate:35b-opt',
 };
 
-const OPTIONS = { temperature: 0, top_p: 1, num_ctx: 2048, num_predict: 512 };
+const OPTIONS = { temperature: 0, top_p: 1, num_ctx: 2048, num_predict: Number(arg('num-predict', '512')) };
 // Per-request ceiling. The 600 s default let one degenerate sample hold a round for over an hour.
 const GENERATE_TIMEOUT_MS = Number(arg('generate-timeout-ms', '180000'));
 // A model that cannot fit in VRAM is still measurable on CPU. The fallback is per family, automatic, and
