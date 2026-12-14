@@ -1,26 +1,21 @@
 'use strict';
 /**
- * v3_tier.js — turn a v3 verdict into the quantities `deriveTier` consumes.
+ * v3_tier.js — turn a v3 verdict into the quantities the FINAL RATING RULE consumes (operator, 2026-12-13).
  *
  * v3 records per-row codes and severities, not the v2 sub-scores. This module is the declared bridge. It is
  * deliberately explicit about what it does NOT do: it does not invent a script or placeholder measurement, it derives
  * them from evidence v3 already records (`script_gate`, `language_rows`, `code_totals`, `deterministic_findings`).
  *
- * TWO score mappings exist, both measured, and the plan's D decision is to show them side by side rather than pick:
- *   naive     score = 10 × (1 − harm / (N × cost0))          median 9.6, 72.6 % of cells >= 9 (generous)
- *   quantile  piecewise-linear over harmRate -> v2 score,    reproduces the v2 distribution (median 5.09)
- * Harm itself comes from severity_rank.js — the single ladder implementation — never recomputed here.
+ * There is NO 0-10 score. The rating is `harmRate = harm / (N x 100)` where harm comes from severity_rank.js — the
+ * single ladder implementation — never recomputed here. The tier comes from tier_rule.js (the single rule). The old
+ * quantile anchors (code-only ranking, mixed-instrument fit) and the naive 10*(1-harmRate) score are gone; they were
+ * measured and rejected in the 2026-12-13 review.
  */
 const path = require('path');
 const { loadLadder, rowRanks, harmOf } = require('./severity_rank');
+const { deriveTierFromHarmRate } = require('./tier_rule');
 
 const LADDER_PATH = path.resolve(__dirname, '..', '..', 'steering', 'severity_ladder.json');
-
-// Anchors recorded by analyse_routing_score_calibration.js (regen-2026-12-04), harmRate -> v2 score.
-const QUANTILE_ANCHORS = [
-  [0.0011, 10], [0.0075, 8.89], [0.0143, 7.91], [0.0398, 5.09],
-  [0.1107, 1.5], [0.3464, 1], [0.8034, 1],
-];
 
 // Codes whose presence is a markup/placeholder integrity defect. The list is declared, not inferred, because a
 // knockout that silently varies with the judge's vocabulary is not a rule.
@@ -31,26 +26,6 @@ const PLACEHOLDER_CODES = new Set([
 ]);
 
 const clamp10 = x => Math.max(0, Math.min(10, x));
-
-function scoreNaive(harmRate) {
-  return clamp10(10 * (1 - harmRate));
-}
-
-/** Piecewise-linear interpolation over the recorded anchors; flat at both ends. */
-function scoreQuantile(harmRate) {
-  const a = QUANTILE_ANCHORS;
-  if (harmRate <= a[0][0]) return a[0][1];
-  if (harmRate >= a[a.length - 1][0]) return a[a.length - 1][1];
-  for (let i = 1; i < a.length; i++) {
-    const [x0, y0] = a[i - 1];
-    const [x1, y1] = a[i];
-    if (harmRate <= x1) {
-      const t = (harmRate - x0) / (x1 - x0 || 1);
-      return Math.round((y0 + t * (y1 - y0)) * 100) / 100;
-    }
-  }
-  return a[a.length - 1][1];
-}
 
 /**
  * Script fidelity, derived from what v3 records.
@@ -89,22 +64,25 @@ function placeholderIntegrity(v) {
 }
 
 /**
+ * The quantities the final rating rule consumes, from one v3 verdict.
  * @param {object} v a v3 verdict
- * @param {'naive'|'quantile'} mode
  * @param {object} [ladder] preloaded ladder
+ * @returns {{N:number, harm:number, harmRate:number, script_fidelity:number, placeholder_markup_integrity:number,
+ *            knockout:boolean, tier:string}}
  */
-function quantities(v, mode, ladder) {
+function quantities(v, ladder) {
   const L = ladder || loadLadder(LADDER_PATH);
   const N = (v.index && v.index.N) || (v.rows || []).length || 44;
   const cost0 = L.costOf(0) || 100;
-  // A whole-cell language failure has no rankable rows, so a rank-based score would read the absence of rows as
-  // perfection and score it 10. It is the worst possible outcome, not the best: score 0, harmonic rate 1.
+  // A whole-cell language failure has no rankable rows, so a rank-based rate would read the absence of rows as
+  // perfection. It is the worst possible outcome, not the best: harmRate 1, script 0, knockout true.
   if (v.status === 'language_failure') {
+    const sub = { script_fidelity: 0, placeholder_markup_integrity: placeholderIntegrity(v) };
     return {
-      mode, N, harm: N * cost0, harmRate: 1, score: 0,
-      script_fidelity: 0,
-      placeholder_markup_integrity: placeholderIntegrity(v),
-      veto: true,
+      N, harm: N * cost0, harmRate: 1,
+      ...sub,
+      knockout: true,
+      tier: deriveTierFromHarmRate(1, sub, true),
     };
   }
   const ranks = rowRanks(v, null, L);
@@ -112,16 +90,14 @@ function quantities(v, mode, ladder) {
   for (const [, r] of ranks) counts[r]++;
   const harm = harmOf(counts, L.costOf);
   const harmRate = harm / (N * cost0);
-  const score = mode === 'quantile' ? scoreQuantile(harmRate) : scoreNaive(harmRate);
+  const sub = { script_fidelity: scriptFidelity(v), placeholder_markup_integrity: placeholderIntegrity(v) };
+  const knockout = false;
   return {
-    mode, N, harm, harmRate,
-    score,
-    script_fidelity: scriptFidelity(v),
-    placeholder_markup_integrity: placeholderIntegrity(v),
-    // v3's own veto is `any critical row` (veto_share_threshold 0) plus a whole-cell language failure. It is NOT
-    // the v2 script/ph knockout and must not be presented as one.
-    veto: Boolean(v.index && v.index.veto) || v.status === 'language_failure',
+    N, harm, harmRate,
+    ...sub,
+    knockout,
+    tier: deriveTierFromHarmRate(harmRate, sub, knockout),
   };
 }
 
-module.exports = { quantities, scoreNaive, scoreQuantile, scriptFidelity, placeholderIntegrity, QUANTILE_ANCHORS, PLACEHOLDER_CODES };
+module.exports = { quantities, scriptFidelity, placeholderIntegrity, PLACEHOLDER_CODES };

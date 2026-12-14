@@ -73,17 +73,16 @@ const SOURCES = [
 
 // The tier rule has exactly one implementation: eval/scripts/lib/tier_rule.js. A second copy here drifted from the
 // checker once already; this file now imports the rule instead of restating it.
-const { TIER_BOUNDS, KNOCKOUT, TIER_RANK, deriveTier } = require('./lib/tier_rule');
+const { TIER_BOUNDS, HARM_RATE_BOUNDS, KNOCKOUT, TIER_RANK, deriveTier } = require('./lib/tier_rule');
 const { quantities: v3Quantities } = require('./lib/v3_tier');
 const { loadLadder: loadV3Ladder } = require('./lib/severity_rank');
 
-// v3 is a REGISTERED source, but selection from it is opt-in until decision D (score mapping and knockout) is made.
-// Without --include-v3 this file behaves exactly as before, which is what keeps the committed dataset byte-identical.
+// v3 is a REGISTERED source and, with --include-v3, the ONLY source the export selects from: the operator's
+// 2026-12-13 decisions (score-mapping-v3, heavy-families-contract) make it the shipping rating rule, and the heavy
+// families are recorded unmeasured at this delivery. Without --include-v3 this file behaves exactly as before.
 const INCLUDE_V3 = process.argv.includes('--include-v3');
 const v3arg = (n, d) => { const h = process.argv.find(a => a.startsWith(`--${n}=`)); return h ? h.slice(n.length + 3) : d; };
 const V3_INSTRUMENT = v3arg('v3-instrument', 'ec907e04beca07b5');
-const V3_MAPPING = v3arg('v3-mapping', 'quantile');
-const V3_KNOCKOUT = v3arg('v3-knockout', 'lang');
 // C (operator, 2026-12-13): the reviewer is declared by the instrument, not by a hardcoded legacy model name.
 const V3_DECLARED_REVIEWERS = new Set(['openai/gpt-6.2-sol']);
 const V3_LADDER = INCLUDE_V3 ? loadV3Ladder(path.join(ROOT, 'eval', 'steering', 'severity_ladder.json')) : null;
@@ -206,7 +205,9 @@ function collectV3(cells, steering) {
   for (const run of listFiles(runsDir)) {
     const base = path.join(runsDir, run, 'verdicts_v3');
     if (!fs.existsSync(base)) continue;
-    for (const model of MODELS) {
+    // Heavy families are recorded unmeasured at this delivery (operator decision heavy-families-contract):
+    // their cells carry no harmRate until they are re-judged on v3, so they are not collected here.
+    for (const model of MODELS.filter(m => m.size === 'small')) {
       const famDir = path.join(base, model.dir);
       if (!fs.existsSync(famDir)) continue;
       for (const file of fs.readdirSync(famDir)) {
@@ -217,8 +218,8 @@ function collectV3(cells, steering) {
         if (String(v.instrument_sha256 || '') !== V3_INSTRUMENT) { skippedInstrument++; continue; }
         if (!V3_DECLARED_REVIEWERS.has(v.reviewer_model)) { skippedReviewer++; continue; }
         if (v.status !== 'scored' && v.status !== 'language_failure') continue;
-        const q = v3Quantities(v, V3_MAPPING, V3_LADDER);
-        const knockout = V3_KNOCKOUT === 'any' ? q.veto : v.status === 'language_failure';
+        const q = v3Quantities(v, V3_LADDER);
+        const knockout = q.knockout; // language-failure only (operator decision d-knockout)
         const metaPath = path.join(runsDir, run, 'meta', model.dir, `${tag}.json`);
         let directiveSha = null, modelTag = null, options = null;
         if (fs.existsSync(metaPath)) {
@@ -228,15 +229,16 @@ function collectV3(cells, steering) {
                                   : 'base';
         const cand = {
           sourceRun: `v3:${run}`, kind, priority: 7, generation: 'gen5', arm: null,
-          score: Number(q.score.toFixed(2)), storedTier: null,
-          derivedTier: deriveTier(q.score, { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity }, knockout),
-          knockout, knockoutReason: knockout ? (v.status === 'language_failure' ? 'v3 language_failure' : 'v3 veto') : null,
+          // NO 0-10 score (operator decision score-mapping-v3). The rating is harmRate, lower is better.
+          harmRate: q.harmRate,
+          derivedTier: q.tier,
+          knockout, knockoutReason: knockout ? 'v3 language_failure' : null,
           subScores: { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity },
           stamp: typeof v.timestamp === 'string' ? v.timestamp : null,
           reviewerModel: v.reviewer_model || null,
           promptTemplateId: model.promptTemplateId,
           v3: {
-            run, instrument: v.instrument_sha256, mapping: V3_MAPPING, knockoutMode: V3_KNOCKOUT,
+            run, instrument: v.instrument_sha256,
             harm: q.harm, harmRate: q.harmRate,
             translationSha256: v.translation_sha256 || null, directiveSha256: directiveSha,
             modelTag, options, status: v.status,
@@ -261,11 +263,24 @@ function select(list, requireSteered) {
   return { selected: valid[0], reason: 'shipped-configuration match' };
 }
 
+// ------------------------------------------------------------------ rating helpers
+// v3 candidates carry harmRate (lower is better) and no 0-10 score; legacy candidates carry score (higher is
+// better). Both orderings live here so neither call site restates the direction.
+function ratingOf(c) { return typeof c.harmRate === 'number' ? c.harmRate : c.score; }
+function ratingDelta(a, b) {
+  const ah = typeof a.harmRate === 'number', bh = typeof b.harmRate === 'number';
+  if (ah && bh) return a.harmRate - b.harmRate;   // lower harmRate is better
+  if (ah !== bh) return ah ? -1 : 1;              // a measured harmRate outranks a legacy score
+  return (b.score || 0) - (a.score || 0);         // legacy: higher score is better
+}
+
 // ------------------------------------------------------------------ main
 function main() {
   const targets = readJson(TARGETS) || [];
   const steering = readJson(STEERING) || {};
-  const { cells: corpus, quarantined } = collect();
+  // In v3 mode the export selects only from canonical v3 evidence: the legacy v2 sources are not a second ruler
+  // mixed into the same table, and the heavy families have no v3 harmRate so they stay unmeasured.
+  const { cells: corpus, quarantined } = INCLUDE_V3 ? { cells: new Map(), quarantined: [] } : collect();
   if (INCLUDE_V3) collectV3(corpus, steering);
 
   const languages = {};
@@ -310,7 +325,9 @@ function main() {
     for (const model of MODELS) {
       stats.cells++;
       const list = corpus.get(`${tag}|${model.familyId}`) || [];
-      const { selected, reason } = select(list, requireSteered);
+      const { selected, reason } = (INCLUDE_V3 && model.size !== 'small')
+        ? { selected: null, reason: 'heavy family unmeasured at this delivery (no v3 harmRate)' }
+        : select(list, requireSteered);
       const variants = list.filter(c => c !== selected);
 
       if (selected) {
@@ -331,9 +348,9 @@ function main() {
 
       // audit trail: a variant that would have won under the old timestamp rule
       const variantBest = variants.filter(v => v.derivedTier !== 'NOT_EVALUATED')
-        .sort((a, b) => (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) || b.score - a.score)[0];
+        .sort((a, b) => (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) || ratingDelta(a, b))[0];
       if (variantBest && selected && TIER_RANK[variantBest.derivedTier] > TIER_RANK[selected.derivedTier]) {
-        variantOverrides.push({ tag, model: model.familyId, selectedRun: selected.sourceRun, selectedScore: selected.score, selectedTier: selected.derivedTier, variantRun: variantBest.sourceRun, variantScore: variantBest.score, variantTier: variantBest.derivedTier });
+        variantOverrides.push({ tag, model: model.familyId, selectedRun: selected.sourceRun, selectedScore: ratingOf(selected), selectedTier: selected.derivedTier, variantRun: variantBest.sourceRun, variantScore: ratingOf(variantBest), variantTier: variantBest.derivedTier });
       }
 
       const selectedOut = selected ? { ...selected } : null;
@@ -365,7 +382,7 @@ function main() {
     // picked the 27B for the identical 8.44 — the dialog and the actual choice disagreed.
     const ranked = measured.slice().sort((a, b) =>
       (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) ||
-      b.score - a.score ||
+      ratingDelta(a, b) ||
       (a.storageGb - b.storageGb) ||
       ((a.runtimeGb ?? a.storageGb) - (b.runtimeGb ?? b.storageGb)) ||
       a.familyId.localeCompare(b.familyId));
@@ -405,7 +422,7 @@ function main() {
     if (entry.support === 'UNSUPPORTED_LOCAL') {
       const reaching = Object.entries(entry.cells)
         .filter(([, c]) => c.selected && (TIER_RANK[c.selected.derivedTier] || 0) >= TIER_RANK.ACCEPTABLE)
-        .map(([familyId, c]) => `${familyId}=${c.selected.derivedTier}(${c.selected.score})`);
+        .map(([familyId, c]) => `${familyId}=${c.selected.derivedTier}(${ratingOf(c.selected)})`);
       if (reaching.length) {
         policyConflicts.push(`${entry.tag}: policy says non-working, measurement says ${reaching.join(', ')}`);
       }
@@ -435,7 +452,10 @@ function main() {
       note: 'storage sums; concurrent residency is governed by the keep_alive policy in Phase 3',
     },
   };
-  const tierRule = { bounds: TIER_BOUNDS, knockout: KNOCKOUT, selection: 'shipped configuration: steered for directive tags, base for empty-config tags; variants audited but never selected' };
+  const tierRule = INCLUDE_V3
+    ? { rating: 'harmRate', harmRateBounds: HARM_RATE_BOUNDS, knockout: KNOCKOUT, knockoutRule: 'language_failure',
+        selection: 'shipped configuration: steered for directive tags, base for empty-config tags; v3 source only; heavy families unmeasured' }
+    : { bounds: TIER_BOUNDS, knockout: KNOCKOUT, selection: 'shipped configuration: steered for directive tags, base for empty-config tags; variants audited but never selected' };
 
   // ---- frozen allowlist: verify BEFORE publishing anything: a failed generation must not
   // leave a fresh dataset behind, and a missing allowlist must not be mistaken for a licence
@@ -461,9 +481,9 @@ function main() {
   const target = INCLUDE_V3 ? OUT_V3 : OUT;
   fs.writeFileSync(target, JSON.stringify({
     datasetVersion, contentHash,
-    generatedBy: INCLUDE_V3 ? `export_routing_dataset.js v3-source (${V3_MAPPING}/${V3_KNOCKOUT})` : 'export_routing_dataset.js v2',
+    generatedBy: INCLUDE_V3 ? 'export_routing_dataset.js v3-source (harmRate/language-failure)' : 'export_routing_dataset.js v2',
     tierRule, modelCatalog, stats, languages,
-    v3Source: INCLUDE_V3 ? { instrument: V3_INSTRUMENT, mapping: V3_MAPPING, knockout: V3_KNOCKOUT, reviewers: [...V3_DECLARED_REVIEWERS] } : undefined,
+    v3Source: INCLUDE_V3 ? { instrument: V3_INSTRUMENT, rating: 'harmRate', harmRateBounds: HARM_RATE_BOUNDS, knockout: 'language_failure', reviewers: [...V3_DECLARED_REVIEWERS] } : undefined,
   }, null, 2) + '\n', 'utf8');
 
   // Deterministic: no timestamps. The allowlist is frozen in content but its
@@ -477,7 +497,8 @@ function main() {
   }, null, 2) + '\n', 'utf8');
   console.log(`allowlist verified (${allowed.size} tags frozen, ${offenders.length} present)`);
 
-  // ---- sign-off report
+  // ---- sign-off report (v2 audit artifact: the v3 export must not overwrite it with an empty table)
+  if (!INCLUDE_V3) {
   const md = [
     '# P0-2/P0-3 Sign-off: tier derivation and selection audit',
     '',
@@ -504,6 +525,7 @@ function main() {
     '',
   ].join('\n');
   fs.writeFileSync(DIFF_MD, md, 'utf8');
+  }
 
   console.log(`datasetVersion        ${datasetVersion}`);
   console.log(`languages             ${stats.languages}`);
@@ -512,7 +534,7 @@ function main() {
   console.log(`variant-would-win     ${variantOverrides.length}  (excluded from selection)`);
   console.log(`coverage per family:`, JSON.stringify(stats.coveragePerFamily));
   console.log('support:', JSON.stringify(stats.support));
-  {
+  if (!INCLUDE_V3) {
     // Written even when the cohort is empty: a stale "Cells excluded: 60" report after a
     // re-judge would be worse than no report at all.
     const byJudge = quarantined.reduce((a, q) => { a[q.reviewerModel] = (a[q.reviewerModel] || 0) + 1; return a; }, {});
@@ -538,8 +560,8 @@ function main() {
     fs.writeFileSync(QUARANTINE_REPORT, lines.join('\n'), 'utf8');
     console.log(`wrote ${path.relative(ROOT, QUARANTINE_REPORT)}`);
   }
-  console.log(`\nwrote ${path.relative(ROOT, OUT)}`);
-  console.log(`wrote ${path.relative(ROOT, DIFF_MD)}`);
+  console.log(`\nwrote ${path.relative(ROOT, target)}`);
+  if (!INCLUDE_V3) console.log(`wrote ${path.relative(ROOT, DIFF_MD)}`);
 }
 
 main();

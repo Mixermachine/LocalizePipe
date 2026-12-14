@@ -19,7 +19,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { deriveTier, TIER_RANK } = require('./lib/tier_rule');
+const { deriveTierFromHarmRate, TIER_RANK } = require('./lib/tier_rule');
 const { quantities } = require('./lib/v3_tier');
 const { loadLadder } = require('./lib/severity_rank');
 
@@ -70,11 +70,11 @@ function pick(tag, fam) {
   return { chosen: pool[0], provenanceVerified: Boolean(pool[0].directive) };
 }
 
+// The 2026-12-13 operator decision retired the 0-10 score and the any-critical veto: one rule remains,
+// harmRate (lower is better) with language-failure only as the knockout. The old four-way listing was the
+// pre-decision comparison (see eval/reports/tier_mapping_diff_2026-12-13.md for its recorded output).
 const VARIANTS = [
-  { key: 'naive/anyVeto', mode: 'naive', veto: 'any' },
-  { key: 'naive/langOnly', mode: 'naive', veto: 'lang' },
-  { key: 'quantile/anyVeto', mode: 'quantile', veto: 'any' },
-  { key: 'quantile/langOnly', mode: 'quantile', veto: 'lang' },
+  { key: 'harmRate/langOnly' },
 ];
 
 const rows = [];
@@ -90,13 +90,12 @@ for (const tag of Object.keys(ds.languages).sort()) {
     if (!hit.provenanceVerified) unverified.push(`${tag}/${fam}`);
     const variants = {};
     for (const V of VARIANTS) {
-      const q = quantities(hit.chosen.v, V.mode, ladder);
-      const knockout = V.veto === 'any' ? q.veto : hit.chosen.v.status === 'language_failure';
+      const q = quantities(hit.chosen.v, ladder);
       variants[V.key] = {
-        score: Math.round(q.score * 100) / 100,
+        harmRate: Math.round(q.harmRate * 10000) / 10000,
         script: Math.round(q.script_fidelity * 100) / 100,
         ph: Math.round(q.placeholder_markup_integrity * 100) / 100,
-        tier: deriveTier(q.score, { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity }, knockout),
+        tier: deriveTierFromHarmRate(q.harmRate, { script_fidelity: q.script_fidelity, placeholder_markup_integrity: q.placeholder_markup_integrity }, q.knockout),
       };
     }
     rec.families[fam] = { currentTier, run: hit.chosen.run, variants };

@@ -69,8 +69,16 @@ function cellState({ transFile, metaFile, corpus, promptVersion = null, temperat
     if (!String(t.normalized_translation || '').trim()) return { state: `row-${i + 1}-empty-translation`, meta };
   }
   if (promptVersion && meta.promptVersion !== promptVersion) return { state: `stale-prompt(${meta.promptVersion})`, meta };
-  if (temperature !== null && meta.options && Number(meta.options.temperature) !== temperature) {
-    return { state: `wrong-temperature(${meta.options.temperature})`, meta };
+  // Temperature 0 is the reference. A missing `options` block is NOT a pass: the old `meta.options &&` guard let a
+  // cell with no recorded sampling through as "complete", so its temperature was unproven rather than 0. It is a
+  // named state, like every other incompleteness.
+  if (temperature !== null) {
+    if (!meta.options || typeof meta.options.temperature !== 'number' || !Number.isFinite(meta.options.temperature)) {
+      return { state: 'temperature-unrecorded', meta };
+    }
+    if (meta.options.temperature !== temperature) {
+      return { state: `wrong-temperature(${meta.options.temperature})`, meta };
+    }
   }
   return { state: 'complete', meta, sha256: sha256File(transFile) };
 }
