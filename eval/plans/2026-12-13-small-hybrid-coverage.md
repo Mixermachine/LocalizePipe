@@ -374,3 +374,35 @@ stricter than v2's `script >= 9 && ph >= 7`, and the diff shows that choice, not
   mapping/knockout — proved by injection (1 injected cell → FAIL), restored clean.
 - **Next: Phase 3** — strict-E representative rule inside the audit, then recount the settlement partition and replace
   F's provisional 506–513.
+
+---
+
+## Phase 3 result — the strict representative rule makes the settlement number 675, not 506
+
+`audit_small_hybrid_coverage.js` rebuilt with the instrument pin, sibling-meta provenance, strict-E representation and
+the concordance rule. 270 non-source tags × 2 families = **540 cells**, canonical instrument only:
+
+| state | cells |
+|---|---|
+| SETTLED_SCORED | **10** |
+| SETTLED_REFUSED | **4** |
+| SINGLE (one verdict on the representative bytes) | **374** |
+| CONFLICT (verdicts disagree on identical bytes) | **3** |
+| NONCANON_ONLY (evidence exists, but not on the current instrument) | **144** |
+| NOTHING | **5** |
+| SOURCE (`en`, excluded) | 2 |
+
+**Minimum additional judge calls: 675** = 374 single + 3 conflict + 2×144 non-canonical + 2×5 nothing (the five also
+need generation).
+
+**Why this is bigger, not smaller, than the provisional 506–513:** that number was produced by allowing *any*
+`translation_sha256` within a cell to supply concordance — the post-hoc selection the operator's strict decision
+forbids. Under strict-E, the representative is one specific translation, and almost nothing in the repository has been
+judged twice **on the same bytes**: 374 cells have exactly one verdict, and only **14 cells in total** are settled.
+
+**That is the real state of the evidence, and it is a finding in its own right:** 2,891 v3 verdicts exist, and 14 cells
+meet the standard the plan set. Any claim that the small hybrid is "measured" rests on 374 single draws and 144 cells
+judged only by a superseded instrument.
+
+**Provenance gaps found:** 10 settled/single cells have no recorded options (they feed Phase 6), and 1 has an unverified
+directive.
