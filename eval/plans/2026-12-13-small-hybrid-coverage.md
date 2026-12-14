@@ -443,3 +443,10 @@ directive.
 - **Remaining:** cost at the current 675 is the settlement sweep (each draw ~30 s, so the full sweep is a long run to be
   launched deliberately in a visible console with its ceiling stated); `INDETERMINATE` state; Phase 6's 6 cells
   (12 calls); Phase 7 part 3 after D; the delivery report.
+
+- **Phase 6 — in flight.** The five baseline cells are generated at the reference profile and staged row-complete with
+  `options` recorded, so temperature 0 is proven for them. Two draws over the same bytes are being judged (10 calls,
+  `phase6-P6base-v1` then `-v2`). `ms-Arab`/12B **truncated at 24/44 rows** with a 29-word directive at
+  `num_predict 512`; staging refused it and it is recorded as a **generation failure to retry**, not as a measured cell.
+  *Process note:* my first watcher died on a PowerShell quoting error and reported the task as failed while the judge pool
+  was still busy — the watcher's exit status is not the run's. Checked the pool state file before concluding anything.
