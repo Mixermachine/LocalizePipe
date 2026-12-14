@@ -564,6 +564,8 @@ closed as not needed for this delivery.
 - `eval/scripts/lib/tier_rule.js`: the three cuts live here once, exported; the exporter and the checker import it.
 - `export_routing_dataset.js`: v3 candidate carries `harmRate` and the tier; it must not invent a 0–10 score.
 - A checker that fails by injection if a cut, the knockout or the instrument drifts.
+- `eval/scripts/lib/run_state.js` `cellState`: null `meta.options` currently **skips** the temperature check; under
+  temperature 0 it must fail as unproven (10 representative cells: 8 settled, `sc`/`za` 9b staged). Re-audit after.
 - **Runtime consequence to settle here:** `GeneratedCell.score: Double?` is load-bearing —
   `ModelRouting.kt:186,203` require `cell.score != null` for a measured cell, and `Severity.kt:155,171-181,215,221-223`
   rank and display by it. With no 0–10 score these must move to `harmRate` (lower better) or the contract must carry a
@@ -605,6 +607,7 @@ All must record `options` (temperature 0) in meta.
 - Run and record: `verify_routing_contract.js`, `check_v3_source.js`, `check_judge_effort.js`,
   `check_operator_decisions.js`, `check_unmeasured_targets.js`, `check_measurement_coverage.js`,
   `generate_routing_kotlin.js --check`, the Kotlin test suite.
+- G.4: one command reproduces the whole claim (table, tiers, exclusions, directive identity) and fails on drift.
 - Rewrite `eval/reports/small_hybrid_delivery_2026-12-13.md` as the **delivery claim**, not the earlier warning: what
   shipped, the rating rule, the settled counts, the population statement (88/123 directives on 12b and 106/123 on 9b
   move harm less than judge noise), and the limits — tag identity with no digest, cuts fitted in-sample, judge
