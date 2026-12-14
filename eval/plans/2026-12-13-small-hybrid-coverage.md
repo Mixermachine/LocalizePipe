@@ -631,6 +631,12 @@ All must record `options` (temperature 0) in meta.
   Operator decision A accepts tag identity; recorded as a limitation, not a blocker.
 - 1 unverified directive: `xsr-Tibt/12b`. ms-Arab/12b audit state is still `SETTLED_SCORED` from the unprovable
   `ms4-A0r2` run while Phase 6 recorded truncation — the retry decides which record stands.
+- **Legacy v2 temperature: 0.0, per the original plans.** `eval/plans/2026-11-09-translategemma-quality-evaluation-plan.md:151`
+  (`Options: temperature 0.0, num_predict 256`) and `eval/plans/2026-11-10-translategemma-quality-evaluation-plan.md:83`
+  (`PARAMETER temperature 0.0`); the Dec sweeps print `temperature=0` in their headers. The only 0.1 run in the tree is
+  `arm-t01-temperature-0.1`, quarantined. The v2 verdict files themselves carry no options field, so this rests on the
+  plan, not on per-cell provenance. A `cellState` hole remains: null `meta.options` skips the temperature check, so
+  10 representative cells with `options: null` (8 settled, `sc`/`za` 9b staged) are not temperature-proven.
 
 **Generate (local, free): 9 stale-prompt cells + `grt-Beng/12b` + ms-Arab retry = 11 generations. Judge: 675 calls
 (3 spent) + third draws within the 1011 ceiling. Nothing else is generated.**
