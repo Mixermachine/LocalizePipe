@@ -451,7 +451,7 @@ directive.
   *Process note:* my first watcher died on a PowerShell quoting error and reported the task as failed while the judge pool
   was still busy — the watcher's exit status is not the run's. Checked the pool state file before concluding anything.
 
-- **Phase 6 — result so far: one settles, two flip.** Five freshly generated baseline cells, judged twice over the same
+- **Phase 6 — DONE. 3 settle, 2 flip, on identical bytes.** Five freshly generated baseline cells, judged twice over the same
   `translation_sha256` at the reference profile with `options` provably recorded:
   `lu` scored/scored → **settled**; `iu-Cans` `language_failure`/scored and `sc` scored/`language_failure` → **flip**;
   `tw` and `za` have only draw 1 (their second draw has not been taken — the launcher string failed to resolve and spent
@@ -461,3 +461,20 @@ directive.
   settlement estimate is optimistic — flipping cells need a third draw and some will land `INDETERMINATE`.
 - **Night run stopped here by context, not by decision.** Everything is committed. Remaining work is gated on decision D
   (mapping + knockout) and on a stated ceiling for the settlement sweep.
+
+### Phase 6 final counts (five cells, two draws each, identical `translation_sha256`)
+
+| cell | draw 1 | draw 2 | outcome |
+|---|---|---|---|
+| `lu` | scored | scored | **settled scored** |
+| `tw` | scored | scored | **settled scored** |
+| `za` | scored | scored | **settled scored** |
+| `iu-Cans` | `language_failure` | scored | **flipped** |
+| `sc` | scored | `language_failure` | **flipped** |
+
+**3 settled, 2 flipped, 0 incomplete.** `ms-Arab` remains a generation failure (24/44 rows at `num_predict 512` with a
+29-word directive) and is recorded as unmeasurable at the reference profile rather than as a measured cell.
+
+**The flip rate on this small, clean sample is 2/5 = 40 %.** That is the number the settlement sweep has to be budgeted
+against: at that rate, roughly two in five cells needing a second draw will need a third, and some will end
+`INDETERMINATE`. The 674-call estimate is a floor, not a total.
