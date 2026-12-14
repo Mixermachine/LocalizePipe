@@ -4,27 +4,21 @@
   "run": "phase6-P6base-v1",
   "requested": 1,
   "ceiling": null,
-  "workers": {
-    "7104": {
-      "id": 1,
-      "state": "busy",
-      "task": "index-translate-9b/lu",
-      "drainRequested": false
-    }
-  },
-  "inflight": {
-    "index-translate-9b/lu": {
-      "pid": 7104,
-      "attempt": 1,
-      "startedAt": 1797215820974
-    }
-  },
+  "workers": {},
+  "inflight": {},
   "attempts": {
     "index-translate-9b/iu-Cans": 1,
-    "index-translate-9b/lu": 1
+    "index-translate-9b/lu": 1,
+    "index-translate-9b/sc": 1,
+    "index-translate-9b/tw": 1,
+    "index-translate-9b/za": 1
   },
   "done": [
-    "index-translate-9b/iu-Cans"
+    "index-translate-9b/iu-Cans",
+    "index-translate-9b/lu",
+    "index-translate-9b/sc",
+    "index-translate-9b/tw",
+    "index-translate-9b/za"
   ],
   "failed": [],
   "blocked": [],
@@ -41,21 +35,29 @@
   "restartExhausted": false,
   "preBlocked": 0,
   "excludedByTasks": 0,
-  "stackDepth": 3,
+  "stackDepth": 0,
   "spend": {
-    "calls": 2,
-    "tokensIn": 5613,
-    "tokensOut": 1138,
-    "tokens": 6751,
-    "cost": 0.022606
+    "calls": 5,
+    "tokensIn": 29756,
+    "tokensOut": 10350,
+    "tokens": 40106,
+    "cost": 0.163012
   },
   "durations": [
-    32379
+    32379,
+    48977,
+    63381,
+    42986,
+    52295
   ],
-  "lastOkAt": 1797215820972,
-  "stopped": null,
+  "lastOkAt": 1797216028622,
+  "stopped": {
+    "code": 0,
+    "reason": null,
+    "at": "2026-12-14T02:40:28.644Z"
+  },
   "effective": 1,
-  "doneCount": 1,
+  "doneCount": 5,
   "failedCount": 0,
   "blockedCount": 0,
   "judged": [
@@ -76,6 +78,82 @@
         "uncertain_share": 0.068
       },
       "veto": "judge",
+      "instrument": "ec907e04beca07b5"
+    },
+    {
+      "key": "index-translate-9b/lu",
+      "index": {
+        "N": 44,
+        "ok": 0,
+        "C": 26,
+        "M": 0,
+        "m": 0,
+        "U": 18,
+        "score": 0,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.5909,
+        "veto_source": "judge",
+        "uncertain_share": 0.409
+      },
+      "veto": "judge",
+      "instrument": "ec907e04beca07b5"
+    },
+    {
+      "key": "index-translate-9b/sc",
+      "index": {
+        "N": 44,
+        "ok": 4,
+        "C": 34,
+        "M": 1,
+        "m": 1,
+        "U": 4,
+        "score": 1.02,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.7727,
+        "veto_source": "judge",
+        "uncertain_share": 0.091
+      },
+      "veto": "judge",
+      "instrument": "ec907e04beca07b5"
+    },
+    {
+      "key": "index-translate-9b/tw",
+      "index": {
+        "N": 44,
+        "ok": 1,
+        "C": 36,
+        "M": 6,
+        "m": 0,
+        "U": 1,
+        "score": 0.23,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.8182,
+        "veto_source": "both",
+        "uncertain_share": 0.023
+      },
+      "veto": "both",
+      "instrument": "ec907e04beca07b5"
+    },
+    {
+      "key": "index-translate-9b/za",
+      "index": {
+        "N": 44,
+        "ok": 0,
+        "C": 31,
+        "M": 0,
+        "m": 0,
+        "U": 13,
+        "score": 0,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.7045,
+        "veto_source": "both",
+        "uncertain_share": 0.295
+      },
+      "veto": "both",
       "instrument": "ec907e04beca07b5"
     }
   ]

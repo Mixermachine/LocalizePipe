@@ -450,3 +450,14 @@ directive.
   `num_predict 512`; staging refused it and it is recorded as a **generation failure to retry**, not as a measured cell.
   *Process note:* my first watcher died on a PowerShell quoting error and reported the task as failed while the judge pool
   was still busy — the watcher's exit status is not the run's. Checked the pool state file before concluding anything.
+
+- **Phase 6 — result so far: one settles, two flip.** Five freshly generated baseline cells, judged twice over the same
+  `translation_sha256` at the reference profile with `options` provably recorded:
+  `lu` scored/scored → **settled**; `iu-Cans` `language_failure`/scored and `sc` scored/`language_failure` → **flip**;
+  `tw` and `za` have only draw 1 (their second draw has not been taken — the launcher string failed to resolve and spent
+  nothing). `ms-Arab` remains a generation failure (24/44 rows).
+  **This is the important finding of the night run:** the identical-bytes status instability reproduces on cells
+  measured *tonight at the reference profile*, so it cannot be dismissed as stale decoding. It also means the 674-call
+  settlement estimate is optimistic — flipping cells need a third draw and some will land `INDETERMINATE`.
+- **Night run stopped here by context, not by decision.** Everything is committed. Remaining work is gated on decision D
+  (mapping + knockout) and on a stated ceiling for the settlement sweep.
