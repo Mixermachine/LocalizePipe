@@ -1,88 +1,76 @@
 {
-  "at": "2026-12-10",
-  "note": "Operator decisions taken in one interview. A decision is recorded here so a later reader can tell a policy choice from a measurement.",
-  "decided": [
-    {
-      "id": "routing-re-export",
-      "decision": "Re-export routing from all 271 targets, including the 40 tags added for script coverage on 2026-12-08.",
-      "consequences_accepted": [
-        "40 tags appear with evidence:not_measured and best-effort fallback",
-        "hard-coded 231 in LanguageRoutingTest becomes 271",
-        "redFloorRequiresAllFourFamiliesMeasured 75 -> 73 (sa and bjn-Latn lose their previously counted cells)",
-        "SteeringGenerated count assertion 123 must be re-derived, not assumed",
-        "RoutingSnapshotTest must be regenerated"
-      ],
-      "why": "A routing table that omits a target the product accepts is a false statement about coverage."
-    },
-    {
-      "id": "spend-176",
-      "decision": "Authorise 176 judge calls for two fresh generation pairs with INDEPENDENT baseline generations.",
-      "basis": "Generation is local and free; judging is 44 rows per cell, 4 cells per pair (2 pairs x 2 sides) = 176.",
-      "must_not": [
-        "re-judging identical bytes is not a pair: it has zero generation variance",
-        "reusing an existing baseline generation is not a pair: ms8c-A0 and ms8c2-A0 are byte-identical"
-      ]
-    },
-    {
-      "id": "limbu-drop",
-      "decision": "Drop Lifu/Limbu for now: no lif1 round, no judge instrument v4 with U+1900-194F.",
-      "recorded_reason": "bare 'lif' is not a target (nothing consumes it), lif-Deva's baseline is a 1-row whole-cell language_failure, and the non-compliance fact (Devanagari for a Limbu tag) was already established at zero calls."
-    },
-    {
-      "id": "cnr-not-recovered",
-      "decision": "Leave cnr as UNSUPPORTED_LOCAL. Do not re-tier it from the December v3 cell, and do not treat ku the same way.",
-      "basis": "The canonical cell is clean: cnr/translategemma-12b, instrument ec907e04beca07b5, harm 60 with 0 rank-0 rows over 44. But there is no function anywhere that turns v3 harm into a GeneratedTier (generate_routing_kotlin.js stamps a stored c.tier; neither it nor export_routing_dataset.js imports harmOf), and the v3 judge does not script-gate (script_gate.applicable false), so a clean v3 verdict says nothing about script fidelity - which is exactly what the November cell failed on. The dataset says UNSUPPORTED_LOCAL 5.55 from a November base cell, all four families, pre-v3.",
-      "recorded_reason": "Phase 4 of eval/plans/2026-12-12-derivation-repair-and-steering-ceiling.md, 2026-12-13. Option (a) of that phase, chosen because option (b) - defining a harm-to-tier conversion - is an instrument decision that would re-tier every tag, not a local repair.",
-      "consequences_accepted": [
-        "cnr stays unrouted locally even though its canonical cell looks clean",
-        "the near-clean cell is recorded here rather than acted on",
-        "no report may describe cnr as recovered"
-      ],
-      "not_part_of_this": "ku. Its favourable 177 came from index-translate-35b, the base tag rather than -opt (AGENTS 3) under instrument 4916a343; on the canonical 12b cell ku is harm 1491 with 13 rank-0 rows.",
-      "reopenRequires": "Either a scored cell for cnr under the shipping rule (score >= 6.0, script >= 9.0, ph >= 7.0), or a deliberate harm-to-tier conversion defined for all tags."
-    },
-    {
-      "id": "sc-round3-text",
-      "decision": "WITHDRAWN 2026-12-13, same day: the round-3 text is NOT adopted over C1. The R3 cell was re-judged from byte-identical input (44/44 identical target strings, identical translation_sha256, identical instrument ec907e04) and scored harm 448 instead of 164 - a 284-point swing on the same bytes. That is 4x the 73-point margin the adoption rested on, so R3 and C1 are indistinguishable on this evidence. The text remains the best-documented text for sc but nothing selects it over the previous best.",
-      "why": "Three measured rounds on translategemma-27b took sc from harm 832 (empty prompt) to 164 with rank-0 rows 8 -> 1/44 and critical rows 10 -> 1, monotone across rounds. The gain over the previous best (C1, 237) is 73, inside the 335 band, so this is a preference by the pre-registered ordering (rank-0, then critical, then grammar), not a certified improvement. It pays for the gain in meaning (6 vs C1 2) and register (5 vs 0), which is recorded as the first thing to revisit before any shipment.",
-      "consequences_accepted": [
-        "sc stays UNSUPPORTED_LOCAL with no tier change - unchanged by this withdrawal",
-        "the three LLM-authored rounds cannot be ordered by harm: their deltas (477-369-164, and 73 vs C1) are all smaller than the judge swing on identical bytes",
-        "what survives is only that the round-3 text beats the empty prompt in BOTH draws (832 vs 164 and 832 vs 448, both beyond the 335 band)",
-        "one judgement per cell is not a measurement for margins below ~300; repeated judgements are required before any further text-to-text comparison on sc",
-        "the stored routing verdict for sc (score 1.0-3.45, script_fidelity 1-3.5, 2026-11-10) is stale and is recorded as stale, not corrected here"
-      ],
-      "recorded_reason": "eval/reports/sc_three_rounds_2026-12-13.md; eval/steering/sc_rounds_2026-12-13.md",
-      "withdrawn": true,
-      "withdrawn_at": "2026-12-13",
-      "withdrawn_because": "eval/runs/steering-sc-r3b-R3B: identical bytes, second judgement, harm 448 vs 164; 6 of 44 rows changed severity and 11 changed code set under the same instrument."
-    }
-  ],
-  "pending": [
-    {
-      "id": "variance-model",
-      "question": "Known-sigma (z) vs estimated-sigma (t) for certification.",
-      "state": "under review by two kimi-k3.1-pro:low reviewers, 2026-12-10",
-      "blocks": "the certification verdict for tt-Latn, which is LCB 1244 vs MDES 661 under known-sigma and 446 vs 446 under a t interval",
-      "operator_words": "I have no idea if this is good or bad"
-    },
-    {
-      "id": "red-38-partial",
-      "question": "The 38 RED languages that are red only because a family is unmeasured - possibly a HEAVY family SMALL_HYBRID never selects - should they be refused in small hybrid, or exempted from the four-family floor for a two-family delivery claim?",
-      "blocks": "the RED population definition for the small-hybrid delivery statement",
-      "recorded_reason": "Measured: RED = 73 red-floor + 38 unmeasured-family + 8 capped-by-heavy (verify_routing_contract.js, red set 9184372a)."
-    },
-    {
-      "id": "red-57-unmeasurable",
-      "question": "The 57 languages no family can measure (no sourceable strings): best-effort fallback (today: NotMeasured -> fallbackTag) or refusal?",
-      "blocks": "the runtime contract for unmeasurable languages",
-      "recorded_reason": "Cannot-measure is not the same claim as is-bad; today they take the best-effort branch while below-bar languages are refused unless the operator enables the override."
-    },
-    {
-      "id": "red-8-capped",
-      "question": "The 8 languages where a heavy family reaches ACCEPTABLE but SMALL_HYBRID forbids heavy: refuse them in small hybrid, or surface them as a mode upgrade?",
-      "blocks": "whether a refusal is the right user experience when another mode could serve them",
-      "recorded_reason": "Small hybrid never loads 27B/35B by design (RoutingMode.neverEscalates), so a capped language is red in this mode only."
-    }
-  ]
+ "at": "2026-12-10",
+ "note": "Operator decisions taken in one interview. A decision is recorded here so a later reader can tell a policy choice from a measurement.",
+ "decided": [
+  {
+   "id": "routing-re-export",
+   "decision": "Re-export routing from all 271 targets, including the 40 tags added for script coverage on 2026-12-08.",
+   "consequences_accepted": [
+    "40 tags appear with evidence:not_measured and best-effort fallback",
+    "hard-coded 231 in LanguageRoutingTest becomes 271",
+    "redFloorRequiresAllFourFamiliesMeasured 75 -> 73 (sa and bjn-Latn lose their previously counted cells)",
+    "SteeringGenerated count assertion 123 must be re-derived, not assumed",
+    "RoutingSnapshotTest must be regenerated"
+   ],
+   "why": "A routing table that omits a target the product accepts is a false statement about coverage."
+  },
+  {
+   "id": "spend-176",
+   "decision": "Authorise 176 judge calls for two fresh generation pairs with INDEPENDENT baseline generations.",
+   "basis": "Generation is local and free; judging is 44 rows per cell, 4 cells per pair (2 pairs x 2 sides) = 176.",
+   "must_not": [
+    "re-judging identical bytes is not a pair: it has zero generation variance",
+    "reusing an existing baseline generation is not a pair: ms8c-A0 and ms8c2-A0 are byte-identical"
+   ]
+  },
+  {
+   "id": "limbu-drop",
+   "decision": "Drop Lifu/Limbu for now: no lif1 round, no judge instrument v4 with U+1900-194F.",
+   "recorded_reason": "bare 'lif' is not a target (nothing consumes it), lif-Deva's baseline is a 1-row whole-cell language_failure, and the non-compliance fact (Devanagari for a Limbu tag) was already established at zero calls."
+  },
+  {
+   "id": "cnr-not-recovered",
+   "decision": "Leave cnr as UNSUPPORTED_LOCAL. Do not re-tier it from the December v3 cell, and do not treat ku the same way.",
+   "basis": "The canonical cell is clean: cnr/translategemma-12b, instrument ec907e04beca07b5, harm 60 with 0 rank-0 rows over 44. But there is no function anywhere that turns v3 harm into a GeneratedTier (generate_routing_kotlin.js stamps a stored c.tier; neither it nor export_routing_dataset.js imports harmOf), and the v3 judge does not script-gate (script_gate.applicable false), so a clean v3 verdict says nothing about script fidelity - which is exactly what the November cell failed on. The dataset says UNSUPPORTED_LOCAL 5.55 from a November base cell, all four families, pre-v3.",
+   "recorded_reason": "Phase 4 of eval/plans/2026-12-12-derivation-repair-and-steering-ceiling.md, 2026-12-13. Option (a) of that phase, chosen because option (b) - defining a harm-to-tier conversion - is an instrument decision that would re-tier every tag, not a local repair.",
+   "consequences_accepted": [
+    "cnr stays unrouted locally even though its canonical cell looks clean",
+    "the near-clean cell is recorded here rather than acted on",
+    "no report may describe cnr as recovered"
+   ],
+   "not_part_of_this": "ku. Its favourable 177 came from index-translate-35b, the base tag rather than -opt (AGENTS 3) under instrument 4916a343; on the canonical 12b cell ku is harm 1491 with 13 rank-0 rows.",
+   "reopenRequires": "Either a scored cell for cnr under the shipping rule (score >= 6.0, script >= 9.0, ph >= 7.0), or a deliberate harm-to-tier conversion defined for all tags."
+  },
+  {
+   "id": "sc-round3-text",
+   "decision": "WITHDRAWN 2026-12-13, same day: the round-3 text is NOT adopted over C1. The R3 cell was re-judged from byte-identical input (44/44 identical target strings, identical translation_sha256, identical instrument ec907e04) and scored harm 448 instead of 164 - a 284-point swing on the same bytes. That is 4x the 73-point margin the adoption rested on, so R3 and C1 are indistinguishable on this evidence. The text remains the best-documented text for sc but nothing selects it over the previous best.",
+   "why": "Three measured rounds on translategemma-27b took sc from harm 832 (empty prompt) to 164 with rank-0 rows 8 -> 1/44 and critical rows 10 -> 1, monotone across rounds. The gain over the previous best (C1, 237) is 73, inside the 335 band, so this is a preference by the pre-registered ordering (rank-0, then critical, then grammar), not a certified improvement. It pays for the gain in meaning (6 vs C1 2) and register (5 vs 0), which is recorded as the first thing to revisit before any shipment.",
+   "consequences_accepted": [
+    "sc stays UNSUPPORTED_LOCAL with no tier change - unchanged by this withdrawal",
+    "the three LLM-authored rounds cannot be ordered by harm: their deltas (477-369-164, and 73 vs C1) are all smaller than the judge swing on identical bytes",
+    "what survives is only that the round-3 text beats the empty prompt in BOTH draws (832 vs 164 and 832 vs 448, both beyond the 335 band)",
+    "one judgement per cell is not a measurement for margins below ~300; repeated judgements are required before any further text-to-text comparison on sc",
+    "the stored routing verdict for sc (score 1.0-3.45, script_fidelity 1-3.5, 2026-11-10) is stale and is recorded as stale, not corrected here"
+   ],
+   "recorded_reason": "eval/reports/sc_three_rounds_2026-12-13.md; eval/steering/sc_rounds_2026-12-13.md",
+   "withdrawn": true,
+   "withdrawn_at": "2026-12-13",
+   "withdrawn_because": "eval/runs/steering-sc-r3b-R3B: identical bytes, second judgement, harm 448 vs 164; 6 of 44 rows changed severity and 11 changed code set under the same instrument."
+  }
+ ],
+ "pending": [
+  {
+   "id": "variance-model",
+   "question": "Known-sigma (z) vs estimated-sigma (t) for certification.",
+   "state": "under review by two kimi-k3.1-pro:low reviewers, 2026-12-10",
+   "blocks": "the certification verdict for tt-Latn, which is LCB 1244 vs MDES 661 under known-sigma and 446 vs 446 under a t interval",
+   "operator_words": "I have no idea if this is good or bad"
+  },
+  {
+   "id": "red-8-capped",
+   "question": "The 8 languages where a heavy family reaches ACCEPTABLE but SMALL_HYBRID forbids heavy: refuse them in small hybrid, or surface them as a mode upgrade?",
+   "blocks": "whether a refusal is the right user experience when another mode could serve them",
+   "recorded_reason": "Small hybrid never loads 27B/35B by design (RoutingMode.neverEscalates), so a capped language is red in this mode only."
+  }
+ ]
 }

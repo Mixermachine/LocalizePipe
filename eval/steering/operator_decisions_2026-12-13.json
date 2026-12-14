@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-13",
+  "note": "Operator decisions taken in two question rounds while closing the small-hybrid plan. Each is recorded so a later reader can tell a policy choice from a measurement.",
+  "decided": [
+    {
+      "id": "d-knockout",
+      "decision": "The blunt knockout for the small-hybrid tier is language-failure only: a cell is vetoed when the whole cell is the wrong language. Script and placeholder integrity still knock out through their own derived sub-scores.",
+      "why": "Phase 1 measured that the knockout, not the score, sets the outcome: an any-critical-row veto moves ~120 languages regardless of score and would un-ship most of the table. Language-failure is the whole-cell verdict the instrument already records.",
+      "basis": "eval/reports/tier_mapping_diff_2026-12-13.md; eval/plans/2026-12-13-small-hybrid-coverage.md Phase 1 finding"
+    },
+    {
+      "id": "rejudge-144",
+      "decision": "Re-judge all 144 old-ruler cells under canonical ec907e04, two concordant verdicts each (288 calls), rather than accept them with a comparability note.",
+      "why": "One instrument, no caveat. The 807 December verdicts were judged by the pre-revert instrument; using them would make the delivery claim rest on two rulers.",
+      "basis": "eval/reports/cause_partition.json; judge instrument declaration"
+    },
+    {
+      "id": "sweep-696",
+      "decision": "Authorise the full settlement sweep: 696 calls (674 first pass + ~22 expected third draws at the observed 4.2% flip rate; worst case 1011 if every draw needs a third).",
+      "why": "374 cells rest on a single verdict and 144 on the old ruler; the shipping table should rest on concordant verdicts from one instrument.",
+      "basis": "eval/reports/cause_partition.json; tree-wide repeated-judgement disagreement 10/236 = 4.2%",
+      "must_not": "Do not exceed 1011 calls. A run that writes no verdicts is a failed run."
+    },
+    {
+      "id": "src-after-sweep",
+      "decision": "Authorise regenerating tracked src/generated/kotlin files and updating pinned test counts, but only after the sweep completes and the score mapping is settled.",
+      "why": "The generated table must not be regenerated from a dataset that is still being settled; committing a table mid-sweep would record a number that is about to change.",
+      "basis": "AGENTS.md section 2 (src/ freeze requires explicit authorisation)"
+    },
+    {
+      "id": "red-38-partial",
+      "decision": "The 38 languages that are RED only because a family is unmeasured stay refused until all four families are measured.",
+      "why": "The four-family floor is the existing rule; exempting a family the mode never loads is a policy change nobody asked for. Strictest reading wins by default.",
+      "basis": "check_measurement_coverage.js; RED set ledger"
+    },
+    {
+      "id": "red-57-unmeasurable",
+      "decision": "The 57 languages no family can measure are refused at runtime rather than best-effort.",
+      "why": "Cannot-measure is not evidence of adequacy; refusing is the safe default a user can override, while best-effort would ship text with no evidence behind it.",
+      "basis": "eval/reports/cause_partition.json; LocalAiTranslationService RED path"
+    },
+    {
+      "id": "ms-arab-retry-once",
+      "decision": "ms-Arab gets one retry at num_predict 1024 with the same 29-word directive; if it truncates again it is declared unmeasurable at the reference profile.",
+      "why": "The cell produced 24/44 rows at num_predict 512; one higher-cap retry at the same directive is a fair chance, after which the budget spent says it is unmeasurable.",
+      "basis": "eval/reports/phase6_unprovable_cells.json"
+    }
+  ],
+  "pending": [
+    {
+      "id": "score-mapping-v3",
+      "question": "Which score basis feeds deriveTier for small hybrid: index.score (10*(ok+0.5*minor)/N, median 5.34, 56.2% below 6) or rebuilt quantile anchors on the canonical population with production harm (median 5.09, 58.5% below 6)?",
+      "operator_words": "Kimi K3.1 Pro medium rejected the old quantile anchors as broken; two deepseek-v4.1-flash high reviewers are adjudicating between index.score and rebuilt anchors."
+    }
+  ]
+}
