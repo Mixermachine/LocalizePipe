@@ -1,35 +1,66 @@
 {
-  "at": "2026-12-14T19:18:58.724Z",
+  "at": "2026-12-14T23:47:22.935Z",
   "round": "sweep-1",
   "instrument": "ec907e04beca07b5",
-  "purpose": "settlement sweep: re-judge existing translation bytes under the canonical instrument",
-  "plannedCalls": 673,
+  "purpose": "settlement sweep: re-judge the QUALIFIED strict-E representative bytes under the canonical instrument",
+  "plannedCalls": 706,
   "ceilingCalls": 1011,
   "perState": {
     "NONCANON_ONLY": {
-      "cells": 144,
-      "calls": 288
+      "cells": 188,
+      "calls": 376
     },
     "SINGLE": {
-      "cells": 374,
-      "calls": 374
-    },
-    "INDETERMINATE": {
-      "cells": 1,
-      "calls": 1
-    },
-    "NOTHING": {
-      "cells": 4,
-      "calls": 8
+      "cells": 328,
+      "calls": 328
     },
     "CONFLICT": {
       "cells": 2,
       "calls": 2
     }
   },
-  "missing": [
-    "grt-Beng/translategemma-12b"
+  "correlation": {
+    "S1": "draw 1",
+    "S2": "draw 2 (same bytes)"
+  },
+  "notStaged": [
+    {
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "state": "NOTHING"
+    },
+    {
+      "tag": "bjn-Latn",
+      "family": "index-translate-9b",
+      "state": "INDETERMINATE"
+    },
+    {
+      "tag": "grt-Beng",
+      "family": "translategemma-12b",
+      "state": "NOTHING"
+    },
+    {
+      "tag": "ik",
+      "family": "index-translate-9b",
+      "state": "NOTHING"
+    },
+    {
+      "tag": "pi",
+      "family": "translategemma-12b",
+      "state": "NOTHING"
+    },
+    {
+      "tag": "rhg-Latn",
+      "family": "index-translate-9b",
+      "state": "NOTHING"
+    },
+    {
+      "tag": "ss",
+      "family": "translategemma-12b",
+      "state": "NOTHING"
+    }
   ],
+  "unstaged": [],
   "cells": [
     {
       "tag": "aa",
@@ -42,8 +73,8 @@
     {
       "tag": "aa",
       "family": "translategemma-12b",
-      "state": "NONCANON_ONLY",
-      "draws": 2,
+      "state": "SINGLE",
+      "draws": 1,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "88ed066f4f49fb4a5ef4d9b8c20fd7e369a1198bbce370cb703e9e399fba75ef"
     },
@@ -58,8 +89,8 @@
     {
       "tag": "ab",
       "family": "translategemma-12b",
-      "state": "NONCANON_ONLY",
-      "draws": 2,
+      "state": "SINGLE",
+      "draws": 1,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "fd667429ea85a744118710be48f52e61bdb3e055049fecc5bacbd0c4ce2bd28e"
     },
@@ -74,8 +105,8 @@
     {
       "tag": "ae",
       "family": "translategemma-12b",
-      "state": "NONCANON_ONLY",
-      "draws": 2,
+      "state": "SINGLE",
+      "draws": 1,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "df3f19c7372b078f1088ec45826519d4619970b6652c4948b4e5b5c14600d886"
     },
@@ -244,32 +275,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "3b07c828b53baddddc4352a7c594b69a4dacd3f8c8ff7cc4520005e0e052a2eb"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "b12d93c21163ed3eec1b01f16b8b424e4a9706c1b94d2a228cd374cf2f731ba9"
     },
     {
       "tag": "az-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "9e800d92a186958c0a7f99a296a664ded57d1917b1875b117cf224fb09119b16"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "a3f3fdaa01f184c5efd95d67ad3450494a5b7467b572f05229da8ca357251946"
     },
     {
       "tag": "az-Cyrl",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "9ae1681ae92d41a067830fa28d753771f532e18b1742ba77ff21323fbeed6633"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "2d7f3745686948ee5d9b7a7a075ee09ba4b3c6bac0504b02ab009ecc98b78ae6"
     },
     {
       "tag": "az-Cyrl",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "0a2ff8e9fb2dcbcba52a63fd8258aa95469fc9ed21f1e1176d30395a11f07b4a"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "af1b0a00d7d3a07bfdee4862d3e3c5563958869498e272f127f94d2fe977cb12"
     },
     {
       "tag": "az",
@@ -322,34 +353,18 @@
     {
       "tag": "ber-Latn",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "ef83819170dc9c019c34842f258ee0a667f762124e63c6ed9d92165661654d3a"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "dfd79cae654b281759356debfc5b4b7cdb6117fbed2dd02c9e5bc6a1bcb9fa7f"
     },
     {
       "tag": "ber-Latn",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "58314cfe2a9a6478b4e018343fcfb79f572c668d296b229330acc438d32df1b4"
-    },
-    {
-      "tag": "ber-Tfng",
-      "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1b",
-      "translationSha256": "2ef92564d5dc4e06ee5f0da77ed9b30bb6b7036524213b55aa2edaa79fbcbe6d"
-    },
-    {
-      "tag": "ber-Tfng",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "9dc55000d99caf92769a46debcd6e21c1a1293638797942e8fbb70e1f15f3ba7"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "ba3a3f5a42543d9e9683c559a1db157012eece42367cb149a5551b9a2aec2976"
     },
     {
       "tag": "bg",
@@ -402,26 +417,10 @@
     {
       "tag": "bjn-Arab",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "59de49690c037e0fb8f12c1f04e4c71e057b700880ae4bd43b1924b4ac0446b6"
-    },
-    {
-      "tag": "bjn-Arab",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "dc96b0657be5f8e9574298f67fdbfadbdbf27ff101d99ae5e387763dd09516c2"
-    },
-    {
-      "tag": "bjn-Latn",
-      "family": "index-translate-9b",
-      "state": "INDETERMINATE",
-      "draws": 1,
+      "state": "NONCANON_ONLY",
+      "draws": 2,
       "sourceRun": "regen-2026-12-04",
-      "translationSha256": "08cc4452df4fd9d7d46517cc14ad027c023c3e47242967e1298882b2b68ae909"
+      "translationSha256": "a9571ad5648d1a8350a285c094709d1f0da7fa44eab01130766cf2b90ca42884"
     },
     {
       "tag": "bjn-Latn",
@@ -434,50 +433,42 @@
     {
       "tag": "bm-Latn",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "85fb62fcb7530a804a9865d66bf0b7ec1b2c5b12a56c991973ba9e7c8cd453ef"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "d0567532f55323598825edff4b46c702692bbad1a516791646079a232555b524"
     },
     {
       "tag": "bm-Latn",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "217fdd2ba749205a737d038cc5c66edef0b76e7834be1eb5cb341889aa81d611"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "3b2e17e9156e60ddba9d5f64a991d805b809a56d7c0320dbadd34d50c42c82e9"
     },
     {
       "tag": "bm-Nkoo",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "3da7c82eb5a009915f0c8e982f783039d84982602ea800adcde273fb6bb99b60"
-    },
-    {
-      "tag": "bm-Nkoo",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "760009815ff5c8cd4bcbbd25919bc717366a8801df23cb1f0b5e3ec29afa52cb"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "e36873a3e461089e6272f620ef664c4d68b03a49e5fe4482c564103d19f70a3a"
     },
     {
       "tag": "bm",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "7fd6394adf9169661510ce726ded595c714a2b45d9081e047fbb63c0318495c1"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "f40e2fada234ec3a17bf6dbebbe803f5b1f595d60cc724ca779764cb7b9a36e8"
     },
     {
       "tag": "bm",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "9bf612127a03e35488bc8f7bb41cf8391ec0bb520cc1485348ad1ee86cf11804"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "0042f6d253e38f40b3f7c0485d2fd6ec735efb1b714ae7cb87c0429c67ee4bd0"
     },
     {
       "tag": "bn",
@@ -674,18 +665,18 @@
     {
       "tag": "cnr",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "c3281ba1f6ab83f8741f0d46a3bc34ac7570aeae8cbfd9b8f3b077152783247a"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "36db9371fc42b75737781df0d61e05efe2d2ca025b8cdc655956e428671553d8"
     },
     {
       "tag": "cnr",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms13-T1c",
-      "translationSha256": "6ee0f4b2560e54bc377dffc7e2a0601176ec3d2662615c68cf6b4528d1e1ad00"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "806316304bbedd1c8c3209060bdda0bc5acf56387d7eacd02a878b6055ac5a40"
     },
     {
       "tag": "co",
@@ -864,6 +855,14 @@
       "translationSha256": "ead46d8bddff6014fc28e0fdbca8b79fdb3c6046aa81a464e69b86d936859bb7"
     },
     {
+      "tag": "dz",
+      "family": "translategemma-12b",
+      "state": "SINGLE",
+      "draws": 1,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "1a5b6afdfbe382af8860e3d94d1933120ed4e352f824c986d986925747b9a427"
+    },
+    {
       "tag": "ee",
       "family": "index-translate-9b",
       "state": "NONCANON_ONLY",
@@ -996,48 +995,48 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "ed9e7a1428f839bb3bc514d4d7b0de9c9cb61b6d8e1410afb6ae1e611eeeea02"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "613c2deb2cf6819082dbc715433e35a4e36cdce35e0cf7fa958d5566e8ec213f"
     },
     {
       "tag": "ff-Adlm",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1b",
-      "translationSha256": "844009bdd28791fc1a1ea1a02f3418ab0eeb3d6d052e18119d59f7056eea96f3"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "84c951efa252dffbb23b09ba4e367b89184d1ea7c3b9ac82f9821b3a111ee3a5"
     },
     {
       "tag": "ff-Arab",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "a7d2ea5cd7caae9b19d13963fdfac8cad35aea2bc843c234deb308d8688bf634"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "5718d3f97bb2b1dfa07a8245cf24c79500bb53f508eabc6e34e808a7756c027f"
     },
     {
       "tag": "ff-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "2583efd2a2d29aae4cd0c23cedf8471acbf15d22cb1a97464bd7325adbbca8c9"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "85968ffc28b27d7cfc8fa888d35114a08ccf009ddf8340d206666bb1146975bc"
     },
     {
       "tag": "ff",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "da3bb6eeb1fc4aed8dc818068efa15820603e750ee498f16bc3b391067a7f3ed"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "800aef831e379e05f9095742820e6edec0578d1116471e447734d01e96661671"
     },
     {
       "tag": "ff",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "8729109b36736cda59bcb03ab1b46d6e56992f872027fc9e49d07fa8df900442"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "4cb18a50ede7c94475a04758182b541ef9c4ac9e225cfdf84179adac4d441a68"
     },
     {
       "tag": "fi",
@@ -1066,7 +1065,7 @@
     {
       "tag": "fj",
       "family": "translategemma-12b",
-      "state": "NOTHING",
+      "state": "NONCANON_ONLY",
       "draws": 2,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "91ec9247be4fae35a7774b58081817708c4c8d223f16048c0871a07487b93620"
@@ -1260,16 +1259,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "409681789634add185b9857dcf731f7749ce06fd5a700ce583d469ebb79e6a52"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "4679124f85337dea113bffd73b0bf05122d256e0da953db6253f8cb9af26ee85"
     },
     {
       "tag": "ha-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "5a480644da18ccd4004ada5b612d82bd441acd914e14d3a7a5cde85b6feb90c5"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "666bbe996e8153f493e310dfecb2a9f177528f02ce59ed9cba5d67b8ee4e7e54"
     },
     {
       "tag": "ha",
@@ -1324,16 +1323,8 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-phase2g-A3PL",
-      "translationSha256": "95edf57cbc9b03ee8a8f279f165501b0bbb123fd0ec535bb67ec7482edad749a"
-    },
-    {
-      "tag": "ho",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-phase2g-A3PL",
-      "translationSha256": "efa4a97f6009e62a45e1870c7ae460630cb21b5d191f31a9f500d58696703563"
+      "sourceRun": "steering-phase2g-A0",
+      "translationSha256": "1c8ded3a4e26b7266a5a3e233be191f435a027def261982e55e2524beb2d4267"
     },
     {
       "tag": "hoc-Deva",
@@ -1521,14 +1512,6 @@
     },
     {
       "tag": "ik",
-      "family": "index-translate-9b",
-      "state": "NOTHING",
-      "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "7bdd1f12edcc4e5df061311cde862ec7fa1991d09823247ad54056dbff44fe4b"
-    },
-    {
-      "tag": "ik",
       "family": "translategemma-12b",
       "state": "NONCANON_ONLY",
       "draws": 2,
@@ -1570,18 +1553,18 @@
     {
       "tag": "is",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-phase3b-A_BTN",
-      "translationSha256": "88a8561e2af16eb8b1af257a39aab4a20af3f93a7d4825ac1ddc4c126408e458"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "5d4b3b4bac8f976918de4663275d53bd43b057903bbd7f997998e302b778165d"
     },
     {
       "tag": "is",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-phase3b-A_BTN",
-      "translationSha256": "6c2b4fcb88f0520d88282110a957ee36d94f913696e9c4aa229e8e502fa0ed72"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "08b768f01102452fe4aad9fed42668ee0d10bec1124e816299cefa099bf6b7d8"
     },
     {
       "tag": "it",
@@ -1602,50 +1585,50 @@
     {
       "tag": "iu-Cans",
       "family": "index-translate-9b",
-      "state": "SINGLE",
+      "state": "CONFLICT",
       "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "2a84c4a1a6c9c0d90a8095b25a6d88d667fc0d2c29b5c8015f3c743d0513cea8"
+      "sourceRun": "steering-phase6-P6base",
+      "translationSha256": "75741e073c82ef2906eb14e47ef32b8b30e1b73dcc9c37ad31d3e9cb028ac72b"
     },
     {
       "tag": "iu-Cans",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "c54a3df1b18ba9b0177ba0e22de9a0e7b20d42f3cf49ea3bf1418500c61114d9"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "0f538b6572e4edcb19971eea7e32084f59c55ca629d4941b93d9410c22b5d553"
     },
     {
       "tag": "iu-Latn",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "f5a72d940e3e0c13971fc353b6d274f29407c053b1e32a3e5e40d753f7f2bb11"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "9625ab020568fccca08c0137869bc0b379cc1e6f9a3aed699ca25f7aae616349"
     },
     {
       "tag": "iu-Latn",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "90836f602a3594d52023bfd9be02d66b9c9c92d3a045420db93e033602694a8e"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "d8e4a1886f8b974315424c75e0da8e776296adc25fed7d4aa374fabeabc79b02"
     },
     {
       "tag": "iu",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "90596013f49fa5ebf5b692128f10d4363ffee1afe3a2ccb430faebcc6862b90a"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "5a23a5f07f8b719ecaa75ca8eb92a01b94301d8093aad17cb7152bad2c4be308"
     },
     {
       "tag": "iu",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "23c5656970e9ac0c165650faa3c5a8d8178e6d6c45fd472c151f6a390b9296e8"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "0c45ccb9c20b9b8f95e2a7d1edc9ba205fdca007a1bb1da1450ae72784ba5f92"
     },
     {
       "tag": "iw",
@@ -1668,16 +1651,16 @@
       "family": "index-translate-9b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "47299c225637de67a1a92bc418dde7902c6285d08e37d28e2b1b7a36c350d764"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "fd942ace4d85bd44b6ec47e3f1be78570bb4ca3f9799bbffc6d6a8ef7f377934"
     },
     {
       "tag": "ja",
       "family": "translategemma-12b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "8d04a97958583a7bc4a4a7b09898a89ad9c74564728e98ea7454895d77b0f675"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "c4bb0d821b013a1383f781df97e623709badaa49eeb7f6990ee886d88dbc5880"
     },
     {
       "tag": "ji",
@@ -1732,16 +1715,8 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-phase2g-A3PL",
-      "translationSha256": "8f0c649902816ca1b7215c428580bd5a5b84a765e81f9cd96a874665a3bee0f4"
-    },
-    {
-      "tag": "kg",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-phase2g-A3PL",
-      "translationSha256": "7110945338229eadb134c9233b06663aa8e881cb5ad5196434c42dae90f941e4"
+      "sourceRun": "steering-phase2g-A0",
+      "translationSha256": "41515ad7e9f544f631dec0069787da3e638149913dcc0c1873ec0be22db0c26e"
     },
     {
       "tag": "ki",
@@ -1780,32 +1755,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1b",
-      "translationSha256": "9f8103705d6754b0e4bf56a00ed8ebc30d9f4855d1f2c5fee7cfb6bae52affdb"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "42cdc1fe9d4ed3290cd9aa0e270a530361655a3a27fd210213316af74e121f82"
     },
     {
       "tag": "kk-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "ab66667cde27d640e190ad9fdd4ae51f620156b0b075097202ba296378ab89fb"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "26cbe66a6c83d0a0100db63e3e35c2c51ce66c193c5aae1319a161c4d5120556"
     },
     {
       "tag": "kk",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "8f5fa648e6669b7fe1aef933a524a2ef2c93590e78585f29574cdc10ce71925f"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "95b644f07e69403445986b9f269af6baea27a2cef19522723b9c0a0a08d409b2"
     },
     {
       "tag": "kk",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "c509058aaa41b0b279a453a2c93a439c61b493dcefc3b295f8ffe47fa7a80723"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "5d631850db8ad944fc780889bcf7470eb21f6587ce97741bf25e90fc6da72345"
     },
     {
       "tag": "kl",
@@ -1860,16 +1835,16 @@
       "family": "index-translate-9b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "a310b33e3160fd0d03b1e4d6b859ac8c4d863e0c983e460dd7dcb50a50e20a0a"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "fa013e2f9d808460e05e4208413d5c851d96790d652a3836793fda01ece753cb"
     },
     {
       "tag": "ko",
       "family": "translategemma-12b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "fced9e6a509ae18badc1e6b85f6f3a51be2c85080f08e55bc751c30f9a39d1c8"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "1e478e57c59c6188f9d60ebfa0ac56395f6e5c076314e9011ed09178b4017e03"
     },
     {
       "tag": "kr",
@@ -1890,66 +1865,58 @@
     {
       "tag": "ks-Deva",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms1-T1c",
-      "translationSha256": "47ed5f69166730165002f62c8f70bca148c04a389713850ca23f72a400042ac4"
-    },
-    {
-      "tag": "ks-Deva",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms1-T1c",
-      "translationSha256": "0024dc0e803309e411b1ad8164d40b4a5bbc191491f6ec36549ba1ed537147e4"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "b23f450e3404310a7e6746b0592ea5361f1d4e25fe5d72217d7fc8acf3938c1b"
     },
     {
       "tag": "ks",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms1-T1c",
-      "translationSha256": "c3ba0dbe5a19a82ac7ed4f408b990b7ff7a124331a161f5d2aaa08c8967a26b1"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "821bb3377f237370bad5ad70545799c7f1bfdf3b2e001eea47bf194a4a0c48a8"
     },
     {
       "tag": "ks",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms1-T1c",
-      "translationSha256": "30bfbd0d7ecb3facc358283a80d5081374d2b9c2a3c58f82a1ce6cc9f0c71000"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "e68ebec5f818225d22b69f02d2f77c2ac3f18c1688ed6a3b5e8630726cd4d05e"
     },
     {
       "tag": "ku-Arab",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "bdf248705d2c207c49ed968d76534fe881b28ea8bda4055002ce270076fd1cca"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "4357abf6dbc8801e490b80a315cbdc0c09ddbfcbcd56e030bf344d1631d69539"
     },
     {
       "tag": "ku-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "d96331ad91f4dd472625ebce8c3884db0c2aa2b896bdaca9a9d51cd126be1aac"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "1939f0e8c941cdfa1317db432cfe532417bf0021b6eb3d7892be670ca026bb65"
     },
     {
       "tag": "ku-Cyrl",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "e69c1f65ef46f4a16d533bbc792687bbf13a2712b58bbb68a347f2598e9293a1"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "fdb4842fd11120c5f6606950c2145aa962a5f0802c1e42217f7b0d442601b8ca"
     },
     {
       "tag": "ku-Cyrl",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1a",
-      "translationSha256": "9ecfa5be308f884081ee0cf3b85b472a1d868bec9c9d69654d1b302a60edc40e"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "10d318b3d6772fe1b2ba059615694324511fca7fced3f4ddc2023f915747db91"
     },
     {
       "tag": "ku-Latn",
@@ -1972,32 +1939,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "f1105e821fee109d01d30c8a676d2f93885748631111d0946e4a23fe298ab2c8"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "ff21290df4c9dd9b92745f4b9169bf2c1aeaf65f7ec3eb46aff9692dc0f8e346"
     },
     {
       "tag": "ku-Yezi",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "dece9ab678e7dd36b1bbcda3ce7c0f547f373fe85639703703f65a07e2aa0c95"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "c987778fcfc53ee740ea1359df06c983aa7be0f894e9146a901047c684dacc6e"
     },
     {
       "tag": "ku",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "2e2740f57e35600174d31ffb5eaa88611c85fe3dd9c87ec104918c051aef364b"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "2417e210c937070f8e1f32a74fbe8ad6e4eed493b9a848c09afde598aac6e1dd"
     },
     {
       "tag": "ku",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms5-T1c",
-      "translationSha256": "da2fe2c4cf01fe921884d6144bfacf4ce7a126c38543496fbb174dc9eb6c14bd"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "76e23223bb8314a8b1f490f2368a56aa9e04da212332646f371d2ead16108ff5"
     },
     {
       "tag": "kv",
@@ -2036,32 +2003,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "739a44681fd6f487e36dafa7c8584c71dbd2d4be0044d60627554128d1be9c43"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "d42909ea916e46f757c6f1e3774b7aafeac235f21f883ab106ceb72b9b18fd7a"
     },
     {
       "tag": "ky-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "031d256d11b0a6a4505cbf7448488733103e0ab933a1ad1c51cdb42764acd037"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "27928435c660f55fd6b31343d08cbd254b1f16c17d8ac6b1fb2596fd5a4108bf"
     },
     {
       "tag": "ky-Latn",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "83da99fc6794610e7798ddc87b20da38b37754e9843011ae390edccb1d068e23"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "bee234ec6eccb76947b08fa2025b1212ca8fa1a1c36d5087796dd9e7c1644261"
     },
     {
       "tag": "ky-Latn",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "0c7fd6a15509f4aaed9308b6cca022c92591e82c02e749a685e67dd59a9878aa"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "ebc0124af8aeb2c8d14fe248629d25bcb241f9e3dd604f9053c13b110341da9d"
     },
     {
       "tag": "ky",
@@ -2148,24 +2115,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms15-T1c",
-      "translationSha256": "c4d374e2966bdecc161f6cf5998eea419e640b068bfc588ecceea24b18c801ea"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "eeb9bf22b61bd4f95f3c344184b9d9918f90fde916dea83a77492c6d731e96a6"
     },
     {
       "tag": "lif-Deva",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms15-T1b",
-      "translationSha256": "e0b3fc8b3e5be1453f870ce13a95e6e16b5bf963ac9c2ffc9c92830414054aae"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "ed0bcf6f9a335e95375ff37d86071b3987d8396b5fe3f8120f70f790872c2ba8"
+    },
+    {
+      "tag": "lif-Limb",
+      "family": "index-translate-9b",
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "591d85460e7ef273cc9fb0608889fae1090809d04685790fae72d1ff27d83421"
     },
     {
       "tag": "lif-Limb",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms15-T1c",
-      "translationSha256": "847994e553d8635f7aba6670cb0b7dbcb0f25b180223a7431e64bc45ab45466d"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "79b05d83388f2a950d457df221fe48c27894f33d278716912439250e0723cd30"
     },
     {
       "tag": "ln",
@@ -2216,6 +2191,14 @@
       "translationSha256": "276a48aecd0ef4c0981df69fbcf42b2c6df162536cfd6027faeed88e63e5c33d"
     },
     {
+      "tag": "lu",
+      "family": "translategemma-12b",
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "13c38ead0d3d0f2ffad49f3155f34d14c883466e90bd38821b6c3bedb540f0dc"
+    },
+    {
       "tag": "lv",
       "family": "index-translate-9b",
       "state": "SINGLE",
@@ -2236,16 +2219,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "ff026fdf64adf52fd54e3e5a85f79a2ea1faf3e7583994c386329ebe0da9cdc9"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "81be723e80d956c816bd37e3fac42b58094ca464ca3e498a6140c718b55ee722"
     },
     {
       "tag": "mg-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms10-T1c",
-      "translationSha256": "d9844b6a5d9582f1377567709aa92f7d2168d07bc60cea973874f07a4913ca57"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "0ecdeeff1b56c30f1c4dec12aac9b227fb2940193e0249f0bf239e63b5a89db3"
     },
     {
       "tag": "mg",
@@ -2332,16 +2315,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "0e1e1c048e7c07a6b6b4e6f9c3fcd5f93d84a09f3d57220f20bb1748f262c470"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "654304dc861748dc71298b8e5372b440b6010411245628c08f67957ee3afc60d"
     },
     {
       "tag": "mn-Mong",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "869d29d27e508b12216974f4796ec7d16d10e23aa273bddb9aa2f89f893551c7"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "d2fc1c7cd4102e9e71193990aa3c98c06e5b988c34b5cbc45160073bea0b1ef2"
     },
     {
       "tag": "mn",
@@ -2432,20 +2415,28 @@
       "translationSha256": "dd9074f9e8258b15d070fad3054192104badf64954862485ac8f8ad704ed43cd"
     },
     {
+      "tag": "ms-Arab",
+      "family": "translategemma-12b",
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "aae1925c57bf08efdb2ee3940ab874aa2905f3a87bdf5d49aeec5d955ba130ae"
+    },
+    {
       "tag": "ms",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms4-T1c",
-      "translationSha256": "fba7fed16fea541401a6c90f6e760eadea18a1cbf284d5e5f371d972c78938d8"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "2a9ed175c0e714c092a892d38871b74753a4c0f2d3ac228b2d323674c1c25060"
     },
     {
       "tag": "ms",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms4-T1c",
-      "translationSha256": "b6e616eb00821e998e064689afc62aa5ce2e4835a85e3f8f046803a0b17aabd9"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "41b841ce3c1fd60978af04d98bb69b9e87bfdf2dde2ec8bc85102188efdb2410"
     },
     {
       "tag": "mt",
@@ -2478,6 +2469,14 @@
       "draws": 1,
       "sourceRun": "steering-planC-S1",
       "translationSha256": "de38bdbda405dd7bbb68424be952bf46a5f8756166bab6260277db4faa52d2cd"
+    },
+    {
+      "tag": "na",
+      "family": "index-translate-9b",
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "e4312cbad8c0f81cbe887267a4f7193029c905be18fd1e43c379f8435706fd01"
     },
     {
       "tag": "na",
@@ -2736,6 +2735,14 @@
       "translationSha256": "acbc73710f53d5ff4a19ba3ab2eea27b525b905d625f1cd728800cb20f5e0283"
     },
     {
+      "tag": "or",
+      "family": "translategemma-12b",
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "edf968eb6b6110ae4071add4e5a96a7a77e1363cf8d89d91ebf4571a7f4e8044"
+    },
+    {
       "tag": "os",
       "family": "index-translate-9b",
       "state": "SINGLE",
@@ -2770,98 +2777,90 @@
     {
       "tag": "pa",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms4-T1c",
-      "translationSha256": "771330353d3bdf65fd66d2f76c40ba7928b2a3bbbad7ffff57541a36635dabc0"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "a671aac07e1479b328c60c4d4a12247bf4390f4fa7acfec256ad1fb0cbb59438"
     },
     {
       "tag": "pa",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms4-T1c",
-      "translationSha256": "303f7a135b9cdac64e7f7d45adc4f78470e02f0b8430137236d1f47c9b07d629"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "af22bad871a7e7e2a35e1c99364b7f92ab359eb41cfec527943e8605969b4f1e"
     },
     {
       "tag": "pi-Deva",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "499551a7d354edc8961410aace1b3f52e53bff7c563417d64ededc4cdd85b239"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "d76a037653d5792c8c4c754cb968d1465759cc35a7d895b2b056e06eebb27fcd"
     },
     {
       "tag": "pi-Deva",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "04165951d4f3bdf14792ac7997c4ce6a2fb2bb295dfd9ca889ef2c3780bb3524"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "b3d5d1179d705fa656a32914028d6b90553738df42601eb5d1730ee42cf0f8ca"
     },
     {
       "tag": "pi-Mymr",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "016040c212b9e4db02280c122e745dcabba1ff8c26c9ee4d807c7f8c026514cb"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "ea0d1cd7f753e1d048251fb1ccf06b8ff2f7db57def2955b5bd00d087088b597"
     },
     {
       "tag": "pi-Mymr",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "076fe8bb5f40aebd594b9181ab20ec70323f0439517fdb1ccc13ce25e7d85822"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "11e15d19f04b5099e0d8d4e8c4407e69d40d83fa85e5ff6dc58af383c57d42c8"
     },
     {
       "tag": "pi-Sinh",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "279876284a83c2965eebaf63fc953f9095c62968b2ffa162d86b1a37c4a428ce"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "c374cf312ee46306abec78d439458ac0e41b68a9093fd0c778afa3e4c578dde0"
     },
     {
       "tag": "pi-Sinh",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "5f47925b738820645eda87709e2c2514733aec443b9059dda28d2041ee7096e4"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "d460955e52b6ed0584663595f494a2102bf515ff7fe3bdc113260be07d590897"
     },
     {
       "tag": "pi-Thai",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "d458dd8ec4f2fc2fcbbc2589d7005b3bf1ee2327833ab821dcddfbf3273aeb7d"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "c52cd105b6858e204aac062a26e2a05bdcb3585e740f685e3621abdf1ecf5ac9"
     },
     {
       "tag": "pi-Thai",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "42d9d59b7722f2a78bfc58d88a740da279fb0ad27e421f507232bfcc4002b8e6"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "b6ed4929480384d599afc7e27122bf361347f1714904f22c4a78483730fb90a3"
     },
     {
       "tag": "pi",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "29ff539b8f939a81e17d91a703c71e6f747f356d65866c6616649d0608eb22b5"
-    },
-    {
-      "tag": "pi",
-      "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms12-T1b",
-      "translationSha256": "89e6ef0b10f040ab6718bbf56fecbceed63df05bc06f4983ae65afa0ee4cc3c3"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "b6bd87c982f34a976df5bb401d77cee85ee8ce8968a3326029cbecc07dacde3c"
     },
     {
       "tag": "pl",
@@ -2958,14 +2957,6 @@
       "draws": 2,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "0afba24d202b10943d2e4eda8c12d83d2c32700f0c2f2629a1844b5b428f9610"
-    },
-    {
-      "tag": "rhg-Latn",
-      "family": "index-translate-9b",
-      "state": "NOTHING",
-      "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "9235d28d27b931e7c687446f5d4d7c643b65e1fbdba298a46360d0aa2616fc83"
     },
     {
       "tag": "rhg-Latn",
@@ -3116,8 +3107,8 @@
       "family": "index-translate-9b",
       "state": "CONFLICT",
       "draws": 1,
-      "sourceRun": "steering-phase5i-A0r2",
-      "translationSha256": "0e08e02490f3832a27ccb0581926e959ca1857238da0e92464cea0a22d7de866"
+      "sourceRun": "steering-phase6-P6base",
+      "translationSha256": "39d1f4a2f635248dfc203b2e2e6ca4dada6a71dea7041db744d2b04aa542295c"
     },
     {
       "tag": "sc",
@@ -3194,18 +3185,18 @@
     {
       "tag": "sd",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms2-T1c",
-      "translationSha256": "90bf126ea1a5864750497b411757c223b7ed2967356babd1d29119ea5a4c1ba2"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "0f8ba8625ed2ce98ec3dbf50963282ad047e6cc32da9f841c5dc45e0b7c68b04"
     },
     {
       "tag": "sd",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms2-T1c",
-      "translationSha256": "10d8dab464b2910b079826c0cc697ac851585e6c715e9b68cf33a165859104db"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "8d54abe3c2256710fa6ab2797e196696af3c9d9f3e92166ebdb75a96429d086c"
     },
     {
       "tag": "se",
@@ -3324,16 +3315,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "3355c9a25eab774bf75bba3d02c216585ea8bcd59c9596cbee0e7f9001028160"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "9197a6168d0efcdec147fd1bc216533981b932faba479f5f28b9e0ccb98a1917"
     },
     {
       "tag": "so-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "16dbbf453b4a045f0482e60dba6630e54501fa01c60832f687f54e2b0fe14c2d"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "386a8bec7a0bb981cbc0f6ba582d640c39a3c1d77e1d48a2b31667b2594ba37f"
     },
     {
       "tag": "so",
@@ -3386,18 +3377,18 @@
     {
       "tag": "sr-Latn",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "a53a42d544e32541db821a585bd26c236507fe45d766cdf593fe86a9cdc895e7"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "84a40ddbb9efe46426740903552bb76931c456bbcdefe3af103fd98316504c15"
     },
     {
       "tag": "sr-Latn",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "070583bed3568e550485c58387144793e1b94cb15d1765caf7f377efd7af8d87"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "34b97832919d9514dadd3af5a39e58d0f1d7637497d0e56168d7ff9e01b7e517"
     },
     {
       "tag": "sr-ME",
@@ -3418,18 +3409,18 @@
     {
       "tag": "sr",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "d8140ba682b8a5308bd987b4c3a7c6bbe70cf9b2ce016b191862cfe3222b2fe7"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "fe2683d3fd0c1375364cc93bc2f11466a4c107bea7a89c9b80d5cc72e8835964"
     },
     {
       "tag": "sr",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms3-T1c",
-      "translationSha256": "5d3be47f3a0275a8efc7d8c2c2c6cd66fd005d6d8bcb790bb39a01090f68bbeb"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "d6a562e86ff8441304296ab520b6b722d29f1b36d31951070872dc0a08545ad0"
     },
     {
       "tag": "ss",
@@ -3438,14 +3429,6 @@
       "draws": 2,
       "sourceRun": "regen-2026-12-04",
       "translationSha256": "155b8aa9e7b1c070e8b466c937f637f1868b6397b4e205754f23124376e4cbb1"
-    },
-    {
-      "tag": "ss",
-      "family": "translategemma-12b",
-      "state": "NOTHING",
-      "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "ab1d73bb4e30a005bec487184494291c2c840f0178cb1c468d2bbdd8e401d2d5"
     },
     {
       "tag": "st",
@@ -3580,16 +3563,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "25621a644b3133e7d399fd9424fbca10ad5fd18eada4e06c96d6ff80a4a44d72"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "ec6ebec675c19635b1002f3ae024fb4fdc6cc695b95944ccf617ed33abdb09a4"
     },
     {
       "tag": "tg-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms8-T1c",
-      "translationSha256": "e1d73ce4213be1c61a322e6d22bb23548b4dc2199f6b44dbbbb1c05151a89ed3"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "9751047e0e9f2d4ea258bb442d1f4b6ae475a62251c22cf32ce4d0df8be0209d"
     },
     {
       "tag": "tg",
@@ -3644,16 +3627,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1a",
-      "translationSha256": "7c5c79b6fa87a784823c8c7fc759d0d90811b562ad64e36d1e0e841c665c9383"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "40ea68ca403bd3a14454f6057c8750d6fb1e3c8ecadc3e2e81fa2ae1069f3f28"
     },
     {
       "tag": "tk-Cyrl",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "2f05ccf4aeb58c0e56b684af462e6752472517a00e02cca744cac9c8dbfb3fa1"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "b8fae74f4a5efc27215a0eff50f4e1dd422ab6526d5eb31a1f92cd1bfe775dff"
     },
     {
       "tag": "tk-Latn",
@@ -3812,16 +3795,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1c",
-      "translationSha256": "91688fa4d00258c32d49124ca8afa46633a9f0aba5f96954920bf406b667a119"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "01dd6e44a4e59dab608799c23cc42c749a69b262a8d500739b07a018f3f2cda1"
     },
     {
       "tag": "ug-Cyrl",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms11-T1b",
-      "translationSha256": "83ea6d8e7f301471e21473e474ebaf0acd5fbcc384eb249832d58d60e1936d49"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "4d8da5f08e97caf8c088e6fceeca16630233c97cd7da8cf2aa87855e226900c7"
     },
     {
       "tag": "ug",
@@ -3844,48 +3827,48 @@
       "family": "index-translate-9b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "d54bf3e1b9325c105aea21f17012e7517a4b956fc80692ec7b359a58caa3d789"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "a34814868e68ffff531acfaba92836c65f647005376f7fae6ebc61beb9454289"
     },
     {
       "tag": "uk",
       "family": "translategemma-12b",
       "state": "NONCANON_ONLY",
       "draws": 2,
-      "sourceRun": "regen-2026-12-01",
-      "translationSha256": "3f0f3e616fb3c19e2375acdefed4efea265424ffe7ba39192d8380428d5bb547"
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "9b7cc04b9fae32846d34dbe603fe26ccfb3ef7698b1c71b79104eb5db9a683da"
     },
     {
       "tag": "unr-Beng",
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "5879bf315fd834b6202d661fc591f57bcad6ecec63365eb1f09706a4aabfcd88"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "20c7b57f1a62c35ce8e1ba4b97e9d0f603e833e5acf7cfad1116e116de477566"
     },
     {
       "tag": "unr-Beng",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "f409ff7389c21ddd532558aa3694f4f48ffefe7d6cd6523232e2286ee78a4a12"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "0f994ba89207b1b1371c20a4e3f08c88620ca553dd3f97e1f2f38da887fa9b4c"
     },
     {
       "tag": "unr-Deva",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "4498950f15946bf3b53cafa6e110dad86f42de602646e79854c94aabdd5f29c1"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "51cb1d6d9268308df19f5d440dc39d11342d656fa52f8b947a8c97a2f815a369"
     },
     {
       "tag": "unr-Deva",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms12-T1c",
-      "translationSha256": "afec19cb9ce32073be700d9b7524d79424b20bbefaf7e38d67ecd74270ec0946"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "72b2f8cd27125d53062e3fa4dc70f960ee108a0e35db563ba14b2ab02fbcca1e"
     },
     {
       "tag": "ur",
@@ -3908,16 +3891,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1a",
-      "translationSha256": "91a4f234138782e5acd21747ffa8c8bfb661942f356c408c2e02cd6c20d04a3a"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "4364d35144f38d9bc7e2bd01580049eb34c1145773ccf6994834ba94a169bb04"
     },
     {
       "tag": "uz-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "dbb94d735a1b6e16cd79243feb33b9c9af332415bd29d63394e9e5eab06ecf0d"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "f1d80f1172059a72c6061c302758da4fbee0873549309d7a4a470d336256c748"
     },
     {
       "tag": "uz-Cyrl",
@@ -4028,32 +4011,32 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1b",
-      "translationSha256": "fe966bcecc363fc48c1ade1fc684f502b6c4cc2d7cd5c557b571e5ca5ca3ab15"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "c6a73470170164d6e506c30c070dbabe79d29fe9e74e715d271cdee8007ff642"
     },
     {
       "tag": "wo-Arab",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "18653c2b4a15d98c82264d9405ee5b3063d8a376e5db01b37c869f76995ddd3f"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "c1097d3c31b2d453c2e71c7fccfbf414d95173183e2e5e70c8118d8e0484fc37"
     },
     {
       "tag": "wo",
       "family": "index-translate-9b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "85070248fb070ad2fe37487f1e4cd44c359661709c26032885cbfcc1fc5cfba0"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "4b608238b074edec96583285510c73cf1701987e3b6042b8530ae6c0e4c34451"
     },
     {
       "tag": "wo",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-ms9-T1c",
-      "translationSha256": "47db6b9a28687bb5f867ae1bcacec395ad695ae1c96eff1e4568b090fb107ca6"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "regen-2026-12-04",
+      "translationSha256": "0526613f4a010c79f6aaaa10c40cf2ed9ddf7bd8d2afba0446043a8a81189811"
     },
     {
       "tag": "xh",
@@ -4098,10 +4081,10 @@
     {
       "tag": "xsr-Tibt",
       "family": "translategemma-12b",
-      "state": "SINGLE",
-      "draws": 1,
-      "sourceRun": "steering-planC-A0",
-      "translationSha256": "24f495a7694f7fa77124702641bcdb55dca145bd6e47602788c8155b73c6ccf5"
+      "state": "NONCANON_ONLY",
+      "draws": 2,
+      "sourceRun": "steering-planCfix-S1",
+      "translationSha256": "82190d14150997925e334a2458fd891461f7ba2b613bba6d55e1af0dcbb175ac"
     },
     {
       "tag": "yi",
@@ -4137,14 +4120,6 @@
     },
     {
       "tag": "za",
-      "family": "index-translate-9b",
-      "state": "CONFLICT",
-      "draws": 1,
-      "sourceRun": "steering-phase5i-A0r2",
-      "translationSha256": "0a47e78c54ee7693503cc01702ff13c954d072aae795da8f6f8a0745798c045e"
-    },
-    {
-      "tag": "za",
       "family": "translategemma-12b",
       "state": "NONCANON_ONLY",
       "draws": 2,
@@ -4172,16 +4147,16 @@
       "family": "index-translate-9b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1b",
-      "translationSha256": "e0abdab5531d14f4f3515be3b7877c4b836f66fddeb3338a6ba499106c2c87d5"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "4c5ca7f858c92e91a12508a9c518906481179fa8c645b19526417a5df120e2c8"
     },
     {
       "tag": "zh-Hant",
       "family": "translategemma-12b",
       "state": "SINGLE",
       "draws": 1,
-      "sourceRun": "steering-ms14-T1c",
-      "translationSha256": "41e6c205796e43d91778ba63d238f42ec74b6fde6aa7509dd19111c5c53b6e6c"
+      "sourceRun": "steering-msbase2-A0",
+      "translationSha256": "cdd5033552beff986e4d3e8ad5d6ce5f8c3e5ee42e15edeaaf6ed0381ed298ad"
     },
     {
       "tag": "zh-TW",

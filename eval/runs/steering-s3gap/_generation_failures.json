@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15",
+  "cause": "Ollama safety guard: HTTP 500 {\"error\":\"prediction aborted, token repeat limit reached\"} (100 consecutive identical tokens). Deterministic at temperature 0: the same prompt replays to the same abort (ss row 15 replayed on translategemma:12b-opt and translategemma:12b: 500 in 16-32 s each). No API option disables the guard.",
+  "profile": { "temperature": 0, "top_p": 1, "num_ctx": 2048, "num_predict": 512, "model": "-opt tags", "promptVersion": "v5-raw-delivery-and-named-language" },
+  "cells": [
+    { "tag": "ss", "family": "translategemma-12b", "state": "NOTHING", "rows": 15, "of": 44, "stalledAtRow": 15 },
+    { "tag": "pi", "family": "translategemma-12b", "state": "NOTHING", "rows": 16, "of": 44, "stalledAtRow": 16 },
+    { "tag": "grt-Beng", "family": "translategemma-12b", "state": "NOTHING", "rows": 30, "of": 44, "stalledAtRow": 30 },
+    { "tag": "ik", "family": "index-translate-9b", "state": "NOTHING", "rows": 15, "of": 44, "stalledAtRow": 15 },
+    { "tag": "rhg-Latn", "family": "index-translate-9b", "state": "NOTHING", "rows": 22, "of": 44, "stalledAtRow": 22 },
+    { "tag": "ber-Tfng", "family": "index-translate-9b", "state": "NOTHING", "rows": 1, "of": 44, "stalledAtRow": 1 }
+  ],
+  "msArab": {
+    "tag": "ms-Arab", "family": "translategemma-12b", "round": "phase6b", "arm": "P6dir", "numPredict": 1024,
+    "rows": 41, "of": 44, "stalledAtRow": 41,
+    "note": "the operator-approved retry (num_predict 1024) failed at row 41 with the same repeat-limit abort; the cell nevertheless has a QUALIFYING representative translation from regen-2026-12-04 (v5 prompt, temperature 0 options recorded, complete 44 rows, directive hash e9eb3d56 matches the shipped 29-word directive), so the audit classifies it NONCANON_ONLY and it is settled by two draws rather than declared unmeasurable."
+  }
+}

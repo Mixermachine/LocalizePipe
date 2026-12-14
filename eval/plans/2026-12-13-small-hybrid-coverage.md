@@ -653,3 +653,33 @@ S5 (export, review, promote) → S6 (Kotlin, tests, sidecar, runtime) → S7 (ga
 
 Nothing is blocked on a decision any more. **Execution is on hold by operator ruling**; the remaining input is the go to
 start S2 (code, 0 calls) and then S3/S4.
+
+## Ship run log (2026-12-14/15) — execution after the operator lifted the hold
+
+- **S2 done (`9583427d`, `f55babc5`).** `lib/tier_rule.js` carries `HARM_RATE_BOUNDS {0.0231, 0.0687, 0.1205}` +
+  `deriveTierFromHarmRate`; `lib/v3_tier.js` no longer has a 0–10 score (the quantile anchors and naive score are
+  deleted); the exporter's `--include-v3` mode is v3-only, heavy families unmeasured, candidate carries `harmRate`
+  and no score, selection is restricted to audit SETTLED cells on the audited representative sha; `check_v3_source.js`
+  rewritten to the new contract; new `check_rating_rule.js` (cuts, boundaries, knockout = language-failure only,
+  instrument recomputed from composition, injection self-test `--inject=cut|knockout|instrument`);
+  `run_state.cellState` now returns `temperature-unrecorded` when `meta.options` is null (also `check_run_coverage`);
+  `check_rating_rule.js` proved by injection.
+- **S2 audit rebuilt on qualification** (`audit_small_hybrid_coverage.js`): a translation can supply a status only if
+  it is COMPLETE under cellState (44 rows, prompt v5, options recorded, temperature 0) and STRICT-E (current
+  directive hash / baseline). States after re-audit: SETTLED_SCORED 11, SETTLED_REFUSED 4, INDETERMINATE 1,
+  SINGLE 328, CONFLICT 2, NONCANON_ONLY 188, NOTHING 6 → **718 calls** (was 670); `optionsRecorded` gaps 0.
+  **Finding: 43 SINGLE + 5 SETTLED/REFUSED cells had their canonical verdicts on translations whose meta has
+  `options: null`** (temperature unproven); their qualified representative is the regen-2026-12-04 v5 translation.
+- **S3 generation — 6 cells, not 11.** Of the 9 stale-prompt cells only 3 had no v5 translation; the other 6 plus
+  or/lu/lif-Limb/na already have complete v5 temperature-0 translations from `regen-2026-12-04` (strict-E,
+  directives match). The six cells with no qualifying translation at all: `ss/translategemma-12b`,
+  `pi/translategemma-12b`, `grt-Beng/translategemma-12b`, `ik/index-translate-9b`, `rhg-Latn/index-translate-9b`,
+  `ber-Tfng/index-translate-9b`. Local generation at the reference profile hits Ollama's safety guard
+  `HTTP 500 "prediction aborted, token repeat limit reached"` (100 identical tokens, deterministic at temperature 0)
+  on one row of each cell (replayed directly: ss row 15 gives 500 on both `translategemma:12b` and `:12b-opt`).
+  Recorded in `eval/runs/steering-s3gap/_generation_failures.json`; those 6 cells stay `NOTHING` (unmeasured).
+  `ms-Arab` retry at num_predict 1024 stalled at row 41 with the same guard; the cell still has the qualifying
+  regen-2026-12-04 translation (44 rows complete, directive e9eb3d56, options temperature 0) → NONCANON_ONLY, judged.
+- **S4 started.** Re-staged from the qualified audit: 518 cells, 706 draws (S1 518 + S2 188), 3 already-judged kept.
+  Persons: `sweep_settlement.js` rewritten to copy the audit-named sha byte-for-byte; `run_sweep_judge.bat` reads the
+  counts from the manifest (workers=2, per-arm call cap = draws+25, total ≤ 1011). Launched in a visible console.
