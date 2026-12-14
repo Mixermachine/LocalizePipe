@@ -569,15 +569,14 @@ closed as not needed for this delivery.
   rank and display by it. With no 0–10 score these must move to `harmRate` (lower better) or the contract must carry a
   declared presentation value. This is a `src/` change and needs the sweep authorisation to be in hand.
 
-**S3 — Close the generation gaps (local, free).** Generate the **64 v2-only languages** on both small families = **128 cells**
-(they have legacy v2 evidence only and would have no `harmRate` under the contract): 128 generations, two concordant
-verdicts each = **256 judge calls** on top of the 696 settle budget (693 left) → **949 planned**. Regenerate the **9 stale-prompt cells** at the reference profile
+**S3 — Close the generation gaps (local, free).** The **64 v2-only languages** = 128 cells = **124 NONCANON_ONLY + 4
+NOTHING**, and they are **already staged in the sweep** (2 draws each = 256 calls inside the 673 planned): no extra
+generation, no extra judge calls. 9 of those cells are stale-prompt and need regeneration. Regenerate the **9 stale-prompt cells** at the reference profile
 (they were generated under `v4-placement-in-system` and the judge refuses them): `ja/ko/ss/uk` on 12b and
 `ik/ja/ko/rhg-Latn/uk` on 9b. Generate `grt-Beng/translategemma-12b` (no translation in any run). Run the ms-Arab retry.
 All must record `options` (temperature 0) in meta.
 
-**S4 — Resume the settlement sweep (693 of the authorised 696 calls left; ceiling 1011 for that budget; the 256
-calls of S3's 64-language re-measure are separate and take the total to 949 planned).**
+**S4 — Resume the settlement sweep (693 of the authorised 696 calls left; ceiling 1011).**
 - The launcher must read meta from `eval/runs/<run>/meta` (the bug that drained the first launch to zero);
   the fixed `run_sweep_judge.bat` does this by copying `steering-sweep-1/meta` into `sweep-1-V1/meta` and `-V2/meta`.
 - Do **not** re-stage from scratch: `steering-sweep-1` holds 525 staged cells; the already written 3 verdicts must not be
@@ -611,6 +610,30 @@ calls of S3's 64-language re-measure are separate and take the total to 949 plan
   move harm less than judge noise), and the limits — tag identity with no digest, cuts fitted in-sample, judge
   same-bytes disagreement 10/236.
 
+### Data inventory (deep review, 2026-12-13) and residual gaps
+
+**On disk, two small families:**
+- 2,248 v3 verdict files: **1,796 canonical `ec907e04`** (12b: 811 scored / 198 language_failure; 9b: 528 scored /
+  259 language_failure), 429 older instrument, 10 older, 10 fixture, 3 quarantine.
+- 540 cells: SETTLED_SCORED 10, SETTLED_REFUSED 4, SINGLE 374, CONFLICT 2, INDETERMINATE 1, NONCANON_ONLY 144,
+  NOTHING 5 (SOURCE 2). Audit `minimumAdditionalCalls` 674. Re-audit pending: the audit last ran 01:18, before
+  Phase 6's five baseline re-measures were counted and before the 3 sweep verdicts (`aa`, `ab`, `ae` 12b).
+- Staged for settlement: 525 cells (673 calls) + 1 cell with no translation anywhere (`grt-Beng/12b`, 2 calls) = 675.
+- **9 stale-prompt cells** the judge refuses (`v4-placement-in-system`): `ja ko ss uk` on 12b; `ik ja ko rhg-Latn uk`
+  on 9b.
+- **64 v2-only languages = 124 NONCANON_ONLY + 4 NOTHING cells: the same cells already staged** for the old-ruler
+  re-judge. No extra generation and no extra judge calls — the earlier "+128 generations / +256 calls" was wrong
+  (it treated "no canonical verdict" as "no translation").
+- 10 representative cells have `optionsRecorded: false` (dz, or, lu, ms-Arab on 12b; lif-Limb, lu, na, sc, tw, za on 9b).
+  Phase 6 re-measured 6 of them (lu sc tw za iu-Cans on 9b, ms-Arab on 12b): 3 settle, 2 flip, 1 truncated. The other
+  4 (dz/12b, or/12b, lif-Limb/9b, na/9b) have an options-bearing verdict on another translation.
+- 20 representative cells were measured on the **base tag** (`translategemma:12b` / `index-translate:9b`), not `-opt`.
+  Operator decision A accepts tag identity; recorded as a limitation, not a blocker.
+- 1 unverified directive: `xsr-Tibt/12b`. ms-Arab/12b audit state is still `SETTLED_SCORED` from the unprovable
+  `ms4-A0r2` run while Phase 6 recorded truncation — the retry decides which record stands.
+
+**Generate (local, free): 9 stale-prompt cells + `grt-Beng/12b` + ms-Arab retry = 11 generations. Judge: 675 calls
+(3 spent) + third draws within the 1011 ceiling. Nothing else is generated.**
 ### What this makes the realistic shipping path
 
 S1 (a decision) → S2 (code, no spend) → S3 (generation, free) → S4 (≈670 judge calls, hours, visible console) →
