@@ -1,0 +1,53 @@
+{
+  "note": "Phase 6: the six cells whose entire scored canonical evidence came from metas with options: null. Re-measured at the reference profile (temperature 0, top_p 1, num_predict 512, -opt tags) so temperature 0 is proven rather than asserted. Two arms because they are two different states, not two variants of one experiment: P6base is the no-directive baseline, P6dir re-measures a tag that ships a directive using that exact text.",
+  "referenceProfile": {
+    "temperature": 0,
+    "top_p": 1,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "cells": [
+    "iu-Cans/index-translate-9b",
+    "lu/index-translate-9b",
+    "ms-Arab/translategemma-12b",
+    "sc/index-translate-9b",
+    "tw/index-translate-9b",
+    "za/index-translate-9b"
+  ],
+  "arms": {
+    "P6base": {
+      "iu-Cans": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "lu": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "sc": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "tw": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "za": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      }
+    },
+    "P6dir": {
+      "ms-Arab": {
+        "text": "Translate strictly into standard Malay written exclusively in Jawi Arabic-based script (جاوي) right-to-left. Every word must be written in authentic Jawi Arabic letters. Use concise action imperatives for buttons.",
+        "axis": "current-shipped-directive",
+        "words": 29
+      }
+    }
+  }
+}
