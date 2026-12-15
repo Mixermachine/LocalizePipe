@@ -1,15 +1,27 @@
 package de.aarondietz.localizepipe.ui.onboarding
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.intellij.ui.JBColor
+import com.intellij.ui.components.JBScrollPane
+import com.intellij.util.ui.JBUI
+import de.aarondietz.localizepipe.LocalizePipeBundle.message
 import de.aarondietz.localizepipe.onboarding.HardwareProbe
+import de.aarondietz.localizepipe.onboarding.Page
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import java.awt.BorderLayout
+import java.awt.Dimension
+import java.awt.FlowLayout
+import java.awt.Font
 import java.awt.image.BufferedImage
 import java.nio.file.Files
 import java.nio.file.Path
 import javax.imageio.ImageIO
+import javax.swing.JButton
 import javax.swing.JComponent
+import javax.swing.JLabel
+import javax.swing.JPanel
 
 /**
  * Phase 4: the pages a user actually sees, painted.
@@ -58,23 +70,61 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         // VerifyPage runs a real translation on entry; painting its layout must not wait on a daemon.
         if (enter) page.onEnter()
         after?.invoke(page)
+
+        // Faithful to OnboardingWizard.createCenterPanel(): the page sits inside a fixed 560x360
+        // scroll pane under its title, with the Back/Continue row and the gate hint underneath. The
+        // earlier version painted the bare page component stretched to 560+ px, which both hid the
+        // real dialog chrome and distorted every BoxLayout page.
         val width = 620
+        val title = JLabel(page.title()).apply { font = font.deriveFont(Font.BOLD, font.size2D + 3f) }
+        val scroll = JBScrollPane(component).apply {
+            border = JBUI.Borders.empty()
+            preferredSize = Dimension(560, 360)
+        }
+        val card = JPanel(BorderLayout(0, 8)).apply {
+            isOpaque = false
+            add(title, BorderLayout.NORTH)
+            add(scroll, BorderLayout.CENTER)
+        }
+        val canLeave = page.canLeave()
+        val gateHint = JLabel(if (canLeave) "" else page.blockReason().orEmpty()).apply {
+            foreground = JBColor(0xAD6800, 0xE6B450)
+        }
+        val buttons = JPanel(FlowLayout(FlowLayout.RIGHT, 8, 0)).apply {
+            isOpaque = false
+            add(gateHint)
+            add(JButton(message("onboarding.back")).apply { isEnabled = page.page != Page.WELCOME })
+            add(JButton(page.primaryLabel()))
+        }
+        val counter = JLabel(message("onboarding.pageOf", page.page.ordinal + 1, 9)).apply {
+            foreground = JBColor.GRAY
+        }
+        val south = JPanel(BorderLayout()).apply {
+            isOpaque = false
+            add(counter, BorderLayout.WEST)
+            add(buttons, BorderLayout.EAST)
+        }
+        val body = JPanel(BorderLayout(0, 8)).apply {
+            border = JBUI.Borders.empty(10)
+            add(card, BorderLayout.CENTER)
+            add(south, BorderLayout.SOUTH)
+        }
+
         val frame = javax.swing.JFrame("wizard-preview")
-        frame.contentPane.add(component)
-        frame.setSize(width, 400)
+        frame.contentPane.layout = BorderLayout()
+        frame.contentPane.add(body, BorderLayout.CENTER)
+        frame.pack()
+        if (frame.width < width) frame.setSize(width, frame.height)
         if (!frame.isDisplayable) frame.addNotify()
-        frame.setSize(width, 3000)
         frame.validate()
-        // A fixed dialog-sized canvas: preferred heights under-report what a BoxLayout will need once
-        // its children wrap, and the languages page rendered as an empty box because of that.
-        val height = maxOf(component.preferredSize.height + 16, 560)
-        frame.setSize(width, height)
-        frame.validate()
-        component.setSize(width, height)
-        val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
+        val content = frame.contentPane
+        content.setSize(frame.width, frame.height)
+        content.doLayout()
+        content.validate()
+        val image = BufferedImage(content.width, content.height, BufferedImage.TYPE_INT_ARGB)
         val graphics = image.createGraphics()
         try {
-            component.paint(graphics)
+            content.paint(graphics)
         } finally {
             graphics.dispose()
         }
@@ -91,6 +141,76 @@ class WizardPageRenderTest : BasePlatformTestCase() {
 
         assertTrue("expected a rendered page", Files.exists(image))
         assertTrue(Files.size(image) > 4_000)
+    }
+
+    fun testModePageShowsTheOperatorAdviceWhenEvenSmallDoesNotFit() {
+        // A machine below the floor gets the operator's box, not the mode-named one. This is the
+        // copy that never had an image, and it is the one a weak laptop sees.
+        val session = WizardSession(
+            project = project,
+            settings = TranslationSettingsService().apply { routingMode = RoutingMode.SMALL_HYBRID },
+            scanSettings = ProjectScanSettingsService(),
+            probe = FakeProbe(memoryGb = 8.0, diskGb = 10.0),
+        ).apply {
+            mode = RoutingMode.SMALL_HYBRID
+            sourceLocale = "en"
+            targets += setOf("de", "fr", "sk")
+        }
+        val image = render("mode-operator", ModePage(session))
+        assertTrue(Files.exists(image))
+    }
+
+    fun testTheRealDialogPaintsWithItsButtons() {
+        // The page renders above are faithful cards, but the buttons are the DialogWrapper's own.
+        // Call its real createCenterPanel()/createSouthPanel() so the render shows what the dialog
+        // truly offers. (contentPane is only built when the dialog is shown, so compose the parts.)
+        val wizard = OnboardingWizard(
+            project = project,
+            store = de.aarondietz.localizepipe.onboarding.OnboardingStore(),
+            settings = TranslationSettingsService().apply { routingMode = RoutingMode.SMALL_HYBRID },
+            scanSettings = ProjectScanSettingsService(),
+            startAt = Page.WELCOME,
+        )
+        try {
+            fun call(name: String): JComponent {
+                val m = com.intellij.openapi.ui.DialogWrapper::class.java.getDeclaredMethod(name)
+                m.isAccessible = true
+                return m.invoke(wizard) as JComponent
+            }
+            val center = call("createCenterPanel")
+            val south = call("createSouthPanel")
+            val root = JPanel(BorderLayout()).apply {
+                add(center, BorderLayout.CENTER)
+                add(south, BorderLayout.SOUTH)
+            }
+            val frame = javax.swing.JFrame("wizard-dialog")
+            frame.contentPane.add(root)
+            frame.pack()
+            if (!frame.isDisplayable) frame.addNotify()
+            frame.validate()
+            val image = BufferedImage(root.width, root.height, BufferedImage.TYPE_INT_ARGB)
+            val g = image.createGraphics()
+            try { root.paint(g) } finally { g.dispose() }
+            val outDir = Path.of("build", "tmp", "wizard-preview")
+            Files.createDirectories(outDir)
+            ImageIO.write(image, "png", outDir.resolve("wizard-dialog.png").toFile())
+            frame.dispose()
+            val texts = mutableListOf<String>()
+            fun walk(c: java.awt.Container) {
+                for (child in c.components) {
+                    if (child is JButton) texts.add(child.text)
+                    if (child is java.awt.Container) walk(child)
+                }
+            }
+            walk(root)
+            Files.writeString(outDir.resolve("dialog-buttons.txt"), texts.joinToString(" | ") + "\n")
+        } finally {
+            runCatching {
+                val m = com.intellij.openapi.ui.DialogWrapper::class.java.getDeclaredMethod("dispose")
+                m.isAccessible = true
+                m.invoke(wizard)
+            }
+        }
     }
 
     fun testModePageShowsNoBoxWhenTheSelectionFits() {

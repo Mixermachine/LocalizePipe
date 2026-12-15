@@ -77,6 +77,49 @@ class SettingsPanelRenderTest : BasePlatformTestCase() {
                 "ollama", width, height, preferred.width, preferred.height, count(component),
             ),
         ).append(System.lineSeparator())
+
+        // The Advanced section is collapsed by default and holds Routing (single model), Connection,
+        // Generation and Quality: open it and photograph what a user gets after clicking Advanced.
+        fun findCheckBox(c: java.awt.Container, label: String): javax.swing.JCheckBox? {
+            for (child in c.components) {
+                if (child is javax.swing.JCheckBox && child.text == label) return child
+                if (child is java.awt.Container) findCheckBox(child, label)?.let { return it }
+            }
+            return null
+        }
+        val advanced = findCheckBox(component, "Advanced")
+        if (advanced != null) {
+            advanced.doClick()
+            frame.setSize(width, 3000)
+            frame.validate()
+            // The returned component is the scroll pane: lay out its view at its full preferred
+            // height so the whole expanded page is visible instead of the first viewport slice.
+            val scroll = component as? javax.swing.JScrollPane
+            val view = scroll?.viewport?.view
+            val advancedHeight = if (view != null) {
+                // Use the view's preferred height: laying it out at 3000 px lets BoxLayout stretch
+                // the panels and inserts huge gaps that the real settings dialog never shows.
+                view.preferredSize.height + 8 + (scroll.horizontalScrollBar?.preferredSize?.height ?: 0)
+            } else {
+                maxBottom(component, component) + 12
+            }
+            frame.setSize(width, advancedHeight)
+            frame.validate()
+            component.setSize(width, advancedHeight)
+            component.validate()
+            val advancedImage = BufferedImage(width, advancedHeight, BufferedImage.TYPE_INT_ARGB)
+            val ag = advancedImage.createGraphics()
+            try {
+                component.paint(ag)
+            } finally {
+                ag.dispose()
+            }
+            javax.imageio.ImageIO.write(advancedImage, "png", outDir.resolve("settings-advanced.png").toFile())
+            report.append(
+                "%-14s %dx%d  components=%d".format("advanced", width, advancedHeight, count(component)),
+            ).append(System.lineSeparator())
+        }
+
         frame.dispose()
         Files.writeString(outDir.resolve("report.txt"), report.toString())
         assertTrue("expected a settings render", Files.exists(outDir.resolve("settings-ollama.png")))
