@@ -718,3 +718,7 @@ start S2 (code, 0 calls) and then S3/S4.
   SMALL floor / 108 NONE / 25 NOT_MEASURED; EXTENDED 163 NOT_MEASURED). Clean test run in flight.
 - **S7 (report).** `eval/reports/small_hybrid_delivery_2026-12-13.md` rewritten as the delivery claim;
   `reproduce_small_hybrid_claim.js` → all 10 gates ok, `claim reproduces: ok`.
+- **S6 closed.** Kotlin suite with `--no-build-cache --rerun-tasks` (fresh compile): **404 tests, 6 skipped
+  (opt-in live), 0 failed**; snapshot golden 515-cell. Live `HeavyModelSpilloverLiveTest` remains opt-in and is
+  environment-bound (llama-server `std::bad_alloc` with 20 GB free < 22.3 GB). `reproduce_small_hybrid_claim.js`
+  re-run after the suite: all 10 gates ok, 16/16 routing-contract checks.

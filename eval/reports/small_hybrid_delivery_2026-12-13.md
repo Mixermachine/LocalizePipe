@@ -101,8 +101,12 @@ All green at hand-off:
 - `check_v3_source.js`, `check_rating_rule.js`, `check_judge_effort.js`, `check_operator_decisions.js`,
   `check_unmeasured_targets.js` (record now 2: `tk-Cyrl` and `sc`), `check_measurement_coverage.js --round=sweep-1`.
 - `generate_routing_kotlin.js --check` — 4 generated files match the export.
-- Kotlin suite (including `LanguageRoutingTest`, `RoutingSnapshotTest`, `ModePolicyTest`, `SeverityTest`,
-  `ModelRoutingTest`, `LanguageEvidenceReportTest`, `TranslationPolicyTest`).
+- Kotlin suite: `gradlew test --no-build-cache --rerun-tasks` → **404 tests, 6 skipped (opt-in live), 0 failed**
+  (including `LanguageRoutingTest`, `RoutingSnapshotTest` golden regenerated, `ModePolicyTest`, `SeverityTest`,
+  `ModelRoutingTest`, `LanguageEvidenceReportTest`, `TranslationPolicyTest`). The opt-in live spillover test
+  (`HeavyModelSpilloverLiveTest`, needs the 22 GB 35B model) is environment-bound: with it enabled on the dev
+  machine Ollama's llama-server exits `std::bad_alloc` (20 GB free of 31 GB) — not a code regression; its policy
+  preconditions were updated to the heavy-families contract (below-bar override).
 - Coverage exclusions for the shipped round: `eval/runs/steering-sweep-1/_coverage_exclusions.json` — 536 heavy
   cells + 18 small-family gaps declared with a reason.
 - `record_red_set.js --check` — red set + `.sha256` match the table.
