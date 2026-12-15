@@ -30,6 +30,81 @@
       "at": "2026-12-15T02:56:18.758Z",
       "http": 503,
       "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:06:30.799Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:16:44.611Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:27:02.876Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:37:14.196Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:47:24.513Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:57:35.031Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:07:45.469Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:17:54.769Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:28:11.832Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:38:20.448Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:48:35.081Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:58:43.258Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:08:53.906Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:25:14.876Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:35:26.221Z",
+      "http": 503,
+      "body": "no available server"
     }
   ],
   "note": "Judge provider (cliproxyapi router) unavailable. The sweep was paused gracefully (requested=0) after 329 judged / 65 invalid / 121 queued; spend 417 calls of the 1011 ceiling.",
@@ -37,5 +112,19 @@
     "checked": "node pi-launcher.js -ne -p --no-tools --mode json --model openai/gpt-6.2-sol --thinking medium",
     "result": "HTTP error surfaced by the CLI: The ChatGPT user has reached their Subscription Sharing usage limit. Ask the user to try again after their usage limit resets or use an API key instead.",
     "conclusion": "the native OpenAI OAuth route is also exhausted right now, so the judge cannot be routed around the router outage"
-  }
+  },
+  "directRouteProbes": [
+    {
+      "at": "2026-12-15T04:28:11.832Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    },
+    {
+      "at": "2026-12-15T04:48:35.082Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    },
+    {
+      "at": "2026-12-15T05:25:14.876Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    }
+  ]
 }
