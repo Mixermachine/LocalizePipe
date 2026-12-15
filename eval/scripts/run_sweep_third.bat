@@ -15,8 +15,13 @@ echo A persistent 2-1 split is INDETERMINATE, never a capability verdict.
 echo.
 if not exist "eval\runs\sweep-1-T-V1\meta" mkdir "eval\runs\sweep-1-T-V1\meta"
 xcopy /E /I /Y "eval\runs\steering-sweep-1-T\meta" "eval\runs\sweep-1-T-V1\meta" >nul
-node eval\scripts\judge_pool.js --run=sweep-1-T-V1 --trans=eval/runs/steering-sweep-1-T/S1 --out=eval/runs/steering-sweep-1-T-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=!N1!
+node eval\scripts\judge_pool.js --run=sweep-1-T-V1 --trans=eval/runs/steering-sweep-1-T/S1 --out=eval/runs/steering-sweep-1-T-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=2 --max-calls=25
 echo [T1] exit %ERRORLEVEL%
+
+if not exist "eval\runs\sweep-1-T-V2\meta" mkdir "eval\runs\sweep-1-T-V2\meta"
+xcopy /E /I /Y "eval\runs\steering-sweep-1-T\meta" "eval\runs\sweep-1-T-V2\meta" >nul
+node eval\scripts\judge_pool.js --run=sweep-1-T-V2 --trans=eval/runs/steering-sweep-1-T/S2 --out=eval/runs/steering-sweep-1-T-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=10
+echo [T2] exit %ERRORLEVEL%
 echo.
 echo third draw finished - next: node eval\scripts\audit_small_hybrid_coverage.js --write
 exit /b 0

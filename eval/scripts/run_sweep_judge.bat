@@ -15,12 +15,12 @@ node eval\scripts\judge_pool.js --run=sweep-1-V1 --trans=eval/runs/steering-swee
 set RC1=%ERRORLEVEL%
 echo [V1] exit %RC1%
 if "%RC1%"=="0" goto v1_ok
-if "%RC1%"=="3" (
-  echo [V1] exit 3 = every cell was attempted; some answers exhausted their attempts ^(listed in judge_attempts.json^) - continuing to V2
-  goto v1_ok
-)
+if "%RC1%"=="2" goto v1_cells_done
+if "%RC1%"=="3" goto v1_cells_done
 echo === V1 failed with %RC1%, stopping ===
 exit /b %RC1%
+:v1_cells_done
+echo [V1] exit %RC1% = no cell left in the stack; some cells are blocked/attempts-exhausted ^(judge_attempts.json^) - continuing to V2
 :v1_ok
 
 if not exist "eval\runs\sweep-1-V2\meta" mkdir "eval\runs\sweep-1-V2\meta"
@@ -28,10 +28,14 @@ xcopy /E /I /Y "eval\runs\steering-sweep-1\meta" "eval\runs\sweep-1-V2\meta" >nu
 node eval\scripts\judge_pool.js --run=sweep-1-V2 --trans=eval/runs/steering-sweep-1/S2 --out=eval/runs/steering-sweep-1-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=2 --max-calls=!CM2!
 set RC2=%ERRORLEVEL%
 echo [V2] exit %RC2%
-if not "%RC2%"=="0" (
-  echo === V2 failed with %RC2%, V1 verdicts are on disk ===
-  exit /b %RC2%
-)
+if "%RC2%"=="0" goto v2_ok
+if "%RC2%"=="2" goto v2_cells_done
+if "%RC2%"=="3" goto v2_cells_done
+echo === V2 failed with %RC2%, V1 verdicts are on disk ===
+exit /b %RC2%
+:v2_cells_done
+echo [V2] exit %RC2% = no cell left in the stack; some cells are blocked/attempts-exhausted ^(judge_attempts.json^)
+:v2_ok
 
 echo.
 echo sweep judging finished - next: node eval\scripts\audit_small_hybrid_coverage.js --write

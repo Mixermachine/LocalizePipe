@@ -105,9 +105,12 @@ for (const run of runs) {
       const dirOk = want ? dirSha === want : (!dirSha || dirSha === EMPTY_SHA);
       if (!dirOk) continue;
       const k = `${tag}|${fam}`;
+      // recency: recorded timestamp when the run writes one; staged rounds do not, so their file mtime is the
+      // witness of when the translation was written (only used to order equally-qualified candidates).
+      let stamp = String(m.finishedAt || m.updatedAt || m.timestamp || '');
+      if (!stamp) { try { stamp = new Date(fs.statSync(metaFile).mtimeMs).toISOString(); } catch { /* none */ } }
       (qualTrans.get(k) || qualTrans.set(k, []).get(k)).push({
-        run, sha: st.sha256,
-        stamp: String(m.finishedAt || m.updatedAt || m.timestamp || ''),
+        run, sha: st.sha256, stamp,
         model: m.model || null,
         options: m.options,
         promptVersion: m.promptVersion,
@@ -156,11 +159,7 @@ function classify(tag, fam) {
   }
   if (qts.length) {
     // No canonical verdict on any qualifying translation: pick a deterministic representative and judge it twice.
-    qts.sort((a, b) => {
-      const ra = a.run === 'regen-2026-12-04' ? 0 : 1;
-      const rb = b.run === 'regen-2026-12-04' ? 0 : 1;
-      return ra - rb || String(b.stamp).localeCompare(String(a.stamp)) || a.run.localeCompare(b.run);
-    });
+    qts.sort((a, b) => String(b.stamp).localeCompare(String(a.stamp)) || a.run.localeCompare(b.run));
     return { state: 'NONCANON_ONLY', cost: 2, provenance: provenanceOf(qts[0]), candidates: qts.length };
   }
   return { state: 'NOTHING', cost: 2 };
