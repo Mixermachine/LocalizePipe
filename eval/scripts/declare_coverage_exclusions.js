@@ -73,7 +73,8 @@ for (const [tag, fams] of [...measured].sort()) {
 }
 
 const target = path.join(roundDir, '_coverage_exclusions.json');
-console.log(`round ${ROUND}: ${measured.size} tags staged; ${exclusions.length} exclusions (${exclusions.length - measured.size * 2} heavy, ${measured.size * 2} small-family gaps)`);
+const heavyCount = exclusions.filter(e => !SMALL.has(e.family)).length;
+console.log(`round ${ROUND}: ${measured.size} tags staged; ${exclusions.length} exclusions (${heavyCount} heavy, ${exclusions.length - heavyCount} small-family gaps)`);
 if (!WRITE) { console.log('(dry: pass --write to record)'); process.exit(0); }
 fs.writeFileSync(target, JSON.stringify({
   at: new Date().toISOString(), round: ROUND,

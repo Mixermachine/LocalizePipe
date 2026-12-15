@@ -1,0 +1,41 @@
+{
+  "endpoint": "https://router.9d3.de/v1/models",
+  "checks": [
+    {
+      "at": "2026-12-15T02:14:13.701Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T02:25:32.059Z",
+      "http": 503,
+      "body": "no available server",
+      "note": "router.9d3.de still down"
+    },
+    {
+      "at": "2026-12-15T02:35:53.154Z",
+      "http": 503,
+      "body": "no available server",
+      "endpoints": [
+        "/v1/models",
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "at": "2026-12-15T02:46:06.751Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T02:56:18.758Z",
+      "http": 503,
+      "body": "no available server"
+    }
+  ],
+  "note": "Judge provider (cliproxyapi router) unavailable. The sweep was paused gracefully (requested=0) after 329 judged / 65 invalid / 121 queued; spend 417 calls of the 1011 ceiling.",
+  "directRoute": {
+    "checked": "node pi-launcher.js -ne -p --no-tools --mode json --model openai/gpt-6.2-sol --thinking medium",
+    "result": "HTTP error surfaced by the CLI: The ChatGPT user has reached their Subscription Sharing usage limit. Ask the user to try again after their usage limit resets or use an API key instead.",
+    "conclusion": "the native OpenAI OAuth route is also exhausted right now, so the judge cannot be routed around the router outage"
+  }
+}
