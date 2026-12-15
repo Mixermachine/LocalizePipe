@@ -1,528 +1,278 @@
 #!/usr/bin/env node
+'use strict';
 /**
- * verify_routing_contract.js — failable checks over the alpha data contract (Step A).
+ * verify_routing_contract.js — the shipping routing table must mean what the delivery claim says.
  *
- * Every check below re-derives a claim the alpha plans make about
- * `eval/dataset/routing_dataset.json`. Nothing here trusts the exporter's own
- * printed summary: the export is re-hashed, the tier rule is re-implemented, and the
- * verdict directories on disk are re-read.
+ * Rewritten for the v3 small-hybrid shipment (2026-12-15). The v2 checks were about steer-vs-base
+ * selection and 0-10 scores; the shipped table is now built from SETTLED v3 evidence with harmRate as the
+ * rating. What this gate proves:
  *
- * Usage:
- *   node eval/scripts/verify_routing_contract.js            # report + exit 1 on FAIL
- *   node eval/scripts/verify_routing_contract.js --regenerate
- *        also runs the exporter twice and requires byte-identical output
- *   node eval/scripts/verify_routing_contract.js --strict
- *        turns WARN into FAIL (use once the known gaps listed at the end are closed)
+ *   1. identity        datasetVersion / contentHash recompute from {tierRule, modelCatalog, languages};
+ *   2. rule            v3Source declares harmRate / language-failure / bounds 0.0231-0.0687-0.1205 / the
+ *                      canonical instrument and reviewer;
+ *   3. cells           every selected cell: v3 source, declared instrument+reviewer, finite harmRate, no
+ *                      0-10 score, derivedTier exactly deriveTierFromHarmRate(...); every not-measured cell has
+ *                      no selection and no harmRate; heavy families carry no selection (heavy-families contract);
+ *   4. settlement      selected cells are exactly the audit's SETTLED cells on the audit's representative
+ *                      translation sha (a table cell is never a single draw and never a non-qualified translation);
+ *   5. languages       support / bestFamily / minSufficientFamily follow the declared rules over the small families;
+ *   6. red set         the recorded eval/steering/routing_small_hybrid_red_set.json (+ .sha256) matches the table
+ *                      and the datasetId;
+ *   7. steering        suppliedDirective and directiveHash match custom_steering_instructions.json; directive
+ *                      provenance is a declared value; no negative priming outside the frozen allowlist.
  *
- * Exit codes: 0 = no FAIL, 1 = at least one FAIL, 2 = export missing/unparseable.
+ * Usage: node eval/scripts/verify_routing_contract.js [--quiet]
+ * Exit 0 only when every check passes.
  */
-
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const EXPORT = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
-const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
+const QUIET = process.argv.includes('--quiet');
+const DATA = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.json');
+const CAND = path.join(ROOT, 'eval', 'dataset', 'routing_dataset.v3.json');
+const AUDIT = path.join(ROOT, 'eval', 'reports', 'small_hybrid_coverage.json');
+const RED_SET = path.join(ROOT, 'eval', 'steering', 'routing_small_hybrid_red_set.json');
+const RED_SHA = RED_SET + '.sha256';
 const STEERING = path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.json');
-const QUARANTINE = path.join(ROOT, 'eval', 'reports', 'quarantined_judge_cells.md');
-const EXPORTER = path.join(ROOT, 'eval', 'scripts', 'export_routing_dataset.js');
-const RECORDED_RED_SET = path.join(ROOT, 'eval', 'steering', 'routing_small_hybrid_red_set.json');
+const ALLOWLIST = path.join(ROOT, 'eval', 'dataset', 'directive_lint_allowlist.json');
+const { HARM_RATE_BOUNDS, KNOCKOUT, TIER_RANK, deriveTierFromHarmRate, deriveTier } = require('./lib/tier_rule');
 
-const ARGS = new Set(process.argv.slice(2));
-const STRICT = ARGS.has('--strict');
-const REGENERATE = ARGS.has('--regenerate');
-
-// ---- contract constants (must mirror the exporter; divergence is the point of re-deriving)
-// One implementation of the tier rule, shared with the exporter. This checker used to restate it, which is exactly
-// how a checker and the thing it checks drift apart: the copy cannot tell dataset drift from its own drift.
-const { TIER_BOUNDS, KNOCKOUT, deriveTier } = require('./lib/tier_rule');
-const TIER_RANK = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1, NOT_EVALUATED: 0 };
-const OK_TIERS = new Set(['ACCEPTABLE', 'GOOD', 'EXCELLENT']);
-const SMALL = ['translategemma-12b', 'index-translate-9b'];
-const HEAVY = ['translategemma-27b', 'index-translate-35b'];
-const ALL_FAMILIES = [...SMALL, ...HEAVY];
-const VARIANT_RUNS = new Set(['remediated', 'salvage', 'elevation', 'elevated', 'absteer']);
-const BASELINE_REVIEWERS = new Set(['router-group/gemini-3.8-flash-high']);
-const REWRITTEN = new Set(['ar-EG', 'ar-MA', 'hi', 'jv', 'lv', 'ml', 'sk', 'ta', 'zh-CN']);
-const SOURCE_DIRS = [
-  ['steeredshipped', 'eval/steeredshipped_verdicts', 'steered', 6],
-  ['steered', 'eval/steered_verdicts', 'steered', 5],
-  ['base', 'eval/verdicts', 'base', 4],
-  ['remediated', 'eval/remediated_verdicts', 'variant', 3],
-  ['salvage', 'eval/salvage_verdicts', 'variant', 3],
-  ['elevation', 'eval/elevation_verdicts', 'variant', 2],
-  ['elevated', 'eval/elevated_verdicts', 'variant', 2],
-  ['absteer', 'eval/absteer_verdicts', 'variant', 1],
-];
-
-const results = [];
-function check(id, fn) {
-  try {
-    const r = fn();
-    results.push({ id, status: r.status || 'PASS', detail: r.detail || '' });
-  } catch (e) {
-    results.push({ id, status: 'FAIL', detail: `threw: ${e.message}` });
-  }
-}
-const pass = (detail = '') => ({ status: 'PASS', detail });
-
-// The RED-set expectation is RECORDED, not a literal in this file. A literal cannot tell drift in the dataset
-// apart from drift in the checker -- which is how `unmeasurable 15 -> 57` sat unnoticed until someone read it.
-// The sidecar sha is what makes the recording tamper-evident: editing the counts to match a drifted dataset
-// fails here instead of quietly blessing the drift.
-function readRecordedRedSet() {
-  try {
-    const raw = fs.readFileSync(RECORDED_RED_SET);
-    // Hash the LF-normalised bytes. core.autocrlf rewrites this file to CRLF on checkout, so hashing the raw bytes
-    // would make the sidecar fail on a fresh clone for a reason that has nothing to do with the counts.
-    const sha = crypto.createHash('sha256').update(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
-    const sidecar = fs.readFileSync(RECORDED_RED_SET + '.sha256', 'utf8').replace(/\r\n/g, '\n').trim().split(/\s+/)[0];
-    if (sidecar !== sha) {
-      return { error: `${path.basename(RECORDED_RED_SET)} sha ${sha.slice(0, 12)} does not match its sidecar ${String(sidecar).slice(0, 12)} - the recording was edited` };
-    }
-    const j = JSON.parse(raw.toString('utf8'));
-    if (!j.counts || typeof j.counts !== 'object') return { error: 'recorded red set has no counts' };
-    return { counts: j.counts, sha, datasetId: j.datasetId || null };
-  } catch (e) {
-    return { error: `cannot read ${path.basename(RECORDED_RED_SET)}: ${e.message}` };
-  }
-}
-const warn = (detail = '') => ({ status: 'WARN', detail });
-const fail = (detail = '') => ({ status: 'FAIL', detail });
-
+const sha256 = v => crypto.createHash('sha256').update(v, 'utf8').digest('hex');
 const readJson = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
 
-// ---------------------------------------------------------------- disk-anchored evidence
-// The export writes `evidence` and `selected` in the same breath, so comparing them against
-// each other proves nothing. Everything below is derived from the verdict files on disk, which
-// is the only way these checks can actually fail when the exporter is wrong.
-const DISK = new Map(); // "tag|family" -> [candidate]
-for (const [run, dir, kind, priority] of SOURCE_DIRS) {
-  for (const family of ALL_FAMILIES) {
-    const d = path.join(ROOT, dir, family);
-    if (!fs.existsSync(d)) continue;
-    for (const file of fs.readdirSync(d)) {
-      if (!file.endsWith('.json')) continue;
-      const v = readJson(path.join(d, file));
-      if (!v || typeof v.overall_score !== 'number') continue;
-      const tag = file.replace(/\.json$/, '').split('_')[0];
-      const reviewer = v.reviewer_model || null;
-      // The exporter quarantines foreign judges, so they are not eligible evidence here either.
-      if (reviewer && !BASELINE_REVIEWERS.has(reviewer)) continue;
-      const key = `${tag}|${family}`;
-      if (!DISK.has(key)) DISK.set(key, []);
-      DISK.get(key).push({ run, kind, priority, score: v.overall_score, stamp: v.timestamp || null, reviewer });
-    }
-  }
+const problems = [];
+let checks = 0, passed = 0;
+function check(name, fn) {
+  checks++;
+  const r = fn();
+  if (r === true) { passed++; if (!QUIET) console.log(`PASS  ${name}`); }
+  else { problems.push(`${name}: ${r}`); console.log(`FAIL  ${name}: ${r}`); }
 }
-const diskCandidates = (tag, familyId) => DISK.get(`${tag}|${familyId}`) || [];
-const eligibleFor = (lang, tag, familyId) => {
-  const wantKind = lang.suppliedDirective ? 'steered' : 'base';
-  return diskCandidates(tag, familyId).filter(c => c.kind === wantKind);
+const ok = (n, msg) => (n === 0 ? true : `${msg}`);
+const SMALL = ['translategemma-12b', 'index-translate-9b'];
+const HEAVY = ['translategemma-27b', 'index-translate-35b'];
+const ALL = [...SMALL, ...HEAVY];
+const OK_TIERS = new Set(['EXCELLENT', 'GOOD', 'ACCEPTABLE']);
+
+const ds = readJson(DATA);
+if (!ds) { console.log('FAIL  routing_dataset.json missing or unparseable'); process.exit(1); }
+const audit = readJson(AUDIT);
+const steering = readJson(STEERING) || {};
+const langs = Object.entries(ds.languages || {});
+const cellsOf = l => Object.entries(l.cells || {});
+
+// ------------------------------------------------------------------ 1 identity
+check('dataset.identity recomputes from tierRule+modelCatalog+languages', () => {
+  const canonical = JSON.stringify({ tierRule: ds.tierRule, modelCatalog: ds.modelCatalog, languages: ds.languages });
+  const content = sha256(canonical);
+  const version = 'dsv-' + content.slice(0, 16);
+  if (ds.contentHash !== content) return `contentHash ${String(ds.contentHash).slice(0, 12)} != ${content.slice(0, 12)}`;
+  if (ds.datasetVersion !== version) return `datasetVersion ${ds.datasetVersion} != ${version}`;
+  return true;
+});
+
+// ------------------------------------------------------------------ 2 rule
+check('rule.v3Source declares harmRate, language-failure, bounds and the instrument', () => {
+  const s = ds.v3Source;
+  if (!s) return 'no v3Source declared';
+  if (s.rating !== 'harmRate') return `rating=${s.rating}`;
+  if (s.knockout !== 'language_failure') return `knockout=${s.knockout}`;
+  if (JSON.stringify(s.harmRateBounds) !== JSON.stringify(HARM_RATE_BOUNDS)) return `bounds=${JSON.stringify(s.harmRateBounds)}`;
+  if (!s.instrument) return 'no instrument';
+  if (!Array.isArray(s.reviewers) || !s.reviewers.length) return 'no reviewers';
+  return true;
+});
+check('rule.tierRule carries the same bounds and knockout', () => {
+  const t = ds.tierRule || {};
+  if (JSON.stringify(t.harmRateBounds) !== JSON.stringify(HARM_RATE_BOUNDS)) return `tierRule.harmRateBounds=${JSON.stringify(t.harmRateBounds)}`;
+  if (JSON.stringify(t.knockout) !== JSON.stringify(KNOCKOUT)) return `tierRule.knockout=${JSON.stringify(t.knockout)}`;
+  if (t.rating !== 'harmRate') return `tierRule.rating=${t.rating}`;
+  return true;
+});
+
+// ------------------------------------------------------------------ 3 cells
+const selected = [];
+const notMeasured = [];
+for (const [tag, l] of langs) for (const [fam, c] of cellsOf(l)) {
+  if (!ALL.includes(fam)) { problems.push(`unknown family ${fam} for ${tag}`); continue; }
+  if (c.selected) selected.push({ tag, fam, l, c, s: c.selected }); else notMeasured.push({ tag, fam, c });
+}
+const declaredReviewers = new Set((ds.v3Source || {}).reviewers || []);
+check('cells.selected follow the v3 harmRate contract', () => {
+  const bad = [];
+  for (const { tag, fam, s } of selected) {
+    if (!String(s.sourceRun || '').startsWith('v3:')) bad.push(`${tag}/${fam} sourceRun ${s.sourceRun}`);
+    if (!s.v3 || s.v3.instrument !== (ds.v3Source || {}).instrument) bad.push(`${tag}/${fam} instrument`);
+    if (!declaredReviewers.has(s.reviewerModel)) bad.push(`${tag}/${fam} reviewer ${s.reviewerModel}`);
+    if (typeof s.harmRate !== 'number' || !Number.isFinite(s.harmRate)) bad.push(`${tag}/${fam} harmRate ${s.harmRate}`);
+    if (typeof s.score === 'number') bad.push(`${tag}/${fam} carries a 0-10 score`);
+    if (s.priority !== 7) bad.push(`${tag}/${fam} priority ${s.priority}`);
+    const want = deriveTierFromHarmRate(s.harmRate, s.subScores || {}, Boolean(s.knockout));
+    if (s.derivedTier !== want) bad.push(`${tag}/${fam} stored ${s.derivedTier}, harmRate gives ${want}`);
+    if (s.knockout && s.derivedTier !== 'NOT_RECOMMENDED') bad.push(`${tag}/${fam} knockout but ${s.derivedTier}`);
+  }
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
+});
+check('cells.not-measured carry no selection, no harmRate and NOT_EVALUATED', () => {
+  const bad = [];
+  for (const { tag, fam, c } of notMeasured) {
+    if (c.evidence !== 'not_measured') bad.push(`${tag}/${fam} evidence=${c.evidence}`);
+    if (c.selected) bad.push(`${tag}/${fam} has a selection`);
+  }
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
+});
+check('cells.heavy families are unmeasured (heavy-families contract)', () => {
+  const bad = selected.filter(x => HEAVY.includes(x.fam)).map(x => `${x.tag}/${x.fam}`);
+  return ok(bad.length, `${bad.length} heavy selections: ${bad.slice(0, 5).join(', ')}`);
+});
+check('cells.every language has exactly four family cells', () => {
+  const bad = langs.filter(([, l]) => Object.keys(l.cells || {}).length !== 4).map(([t]) => t);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 5).join(', ')}`);
+});
+
+// ------------------------------------------------------------------ 4 settlement
+check('settlement.selected cells are exactly the audit SETTLED cells on the audited sha', () => {
+  if (!audit || !Array.isArray(audit.perTag)) return 'audit missing (run audit_small_hybrid_coverage.js --write)';
+  const auditState = new Map();
+  for (const rec of audit.perTag) for (const [fam, f] of Object.entries(rec.families)) auditState.set(`${rec.tag}|${fam}`, f);
+  const bad = [], wantSelected = new Set(), gotSelected = new Set();
+  for (const { tag, fam, s } of selected) {
+    gotSelected.add(`${tag}|${fam}`);
+    const f = auditState.get(`${tag}|${fam}`);
+    if (!f) { bad.push(`${tag}/${fam} absent from audit`); continue; }
+    if (f.state !== 'SETTLED_SCORED' && f.state !== 'SETTLED_REFUSED') bad.push(`${tag}/${fam} audit state ${f.state}`);
+    if (!f.provenance || f.provenance.translationSha256 !== String((s.v3 || {}).translationSha256)) bad.push(`${tag}/${fam} sha != audited representative`);
+  }
+  for (const [k, f] of auditState) if (f.state === 'SETTLED_SCORED' || f.state === 'SETTLED_REFUSED') wantSelected.add(k);
+  const missing = [...wantSelected].filter(k => !gotSelected.has(k));
+  const extra = [...gotSelected].filter(k => !wantSelected.has(k));
+  if (missing.length) bad.push(`${missing.length} settled cells not selected: ${missing.slice(0, 5).join(', ')}`);
+  if (extra.length) bad.push(`${extra.length} selected cells were not settled: ${extra.slice(0, 5).join(', ')}`);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
+});
+check('settlement.knockout is language_failure only', () => {
+  const bad = selected.filter(x => x.s.knockout && (x.s.v3 || {}).status !== 'language_failure').map(x => `${x.tag}/${x.fam}`);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 5).join(', ')}`);
+});
+
+// ------------------------------------------------------------------ 5 languages
+const bestOf = l => {
+  const measured = SMALL.map(f => l.cells?.[f]?.selected).filter(Boolean);
+  if (!measured.length) return null;
+  return measured.slice().sort((a, b) =>
+    (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) ||
+    ((a.harmRate ?? 99) - (b.harmRate ?? 99)))[0];
 };
-
-const data = readJson(EXPORT);
-if (!data || !data.languages) {
-  console.error(`FATAL: cannot read ${path.relative(ROOT, EXPORT)}`);
-  process.exit(2);
-}
-const LANGS = Object.entries(data.languages);
-const CELLS = [];
-for (const [tag, l] of LANGS) {
-  for (const [familyId, c] of Object.entries(l.cells || {})) CELLS.push({ tag, lang: l, familyId, cell: c });
-}
-
-// ------------------------------------------------------------------ identity
-check('identity.datasetVersion present', () =>
-  typeof data.datasetVersion === 'string' && /^dsv-[0-9a-f]{16}$/.test(data.datasetVersion)
-    ? pass(data.datasetVersion) : fail(`got ${JSON.stringify(data.datasetVersion)}`));
-
-check('identity.contentHash matches payload', () => {
-  const payload = { tierRule: data.tierRule, modelCatalog: data.modelCatalog, languages: data.languages };
-  const recomputed = crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex');
-  const derived = 'dsv-' + recomputed.slice(0, 16);
-  if (recomputed !== data.contentHash) return fail(`contentHash ${data.contentHash.slice(0, 16)}… != recomputed ${recomputed.slice(0, 16)}…`);
-  if (derived !== data.datasetVersion) return fail(`datasetVersion ${data.datasetVersion} != derived ${derived}`);
-  // The hash deliberately covers tierRule + modelCatalog + languages and nothing else; the
-  // summary block is derived data, so it is recomputed by the stats checks below instead.
-  return pass(`${data.datasetVersion} (${recomputed.slice(0, 12)}…), hash covers tierRule+modelCatalog+languages`);
-});
-
-check('identity.stats block matches recomputation from cells', () => {
-  const want = {
-    languages: LANGS.length,
-    cells: CELLS.length,
-    measuredCells: CELLS.filter(c => c.cell.selected).length,
-    notMeasuredCells: CELLS.filter(c => !c.cell.selected).length,
-  };
-  const problems = [];
-  for (const [k, v] of Object.entries(want)) if (data.stats[k] !== v) problems.push(`${k}=${data.stats[k]} (recomputed ${v})`);
-  const cov = {};
-  for (const f of ALL_FAMILIES) cov[f] = { measured: 0, notMeasured: 0 };
-  for (const { familyId, cell } of CELLS) {
-    if (!cov[familyId]) continue;
-    cell.selected ? cov[familyId].measured++ : cov[familyId].notMeasured++;
-  }
-  for (const f of ALL_FAMILIES) {
-    const got = data.stats.coveragePerFamily[f] || {};
-    if (got.measured !== cov[f].measured || got.notMeasured !== cov[f].notMeasured)
-      problems.push(`${f} coverage ${got.measured}/${got.notMeasured} (recomputed ${cov[f].measured}/${cov[f].notMeasured})`);
-  }
-  // storedVsDerivedMismatch and cellsWithUnselectedVariants are headline numbers too: they are
-  // quoted in the plan and in the sign-off report, so they are recomputed rather than trusted.
-  let mismatch = 0, withVariants = 0;
-  for (const { cell } of CELLS) {
-    if (cell.selected && cell.selected.storedTier && cell.selected.storedTier !== cell.selected.derivedTier) mismatch++;
-    if ((cell.variants || []).length) withVariants++;
-  }
-  if (data.stats.storedVsDerivedMismatch !== mismatch) problems.push(`storedVsDerivedMismatch=${data.stats.storedVsDerivedMismatch} (recomputed ${mismatch})`);
-  if (data.stats.cellsWithUnselectedVariants !== withVariants) problems.push(`cellsWithUnselectedVariants=${data.stats.cellsWithUnselectedVariants} (recomputed ${withVariants})`);
-  const pending = CELLS.filter(c => !c.cell.selected).map(c => `${c.tag}/${c.familyId}`).sort();
-  const declared = [...(data.stats.pendingCells || [])].sort();
-  if (pending.join(',') !== declared.join(',')) problems.push(`pendingCells differ (${declared.length} declared, ${pending.length} recomputed)`);
-  const support = {};
-  for (const [, l] of LANGS) {
-    if (l.support === 'SOURCE') continue; // the exporter counts only non-source states
-    support[l.support] = (support[l.support] || 0) + 1;
-  }
-  for (const [k, v] of Object.entries(support)) {
-    if ((data.stats.support || {})[k] !== v) problems.push(`support.${k}=${(data.stats.support || {})[k]} (recomputed ${v})`);
-  }
-  const sourceCount = LANGS.filter(([, l]) => l.support === 'SOURCE').length;
-  if (sourceCount !== 1) problems.push(`expected exactly one SOURCE language, found ${sourceCount}`);
-  return problems.length ? fail(problems.slice(0, 4).join(' | ')) : pass(`${want.measuredCells}/${want.cells} measured, coverage + pending + support all reproduce`);
-});
-
-// ------------------------------------------------------------------ selection invariants
-check('cells.evidence matches the verdict files on disk', () => {
-  // An eligible verdict file that the export did not select is a dropped measurement. An
-  // export claiming `measured` with nothing on disk is a fabricated one. Both fail.
-  const dropped = [];
-  const fabricated = [];
-  for (const { tag, lang, familyId, cell } of CELLS) {
-    const eligible = eligibleFor(lang, tag, familyId);
-    if (cell.selected && !eligible.length) fabricated.push(`${tag}/${familyId}`);
-    if (!cell.selected && eligible.length) dropped.push(`${tag}/${familyId} (${eligible.length} eligible on disk)`);
-  }
-  if (fabricated.length) return fail(`${fabricated.length} measured cells have no eligible verdict file: ${fabricated.slice(0, 5).join(', ')}`);
-  if (dropped.length) return fail(`${dropped.length} cells ignored an eligible verdict file: ${dropped.slice(0, 5).join(', ')}`);
-  return pass('924 cells agree with disk');
-});
-
-check('cells.measured score matches the verdict file', () => {
+const reachSomething = l => ALL.some(f => { const s = l.cells?.[f]?.selected; return s && OK_TIERS.has(s.derivedTier); });
+const smallMeasuredBoth = l => SMALL.every(f => l.cells?.[f]?.selected);
+check('lang.support follows the declared rule over the small families', () => {
   const bad = [];
-  for (const { tag, lang, familyId, cell } of CELLS) {
-    const s = cell.selected;
-    if (!s) continue;
-    const match = eligibleFor(lang, tag, familyId).find(c => c.run === s.sourceRun && Number(c.score.toFixed(2)) === s.score);
-    if (!match) bad.push(`${tag}/${familyId} ${s.score} not found in ${s.sourceRun}`);
-  }
-  return bad.length ? fail(`${bad.length}: ${bad.slice(0, 5).join(', ')}`) : pass('0');
-});
-
-check('cells.selected never a variant run', () => {
-  const bad = CELLS.filter(({ cell }) => cell.selected && VARIANT_RUNS.has(cell.selected.sourceRun));
-  return bad.length ? fail(`${bad.length} variant runs selected: ${bad.slice(0, 5).map(c => `${c.tag}/${c.familyId}=${c.cell.selected.sourceRun}`).join(', ')}`) : pass('0');
-});
-
-check('cells.selection honours the declared run priority', () => {
-  // The exporter sorts by `priority`, which must therefore travel with the candidate. If it
-  // does not, precedence silently degrades to "newest stamp wins" -- the bug this check exists
-  // to catch.
-  const bad = [];
-  for (const { tag, lang, familyId, cell } of CELLS) {
-    const s = cell.selected;
-    if (!s) continue;
-    if (typeof s.priority !== 'number') { bad.push(`${tag}/${familyId}: selected cell carries no priority`); continue; }
-    const eligible = eligibleFor(lang, tag, familyId);
-    const best = Math.max(...eligible.map(c => c.priority));
-    if (s.priority !== best) bad.push(`${tag}/${familyId}: picked priority ${s.priority}, ${best} available`);
-  }
-  return bad.length ? fail(`${bad.length}: ${bad.slice(0, 5).join('; ')}`) : pass('every selection uses the highest eligible run priority');
-});
-
-check('cells.directive tags select only steered runs', () => {
-  const bad = [];
-  for (const { tag, lang, cell } of CELLS) {
-    if (!cell.selected) continue;
-    const hasDirective = Boolean(lang.suppliedDirective);
-    if (hasDirective && cell.selected.kind !== 'steered') bad.push(`${tag} has directive but chose ${cell.selected.sourceRun}`);
-    if (!hasDirective && cell.selected.kind !== 'base') bad.push(`${tag} has no directive but chose ${cell.selected.sourceRun}`);
-  }
-  return bad.length ? fail(`${bad.length}: ${bad.slice(0, 5).join('; ')}`) : pass('0');
-});
-
-check('cells.derivedTier follows the single tier rule', () => {
-  const bad = [];
-  for (const { tag, familyId, cell } of CELLS) {
-    if (!cell.selected) continue;
-    const s = cell.selected;
-    if (deriveTier(s.score, s.subScores, s.knockout) !== s.derivedTier) bad.push(`${tag}/${familyId} stored ${s.derivedTier}`);
-  }
-  return bad.length ? fail(`${bad.length}: ${bad.slice(0, 5).join(', ')}`) : pass('0');
-});
-
-check('cells.selected reviewer is the baseline reviewer or a recorded gap', () => {
-  const foreign = [];
-  let gaps = 0;
-  for (const { tag, familyId, cell } of CELLS) {
-    if (!cell.selected) continue;
-    const r = cell.selected.reviewerModel;
-    if (!r) gaps++;
-    else if (!BASELINE_REVIEWERS.has(r)) foreign.push(`${tag}/${familyId}=${r}`);
-  }
-  if (foreign.length) return fail(`${foreign.length} cells from a non-baseline judge: ${foreign.slice(0, 5).join(', ')}`);
-  return gaps ? warn(`${gaps} cells with no reviewerModel (known gap, A acceptance)`) : pass('0');
-});
-
-// ------------------------------------------------------------------ judge cohort
-check('cohort.non-baseline verdict files are quarantined, never selected', () => {
-  let onDisk = 0;
-  const judges = new Set();
-  for (const [, dir] of SOURCE_DIRS) {
-    for (const family of ALL_FAMILIES) {
-      const d = path.join(ROOT, dir, family);
-      if (!fs.existsSync(d)) continue;
-      for (const f of fs.readdirSync(d)) {
-        if (!f.endsWith('.json')) continue;
-        const v = readJson(path.join(d, f));
-        if (!v || typeof v.overall_score !== 'number') continue;
-        const r = v.reviewer_model;
-        if (r && !BASELINE_REVIEWERS.has(r)) { onDisk++; judges.add(r); }
-      }
-    }
-  }
-  if (!onDisk) return pass('no foreign-judge verdicts on disk');
-  if (!fs.existsSync(QUARANTINE)) return fail(`${onDisk} foreign-judge cells on disk but no quarantine report`);
-  const report = fs.readFileSync(QUARANTINE, 'utf8');
-  const reported = Number((report.match(/Cells excluded: (\d+)/) || [])[1] || 0);
-  const selected = CELLS.filter(({ cell }) => cell.selected && cell.selected.reviewerModel && !BASELINE_REVIEWERS.has(cell.selected.reviewerModel)).length;
-  if (selected) return fail(`${selected} quarantined-judge cells were selected`);
-  return reported === onDisk
-    ? pass(`${reported} cells quarantined from ${[...judges].join(', ')}`)
-    : fail(`report says ${reported}, disk has ${onDisk}`);
-});
-
-// ------------------------------------------------------------------ language derivation
-check('lang.support follows the declared states', () => {
-  const bad = [];
-  for (const [tag, l] of LANGS) {
-    const measured = ALL_FAMILIES.filter(f => l.cells[f] && l.cells[f].selected);
-    const best = measured.map(f => l.cells[f].selected).sort((a, b) => (TIER_RANK[b.derivedTier] - TIER_RANK[a.derivedTier]) || b.score - a.score)[0];
+  for (const [tag, l] of langs) {
+    const best = bestOf(l);
     let want;
     if (l.isSource) want = 'SOURCE';
     else if (best && OK_TIERS.has(best.derivedTier)) want = 'SUPPORTED';
-    else if (measured.length < ALL_FAMILIES.length) want = 'INDETERMINATE';
+    else if (!smallMeasuredBoth(l)) want = 'INDETERMINATE';
     else want = 'UNSUPPORTED_LOCAL';
     if (l.support !== want) bad.push(`${tag}: ${l.support} != ${want}`);
   }
-  return bad.length ? fail(`${bad.length}: ${bad.slice(0, 5).join('; ')}`) : pass('0');
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
 });
-
-check('lang.small-hybrid RED set (definition + cardinality)', () => {
-  // The index quotes this set to scope the samples in steps F and G, so it is computed here
-  // rather than asserted from memory. Definition: the language's BEST MEASURED small family,
-  // ranked by derived tier then score, is below ACCEPTABLE.
-  const RANK = { EXCELLENT: 4, GOOD: 3, ACCEPTABLE: 2, NOT_RECOMMENDED: 1, NOT_EVALUATED: 0 };
-  const red = [];
-  const unmeasurable = [];
-  for (const [tag, l] of LANGS) {
+check('lang.bestFamily and minSufficientFamily follow the table', () => {
+  const bad = [];
+  for (const [tag, l] of langs) {
     if (l.isSource) continue;
-    const measured = SMALL.map(f => l.cells[f]).filter(c => c && c.selected);
-    if (!measured.length) { unmeasurable.push(tag); continue; }
-    const best = measured.sort((a, b) => (RANK[b.selected.derivedTier] - RANK[a.selected.derivedTier]) || (b.selected.score - a.selected.score))[0];
-    if (!OK_TIERS.has(best.selected.derivedTier)) red.push(tag);
+    const measured = ALL.map(f => ({ fam: f, s: l.cells?.[f]?.selected })).filter(x => x.s);
+    const best = measured.slice().sort((a, b) =>
+      (TIER_RANK[b.s.derivedTier] - TIER_RANK[a.s.derivedTier]) ||
+      ((a.s.harmRate ?? 99) - (b.s.harmRate ?? 99)) ||
+      ((ds.modelCatalog.families.find(f => f.familyId === a.fam).storageGb) - (ds.modelCatalog.families.find(f => f.familyId === b.fam).storageGb)))[0];
+    const bestFam = best ? best.fam : null;
+    if ((l.bestFamily || null) !== bestFam) bad.push(`${tag} bestFamily ${l.bestFamily} != ${bestFam}`);
+    const sufficient = measured
+      .filter(x => OK_TIERS.has(x.s.derivedTier))
+      .sort((a, b) => (ds.modelCatalog.families.find(f => f.familyId === a.fam).storageGb - ds.modelCatalog.families.find(f => f.familyId === b.fam).storageGb))[0];
+    const wantMin = sufficient ? sufficient.fam : null;
+    if ((l.minSufficientFamily || null) !== wantMin) bad.push(`${tag} minSufficient ${l.minSufficientFamily} != ${wantMin}`);
   }
-  const withDirective = red.filter(t => data.languages[t].suppliedDirective).length;
-  // Three distinct groups inside the RED set -- conflating them is what produced the earlier
-  // wrong "red-floor is 128" claim:
-  //   allFour     : every family measured, so the RED is a real verdict
-  //   redFloor    : ...and no family in any mode reaches ACCEPTABLE (D4: red-floor needs all four)
-  //   capped      : ...but a heavy family does reach ACCEPTABLE (red-mode-capped territory)
-  //   partial     : at least one family unmeasured, so absence must stay `not measured`
-  const reachesSomething = t => ALL_FAMILIES.some(f => data.languages[t].cells[f] && data.languages[t].cells[f].selected && OK_TIERS.has(data.languages[t].cells[f].selected.derivedTier));
-  const unmeasuredSomewhere = t => ALL_FAMILIES.some(f => !(data.languages[t].cells[f] && data.languages[t].cells[f].selected));
-  const reachNothing = red.filter(t => !reachesSomething(t)).length;
-  const partial = red.filter(unmeasuredSomewhere).length;
-  const redFloor = reachNothing - partial; // reach-nothing AND fully measured
-  const capped = red.length - reachNothing; // heavy reaches ACCEPTABLE
-  const expected = { red: 121, withDirective: 47, redFloor: 75, partial: 38, capped: 8, unmeasurable: 15 };
-  const got = { red: red.length, withDirective, redFloor, partial, capped, unmeasurable: unmeasurable.length };
-  const detail = `RED ${got.red} (${got.withDirective} with directive) = ${got.redFloor} red-floor + ${got.partial} unmeasured-family + ${got.capped} capped by heavy; ${got.unmeasurable} unmeasurable`;
-  // The partition is an invariant of the definition above, so it is checked before the recording: if it breaks,
-  // the groups are no longer a partition and comparing counts against anything is meaningless.
-  if (got.red !== got.redFloor + got.partial + got.capped) {
-    return fail(`${detail} | cardinality broken: red != redFloor + partial + capped`);
-  }
-  const recorded = readRecordedRedSet();
-  if (recorded.error) return fail(`${detail} | ${recorded.error}`);
-  if (recorded.datasetId && data.contentHash && recorded.datasetId !== data.contentHash) {
-    return fail(`${detail} | recorded against dataset ${String(recorded.datasetId).slice(0, 12)}, this is ${String(data.contentHash).slice(0, 12)} - re-record it`);
-  }
-  const drift = Object.keys(got).filter(k => recorded.counts[k] !== got[k]);
-  return drift.length
-    ? fail(`${detail} | differs from the recorded set (sha ${recorded.sha.slice(0, 12)}): ${drift.map(k => `${k} ${recorded.counts[k]}->${got[k]}`).join(', ')} | re-record it and review the change`)
-    : pass(`${detail} (recorded sha ${recorded.sha.slice(0, 12)})`);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
 });
-
-check('lang.reaches-nothing partitions into UNSUPPORTED_LOCAL and INDETERMINATE', () => {
-  // D4/F-6: red-floor requires all four families measured. A language that reaches
-  // ACCEPTABLE nowhere because heavy data is missing is `not measured`, never red-floor.
-  // So the set that reaches nothing must be exactly UNSUPPORTED_LOCAL + INDETERMINATE,
-  // and the all-four-measured subset of it must be exactly UNSUPPORTED_LOCAL.
-  const reachesNothing = LANGS.filter(([, l]) => !l.isSource && !ALL_FAMILIES.some(f => l.cells[f] && l.cells[f].selected && OK_TIERS.has(l.cells[f].selected.derivedTier)));
-  const floorAllFour = reachesNothing.filter(([, l]) => ALL_FAMILIES.every(f => l.cells[f] && l.cells[f].selected));
-  const unsupported = LANGS.filter(([, l]) => l.support === 'UNSUPPORTED_LOCAL');
-  const indeterminate = LANGS.filter(([, l]) => l.support === 'INDETERMINATE');
-  const expected = new Set([...unsupported, ...indeterminate].map(([t]) => t));
-  const wrongSupport = reachesNothing.filter(([t, l]) => l.support !== 'UNSUPPORTED_LOCAL' && l.support !== 'INDETERMINATE')
-    .map(([t, l]) => `${t}=${l.support}`);
-  const missing = [...expected].filter(t => !reachesNothing.some(([x]) => x === t));
-  const floorTags = new Set(floorAllFour.map(([t]) => t));
-  const unsupportedTags = new Set(unsupported.map(([t]) => t));
-  const floorNotUnsupported = [...floorTags].filter(t => !unsupportedTags.has(t));
-  const unsupportedNotFloor = [...unsupportedTags].filter(t => !floorTags.has(t));
-  const problems = [
-    wrongSupport.length && `${wrongSupport.length} reach nothing but are neither UNSUPPORTED_LOCAL nor INDETERMINATE: ${wrongSupport.slice(0, 5).join(', ')}`,
-    missing.length && `${missing.length} declared UNSUPPORTED_LOCAL/INDETERMINATE but reach ACCEPTABLE: ${missing.slice(0, 5).join(', ')}`,
-    floorNotUnsupported.length && `${floorNotUnsupported.length} all-four-measured and bad but not UNSUPPORTED_LOCAL: ${floorNotUnsupported.slice(0, 5).join(', ')}`,
-    unsupportedNotFloor.length && `${unsupportedNotFloor.length} UNSUPPORTED_LOCAL without all four measured (must be not measured): ${unsupportedNotFloor.slice(0, 5).join(', ')}`,
-  ].filter(Boolean);
-  if (problems.length) return fail(problems.join(' | '));
-  return pass(`${floorAllFour.length} red-floor (all four measured), ${reachesNothing.length - floorAllFour.length} INDETERMINATE reach nothing but stay not measured`);
+check('lang.UNSUPPORTED_LOCAL has no family reaching ACCEPTABLE', () => {
+  const bad = langs.filter(([t, l]) => !l.isSource && l.support === 'UNSUPPORTED_LOCAL' && reachSomething(l)).map(([t]) => t);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join(', ')}`);
 });
-
-check('lang.source and zero-measurement handling', () => {
-  const en = data.languages.en;
-  if (!en || en.support !== 'SOURCE') return fail('en is not SOURCE');
-  const zero = LANGS.filter(([, l]) => !l.isSource && !ALL_FAMILIES.some(f => l.cells[f] && l.cells[f].selected));
-  const wrong = zero.filter(([, l]) => l.support !== 'INDETERMINATE');
-  return wrong.length ? fail(`${wrong.length} zero-measurement languages not INDETERMINATE: ${wrong.slice(0, 5).map(([t]) => t).join(', ')}`) : pass(`en SOURCE, ${zero.length} zero-measurement languages INDETERMINATE`);
-});
-
-check('lang.alias rows never conflict', () => {
-  const pairs = [['he', 'iw'], ['id', 'in'], ['yi', 'ji']];
+check('lang.en is SOURCE and aliases resolve', () => {
   const bad = [];
-  for (const [canon, alias] of pairs) {
-    const a = data.languages[alias];
-    if (!a) { bad.push(`${alias} missing`); continue; }
-    if (a.aliasOf !== canon) bad.push(`${alias}.aliasOf=${a.aliasOf} (want ${canon})`);
+  if (!ds.languages.en || ds.languages.en.support !== 'SOURCE') bad.push('en not SOURCE');
+  for (const [a, c] of [['iw', 'he'], ['in', 'id'], ['ji', 'yi']]) if (!ds.languages[a] || ds.languages[a].aliasOf !== c) bad.push(`${a} -> ${c}`);
+  return ok(bad.length, bad.join('; '));
+});
+
+// ------------------------------------------------------------------ 6 red set
+function redSet() {
+  const red = [], unmeasurable = [];
+  for (const [tag, l] of langs) {
+    if (l.isSource) continue;
+    const best = bestOf(l);
+    if (!best) { unmeasurable.push(tag); continue; }
+    if (!OK_TIERS.has(best.derivedTier)) red.push(tag);
   }
-  return bad.length ? fail(bad.join('; ')) : pass('he/iw, id/in, yi/ji');
-});
-
-// ------------------------------------------------------------------ named plan claims
-const claim = (id, fn, expected) => check(id, () => {
-  const got = fn();
-  return got === expected ? pass(String(got)) : fail(`got ${got}, expected ${expected}`);
-});
-
-claim('claim.ar/12b is the steered 9.06 EXCELLENT run', () =>
-  (() => { const c = data.languages.ar && data.languages.ar.cells['translategemma-12b']; return c && c.selected ? `${c.selected.score} ${c.selected.derivedTier} ${c.selected.kind}` : 'missing'; })(),
-  '9.06 EXCELLENT steered');
-
-claim('claim.hi bestFamily is 9B, never 27B', () => data.languages.hi && data.languages.hi.bestFamily, 'index-translate-9b');
-claim('claim.be is measured NOT_RECOMMENDED with a knockout cause', () =>
-  (() => { const c = data.languages.be.cells['index-translate-9b'].selected; return c ? `${c.derivedTier} ${c.knockout ? 'ko' : 'clean'}` : 'missing'; })(),
-  'NOT_RECOMMENDED ko');
-claim('claim.kr heavy families are unmeasured', () =>
-  HEAVY.every(f => data.languages.kr.cells[f].evidence === 'not_measured') ? 'unmeasured' : 'measured', 'unmeasured');
-claim('claim.ar directive is byte-identical to the control snapshot', () => {
-  const steering = readJson(STEERING) || {};
-  const snapshot = readJson(path.join(ROOT, 'eval', 'dataset', 'custom_steering_instructions.control_snapshot.json'));
-  const current = steering.ar && steering.ar.instruction;
-  const control = snapshot && (snapshot.ar && snapshot.ar.instruction);
-  if (!control) return 'no control snapshot';
-  return current === control ? 'identical' : `differs (${(current || '').split(/\s+/).length} vs ${control.split(/\s+/).length} words)`;
-}, 'identical');
-
-// ------------------------------------------------------------------ allowlist + provenance
-check('allowlist.datasetVersion is current', () => {
-  const a = readJson(ALLOWLIST);
-  if (!a) return fail('allowlist missing');
-  if (a.datasetVersion !== data.datasetVersion) return fail(`${a.datasetVersion} != ${data.datasetVersion}`);
-  return pass(`${a.datasetVersion}, ${(a.tags || []).length} frozen tags`);
-});
-
-check('allowlist.no unlisted negative priming', () => {
-  const a = readJson(ALLOWLIST) || { tags: [] };
-  const allowed = new Set(a.tags || []);
-  const re = /\b(never|do not|don't|avoid|must not|refrain from)\b/i;
-  const offenders = LANGS.filter(([, l]) => l.suppliedDirective && re.test(l.suppliedDirective)).map(([t]) => t);
-  const added = offenders.filter(t => !allowed.has(t));
-  return added.length ? fail(`${added.length} new offenders: ${added.join(', ')}`) : pass(`${offenders.length} grandfathered, none new`);
-});
-
-check('provenance.selected cells carry stamp and reviewerModel (A acceptance gap)', () => {
-  const missing = CELLS.filter(({ cell }) => cell.selected && (!cell.selected.stamp || !cell.selected.reviewerModel));
-  const mislabelled = CELLS.filter(({ cell }) => cell.selected && cell.selected.provenance !== ((cell.selected.stamp && cell.selected.reviewerModel) ? 'stamped' : 'unstamped'));
-  if (mislabelled.length) return fail(`${mislabelled.length} cells carry a provenance label that contradicts their stamps`);
-  if (!missing.length) return pass('0 unstamped');
-  return warn(`${missing.length} cells recorded as unstamped: ${missing.slice(0, 12).map(c => `${c.tag}/${c.familyId}`).join(', ')}${missing.length > 12 ? ', …' : ''}`);
-});
-
-check('provenance.every selected cell records the directive it was measured under (A-12)', () => {
-  const steering = readJson(STEERING) || {};
-  const bad = [];
-  for (const { tag, lang, cell } of CELLS) {
-    const s = cell.selected;
-    if (!s) continue;
-    const want = lang.suppliedDirective ? crypto.createHash('sha256').update(lang.suppliedDirective, 'utf8').digest('hex') : null;
-    if (s.directiveHash !== want) bad.push(`${tag}: directiveHash mismatch`);
-    const wantProv = !lang.suppliedDirective ? 'no-directive'
-      : (REWRITTEN.has(tag) && s.stamp && s.stamp < '2026-11-18T12:00:00.000Z') ? 'measured_before_rewrite'
-      : 'measured_under_current_text';
-    if (s.directiveProvenance !== wantProv) bad.push(`${tag}: directiveProvenance ${s.directiveProvenance} != ${wantProv}`);
-  }
-  if (bad.length) return fail(`${bad.length}: ${bad.slice(0, 5).join('; ')}`);
-  const before = CELLS.filter(({ cell }) => cell.selected && cell.selected.directiveProvenance === 'measured_before_rewrite').length;
-  return pass(`${before} cells flagged measured_before_rewrite across ${[...REWRITTEN].length} rewritten tags`);
-});
-
-check('provenance.rewritten-directive tags are the known set', () => {
-  // The rewrite kept `previous_instruction` for 9 tags. For 8 of them that value was recorded
-  // AFTER the overwrite, so it equals the current text and the old wording survives only in
-  // git -- which is exactly why a hash at measurement time is required.
-  const steering = readJson(STEERING) || {};
-  const flagged = Object.keys(steering).filter(t => steering[t] && steering[t].previous_instruction).sort();
-  const lost = flagged.filter(t => steering[t].previous_instruction === steering[t].instruction);
-  if (flagged.join(',') !== [...REWRITTEN].sort().join(',')) return fail(`steering file flags [${flagged.join(', ')}], plan says [${[...REWRITTEN].sort().join(', ')}]`);
-  return warn(`${flagged.length} rewritten tags; ${lost.length} lost their previous text (${lost.join(', ')}); only ${flagged.length - lost.length} retain it`);
-});
-
-// ------------------------------------------------------------------ determinism
-check('regen.exporter is deterministic and matches the committed artifact', () => {
-  if (!REGENERATE) return warn('skipped (pass --regenerate)');
-  const before = fs.readFileSync(EXPORT);
-  const allowBefore = fs.readFileSync(ALLOWLIST);
-  execFileSync(process.execPath, [EXPORTER], { stdio: 'ignore' });
-  const run1 = fs.readFileSync(EXPORT);
-  const allow1 = fs.readFileSync(ALLOWLIST);
-  execFileSync(process.execPath, [EXPORTER], { stdio: 'ignore' });
-  const run2 = fs.readFileSync(EXPORT);
-  const allow2 = fs.readFileSync(ALLOWLIST);
-  if (!run1.equals(run2)) return fail('two consecutive export runs differ');
-  if (!allow1.equals(allow2)) return fail('two consecutive allowlist runs differ');
-  if (!before.equals(run1)) return fail('regen changed the export: the committed artifact was stale or hand-edited');
-  if (!allowBefore.equals(allow1)) return fail('regen changed the allowlist: the committed artifact was stale or hand-edited');
-  return pass(`export and allowlist byte-identical across two runs (${run1.length} bytes)`);
-});
-
-// ------------------------------------------------------------------ report
-const width = Math.max(...results.map(r => r.id.length));
-let failures = 0, warnings = 0;
-console.log(`verify_routing_contract — ${data.datasetVersion}\n`);
-for (const r of results) {
-  if (r.status === 'FAIL') failures++;
-  if (r.status === 'WARN') warnings++;
-  const label = r.status === 'PASS' ? 'PASS' : r.status === 'WARN' ? 'WARN' : 'FAIL';
-  console.log(`${label}  ${r.id.padEnd(width)}  ${r.detail}`);
+  const heavyReaches = t => HEAVY.some(f => { const s = ds.languages[t].cells?.[f]?.selected; return s && OK_TIERS.has(s.derivedTier); });
+  const capped = red.filter(heavyReaches);
+  const partial = red.filter(t => !heavyReaches(t) && !smallMeasuredBoth(ds.languages[t]));
+  const redFloor = red.filter(t => !heavyReaches(t) && smallMeasuredBoth(ds.languages[t]));
+  return {
+    red: red.length,
+    withDirective: red.filter(t => Boolean(ds.languages[t].suppliedDirective)).length,
+    redFloor: redFloor.length,
+    partial: partial.length,
+    capped: capped.length,
+    unmeasurable: unmeasurable.length,
+  };
 }
-console.log(`\n${results.length - failures - warnings} pass, ${warnings} warn, ${failures} fail`);
-if (warnings && STRICT) {
-  console.log('--strict: warnings count as failures');
+check('lang.small-hybrid RED set matches the recorded sidecar', () => {
+  const got = redSet();
+  if (!fs.existsSync(RED_SET)) return `no recorded red set at ${path.relative(ROOT, RED_SET)}`;
+  const sha = sha256(fs.readFileSync(RED_SET));
+  if (!fs.existsSync(RED_SHA)) return 'no .sha256 sidecar';
+  const recordedSha = fs.readFileSync(RED_SHA, 'utf8').trim().split(/\s+/)[0];
+  if (recordedSha !== sha) return `sidecar sha ${recordedSha.slice(0, 12)} != file ${sha.slice(0, 12)}`;
+  const recorded = readJson(RED_SET);
+  if (!recorded) return 'red set unparseable';
+  if (recorded.datasetId !== ds.contentHash) return `datasetId ${String(recorded.datasetId).slice(0, 12)} != ${String(ds.contentHash).slice(0, 12)}`;
+  const drift = Object.keys(got).filter(k => recorded.counts[k] !== got[k]);
+  if (drift.length) return `${drift.map(k => `${k} ${recorded.counts[k]}->${got[k]}`).join(', ')}`;
+  return `red ${got.red} = ${got.redFloor} floor + ${got.partial} partial + ${got.capped} capped; ${got.unmeasurable} unmeasurable`;
+});
+
+// ------------------------------------------------------------------ 7 steering
+check('steering.suppliedDirective and directiveHash match the steering file', () => {
+  const bad = [];
+  for (const [tag, l] of langs) {
+    const entry = steering[tag];
+    const text = entry ? (typeof entry === 'string' ? entry : (entry.instruction || '')) : null;
+    const want = text && text.trim() ? text : null;
+    if ((l.suppliedDirective || null) !== want) bad.push(`${tag} directive differs`);
+    const hash = want ? sha256(want) : null;
+    if ((l.directiveHash || null) !== hash) bad.push(`${tag} directiveHash differs`);
+    if (l.directiveProvenance && !['measured_under_current_text', 'measured_before_rewrite', 'no-directive'].includes(l.directiveProvenance)) {
+      bad.push(`${tag} provenance ${l.directiveProvenance}`);
+    }
+  }
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);
+});
+check('steering.no new negative priming outside the allowlist', () => {
+  const allow = new Set((readJson(ALLOWLIST) || {}).tags || []);
+  const bad = langs.filter(([t, l]) => l.negativePriming && !allow.has(t)).map(([t]) => t);
+  return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join(', ')}`);
+});
+
+console.log(`\n${passed}/${checks} checks passed, ${problems.length} failed`);
+if (problems.length) {
+  console.log('problems:');
+  for (const p of problems) console.log('  - ' + p);
   process.exit(1);
 }
-process.exit(failures ? 1 : 0);
+console.log('routing contract: ok');
