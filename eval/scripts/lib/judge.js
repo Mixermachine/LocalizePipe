@@ -148,7 +148,7 @@ function ask(prompt, options = {}) {
       windowsHide: true,
     });
 
-    let stdout = '', stderr = '', text = '', usage = null;
+    let stdout = '', stderr = '', text = '', usage = null, providerError = '';
     const timer = setTimeout(() => {
       child.kill();
       // Killed by our own clock: that is a timeout, never a content problem, or a slow window would
@@ -161,6 +161,7 @@ function ask(prompt, options = {}) {
         if (!line.trim().startsWith('{')) continue;
         let event;
         try { event = JSON.parse(line); } catch { continue; }
+        if (event.message && event.message.errorMessage) providerError = String(event.message.errorMessage);
         if (event.usage && Number(event.usage.totalTokens) > 0) usage = event.usage;
         // Real accounting arrives on the final message, nested in message.usage; the top-level copies
         // during streaming are zeroed placeholders. Reading only the streaming copy made every verdict
@@ -178,6 +179,13 @@ function ask(prompt, options = {}) {
       if (code !== 0) {
         const message = `judge exit ${code}: ${stderr.trim().slice(0, 160)}`;
         return reject(typedError(message, classifyError(message, code, stderr), { durationMs: Date.now() - started, stdout }));
+      }
+      // A provider refusal (usage window spent, auth revoked) still exits 0 with an empty answer and a
+      // session envelope on stdout. Extracting JSON from it used to hand the validator a body without
+      // `status`, which counted the dead-provider reply as a judgement attempt against the cell — 124
+      // cells lost one attempt each during the 07:25 window exhaustion. Surface it as what it is.
+      if (!text.trim() && providerError) {
+        return reject(typedError(`judge provider: ${providerError.slice(0, 160)}`, classifyError(providerError), { durationMs: Date.now() - started, stdout }));
       }
       try {
         const verdict = extractJson(text || stdout);

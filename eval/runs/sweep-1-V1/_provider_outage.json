@@ -135,5 +135,13 @@
   "resumed": {
     "at": "2026-12-15T05:56:54.635Z",
     "note": "judge route restored (direct pi -p probe ok both with and without extensions; router.9d3.de still 503); sweep relaunched via run_sweep_judge.bat PID 28560; spend before resume 417 calls; watcher b5c9b75a3"
-  }
+  },
+  "exhaustions": [
+    {
+      "at": "2026-12-15T07:25:47+01:00",
+      "phase": "sweep-1-V2",
+      "detail": "provider returned usage-limit envelope with exit 0; 124 cells got invalid=1 before run drained (calls burned: 187 in V2 = 61 ok + 124 invalid + 1 failed + 1); spend now 804 calls (417+193+7+187)",
+      "harnessFix": "lib/judge.js ask() now captures message.errorMessage and rejects kind=window when no text; judge_pool treats window as TERMINAL (stopRun exit 4, cell requeued, no attempt consumed)"
+    }
+  ]
 }

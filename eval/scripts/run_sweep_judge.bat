@@ -3,25 +3,29 @@ setlocal enabledelayedexpansion
 title LocalizePipe settlement sweep - qualified strict-E bytes, ceiling 1011
 cd /d "%~dp0..\.."
 cls
-node -e "const m=require('./eval/runs/steering-sweep-1/_sweep_manifest.json');require('fs').writeFileSync('eval/runs/steering-sweep-1/_sweep_counts.txt', m.cells.filter(c=>c.draws>=1).length+' '+m.cells.filter(c=>c.draws>=2).length+' '+m.plannedCalls)"
-for /f "tokens=1,2,3" %%a in (eval\runs\steering-sweep-1\_sweep_counts.txt) do (set N1=%%a& set N2=%%b& set NPLAN=%%c)
+node -e "const m=require('./eval/runs/steering-sweep-1/_sweep_manifest.json');const n1=m.cells.filter(c=>c.draws>=1).length,n2=m.cells.filter(c=>c.draws>=2).length;require('fs').writeFileSync('eval/runs/steering-sweep-1/_sweep_counts.txt', n1+' '+n2+' '+m.plannedCalls+' '+(n1+25)+' '+(n2+25))"
+for /f "tokens=1,2,3,4,5" %%a in (eval\runs\steering-sweep-1\_sweep_counts.txt) do (set N1=%%a& set N2=%%b& set NPLAN=%%c& set CM1=%%d& set CM2=%%e)
 echo Settlement sweep: qualified strict-E representative bytes re-judged on the SAME bytes.
 echo   arm V1: !N1! draws (S1)   arm V2: !N2! draws (S2, two-draw cells)   planned !NPLAN! calls, ceiling 1011.
 echo   judge_pool skips cells already judged on the same sha (the 3 earlier verdicts are kept, not re-bought).
 echo.
 if not exist "eval\runs\sweep-1-V1\meta" mkdir "eval\runs\sweep-1-V1\meta"
 xcopy /E /I /Y "eval\runs\steering-sweep-1\meta" "eval\runs\sweep-1-V1\meta" >nul
-node eval\scripts\judge_pool.js --run=sweep-1-V1 --trans=eval/runs/steering-sweep-1/S1 --out=eval/runs/steering-sweep-1-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=!N1!
+node eval\scripts\judge_pool.js --run=sweep-1-V1 --trans=eval/runs/steering-sweep-1/S1 --out=eval/runs/steering-sweep-1-V1/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=2 --max-calls=!CM1!
 set RC1=%ERRORLEVEL%
 echo [V1] exit %RC1%
-if not "%RC1%"=="0" (
-  echo === V1 failed with %RC1%, stopping ===
-  exit /b %RC1%
+if "%RC1%"=="0" goto v1_ok
+if "%RC1%"=="3" (
+  echo [V1] exit 3 = every cell was attempted; some answers exhausted their attempts ^(listed in judge_attempts.json^) - continuing to V2
+  goto v1_ok
 )
+echo === V1 failed with %RC1%, stopping ===
+exit /b %RC1%
+:v1_ok
 
 if not exist "eval\runs\sweep-1-V2\meta" mkdir "eval\runs\sweep-1-V2\meta"
 xcopy /E /I /Y "eval\runs\steering-sweep-1\meta" "eval\runs\sweep-1-V2\meta" >nul
-node eval\scripts\judge_pool.js --run=sweep-1-V2 --trans=eval/runs/steering-sweep-1/S2 --out=eval/runs/steering-sweep-1-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=1 --max-calls=!N2!
+node eval\scripts\judge_pool.js --run=sweep-1-V2 --trans=eval/runs/steering-sweep-1/S2 --out=eval/runs/steering-sweep-1-V2/verdicts_v3 --judge=openai/gpt-6.2-sol --thinking=medium --instrument=v3 --workers=2 --max-calls=!CM2!
 set RC2=%ERRORLEVEL%
 echo [V2] exit %RC2%
 if not "%RC2%"=="0" (
