@@ -22,23 +22,26 @@ class SeverityTest {
     }
 
     @Test
-    fun belarusianOnNineBIsAWarningWithTheKnockoutReason() {
+    fun aKnockedOutLanguageOnNineBIsAWarningWithTheKnockoutReason() {
+        // aa/9B is a v3 language_failure knockout: NOT_RECOMMENDED at harm rate 1.0, with the
+        // exporter's knockout reason; aa/12B has no baseline measurement at all.
         val severity = SeverityEvaluator.evaluate(
             selectedModelId = "index-translate:9b",
-            localeTag = "be",
+            localeTag = "aa",
             sourceLocaleTag = "en",
         )
-        // Seventeen acceptance in the plan: a RED language must show its derived tier and the
-        // reason, never a bare 7.98 that looks green.
         assertEquals(SeverityState.WARN, severity.state)
         assertEquals(GeneratedTier.NOT_RECOMMENDED, severity.tier)
         assertEquals(SeverityCause.KNOCKOUT, severity.cause)
-        assertEquals(7.98, severity.score!!, 0.0001)
+        assertEquals(1.0, severity.harmRate!!, 0.0001)
         assertNotNull(severity.reason)
         assertTrue(
-            "reason must name the failed sub-score, was: ${severity.reason}",
-            severity.reason!!.contains("Script fidelity failed"),
+            "reason must name the knockout, was: ${severity.reason}",
+            severity.reason!!.contains("language_failure"),
         )
+        val unmeasured = SeverityEvaluator.evaluate("translategemma:12b", "aa", "en")
+        assertEquals(SeverityState.NOT_MEASURED, unmeasured.state)
+        assertNull(unmeasured.tier)
     }
 
     @Test
@@ -46,20 +49,20 @@ class SeverityTest {
         val severity = SeverityEvaluator.evaluate("translategemma:12b", "ar", "en")
         assertEquals(SeverityState.NONE, severity.state)
         assertEquals(GeneratedTier.EXCELLENT, severity.tier)
-        assertEquals(9.06, severity.score!!, 0.0001)
+        assertEquals(0.007273, severity.harmRate!!, 0.0001)
         assertNull(severity.betterFamilyId)
     }
 
     @Test
     fun severityIsModelRelativeNotLanguageFixed() {
-        // am/12B was never measured; am/9B measured 5.09 and is bad. Same language, two answers.
-        val onTwelveB = SeverityEvaluator.evaluate("translategemma:12b", "am", "en")
+        // az-Cyrl/12B was never measured; az-Cyrl/9B is measured NOT_RECOMMENDED. Same language, two answers.
+        val onTwelveB = SeverityEvaluator.evaluate("translategemma:12b", "az-Cyrl", "en")
         assertEquals(SeverityState.NOT_MEASURED, onTwelveB.state)
         assertNull(onTwelveB.tier)
 
-        val onNineB = SeverityEvaluator.evaluate("index-translate:9b", "am", "en")
+        val onNineB = SeverityEvaluator.evaluate("index-translate:9b", "az-Cyrl", "en")
         assertEquals(SeverityState.WARN, onNineB.state)
-        assertEquals(5.09, onNineB.score!!, 0.0001)
+        assertEquals(0.821136, onNineB.harmRate!!, 0.0001)
         assertEquals(SeverityCause.SCORE, onNineB.cause)
     }
 
@@ -70,9 +73,12 @@ class SeverityTest {
         val asTarget = SeverityEvaluator.evaluate("translategemma:12b", "de", "en")
         val asSource = SeverityEvaluator.evaluate("translategemma:12b", "de", "de")
         assertEquals(SeverityState.NOT_MEASURED, asSource.state)
-        assertFalse("source tag must not be graded", asSource.score != null)
-        // de has no shipped-configuration measurement at all, so even as a target it is unknown.
-        assertEquals(SeverityState.NOT_MEASURED, asTarget.state)
+        assertFalse("source tag must not be graded", asSource.harmRate != null)
+        // de is measured as a target now (12B GOOD, 9B better), so as a target it is a HINT, never silent.
+        assertEquals(SeverityState.HINT, asTarget.state)
+        assertEquals("index-translate-9b", asTarget.betterFamilyId)
+        // A language with no measurement at all stays NOT_MEASURED in both roles.
+        assertEquals(SeverityState.NOT_MEASURED, SeverityEvaluator.evaluate("translategemma:12b", "sc", "en").state)
     }
 
     @Test
@@ -91,11 +97,11 @@ class SeverityTest {
 
     @Test
     fun aBetterMeasuredFamilyProducesAHintNotAClaimThatItIsInstalled() {
-        // ar/27B measures 9.01 EXCELLENT while ar/12B measures 9.06 EXCELLENT: same tier, higher
-        // score, so the hint points at 12B without asserting that it is installed.
-        val hint = SeverityEvaluator.evaluate("translategemma:27b", "ar", "en")
+        // de/12B measures GOOD (0.0534) while de/9B measures EXCELLENT (0.0030): the hint points at 9B
+        // without asserting that it is installed.
+        val hint = SeverityEvaluator.evaluate("translategemma:12b", "de", "en")
         assertEquals(SeverityState.HINT, hint.state)
-        assertEquals("translategemma-12b", hint.betterFamilyId)
+        assertEquals("index-translate-9b", hint.betterFamilyId)
         // D-1: "installed" is unverifiable until Step E, so the reason must not promise an
         // upgrade path that exists.
         assertNotNull(hint.reason)
@@ -120,12 +126,18 @@ class SeverityTest {
     }
 
     @Test
-    fun aKnockedOutHigherScoreIsNotCalledBetter() {
-        // ar/9B scores 8.53 but is knocked out, so it is NOT recommended while 9.01 EXCELLENT
-        // exists. Tier beats score here; a score-only comparison would invert this.
-        val onNineB = SeverityEvaluator.evaluate("index-translate:9b", "ar", "en")
+    fun aKnockedOutCellIsNeverNamedAsTheBetterFamily() {
+        // li: 12B measures ACCEPTABLE (0.0948, below GOOD -> WARN by score), 9B is knocked out
+        // (language_failure). The better-tier 12B is not told 9B is better, and the warning on 9B points at 12B.
+        val onTwelveB = SeverityEvaluator.evaluate("translategemma:12b", "li", "en")
+        assertEquals(SeverityState.WARN, onTwelveB.state)
+        assertEquals(GeneratedTier.ACCEPTABLE, onTwelveB.tier)
+        assertEquals(SeverityCause.SCORE, onTwelveB.cause)
+        assertNull(onTwelveB.betterFamilyId)
+        val onNineB = SeverityEvaluator.evaluate("index-translate:9b", "li", "en")
         assertEquals(SeverityState.WARN, onNineB.state)
         assertEquals(GeneratedTier.NOT_RECOMMENDED, onNineB.tier)
+        assertEquals(SeverityCause.KNOCKOUT, onNineB.cause)
         assertEquals("translategemma-12b", onNineB.betterFamilyId)
     }
 
@@ -137,7 +149,7 @@ class SeverityTest {
                 if (severity.state != SeverityState.WARN) continue
                 assertNotNull("$tag/$model warning without a cause", severity.cause)
                 assertNotNull("$tag/$model warning without a reason", severity.reason)
-                assertNotNull("$tag/$model warning without a score", severity.score)
+                assertNotNull("$tag/$model warning without a score", severity.harmRate)
                 assertNotNull("$tag/$model warning without a tier", severity.tier)
             }
         }
@@ -183,6 +195,6 @@ class SeverityTest {
         val tags = listOf("be", "be", "ar", "ar", "am")
         val index = SeverityEvaluator.severityIndex("index-translate:9b", tags, "en")
         assertEquals(3, index.size)
-        assertEquals(SeverityState.WARN, index["be"]!!.state)
+        assertEquals(SeverityState.WARN, index["am"]!!.state)
     }
 }

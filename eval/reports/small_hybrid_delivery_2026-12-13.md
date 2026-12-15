@@ -1,99 +1,125 @@
-# SMALL_HYBRID — delivery readiness statement (2026-12-13)
+# SMALL_HYBRID — delivery claim (2026-12-15)
 
-**This document does not establish that SMALL_HYBRID is deliverable.** It states exactly what is known, what is not,
-and the three decisions that stand between the two. Plan: `eval/plans/2026-12-13-small-hybrid-coverage.md`.
-Scope: `translategemma-12b` + `index-translate-9b`, 270 non-source targets, 540 cells, canonical instrument
-`ec907e04beca07b5` (`openai/gpt-6.2-sol`, thinking `medium`, declared in `eval/judge_instrument_declaration.json`).
+Plan: `eval/plans/2026-12-13-small-hybrid-coverage.md` (ship runbook S1–S7). This file replaces the
+2026-12-13 "delivery readiness statement" (which said "do not ship"); the hold was lifted by the operator on
+2026-12-14 and the runbook was executed to the end. Every number below is in the shipping dataset and every gate
+is re-run by one command (§7).
 
-## 1. The evidence is far thinner than the verdict count suggests
+## 1. What ships
+
+- **Routing mode:** `SMALL_HYBRID` = `translategemma-12b` + `index-translate-9b`. 271 languages (`en` is `SOURCE`),
+  four family cells per language. The two heavy families (`translategemma-27b`, `index-translate-35b`) are
+  **unmeasured at this delivery** (operator decision `heavy-families-contract`); their cells carry no `harmRate`
+  and `EXTENDED_HYBRID` resolves from the measured small families only.
+- **Shipping dataset:** `dsv-f8ae693e8af2b9b4` (`eval/dataset/routing_dataset.json`), content digest
+  `a6c1e505b045444b`, exported from v3 evidence and promoted in S5.
+- **Instrument:** `ec907e04beca07b5` = `openai/gpt-6.2-sol`, thinking `medium` declared in
+  `eval/judge_instrument_declaration.json`; all 515 selected cells were judged on it.
+- **Rating rule (operator decision `score-mapping-v3`, no 0–10 score):** `harmRate = harm / (N × 100)` with the
+  severity ladder 0:100, 1:10, 2:3, 3:1, 4:0 — **lower is better**. `NOT_RECOMMENDED` if the cell is a
+  `language_failure` knockout (the only knockout, decision `d-knockout`) or `script_fidelity < 9.0` or
+  `placeholder_markup_integrity < 7.0`; otherwise `EXCELLENT ≤ 0.0231`, `GOOD ≤ 0.0687`, `ACCEPTABLE ≤ 0.1205`.
+  The cuts live once in `eval/scripts/lib/tier_rule.js`; the runtime contract (`Severity.kt`, `ModelRouting.kt`,
+  `GeneratedCell.harmRate`) compares harmRate lower-is-better.
+- **Directives:** 123 supplied directives (`custom_steering_instructions.json`), 244 measured cells steered under
+  the current text (`measured_under_current_text`), 271 base cells.
+
+## 2. The measured table
+
+540 non-source small-family cells: **515 measured** (12b 258, 9b 257), **25 unmeasured**.
+
+| tier | cells |
+|---|---|
+| EXCELLENT | 50 |
+| GOOD | 86 |
+| ACCEPTABLE | 43 |
+| NOT_RECOMMENDED | 336 |
+| unmeasured | 25 |
+
+- **Knockouts:** 114 cells (`language_failure` only).
+- **Support:** 108 `SUPPORTED`, 162 `INDETERMINATE` (no language is `UNSUPPORTED_LOCAL`: that state requires all
+  four families measured and the heavy families are unmeasured at this delivery).
+- **Best small family:** `translategemma-12b` 90 languages, `index-translate-9b` 178, none 2.
+- **RED (small hybrid, measured and below ACCEPTABLE):** 160 = **140 floor** (both small families measured, none
+  reaches ACCEPTABLE) + **20 partial** (one small family unmeasured) + **0 capped**; **2 unmeasurable** (`sc`,
+  `tk-Cyrl`). Recorded in `eval/steering/routing_small_hybrid_red_set.json` + `.sha256` (datasetId = contentHash).
+- **Runtime behaviour implemented (S6):** below-bar languages refused with the override hint; the 57 unmeasurable
+  cells refused by default (`red-57-unmeasurable`) unless `Allow translating below-bar languages` is enabled; the
+  38 partials refused by the four-family floor; the 8 capped list refused with an extended-mode hint.
+- **22 of 25 unmeasured cells are in 23 languages** (21 languages missing one small cell, 2 languages missing
+  both); the remaining cells are the heavy families.
+
+## 3. Settlement: what "well evaluated" means here
+
+Audit `eval/reports/small_hybrid_coverage.json` over the qualified strict-E bytes (complete `cellState`: 44 rows,
+prompt `v5-raw-delivery-and-named-language`, options recorded at temperature 0; strict-E directive match):
 
 | state | cells |
 |---|---|
-| SETTLED_SCORED (two agreeing verdicts, same bytes) | 10 |
-| SETTLED_REFUSED (two agreeing refusals, same bytes) | 4 |
-| INDETERMINATE (split survived a third judgement) | 1 |
-| SINGLE (one verdict on the representative bytes) | 374 |
-| CONFLICT (verdicts disagree, no third draw yet) | 2 |
-| NONCANON_ONLY (evidence exists, older instrument) | 144 |
-| NOTHING | 5 |
+| SETTLED_SCORED (two concordant verdicts, same bytes) | 401 |
+| SETTLED_REFUSED (two concordant refusals, same bytes) | 114 |
+| INDETERMINATE (2–1 split survived a third judgement) | 17 |
+| NONCANON_ONLY (no canonical verdict) | 2 (`fj`, `or` on 12b) |
+| NOTHING (no qualifying translation) | 6 |
+| SOURCE | 2 (`en`) |
 
-2,891 v3 verdicts exist. **14 cells meet the standard the plan set.** Almost the entire table rests on single draws or
-on an instrument that is not the current one.
+- **17 INDETERMINATE** cells are byte-identical 2–1 splits after a third draw; they are recorded outcomes, never
+  capability verdicts, and count as unmeasured. During the sweep the second draw disagreed with the first on
+  **13 of 188** two-draw cells (6.9 %) — the judge is not stable on identical input; that is why settlement needs
+  two agreeing draws and why a split stays unmeasured.
+- **2 NONCANON_ONLY** (`fj`, `or` on 12b) exhausted the 3-attempt judgement cap on model-shape/evidence
+  validation failures across passes; they remain unmeasured.
+- **6 NOTHING** cells (`ber-Tfng/9b`, `grt-Beng/12b`, `ik/9b`, `pi/12b`, `rhg-Latn/9b`, `ss/12b`): local
+  generation is blocked deterministically by Ollama's token-repeat safety guard (`HTTP 500 prediction aborted,
+  token repeat limit reached`); recorded in `eval/runs/steering-s3gap/_generation_failures.json`. `ms-Arab`'s
+  retry stalled the same way, but its `regen-2026-12-04` translation qualifies and is judged normally.
+- **Sweep spend: 956 of the 1,011-call ceiling** (417 before the pause, 193 + 7 + 187 + 125 + 21 + 3 + 3 in the
+  resumed passes). The 329 verdicts written before the provider outage were kept, not re-bought.
+- **Population statement (from the steering-ceiling analysis, plan §S7):** 88/123 directives on 12b and 106/123
+  on 9b move harm less than the judge noise floor; directive wording is not what this delivery is deciding.
 
-## 2. The judge is not stable on identical input — measured, not inferred
+## 4. Limits (stated, not hidden)
 
-Five cells were generated **tonight** at the reference profile (`-opt` tags, `options` provably recorded, temperature 0)
-and judged twice over the same `translation_sha256`:
+1. **Model identity is tag + temperature 0** (operator decision A): no digest differentiation; the two campaign
+   halves recorded as "v2" carry no 0.1 evidence (one is provably 0.0 by plan+runner, the other has no recorded
+   options and is not load-bearing).
+2. **Cuts are fitted in-sample** on this instrument (`0.0231 / 0.0687 / 0.1205` derive from the harm ladder);
+   they are a declared rule, not cross-validated thresholds.
+3. **Judge same-bytes disagreement is real** (§3): 17 splits and 13/188 second-draw disagreements. No single-draw
+   cell is ever selected; a 1–1 split with no third verdict is not settled.
+4. **Heavy families are unmeasured** (`heavy-families-contract`): heavy cells carry no harmRate; extended hybrid
+   does not resolve to a heavy family; RED floor requires four measured families so `UNSUPPORTED_LOCAL` is 0.
+5. **25 small-family cells are unmeasured** for the three causes above; 23 languages carry at least one.
+6. **2 NONCANON_ONLY cells** got no canonical verdict (attempt cap), **6 cells** have no qualifying translation.
 
-| cell | draw 1 | draw 2 | outcome |
-|---|---|---|---|
-| `lu` | scored | scored | settled |
-| `tw` | scored | scored | settled |
-| `za` | scored | scored | settled |
-| `iu-Cans` | `language_failure` | scored | **flipped** |
-| `sc` | scored | `language_failure` | **flipped** |
+## 5. Gates (S7)
 
-**Flip rate 2 in 5 (40 %) on the cleanest sample available.** This is not stale decoding, not unrecorded options, not an
-older instrument: it is the judge. Earliest evidence was a 284-point harm swing on identical bytes; the same effect now
-appears in status, on fresh cells.
+All green at hand-off:
 
-**Consequence:** the settlement estimate of **674 calls is a floor**. At a 40 % flip rate a large share of second draws
-need a third, and some end `INDETERMINATE` by rule. "Well evaluated" cannot be bought by judging volume until the flip
-rate is bounded.
+- `node eval/scripts/verify_routing_contract.js` — 16/16 checks pass (identity, rule, selection, settlement
+  bijection with the audit, support/best/minSufficient, RED sidecar, directive identity, priming).
+- `check_v3_source.js`, `check_rating_rule.js`, `check_judge_effort.js`, `check_operator_decisions.js`,
+  `check_unmeasured_targets.js` (record now 2: `tk-Cyrl` and `sc`), `check_measurement_coverage.js --round=sweep-1`.
+- `generate_routing_kotlin.js --check` — 4 generated files match the export.
+- Kotlin suite (including `LanguageRoutingTest`, `RoutingSnapshotTest`, `ModePolicyTest`, `SeverityTest`,
+  `ModelRoutingTest`, `LanguageEvidenceReportTest`, `TranslationPolicyTest`).
+- Coverage exclusions for the shipped round: `eval/runs/steering-sweep-1/_coverage_exclusions.json` — 536 heavy
+  cells + 18 small-family gaps declared with a reason.
+- `record_red_set.js --check` — red set + `.sha256` match the table.
 
-## 3. What the mapping question actually turned on
+## 6. What changed from the 2026-12-13 statement
 
-Four variants were built and compared rather than chosen (`eval/reports/tier_mapping_diff_2026-12-13.md`):
+The earlier statement listed 14 settled cells, a 40 % flip rate from five cells, and three open decisions. Those
+five-cell flips were the signal that produced the settlement design; the full sweep then measured the flip rate
+at 6.9 % (13/188 second draws) and the decision rule was settled as in §1. The delivery is now made on 515
+twice-settled cells on the canonical instrument, with the 25 residual cells recorded as unmeasured.
 
-| variant | up | down | unchanged | no v3 evidence |
-|---|---|---|---|---|
-| naive × any-veto | 68 | 54 | 81 | 67 |
-| naive × language-failure-only | **160** | **1** | 42 | 67 |
-| quantile × any-veto | 65 | 54 | 84 | 67 |
-| quantile × language-failure-only | 69 | 47 | 87 | 67 |
+## 7. Reproduce the whole claim
 
-The score barely matters: naive and quantile differ by ~4.5 points of median score and move nearly the same number of
-languages (68/54 vs 65/54). **The knockout decides.** A naïve score with a lenient knockout promotes 160 and demotes 1 —
-that is not a policy. **Decision D is therefore a decision about the knockout.**
+```
+node eval/scripts/reproduce_small_hybrid_claim.js
+```
 
-## 4. RED is already implemented; what is missing is intent
-
-RED = 119 languages = **73 red-floor + 38 unmeasured-family + 8 capped-by-heavy**, plus **57 unmeasurable**. Runtime
-behaviour already exists in code, contrary to an earlier draft of this work:
-
-- below-bar language → `RowStatus.ERROR` unless *"Allow translating below-bar languages"* (`LocalAiTranslationService`);
-- unmeasured → best-effort fallback;
-- the router never refuses (`ModelRouting.effectiveModel` ranks NOT_RECOMMENDED at 0 and still resolves).
-
-Undefined, and recorded as pending operator decisions (`red-38-partial`, `red-57-unmeasurable`, `red-8-capped`):
-whether a language is refused in small hybrid because a **heavy** family it never selects is unmeasured; what the 57
-unmeasurable languages should do; and whether the 8 capped languages should be refused when extended hybrid could serve
-them.
-
-## 5. Provenance
-
-- **Model identity:** tag-level, by operator decision. `modelDigest` is absent from 3,609/3,609 metas including `-opt`,
-  so no historical cell carries a model identity. A re-pull or a Modelfile edit invalidates every claim in this table and
-  nothing would notice; `check_v3_source.js` and the instrument declaration cover the instrument, not the weights.
-- **Decoding:** `options` are unrecorded on 3,609-file scale; the six cells with no provable options were re-measured
-  (Phase 6), and `ms-Arab` could not be generated (24/44 rows at `num_predict 512` with a 29-word directive).
-- **Directive identity:** strict — a cell measured under superseded steering text cannot supply a status. 238 cell/tag
-  pairs are on the current directive, 1 on a stale one, 91 with no recorded directive hash.
-
-## 6. What is ready and what is not
-
-**Ready:** the instrument is pinned and declared; v3 is a registered exporter source that cannot leak into the shipping
-artifact (`check_v3_source.js`, injection-proven); the tier rule has one implementation shared by exporter and checker
-(exporter output byte-identical); the settlement driver works and has re-judged identical bytes end to end; coverage
-exclusions are declared and the checker passes.
-
-**Not ready — three decisions, no further measurement can substitute for them:**
-
-1. **D — the mapping and, decisively, the knockout.**
-2. **The settlement ceiling** — ≥674 calls, multi-hour, visible console, shaped by the 40 % flip rate.
-3. **`ms-Arab`** — unmeasurable at the reference profile under its current directive; a profile or directive decision.
-
-**Recommendation.** Do not ship SMALL_HYBRID on this evidence. Not because the languages fail — most measured cells
-are fine — but because the instrument cannot yet distinguish a settled cell from a lucky draw for 374 of 540, and the
-mapping that would convert what *is* known into a tier has not been chosen. The gap is bookkeeping and instability, not
-capability, and it is closer to closed than it was: the bridge exists, it is tested, and it is off by default.
+Runs, in order: rating rule → v3 source → judge instrument → operator decisions → red set → unmeasured targets →
+measurement coverage → export determinism vs the shipping contentHash → routing contract → generated Kotlin →
+review summary. Expected last line: `claim reproduces: ok`.

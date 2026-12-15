@@ -1,11 +1,11 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: eval/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-91e8553521d67b24
-// export contentHash: 91e8553521d67b240ea0baa733f1e29c5987c8807d379b342ac19149aecabcdc
+// datasetVersion: dsv-f8ae693e8af2b9b4
+// export contentHash: f8ae693e8af2b9b4d7245d62588a3279d173a5462ed47c12d277fe2a9858cb15
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 package de.aarondietz.localizepipe.generated
 
-/** Tier derived from score + sub-scores + knockouts by the exporter. Never the judge's own tier. */
+/** Tier derived from harmRate + sub-scores + the language-failure knockout by the exporter. Never the judge's own tier. */
 enum class GeneratedTier { EXCELLENT, GOOD, ACCEPTABLE, NOT_RECOMMENDED, NOT_EVALUATED }
 
 /** Whether a cell has a shipped-configuration measurement at all. */
@@ -14,10 +14,10 @@ enum class GeneratedEvidence { MEASURED, NOT_MEASURED }
 /** Local-support verdict. SOURCE is the configured source language. */
 enum class GeneratedSupport { SOURCE, SUPPORTED, UNSUPPORTED_LOCAL, INDETERMINATE }
 
-/** One model family's measured result for one language. */
+/** One model family's measured result for one language. harmRate is the rating, LOWER IS BETTER; null = not measured. */
 data class GeneratedCell(
     val familyId: String,
-    val score: Double?,
+    val harmRate: Double?,
     val tier: GeneratedTier,
     val evidence: GeneratedEvidence,
     val stamp: String?,

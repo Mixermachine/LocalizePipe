@@ -1,7 +1,7 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: eval/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-91e8553521d67b24
-// export contentHash: 91e8553521d67b240ea0baa733f1e29c5987c8807d379b342ac19149aecabcdc
+// datasetVersion: dsv-f8ae693e8af2b9b4
+// export contentHash: f8ae693e8af2b9b4d7245d62588a3279d173a5462ed47c12d277fe2a9858cb15
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 // Supplied per-language directives, separate from the routing table because they change on a different cadence (D6). Per-model entries follow the language-level fallback.
 package de.aarondietz.localizepipe.generated
@@ -154,7 +154,7 @@ private object SteeringFamilyChunk0 {
 }
 
 object SteeringGenerated {
-    const val DATASET_VERSION: String = "dsv-91e8553521d67b24"
+    const val DATASET_VERSION: String = "dsv-f8ae693e8af2b9b4"
 
     private val byTag: Map<String, String> by lazy {
         directives.associateBy({ it.first }, { it.second })

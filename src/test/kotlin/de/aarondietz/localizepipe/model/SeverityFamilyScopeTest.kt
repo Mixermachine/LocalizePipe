@@ -33,16 +33,16 @@ class SeverityFamilyScopeTest {
 
     @Test
     fun aTieBetweenEqualScoringFamiliesResolvesToTheSmallerModel() {
-        // be: translategemma-27b and index-translate-35b both measure 8.44 GOOD. The 27B is smaller
-        // on disk, so it wins — and the export, which ranks by familyId, names the 35B instead.
-        val decision = ModelRouting.effectiveModel(RoutingMode.EXTENDED_HYBRID, "be", "translategemma-12b")
+        // ae: both small families are knocked out at harm rate 1.0 (v3 language_failure) — equal quality.
+        // The 9B is smaller on disk, so it wins; the export names index-translate-9b too.
+        val decision = ModelRouting.effectiveModel(RoutingMode.EXTENDED_HYBRID, "ae", "translategemma-12b")
         val resolved = decision as ModelRouting.Decision.Resolved
-        assertEquals("translategemma-27b", resolved.family.familyId)
-        assertEquals("GOOD", resolved.tier)
+        assertEquals("index-translate-9b", resolved.family.familyId)
+        assertEquals("NOT_RECOMMENDED", resolved.tier)
 
-        val twentySeven = ModelCatalogGenerated.family("translategemma-27b") ?: error("missing 27b")
-        val thirtyFive = ModelCatalogGenerated.family("index-translate-35b") ?: error("missing 35b")
-        assertTrue("the tie must pick the smaller model", twentySeven.storageGb < thirtyFive.storageGb)
+        val nine = ModelCatalogGenerated.family("index-translate-9b") ?: error("missing 9b")
+        val twelve = ModelCatalogGenerated.family("translategemma-12b") ?: error("missing 12b")
+        assertTrue("the tie must pick the smaller model", nine.storageGb < twelve.storageGb)
     }
 
     @Test

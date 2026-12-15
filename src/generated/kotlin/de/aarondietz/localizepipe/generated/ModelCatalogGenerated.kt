@@ -1,13 +1,13 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: eval/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-91e8553521d67b24
-// export contentHash: 91e8553521d67b240ea0baa733f1e29c5987c8807d379b342ac19149aecabcdc
+// datasetVersion: dsv-f8ae693e8af2b9b4
+// export contentHash: f8ae693e8af2b9b4d7245d62588a3279d173a5462ed47c12d277fe2a9858cb15
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 package de.aarondietz.localizepipe.generated
 
 object ModelCatalogGenerated {
-    const val DATASET_VERSION: String = "dsv-91e8553521d67b24"
-    const val EXPORT_CONTENT_HASH: String = "91e8553521d67b240ea0baa733f1e29c5987c8807d379b342ac19149aecabcdc"
+    const val DATASET_VERSION: String = "dsv-f8ae693e8af2b9b4"
+    const val EXPORT_CONTENT_HASH: String = "f8ae693e8af2b9b4d7245d62588a3279d173a5462ed47c12d277fe2a9858cb15"
 
     val families: List<GeneratedModelFamily> = listOf(
     GeneratedModelFamily(

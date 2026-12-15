@@ -167,14 +167,23 @@ const bestOf = l => {
 };
 const reachSomething = l => ALL.some(f => { const s = l.cells?.[f]?.selected; return s && OK_TIERS.has(s.derivedTier); });
 const smallMeasuredBoth = l => SMALL.every(f => l.cells?.[f]?.selected);
-check('lang.support follows the declared rule over the small families', () => {
+const statusLib = require('./lib/language_status');
+const languageStatus = statusLib.load();
+const allMeasured = l => ALL.every(f => l.cells?.[f]?.selected);
+check('lang.support follows the declared rule over the measured families', () => {
+  // Same rule as the exporter: UNSUPPORTED_LOCAL is a claim about measurement (all four families measured and
+  // none reaches ACCEPTABLE); with the heavy families unmeasured at this delivery a below-bar small-hybrid
+  // language is INDETERMINATE, never UNSUPPORTED_LOCAL.
   const bad = [];
   for (const [tag, l] of langs) {
     const best = bestOf(l);
+    const status = languageStatus.statuses[tag];
+    const nonWorking = status && statusLib.NON_WORKING.has(status.status) && status.excludeFromRuns !== false;
     let want;
     if (l.isSource) want = 'SOURCE';
+    else if (nonWorking) want = 'UNSUPPORTED_LOCAL';
     else if (best && OK_TIERS.has(best.derivedTier)) want = 'SUPPORTED';
-    else if (!smallMeasuredBoth(l)) want = 'INDETERMINATE';
+    else if (!allMeasured(l)) want = 'INDETERMINATE';
     else want = 'UNSUPPORTED_LOCAL';
     if (l.support !== want) bad.push(`${tag}: ${l.support} != ${want}`);
   }
@@ -244,11 +253,12 @@ check('lang.small-hybrid RED set matches the recorded sidecar', () => {
   if (recorded.datasetId !== ds.contentHash) return `datasetId ${String(recorded.datasetId).slice(0, 12)} != ${String(ds.contentHash).slice(0, 12)}`;
   const drift = Object.keys(got).filter(k => recorded.counts[k] !== got[k]);
   if (drift.length) return `${drift.map(k => `${k} ${recorded.counts[k]}->${got[k]}`).join(', ')}`;
-  return `red ${got.red} = ${got.redFloor} floor + ${got.partial} partial + ${got.capped} capped; ${got.unmeasurable} unmeasurable`;
+  if (!QUIET) console.log(`      red ${got.red} = ${got.redFloor} floor + ${got.partial} partial + ${got.capped} capped; ${got.unmeasurable} unmeasurable; ${got.withDirective} with a directive`);
+  return true;
 });
 
 // ------------------------------------------------------------------ 7 steering
-check('steering.suppliedDirective and directiveHash match the steering file', () => {
+check('steering.suppliedDirective matches the file and every selected cell carries its directiveHash', () => {
   const bad = [];
   for (const [tag, l] of langs) {
     const entry = steering[tag];
@@ -256,9 +266,14 @@ check('steering.suppliedDirective and directiveHash match the steering file', ()
     const want = text && text.trim() ? text : null;
     if ((l.suppliedDirective || null) !== want) bad.push(`${tag} directive differs`);
     const hash = want ? sha256(want) : null;
-    if ((l.directiveHash || null) !== hash) bad.push(`${tag} directiveHash differs`);
-    if (l.directiveProvenance && !['measured_under_current_text', 'measured_before_rewrite', 'no-directive'].includes(l.directiveProvenance)) {
-      bad.push(`${tag} provenance ${l.directiveProvenance}`);
+    // directiveHash / directiveProvenance live on the measured cell (selected), not on the language row.
+    for (const [fam, c] of cellsOf(l)) {
+      const s = c.selected;
+      if (!s) continue;
+      if ((s.directiveHash || null) !== hash) bad.push(`${tag}/${fam} directiveHash differs`);
+      if (s.directiveProvenance && !['measured_under_current_text', 'measured_before_rewrite', 'no-directive'].includes(s.directiveProvenance)) {
+        bad.push(`${tag}/${fam} provenance ${s.directiveProvenance}`);
+      }
     }
   }
   return ok(bad.length, `${bad.length}: ${bad.slice(0, 6).join('; ')}`);

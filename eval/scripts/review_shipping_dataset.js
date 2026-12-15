@@ -41,7 +41,7 @@ const nonSource = langs.filter(l => !l.isSource);
 
 const tiers = {}, support = {}, byFamily = {}, kinds = {}, reviewers = {};
 for (const l of nonSource) support[l.support] = (support[l.support] || 0) + 1;
-for (const fam of Object.keys(ds.modelCatalog?.families || []).map(f => f.familyId)) {
+for (const fam of (Array.isArray(ds.modelCatalog?.families) ? ds.modelCatalog.families : Object.values(ds.modelCatalog?.families || {})).map(f => f.familyId)) {
   byFamily[fam] = { measured: 0, notMeasured: 0, tiers: {} };
 }
 for (const l of langs) {

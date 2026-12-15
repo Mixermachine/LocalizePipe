@@ -240,9 +240,17 @@ function collectV3(cells, steering) {
         if (!cellState.provenance || cellState.provenance.translationSha256 !== String(v.translation_sha256 || '')) continue;
         const q = v3Quantities(v, V3_LADDER);
         const knockout = q.knockout; // language-failure only (operator decision d-knockout)
-        const metaPath = path.join(runsDir, run, 'meta', model.dir, `${tag}.json`);
+        // The judge pool's verdict directory is `steering-<run>` while its staged meta lives under `<run>` (e.g.
+        // out eval/runs/steering-sweep-1-V1/verdicts_v3, meta eval/runs/sweep-1-V1/meta). Reading only the meta
+        // beside the verdicts found a stale leftover directory and demoted two strict-E cells to 'variant'
+        // (ms-Arab, xsr-Tibt on 12b). Try the peer dir first, then the pool's meta dir.
+        let metaPath = null;
+        for (const cand of [run.replace(/^steering-/, ''), run]) {
+          const mp = path.join(runsDir, cand, 'meta', model.dir, `${tag}.json`);
+          if (fs.existsSync(mp)) { metaPath = mp; break; }
+        }
         let directiveSha = null, modelTag = null, options = null;
-        if (fs.existsSync(metaPath)) {
+        if (metaPath) {
           try { const m = JSON.parse(fs.readFileSync(metaPath, 'utf8')); directiveSha = m.directive_sha256 || m.directiveSha256 || null; modelTag = m.model || null; options = m.options || null; } catch { /* unrecorded */ }
         }
         const kind = curHash[tag] ? (directiveSha && directiveSha === curHash[tag] ? 'steered' : 'variant')

@@ -683,3 +683,38 @@ start S2 (code, 0 calls) and then S3/S4.
 - **S4 started.** Re-staged from the qualified audit: 518 cells, 706 draws (S1 518 + S2 188), 3 already-judged kept.
   Persons: `sweep_settlement.js` rewritten to copy the audit-named sha byte-for-byte; `run_sweep_judge.bat` reads the
   counts from the manifest (workers=2, per-arm call cap = draws+25, total ≤ 1011). Launched in a visible console.
+- **S4 paused by provider outage, resumed twice, completed.** 329 verdicts were written, then router.9d3.de went 503
+  (`eval/runs/sweep-1-V1/_provider_outage.json`); the pool paused gracefully. Resumed 06:45 (ChatGPT window reset):
+  V1 finished **516/518** (2 cells exhausted the 3-attempt cap on model-shape failures: `fj`, `or` 12b), V2 reached
+  61/188 then the usage window closed again at 07:25 (124 provider refusals counted as invalid answers — one per
+  cell). Harness hardened: `lib/judge.js` now rejects a provider usage-limit envelope (exit 0, empty text,
+  `errorMessage`) as `kind=window`; `judge_pool` treats `window` as terminal (exit 4, cell requeued, no attempt
+  consumed). Resumed 11:58: V2 finished 124/124 (0 invalid). Audit after V1+V2: SETTLED_SCORED 400,
+  SETTLED_REFUSED 114, INDETERMINATE 16, SINGLE 1, CONFLICT 1, NONCANON_ONLY 2, NOTHING 6.
+  `run_sweep_judge.bat` fixed to treat exits 2/3 (blocked/exhausted cells skipped) as "continue to V2" and a
+  duplicated block removed.
+- **S4 final rounds.** `sweep-1-T` (19 cells, 21 draws: 13 conflicts + 4 singles + 2 non-canon × 2): 16 done,
+  2 invalid (fj/or), third draw turned conflicts into INDETERMINATE (17 with the pre-existing 3). `sweep-1-T2`
+  (aa conflict, xsr-Tibt single, fj/or retried): aa → INDETERMINATE; xsr-Tibt skipped (attempt cap), unblocked and
+  run in `sweep-1-T3` → settled. Final audit: SETTLED_SCORED 401, SETTLED_REFUSED 114, INDETERMINATE 17,
+  NONCANON_ONLY 2, NOTHING 6, SOURCE 2. **Spend 956 of 1011 calls** (417 + 193 + 7 + 187 + 125 + 21 + 3 + 3).
+- **S5 done.** Export (`--include-v3`): 515 measured cells (12b 258 / 9b 257), dataset `dsv-f8ae693e8af2b9b4`;
+  review gate: tiers EXCELLENT 50 / GOOD 86 / ACCEPTABLE 43 / NOT_RECOMMENDED 336; support 108 SUPPORTED /
+  162 INDETERMINATE; RED 160 = 140 floor + 20 partial + 0 capped + 2 unmeasurable; 114 knockouts; 123 directives.
+  Two strict-E cells (`ms-Arab`, `xsr-Tibt` on 12b) were being demoted to `variant` because the exporter read the
+  meta beside the verdict directory (a stale leftover `steering-sweep-1-V*/meta`) instead of the judge pool's
+  `sweep-1-V*/meta`; exporter now checks the pool meta dir first and the stale leftover dirs were removed.
+  Promoted (`cp routing_dataset.v3.json routing_dataset.json`); `check_v3_source` ok; `record_red_set --write`
+  recorded `dsv-…` sidecar. `verify_routing_contract.js`: 16/16 PASS (support rule aligned to the exporter's
+  measurement-based 4-family rule; directive hash/provenance checked on the selected cell; red-set check returns
+  true on success).
+- **S6 in progress.** `generate_routing_kotlin.js` regenerated (`--check` ok, 4 files, `dsv-f8ae693e8af2b9b4`);
+  coverage exclusions for `sweep-1` written (536 heavy + 18 small-family gaps); `check_measurement_coverage
+  --round=sweep-1` ok. `check_unmeasured_targets.js` record updated to the truth: only `tk-Cyrl` and `sc`
+  (36 of 38 got measured; checker accepts plain-language tags). Tests rewritten to the v3 facts: `SeverityTest`,
+  `ModePolicyTest`, `ModelRoutingTest`, `LanguageEvidenceReportTest`, `LanguageRoutingTest`,
+  `SeverityFamilyScopeTest`, `TranslationPolicyTest` (+ red-57 default refusal test), `HeavyModelSpilloverLiveTest`
+  (override enabled; 35B unmeasured), `routing-snapshot.txt` regenerated (515-cell dataset; 0 heavy lines; 138
+  SMALL floor / 108 NONE / 25 NOT_MEASURED; EXTENDED 163 NOT_MEASURED). Clean test run in flight.
+- **S7 (report).** `eval/reports/small_hybrid_delivery_2026-12-13.md` rewritten as the delivery claim;
+  `reproduce_small_hybrid_claim.js` → all 10 gates ok, `claim reproduces: ok`.

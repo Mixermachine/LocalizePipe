@@ -27,7 +27,7 @@ class LanguageEvidenceReportTest {
         assertNotNull(report)
         assertEquals(4, report!!.rows.size)
         assertEquals("EXCELLENT", report.rows.first { it.familyId == "translategemma-12b" }.tier)
-        assertEquals(9.06, report.rows.first { it.familyId == "translategemma-12b" }.score!!, 0.0001)
+        assertEquals(0.007273, report.rows.first { it.familyId == "translategemma-12b" }.harmRate!!, 0.0001)
         // Footprint and template id are part of the contract, not decoration.
         val twelveB = report.rows.first { it.familyId == "translategemma-12b" }
         assertTrue(twelveB.storageGb > 0)
@@ -46,16 +46,16 @@ class LanguageEvidenceReportTest {
 
     @Test
     fun knockoutReasonIsShownForTheFamilyThatHasOne() {
-        val html = LanguageEvidenceReport.html("be")
-        assertTrue("a knocked-out family must show why", html.contains("Script fidelity failed"))
+        val html = LanguageEvidenceReport.html("aa")
+        assertTrue("a knocked-out family must show why", html.contains("language_failure"))
     }
 
     @Test
     fun unmeasuredLanguagesSaySoInsteadOfInventingATier() {
-        val report = LanguageEvidenceReport.report("de")!!
+        val report = LanguageEvidenceReport.report("sc")!!
         assertTrue(report.measuredFamilies.isEmpty())
         assertTrue(report.rows.all { it.evidence == "not measured" })
-        assertTrue(LanguageEvidenceReport.html("de").contains("not measured"))
+        assertTrue(LanguageEvidenceReport.html("sc").contains("not measured"))
     }
 
     @Test
@@ -77,7 +77,7 @@ class LanguageEvidenceReportTest {
     fun languagesWithoutAMeasuredDirectiveReturnNullNotAnEmptyString() {
         // D-6: "never supplied" and "supplied but empty" must stay distinguishable.
         assertNull(LanguageRecommendationRegistry.suppliedDirective("aa"))
-        assertEquals(119, LanguageRecommendationRegistry.suppliedDirectiveCount())
+        assertEquals(123, LanguageRecommendationRegistry.suppliedDirectiveCount())
     }
 
     @Test
@@ -124,23 +124,26 @@ class LanguageEvidenceReportTest {
         val clean = SeverityEvaluator.evaluate("translategemma:12b", "ar", "en")
         assertEquals("", LanguageSeverityIndicator.suffix(clean, "ar"))
 
-        val bad = SeverityEvaluator.evaluate("index-translate:9b", "be", "en")
-        assertTrue(LanguageSeverityIndicator.suffix(bad, "be").contains("below quality bar"))
+        val bad = SeverityEvaluator.evaluate("index-translate:9b", "az-Cyrl", "en")
+        assertTrue(LanguageSeverityIndicator.suffix(bad, "az-Cyrl").contains("below quality bar"))
         assertNotNull(LanguageSeverityIndicator.tooltip(bad))
 
-        // aa reaches nothing anywhere: absence is its normal state, so no suffix spam.
-        val unsupported = SeverityEvaluator.evaluate("index-translate:9b", "aa", "en")
-        assertEquals(SeverityState.WARN, unsupported.state)
-        assertEquals(GeneratedTier.NOT_RECOMMENDED, unsupported.tier)
+        // sc has no canonical measurement at all: absence is its normal state, so no suffix spam.
+        val unmeasured = SeverityEvaluator.evaluate("index-translate:9b", "sc", "en")
+        assertEquals(SeverityState.NOT_MEASURED, unmeasured.state)
+        assertEquals("", LanguageSeverityIndicator.suffix(unmeasured, "sc"))
     }
 
     @Test
     fun unmeasuredOnTheSelectedModelIsVisibleButNotAlarming() {
-        val severity = SeverityEvaluator.evaluate("translategemma-27b".let { "translategemma:27b" }, "de", "en")
+        val severity = SeverityEvaluator.evaluate("translategemma:27b".let { "translategemma:27b" }, "sc", "en")
         assertEquals(SeverityState.NOT_MEASURED, severity.state)
-        // de has no measurement at all, so the indicator stays silent rather than claiming a gap.
-        assertEquals("", LanguageSeverityIndicator.suffix(severity, "de"))
-        assertFalse(LanguageSeverityIndicator.hasAnyMeasurement("de"))
+        // sc has no measurement at all, so the indicator stays silent rather than claiming a gap.
+        assertEquals("", LanguageSeverityIndicator.suffix(severity, "sc"))
+        assertFalse(LanguageSeverityIndicator.hasAnyMeasurement("sc"))
+        // de has small-family measurements, so a missing heavy family is worth showing, quietly.
+        assertTrue(LanguageSeverityIndicator.hasAnyMeasurement("de"))
+        assertTrue(LanguageSeverityIndicator.suffix(severity, "de").contains("not measured on this model"))
         // hi has some measurements, so a missing family is worth showing.
         assertTrue(LanguageSeverityIndicator.hasAnyMeasurement("hi"))
     }

@@ -70,7 +70,9 @@ class HeavyModelSpilloverLiveTest {
             sourceLocaleTagProvider = { "en" },
         )
 
-        // 'be' is measured GOOD (8.44) for this family, so the quality gate is not what is under test.
+        // Under heavy-families-contract the 35B family is unmeasured at this delivery, so the row would be
+        // refused by the policy gate; the below-bar override lets it through — the spillover is under test here.
+        settings.setAllowBelowBarTranslationsFromUi(true)
         val rows = listOf(row("k1", "be"))
         val result = service.translateRows(
             rows = rows,

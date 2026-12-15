@@ -35,22 +35,25 @@ class LanguageRoutingTest {
         assertNotNull(ar)
         val twelveB = ar!!.cell("translategemma-12b")
         assertNotNull(twelveB)
-        assertEquals(9.06, twelveB!!.score!!, 0.0001)
+        assertEquals(0.007273, twelveB!!.harmRate!!, 0.0001)
         assertEquals(GeneratedTier.EXCELLENT, twelveB.tier)
-        assertEquals("steered", twelveB.sourceRun)
+        assertEquals("v3:steering-sweep-1-V1", twelveB.sourceRun)
         assertFalse(twelveB.knockout)
     }
 
     @Test
-    fun belarusianIsKnockedOutOnSmallModelsButGoodOnHeavy() {
+    fun belarusianIsSupportedOnTheSmallFamiliesWhileHeavyFamiliesStayUnmeasured() {
         val be = LanguageRoutingGenerated.language("be")!!
+        assertEquals(GeneratedSupport.SUPPORTED, be.support)
+        assertEquals("index-translate-9b", be.bestFamily)
+        assertEquals("index-translate-9b", be.minSufficientFamily)
         val nineB = be.cell("index-translate-9b")!!
-        assertEquals(GeneratedTier.NOT_RECOMMENDED, nineB.tier)
-        assertTrue("be/9B must carry the knockout that caused its RED tier", nineB.knockout)
+        assertEquals(GeneratedTier.GOOD, nineB.tier)
+        assertEquals(0.035455, nineB.harmRate!!, 0.0001)
+        assertFalse(nineB.knockout)
         val twentySevenB = be.cell("translategemma-27b")!!
-        assertEquals(GeneratedTier.GOOD, twentySevenB.tier)
-        // The whole point of red-mode-capped: small fails, heavy reaches ACCEPTABLE.
-        assertEquals("translategemma-27b", be.minSufficientFamily)
+        assertEquals(GeneratedEvidence.NOT_MEASURED, twentySevenB.evidence)
+        assertNull(twentySevenB.harmRate)
     }
 
     @Test
@@ -59,15 +62,18 @@ class LanguageRoutingTest {
         assertEquals("index-translate-9b", hi.bestFamily)
         val twentySevenB = hi.cell("translategemma-27b")!!
         assertEquals(GeneratedEvidence.NOT_MEASURED, twentySevenB.evidence)
-        assertNull("a not-measured cell must never carry a score", twentySevenB.score)
+        assertNull("a not-measured cell must never carry a score", twentySevenB.harmRate)
     }
 
     @Test
     fun amharicIsIndeterminateRatherThanUnsupported() {
         val am = LanguageRoutingGenerated.language("am")!!
         assertEquals(GeneratedSupport.INDETERMINATE, am.support)
-        assertEquals(GeneratedEvidence.NOT_MEASURED, am.cell("translategemma-12b")!!.evidence)
+        // v3: both small families are measured and both NOT_RECOMMENDED; the heavy families are unmeasured.
+        assertEquals(GeneratedEvidence.MEASURED, am.cell("translategemma-12b")!!.evidence)
+        assertEquals(GeneratedTier.NOT_RECOMMENDED, am.cell("translategemma-12b")!!.tier)
         assertEquals(GeneratedEvidence.MEASURED, am.cell("index-translate-9b")!!.evidence)
+        assertEquals(GeneratedEvidence.NOT_MEASURED, am.cell("translategemma-27b")!!.evidence)
         assertNull("INDETERMINATE is not a quality verdict, so it has no sufficient family", am.minSufficientFamily)
     }
 
@@ -82,11 +88,11 @@ class LanguageRoutingTest {
             for (cell in language.cells) {
                 when (cell.evidence) {
                     GeneratedEvidence.NOT_MEASURED -> {
-                        assertNull("${language.tag}/${cell.familyId} is not measured but has a score", cell.score)
+                        assertNull("${language.tag}/${cell.familyId} is not measured but has a score", cell.harmRate)
                         assertEquals(GeneratedTier.NOT_EVALUATED, cell.tier)
                     }
                     GeneratedEvidence.MEASURED -> {
-                        assertNotNull("${language.tag}/${cell.familyId} is measured but has no score", cell.score)
+                        assertNotNull("${language.tag}/${cell.familyId} is measured but has no score", cell.harmRate)
                         assertTrue(
                             "${language.tag}/${cell.familyId} is measured but has no derived tier",
                             cell.tier != GeneratedTier.NOT_EVALUATED
@@ -98,12 +104,12 @@ class LanguageRoutingTest {
     }
 
     @Test
-    fun redFloorRequiresAllFourFamiliesMeasured() {
-        var redFloor = 0
+    fun unsupportedLocalRequiresAllFourFamiliesMeasured() {
+        var unsupported = 0
         for (language in LanguageRoutingGenerated.all) {
             val reaches = language.cells.any { it.tier in okTiers }
             if (language.support == GeneratedSupport.UNSUPPORTED_LOCAL) {
-                redFloor++
+                unsupported++
                 assertFalse("${language.tag} is UNSUPPORTED_LOCAL but a family reaches ACCEPTABLE", reaches)
                 assertTrue(
                     "${language.tag} is UNSUPPORTED_LOCAL without all four families measured; " +
@@ -115,11 +121,11 @@ class LanguageRoutingTest {
                 assertFalse("${language.tag} is INDETERMINATE but a family reaches ACCEPTABLE", reaches)
             }
         }
-        // 73 all-four-measured-and-bad languages; the other 198 that reach nothing lack data. The count moved from
-        // 75 when routing was re-exported over all 271 targets on 2026-12-10: sa and bjn-Latn lost the measured cells
-        // that had been counted for them, and the 40 script-coverage tags enter as INDETERMINATE (no data), not as
-        // UNSUPPORTED_LOCAL, because UNSUPPORTED_LOCAL is a claim about measurement, not about expectation.
-        assertEquals(73, redFloor)
+        // Under heavy-families-contract no language has all four families measured, so UNSUPPORTED_LOCAL is 0:
+        // 108 languages reach ACCEPTABLE on a small family (SUPPORTED) and 162 do not (INDETERMINATE).
+        assertEquals(0, unsupported)
+        assertEquals(108, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.SUPPORTED })
+        assertEquals(162, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.INDETERMINATE })
     }
 
     @Test
@@ -148,8 +154,10 @@ class LanguageRoutingTest {
                 assertNotNull("${language.tag}/${cell.familyId} has no source run", cell.sourceRun)
             }
         }
-        assertEquals("the 2026-11-12 steering campaign wrote 10 cells without a judge stamp", 10, unstamped)
-        assertEquals("9 tags were measured before their directive text was rewritten", 27, beforeRewrite)
+        // v3 measures every cell under the current directive text, with a stamp, by one reviewer.
+        assertEquals("every v3 cell carries its judge stamp", 0, unstamped)
+        assertEquals("no v3 cell predates a directive rewrite", 0, beforeRewrite)
+        assertEquals(setOf("openai/gpt-6.2-sol"), judges)
         // Quarantined second-judge cells must not leak into the compiled tables at all.
         assertFalse("quarantined glm-5.3 cells must not be compiled in", judges.any { it.contains("glm") })
     }

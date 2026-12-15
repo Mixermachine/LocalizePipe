@@ -74,7 +74,8 @@ for (const e of entries) {
   const [parent, script] = e.tag.split('-');
   if (e.parent !== parent) failures.push(`${where}: parent '${e.parent}' != '${parent}'`);
   if (script && e.script !== script) failures.push(`${where}: script '${e.script}' != '${script}'`);
-  if (!script) failures.push(`${where}: no script subtag, so it is not a script variant — this record is only for variants`);
+  // A plain language tag can be never-measured too (sc: every canonical cell INDETERMINATE). The record covers it;
+  // `script` is null then, not missing.
   if (!e.cause) failures.push(`${where}: no cause`);
 }
 

@@ -23,29 +23,26 @@ class ModePolicyTest {
     }
 
     @Test
-    fun belarusianIsModeCappedNotFloor() {
-        // be: both small families are knocked out, 27B measures 8.44 GOOD.
+    fun aBelowBarLanguageWithBothSmallFamiliesMeasuredIsASmallHybridFloor() {
+        // am: both small families measured and both NOT_RECOMMENDED (harm rate 0.2866 / 0.2055), the
+        // heavy families unmeasured at this delivery. With no mode reaching the bar, that is the floor.
         val severity = SeverityEvaluator.evaluateForMode(
             mode = RoutingMode.SMALL_HYBRID,
-            localeTag = "be",
+            localeTag = "am",
             selectedFamilyId = "translategemma-12b",
             sourceLocaleTag = "en",
         )
-        assertEquals(SeverityState.RED_MODE_CAPPED, severity.state)
-        // Both heavy families measure 8.44 GOOD for be. Equal quality must run the smaller model, so
-        // the capped message names the 27B (17.4 GB) rather than the 35B (22.3 GB). Before the export
-        // tie-break was aligned with routing this assertion pinned index-translate-35b, which routing
-        // would never have chosen.
-        assertEquals("translategemma-27b", severity.betterFamilyId)
+        assertEquals(SeverityState.RED_FLOOR, severity.state)
+        assertEquals(de.aarondietz.localizepipe.generated.GeneratedTier.NOT_RECOMMENDED, severity.tier)
+        assertNotNull(severity.cause)
         assertNotNull(severity.reason)
-        assertTrue("a capped row must name the mode that does better", severity.reason!!.contains("heavier mode"))
     }
 
     @Test
-    fun kanuriStaysNotMeasuredRatherThanCapped() {
-        // kr's heavy families were never measured, so there is no verified alternative.
+    fun aHalfMeasuredLanguageIsNotAFloor() {
+        // az-Cyrl: 9B measured NOT_RECOMMENDED, 12B never measured. Absence must not become a floor.
         val severity = SeverityEvaluator.evaluateForMode(
-            RoutingMode.SMALL_HYBRID, "kr", "translategemma-12b", sourceLocaleTag = "en",
+            RoutingMode.SMALL_HYBRID, "az-Cyrl", "translategemma-12b", sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.NOT_MEASURED, severity.state)
         assertNull(severity.tier)
@@ -53,15 +50,18 @@ class ModePolicyTest {
 
     @Test
     fun anUnmeasuredLanguageIsNotAFloor() {
-        // de has no measurement at all: absence must not become "no local model works".
+        // sc has no measurement at all (both cells INDETERMINATE): absence must not become "no local model works".
         val severity = SeverityEvaluator.evaluateForMode(
-            RoutingMode.SMALL_HYBRID, "de", "translategemma-12b", sourceLocaleTag = "en",
+            RoutingMode.SMALL_HYBRID, "sc", "translategemma-12b", sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.NOT_MEASURED, severity.state)
     }
 
     @Test
-    fun extendedHybridProducesExactlySeventyFiveFloorsAndNoCappedRows() {
+    fun extendedHybridProducesNoFloorsWhileHeavyFamiliesAreUnmeasured() {
+        // The four-family floor needs all four families measured; under heavy-families-contract the heavy
+        // families carry no harmRate, so a below-bar language in extended hybrid is NOT_MEASURED, never a floor,
+        // and capped/upgrade cannot fire either.
         var floor = 0
         var capped = 0
         var upgrade = 0
@@ -94,7 +94,7 @@ class ModePolicyTest {
                 else -> Unit
             }
         }
-        assertEquals("red-floor must be exactly the UNSUPPORTED_LOCAL set", 75, floor)
+        assertEquals("no family has four measured cells at this delivery", 0, floor)
         assertEquals("red-mode-capped cannot fire in extended hybrid", 0, capped)
         assertEquals("red-upgrade cannot fire in extended hybrid", 0, upgrade)
     }
@@ -140,7 +140,7 @@ class ModePolicyTest {
         for (language in LanguageRoutingGenerated.all) {
             val nineB = language.cell("index-translate-9b") ?: continue
             val twelveB = language.cell("translategemma-12b") ?: continue
-            if (nineB.score == null || twelveB.score == null) continue
+            if (nineB.harmRate == null || twelveB.harmRate == null) continue
             if (nineB.tier == GeneratedTierShim2.ACCEPTABLE_OR_BETTER && twelveB.tier == GeneratedTierShim2.ACCEPTABLE_OR_BETTER) continue
 
             val severity = SeverityEvaluator.evaluateForMode(
@@ -197,13 +197,13 @@ class ModePolicyTest {
         // carrying NOT_EVALUATED and the reason "score —".
         val severity = SeverityEvaluator.evaluateForMode(
             mode = RoutingMode.SPECIFIC,
-            localeTag = "de",
+            localeTag = "sc",
             selectedFamilyId = "translategemma-12b",
             sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.NOT_MEASURED, severity.state)
         assertNull(severity.tier)
-        assertNull(severity.score)
+        assertNull(severity.harmRate)
     }
 
     @Test
@@ -236,14 +236,14 @@ class ModePolicyTest {
     @Test
     fun installedModelsDoNotChangeTheVerdictForTheSameFamily() {
         val unknown = SeverityEvaluator.evaluateForMode(
-            RoutingMode.SMALL_HYBRID, "be", "translategemma-12b", InstalledModels.Unknown, "en",
+            RoutingMode.SMALL_HYBRID, "am", "translategemma-12b", InstalledModels.Unknown, "en",
         )
         val known = SeverityEvaluator.evaluateForMode(
-            RoutingMode.SMALL_HYBRID, "be", "translategemma-12b",
+            RoutingMode.SMALL_HYBRID, "am", "translategemma-12b",
             InstalledModels.Known(setOf("translategemma:27b")), "en",
         )
         assertEquals(unknown.state, known.state)
-        assertFalse(unknown.state == SeverityState.NONE)
+        assertEquals(SeverityState.RED_FLOOR, unknown.state)
     }
 
     private object GeneratedTierShim2 {

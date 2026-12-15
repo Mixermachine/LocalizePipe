@@ -26,9 +26,10 @@ class TranslationPolicyTest {
             sourceLocaleTagProvider = { "en" },
         )
 
-        // 'be' at 9B is NOT_RECOMMENDED with a knockout; the default policy must refuse it.
+        // 'am' has both small families measured NOT_RECOMMENDED: a RED_FLOOR in small hybrid, and the
+        // default policy must refuse it.
         val result = service.translateRows(
-            rows = listOf(row("k1", "be")),
+            rows = listOf(row("k1", "am")),
             languageSettings = emptyMap(),
             onProgress = { _, _, _ -> },
             shouldCancel = { false },
@@ -52,7 +53,7 @@ class TranslationPolicyTest {
         )
 
         val result = service.translateRows(
-            rows = listOf(row("k1", "be")),
+            rows = listOf(row("k1", "am")),
             languageSettings = emptyMap(),
             onProgress = { _, _, _ -> },
             shouldCancel = { false },
@@ -66,7 +67,7 @@ class TranslationPolicyTest {
     }
 
     @Test
-    fun anUnmeasuredLanguageIsBestEffortRatherThanBlocked() {
+    fun anUnmeasurableLanguageIsRefusedByDefaultUnderTheOperatorDecision() {
         val settings = settings()
         val service = LocalAiTranslationService(
             settings,
@@ -74,17 +75,19 @@ class TranslationPolicyTest {
             sourceLocaleTagProvider = { "en" },
         )
 
-        // A language nobody measured: the row must not be refused for being unmeasured.
+        // sc has no canonical measurement at all (both cells INDETERMINATE). Operator decision
+        // red-57-unmeasurable: "cannot measure" is not evidence of adequacy, so it is refused by default.
         val result = service.translateRows(
-            rows = listOf(row("k1", "zz-unmeasured")),
+            rows = listOf(row("k1", "sc")),
             languageSettings = emptyMap(),
             onProgress = { _, _, _ -> },
             shouldCancel = { false },
         )
-        val message = result.single().message.orEmpty()
+        val single = result.single()
+        assertEquals(RowStatus.ERROR, single.status)
         assertTrue(
-            "an unmeasured language must not be refused as below the bar: $message",
-            !message.contains("below the accepted quality bar"),
+            "the refusal must name the override: ${single.message}",
+            single.message?.contains("Allow translating below-bar languages") == true,
         )
     }
 

@@ -50,28 +50,37 @@ class ModelRoutingTest {
 
     @Test
     fun smallHybridReturnsNotMeasuredRatherThanEscalating() {
-        // de has no shipped-configuration measurement at all: small hybrid must say so, not quietly
-        // reach for a 27B.
-        val decision = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "de", "translategemma-12b")
+        // sc has no canonical measurement on either small family (both cells INDETERMINATE): small hybrid
+        // must say so, not quietly reach for a 27B.
+        val decision = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "sc", "translategemma-12b")
         assertTrue(decision is ModelRouting.Decision.NotMeasured)
     }
 
     @Test
-    fun extendedHybridMayUseAHeavyFamilyAndSaysWhich() {
+    fun extendedHybridNeverPicksAnUnmeasuredHeavyFamily() {
+        // heavy-families-contract: heavy families carry no harmRate at this delivery, so extended hybrid
+        // resolves from the measured small families only. For be that is 9B GOOD (harm rate 0.0355).
         val decision = ModelRouting.effectiveModel(RoutingMode.EXTENDED_HYBRID, "be", "translategemma-12b")
         assertTrue(decision is ModelRouting.Decision.Resolved)
         val resolved = decision as ModelRouting.Decision.Resolved
-        // be: small families are knocked out, 27B measures 8.44 GOOD.
-        assertTrue("be should reach a heavy family in extended hybrid", resolved.family.familyId in heavyFamilies)
+        assertTrue("be resolved to an unmeasured family ${resolved.family.familyId}", resolved.family.familyId in smallFamilies)
+        assertEquals("index-translate-9b", resolved.family.familyId)
         assertEquals("GOOD", resolved.tier)
+        for (language in LanguageRoutingGenerated.all) {
+            val d = ModelRouting.effectiveModel(RoutingMode.EXTENDED_HYBRID, language.tag, "translategemma-12b")
+            if (d is ModelRouting.Decision.Resolved) {
+                assertTrue("${language.tag} resolved to heavy ${d.family.familyId} with heavy families unmeasured", d.family.familyId in smallFamilies)
+            }
+        }
     }
 
     @Test
     fun specificModeHonoursTheSelectionEvenWhenTheDataDisagrees() {
-        val decision = ModelRouting.effectiveModel(RoutingMode.SPECIFIC, "ar", "index-translate-9b")
+        val decision = ModelRouting.effectiveModel(RoutingMode.SPECIFIC, "am", "translategemma-12b")
         assertTrue(decision is ModelRouting.Decision.Resolved)
-        assertEquals("index-translate-9b", (decision as ModelRouting.Decision.Resolved).family.familyId)
-        // ar/9B is knocked out at 8.53; the mode reports it instead of substituting.
+        assertEquals("translategemma-12b", (decision as ModelRouting.Decision.Resolved).family.familyId)
+        // am/12B measures NOT_RECOMMENDED (harm rate 0.2866) while 9B is the better small family; the mode
+        // reports the user's selection instead of substituting.
         assertEquals("NOT_RECOMMENDED", decision.tier)
     }
 
@@ -299,19 +308,19 @@ class ModelRoutingTest {
 
     @Test
     fun planBatchesRunTheCheapestModelFirst() {
-        // Input is deliberately heaviest-first; the plan must reorder by cost, because a batch
-        // starts with a load the user waits through.
-        val tags = listOf("az", "ar") // az -> 35B in extended hybrid, ar -> 12B
+        // Input is deliberately costlier-first; the plan must reorder by cost, because a batch
+        // starts with a load the user waits through. ar -> 12B (8.1 GB), az -> 9B (6.4 GB).
+        val tags = listOf("ar", "az")
         val plan = ModelRouting.planExecution(
             localeTags = tags,
             mode = RoutingMode.EXTENDED_HYBRID,
             selectedFamilyId = "translategemma-12b",
             installed = InstalledModels.Unknown,
         )
-        assertEquals(listOf("translategemma:12b", "index-translate:35b"), plan.batches.map { it.callTag })
+        assertEquals(listOf("index-translate:9b", "translategemma:12b"), plan.batches.map { it.callTag })
         // The row order follows the batches, so the unload sequence is the same story.
         assertEquals(plan.batches.flatMap { it.rowIndices }, plan.order)
-        assertEquals(listOf("translategemma:12b", "index-translate:35b"), plan.unloadAfter.values.toList())
+        assertEquals(listOf("index-translate:9b", "translategemma:12b"), plan.unloadAfter.values.toList())
         assertEquals(plan.order.size, plan.batchPositionByRow.size)
     }
 
