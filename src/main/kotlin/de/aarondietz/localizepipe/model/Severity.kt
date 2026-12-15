@@ -120,10 +120,10 @@ object SeverityEvaluator {
      * Step F: the full D4 state machine, keyed on `(mode, effectiveModel)`.
      *
      * Rules enforced here, and asserted by `ModePolicyTest`:
-     *  - `RED_FLOOR` requires all four families measured and all below ACCEPTABLE;
+     *  - `RED_FLOOR` covers any resolved family below ACCEPTABLE (partials and Extended included);
      *  - `RED_UPGRADE` needs a family *inside the same mode* that reaches ACCEPTABLE (i.e. it would
      *    work if installed) and never fires in Extended hybrid;
-     *  - `RED_MODE_CAPPED` needs another mode to reach ACCEPTABLE and never fires in Extended hybrid;
+     *  - `RED_MODE_CAPPED` needs another mode to reach ACCEPTABLE;
      *  - a language whose mode has no measurement stays `NOT_MEASURED`, never a RED.
      */
     fun evaluateForMode(
@@ -184,34 +184,12 @@ object SeverityEvaluator {
             )
         }
 
-        // Below ACCEPTABLE from here on.
-        // The floor is over the families THIS mode can use: heavy families carry no harmRate in the v3 delivery
-        // (operator decision heavy-families-contract), so a four-family requirement would make every below-bar
-        // language in SMALL_HYBRID look unmeasured.
-        val allFamiliesMeasured = mode.familyIds.all { familyId ->
-            val c = language.cell(familyId)
-            c != null && c.evidence == GeneratedEvidence.MEASURED && c.harmRate != null
-        }
-        val noneReaches = !SEVERITY_FAMILIES.any { familyId ->
-            val c = language.cell(familyId)
-            c != null && c.evidence == GeneratedEvidence.MEASURED && tierRankOf(c.tier) >= TIER_ACCEPTABLE
-        }
-        if (mode == RoutingMode.EXTENDED_HYBRID) {
-            // "All four measured" alone is not a floor: installed-preference can hand us a worse
-            // family while another one clears the bar, and claiming "no model works" there would
-            // be flatly false (gate review 7, finding 3).
-            return if (allFamiliesMeasured && noneReaches) {
-                Severity(SeverityState.RED_FLOOR, tier, resolved.harmRate, cause, reason)
-            } else {
-                Severity(
-                    SeverityState.NOT_MEASURED,
-                    reason = if (allFamiliesMeasured) "a better measured model exists in this mode" else "not measured",
-                )
-            }
-        }
-
-        // RED_UPGRADE means: a family this mode is allowed to use would clear the bar, but it is
-        // not installed. With an UNKNOWN installed set that cannot be verified, so the state is
+        // Below ACCEPTABLE from here on. Operator ruling (2026-12-15): every language whose best
+        // measured cell is NOT_RECOMMENDED is refused below the bar, in Small hybrid and Extended
+        // alike, partials included (one small family measured, the other unmeasured). Heavy
+        // families are unmeasured at this delivery and cannot change the verdict.
+        // RED_UPGRADE means: a family this mode is allowed to use clears the bar, but it is not
+        // installed. With an UNKNOWN installed set that cannot be verified, so the state is
         // withheld rather than guessed (gate review 7, finding 5).
         val inModeAlternative = language.cells
             .filter { it.familyId in mode.familyIds && it.familyId != resolved.family.familyId }
@@ -229,7 +207,7 @@ object SeverityEvaluator {
             )
         }
 
-        // Another mode reaches the bar (e.g. only a heavy family does).
+        // Another mode reaches the bar (e.g. a heavy family, once measured).
         val otherModeReaches = SEVERITY_FAMILIES
             .filter { it !in mode.familyIds }
             .any { familyId ->
@@ -261,11 +239,13 @@ object SeverityEvaluator {
             )
         }
 
-        return if (allFamiliesMeasured) {
-            Severity(SeverityState.RED_FLOOR, tier, resolved.harmRate, cause, reason)
-        } else {
-            Severity(SeverityState.NOT_MEASURED, reason = "not measured")
-        }
+        return Severity(
+            state = SeverityState.RED_FLOOR,
+            tier = tier,
+            harmRate = resolved.harmRate,
+            cause = cause,
+            reason = reason,
+        )
     }
 
     private fun floorOrNotMeasured(language: GeneratedLanguage, notMeasuredReason: String): Severity {

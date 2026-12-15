@@ -20,16 +20,16 @@ class LocaleDisplayUtilTest {
         assertEquals("cnr (Montenegrin)", LocaleDisplayUtil.localeDisplayLabel("cnr"))
 
         assertEquals("Montenegrin (Latin)", LocaleDisplayUtil.localeDisplayName("cnr-Latn"))
-        assertEquals("cnr-Latn (Montenegrin (Latin))", LocaleDisplayUtil.localeDisplayLabel("cnr-Latn"))
+        assertEquals("cnr-Latn — Montenegrin (Latin)", LocaleDisplayUtil.localeDisplayLabel("cnr-Latn"))
 
         assertEquals("Montenegrin (Cyrillic)", LocaleDisplayUtil.localeDisplayName("cnr-Cyrl"))
-        assertEquals("cnr-Cyrl (Montenegrin (Cyrillic))", LocaleDisplayUtil.localeDisplayLabel("cnr-Cyrl"))
+        assertEquals("cnr-Cyrl — Montenegrin (Cyrillic)", LocaleDisplayUtil.localeDisplayLabel("cnr-Cyrl"))
     }
 
     @Test
     fun formatsSerbianVariants() {
         assertEquals("Serbian (Montenegro)", LocaleDisplayUtil.localeDisplayName("sr-ME"))
-        assertEquals("sr-ME (Serbian (Montenegro))", LocaleDisplayUtil.localeDisplayLabel("sr-ME"))
+        assertEquals("sr-ME — Serbian (Montenegro)", LocaleDisplayUtil.localeDisplayLabel("sr-ME"))
     }
 
     @Test

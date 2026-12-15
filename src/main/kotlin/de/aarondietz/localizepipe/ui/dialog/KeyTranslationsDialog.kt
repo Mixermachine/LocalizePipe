@@ -193,7 +193,11 @@ class KeyTranslationsDialog(
 
         private fun localeDisplayLabel(localeTag: String): String {
             val displayName = localeDisplayName(localeTag)
-            return if (displayName != localeTag) "$displayName ($localeTag)" else localeTag
+            return when {
+                displayName == localeTag -> localeTag
+                displayName.contains('(') || displayName.contains(')') -> "$displayName — $localeTag"
+                else -> "$displayName ($localeTag)"
+            }
         }
     }
 }

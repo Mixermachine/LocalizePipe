@@ -22,6 +22,8 @@ import javax.swing.JButton
 import javax.swing.JComponent
 import javax.swing.JLabel
 import javax.swing.JPanel
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertEquals
 
 /**
  * Phase 4: the pages a user actually sees, painted.
@@ -136,11 +138,32 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         return target
     }
 
-    fun testModePageShowsModeNamedAdviceWhenOnlySmallFits() {
-        val image = render("mode-extended", ModePage(session(RoutingMode.EXTENDED_HYBRID)))
+    fun testModePageOnlyOffersSmallHybrid() {
+        // Extended hybrid is hidden until the heavy families are measured: the page must not
+        // advertise 27B/35B at all.
+        val image = render("mode-small", ModePage(session()))
 
         assertTrue("expected a rendered page", Files.exists(image))
         assertTrue(Files.size(image) > 4_000)
+    }
+
+    fun testModePageKeepsAStoredSingleModelUntilSmallIsChosen() {
+        val settings = TranslationSettingsService().apply { routingMode = RoutingMode.SPECIFIC }
+        val stored = WizardSession(
+            project = project,
+            settings = settings,
+            scanSettings = ProjectScanSettingsService(),
+            probe = FakeProbe(),
+        ).apply {
+            mode = RoutingMode.SMALL_HYBRID
+            sourceLocale = "en"
+            targets += setOf("de", "fr", "sk")
+        }
+        val page = ModePage(stored)
+        assertTrue(Files.exists(render("mode-specific", page)))
+        // Leaving the page without choosing Small leaves the stored single-model mode untouched.
+        page.commit()
+        assertEquals(RoutingMode.SPECIFIC, settings.routingMode)
     }
 
     fun testModePageShowsTheOperatorAdviceWhenEvenSmallDoesNotFit() {
@@ -204,6 +227,10 @@ class WizardPageRenderTest : BasePlatformTestCase() {
             }
             walk(root)
             Files.writeString(outDir.resolve("dialog-buttons.txt"), texts.joinToString(" | ") + "\n")
+            // The custom Back/Continue row is in the centre panel; the dialog's own action is the
+            // "Not now" cancel button, and no default OK may bypass commit().
+            assertTrue("expected Not now in ${texts}", texts.contains("Not now"))
+            assertFalse("stray OK button must be gone: $texts", texts.contains("OK"))
         } finally {
             runCatching {
                 val m = com.intellij.openapi.ui.DialogWrapper::class.java.getDeclaredMethod("dispose")
@@ -213,11 +240,6 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         }
     }
 
-    fun testModePageShowsNoBoxWhenTheSelectionFits() {
-        val image = render("mode-small", ModePage(session(RoutingMode.SMALL_HYBRID)))
-
-        assertTrue(Files.exists(image))
-    }
 
     fun testLanguagesPageRendersSourceAndTargets() {
         val image = render("languages", LanguagesPage(session()))

@@ -355,9 +355,10 @@ class ModelRoutingTest {
         fresh.loadState(legacy)
         assertEquals(RoutingMode.SPECIFIC, fresh.routingMode)
 
-        // An explicit mode is stored and wins over the migration.
+        // An explicit mode is stored and wins over the migration. Extended hybrid is hidden from
+        // the UI until the heavy families are measured: a stored EXTENDED resolves to Small hybrid.
         fresh.routingMode = RoutingMode.EXTENDED_HYBRID
-        assertEquals(RoutingMode.EXTENDED_HYBRID, fresh.routingMode)
+        assertEquals(RoutingMode.SMALL_HYBRID, fresh.routingMode)
         fresh.routingMode = RoutingMode.SMALL_HYBRID
         assertEquals(RoutingMode.SMALL_HYBRID, fresh.routingMode)
         assertEquals("translategemma:12b", fresh.ollamaModel)

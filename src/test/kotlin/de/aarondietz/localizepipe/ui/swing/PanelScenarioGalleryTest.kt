@@ -92,6 +92,9 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
                     host.validate()
                     panel.setSize(scenario.width, scenario.height)
                     panel.doLayout()
+                    // The wrapped toolbar recomputes its row height on the next layout pass; without
+                    // this the narrow scenario lost its second row only because it followed a wide one.
+                    host.validate()
                 }
 
                 val image = BufferedImage(scenario.width, scenario.height, BufferedImage.TYPE_INT_ARGB)
@@ -198,6 +201,7 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
         // Locales must match the batches below, or every language is filtered out as "no work" and
         // the scenario stops demonstrating a long list.
         val manyLanguages = queued.copy(
+            statusText = "Translating — index-translate:9b: Generating (1/2)",
             rows = (1..40).map { index ->
                 StringEntryRow(
                     id = "k$index",
@@ -215,9 +219,8 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
                 )
             },
             modelPlan = listOf(
-                batch("index-translate:9b", 1, 3, BatchPhase.GENERATING, 231, (1..120).map { "loc$it" }),
-                batch("translategemma:12b", 2, 3, BatchPhase.WAITING, 80, (121..200).map { "loc$it" }),
-                batch("index-translate:35b-opt", 3, 3, BatchPhase.WAITING, 31, (201..231).map { "loc$it" }),
+                batch("index-translate:9b", 1, 2, BatchPhase.GENERATING, 120, (1..120).map { "loc$it" }),
+                batch("translategemma:12b", 2, 2, BatchPhase.WAITING, 111, (121..231).map { "loc$it" }),
             ),
         )
 

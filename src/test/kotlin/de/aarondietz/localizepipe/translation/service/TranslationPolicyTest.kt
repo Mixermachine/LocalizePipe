@@ -38,7 +38,7 @@ class TranslationPolicyTest {
         assertEquals(RowStatus.ERROR, single.status)
         assertTrue(
             "the refusal must name the override: ${single.message}",
-            single.message?.contains("Allow translating below-bar languages") == true,
+            single.message?.contains("Allow translating below-bar or unmeasured languages") == true,
         )
     }
 
@@ -62,7 +62,7 @@ class TranslationPolicyTest {
         // and fails there (nothing is listening in a unit test), which is the correct difference.
         assertTrue(
             "the row must get past the quality gate: ${result.single().message}",
-            result.single().message?.contains("Allow translating below-bar languages") != true,
+            result.single().message?.contains("Allow translating below-bar or unmeasured languages") != true,
         )
     }
 
@@ -87,7 +87,32 @@ class TranslationPolicyTest {
         assertEquals(RowStatus.ERROR, single.status)
         assertTrue(
             "the refusal must name the override: ${single.message}",
-            single.message?.contains("Allow translating below-bar languages") == true,
+            single.message?.contains("Allow translating below-bar or unmeasured languages") == true,
+        )
+    }
+
+    @Test
+    fun aPartialBelowBarLanguageIsRefusedByDefaultToo() {
+        val settings = settings()
+        val service = LocalAiTranslationService(
+            settings,
+            installedModelsProvider = { InstalledModels.Unknown },
+            sourceLocaleTagProvider = { "en" },
+        )
+
+        // az-Cyrl: only 9B was measured, and it is NOT_RECOMMENDED. The 20 partial RED languages
+        // are refused like the floors (operator ruling 2026-12-15).
+        val result = service.translateRows(
+            rows = listOf(row("k1", "az-Cyrl")),
+            languageSettings = emptyMap(),
+            onProgress = { _, _, _ -> },
+            shouldCancel = { false },
+        )
+        val single = result.single()
+        assertEquals(RowStatus.ERROR, single.status)
+        assertTrue(
+            "the refusal must name the override: ${single.message}",
+            single.message?.contains("Allow translating below-bar or unmeasured languages") == true,
         )
     }
 

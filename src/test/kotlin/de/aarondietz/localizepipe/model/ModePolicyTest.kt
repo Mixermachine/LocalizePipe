@@ -39,13 +39,15 @@ class ModePolicyTest {
     }
 
     @Test
-    fun aHalfMeasuredLanguageIsNotAFloor() {
-        // az-Cyrl: 9B measured NOT_RECOMMENDED, 12B never measured. Absence must not become a floor.
+    fun aHalfMeasuredBelowBarLanguageIsRefusedToo() {
+        // az-Cyrl: 9B measured NOT_RECOMMENDED, 12B never measured. Operator ruling (2026-12-15):
+        // every language whose best measured cell is below the bar is refused, partials included.
         val severity = SeverityEvaluator.evaluateForMode(
             RoutingMode.SMALL_HYBRID, "az-Cyrl", "translategemma-12b", sourceLocaleTag = "en",
         )
-        assertEquals(SeverityState.NOT_MEASURED, severity.state)
-        assertNull(severity.tier)
+        assertEquals(SeverityState.RED_FLOOR, severity.state)
+        assertTrue(severity.isRed)
+        assertEquals(de.aarondietz.localizepipe.generated.GeneratedTier.NOT_RECOMMENDED, severity.tier)
     }
 
     @Test
@@ -58,45 +60,44 @@ class ModePolicyTest {
     }
 
     @Test
-    fun extendedHybridProducesNoFloorsWhileHeavyFamiliesAreUnmeasured() {
-        // The four-family floor needs all four families measured; under heavy-families-contract the heavy
-        // families carry no harmRate, so a below-bar language in extended hybrid is NOT_MEASURED, never a floor,
-        // and capped/upgrade cannot fire either.
-        var floor = 0
-        var capped = 0
-        var upgrade = 0
-        for (language in LanguageRoutingGenerated.all) {
-            if (language.support.name == "SOURCE") continue
-            val severity = SeverityEvaluator.evaluateForMode(
-                mode = RoutingMode.EXTENDED_HYBRID,
-                localeTag = language.tag,
-                selectedFamilyId = "translategemma-12b",
-                sourceLocaleTag = "en",
-            )
-            when (severity.state) {
-                SeverityState.RED_FLOOR -> {
+    fun bothHybridModesRefuseAllOneHundredSixtyBelowBarLanguages() {
+        // Operator ruling (2026-12-15): all 160 RED languages (140 floor + 20 partial) are refused
+        // in Small hybrid and in Extended hybrid. Heavy families are unmeasured at this delivery,
+        // so Extended resolves the same measured small families and must produce the same verdict.
+        for (mode in listOf(RoutingMode.SMALL_HYBRID, RoutingMode.EXTENDED_HYBRID)) {
+            var red = 0
+            var floor = 0
+            for (language in LanguageRoutingGenerated.all) {
+                if (language.support.name == "SOURCE") continue
+                val severity = SeverityEvaluator.evaluateForMode(
+                    mode = mode,
+                    localeTag = language.tag,
+                    selectedFamilyId = "translategemma-12b",
+                    sourceLocaleTag = "en",
+                )
+                if (severity.isRed) red++
+                if (severity.state == SeverityState.RED_FLOOR) {
                     floor++
-                    // F-6: a floor means every family was measured and all of them are below the bar.
-                    assertTrue(
-                        "$language.tag floored without all four families measured",
-                        language.cells.all { it.evidence == de.aarondietz.localizepipe.generated.GeneratedEvidence.MEASURED },
-                    )
-                    // And nothing may reach the bar: that is the definition, not a side effect.
-                    assertFalse(
-                        "$language.tag floored while a family reaches ACCEPTABLE",
-                        language.cells.any { it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.ACCEPTABLE ||
-                            it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.GOOD ||
-                            it.tier == de.aarondietz.localizepipe.generated.GeneratedTier.EXCELLENT },
-                    )
+                    assertNotNull("$mode/${language.tag} floored without a tier", severity.tier)
+                    assertNotNull("$mode/${language.tag} floored without a reason", severity.reason)
                 }
-                SeverityState.RED_MODE_CAPPED -> capped++
-                SeverityState.RED_UPGRADE -> upgrade++
-                else -> Unit
+            }
+            assertEquals("$mode must refuse every below-bar language", 160, red)
+            assertEquals("$mode floor count", 160, floor)
+        }
+    }
+
+    @Test
+    fun theUnmeasurableLanguagesStayNotMeasuredInBothHybridModes() {
+        for (mode in listOf(RoutingMode.SMALL_HYBRID, RoutingMode.EXTENDED_HYBRID)) {
+            for (tag in listOf("sc", "tk-Cyrl")) {
+                val severity = SeverityEvaluator.evaluateForMode(
+                    mode, tag, "translategemma-12b", sourceLocaleTag = "en",
+                )
+                assertEquals("$mode/$tag", SeverityState.NOT_MEASURED, severity.state)
+                assertFalse("$mode/$tag must not be red", severity.isRed)
             }
         }
-        assertEquals("no family has four measured cells at this delivery", 0, floor)
-        assertEquals("red-mode-capped cannot fire in extended hybrid", 0, capped)
-        assertEquals("red-upgrade cannot fire in extended hybrid", 0, upgrade)
     }
 
     @Test
@@ -177,7 +178,7 @@ class ModePolicyTest {
     @Test
     fun aFloorIsNeverProducedWhenAFamilyClearsTheBar() {
         // Gate review 7, finding 3: installed-preference can hand the resolver a worse family while
-        // another one clears the bar. 'be' has 27B at 8.44 GOOD.
+        // another one clears the bar. 'be' resolves the installed 9B (GOOD) in Extended hybrid.
         val severity = SeverityEvaluator.evaluateForMode(
             mode = RoutingMode.EXTENDED_HYBRID,
             localeTag = "be",

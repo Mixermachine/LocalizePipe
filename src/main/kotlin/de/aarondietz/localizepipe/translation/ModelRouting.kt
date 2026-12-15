@@ -205,10 +205,7 @@ object ModelRouting {
         }
 
         if (candidates.isEmpty()) {
-            return Decision.NotMeasured(
-                "no measured model in ${mode.label} for this language" +
-                    if (mode == RoutingMode.SMALL_HYBRID) " (small hybrid never escalates)" else "",
-            )
+            return Decision.NotMeasured("no measured model in ${mode.label} for this language")
         }
 
         // Prefer an installed family, then the best measured one. Unknown installation is not a

@@ -722,3 +722,14 @@ start S2 (code, 0 calls) and then S3/S4.
   (opt-in live), 0 failed**; snapshot golden 515-cell. Live `HeavyModelSpilloverLiveTest` remains opt-in and is
   environment-bound (llama-server `std::bad_alloc` with 20 GB free < 22.3 GB). `reproduce_small_hybrid_claim.js`
   re-run after the suite: all 10 gates ok, 16/16 routing-contract checks.
+- **Post-runbook UI review and fixes (2026-12-15/16, operator-authorized production edits):**
+  wizard dialog now offers **Not now** (cancelAction → "Skip setup?" popup) with no stray OK; Extended hybrid **hidden**
+  from wizard and settings (stored EXTENDED resolves to Small hybrid; no 27B/35B required/optional rows, no heavy
+  promotions); Mode page layout/operator-advice copy fixed; Done summary "target languages"; Files/Context wrapped;
+  Languages search label + selected count + non-nested locale labels; Settings Advanced title duplicate removed,
+  Test translation honours routingMode + below-bar override, Advanced routing can return SPECIFIC → Small, SPECIFIC
+  users see their own required family, temperature label, machine tooltip, below-bar checkbox copy; tool window shows
+  the severity suffix in the details card, humanised Status column, "Delete translation" action; **below-bar refusal
+  now covers all 160 RED languages in Small and Extended (partials included)**; unmeasured (`sc`, `tk-Cyrl`) still
+  refused by default; snapshot golden updated (180 lines: 20 partial Small + 160 Extended → RED_FLOOR).
+  Kotlin suite: 407 tests, 6 skipped (opt-in live), 0 failed.

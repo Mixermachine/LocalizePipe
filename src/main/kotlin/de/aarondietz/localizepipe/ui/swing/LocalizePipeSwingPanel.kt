@@ -291,7 +291,9 @@ class LocalizePipeSwingPanel(
      * makes first open deterministic; afterwards the user's drag wins.
      */
     private fun configureColumnWidths() {
-        val columnWidths = intArrayOf(100, 160, 180, 140, 70, 100, 220)
+        // Status was 100 px, which cut "Source changed" to "SOURCE_CHAN…"; it now carries the
+        // humanised label and enough width to show it whole.
+        val columnWidths = intArrayOf(135, 160, 180, 140, 70, 100, 220)
         for (i in columnWidths.indices) {
             if (i < table.columnModel.columnCount) {
                 table.columnModel.getColumn(i).preferredWidth = columnWidths[i]
@@ -501,6 +503,18 @@ class LocalizePipeSwingPanel(
                 val severity = severityByTag[LanguageTagResolver.displayTag(row.localeTag) ?: row.localeTag]
                 val localeLabel = localeDisplayLabel(row.localeTag) +
                     (severity?.let { LanguageSeverityIndicator.suffix(it, row.localeTag) } ?: "")
+                // The severity suffix was computed and then dropped in an earlier refactor, so the
+                // verdict never reached the screen. Show it on the locale's own line and colour it
+                // like the model-plan tree colours failing/changed work.
+                perLocaleDetailsPanel.add(javax.swing.JLabel(localeLabel).apply {
+                    toolTipText = severity?.let { LanguageSeverityIndicator.tooltip(it) }
+                    foreground = when (severity?.state) {
+                        SeverityState.RED_FLOOR, SeverityState.RED_MODE_CAPPED, SeverityState.RED_UPGRADE -> JBColor.RED
+                        SeverityState.WARN, SeverityState.HINT -> JBColor(0xB26B00, 0xE0A94A)
+                        else -> foreground
+                    }
+                }, innerGbc)
+                innerGbc.gridy++
                 if (severity != null) {
                     // The verdict is explained here instead of only in a modal language dialog.
                     val why = JButton("Why?").apply {
@@ -763,7 +777,7 @@ class LocalizePipeSwingPanel(
         }
     }
 
-    private inner class DeleteTranslationAction : AnAction("Translation", "Delete translated entries for a key", AllIcons.Actions.GC), CustomComponentAction {
+    private inner class DeleteTranslationAction : AnAction("Delete translation", "Delete translated entries for a key", AllIcons.Actions.GC), CustomComponentAction {
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
@@ -771,7 +785,8 @@ class LocalizePipeSwingPanel(
         }
 
         override fun update(e: AnActionEvent) {
-            e.presentation.text = "Translation"
+            // "Translation" read like the Translate action next to it; this one deletes translations.
+            e.presentation.text = "Delete translation"
             e.presentation.isEnabled = currentState.deleteTargets.isNotEmpty() && !currentState.isBusy
         }
 
@@ -839,7 +854,7 @@ class LocalizePipeSwingPanel(
         override fun getValueAt(row: Int, col: Int): Any {
             val group = rows[row]
             return when (col) {
-                0 -> group.aggregateStatus.name
+                0 -> rowStatusLabel(group.aggregateStatus)
                 1 -> group.key
                 2 -> group.baseText
                 3 -> if (group.missingLocales.isEmpty()) "<none>" else group.missingLocales.joinToString(", ")
@@ -852,4 +867,14 @@ class LocalizePipeSwingPanel(
 
         override fun isCellEditable(rowIndex: Int, columnIndex: Int): Boolean = false
     }
+}
+
+/** Table-facing status words: the enum names carry underscores and read like raw identifiers. */
+private fun rowStatusLabel(status: RowStatus): String = when (status) {
+    RowStatus.MISSING -> "Missing"
+    RowStatus.IDENTICAL -> "Identical"
+    RowStatus.SOURCE_CHANGED -> "Source changed"
+    RowStatus.READY -> "Ready"
+    RowStatus.ERROR -> "Error"
+    RowStatus.UP_TO_DATE -> "Up to date"
 }

@@ -162,9 +162,8 @@ class LocalAiTranslationService(
             // E-3/E-4: the decision was made when planning; a refusal stays visible rather than
             // falling back to some other model.
             val decision = plan.decisions.getValue(index)
-            // D18: below-bar languages are refused by default; unmeasured ones are best-effort.
-            // The previous policy was the reverse, which made an untested language harder to
-            // translate than one the dataset had already judged as failing.
+            // Below-bar and unmeasured languages are both refused by default; the Settings override
+            // is the explicit opt-in for either (red-57-unmeasurable).
             val severity = if (routingMode == settings.routingMode) {
                 SeverityEvaluator.evaluateForMode(
                     mode = routingMode,
@@ -181,7 +180,7 @@ class LocalAiTranslationService(
                 LOG.info("Refusing '$effectiveLocaleTag': $reason")
                 mutableRows[index] = row.copy(
                     status = RowStatus.ERROR,
-                    message = "$reason. Enable 'Allow translating below-bar languages' in Settings to override.",
+                    message = "$reason. Enable 'Allow translating below-bar or unmeasured languages' in Settings ▸ Advanced ▸ Quality to override.",
                 )
                 onProgress(mutableRows.toList(), ++processedCount, null)
                 continue
@@ -197,7 +196,7 @@ class LocalAiTranslationService(
                         LOG.info("Refusing '$effectiveLocaleTag': ${decision.reason}")
                         mutableRows[index] = row.copy(
                             status = RowStatus.ERROR,
-                            message = "${decision.reason}. Enable 'Allow translating below-bar languages' in Settings to override.",
+                            message = "${decision.reason}. Enable 'Allow translating below-bar or unmeasured languages' in Settings ▸ Advanced ▸ Quality to override.",
                         )
                         onProgress(mutableRows.toList(), ++processedCount, null)
                         continue

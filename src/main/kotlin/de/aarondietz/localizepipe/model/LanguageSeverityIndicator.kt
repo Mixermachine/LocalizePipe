@@ -6,9 +6,9 @@ package de.aarondietz.localizepipe.model
  * Deliberately quiet:
  *  - `NONE` prints nothing — a good language needs no badge.
  *  - `HINT` and `WARN` print a short suffix, because those are actionable.
- *  - `NOT_MEASURED` prints a suffix only when the language has *some* measurement. For the 75
- *    `UNSUPPORTED_LOCAL` and 15 unmeasurable languages, absence is the normal state and painting
- *    them red would be the exact behaviour the plan forbids (review F2).
+ *  - `NOT_MEASURED` prints a suffix only when the language has *some* measurement. For languages
+ *    with no measurement at all, absence is the normal state and painting them red would be the
+ *    exact behaviour the plan forbids (review F2).
  */
 object LanguageSeverityIndicator {
 

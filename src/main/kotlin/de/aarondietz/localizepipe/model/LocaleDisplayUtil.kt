@@ -64,10 +64,11 @@ object LocaleDisplayUtil {
     fun localeDisplayLabel(localeTag: String): String {
         val normalized = localeTag.trim().replace('_', '-')
         val name = localeDisplayName(normalized)
-        return if (name != normalized && name.isNotBlank()) {
-            "$normalized ($name)"
-        } else {
-            normalized
+        return when {
+            name == normalized || name.isBlank() -> normalized
+            // "ar-EG (Arabic (Egypt))" nested a parenthesis; use a dash when the name has its own.
+            name.contains('(') || name.contains(')') -> "$normalized — $name"
+            else -> "$normalized ($name)"
         }
     }
 }

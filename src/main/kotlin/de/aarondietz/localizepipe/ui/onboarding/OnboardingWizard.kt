@@ -343,7 +343,8 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 
     override fun canLeave(): Boolean = versionOk
 
-    override fun blockReason(): String? = status.text
+    // No blockReason override: the page already prints the status sentence beside "Check again",
+    // and repeating it in the bottom hint bar showed the same sentence twice.
 
     override fun commit() {
         session.target = SetupTarget.LOCAL
@@ -401,29 +402,27 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 internal class ModePage(private val session: WizardSession) : WizardPage {
     override val page = Page.MODE
     private val small = JRadioButton(message("onboarding.mode.small"), true)
-    private val extended = JRadioButton(message("onboarding.mode.extended"))
     private val smallChips = JLabel()
-    private val extendedChips = JLabel()
-    private val adviceBox = JLabel().apply { isVisible = false }
+    private val adviceBox = AdviceBox()
     private val storedNote = JLabel().apply { isVisible = false; foreground = JBColor.GRAY }
 
     override fun title(): String = message("onboarding.mode.title")
 
     override fun component(): JComponent {
-        ButtonGroup().apply {
-            add(small)
-            add(extended)
+        small.addActionListener {
+            if (small.isSelected) {
+                modeTouched = true
+                select(RoutingMode.SMALL_HYBRID)
+            }
         }
-        small.addActionListener { select(RoutingMode.SMALL_HYBRID) }
-        extended.addActionListener { select(RoutingMode.EXTENDED_HYBRID) }
 
         val options = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
             add(optionRow(small, message("onboarding.mode.smallDetail"), smallChips))
-            add(optionRow(extended, message("onboarding.mode.extendedDetail"), extendedChips))
+            maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
+            alignmentX = Component.LEFT_ALIGNMENT
         }
-        adviceBox.border = JBUI.Borders.emptyTop(10)
 
         return JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
@@ -436,50 +435,63 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
         }
     }
 
-    private fun optionRow(radio: JRadioButton, detail: String, chips: JLabel): JPanel = JPanel().apply {
-        layout = BoxLayout(this, BoxLayout.Y_AXIS)
-        isOpaque = false
-        alignmentX = Component.LEFT_ALIGNMENT
-        radio.isOpaque = false
-        add(JPanel(FlowLayout(FlowLayout.LEFT, 6, 0)).apply {
+    /**
+     * One option: radio + hardware chips on a row that keeps its own height, the description directly
+     * under it. A plain JPanel has an unbounded maximum height, so the wizard's box layout used to
+     * stretch it and leave the description 150 px below its radio.
+     */
+    private fun optionRow(radio: JRadioButton, detail: String, chips: JLabel): JPanel = object : JPanel() {
+        init {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
             alignmentX = Component.LEFT_ALIGNMENT
-            add(radio)
-            add(chips)
-        })
-        add(JLabel("    $detail").apply {
-            foreground = JBColor.GRAY
-            alignmentX = Component.LEFT_ALIGNMENT
-        })
-        border = JBUI.Borders.emptyBottom(6)
+            radio.isOpaque = false
+            val radioRow = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0)).apply {
+                isOpaque = false
+                alignmentX = Component.LEFT_ALIGNMENT
+                add(radio)
+                add(chips)
+            }
+            radioRow.maximumSize = Dimension(Int.MAX_VALUE, radioRow.preferredSize.height)
+            add(radioRow)
+            add(JLabel("    $detail").apply {
+                foreground = JBColor.GRAY
+                alignmentX = Component.LEFT_ALIGNMENT
+            })
+            border = JBUI.Borders.emptyBottom(6)
+        }
+
+        override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
+        override fun getMinimumSize(): Dimension = Dimension(0, preferredSize.height)
     }
 
     override fun onEnter() {
-        // A stored single-model choice is shown as a fact, not as a selectable option: the wizard
-        // never writes SPECIFIC (Part 3 rule 14).
+        // Extended hybrid is hidden until the heavy families are measured: the only hybrid offered is
+        // Small. A stored SPECIFIC is the product's mode and stays untouched unless the user picks
+        // Small explicitly (Part 3 rule 14: the wizard never writes SPECIFIC).
         val stored = session.settings.routingMode
-        // Its OWN label: writing it into adviceBox was overwritten by renderAdvice one line later,
-        // so a single-model user saw "Small hybrid" selected with no explanation at all.
+        modeTouched = false
+        session.mode = RoutingMode.SMALL_HYBRID
         storedNote.isVisible = !stored.isHybrid
         storedNote.text = if (stored.isHybrid) "" else message("onboarding.mode.singleStored")
-        // An explicit choice wins: entering the page with Small preselected over a stored Extended
-        // meant Continue silently downgraded it.
-        session.mode = stored.takeIf { it.isHybrid } ?: session.mode
-        select(session.mode)
+        // Leave the radio unselected for a stored single-model choice: an already-selected radio
+        // would say Small is active while the product is still SPECIFIC, and Continue would keep SPECIFIC.
+        small.isSelected = stored.isHybrid
+        refresh()
     }
 
     private var modeTouched = false
 
     private fun select(mode: RoutingMode) {
-        if (session.mode != mode) modeTouched = true
         session.mode = mode
-        small.isSelected = mode == RoutingMode.SMALL_HYBRID
-        extended.isSelected = mode == RoutingMode.EXTENDED_HYBRID
+        small.isSelected = true
+        refresh()
+    }
+
+    private fun refresh() {
         val smallReport = session.report(RoutingMode.SMALL_HYBRID)
-        val selectedReport = session.report(mode)
         smallChips.text = chips(session.requirements(RoutingMode.SMALL_HYBRID), smallReport)
-        extendedChips.text = chips(session.requirements(RoutingMode.EXTENDED_HYBRID), session.report(RoutingMode.EXTENDED_HYBRID))
-        renderAdvice(AdvicePolicy.decide(mode, selectedReport, smallReport))
+        renderAdvice(AdvicePolicy.decide(RoutingMode.SMALL_HYBRID, smallReport, smallReport))
     }
 
     private fun chips(requirements: Requirements, report: HardwareReport): String {
@@ -496,25 +508,20 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
     }
 
     private fun renderAdvice(advice: Advice) {
-        val selectedLabel = (if (session.mode == RoutingMode.SMALL_HYBRID) small else extended).text
         when (advice) {
-            is Advice.None -> {
-                adviceBox.isVisible = false
-            }
+            is Advice.None -> adviceBox.hideAdvice()
             is Advice.Operator -> {
-                val report = session.report()
-                adviceBox.text = "<html><body style='width:520px'>" +
-                    bold(message("onboarding.mode.adviceOperator", selectedLabel, RunGate.describeShortfall(session.mode, report).removePrefix("$selectedLabel needs "))) +
-                    "<br><i>${message("onboarding.mode.adviceUnknown")}</i></body></html>"
-                adviceBox.foreground = JBColor(0xAD6800, 0xE6B450)
-                adviceBox.isVisible = true
+                val report = session.report(RoutingMode.SMALL_HYBRID)
+                // RunGate speaks with the full label ("Small hybrid (recommended) needs …"); the page
+                // has already named the mode, so only the shortfall stays.
+                val shortfall = RunGate.describeShortfall(RoutingMode.SMALL_HYBRID, report)
+                    .removePrefix("${RoutingMode.SMALL_HYBRID.label} needs ")
+                adviceBox.showAdvice(message("onboarding.mode.adviceOperator", small.text, shortfall))
             }
             is Advice.ModeNamed -> {
-                adviceBox.text = "<html><body style='width:520px'>" +
-                    message("onboarding.mode.adviceMode", selectedLabel, message("onboarding.mode.small")) +
-                    "<br><i>${message("onboarding.mode.adviceUnknown")}</i></body></html>"
-                adviceBox.foreground = JBColor(0xAD6800, 0xE6B450)
-                adviceBox.isVisible = true
+                // Unreachable while only Small is offered; kept so the copy cannot go stale if a
+                // second mode returns.
+                adviceBox.showAdvice(message("onboarding.mode.adviceMode", message("onboarding.mode.small"), message("onboarding.mode.small")))
             }
         }
     }
@@ -523,14 +530,51 @@ internal class ModePage(private val session: WizardSession) : WizardPage {
         if (value % 1.0 == 0.0) "${value.toInt()}" else String.format(java.util.Locale.ROOT, "%.1f", value)
 
     override fun commit() {
-        // The mode the wizard proposes is recorded; the product's routing mode is written by the
-        // settings page, never by a wizard run over a stored SPECIFIC (Part 3 rule 14).
-        // Only a choice the user actually made is written. Guarding on the STORED mode instead
-        // discarded an explicit Extended selection on a single-model install, and the wizard then
-        // recorded a mode the product never received.
-        if (modeTouched && session.mode.isHybrid) {
-            session.settings.routingMode = session.mode
+        // The radio is Small or nothing: only an explicit choice replaces a stored SPECIFIC.
+        if (modeTouched) {
+            session.settings.routingMode = RoutingMode.SMALL_HYBRID
         }
+    }
+}
+
+/**
+ * The advisory box under the mode options: wrapped text instead of an HTML label.
+ *
+ * A JLabel with `<body style='width:520px'>` clipped the operator sentence at the right edge and
+ * broke a word in half ("…15GB free d / are free)"); [WrappingText] wraps to the page width and
+ * reports its real height, and the box refuses to stretch like the option rows do.
+ */
+private class AdviceBox : JPanel() {
+    private val main = WrappingText("", wrapWidth = 540, maximumWidth = 620).apply {
+        foreground = JBColor(0xAD6800, 0xE6B450)
+    }
+    private val hint = WrappingText(message("onboarding.mode.adviceUnknown"), wrapWidth = 540, maximumWidth = 620).apply {
+        foreground = JBColor(0xAD6800, 0xE6B450)
+    }
+
+    init {
+        layout = BoxLayout(this, BoxLayout.Y_AXIS)
+        isOpaque = false
+        isVisible = false
+        border = JBUI.Borders.emptyTop(10)
+        main.alignmentX = Component.LEFT_ALIGNMENT
+        hint.alignmentX = Component.LEFT_ALIGNMENT
+        add(main)
+        add(hint)
+    }
+
+    override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
+    override fun getMinimumSize(): Dimension = Dimension(0, preferredSize.height)
+
+    fun showAdvice(mainText: String) {
+        main.text = mainText
+        isVisible = true
+        revalidate()
+        repaint()
+    }
+
+    fun hideAdvice() {
+        isVisible = false
     }
 }
 
@@ -621,7 +665,8 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
 
     override fun canLeave(): Boolean = passed || session.settings.routingMode != RoutingMode.SPECIFIC
 
-    override fun blockReason(): String? = status.text
+    // The status sentence ("Translating …", "Into … answered", "Not working yet: …") sits next to
+    // the Run button; repeating it in the bottom hint bar was noise.
 
     override fun commit() {
         session.verifyPassed = passed
@@ -632,7 +677,10 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
      * proves nothing). Named, because the old copy said "into German" no matter what was chosen.
      */
     private val verifyTarget: String
-        get() = session.targets.firstOrNull { it != session.sourceLocale } ?: "de"
+        get() = session.targets.firstOrNull { it != session.sourceLocale }
+            // A fresh run reaches Verify before Languages is chosen: pick a measured language that
+            // is not the source, never the source itself (de -> de proved nothing).
+            ?: if (session.sourceLocale == "de") "fr" else "de"
 
     private fun runVerification() {
         run.isEnabled = false
@@ -744,6 +792,7 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
     private val search = JTextField()
     private val targetsPanel = JPanel()
     private val chosen = linkedSetOf<String>()
+    private val countLabel = JLabel()
     private val allTags: List<String> = LanguageRoutingGenerated.all
         .filter { it.aliasOf == null }
         .map { it.tag }
@@ -775,6 +824,15 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
         // rendered its content OUTSIDE itself in the gallery. The search box is what makes 231 rows
         // navigable.
 
+        val sourceNote = JLabel(sourceNoteText(source.text)).apply { foreground = JBColor.GRAY }
+        source.document.addDocumentListener(object : javax.swing.event.DocumentListener {
+            override fun insertUpdate(e: javax.swing.event.DocumentEvent?) { sourceNote.text = sourceNoteText(source.text) }
+            override fun removeUpdate(e: javax.swing.event.DocumentEvent?) { sourceNote.text = sourceNoteText(source.text) }
+            override fun changedUpdate(e: javax.swing.event.DocumentEvent?) { sourceNote.text = sourceNoteText(source.text) }
+        })
+        countLabel.foreground = JBColor.GRAY
+        updateCountLabel()
+
         return JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
@@ -784,22 +842,33 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 isOpaque = false
                 add(JLabel(message("onboarding.languages.source")))
                 add(source.apply { preferredSize = Dimension(120, preferredSize.height) })
-                add(JLabel("English (recommended)").apply { foreground = JBColor.GRAY })
+                add(sourceNote)
+                alignmentX = Component.LEFT_ALIGNMENT
+                maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
             })
-            add(JLabel(
-                "<html><body style='width:540px'>${message("onboarding.languages.sourceHint")}</body></html>",
-            ).apply {
-                foreground = JBColor.GRAY
+            add(paragraph(message("onboarding.languages.sourceHint")).apply {
+                (this as WrappingText).foreground = JBColor.GRAY
                 font = font.deriveFont(font.size2D - 1f)
             })
-            add(JLabel(message("onboarding.languages.targets")).apply {
-                font = font.deriveFont(Font.BOLD)
+            add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+                isOpaque = false
+                add(JLabel(message("onboarding.languages.targets")).apply {
+                    font = font.deriveFont(Font.BOLD)
+                })
+                add(countLabel)
                 border = JBUI.Borders.emptyTop(8)
-            })
-            add(search.apply {
-                toolTipText = "Search ${allTags.size} languages"
-                preferredSize = Dimension(240, preferredSize.height)
                 alignmentX = Component.LEFT_ALIGNMENT
+                maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
+            })
+            add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+                isOpaque = false
+                add(JLabel("Search"))
+                add(search.apply {
+                    toolTipText = "Search ${allTags.size} languages"
+                    preferredSize = Dimension(300, preferredSize.height)
+                })
+                alignmentX = Component.LEFT_ALIGNMENT
+                maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
             })
             add(targetsPanel)
             leftAligned()
@@ -821,13 +890,27 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 alignmentX = Component.LEFT_ALIGNMENT
                 addActionListener {
                     if (isSelected) chosen.add(tag) else chosen.remove(tag)
+                    updateCountLabel()
                 }
             }
             targetsPanel.add(check)
         }
+        updateCountLabel()
         targetsPanel.revalidate()
         targetsPanel.repaint()
     }
+
+    private fun updateCountLabel() {
+        countLabel.text = when (chosen.size) {
+            0 -> "(none selected yet)"
+            1 -> "(1 selected)"
+            else -> "(${chosen.size} selected)"
+        }
+    }
+
+    private fun sourceNoteText(tag: String): String =
+        if (tag.trim().equals("en", ignoreCase = true) || tag.isBlank()) "English (recommended)"
+        else "source is not English — output quality may vary"
 
     override fun commit() {
         session.sourceLocale = source.text.trim().ifBlank { "en" }
@@ -936,8 +1019,9 @@ internal class FilesPage(private val session: WizardSession) : WizardPage {
         layout = BoxLayout(this, BoxLayout.Y_AXIS)
         isOpaque = false
         add(paragraph(session.copy(Page.FILES, "intro")))
-        add(JLabel("• " + message("onboarding.files.settings")))
-        add(JLabel("• " + message("onboarding.files.hashes")))
+        // Wrapped paragraphs, not labels: the second bullet was clipped at the page edge.
+        add(paragraph("• " + message("onboarding.files.settings")))
+        add(paragraph("• " + message("onboarding.files.hashes")))
         leftAligned()
     }
 }
@@ -950,8 +1034,9 @@ internal class ContextPage(private val session: WizardSession) : WizardPage {
         isOpaque = false
         add(paragraph(session.copy(Page.CONTEXT, "intro")))
         add(monospace(message("onboarding.context.example")))
-        add(JLabel("<html><body style='width:520px'>${message("onboarding.context.exampleDetail")}</body></html>"))
-        add(JLabel("<html><body style='width:520px'>${message("onboarding.context.bad")}</body></html>").apply {
+        // Wrapped text, not HTML labels: the example sentence was clipped at the page edge.
+        add(paragraph(message("onboarding.context.exampleDetail")))
+        add((paragraph(message("onboarding.context.bad")) as WrappingText).apply {
             foreground = JBColor.GRAY
         })
         leftAligned()
@@ -970,13 +1055,15 @@ internal class DonePage(private val session: WizardSession) : WizardPage {
         layout = BoxLayout(this, BoxLayout.Y_AXIS)
         isOpaque = false
         add(paragraph(message("onboarding.done.body")))
-        add(JLabel(
-            message(
-                "onboarding.done.summary",
-                session.mode.label,
-                session.targets.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "—",
-            ),
-        ).apply { border = JBUI.Borders.emptyTop(8) })
+        // The mode the product actually has now: a stored single-model choice the wizard left
+        // untouched is "Specific model only", not the Small hybrid the hidden page defaulted to.
+        val actualMode = session.settings.routingMode.label
+        val targets = session.targets.takeIf { it.isNotEmpty() }
+            ?.joinToString(", ") { localeDisplayLabel(it) }
+            ?: "—"
+        add(paragraph(message("onboarding.done.summary", actualMode, targets)).apply {
+            border = JBUI.Borders.emptyTop(8)
+        })
         leftAligned()
     }
 
@@ -1094,7 +1181,7 @@ internal class OnboardingWizard(
         store.commit(page.page, System.currentTimeMillis(), store.progress().copy(
             target = session.target,
             baseUrl = session.baseUrl,
-            mode = session.mode,
+            mode = session.settings.routingMode,
             verifyPassedAt = if (session.verifyPassed) System.currentTimeMillis() else store.progress().verifyPassedAt,
         ))
         if (index == pages.lastIndex) {
@@ -1123,7 +1210,7 @@ internal class OnboardingWizard(
                 store.progress().copy(
                     target = session.target,
                     baseUrl = session.baseUrl,
-                    mode = session.mode,
+                    mode = session.settings.routingMode,
                     verifyPassedAt = if (session.verifyPassed) System.currentTimeMillis() else store.progress().verifyPassedAt,
                 ),
             )
@@ -1147,7 +1234,12 @@ internal class OnboardingWizard(
         super.doCancelAction()
     }
 
-    override fun createActions(): Array<javax.swing.Action> = arrayOf(okAction)
+    /**
+     * Only the dialog's Cancel button ("Not now"): the custom Back / Continue row lives in the
+     * centre panel and is the only way forward. Returning `okAction` here rendered a second "OK"
+     * button whose default `doOKAction` closed the wizard without committing anything.
+     */
+    override fun createActions(): Array<javax.swing.Action> = arrayOf(cancelAction)
 
     override fun dispose() {
         pages.forEach { it.dispose() }

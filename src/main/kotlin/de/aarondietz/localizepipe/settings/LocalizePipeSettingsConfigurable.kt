@@ -111,14 +111,14 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             JCheckBox("Remove trailing '.' when source text has no trailing '.'").apply {
                 toolTipText = "Prevents model-added final dots when the original text does not end with a dot."
             }
-        allowBelowBarCheckBox = JCheckBox("Allow translating languages measured below the quality bar").apply {
-            toolTipText = "Off by default: a language the evaluation measures as failing is refused, " +
-                "with a per-language reason. Turn this on to translate it anyway."
+        allowBelowBarCheckBox = JCheckBox("Allow translating below-bar or unmeasured languages").apply {
+            toolTipText = "Off by default: a language measured below the quality bar, or without a " +
+                "measurement, is refused with a per-language reason. Turn this on to translate it anyway."
         }
         specificModelCombo = editableModelCombo(
             *ModelCatalogGenerated.families.filter { it.evaluated && !it.deprecated }.map { it.ollamaTag }.toTypedArray(),
         )
-        hybridRoutingRadio = JRadioButton("Use the hybrid choice above", true)
+        hybridRoutingRadio = JRadioButton("Use Small hybrid (recommended)", true)
         specificRoutingRadio = JRadioButton("Single model")
         ButtonGroup().apply {
             add(hybridRoutingRadio)
@@ -207,7 +207,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             .addLabeledComponent("Ollama runtime", ollamaRuntimeModeCombo)
             .panel
         val generationPanel = FormBuilder.createFormBuilder()
-            .addLabeledComponent("Temperature (fixed, for reproducibility)", temperatureSpinner)
+            .addLabeledComponent("Temperature (0 is the reference)", temperatureSpinner)
             .addLabeledComponent("Request timeout (seconds)", timeoutSecondsSpinner)
             .addLabeledComponent("Retry count", retryCountSpinner)
             .addComponent(removeAddedTrailingPeriodCheckBox)
@@ -238,7 +238,6 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
         val advancedPanel = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
-            border = BorderFactory.createTitledBorder("Advanced")
             add(advancedToggle)
             add(advancedBody)
         }
@@ -319,20 +318,15 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         projectSettings.trackSourceChanges = trackSourceChangesCheckBox.isSelected
         projectSettings.sourceLocaleTag = selectedSourceLocaleTag()
 
-        // Only when the user actually changed it. Writing the combo's current value unconditionally
-        // stamped SMALL_HYBRID over an absent mode on the first OK, so a freshly picked model was
-        // stored, displayed and never used - the hybrid resolves per language and never reads it.
         appSettings.ollamaBaseUrl = ollamaBaseUrlField.text.trim()
-        // D10: write exactly what the user chose. Substituting the machine recommendation here
-        // made "no model selected" unreachable from the UI and flipped auto-derived users to
-        // manual just by pressing OK (gate review 6, C1).
-        // The Models section writes the hybrid choice; Advanced ▸ Routing writes SPECIFIC plus the
-        // family behind it. Neither writes the other's mode, so a hybrid selection cannot silently
-        // replace a stored single-model choice (or the reverse).
-        modelsPanel?.applyMode()
+        // Advanced ▸ Routing is the one place the mode is chosen (the Models section no longer
+        // offers a second selector). Both directions are written: the "hybrid" radio also returns
+        // a stored SPECIFIC to Small hybrid, which previously did nothing on Apply.
         if (specificRoutingRadio.isSelected) {
             if (appSettings.routingMode != RoutingMode.SPECIFIC) appSettings.routingMode = RoutingMode.SPECIFIC
             appSettings.setOllamaModelFromUi(selectedModel(specificModelCombo))
+        } else {
+            if (appSettings.routingMode != RoutingMode.SMALL_HYBRID) appSettings.routingMode = RoutingMode.SMALL_HYBRID
         }
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
@@ -533,7 +527,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun settingsSnapshotFromUi(): SettingsSnapshot {
         return SettingsSnapshot(
-            routingMode = if (specificRoutingRadio.isSelected) RoutingMode.SPECIFIC else modelsPanel?.selectedMode() ?: appSettings().routingMode,
+            routingMode = if (specificRoutingRadio.isSelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID,
+            allowBelowBar = allowBelowBarCheckBox.isSelected,
             sourceLocaleTag = selectedSourceLocaleTag(),
             ollamaBaseUrl = ollamaBaseUrlField.text.trim().ifBlank { "http://127.0.0.1:11434" },
             ollamaModel = selectedModel(specificModelCombo).ifBlank { null },
@@ -551,6 +546,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         targetLocale: String,
     ): TestTranslationResult {
         val tempSettings = TranslationSettingsService().apply {
+            routingMode = snapshot.routingMode
             ollamaBaseUrl = snapshot.ollamaBaseUrl
             snapshot.ollamaModel?.let { ollamaModel = it }
             ollamaRuntimeMode = snapshot.ollamaRuntimeMode
@@ -558,6 +554,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             timeoutSecondsConfig = snapshot.timeoutSeconds
             retryCountConfig = snapshot.retryCount
             temperatureConfig = snapshot.temperature
+            setAllowBelowBarTranslationsFromUi(snapshot.allowBelowBar)
         }
 
         val probeRow = StringEntryRow(
@@ -733,11 +730,16 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
     private fun localeDisplayLabel(localeTag: String): String {
         val displayName = localeDisplayName(localeTag)
-        return if (displayName != localeTag) "$displayName ($localeTag)" else localeTag
+        return when {
+            displayName == localeTag -> localeTag
+            displayName.contains('(') || displayName.contains(')') -> "$displayName — $localeTag"
+            else -> "$displayName ($localeTag)"
+        }
     }
 
     private data class SettingsSnapshot(
         val routingMode: RoutingMode,
+        val allowBelowBar: Boolean,
         val sourceLocaleTag: String,
         val ollamaBaseUrl: String,
         /** Null means "no model selected" (D10): a snapshot must be able to say that. */

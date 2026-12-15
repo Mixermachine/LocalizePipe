@@ -209,11 +209,15 @@ class TranslationSettingsService :
         get() {
             val stored = state.routingModeName?.trim()?.takeIf { it.isNotEmpty() }
                 ?: return RoutingMode.SMALL_HYBRID
-            return RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
+            val parsed = RoutingMode.entries.firstOrNull { it.name.equals(stored, ignoreCase = true) }
                 // A non-blank value that does not parse (renamed constant, hand-edited file, a value
                 // from a newer build) must not silently drop a manually chosen model into a hybrid
                 // it will never be read from. Same rule as the migration, applied on read.
-                ?: if (state.ollamaModelManuallySelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID
+                ?: return if (state.ollamaModelManuallySelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID
+            // Extended hybrid is hidden from the wizard and the settings page until the heavy
+            // families are measured: a stored EXTENDED from an earlier build resolves to Small
+            // hybrid, which routes exactly the same measured small families at this delivery.
+            return if (parsed == RoutingMode.EXTENDED_HYBRID) RoutingMode.SMALL_HYBRID else parsed
         }
         set(value) {
             state.routingModeName = value.name

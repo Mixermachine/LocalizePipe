@@ -1,20 +1,25 @@
 package de.aarondietz.localizepipe.settings
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import de.aarondietz.localizepipe.settings.RoutingMode
 
 /**
  * Phase 3: the Models section's rules, asserted on the text a user reads.
  *
- * Layout is the render's job (the images were looked at); these are the facts behind it.
+ * Extended hybrid is hidden until the heavy families are measured: the section shows the two small
+ * families for Small hybrid, or the ONE family behind a stored single-model choice, and never
+ * offers 27B/35B as required or optional.
  */
 class SettingsModelsSectionTest : BasePlatformTestCase() {
 
     private fun panel(
         installed: Set<String> = emptySet(),
         storedMode: RoutingMode = RoutingMode.SMALL_HYBRID,
+        selectedModel: String? = null,
     ): SettingsModelsPanel {
-        val settings = TranslationSettingsService().apply { routingMode = storedMode }
+        val settings = TranslationSettingsService().apply {
+            routingMode = storedMode
+            selectedModel?.let { setOllamaModelFromUi(it) }
+        }
         return SettingsModelsPanel(project, settings).apply {
             installedTagsOverride = installed
             // reset()/reload() is what builds the rows; a panel that was never shown has none.
@@ -22,20 +27,26 @@ class SettingsModelsSectionTest : BasePlatformTestCase() {
         }
     }
 
-    fun testSmallHybridRequiresTwoFamiliesAndOffersTheOtherTwo() {
+    fun testSmallHybridRequiresTwoFamiliesAndOffersNoHeavyOnes() {
         val panel = panel()
 
         assertEquals(listOf("translategemma-12b", "index-translate-9b"), panel.requiredFamilyIds())
-        assertEquals(listOf("translategemma-27b", "index-translate-35b"), panel.optionalFamilyIds())
+        assertEquals(emptyList<String>(), panel.optionalFamilyIds())
         assertEquals(RoutingMode.SMALL_HYBRID, panel.selectedMode())
     }
 
-    fun testExtendedHybridRequiresAllFourAndOffersNothingElse() {
-        val panel = panel(storedMode = RoutingMode.EXTENDED_HYBRID)
+    fun testStoredExtendedResolvesToSmallBecauseExtendedIsHidden() {
+        val settings = TranslationSettingsService().apply { routingMode = RoutingMode.EXTENDED_HYBRID }
+        // The getter refuses the hidden mode: only Small hybrid and SPECIFIC remain.
+        assertEquals(RoutingMode.SMALL_HYBRID, settings.routingMode)
 
-        assertEquals(4, panel.requiredFamilyIds().size)
-        assertTrue(panel.optionalFamilyIds().isEmpty())
-        assertEquals(RoutingMode.EXTENDED_HYBRID, panel.selectedMode())
+        val panel = SettingsModelsPanel(project, settings).apply {
+            installedTagsOverride = emptySet()
+            reload()
+        }
+        assertEquals(listOf("translategemma-12b", "index-translate-9b"), panel.requiredFamilyIds())
+        assertEquals(emptyList<String>(), panel.optionalFamilyIds())
+        assertFalse(panel.isModified())
     }
 
     fun testEachRowSaysItsStateInWordsAndNeverAMark() {
@@ -55,49 +66,35 @@ class SettingsModelsSectionTest : BasePlatformTestCase() {
         assertEquals("installed · from Hugging Face", panel.stateByFamily()["index-translate-9b"])
     }
 
-    fun testTheGroupTotalIsPrintedAgainstTheRequirementNotFreeSpace() {
+    fun testTheGroupTotalIsRequiredStorageOnly() {
         val panel = panel(installed = setOf("translategemma:12b", "index-translate:9b"))
 
-        assertEquals("14.5 GB of 15 GB", panel.totalsText())
+        assertEquals("14.5 GB required", panel.totalsText())
     }
 
-    fun testTheMachineLineNeverMarksAModeAsFailed() {
-        // The section shows a sentence, not a verdict: no marks, no remedy, no caveat.
-        val panel = panel()
-        panel.select(RoutingMode.EXTENDED_HYBRID)
-
-        assertEquals(RoutingMode.EXTENDED_HYBRID, panel.selectedMode())
+    fun testStoredSingleModelRequiresOnlyItsChosenFamily() {
+        val settings = TranslationSettingsService().apply {
+            routingMode = RoutingMode.SPECIFIC
+            setOllamaModelFromUi("translategemma:27b")
+        }
+        val panel = SettingsModelsPanel(project, settings).apply {
+            installedTagsOverride = emptySet()
+            reload()
+        }
+        assertEquals(listOf("translategemma-27b"), panel.requiredFamilyIds())
+        assertEquals(emptyList<String>(), panel.optionalFamilyIds())
+        assertEquals(RoutingMode.SPECIFIC, panel.selectedMode())
+        assertFalse(panel.isModified())
     }
 
-    fun testChangingTheModeDownloadsNothingAndWritesOnlyOnApply() {
+    fun testChangingTheModeIsNotThisSectionsBusiness() {
         val settings = TranslationSettingsService().apply { routingMode = RoutingMode.SMALL_HYBRID }
         val panel = SettingsModelsPanel(project, settings).apply {
             installedTagsOverride = emptySet()
             reload()
         }
-
-        panel.select(RoutingMode.EXTENDED_HYBRID)
-
-        // Navigating the radio is not a write; apply() is.
+        assertFalse(panel.isModified())
+        // Visit the page and apply nothing: the stored hybrid is untouched.
         assertEquals(RoutingMode.SMALL_HYBRID, settings.routingMode)
-        assertTrue(panel.isModified())
-
-        panel.applyMode()
-
-        assertEquals(RoutingMode.EXTENDED_HYBRID, settings.routingMode)
-        assertFalse(panel.isModified())
-    }
-
-    fun testAStoredSingleModelChoiceIsNotClaimedOrOverwritten() {
-        val settings = TranslationSettingsService().apply { routingMode = RoutingMode.SPECIFIC }
-        val panel = SettingsModelsPanel(project, settings).apply {
-            installedTagsOverride = emptySet()
-            reload()
-        }
-
-        // The section represents hybrids only; SPECIFIC belongs to Advanced ▸ Routing.
-        assertFalse(panel.isModified())
-        panel.applyMode()
-        assertEquals(RoutingMode.SPECIFIC, settings.routingMode)
     }
 }

@@ -22,7 +22,7 @@ enum class RoutingMode(
     ),
     EXTENDED_HYBRID(
         label = "Extended hybrid",
-        description = "Pick the best measured model per language, including the heavy families.",
+        description = "Hidden until the heavy families are measured; resolves the measured small families only.",
     ),
     ;
 

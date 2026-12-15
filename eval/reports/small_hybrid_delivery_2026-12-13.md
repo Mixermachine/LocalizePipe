@@ -43,9 +43,12 @@ is re-run by one command (§7).
 - **RED (small hybrid, measured and below ACCEPTABLE):** 160 = **140 floor** (both small families measured, none
   reaches ACCEPTABLE) + **20 partial** (one small family unmeasured) + **0 capped**; **2 unmeasurable** (`sc`,
   `tk-Cyrl`). Recorded in `eval/steering/routing_small_hybrid_red_set.json` + `.sha256` (datasetId = contentHash).
-- **Runtime behaviour implemented (S6):** below-bar languages refused with the override hint; the 57 unmeasurable
-  cells refused by default (`red-57-unmeasurable`) unless `Allow translating below-bar languages` is enabled; the
-  38 partials refused by the four-family floor; the 8 capped list refused with an extended-mode hint.
+- **Runtime behaviour (fixed 2026-12-15):** every language whose best measured small-family cell is
+  NOT_RECOMMENDED is refused by default with the override hint — all **160 RED** (140 floor + 20 partial) in
+  Small hybrid and in Extended hybrid. The 2 unmeasurable targets (`sc`, `tk-Cyrl`) are refused by default
+  (`red-57-unmeasurable`); both refusals are overridden by `Allow translating below-bar or unmeasured languages`
+  (Settings ▸ Advanced ▸ Quality). Extended hybrid is **hidden** from the wizard and settings until the heavy
+  families are measured; a stored EXTENDED resolves to Small hybrid.
 - **22 of 25 unmeasured cells are in 23 languages** (21 languages missing one small cell, 2 languages missing
   both); the remaining cells are the heavy families.
 
@@ -87,8 +90,9 @@ prompt `v5-raw-delivery-and-named-language`, options recorded at temperature 0; 
    they are a declared rule, not cross-validated thresholds.
 3. **Judge same-bytes disagreement is real** (§3): 17 splits and 13/188 second-draw disagreements. No single-draw
    cell is ever selected; a 1–1 split with no third verdict is not settled.
-4. **Heavy families are unmeasured** (`heavy-families-contract`): heavy cells carry no harmRate; extended hybrid
-   does not resolve to a heavy family; RED floor requires four measured families so `UNSUPPORTED_LOCAL` is 0.
+4. **Heavy families are unmeasured** (`heavy-families-contract`): heavy cells carry no harmRate; no hybrid
+   resolves to a heavy family; Extended hybrid is hidden from the UI; `UNSUPPORTED_LOCAL` stays 0 because that
+   support state requires all four families measured.
 5. **25 small-family cells are unmeasured** for the three causes above; 23 languages carry at least one.
 6. **2 NONCANON_ONLY cells** got no canonical verdict (attempt cap), **6 cells** have no qualifying translation.
 
@@ -101,7 +105,7 @@ All green at hand-off:
 - `check_v3_source.js`, `check_rating_rule.js`, `check_judge_effort.js`, `check_operator_decisions.js`,
   `check_unmeasured_targets.js` (record now 2: `tk-Cyrl` and `sc`), `check_measurement_coverage.js --round=sweep-1`.
 - `generate_routing_kotlin.js --check` — 4 generated files match the export.
-- Kotlin suite: `gradlew test --no-build-cache --rerun-tasks` → **404 tests, 6 skipped (opt-in live), 0 failed**
+- Kotlin suite: `gradlew test --no-build-cache --rerun-tasks` → **407 tests, 6 skipped (opt-in live), 0 failed**
   (including `LanguageRoutingTest`, `RoutingSnapshotTest` golden regenerated, `ModePolicyTest`, `SeverityTest`,
   `ModelRoutingTest`, `LanguageEvidenceReportTest`, `TranslationPolicyTest`). The opt-in live spillover test
   (`HeavyModelSpilloverLiveTest`, needs the 22 GB 35B model) is environment-bound: with it enabled on the dev

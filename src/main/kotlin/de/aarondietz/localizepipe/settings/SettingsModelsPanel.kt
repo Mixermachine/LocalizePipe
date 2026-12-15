@@ -20,6 +20,7 @@ import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.onboarding.throughputLabel
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
+import de.aarondietz.localizepipe.ui.swing.WrappingText
 import java.awt.BorderLayout
 import java.awt.Component
 import java.awt.Dimension
@@ -27,13 +28,11 @@ import java.awt.FlowLayout
 import java.awt.Font
 import javax.swing.BorderFactory
 import javax.swing.BoxLayout
-import javax.swing.ButtonGroup
 import javax.swing.JButton
 import javax.swing.JCheckBox
 import javax.swing.JLabel
 import javax.swing.JPanel
 import javax.swing.JComponent
-import javax.swing.JRadioButton
 import javax.swing.SwingConstants
 import javax.swing.SwingUtilities
 
@@ -74,12 +73,17 @@ internal class SettingsModelsPanel(
 ) {
     private val machineSummary = JLabel()
     private val machineWarning = JLabel()
-    private val smallRadio = JRadioButton("Small hybrid", true)
-    private val extendedRadio = JRadioButton("Extended hybrid")
+    private val modeLabel = JLabel("Small hybrid — better of 9B and 12B per language")
+    private val heavyNote = WrappingText(
+        "Heavy models (27B, 35B) are not routed until measured.",
+        wrapWidth = 540,
+        maximumWidth = 620,
+    ).apply {
+        foreground = JBColor.GRAY
+        font = font.deriveFont(font.size2D - 1f)
+    }
     private val requiredHeader = JLabel("Required")
     private val requiredRows = JPanel()
-    private val optionalHeader = JLabel("Only used by Extended hybrid")
-    private val optionalRows = JPanel()
     private val groupTotals = JLabel()
     private val otherModelsToggle = JCheckBox("Other models in Ollama")
     private val otherModelsPanel = JPanel()
@@ -116,22 +120,18 @@ internal class SettingsModelsPanel(
     val component: JPanel = build()
 
     private fun build(): JPanel {
+        // Extended hybrid is hidden until the heavy families are measured: the only hybrid offered
+        // is Small, and no heavy model is required or suggested.
         val selector = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
-            add(smallRadio.apply { text = "Small hybrid — 9B + 12B, the better one per language" })
-            add(extendedRadio.apply { text = "Extended hybrid — adds 27B + 35B for the languages where they win" })
+            add(modeLabel)
+            add(heavyNote)
             components.filterIsInstance<JComponent>().forEach { it.alignmentX = Component.LEFT_ALIGNMENT }
+            maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
         }
-        ButtonGroup().apply {
-            add(smallRadio)
-            add(extendedRadio)
-        }
-        smallRadio.addActionListener { onModeSelected() }
-        extendedRadio.addActionListener { onModeSelected() }
 
         requiredRows.layout = BoxLayout(requiredRows, BoxLayout.Y_AXIS)
-        optionalRows.layout = BoxLayout(optionalRows, BoxLayout.Y_AXIS)
         otherModelsPanel.layout = BoxLayout(otherModelsPanel, BoxLayout.Y_AXIS)
         otherModelsPanel.isVisible = false
         otherModelsToggle.addActionListener { otherModelsPanel.isVisible = otherModelsToggle.isSelected; component.revalidate(); component.repaint() }
@@ -141,16 +141,13 @@ internal class SettingsModelsPanel(
             isOpaque = false
             border = BorderFactory.createTitledBorder("Models")
             add(FormBuilder.createFormBuilder().addComponent(JLabel("How models are chosen")).panel)
-            add(JLabel("Each language uses the smallest installed model that measures well enough."))
-            selector.isVisible = showModeSelector
-            add(selector)
+            add(JLabel("Each language uses the best measured installed model."))
+            if (showModeSelector) add(selector)
             add(javax.swing.JSeparator())
             add(requiredHeader)
             add(requiredRows)
             add(groupTotals)
             add(javax.swing.JSeparator())
-            add(optionalHeader)
-            add(optionalRows)
             add(otherModelsToggle)
             add(otherModelsPanel)
             add(javax.swing.Box.createVerticalGlue())
@@ -184,36 +181,20 @@ internal class SettingsModelsPanel(
 
     // ---------------------------------------------------------------- state in, state out
 
-    /** Mode currently selected in this section, which is always a hybrid. */
-    fun selectedMode(): RoutingMode = modeOverride
-        ?: if (extendedRadio.isSelected) RoutingMode.EXTENDED_HYBRID else RoutingMode.SMALL_HYBRID
+    /** The mode this section represents: the wizard's override, or the stored product mode. */
+    fun selectedMode(): RoutingMode = modeOverride ?: settings.routingMode
 
-    /** True when the section disagrees with the stored mode, for the configurable's isModified. */
-    fun isModified(): Boolean {
-        // A wizard's mode is not a pending settings edit: it commits through the wizard, not Apply.
-        if (modeOverride != null) return false
-        val stored = settings.routingMode
-        // SPECIFIC is Advanced's business: this section does not claim to represent it.
-        if (!stored.isHybrid) return false
-        return stored != selectedMode()
-    }
-
-    fun applyMode() {
-        if (modeOverride != null) return
-        val stored = settings.routingMode
-        // Same rule as the rest of the page: only an actual change is written, so a hybrid choice is
-        // never stamped over a stored SPECIFIC the user did not touch here.
-        if (stored.isHybrid && stored != selectedMode()) {
-            settings.routingMode = selectedMode()
-        }
-    }
+    /** The mode or model choice here is never a pending edit: Advanced ▸ Routing owns the mode. */
+    fun isModified(): Boolean = false
 
     fun reload() {
-        val stored = modeOverride ?: settings.routingMode
-        smallRadio.isSelected = stored != RoutingMode.EXTENDED_HYBRID
-        extendedRadio.isSelected = stored == RoutingMode.EXTENDED_HYBRID
-        smallRadio.isEnabled = stored.isHybrid
-        extendedRadio.isEnabled = stored.isHybrid
+        val mode = selectedMode()
+        if (!mode.isHybrid) {
+            modeLabel.text = "Single model — chosen in Advanced ▸ Routing"
+        } else {
+            modeLabel.text = "Small hybrid — better of 9B and 12B per language"
+        }
+        heavyNote.isVisible = mode.isHybrid
         rebuildRows()
         refreshMachineLine()
         refreshInstalledModels()
@@ -224,52 +205,35 @@ internal class SettingsModelsPanel(
         generation++
     }
 
-    private fun onModeSelected() {
-        // A mode change downloads nothing and stops nothing: it only changes what is REQUIRED.
-        rebuildRows()
-        refreshMachineLine()
-    }
-
     // ---------------------------------------------------------------- rows
 
     private fun familiesFor(mode: RoutingMode): Pair<List<GeneratedModelFamily>, List<GeneratedModelFamily>> {
-        if (modeOverride == null && !mode.isHybrid) {
+        if (!mode.isHybrid) {
             // A stored single-model choice needs ONE family, and that family need not be one of the
             // hybrids' - drawing Small's pair here said "Required by Small hybrid" about the wrong
             // models.
             val chosen = settings.selectedFamilyId()?.let { ModelCatalogGenerated.family(it) }
             return listOfNotNull(chosen) to emptyList()
         }
-        val requiredIds = mode.familyIds
-        val required = requiredIds.mapNotNull { ModelCatalogGenerated.family(it) }
-        val optional = if (mode == RoutingMode.SMALL_HYBRID) {
-            ModelCatalogGenerated.extendedHybridFamilies
-                .filter { it !in requiredIds }
-                .mapNotNull { ModelCatalogGenerated.family(it) }
-        } else {
-            emptyList()
-        }
-        return required to optional
+        // Heavy families are unmeasured and never routed at this delivery, so no hybrid requires or
+        // offers them.
+        val required = ModelCatalogGenerated.smallHybridFamilies.mapNotNull { ModelCatalogGenerated.family(it) }
+        return required to emptyList()
     }
 
     private fun rebuildRows() {
         val mode = selectedMode()
-        val (required, optional) = familiesFor(mode)
+        val (required, _) = familiesFor(mode)
         rows.clear()
         requiredRows.removeAll()
-        optionalRows.removeAll()
 
-        requiredHeader.text = if (modeOverride == null && !mode.isHybrid) {
+        requiredHeader.text = if (!mode.isHybrid) {
             "Required by Single model"
         } else {
-            "Required by ${mode.label.replace(" (recommended)", "")}"
+            "Required by Small hybrid"
         }
         requiredHeader.font = requiredHeader.font.deriveFont(Font.BOLD)
-        optionalHeader.font = optionalHeader.font.deriveFont(Font.BOLD)
         for (family in required) requiredRows.add(buildRow(family))
-        optionalHeader.isVisible = optional.isNotEmpty()
-        optionalRows.isVisible = optional.isNotEmpty()
-        for (family in optional) optionalRows.add(buildRow(family))
 
         component.revalidate()
         component.repaint()
@@ -353,8 +317,11 @@ internal class SettingsModelsPanel(
         val mode = selectedMode()
         val required = familiesFor(mode).first
         val requiredGb = required.sumOf { it.storageGb }
-        val requirement = HardwareRequirements.forMode(mode)
-        groupTotals.text = "${trimGb(requiredGb)} GB of ${trimGb(requirement.diskGb)} GB"
+        groupTotals.text = if (required.isEmpty()) {
+            "No model selected in Advanced ▸ Routing"
+        } else {
+            "${trimGb(requiredGb)} GB required"
+        }
         groupTotals.foreground = JBColor.GRAY
         refreshOtherModels(tags)
         // Visibility toggles change the preferred width of the detail line; without this the label
@@ -364,7 +331,9 @@ internal class SettingsModelsPanel(
     }
 
     private fun refreshOtherModels(tags: Set<String>) {
-        val managed = ModelCatalogGenerated.families.map { it.familyId }.toSet()
+        // Anything not in the rows this page shows is "other" — including installed heavy models,
+        // which are not routed at this delivery and must stay visible rather than vanish.
+        val managed = familiesFor(selectedMode()).first.map { it.familyId }.toSet()
         val other = tags.filter { tag ->
             val family = ModelRouting.familyForTag(tag)
             family == null || family.familyId !in managed || family.deprecated
@@ -385,12 +354,9 @@ internal class SettingsModelsPanel(
         val (memory, disk) = machineOverride
             ?: (TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble() to
                 TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble())
-        machineSummary.toolTipText = TranslateGemmaSizingGuide.guidanceHtml(
-            totalSystemRamGb = memory?.toLong(),
-            recommendedSize = TranslateGemmaSizingGuide.recommendedSize(memory?.toLong()),
-            availableStorageGb = disk?.toLong(),
-            selectedModelId = null,
-        )
+        // No sizing-guide tooltip here: it still recommended translategemma:27b on 32 GB machines,
+        // which contradicts the measured hybrid and the heavy-families contract.
+        machineSummary.toolTipText = null
         machineSummary.text = buildString {
             append(memory?.let { "${trimGb(it)} GB memory" } ?: "memory unknown")
             append(" · ")
@@ -398,7 +364,8 @@ internal class SettingsModelsPanel(
         }
         // One advisory sentence, only for the axes that fail. No marks, no remedy, no caveat: those
         // belong to the wizard, where a user can act on them.
-        val requirement = HardwareRequirements.forMode(selectedMode())
+        val mode = selectedMode()
+        val requirement = HardwareRequirements.forMode(mode, settings.selectedFamilyId())
         val report: HardwareReport = requirement.evaluate(memory, disk)
         if (report.isMet) {
             machineWarning.isVisible = false
@@ -567,14 +534,6 @@ internal class SettingsModelsPanel(
 
     /** Test seam: the one shortfall sentence, empty when the machine meets the mode's requirement. */
     internal fun machineWarningText(): String = if (machineWarning.isVisible) machineWarning.text else ""
-
-    /** Test seam: what a radio click does, without reaching into Swing from the test. */
-    internal fun select(mode: RoutingMode) {
-        extendedRadio.isSelected = mode == RoutingMode.EXTENDED_HYBRID
-        smallRadio.isSelected = mode != RoutingMode.EXTENDED_HYBRID
-        rebuildRows()
-        refreshMachineLine()
-    }
 
     internal fun requiredFamilyIds(): List<String> = familiesFor(selectedMode()).first.map { it.familyId }
 

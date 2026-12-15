@@ -91,7 +91,7 @@ object LanguageEvidenceReport {
         return buildString {
             append("<html><body style='width: 460px;'>")
             append("<b>${escape(report.displayName)} (${escape(report.tag)})</b><br>")
-            append("Support: <b>${escape(report.support)}</b>")
+            append("Support: <b>${escape(humanLabel(report.support))}</b>")
             report.bestFamily?.let { append(" &middot; best measured: ${escape(displayNameOf(it))}") }
             report.minSufficientFamily?.let { append(" &middot; smallest sufficient: ${escape(displayNameOf(it))}") }
             append("<br><br><table cellspacing='0' cellpadding='2'>")
@@ -100,7 +100,7 @@ object LanguageEvidenceReport {
                 append("<tr>")
                 append("<td>${escape(row.displayName)}${if (row.deprecated) " (deprecated)" else ""}</td>")
                 append("<td>${row.harmRate?.let { fmtHarmRate(it) } ?: "&mdash;"}</td>")
-                append("<td>${if (row.evidence == "measured") escape(row.tier) else "not measured"}</td>")
+                append("<td>${if (row.evidence == "measured") escape(humanLabel(row.tier)) else "not measured"}</td>")
                 append("<td>${fmt(row.storageGb)} GB${row.runtimeGb?.let { " / " + fmt(it) + " GB runtime" } ?: ""}</td>")
                 append("</tr>")
                 if (row.knockout && !row.knockoutReason.isNullOrBlank()) {
@@ -147,6 +147,10 @@ object LanguageEvidenceReport {
     private fun fmt(value: Double): String = String.format(Locale.ROOT, "%.1f", value)
 
     private fun fmtHarmRate(value: Double): String = String.format(Locale.ROOT, "%.4f", value)
+
+    /** Enum names are data; a user reads "Not recommended", not "NOT_RECOMMENDED". */
+    private fun humanLabel(value: String): String =
+        value.lowercase().replace('_', ' ').replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.ROOT) else it.toString() }
 
     private fun escape(value: String): String = value
         .replace("&", "&amp;")
