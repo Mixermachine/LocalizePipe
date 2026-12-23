@@ -99,6 +99,92 @@ class LocalizePipeSettingsStoreTest {
     }
 
     @Test
+    fun parsesInstructionModesAndLegacyExplicitInstructions() {
+        val rawJson = """
+            {
+              "languages": {
+                "ar": { "instructions": "Use concise Arabic.", "instructionMode": "append" },
+                "be": { "instructions": "Use concise Belarusian.", "instructionMode": "overwrite" },
+                "fr": { "instructions": "Legacy replacement." },
+                "de": { "disabled": true, "instructionMode": "append" }
+              }
+            }
+        """.trimIndent()
+
+        val settings = LocalizePipeSettingsStore.parse(rawJson)
+        assertEquals(InstructionMode.APPEND, settings.languages["ar"]?.instructionMode)
+        assertEquals(InstructionMode.OVERWRITE, settings.languages["be"]?.instructionMode)
+        assertEquals("Legacy replacement.", settings.languages["fr"]?.instructions)
+        assertEquals(InstructionMode.OVERWRITE, settings.languages["fr"]?.instructionMode)
+        assertNull(settings.languages["de"]?.instructions)
+        // Mode is ignored/canonicalized when no instructions exist: a disabled-only entry is not
+        // an overwrite or append choice.
+        assertEquals(InstructionMode.OVERWRITE, settings.languages["de"]?.instructionMode)
+    }
+
+    @Test
+    fun invalidInstructionModeFallsBackToOverwriteWhenInstructionsExist() {
+        val rawJson = """
+            {
+              "languages": {
+                "ar": { "instructions": "Use concise Arabic.", "instructionMode": "bogus" }
+              }
+            }
+        """.trimIndent()
+        val settings = LocalizePipeSettingsStore.parse(rawJson)
+        assertEquals(InstructionMode.OVERWRITE, settings.languages["ar"]?.instructionMode)
+    }
+
+    @Test
+    fun serializesInstructionModeOnlyWithInstructions() {
+        val append = LanguageSettings(
+            instructions = "  Use concise Arabic.  ",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.APPEND,
+        )
+        val overwrite = LanguageSettings(instructions = "Use concise Belarusian.")
+        val noInstructions = LanguageSettings(disabled = true, instructionMode = InstructionMode.APPEND)
+        val blankInstructions = LanguageSettings(instructions = "   ", instructionMode = InstructionMode.APPEND)
+        val json = LocalizePipeSettingsStore.serialize(
+            LocalizePipeSettings(
+                languages = mapOf("ar" to append, "be" to overwrite, "de" to noInstructions, "fr" to blankInstructions),
+            ),
+        )
+
+        assertTrue(json, json.contains("\"instructionMode\": \"append\""))
+        assertTrue(json, json.contains("\"instructionMode\": \"overwrite\""))
+        assertTrue(json, json.contains("\"instructions\": \"Use concise Arabic.\""))
+        assertFalse(
+            "disabled-only entry must not serialize a mode: $json",
+            Regex("\"de\"\\s*:\\s*\\{[^}]*instructionMode").containsMatchIn(json),
+        )
+        assertFalse("blank instructions must not survive: $json", json.contains("\"fr\""))
+
+        val roundTripped = LocalizePipeSettingsStore.parse(json)
+        assertEquals(append.copy(instructions = "Use concise Arabic."), roundTripped.languages["ar"])
+        assertEquals(overwrite, roundTripped.languages["be"])
+        assertNull(roundTripped.languages["de"]?.instructionMode?.takeIf { it != InstructionMode.OVERWRITE })
+        assertNull(roundTripped.languages["fr"])
+    }
+
+    @Test
+    fun legacyLoadSaveLoadKeepsOverwrite() {
+        val rawJson = """
+            {
+              "languages": {
+                "ar": { "instructions": "Legacy explicit instruction." }
+              }
+            }
+        """.trimIndent()
+        val first = LocalizePipeSettingsStore.parse(rawJson)
+        val rewritten = LocalizePipeSettingsStore.serialize(first)
+        assertTrue(rewritten, rewritten.contains("\"instructionMode\": \"overwrite\""))
+        val second = LocalizePipeSettingsStore.parse(rewritten)
+        assertEquals("Legacy explicit instruction.", second.languages["ar"]?.instructions)
+        assertEquals(InstructionMode.OVERWRITE, second.languages["ar"]?.instructionMode)
+    }
+
+    @Test
     fun serializesOmittingDefaultEntries() {
         val settings = LocalizePipeSettings(
             languages = mapOf(

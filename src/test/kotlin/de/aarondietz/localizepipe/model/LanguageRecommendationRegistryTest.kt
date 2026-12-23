@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.model
 
+import de.aarondietz.localizepipe.generated.SteeringGenerated
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -77,6 +78,60 @@ class LanguageRecommendationRegistryTest {
         assertEquals(RecommendationSeverity.RECOMMENDATION, bjn?.severity)
         assertTrue(bjn!!.infoMessage.contains("multiple scripts"))
         assertTrue(bjn.infoMessage.contains("prevent the model from switching between alphabets"))
+    }
+
+    @Test
+    fun suppliedDirectiveUsesTheRuntimeResolutionForScriptRows() {
+        // sr-ME has its own directive; displayTag aliases sr-me to cnr-Latn. The old helper
+        // returned the wrong (cnr-Latn) text for the shipped sr-ME row.
+        val raw = SteeringGenerated.directive("sr-ME")
+        val aliased = SteeringGenerated.directive("cnr-Latn")
+        assertNotNull(raw)
+        assertNotNull(aliased)
+        assertNotEquals("fixture assumption: sr-ME and cnr-Latn differ", raw, aliased)
+        val supplied = LanguageRecommendationRegistry.suppliedDirective("sr-ME")
+        assertNotNull(supplied)
+        assertEquals(raw, supplied!!.text)
+        assertEquals("sr-ME", supplied.localeTag)
+        assertEquals("SUPPLIED@${SteeringGenerated.DATASET_VERSION}", supplied.provenance)
+    }
+
+    @Test
+    fun measuredDirectiveResolvesTheEffectiveOverrideTagFirst() {
+        // cnr row + cnr-Latn override: runtime resolves the effective tag first.
+        val expected = SteeringGenerated.directive("cnr-Latn")
+        assertNotNull(expected)
+        val resolved = LanguageRecommendationRegistry.measuredDirective("cnr-Latn", "cnr")
+        assertNotNull(resolved)
+        assertEquals(expected, resolved!!.text)
+        assertEquals("cnr-Latn", resolved.localeTag)
+        assertEquals("SUPPLIED@${SteeringGenerated.DATASET_VERSION}", resolved.provenance)
+    }
+
+    @Test
+    fun measuredDirectiveFallsBackToDisplayTag() {
+        val expected = SteeringGenerated.directive("he")
+        assertNotNull("fixture assumption: he has a directive", expected)
+        val resolved = LanguageRecommendationRegistry.measuredDirective("iw", "iw")
+        assertNotNull(resolved)
+        assertEquals(expected, resolved!!.text)
+    }
+
+    @Test
+    fun measuredDirectiveIsNullWhenNoDirectiveExists() {
+        assertNull(LanguageRecommendationRegistry.measuredDirective("aa", "aa"))
+        assertNull(LanguageRecommendationRegistry.measuredDirective("", ""))
+        assertNull(LanguageRecommendationRegistry.measuredDirective(null, null))
+    }
+
+    @Test
+    fun measuredFamilyDirectivesAreLimitedToTheApplicableTags() {
+        val resolved = LanguageRecommendationRegistry.measuredFamilyDirectives("cnr-Latn", "cnr")
+        val allowed = setOf("cnr-Latn", "cnr", "sr-ME")
+        assertTrue(resolved.all { it.first in allowed })
+        for ((tag, familyId, text) in resolved) {
+            assertEquals(SteeringGenerated.directive(tag, familyId), text)
+        }
     }
 
     @Test

@@ -1,9 +1,11 @@
 package de.aarondietz.localizepipe.translation.service
 
 import de.aarondietz.localizepipe.generated.SteeringGenerated
+import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -37,9 +39,57 @@ class SteeringInjectionTest {
     }
 
     @Test
-    fun aBlankProjectInstructionIsTreatedAsAbsent() {
-        val blank = LanguageSettings(instructions = "   ", instructionsProvenance = "CUSTOM")
-        assertEquals(SteeringGenerated.directive("be"), service.resolveInstructions(blank, "be", "be"))
+    fun explicitInstructionsDefaultToLegacyOverwrite() {
+        val custom = LanguageSettings(instructions = "Use our brand voice.")
+        assertEquals(InstructionMode.OVERWRITE, custom.instructionMode)
+        val measured = SteeringGenerated.directive("be")!!
+        assertNotEquals(measured, service.resolveInstructions(custom, "be", "be"))
+    }
+
+    @Test
+    fun appendModeAddsCustomInstructionsAfterMeasuredDirective() {
+        val measured = SteeringGenerated.directive("be")!!
+        val custom = LanguageSettings(
+            instructions = "Use our brand voice.",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.APPEND,
+        )
+        assertEquals("$measured\nUse our brand voice.", service.resolveInstructions(custom, "be", "be"))
+    }
+
+    @Test
+    fun appendModeUsesTheResolvedPerModelDirective() {
+        val measuredForFamily = SteeringGenerated.directive("be", "translategemma-12b")
+            ?: SteeringGenerated.directive("be")
+        assertNotNull(measuredForFamily)
+        val custom = LanguageSettings(instructions = "Keep file names.", instructionMode = InstructionMode.APPEND)
+        assertEquals(
+            "$measuredForFamily\nKeep file names.",
+            service.resolveInstructions(custom, "be", "be", "translategemma-12b"),
+        )
+    }
+
+    @Test
+    fun appendModeWithoutAMeasuredDirectiveReturnsJustTheCustomText() {
+        val uncovered = (1..231).map { "zz$it" }.firstOrNull { SteeringGenerated.directive(it) == null } ?: "zz-none"
+        val custom = LanguageSettings(instructions = "Use our brand voice.", instructionMode = InstructionMode.APPEND)
+        assertEquals("Use our brand voice.", service.resolveInstructions(custom, uncovered, uncovered))
+    }
+
+    @Test
+    fun overwriteModeReplacesTheMeasuredDirectiveForEveryFamily() {
+        val measured = SteeringGenerated.directive("be")!!
+        val custom = LanguageSettings(instructions = "Use our brand voice.", instructionMode = InstructionMode.OVERWRITE)
+        assertNotEquals(measured, service.resolveInstructions(custom, "be", "be", "translategemma-12b"))
+        assertEquals("Use our brand voice.", service.resolveInstructions(custom, "be", "be", "translategemma-12b"))
+    }
+
+    @Test
+    fun aBlankProjectInstructionIsTreatedAsAbsentInBothModes() {
+        for (mode in InstructionMode.values()) {
+            val blank = LanguageSettings(instructions = "   ", instructionsProvenance = "CUSTOM", instructionMode = mode)
+            assertEquals(SteeringGenerated.directive("be"), service.resolveInstructions(blank, "be", "be"))
+        }
     }
 
     @Test

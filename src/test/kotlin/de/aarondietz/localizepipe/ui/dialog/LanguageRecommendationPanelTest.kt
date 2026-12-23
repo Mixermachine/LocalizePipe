@@ -60,6 +60,30 @@ class LanguageRecommendationPanelTest {
     }
 
     @Test
+    fun instructionOnlyRecommendationTracksAppliedTextNotTheOverrideTag() {
+        val rec = LanguageRecommendation(
+            localeTag = "ar",
+            recommendedInstructions = "Directive text.",
+            infoMessage = "A measured steering directive exists for this language.",
+        )
+        val panel = LanguageRecommendationPanel(preferredContentWidth = null, showActionLink = true)
+
+        panel.setRecommendation(rec, currentOverride = null, currentInstructions = null)
+        assertFalse(findComponent(panel, JLabel::class.java) { it.text?.contains("Applied:") == true } != null)
+        val action = findComponent(panel, javax.swing.JButton::class.java) { it.text == "Apply recommendation" }
+        assertNotNull(action)
+        assertTrue(action!!.isVisible)
+
+        panel.setRecommendation(rec, currentOverride = null, currentInstructions = "Directive text.")
+        assertNotNull(findComponent(panel, JLabel::class.java) { it.text?.contains("Applied:") == true })
+        assertFalse(action.isVisible)
+
+        panel.setRecommendation(rec, currentOverride = null, currentInstructions = "Different custom text")
+        assertNull(findComponent(panel, JLabel::class.java) { it.text?.contains("Applied:") == true })
+        assertFalse("Apply link must not be offered over existing custom text", action.isVisible)
+    }
+
+    @Test
     fun escapesApostropheSafelyUsingHtmlEntity() {
         val panel = LanguageRecommendationPanel(preferredContentWidth = null, showActionLink = false)
         val rec = LanguageRecommendation(

@@ -1,6 +1,5 @@
 package de.aarondietz.localizepipe.model
 
-import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
 import de.aarondietz.localizepipe.generated.SteeringGenerated
 
 enum class RecommendationSeverity {
@@ -155,22 +154,56 @@ object LanguageRecommendationRegistry {
     }
 
     /**
+     * Resolve the measured directive exactly as the translation path does: raw effective tag,
+     * raw row tag, then the display-tag fallback, with the family's text preferred when one was
+     * measured for that model. A caller with no override passes the same tag for both locale
+     * arguments. Returns null when no directive exists, never an empty placeholder.
+     */
+    fun measuredDirective(
+        effectiveLocaleTag: String?,
+        rowLocaleTag: String? = effectiveLocaleTag,
+        familyId: String? = null,
+    ): SuppliedDirective? {
+        val effective = effectiveLocaleTag?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val row = rowLocaleTag?.trim()?.takeIf { it.isNotEmpty() }
+        fun lookup(tag: String): String? = SteeringGenerated.directive(tag, familyId)
+        val text = lookup(effective)
+            ?: row?.takeIf { it != effective }?.let(::lookup)
+            ?: LanguageTagResolver.displayTag(effective)?.takeIf { it != effective }?.let(::lookup)
+            ?: return null
+        return SuppliedDirective(
+            localeTag = effective,
+            text = text,
+            provenance = "SUPPLIED@${SteeringGenerated.DATASET_VERSION}",
+        )
+    }
+
+    /**
+     * Any per-model measured texts applicable to the same row, for the dialog to disclose that
+     * the language-level text below is not the whole steering when future data adds them.
+     */
+    fun measuredFamilyDirectives(
+        effectiveLocaleTag: String?,
+        rowLocaleTag: String? = effectiveLocaleTag,
+    ): List<Triple<String, String, String>> {
+        val effective = effectiveLocaleTag?.trim()?.takeIf { it.isNotEmpty() } ?: return emptyList()
+        val row = rowLocaleTag?.trim()?.takeIf { it.isNotEmpty() }
+        val candidates = listOfNotNull(
+            effective,
+            row,
+            LanguageTagResolver.displayTag(effective),
+        ).distinct()
+        return SteeringGenerated.familyDirectives.filter { it.first in candidates }
+    }
+
+    /**
      * D-6: the measured directive for a language, whether or not it also has an advisory.
      *
      * 119 tags ship a directive; the other 112 have none and must stay distinguishable from
      * "not looked at yet", which is why this returns null rather than an empty string.
      */
-    fun suppliedDirective(localeTag: String?): SuppliedDirective? {
-        val canonical = LanguageTagResolver.displayTag(localeTag)
-            ?: LanguageTagResolver.canonicalTag(localeTag)
-            ?: return null
-        val text = SteeringGenerated.directive(canonical) ?: return null
-        return SuppliedDirective(
-            localeTag = canonical,
-            text = text,
-            provenance = "SUPPLIED@${LanguageRoutingGenerated.DATASET_VERSION}",
-        )
-    }
+    fun suppliedDirective(localeTag: String?): SuppliedDirective? =
+        measuredDirective(localeTag, localeTag)
 
     /** Number of tags that ship a measured directive; 0 means the table was not generated. */
     fun suppliedDirectiveCount(): Int = SteeringGenerated.count

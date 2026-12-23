@@ -300,14 +300,23 @@ class TranslationApplier(private val project: Project) {
         ): LocalizePipeSettings {
             val updatedLanguages = existingSettings.languages.toMutableMap()
             val existing = updatedLanguages[localeTag]
+            val initialInstructions = initialSettings.instructions?.trim()?.takeIf { it.isNotEmpty() }
             updatedLanguages[localeTag] = if (existing != null) {
                 existing.copy(
                     translationLocaleTag = initialSettings.translationLocaleTag ?: existing.translationLocaleTag,
-                    instructions = initialSettings.instructions ?: existing.instructions,
+                    instructions = if (initialInstructions != null) initialInstructions else existing.instructions,
+                    instructionsProvenance = if (initialInstructions != null) {
+                        initialSettings.instructionsProvenance
+                    } else {
+                        existing.instructionsProvenance
+                    },
+                    instructionMode = if (initialInstructions != null) initialSettings.instructionMode else existing.instructionMode,
                     disabled = initialSettings.disabled || existing.disabled,
                 )
+            } else if (initialInstructions == null) {
+                initialSettings.copy(instructions = null, instructionsProvenance = null)
             } else {
-                initialSettings
+                initialSettings.copy(instructions = initialInstructions)
             }
             return LocalizePipeSettings(languages = updatedLanguages)
         }

@@ -3,11 +3,12 @@ package de.aarondietz.localizepipe.translation.service
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.progress.ProcessCanceledException
 import de.aarondietz.localizepipe.generated.SteeringGenerated
-import de.aarondietz.localizepipe.model.LanguageTagResolver
+import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
 import de.aarondietz.localizepipe.model.LocaleDisplayUtil
 import de.aarondietz.localizepipe.model.SeverityEvaluator
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
+import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
@@ -317,14 +318,12 @@ class LocalAiTranslationService(
     /**
      * D18: the instruction sent to the model.
      *
-     * Precedence is explicit-over-measured. A project's own instruction wins, because it is the
-     * only place a user can express intent the dataset cannot know. Otherwise the measured
-     * directive is used, which is what the routing scores were produced under — before this,
-     * production translated with no instruction at all while the tables justified their choices
-     * with steered scores, so the data and the execution path disagreed.
+     * The measured directive is the baseline (shared resolver, per-model first). A project's own
+     * instruction either appends to it (`APPEND`) or replaces it (`OVERWRITE`, the legacy default).
+     * A blank custom instruction is treated as absent, so the measured steering is untouched.
      *
-     * The fallback is deliberately transient: it is not written into the project settings, so a
-     * dataset refresh silently improves prompts without editing the user's file.
+     * The measured fallback is deliberately transient: it is not written into the project settings,
+     * so a dataset refresh silently improves prompts without editing the user's file.
      */
     internal fun resolveInstructions(
         langSettings: LanguageSettings?,
@@ -332,18 +331,16 @@ class LocalAiTranslationService(
         rowLocaleTag: String,
         familyId: String? = null,
     ): String? {
-        val explicit = langSettings?.instructions?.takeIf { it.isNotBlank() }
-        if (explicit != null) return explicit
-        // Per-model first: the same language can ship two different texts, one per model family, because the text
-        // that beats the incumbent on one is often the text that loses on the other. directive(tag, null) is the
-        // language-level text, so the older language-only path keeps its exact behaviour.
-        val generated = SteeringGenerated.directive(effectiveLocaleTag, familyId)
-            ?: SteeringGenerated.directive(rowLocaleTag, familyId)
-            ?: LanguageTagResolver.displayTag(effectiveLocaleTag)?.let { SteeringGenerated.directive(it, familyId) }
+        val custom = langSettings?.instructions?.trim()?.takeIf { it.isNotEmpty() }
+        val generated = LanguageRecommendationRegistry.measuredDirective(effectiveLocaleTag, rowLocaleTag, familyId)?.text
         if (generated != null) {
             LOG.debug("Using measured steering directive for '$effectiveLocaleTag' from ${SteeringGenerated.DATASET_VERSION}")
         }
-        return generated
+        if (custom == null) return generated
+        return when (langSettings.instructionMode) {
+            InstructionMode.OVERWRITE -> custom
+            InstructionMode.APPEND -> if (generated.isNullOrBlank()) custom else "$generated\n$custom"
+        }
     }
 
     private fun checkCanceled(shouldCancel: () -> Boolean) {

@@ -11,10 +11,12 @@ import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBRadioButton
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.util.ui.JBUI
+import de.aarondietz.localizepipe.generated.SteeringGenerated
 import de.aarondietz.localizepipe.model.LanguageAddTarget
 import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
 import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.localeDisplayName
+import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
 import java.awt.BorderLayout
@@ -29,6 +31,29 @@ internal data class AddLanguageRequest(
     val targetIds: Set<String>,
     val initialSettings: LanguageSettings? = null,
 )
+
+/**
+ * Initial settings written when the add-language dialog has the recommendation checkbox ticked.
+ * Recommended text is a complete steering replacement, so it carries OVERWRITE and the stored
+ * recommendation provenance with it; an override-only recommendation leaves instructions null.
+ */
+internal fun initialSettingsForRecommendation(localeTag: String): LanguageSettings? {
+    val rec = LanguageRecommendationRegistry.findRecommendation(localeTag)
+        ?: LanguageRecommendationRegistry.directiveRecommendation(localeTag)
+        ?: return null
+    val instructions = rec.recommendedInstructions?.trim()?.takeIf { it.isNotEmpty() }
+    if (rec.recommendedOverrideTag == null && instructions == null) return null
+    return LanguageSettings(
+        translationLocaleTag = rec.recommendedOverrideTag,
+        instructions = instructions,
+        instructionsProvenance = if (instructions != null) {
+            rec.instructionProvenance ?: "SUPPLIED@${SteeringGenerated.DATASET_VERSION}"
+        } else {
+            null
+        },
+        instructionMode = InstructionMode.OVERWRITE,
+    )
+}
 
 internal fun chooseAddLanguageRequest(
     project: Project,
@@ -199,14 +224,7 @@ private class AddLanguageDialog(
         }
 
         val initialSettings = if (applyRecommendationCheckBox.isVisible && applyRecommendationCheckBox.isSelected) {
-            val rec = LanguageRecommendationRegistry.findRecommendation(localeTag)
-            ?: LanguageRecommendationRegistry.directiveRecommendation(localeTag)
-            if (rec?.recommendedOverrideTag != null || rec?.recommendedInstructions != null) {
-                LanguageSettings(
-                    translationLocaleTag = rec.recommendedOverrideTag,
-                    instructions = rec.recommendedInstructions,
-                )
-            } else null
+            initialSettingsForRecommendation(localeTag)
         } else null
 
         selectedRequest = AddLanguageRequest(

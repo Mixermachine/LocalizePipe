@@ -36,7 +36,13 @@ class LocalizePipeSettingsStoreTargetsTest {
     @Test
     fun existingSteeringIsPreservedWhenATargetIsAdded() {
         val existing = LocalizePipeSettings(
-            languages = mapOf("de" to LanguageSettings(instructions = "custom", instructionsProvenance = "CUSTOM")),
+            languages = mapOf(
+                "de" to LanguageSettings(
+                    instructions = "custom",
+                    instructionsProvenance = "CUSTOM",
+                    instructionMode = InstructionMode.APPEND,
+                ),
+            ),
         )
         val merged = LinkedHashMap(existing.languages)
         merged["fr"] = LanguageSettings(translationLocaleTag = "fr")
@@ -46,6 +52,8 @@ class LocalizePipeSettingsStoreTargetsTest {
         )
 
         assertEquals("custom", roundTripped.languages["de"]?.instructions)
+        assertEquals("CUSTOM", roundTripped.languages["de"]?.instructionsProvenance)
+        assertEquals(InstructionMode.APPEND, roundTripped.languages["de"]?.instructionMode)
         assertEquals("fr", roundTripped.languages["fr"]?.translationLocaleTag)
     }
 }

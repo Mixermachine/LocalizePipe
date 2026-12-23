@@ -29,12 +29,21 @@ object LocalizePipeSettingsStore {
             val disabled = runCatching { langObj["disabled"]?.jsonPrimitive?.booleanOrNull }.getOrNull() ?: false
             val instructions = runCatching { langObj["instructions"]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() } }.getOrNull()
             val instructionsProvenance = runCatching { langObj["instructionsProvenance"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotEmpty() } }.getOrNull()
+            val rawInstructionMode = runCatching { langObj["instructionMode"]?.jsonPrimitive?.contentOrNull }.getOrNull()
+            // Instructions without a mode are legacy explicit-over-measured settings. Entries with no
+            // instructions keep the canonical OVERWRITE default (and serialize without a mode field).
+            val instructionMode = if (instructions != null) {
+                InstructionMode.fromStorage(rawInstructionMode) ?: InstructionMode.OVERWRITE
+            } else {
+                InstructionMode.OVERWRITE
+            }
 
             languagesMap[localeTag] = LanguageSettings(
                 translationLocaleTag = translationLocaleTag,
                 disabled = disabled,
                 instructions = instructions,
                 instructionsProvenance = instructionsProvenance,
+                instructionMode = instructionMode,
             )
         }
 
@@ -46,7 +55,8 @@ object LocalizePipeSettingsStore {
             put(DESCRIPTION_FIELD, JsonPrimitive(DESCRIPTION_TEXT))
             put("languages", buildJsonObject {
                 settings.languages.toSortedMap().forEach { (localeTag, langSettings) ->
-                    if (langSettings.translationLocaleTag != null || langSettings.disabled || langSettings.instructions != null) {
+                    val instructions = langSettings.instructions?.trim()?.takeIf { it.isNotEmpty() }
+                    if (langSettings.translationLocaleTag != null || langSettings.disabled || instructions != null) {
                         put(localeTag, buildJsonObject {
                             if (langSettings.translationLocaleTag != null) {
                                 put("translationLocaleTag", JsonPrimitive(langSettings.translationLocaleTag))
@@ -54,11 +64,12 @@ object LocalizePipeSettingsStore {
                             if (langSettings.disabled) {
                                 put("disabled", JsonPrimitive(true))
                             }
-                            if (langSettings.instructions != null) {
-                                put("instructions", JsonPrimitive(langSettings.instructions))
+                            if (instructions != null) {
+                                put("instructions", JsonPrimitive(instructions))
                                 if (langSettings.instructionsProvenance != null) {
                                     put("instructionsProvenance", JsonPrimitive(langSettings.instructionsProvenance))
                                 }
+                                put("instructionMode", JsonPrimitive(langSettings.instructionMode.storageValue))
                             }
                         })
                     }
@@ -82,6 +93,27 @@ data class LocalizePipeSettings(
     val languages: Map<String, LanguageSettings> = emptyMap(),
 )
 
+/**
+ * How stored [LanguageSettings.instructions] relate to the shipped measured steering.
+ *
+ * One enum, never two booleans: the UI makes the two choices mutually exclusive with a radio group
+ * and the settings file carries only one value. [OVERWRITE] is the constructor/legacy default so
+ * existing programmatic and on-disk explicit instructions keep replacing the measured directive.
+ */
+enum class InstructionMode(val storageValue: String, val displayLabel: String) {
+    APPEND("append", "Append"),
+    OVERWRITE("overwrite", "Overwrite"),
+    ;
+
+    companion object {
+        fun fromStorage(raw: String?): InstructionMode? = when (raw?.trim()?.lowercase()) {
+            APPEND.storageValue -> APPEND
+            OVERWRITE.storageValue -> OVERWRITE
+            else -> null
+        }
+    }
+}
+
 data class LanguageSettings(
     val translationLocaleTag: String? = null,
     val disabled: Boolean = false,
@@ -92,4 +124,6 @@ data class LanguageSettings(
      * the store drops empty strings and the dialog copies text, so equality proves nothing.
      */
     val instructionsProvenance: String? = null,
+    /** Only meaningful when [instructions] is non-blank; defaults to legacy explicit replacement. */
+    val instructionMode: InstructionMode = InstructionMode.OVERWRITE,
 )

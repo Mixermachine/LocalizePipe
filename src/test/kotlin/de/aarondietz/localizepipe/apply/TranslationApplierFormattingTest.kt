@@ -1,6 +1,9 @@
 package de.aarondietz.localizepipe.apply
 
 import de.aarondietz.localizepipe.model.ResourceKind
+import de.aarondietz.localizepipe.scan.InstructionMode
+import de.aarondietz.localizepipe.scan.LanguageSettings
+import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -176,6 +179,62 @@ class TranslationApplierFormattingTest {
     }
 
     @Test
+    fun mergeInitialInstructionsCarryTheirOwnProvenanceAndMode() {
+        val existing = LocalizePipeSettings(
+            languages = mapOf(
+                "cnr" to LanguageSettings(
+                    translationLocaleTag = "old-tag",
+                    disabled = true,
+                    instructions = "Existing instructions",
+                    instructionsProvenance = "SUPPLIED@dsv-old",
+                    instructionMode = InstructionMode.APPEND,
+                ),
+            ),
+        )
+        val initial = LanguageSettings(
+            translationLocaleTag = "cnr-Latn",
+            instructions = "New instructions",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.OVERWRITE,
+        )
+
+        val merged = TranslationApplier.mergeInitialLanguageSettings(existing, "cnr", initial)
+        val cnr = merged.languages["cnr"]
+        assertEquals("cnr-Latn", cnr?.translationLocaleTag)
+        assertTrue(cnr?.disabled == true)
+        assertEquals("New instructions", cnr?.instructions)
+        assertEquals("CUSTOM", cnr?.instructionsProvenance)
+        assertEquals(InstructionMode.OVERWRITE, cnr?.instructionMode)
+    }
+
+    @Test
+    fun blankInitialInstructionsLeaveExistingInstructionsProvenanceAndModeUntouched() {
+        val existing = LocalizePipeSettings(
+            languages = mapOf(
+                "cnr" to LanguageSettings(
+                    disabled = true,
+                    instructions = "Existing instructions",
+                    instructionsProvenance = "SUPPLIED@dsv-old",
+                    instructionMode = InstructionMode.APPEND,
+                ),
+            ),
+        )
+        val initial = LanguageSettings(
+            translationLocaleTag = "cnr-Latn",
+            instructions = "   ",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.OVERWRITE,
+        )
+
+        val merged = TranslationApplier.mergeInitialLanguageSettings(existing, "cnr", initial)
+        val cnr = merged.languages["cnr"]
+        assertEquals("cnr-Latn", cnr?.translationLocaleTag)
+        assertEquals("Existing instructions", cnr?.instructions)
+        assertEquals("SUPPLIED@dsv-old", cnr?.instructionsProvenance)
+        assertEquals(InstructionMode.APPEND, cnr?.instructionMode)
+    }
+
+    @Test
     fun mergeInitialLanguageSettingsCreatesNewEntryWhenNotPresent() {
         val existing = de.aarondietz.localizepipe.scan.LocalizePipeSettings()
         val initial = de.aarondietz.localizepipe.scan.LanguageSettings(
@@ -184,6 +243,36 @@ class TranslationApplierFormattingTest {
 
         val merged = TranslationApplier.mergeInitialLanguageSettings(existing, "cnr", initial)
         assertEquals("cnr-Latn", merged.languages["cnr"]?.translationLocaleTag)
+    }
+
+    @Test
+    fun newEntryWithInstructionsPreservesModeAndProvenance() {
+        val existing = LocalizePipeSettings()
+        val initial = LanguageSettings(
+            translationLocaleTag = "cnr-Latn",
+            instructions = "Custom text",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.APPEND,
+        )
+
+        val merged = TranslationApplier.mergeInitialLanguageSettings(existing, "cnr", initial)
+        assertEquals("Custom text", merged.languages["cnr"]?.instructions)
+        assertEquals("CUSTOM", merged.languages["cnr"]?.instructionsProvenance)
+        assertEquals(InstructionMode.APPEND, merged.languages["cnr"]?.instructionMode)
+    }
+
+    @Test
+    fun newEntryWithBlankInstructionsStoresNoProvenanceOrInstructions() {
+        val existing = LocalizePipeSettings()
+        val initial = LanguageSettings(
+            instructions = "   ",
+            instructionsProvenance = "CUSTOM",
+            instructionMode = InstructionMode.APPEND,
+        )
+
+        val merged = TranslationApplier.mergeInitialLanguageSettings(existing, "cnr", initial)
+        assertNull(merged.languages["cnr"]?.instructions)
+        assertNull(merged.languages["cnr"]?.instructionsProvenance)
     }
 
 }

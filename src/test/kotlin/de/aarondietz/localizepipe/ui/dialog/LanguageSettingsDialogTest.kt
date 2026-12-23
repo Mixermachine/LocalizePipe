@@ -1,7 +1,9 @@
 package de.aarondietz.localizepipe.ui.dialog
 
 import de.aarondietz.localizepipe.model.LanguageAddTarget
+import de.aarondietz.localizepipe.generated.SteeringGenerated
 import de.aarondietz.localizepipe.model.ResourceKind
+import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import org.junit.Assert.*
@@ -52,10 +54,16 @@ class LanguageSettingsDialogTest {
 
         val deRow = rows.first { it.localeTag == "de" }
         assertEquals("Use informal", deRow.instructions)
+        assertEquals(InstructionMode.OVERWRITE, deRow.instructionMode)
         assertFalse(deRow.disabled)
+
+        val frRow = rows.first { it.localeTag == "fr" }
+        assertNull(frRow.instructions)
+        assertEquals(InstructionMode.APPEND, frRow.instructionMode)
 
         val jaRow = rows.first { it.localeTag == "ja" }
         assertTrue(jaRow.disabled)
+        assertEquals(InstructionMode.APPEND, jaRow.instructionMode)
     }
 
     @Test
@@ -99,10 +107,15 @@ class LanguageSettingsDialogTest {
         assertEquals(2, root2Settings?.languages?.size)
 
         assertEquals("de-DE", root1Settings?.languages?.get("de")?.translationLocaleTag)
+        assertEquals("Formal", root1Settings?.languages?.get("de")?.instructions)
+        assertEquals(InstructionMode.APPEND, root1Settings?.languages?.get("de")?.instructionMode)
         assertTrue(root1Settings?.languages?.get("fr")?.disabled == true)
+        assertNull(root1Settings?.languages?.get("fr")?.instructions)
+        assertEquals(InstructionMode.OVERWRITE, root1Settings?.languages?.get("fr")?.instructionMode)
         assertNull(root1Settings?.languages?.get("sr"))
 
         assertEquals("de-DE", root2Settings?.languages?.get("de")?.translationLocaleTag)
+        assertEquals(InstructionMode.APPEND, root2Settings?.languages?.get("de")?.instructionMode)
         assertEquals("sr-Cyrl", root2Settings?.languages?.get("sr")?.translationLocaleTag)
         assertNull(root2Settings?.languages?.get("fr"))
     }
@@ -138,6 +151,116 @@ class LanguageSettingsDialogTest {
         assertEquals("Swiss German", settings?.languages?.get("de")?.instructions)
         assertTrue(settings?.languages?.get("fr")?.disabled == true)
         assertEquals("Formal", settings?.languages?.get("fr")?.instructions)
+    }
+
+    @Test
+    fun winningInstructionsCarryTheirOwnModeAndProvenanceAtomically() {
+        val conflicting = mapOf(
+            root1 to LocalizePipeSettings(
+                languages = mapOf(
+                    "de" to LanguageSettings(
+                        instructions = "Root one instructions",
+                        instructionsProvenance = "SUPPLIED@dsv-one",
+                        instructionMode = InstructionMode.APPEND,
+                    ),
+                ),
+            ),
+            root2 to LocalizePipeSettings(
+                languages = mapOf(
+                    "de" to LanguageSettings(
+                        instructions = "Root two instructions",
+                        instructionsProvenance = "CUSTOM",
+                        instructionMode = InstructionMode.OVERWRITE,
+                    ),
+                ),
+            ),
+        )
+        val rows = computeLanguageSettingsRows(
+            detectedLocales = setOf("de"),
+            languageTargets = listOf(target1, target2),
+            settingsByRoot = conflicting,
+        )
+        val de = rows.single { it.localeTag == "de" }
+        assertEquals("Root two instructions", de.instructions)
+        assertEquals("CUSTOM", de.instructionsProvenance)
+        assertEquals(InstructionMode.OVERWRITE, de.instructionMode)
+
+        val instructionlessSecondRoot = mapOf(
+            root1 to LocalizePipeSettings(
+                languages = mapOf(
+                    "de" to LanguageSettings(
+                        instructions = "Root one instructions",
+                        instructionsProvenance = "SUPPLIED@dsv-one",
+                        instructionMode = InstructionMode.APPEND,
+                    ),
+                ),
+            ),
+            root2 to LocalizePipeSettings(
+                languages = mapOf("de" to LanguageSettings(disabled = true, instructionMode = InstructionMode.APPEND)),
+            ),
+        )
+        val kept = computeLanguageSettingsRows(
+            detectedLocales = setOf("de"),
+            languageTargets = listOf(target1, target2),
+            settingsByRoot = instructionlessSecondRoot,
+        ).single { it.localeTag == "de" }
+        assertTrue("disabled state still merges", kept.disabled)
+        assertEquals("Root one instructions", kept.instructions)
+        assertEquals("SUPPLIED@dsv-one", kept.instructionsProvenance)
+        assertEquals("instructionless root must not reset the mode", InstructionMode.APPEND, kept.instructionMode)
+    }
+
+    @Test
+    fun blankRowsDoNotPersistModeOrProvenance() {
+        val rows = listOf(
+            LanguageSettingsRow(
+                localeTag = "fr",
+                displayName = "fr (French)",
+                disabled = false,
+                instructions = "   ",
+                instructionsProvenance = "CUSTOM",
+                instructionMode = InstructionMode.APPEND,
+                presentInRoots = setOf(root1),
+            ),
+        )
+        val saved = buildSaveDataPerRoot(listOf(target1), rows)[root1]?.languages?.get("fr")
+        assertNotNull(saved)
+        assertNull(saved?.instructions)
+        assertNull(saved?.instructionsProvenance)
+        assertEquals(InstructionMode.OVERWRITE, saved?.instructionMode)
+    }
+
+    @Test
+    fun rowModeCellIsBlankWithoutInstructions() {
+        val blank = LanguageSettingsRow(localeTag = "de", displayName = "de", instructionMode = InstructionMode.OVERWRITE)
+        assertEquals("", blank.modeCellText)
+        assertEquals(InstructionMode.APPEND, blank.displayInstructionMode)
+
+        val append = LanguageSettingsRow(localeTag = "de", displayName = "de", instructions = "x", instructionMode = InstructionMode.APPEND)
+        assertEquals("Append", append.modeCellText)
+        assertEquals(InstructionMode.APPEND, append.displayInstructionMode)
+
+        val overwrite = LanguageSettingsRow(localeTag = "de", displayName = "de", instructions = "x", instructionMode = InstructionMode.OVERWRITE)
+        assertEquals("Overwrite", overwrite.modeCellText)
+        assertEquals(InstructionMode.OVERWRITE, overwrite.displayInstructionMode)
+    }
+
+    @Test
+    fun recommendationInitialSettingsCarryOverwriteAndProvenance() {
+        val ar = initialSettingsForRecommendation("ar")
+        assertNotNull(ar)
+        assertEquals(SteeringGenerated.directive("ar"), ar?.instructions)
+        assertEquals(InstructionMode.OVERWRITE, ar?.instructionMode)
+        assertEquals("SUPPLIED@${SteeringGenerated.DATASET_VERSION}", ar?.instructionsProvenance)
+
+        val cnr = initialSettingsForRecommendation("cnr")
+        assertNotNull(cnr)
+        assertEquals("cnr-Latn", cnr?.translationLocaleTag)
+        assertNull(cnr?.instructions)
+        assertNull(cnr?.instructionsProvenance)
+        assertEquals(InstructionMode.OVERWRITE, cnr?.instructionMode)
+
+        assertNull(initialSettingsForRecommendation("aa"))
     }
 
     @Test

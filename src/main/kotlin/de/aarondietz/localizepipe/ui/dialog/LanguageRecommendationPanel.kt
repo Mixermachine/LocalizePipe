@@ -61,7 +61,12 @@ internal class LanguageRecommendationPanel(
         this.onApplyRecommendation = callback
     }
 
-    fun setRecommendation(recommendation: LanguageRecommendation?, currentOverride: String? = null) {
+    fun setRecommendation(
+        recommendation: LanguageRecommendation?,
+        currentOverride: String? = null,
+        currentInstructions: String? = null,
+        instructionsReplaceMode: Boolean = true,
+    ) {
         currentRecommendation = recommendation
         if (recommendation == null) {
             isVisible = false
@@ -69,9 +74,12 @@ internal class LanguageRecommendationPanel(
         }
 
         val overrideTag = recommendation.recommendedOverrideTag
-        val instructions = recommendation.recommendedInstructions
-        val isApplied = (overrideTag != null && overrideTag.equals(currentOverride?.trim(), ignoreCase = true)) ||
-                (overrideTag == null && instructions != null && !currentOverride.isNullOrBlank())
+        val instructions = recommendation.recommendedInstructions?.trim()?.takeIf { it.isNotEmpty() }
+        val overrideMatches = overrideTag == null || overrideTag.equals(currentOverride?.trim(), ignoreCase = true)
+        val instructionsMatch = instructions == null ||
+            (instructionsReplaceMode && instructions == currentInstructions?.trim())
+        val hasSetting = overrideTag != null || instructions != null
+        val isApplied = hasSetting && overrideMatches && instructionsMatch
 
         if (isApplied) {
             iconLabel.icon = null
@@ -102,20 +110,15 @@ internal class LanguageRecommendationPanel(
         val widthStyle = if (preferredContentWidth != null) "style='width: ${preferredContentWidth}px;'" else ""
         messageLabel.text = "<html><body $widthStyle>$prefix$escaped</body></html>"
 
-        val shouldShowAction = showActionLink && !isApplied && (
-            (overrideTag != null && !overrideTag.equals(currentOverride?.trim(), ignoreCase = true)) ||
-            (instructions != null && currentOverride.isNullOrBlank())
-        )
+        val overrideActionable = overrideTag != null && !overrideMatches
+        val instructionsActionable = instructions != null && !instructionsMatch && currentInstructions.isNullOrBlank()
+        val shouldShowAction = showActionLink && !isApplied && (overrideActionable || instructionsActionable)
 
-        if (shouldShowAction) {
-            actionLink.text = when {
-                overrideTag != null -> "Use override $overrideTag"
-                else -> "Apply recommendation"
-            }
-            actionLink.isVisible = true
-        } else {
-            actionLink.isVisible = false
+        actionLink.text = when {
+            overrideTag != null -> "Use override $overrideTag"
+            else -> "Apply recommendation"
         }
+        actionLink.isVisible = shouldShowAction
 
         isVisible = true
     }
