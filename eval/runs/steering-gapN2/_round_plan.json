@@ -1,0 +1,93 @@
+{
+  "round": "gapN2",
+  "rule": "ladder",
+  "createdAt": "2026-12-16T08:10:43.626Z",
+  "cohort": [
+    "ab",
+    "bi",
+    "cr",
+    "crh-Latn",
+    "fo",
+    "gn",
+    "ia",
+    "ie",
+    "kv",
+    "la",
+    "mni-Mtei",
+    "ny",
+    "sat-Latn",
+    "sw-TZ",
+    "to",
+    "xsr-Deva"
+  ],
+  "families": [
+    "index-translate-9b",
+    "translategemma-12b"
+  ],
+  "arms": [
+    "C1",
+    "C2"
+  ],
+  "shipping": [
+    "ab:index-translate-9b",
+    "ab:translategemma-12b",
+    "bi:index-translate-9b",
+    "bi:translategemma-12b",
+    "cr:index-translate-9b",
+    "cr:translategemma-12b",
+    "crh-Latn:index-translate-9b",
+    "crh-Latn:translategemma-12b",
+    "fo:index-translate-9b",
+    "fo:translategemma-12b",
+    "gn:index-translate-9b",
+    "gn:translategemma-12b",
+    "ia:translategemma-12b",
+    "ie:index-translate-9b",
+    "ie:translategemma-12b",
+    "kv:index-translate-9b",
+    "kv:translategemma-12b",
+    "la:index-translate-9b",
+    "la:translategemma-12b",
+    "mni-Mtei:index-translate-9b",
+    "mni-Mtei:translategemma-12b",
+    "ny:index-translate-9b",
+    "ny:translategemma-12b",
+    "sat-Latn:index-translate-9b",
+    "sat-Latn:translategemma-12b",
+    "sw-TZ:index-translate-9b",
+    "sw-TZ:translategemma-12b",
+    "to:index-translate-9b",
+    "to:translategemma-12b",
+    "xsr-Deva:index-translate-9b",
+    "xsr-Deva:translategemma-12b"
+  ],
+  "holmN": 62,
+  "fwer": 0.05,
+  "armsFile": "eval/steering/arms_gapN2.json",
+  "armsSha256": "f53befafa926af374f8f4b9e10709504688c506c668e5ea555b8eb0ea8865172",
+  "budget": {
+    "baseCalls": 75,
+    "hardCapCalls": 92,
+    "candidateCalls": 53,
+    "baselineCalls": 18,
+    "replicateCalls": 4,
+    "maxCallsByRun": {
+      "A0": 22,
+      "A0r2": 5,
+      "C1": 38,
+      "C2": 27
+    },
+    "approvedOriginalBase": 368,
+    "approvedHardCap": 552,
+    "note": "Hard cap unchanged from operator approval; base estimate includes the Phase 0 canonical baseline regeneration calls omitted from the original estimate. Third-attempt waves carry their own round plans under the remaining Phase 3 hard cap (348)."
+  },
+  "note": "Steering judgement-gap nonworking wave gapN2: 31 cells, 31 shipping cells × 2 candidate arms; baseline actions {\"ab|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"ab|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"bi|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"bi|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"cr|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"cr|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"crh-Latn|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"66df60d1266c539383b2f5ab812150c3d6315878c2bdaecf08b97b77693d9397\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"crh-Latn|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"2add5316c9812ff40c64e9e65730ac713c1b4bbf3f51a5a8899a3622f7528bde\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"fo|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"eada270db217e3872e61cd14c047ccd94e556d9b9da274943d8eacd1112b536e\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"fo|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"6460e215da1c76ad58d661362c4dba5e6eab3964ebf444b64b8e87c0ed3aed9e\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"gn|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"gn|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"ia|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"6c80ea8a46fb5ef7a64e4dd1e362f4601ad54789d55e543d3b304a906ddf6ee3\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"ie|index-translate-9b\":{\"status\":\"missing\",\"action\":\"generate\",\"axis\":\"baseline-none\"},\"ie|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"kv|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"kv|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"la|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"3a417c8f0e2486738c4954e22b84931d261545bb42d6c92d6558ff183ed5a994\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"la|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"ecc952ef775ef87129262bb43995a9d2ba1947dc2257201faec299c0bdea9cd5\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"mni-Mtei|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"mni-Mtei|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"ny|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"51f8ece81e33ae5ba0df0e29576d22d4915b45381cb6bf007ae10cbc2bb1874f\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"ny|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"66b6e50f3943c6e432e2c95bc38576d3589eb29378784acdd283c6e54521127e\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"sat-Latn|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"sat-Latn|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"sw-TZ|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"d7aeb76a98049c82d2193445868cfae2710e2552ea5317f8f0fa67cdf54b9070\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"sw-TZ|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"756027eeeefd1967cc64ec332f5b36637848b30c78d1e8b7fbbeafd1131fa584\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"steered\"},\"to|index-translate-9b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model index-translate:9b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"to|translategemma-12b\":{\"status\":\"regenerate\",\"action\":\"generate\",\"reason\":\"selected model translategemma:12b options {\\\"temperature\\\":0,\\\"top_p\\\":0.9,\\\"num_predict\\\":256,\\\"num_ctx\\\":2048} is not the -opt/top_p1/512 canonical baseline\"},\"xsr-Deva|index-translate-9b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"9a8c02f35b9bd8312f4606d1a9feb4c9d450c72e41f62fff8625fd505f5e8de6\",\"modelTag\":\"index-translate:9b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"base\"},\"xsr-Deva|translategemma-12b\":{\"status\":\"carry-opt\",\"action\":\"carry\",\"sourceRun\":\"steering-sweep-1-V1\",\"translationSha256\":\"3481ee5d9d2c0d8aaf80753644ce11d1833fbc3e95d6b903469b87f0c06dc5fa\",\"modelTag\":\"translategemma:12b-opt\",\"options\":{\"temperature\":0,\"top_p\":1,\"num_ctx\":2048,\"num_predict\":512},\"kind\":\"base\"}}",
+  "baseCalls": 75,
+  "hardCapCalls": 92,
+  "maxCallsByRun": {
+    "A0": 22,
+    "A0r2": 5,
+    "C1": 38,
+    "C2": 27
+  }
+}

@@ -1,10 +1,10 @@
 {
   "note": "Every target in eval/dataset/routing_dataset.json that has no measured family at all. These are not bad languages and not low-scoring ones - they have no score. They are script variants of languages already in the inventory, or tags whose cells all ended INDETERMINATE. AGENTS §4: a family that is not measured is a recorded decision with a cause, never a silent gap.",
   "source": "eval/dataset/routing_dataset.json",
-  "recordedAt": "2026-12-15",
-  "recordedBy": "S6 of eval/plans/2026-12-13-small-hybrid-coverage.md (post-promotion re-record)",
+  "recordedAt": "2026-12-18",
+  "recordedBy": "Operator-authorized live re-settlement + sc shipment (2026-12-18)",
   "decision": "deferred-unmeasured",
-  "decisionWhy": "At the 2026-12-15 v3 promotion only 2 of the 38 never-measured targets remain unmeasured: tk-Cyrl (no qualifying translation, NOTHING state) and sc (both small-family cells INDETERMINATE after a third draw, heavy unmeasured). 36 were measured by the settlement sweep.",
+  "decisionWhy": "After the 2026-12-18 live re-settlement and sc shipment, only 1 target remains never measured: tk-Cyrl (no qualifying translation, NOTHING state; heavy families unmeasured). sc now has translategemma-12b inspected via its supplied directive and measured ACCEPTABLE.",
   "reverses": "Measure any of these tags; this checker then fails until the entry is removed, which is the point - the record may not outlive its truth.",
   "families": [
     "translategemma-12b",
@@ -21,15 +21,6 @@
       "familiesMeasured": 0,
       "support": "INDETERMINATE",
       "cause": "script variant of tk that has never been measured on any family; unknown, not failing"
-    },
-    {
-      "tag": "sc",
-      "parent": "sc",
-      "parentInInventory": true,
-      "script": null,
-      "familiesMeasured": 0,
-      "support": "INDETERMINATE",
-      "cause": "never measured: both small-family cells are INDETERMINATE (2-1 splits on byte-identical input) and the heavy families are unmeasured at this delivery; unknown, not failing"
     }
   ]
 }

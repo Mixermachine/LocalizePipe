@@ -352,13 +352,20 @@ async function main() {
   const armIds = Object.keys(arms.arms).sort();
   const plan = [];
   for (const family of FAMILIES) for (const tag of targets) for (const armId of armIds) {
-    if (!arms.arms[armId][tag]) continue;
+    const spec = arms.arms[armId][tag];
+    if (!spec) continue;
+    // An arm assigned to other cells/families only is not part of this family's plan; do not count it in the header.
+    if (spec.textByFamily && !Object.prototype.hasOwnProperty.call(spec.textByFamily, family)) continue;
     plan.push({ family, tag, armId });
   }
   if (!plan.length) fail(2, 'no (family, tag, arm) work: arms file covers none of the cohort');
 
   logLine(`round ${ROUND} · ${plan.length} cells · ${FAMILIES.length} family · ${targets.length} targets · ${armIds.length} arms`);
-  console.log(`words per arm: ${armIds.map(id => `${id}=${words((arms.arms[id][targets.find(t => arms.arms[id][t])] || {}).text)}`).join(' ')}`);
+  console.log(`words per arm: ${armIds.map(id => {
+    const spec = targets.map(t => arms.arms[id][t]).find(Boolean) || {};
+    const sample = spec.textByFamily ? Object.values(spec.textByFamily)[0] : spec.text;
+    return `${id}=${words(sample)}`;
+  }).join(' ')}`);
 
   const started = Date.now();
   let stringsDone = 0;
@@ -386,12 +393,22 @@ async function main() {
       for (const armId of armIds) {
         const spec = arms.arms[armId][tag];
         if (!spec) continue;
+        // A wave may assign different arms to different cells/families. A textByFamily map that omits this
+        // family means this arm is not assigned here, not an empty directive: skip it rather than refusing.
+        if (spec.textByFamily && !Object.prototype.hasOwnProperty.call(spec.textByFamily, family)) continue;
         const directive = String((spec.textByFamily && spec.textByFamily[family]) || spec.text || '');
         // An arm that names families but not this one has no text for this cell. Falling back to '' silently produced
         // "candidate" cells with an empty directive (words 0, empty sha), which cost translations and judged nothing.
         if (!directive.trim() && spec.axis !== 'baseline-none') {
           fail(2, `${armId}/${family}/${tag}: arm has no text for this family`
             + (spec.textByFamily ? ` (textByFamily covers ${Object.keys(spec.textByFamily).join(', ')})` : ''));
+        }
+        const mechPath = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}`, '_mechanical_exclusions.json');
+        if (fs.existsSync(mechPath)) {
+          let mechCells = [];
+          try { mechCells = (JSON.parse(fs.readFileSync(mechPath, 'utf8')).cells || []); } catch { mechCells = []; }
+          const me = mechCells.find(e => e && e.arm === armId && e.family === family && e.tag === tag && String(e.type || '').includes('translation'));
+          if (me) { logLine(`skip ${armId}/${family}/${tag}: mechanically excluded (${String(me.reason).slice(0, 80)})`); continue; }
         }
         const progress = loadProgress(armId, family, tag);
         const meta = progress.meta || {

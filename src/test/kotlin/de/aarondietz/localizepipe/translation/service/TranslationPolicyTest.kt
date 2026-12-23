@@ -75,10 +75,10 @@ class TranslationPolicyTest {
             sourceLocaleTagProvider = { "en" },
         )
 
-        // sc has no canonical measurement at all (both cells INDETERMINATE). Operator decision
+        // tk-Cyrl has no canonical measurement at all (both cells INDETERMINATE). Operator decision
         // red-57-unmeasurable: "cannot measure" is not evidence of adequacy, so it is refused by default.
         val result = service.translateRows(
-            rows = listOf(row("k1", "sc")),
+            rows = listOf(row("k1", "tk-Cyrl")),
             languageSettings = emptyMap(),
             onProgress = { _, _, _ -> },
             shouldCancel = { false },

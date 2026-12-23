@@ -46,6 +46,10 @@ if (!fs.existsSync(roundDir)) { console.error(`refusing: no round at ${path.rela
 const arms = ARMS.length ? ARMS : fs.readdirSync(roundDir).filter(n => fs.statSync(path.join(roundDir, n)).isDirectory());
 const staged = [];
 const refused = [];
+const mechPath = path.join(roundDir, '_mechanical_exclusions.json');
+let mechCells = [];
+if (fs.existsSync(mechPath)) { try { mechCells = (JSON.parse(fs.readFileSync(mechPath, 'utf8')).cells || []).filter(e => e && e.arm && e.tag && e.family && e.reason); } catch { mechCells = []; } }
+const skippedMechanical = [];
 
 for (const arm of arms) {
   const armDir = path.join(roundDir, arm);
@@ -65,6 +69,8 @@ for (const arm of arms) {
       if (!file.endsWith('.json')) continue;
       const tag = file.replace(/\.json$/, '');
       const cell = JSON.parse(fs.readFileSync(path.join(famDir, file), 'utf8'));
+      const mechHit = mechCells.find(e => e.arm === arm && e.family === family && e.tag === tag);
+      if (mechHit) { skippedMechanical.push({ arm, family, tag, reason: mechHit.reason }); continue; }
       const rows = cell.rows || {};
       const indices = Object.keys(rows).map(Number).sort((a, b) => a - b);
       // The same predicate the runner uses: row count, identity, source and a non-empty answer.
@@ -211,6 +217,10 @@ const byRun = {};
 for (const s of staged) byRun[s.runId] = (byRun[s.runId] || 0) + 1;
 console.log(`staged ${staged.length} cells:`);
 for (const [runId, n] of Object.entries(byRun).sort()) console.log(`  eval/runs/${runId}/translations  ${n} cells`);
+if (skippedMechanical.length) {
+  console.log(`skipped ${skippedMechanical.length} mechanically excluded cells:`);
+  for (const r of skippedMechanical) console.log(`  ${r.arm}/${r.family}/${r.tag}: ${r.reason.slice(0, 120)}`);
+}
 if (refused.length) {
   console.log(`refused ${refused.length} cells:`);
   for (const r of refused) console.log(`  ${r.arm}/${r.family}/${r.tag}: ${r.why} (${r.rows} rows)`);

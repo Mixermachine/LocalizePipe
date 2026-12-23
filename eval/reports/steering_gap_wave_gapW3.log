@@ -1,0 +1,75 @@
+[2026-12-16T11:44:05.277Z] START wave gapW3 (working) tags=17 activeCells=34
+[2026-12-16T11:44:05.280Z] STEP instrument-check: node eval/scripts/check_judge_v3_instrument.js 
+[2026-12-16T11:44:08.079Z] END  instrument-check: exit=0 secs=3
+[2026-12-16T11:44:08.080Z] STEP preflight-round: node eval/scripts/preflight_steering_gap_wave.js --round=gapW3
+[2026-12-16T11:44:08.208Z] END  preflight-round: exit=0 secs=0
+[2026-12-16T11:44:08.208Z] STEP judge-health: node eval/scripts/check_judge_health.js --hours=3 --prefix=steering-gap
+[2026-12-16T11:44:08.349Z] END  judge-health: exit=0 secs=0
+[2026-12-16T11:44:08.350Z] STEP baseline-measure-index-translate-9b: node eval/scripts/measure_steering_arms.js --round=gapW3 --arms-file=eval/steering/arms_gapW3_base.json --families=index-translate-9b --targets=ja,kn,ko,lt,mk,nb
+[2026-12-16T11:54:27.855Z] END  baseline-measure-index-translate-9b: exit=0 secs=620
+[2026-12-16T11:54:27.856Z] STEP baseline-measure-translategemma-12b: node eval/scripts/measure_steering_arms.js --round=gapW3 --arms-file=eval/steering/arms_gapW3_base.json --families=translategemma-12b --targets=ja,kn,ko,lt,mk,nb
+[2026-12-16T12:10:26.861Z] END  baseline-measure-translategemma-12b: exit=0 secs=959
+[2026-12-16T12:10:26.862Z] STEP stage-A0: node eval/scripts/stage_steering_arm_runs.js --round=gapW3 --arms=A0
+[2026-12-16T12:10:26.985Z] END  stage-A0: exit=0 secs=0
+[2026-12-16T12:10:26.986Z] HELPER active-tags: active-tags --family=index-translate-9b
+[2026-12-16T12:10:27.045Z] STEP round-complete-A0-index-translate-9b: node eval/scripts/check_round_complete.js --round=gapW3 --arms=A0 --arms-file=arms_gapW3.json --family=index-translate-9b --tags=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T12:10:27.122Z] END  round-complete-A0-index-translate-9b: exit=0 secs=0
+[2026-12-16T12:10:27.123Z] HELPER active-tags: active-tags --family=translategemma-12b
+[2026-12-16T12:10:27.199Z] STEP round-complete-A0-translategemma-12b: node eval/scripts/check_round_complete.js --round=gapW3 --arms=A0 --arms-file=arms_gapW3.json --family=translategemma-12b --tags=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T12:10:27.259Z] END  round-complete-A0-translategemma-12b: exit=0 secs=0
+[2026-12-16T12:10:27.260Z] STEP verify-staged-A0: node eval/scripts/gap_wave_helpers.js verify-staged --round=gapW3 --arm=A0
+[2026-12-16T12:10:27.342Z] END  verify-staged-A0: exit=0 secs=0
+[2026-12-16T12:10:27.344Z] STEP copy-carry-verdicts: node eval/scripts/finalize_steering_gap_baselines.js --round=gapW3 --stage=copy-carry-verdicts
+[2026-12-16T12:10:27.450Z] END  copy-carry-verdicts: exit=0 secs=0
+[2026-12-16T12:10:27.451Z] carry-stage: carried=22 pending=[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object] rejected=0
+[2026-12-16T12:10:27.451Z] STEP judge-health: node eval/scripts/check_judge_health.js --hours=3 --prefix=steering-gap
+[2026-12-16T12:10:27.603Z] END  judge-health: exit=0 secs=0
+[2026-12-16T12:10:27.603Z] STEP judge-A0: node eval/scripts/judge_pool.js --run=steering-gapW3-A0 --instrument=v3 --judge=openai/gpt-6.2-sol --thinking=medium --workers=2 --max-calls=13
+[2026-12-16T12:14:36.850Z] END  judge-A0: exit=0 secs=249
+[2026-12-16T12:14:36.851Z] STEP verify-verdicts-A0: node eval/scripts/gap_wave_helpers.js verify-verdicts --round=gapW3 --arm=A0
+[2026-12-16T12:14:36.932Z] END  verify-verdicts-A0: exit=0 secs=0
+[2026-12-16T12:14:36.933Z] STEP replicate-sample: node eval/scripts/finalize_steering_gap_baselines.js --round=gapW3 --stage=replicate-sample
+[2026-12-16T12:14:37.016Z] END  replicate-sample: exit=0 secs=0
+[2026-12-16T12:14:37.016Z] STEP verify-staged-A0r2: node eval/scripts/gap_wave_helpers.js verify-staged --round=gapW3 --arm=A0r2
+[2026-12-16T12:14:37.082Z] END  verify-staged-A0r2: exit=0 secs=0
+[2026-12-16T12:14:37.083Z] STEP judge-health: node eval/scripts/check_judge_health.js --hours=3 --prefix=steering-gap
+[2026-12-16T12:14:37.203Z] END  judge-health: exit=0 secs=0
+[2026-12-16T12:14:37.204Z] STEP judge-A0r2: node eval/scripts/judge_pool.js --run=steering-gapW3-A0r2 --instrument=v3 --judge=openai/gpt-6.2-sol --thinking=medium --workers=2 --max-calls=5
+[2026-12-16T12:16:09.336Z] END  judge-A0r2: exit=0 secs=92
+[2026-12-16T12:16:09.336Z] STEP verify-verdicts-A0r2: node eval/scripts/gap_wave_helpers.js verify-verdicts --round=gapW3 --arm=A0r2
+[2026-12-16T12:16:09.403Z] END  verify-verdicts-A0r2: exit=0 secs=0
+[2026-12-16T12:16:09.404Z] HELPER active-tags: active-tags --family=index-translate-9b
+[2026-12-16T12:16:09.455Z] STEP candidate-measure-index-translate-9b: node eval/scripts/measure_steering_arms.js --round=gapW3 --arms-file=eval/steering/arms_gapW3_cand.json --families=index-translate-9b --targets=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T12:53:43.050Z] END  candidate-measure-index-translate-9b: exit=0 secs=2254
+[2026-12-16T12:53:43.051Z] HELPER active-tags: active-tags --family=translategemma-12b
+[2026-12-16T12:53:43.108Z] STEP candidate-measure-translategemma-12b: node eval/scripts/measure_steering_arms.js --round=gapW3 --arms-file=eval/steering/arms_gapW3_cand.json --families=translategemma-12b --targets=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T13:45:08.617Z] END  candidate-measure-translategemma-12b: exit=0 secs=3086
+[2026-12-16T13:45:08.618Z] STEP stage-candidates: node eval/scripts/stage_steering_arm_runs.js --round=gapW3 --arms=C1
+[2026-12-16T13:45:08.732Z] END  stage-candidates: exit=0 secs=0
+[2026-12-16T13:45:08.733Z] HELPER arm-tags-C1-index-translate-9b: arm-tags --arm=C1 --family=index-translate-9b
+[2026-12-16T13:45:08.798Z] STEP round-complete-C1-index-translate-9b: node eval/scripts/check_round_complete.js --round=gapW3 --arms=C1 --arms-file=arms_gapW3.json --family=index-translate-9b --tags=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T13:45:08.859Z] END  round-complete-C1-index-translate-9b: exit=0 secs=0
+[2026-12-16T13:45:08.860Z] HELPER arm-tags-C1-translategemma-12b: arm-tags --arm=C1 --family=translategemma-12b
+[2026-12-16T13:45:08.920Z] STEP round-complete-C1-translategemma-12b: node eval/scripts/check_round_complete.js --round=gapW3 --arms=C1 --arms-file=arms_gapW3.json --family=translategemma-12b --tags=ja,jv,km,kn,ko,lb,li,lo,lt,lv,mk,ml,mo,mr,mt,my,nb
+[2026-12-16T13:45:08.980Z] END  round-complete-C1-translategemma-12b: exit=0 secs=0
+[2026-12-16T13:45:08.981Z] STEP verify-staged-C1: node eval/scripts/gap_wave_helpers.js verify-staged --round=gapW3 --arm=C1
+[2026-12-16T13:45:09.076Z] END  verify-staged-C1: exit=0 secs=0
+[2026-12-16T13:45:09.077Z] STEP judge-health: node eval/scripts/check_judge_health.js --hours=3 --prefix=steering-gap
+[2026-12-16T13:45:09.215Z] END  judge-health: exit=0 secs=0
+[2026-12-16T13:45:09.215Z] STEP judge-C1: node eval/scripts/judge_pool.js --run=steering-gapW3-C1 --instrument=v3 --judge=openai/gpt-6.2-sol --thinking=medium --workers=2 --max-calls=39
+[2026-12-16T13:57:00.922Z] END  judge-C1: exit=0 secs=712
+[2026-12-16T13:57:00.923Z] STEP verify-verdicts-C1: node eval/scripts/gap_wave_helpers.js verify-verdicts --round=gapW3 --arm=C1
+[2026-12-16T13:57:00.997Z] END  verify-verdicts-C1: exit=0 secs=0
+[2026-12-16T13:57:00.998Z] HELPER shipping: shipping 
+[2026-12-16T13:57:01.061Z] HELPER holm-n: holm-n 
+[2026-12-16T13:57:01.114Z] STEP decide: node eval/scripts/decide_steering_arms.js --round=gapW3 --arms-file=eval/steering/arms_gapW3.json --baseline=A0 --baseline-replicate=A0r2 --candidates=C1 --selection-families=index-translate-9b,translategemma-12b --rule=ladder --holm-n=34 --shipping=ja:index-translate-9b,ja:translategemma-12b,jv:index-translate-9b,jv:translategemma-12b,km:index-translate-9b,km:translategemma-12b,kn:index-translate-9b,kn:translategemma-12b,ko:index-translate-9b,ko:translategemma-12b,lb:index-translate-9b,lb:translategemma-12b,li:index-translate-9b,li:translategemma-12b,lo:index-translate-9b,lo:translategemma-12b,lt:index-translate-9b,lt:translategemma-12b,lv:index-translate-9b,lv:translategemma-12b,mk:index-translate-9b,mk:translategemma-12b,ml:index-translate-9b,ml:translategemma-12b,mo:index-translate-9b,mo:translategemma-12b,mr:index-translate-9b,mr:translategemma-12b,mt:index-translate-9b,mt:translategemma-12b,my:index-translate-9b,my:translategemma-12b,nb:index-translate-9b,nb:translategemma-12b --lint-record=eval/reports/steering_arms_lint_arms_gapW3.json
+[2026-12-16T13:57:01.248Z] END  decide: exit=0 secs=0
+[2026-12-16T13:57:01.249Z] STEP coverage: node eval/scripts/check_measurement_coverage.js --round=gapW3
+[2026-12-16T13:57:01.311Z] END  coverage: exit=0 secs=0
+[2026-12-16T13:57:01.311Z] STEP ledger-build: node eval/scripts/build_steering_attempt_ledger.js 
+[2026-12-16T13:57:05.850Z] END  ledger-build: exit=0 secs=5
+[2026-12-16T13:57:05.850Z] STEP ledger-check: node eval/scripts/check_steering_attempt_ledger.js 
+[2026-12-16T13:57:06.272Z] END  ledger-check: exit=0 secs=0
+[2026-12-16T13:57:06.273Z] STEP mark-done: node eval/scripts/gap_wave_helpers.js mark-done --round=gapW3
+[2026-12-16T13:57:06.354Z] END  mark-done: exit=0 secs=0
+[2026-12-16T13:57:06.354Z] DONE wave gapW3

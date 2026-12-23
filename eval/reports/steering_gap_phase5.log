@@ -1,0 +1,16 @@
+[2026-12-18T03:54:04.109Z] START Phase 5 confirmation gapC1/D1 sc|translategemma-12b; candidate sha e7c7fe9dfe3954476db2dc061c7abd1c0cacdaa9edb65104f6f9aa45b3d8da01; judge budget base 1 / hard cap 2; local generation hard cap 88 strings
+[2026-12-18T03:54:04.114Z] STEP instrument-check: node eval/scripts/check_judge_v3_instrument.js 
+[2026-12-18T03:54:06.656Z] END instrument-check: exit=0 secs=2.5
+[2026-12-18T03:54:06.657Z] STEP judge-health: node eval/scripts/check_judge_health.js --hours=3 --prefix=steering-gap
+[2026-12-18T03:54:06.807Z] END judge-health: exit=0 secs=0.1
+[2026-12-18T03:54:06.807Z] STEP fresh-generation: node eval/scripts/measure_steering_arms.js --round=gapC1 --arms-file=eval/steering/arms_gapC1.json --families=translategemma-12b --targets=sc
+[2026-12-18T03:56:40.710Z] END fresh-generation: exit=0 secs=153.9
+[2026-12-18T03:56:40.711Z] fresh layout complete: eval\runs\steering-gapC1\D1\translategemma-12b\sc.json rows=44 model=translategemma:12b-opt options={"temperature":0,"top_p":1,"num_ctx":2048,"num_predict":512}
+[2026-12-18T03:56:40.711Z] STEP stage-D1: node eval/scripts/stage_steering_arm_runs.js --round=gapC1 --arms=D1
+[2026-12-18T03:56:40.774Z] END stage-D1: exit=0 secs=0.1
+[2026-12-18T03:56:40.775Z] fresh staged translation sha256 7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192
+[2026-12-18T03:56:40.776Z] STEP judge-D1: node eval/scripts/judge_pool.js --run=steering-gapC1-D1 --instrument=v3 --judge=openai/gpt-6.2-sol --thinking=medium --workers=2 --max-calls=2
+[2026-12-18T03:57:29.884Z] END judge-D1: exit=0 secs=49.1
+[2026-12-18T03:57:29.885Z] judge-accounting D1 attempt 1: rc=0 calls=1 totalUsed=1 hardCap=2
+[2026-12-18T03:57:29.891Z] RESULT {"settlement":"SETTLED","confirmed":true,"orig":"PASS","fresh":"PASS","freshHarm":414,"freshTier":"ACCEPTABLE","scriptAudit":"pass","judgeCallsUsed":1}
+[2026-12-18T03:57:29.892Z] DONE Phase 5 D1 confirmation runner

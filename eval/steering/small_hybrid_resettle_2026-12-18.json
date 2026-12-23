@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-18T23:40:00Z",
+  "phase": "small-hybrid-live-resettle-and-sc-ship",
+  "approval": "Operator selected 'Re-settle live + ship sc' (question 'Evidence path', 2026-12-18): approve up to 116 table judge calls plus 1-2 sc calls; regressions reviewed allowed; sc shipping authorized.",
+  "objective": "Re-runnable live small-hybrid audit from all current steer-gap evidence, then promote/export updated shipping dataset and ship confirmed sc|translategemma-12b directive.",
+  "budget": {
+    "table": {
+      "baseCalls": 100,
+      "breakdown": {
+        "SINGLE": 99,
+        "CONFLICT": 1
+      },
+      "thirdDrawReserve": 16,
+      "hardCapCalls": 116,
+      "note": "NONCANON_ONLY fj/or already blocked at judge attempt cap 3; 6 NOTHING cells have deterministic local generation failure evidence; both remain unmeasured if unchanged."
+    },
+    "scShipping": {
+      "baseCalls": 1,
+      "hardCapCalls": 2,
+      "purpose": "second canonical same-byte verdict on sc|translategemma-12b confirmation bytes (sha 7ed4fb20...); third only on split"
+    },
+    "combinedHardCapCalls": 118,
+    "localGeneration": "none planned beyond documented gap mechanical failures; SC requires no generation (confirmation bytes exist)"
+  },
+  "instrument": {
+    "sha": "ec907e04beca07b5",
+    "model": "openai/gpt-6.2-sol",
+    "thinking": "medium",
+    "schema": 3,
+    "prompt": "v5-raw-delivery-and-named-language"
+  },
+  "workflow": [
+    "audit_small_hybrid_coverage.js --write (live: SETTLED_SCORED 336, SETTLED_REFUSED 81, INDETERMINATE 15, SINGLE 99, CONFLICT 1, NONCANON_ONLY 2, NOTHING 6; min calls 116)",
+    "settle_cells.js --round=resettle-1 --include=conflict,single --limit=200; judge_pool resettle-1-V1 on same bytes max 100 calls in visible console",
+    "if second draw disagrees, stage third draw (resettle-1-T) within remaining 16 calls; 2-1 split recorded INDETERMINATE never capability",
+    "re-run audit --write; export --include-v3; review 27 harm/3 tier/4 best changes; update red set and unmeasured targets; regenerate Kotlin; run full gates; promote dataset; sc shipping per confirmed candidate with 1-2 same-byte calls; full verification"
+  ],
+  "completedAt": "2026-12-19T00:07:56.914Z",
+  "status": "complete-shipped",
+  "result": {
+    "table": {
+      "auditBefore": {
+        "scored": 336,
+        "refused": 81,
+        "indeterminate": 15,
+        "single": 99,
+        "conflict": 1,
+        "noncanon": 2,
+        "nothing": 6
+      },
+      "callsUsed": 106,
+      "hardCap": 116,
+      "costUsd": 2.319457,
+      "rounds": [
+        {
+          "id": "resettle-1-V1",
+          "calls": 100,
+          "costUsd": 2.1671132,
+          "validVerdicts": 96,
+          "invalidResponses": 2,
+          "pendingAtStop": 2
+        },
+        {
+          "id": "resettle-1-V1-resume",
+          "calls": 5,
+          "costUsd": 0.11371,
+          "completed": 4
+        },
+        {
+          "id": "resettle-1-T-V1",
+          "calls": 1,
+          "costUsd": 0.038634,
+          "result": "mni-Beng/12b 2-1 INDETERMINATE"
+        }
+      ]
+    },
+    "sc": {
+      "sameByteRound": "resettle-sc-V1",
+      "calls": 1,
+      "costUsd": 0.035026,
+      "verdictPath": "eval/runs/resettle-sc-V1/verdicts_v3/translategemma-12b/sc.json",
+      "translationSha256": "7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192",
+      "status": "scored",
+      "harm": 405,
+      "harmRate": 0.09204545454545454,
+      "tier": "ACCEPTABLE",
+      "scriptFidelity": 10,
+      "placeholderIntegrity": 10,
+      "settled": "SETTLED_SCORED"
+    },
+    "finalAudit": {
+      "scored": 399,
+      "refused": 115,
+      "indeterminate": 17,
+      "noncanon": 2,
+      "nothing": 7,
+      "source": 2,
+      "measuredCells": 514
+    },
+    "dataset": {
+      "version": "dsv-95bc0487be8adf33",
+      "contentHash": "95bc0487be8adf334a8bcede7f4e51000ab6a4f4ff0d1fdbba830467774244ce",
+      "digest": "7cd258181b525189",
+      "tiers": {
+        "EXCELLENT": 49,
+        "GOOD": 85,
+        "ACCEPTABLE": 49,
+        "NOT_RECOMMENDED": 331
+      },
+      "support": {
+        "SUPPORTED": 110,
+        "INDETERMINATE": 160
+      },
+      "red": {
+        "total": 159,
+        "floor": 137,
+        "partial": 22,
+        "capped": 0,
+        "unmeasurable": 1
+      },
+      "declaredRegressionsReviewed": true
+    },
+    "verification": {
+      "gradleTests": {
+        "tests": 407,
+        "skipped": 6,
+        "failed": 0,
+        "latest": "2026-12-19T00:06:06.678Z"
+      },
+      "reproduceSmallHybridClaim": "ok",
+      "verifySteeringGapResult": {
+        "passed": 65,
+        "failed": 0
+      },
+      "checkSteeringGapPromotions": {
+        "passed": 8,
+        "failed": 0
+      },
+      "checkSteeringAttemptLedger": {
+        "passed": 9474,
+        "failed": 0
+      },
+      "routingContract": "16/16",
+      "generatedKotlinCheck": "ok"
+    }
+  }
+}

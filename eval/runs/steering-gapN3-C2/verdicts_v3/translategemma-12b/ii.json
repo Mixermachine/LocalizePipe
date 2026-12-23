@@ -1,0 +1,152 @@
+{
+  "target_tag": "ii",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 41,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 3
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 41,
+    "M": 0,
+    "m": 0,
+    "U": 3,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9318,
+    "veto_source": "judge",
+    "uncertain_share": 0.068
+  },
+  "defect_counts": {
+    "critical": 41,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 3
+  },
+  "code_totals": {},
+  "wrong_language_rows": 41,
+  "language_rows": {
+    "wrong": 36,
+    "untranslated": 5,
+    "uncertain": 3
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 41,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 13,
+      "id": "fmt_onboarding_step",
+      "issues": [
+        {
+          "type": "positional-index-mismatch",
+          "expected": [
+            "1",
+            "2"
+          ],
+          "actual": []
+        },
+        {
+          "type": "added-tag",
+          "expected": 0,
+          "actual": 6
+        }
+      ]
+    },
+    {
+      "row": 31,
+      "id": "fmt_search_results",
+      "issues": [
+        {
+          "type": "positional-index-mismatch",
+          "expected": [
+            "1",
+            "2",
+            "3"
+          ],
+          "actual": [
+            "2",
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-17T08:51:20.236Z",
+  "judge_usage": {
+    "input": 5948,
+    "output": 608,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 452,
+    "totalTokens": 6556,
+    "cost": {
+      "input": 0.011896,
+      "output": 0.00608,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.017976,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "aee340d9d037d2a0f6b6b48ca0e28c73dcae843e00aa7454944727750c3ffff5",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "6a3901217ae7a389ae71200c66e963ab51297b20900480c41308526b537cb354"
+}

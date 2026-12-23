@@ -30,14 +30,14 @@ class LanguageRoutingTest {
     }
 
     @Test
-    fun arabicResolvesToTheSteeredExcellentRunNotTheVariant() {
+    fun arabicResolvesToTheSteeredGoodRunNotTheVariant() {
         val ar = LanguageRoutingGenerated.language("ar")
         assertNotNull(ar)
         val twelveB = ar!!.cell("translategemma-12b")
         assertNotNull(twelveB)
-        assertEquals(0.007273, twelveB!!.harmRate!!, 0.0001)
-        assertEquals(GeneratedTier.EXCELLENT, twelveB.tier)
-        assertEquals("v3:steering-sweep-1-V1", twelveB.sourceRun)
+        assertEquals(0.026591, twelveB!!.harmRate!!, 0.0001)
+        assertEquals(GeneratedTier.GOOD, twelveB.tier)
+        assertEquals("v3:steering-gapW1-A0r2", twelveB.sourceRun)
         assertFalse(twelveB.knockout)
     }
 
@@ -122,10 +122,11 @@ class LanguageRoutingTest {
             }
         }
         // Under heavy-families-contract no language has all four families measured, so UNSUPPORTED_LOCAL is 0:
-        // 108 languages reach ACCEPTABLE on a small family (SUPPORTED) and 162 do not (INDETERMINATE).
+        // After the 2026-12-18 live re-settlement and sc shipment: 110 languages reach ACCEPTABLE on a small
+        // family (SUPPORTED) and 160 do not (INDETERMINATE).
         assertEquals(0, unsupported)
-        assertEquals(108, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.SUPPORTED })
-        assertEquals(162, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.INDETERMINATE })
+        assertEquals(110, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.SUPPORTED })
+        assertEquals(160, LanguageRoutingGenerated.all.count { it.support == GeneratedSupport.INDETERMINATE })
     }
 
     @Test
@@ -199,13 +200,13 @@ class LanguageRoutingTest {
 
     @Test
     fun steeringCoversOnlyMeasuredDirectives() {
-        // 123 of 271 tags ship a directive; the rest resolve to null, which is the honest answer for a language
+        // 124 of 271 tags ship a directive after sc joined on 2026-12-18; the rest resolve to null, which is the honest answer for a language
         // nobody ever measured steering on (D6). 119 -> 120 when `sa` was promoted from the steering programme, and
         // 120 -> 123 when the operator released tt-Latn, bjn-Latn and uz-Cyrl on 2026-12-10. Those three are NOT
         // certified: they reproduced their direction on fresh samples but failed the acceptance gates, and the release
         // is recorded in eval/steering/operator_releases.json so the decision stays reviewable against its evidence.
         // The dataset is the source of truth, so the fixture follows it rather than the reverse.
-        assertEquals(123, SteeringGenerated.count)
+        assertEquals(124, SteeringGenerated.count)
         assertNull(SteeringGenerated.directive("aa"))
         val ar = SteeringGenerated.directive("ar")
         assertNotNull(ar)

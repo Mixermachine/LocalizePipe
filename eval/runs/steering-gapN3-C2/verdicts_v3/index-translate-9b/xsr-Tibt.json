@@ -1,0 +1,119 @@
+{
+  "target_tag": "xsr-Tibt",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 39,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 5
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 39,
+    "M": 0,
+    "m": 0,
+    "U": 5,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.8864,
+    "veto_source": "judge",
+    "uncertain_share": 0.114
+  },
+  "defect_counts": {
+    "critical": 39,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 5
+  },
+  "code_totals": {},
+  "wrong_language_rows": 39,
+  "language_rows": {
+    "wrong": 39,
+    "untranslated": 0,
+    "uncertain": 5
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 39,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 18,
+      "id": "fmt_icu_items",
+      "issues": [
+        {
+          "type": "icu-structure-mismatch",
+          "argName": "count",
+          "expectedKeys": "one,other"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Tibetan"
+    ],
+    "row_count": 44,
+    "rows_failing": 1,
+    "failing_rows": [
+      18
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-17T08:58:46.023Z",
+  "judge_usage": {
+    "input": 8276,
+    "output": 570,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 432,
+    "totalTokens": 8846,
+    "cost": {
+      "input": 0.016552,
+      "output": 0.0057,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.022252,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "index-translate:9b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "dd6a9413e39b7e4646c5b649f295f9d5682c4e74d3d99e82aff323c21ef45aa6",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "e6edcbca11145a6a4ad33c79a24a9f568fa900f9bc96c21d64f0975affe39ed1"
+}

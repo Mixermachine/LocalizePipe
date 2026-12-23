@@ -45,12 +45,12 @@ class SeverityTest {
     }
 
     @Test
-    fun arabicOnTwelveBIsClean() {
+    fun arabicOnTwelveBIsHintBecauseNineBIsBetter() {
         val severity = SeverityEvaluator.evaluate("translategemma:12b", "ar", "en")
-        assertEquals(SeverityState.NONE, severity.state)
-        assertEquals(GeneratedTier.EXCELLENT, severity.tier)
-        assertEquals(0.007273, severity.harmRate!!, 0.0001)
-        assertNull(severity.betterFamilyId)
+        assertEquals(SeverityState.HINT, severity.state)
+        assertEquals(GeneratedTier.GOOD, severity.tier)
+        assertEquals(0.026591, severity.harmRate!!, 0.0001)
+        assertEquals("index-translate-9b", severity.betterFamilyId)
     }
 
     @Test
@@ -78,7 +78,7 @@ class SeverityTest {
         assertEquals(SeverityState.HINT, asTarget.state)
         assertEquals("index-translate-9b", asTarget.betterFamilyId)
         // A language with no measurement at all stays NOT_MEASURED in both roles.
-        assertEquals(SeverityState.NOT_MEASURED, SeverityEvaluator.evaluate("translategemma:12b", "sc", "en").state)
+        assertEquals(SeverityState.NOT_MEASURED, SeverityEvaluator.evaluate("translategemma:12b", "tk-Cyrl", "en").state)
     }
 
     @Test

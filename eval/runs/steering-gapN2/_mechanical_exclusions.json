@@ -1,0 +1,56 @@
+{
+  "round": "gapN2",
+  "at": "2026-12-17T00:59:09.667Z",
+  "note": "Mechanical/instrument failure recorded per plan: mechanical failures do not consume an attempt; valid paid verdicts kept; cell absent from A0 verdict tree recorded here.",
+  "cells": [
+    {
+      "arm": "A0",
+      "tag": "ab",
+      "family": "translategemma-12b",
+      "reason": "Mechanical invalid v3 responses on baseline generation cell after retry: judge returned repeated evidence strings not present verbatim in target rows (row 3,14,16,28); 3 validator attempts per invocation across initial judge + 1 budgeted retry (6 invalid provider responses), no valid baseline verdict; no attempt consumed; recorded mechanical/instrument exclusion.",
+      "attempts": "2 invocations \u00d7 3 internal attempts = 6 invalid responses; judge spend 19 calls across A0 (18 initial + 1 retry); no valid verdict for this cell",
+      "evidence": [
+        "eval/runs/steering-gapN2-A0/verdicts_v3/_invalid/translategemma-12b/ab.json",
+        "eval/runs/steering-gapN2-A0/blocked.json",
+        "eval/reports/steering_gap_wave_gapN2.log"
+      ]
+    },
+    {
+      "arm": "C1",
+      "tag": "cr",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 3 with token repeat limit reached (3 attempts per invocation, two invocations including resume; partial 3/44 rows kept). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 3 (repeat limit reached); 3/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN2/C1/index-translate-9b/cr.json",
+        "eval/reports/steering_gapN2.log"
+      ]
+    },
+    {
+      "arm": "C2",
+      "tag": "kv",
+      "family": "translategemma-12b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: translategemma:12b-opt repeatedly aborted row 11 with token repeat limit reached (3 attempts per invocation, two invocations including resume; partial 11/44 rows kept). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 11 (repeat limit reached); 11/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN2/C2/translategemma-12b/kv.json",
+        "eval/reports/steering_gapN2.log"
+      ]
+    },
+    {
+      "arm": "C1",
+      "tag": "ab",
+      "family": "translategemma-12b",
+      "type": "judge-verdict",
+      "reason": "Mechanical invalid v3 judge verdict after retry: judge returned evidence strings absent from target rows (rows 23,25,44); initial judge + 1 budgeted retry each gave 3 validator attempts (6 invalid responses on cell); no valid candidate verdict. Recorded mechanical/instrument exclusion; no attempt consumed.",
+      "attempts": "C1 judge invocation calls 32/38 initial incl this cell failures; retry1 1 call; 6 invalid provider responses for cell; partial valid C1 verdicts kept",
+      "evidence": [
+        "eval/runs/steering-gapN2-C1/verdicts_v3/_invalid/translategemma-12b/ab.json",
+        "eval/runs/steering-gapN2-C1/blocked.json",
+        "eval/reports/steering_gap_wave_gapN2.log"
+      ]
+    }
+  ]
+}

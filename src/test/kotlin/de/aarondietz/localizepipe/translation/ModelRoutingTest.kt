@@ -50,9 +50,9 @@ class ModelRoutingTest {
 
     @Test
     fun smallHybridReturnsNotMeasuredRatherThanEscalating() {
-        // sc has no canonical measurement on either small family (both cells INDETERMINATE): small hybrid
+        // tk-Cyrl has no canonical measurement on either small family (both cells INDETERMINATE): small hybrid
         // must say so, not quietly reach for a 27B.
-        val decision = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "sc", "translategemma-12b")
+        val decision = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "tk-Cyrl", "translategemma-12b")
         assertTrue(decision is ModelRouting.Decision.NotMeasured)
     }
 
@@ -92,15 +92,15 @@ class ModelRoutingTest {
 
     @Test
     fun anInstalledButWorseFamilyBeatsABetterUninstalledOneOnlyWhenInstalledIsKnown() {
-        // ar: 12B is EXCELLENT 9.06, 9B is knocked out. With 9B installed we take 9B; with an
-        // unknown set we take the better measured family. That is the actual invariant, asserted
-        // here rather than described.
+        // am: both small families measure NOT_RECOMMENDED, with 12B (harm 1092) better than 9B (harm 1103).
+        // With 9B installed we take 9B; with an unknown set we take the better measured family. That is the
+        // actual invariant, asserted here rather than described.
         val known = ModelRouting.effectiveModel(
-            RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b",
+            RoutingMode.SMALL_HYBRID, "am", "translategemma-12b",
             InstalledModels.Known(setOf("index-translate:9b")),
         ) as ModelRouting.Decision.Resolved
         val unknown = ModelRouting.effectiveModel(
-            RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b", InstalledModels.Unknown,
+            RoutingMode.SMALL_HYBRID, "am", "translategemma-12b", InstalledModels.Unknown,
         ) as ModelRouting.Decision.Resolved
         assertEquals("index-translate-9b", known.family.familyId)
         assertEquals("translategemma-12b", unknown.family.familyId)
@@ -185,15 +185,15 @@ class ModelRoutingTest {
 
     @Test
     fun installedFamiliesArePreferredButUnknownInstallationDoesNotReorderTheTable() {
-        val unknown = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "ar", "translategemma-12b")
+        val unknown = ModelRouting.effectiveModel(RoutingMode.SMALL_HYBRID, "am", "translategemma-12b")
         val installedOnly9B = ModelRouting.effectiveModel(
             mode = RoutingMode.SMALL_HYBRID,
-            localeTag = "ar",
+            localeTag = "am",
             selectedFamilyId = "translategemma-12b",
             installed = InstalledModels.Known(setOf("index-translate:9b")),
         )
-        // ar/12B is EXCELLENT 9.06 and ar/9B is knocked out; with 9B installed we still take the
-        // installed family rather than pretending a missing model is usable.
+        // am/12B (harm 1092) is better than am/9B (harm 1103) but both are NOT_RECOMMENDED; with 9B installed
+        // we still take the installed family rather than pretending a missing model is usable.
         assertEquals("translategemma-12b", (unknown as ModelRouting.Decision.Resolved).family.familyId)
         assertEquals("index-translate-9b", (installedOnly9B as ModelRouting.Decision.Resolved).family.familyId)
     }
@@ -289,7 +289,7 @@ class ModelRoutingTest {
     fun residencyGroupingKeepsOneFamilyPerGroupAndActuallyReorders() {
         // Gate review 7 called the previous assertions vacuous: they followed from the map's
         // construction. This one names the families and checks the interleaved input is grouped.
-        val tags = listOf("be", "ar", "kr", "es", "hi", "am")
+        val tags = listOf("be", "bg", "kr", "es", "hi", "am")
         val groups = ModelRouting.groupByEffectiveModel(
             items = tags,
             localeTagOf = { it },
@@ -297,11 +297,11 @@ class ModelRoutingTest {
         )
         assertEquals(tags.size, groups.sumOf { it.second.size })
         assertEquals("a language must appear exactly once", tags.sorted(), groups.flatMap { it.second }.sorted())
-        // be needs a heavy family while ar does not; grouping must separate them, so a batch does
+        // be resolves 9B while bg resolves 12B; grouping must separate them, so a batch does
         // not toggle residency on every row.
-        val heavyGroups = groups.filter { it.second.contains("be") }
-        val arGroup = groups.first { it.second.contains("ar") }
-        assertTrue("be and ar must land in different groups", heavyGroups.none { it == arGroup })
+        val beGroups = groups.filter { it.second.contains("be") }
+        val bgGroup = groups.first { it.second.contains("bg") }
+        assertTrue("be and bg must land in different groups", beGroups.none { it == bgGroup })
         // And the ordering is by family id, so the output is deterministic.
         assertEquals(groups.map { it.first }.sorted(), groups.map { it.first })
     }
@@ -309,8 +309,8 @@ class ModelRoutingTest {
     @Test
     fun planBatchesRunTheCheapestModelFirst() {
         // Input is deliberately costlier-first; the plan must reorder by cost, because a batch
-        // starts with a load the user waits through. ar -> 12B (8.1 GB), az -> 9B (6.4 GB).
-        val tags = listOf("ar", "az")
+        // starts with a load the user waits through. am -> 12B (8.1 GB), az -> 9B (6.4 GB).
+        val tags = listOf("am", "az")
         val plan = ModelRouting.planExecution(
             localeTags = tags,
             mode = RoutingMode.EXTENDED_HYBRID,

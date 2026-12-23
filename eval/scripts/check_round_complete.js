@@ -37,14 +37,18 @@ const exclusions = fs.existsSync(exclusionsPath) ? (JSON.parse(fs.readFileSync(e
 const familyExclusions = exclusions.filter(e => !e.family || e.family === FAMILY);
 const excludedFor = arm => new Set(familyExclusions.filter(e => e.arm === arm || e.arm === 'both').map(e => e.tag));
 const problems = [];
+const mechPath = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}`, '_mechanical_exclusions.json');
+const mechCells = fs.existsSync(mechPath) ? ((JSON.parse(fs.readFileSync(mechPath, 'utf8')).cells) || []) : [];
 if (exclusions.length) console.log(`declared exclusions in round ${ROUND}: ${exclusions.map(e => e.tag + '/' + e.arm).join(', ')}`);
 let total = 0;
 for (const arm of ARMS) {
   const excluded = excludedFor(arm);
   const allTags = Object.keys((armsDoc.arms || {})[arm] || {}).filter(t => !TAGS.length || TAGS.includes(t));
-  const tags = allTags.filter(t => !excluded.has(t));
+  const mechForArm = new Set(mechCells.filter(e => e && e.arm === arm && e.family === FAMILY).map(e => e.tag));
+  const tags = allTags.filter(t => !excluded.has(t) && !mechForArm.has(t));
   if (!tags.length) { problems.push(`arm ${arm} has no tags in ${ARMS_FILE}`); continue; }
   if (excluded.size) console.log(`${arm}: ${excluded.size} declared exclusion(s) not required: ${[...excluded].join(',')}`);
+  if (mechForArm.size) console.log(`${arm}: ${mechForArm.size} mechanical exclusion(s) not required: ${[...mechForArm].join(',')}`);
   const dir = path.join(ROOT, 'eval', 'runs', `steering-${ROUND}-${arm}`, 'translations', FAMILY);
   const have = new Set(fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')) : []);
   const missing = tags.filter(t => !have.has(t));

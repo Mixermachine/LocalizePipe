@@ -45,6 +45,35 @@ const MIN_RATIO_ATTEMPTS = Number(arg('min-ratio-attempts', '6'));
 // (green from no evidence). Old rows are printed as context and never decide.
 const RECENT_MIN = Number(arg('recent-min', '15'));
 const LEDGER = path.join(ROOT, 'eval', 'reports', 'judge_usage.jsonl');
+// Mechanical exclusions are recorded per wave/cell after a persistent instrument/cell failure. Their rejected
+// attempts must not masquerade as a dead reviewer route on the next arm of the same wave (a terminal mechanically
+// excluded cell has no remaining verdict to produce). Ignore only non-ok rows whose tag/family is explicitly
+// recorded for that run's arm in eval/runs/steering-<round>/_mechanical_exclusions.json.
+const mechSetCache = new Map();
+function mechanicalSetForRun(run) {
+  if (mechSetCache.has(run)) return mechSetCache.get(run);
+  const m = String(run).match(/^(steering-gap[WNP]\d+)-(A0r2|A0|C1|C2)$/);
+  let set = null;
+  if (m) {
+    const f = path.join(ROOT, 'eval', 'runs', m[1], '_mechanical_exclusions.json');
+    if (fs.existsSync(f)) {
+      try {
+        const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+        set = new Set();
+        for (const e of d.cells || []) {
+          if (e && e.arm === m[2] && e.tag && e.family) set.add(`${e.tag}|${e.family}`);
+        }
+      } catch { set = null; }
+    }
+  }
+  mechSetCache.set(run, set);
+  return set;
+}
+function rowMechanicallyExcluded(run, row) {
+  if (String(row && row.status || '') === 'ok' || !row || !row.tag || !row.family) return false;
+  const set = mechanicalSetForRun(run);
+  return Boolean(set && set.has(`${row.tag}|${row.family}`));
+}
 
 function log(line) { if (!QUIET) console.log(line); }
 
@@ -66,6 +95,7 @@ for (const line of fs.readFileSync(LEDGER, 'utf8').split('\n')) {
   if (!Number.isFinite(at) || at < since) continue;
   const run = String(row.run || row.script || 'unknown');
   if (PREFIX && !run.startsWith(PREFIX)) continue;
+  if (rowMechanicallyExcluded(run, row)) continue;
   rowsInWindow++;
   const entry = runs.get(run) || { run, ok: 0, invalid: 0, error: 0, attempts: 0, lastAt: 0, firstAt: Infinity, refusals: 0, rejected: 0, lastError: null };
   entry.attempts++;
@@ -98,6 +128,7 @@ for (const row of fs.readFileSync(LEDGER, 'utf8').split(String.fromCharCode(10))
   if (!Number.isFinite(at) || at < recentSince) continue;
   const run = String(r.run || r.script || 'unknown');
   if (PREFIX && !run.startsWith(PREFIX)) continue;
+  if (rowMechanicallyExcluded(run, r)) continue;
   recent.push(r);
 }
 const recentRuns = new Map();

@@ -1,0 +1,95 @@
+{
+  "round": "gapP3",
+  "at": "2026-12-17T20:23:05.403Z",
+  "note": "Mechanical baseline exclusions carried forward from prior floor waves; mechanical/instrument failures do not consume a judged attempt; valid paid verdicts kept; no new baseline verdict generated.",
+  "cells": [
+    {
+      "arm": "A0",
+      "tag": "ab",
+      "family": "translategemma-12b",
+      "reason": "Mechanical/instrument baseline exclusion carried forward from steering-gapN2: Mechanical invalid v3 responses on baseline generation cell after retry: judge returned repeated evidence strings not present verbatim in target rows (row 3,14,16,28); 3 validator attempts per invocation across initial judge + 1 budgeted retry (6 invalid provider responses), no valid baseline verdict; no attempt consumed; recorded mechanical/instrument exclusion.",
+      "attempts": "2 invocations \u00c3\u2014 3 internal attempts = 6 invalid responses; judge spend 19 calls across A0 (18 initial + 1 retry); no valid verdict for this cell",
+      "evidence": [
+        "eval/runs/steering-gapN2-A0/verdicts_v3/_invalid/translategemma-12b/ab.json",
+        "eval/runs/steering-gapN2-A0/blocked.json",
+        "eval/reports/steering_gap_wave_gapN2.log"
+      ],
+      "priorRecordedIn": "eval/runs/steering-gapN2/_mechanical_exclusions.json",
+      "wave": "gapP3",
+      "carryForward": true
+    },
+    {
+      "arm": "A0",
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "reason": "Mechanical/instrument baseline exclusion carried forward from steering-gapN6: Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 1 with timeout/token repeat limit reached (3 attempts per invocation on two invocations including resume; 1/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1.",
+      "attempts": "2 invocations x 3 generation attempts on row 1 (timeout/repeat limit reached); 1/44 rows; no verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN6/A0/index-translate-9b/ber-Tfng.json",
+        "eval/reports/steering_gapN6.log"
+      ],
+      "priorRecordedIn": "eval/runs/steering-gapN6/_mechanical_exclusions.json",
+      "wave": "gapP3",
+      "carryForward": true
+    },
+    {
+      "arm": "A0",
+      "tag": "pi",
+      "family": "translategemma-12b",
+      "reason": "Mechanical baseline translation failure: translategemma:12b-opt repeatedly aborted row 16 (3 attempts per invocation; initial baseline measure and resume retry both stopped at 16/44 rows; retry ended in 51s). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1.",
+      "attempts": "2 invocations x 3 generation attempts on row 16; 16/44 rows kept each time; no baseline verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapP3/A0/translategemma-12b/pi.json",
+        "eval/reports/steering_gap_wave_gapP3.log"
+      ],
+      "priorRecordedIn": null,
+      "wave": "gapP3",
+      "carryForward": false
+    },
+    {
+      "arm": "A0",
+      "tag": "dz",
+      "family": "translategemma-12b",
+      "reason": "Mechanical invalid v3 judge response on regenerated baseline cell after one budgeted retry: judge_pool returned malformed/invalid v3 answer for dz baseline (2 judge calls total across initial + retry, each rejected by validator; no valid baseline verdict). Mechanical/instrument failure recorded; cell absent from A0 verdict comparisons; no attempt consumed.",
+      "attempts": "2 judge invocations (initial + retry, 1 call each); 2 invalid provider responses; no valid v3 verdict; blocked/pending drained per judge logs",
+      "evidence": [
+        "eval/runs/steering-gapP3-A0/verdicts_v3/_invalid/translategemma-12b/dz.json",
+        "eval/runs/steering-gapP3-A0/blocked.json",
+        "eval/reports/judge_pool_steering-gapP3-A0.log",
+        "eval/reports/steering_gap_wave_gapP3.log"
+      ],
+      "priorRecordedIn": null,
+      "wave": "gapP3",
+      "carryForward": false
+    },
+    {
+      "arm": "C1",
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 1 with token repeat limit/timeout (3 attempts per invocation; initial candidate measure and resume retry both stopped at 1/44 rows; retry took 84s). Mechanical failure recorded; C1 candidate cell absent from staging/judging, no attempt consumed; paired candidate comparison enters decide invalid/p=1 (baseline A0 ber-Tfng also mechanically excluded).",
+      "attempts": "2 invocations x 3 generation attempts on row 1; 1/44 rows kept each time; no verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapP3/C1/index-translate-9b/ber-Tfng.json",
+        "eval/reports/steering_gap_wave_gapP3.log"
+      ],
+      "priorRecordedIn": null,
+      "wave": "gapP3",
+      "carryForward": false
+    },
+    {
+      "arm": "C1",
+      "tag": "dz",
+      "family": "translategemma-12b",
+      "reason": "Mechanical invalid v3 judge response on candidate cell after one budgeted retry: judge_pool returned malformed/invalid v3 answers for C1 dz (evidence strings not present in target rows 32/36; initial + retry, 2 invalid provider responses, 1 call each; no valid candidate verdict). Mechanical/instrument failure recorded; no attempt consumed; candidate absent from C1 verdict tree; paired comparison enters decide invalid/p=1.",
+      "attempts": "2 judge invocations (initial + retry); 2 invalid provider responses (evidence row 32/36 not in target row); no valid v3 verdict",
+      "evidence": [
+        "eval/runs/steering-gapP3-C1/verdicts_v3/_invalid/translategemma-12b/dz.json",
+        "eval/reports/judge_pool_steering-gapP3-C1.log",
+        "eval/reports/steering_gap_wave_gapP3.log"
+      ],
+      "priorRecordedIn": null,
+      "wave": "gapP3",
+      "carryForward": false
+    }
+  ]
+}

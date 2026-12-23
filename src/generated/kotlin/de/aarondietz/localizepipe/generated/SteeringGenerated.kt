@@ -1,7 +1,7 @@
 // GENERATED FILE — DO NOT EDIT BY HAND.
 // Generator: eval/scripts/generate_routing_kotlin.js
-// datasetVersion: dsv-f8ae693e8af2b9b4
-// export contentHash: f8ae693e8af2b9b4d7245d62588a3279d173a5462ed47c12d277fe2a9858cb15
+// datasetVersion: dsv-95bc0487be8adf33
+// export contentHash: 95bc0487be8adf334a8bcede7f4e51000ab6a4f4ff0d1fdbba830467774244ce
 // Source of truth: eval/dataset/routing_dataset.json (regenerate, never patch).
 // Supplied per-language directives, separate from the routing table because they change on a different cadence (D6). Per-model entries follow the language-level fallback.
 package de.aarondietz.localizepipe.generated
@@ -102,6 +102,7 @@ private object SteeringChunk2 {
         "rn" to "Translate into natural standard Rundi (Kirundi) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
         "rw" to "Translate into natural standard Kinyarwanda mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
         "sa" to "Write Sanskrit in Devanagari script with classical Sanskrit vocabulary. Translate every string in full, preserving all of its meaning in concise interface phrasing, and keep numbers, %s and ICU keywords in Latin letters.",
+        "sc" to "Render natural standard Sardinian app text with concise action labels, familiar Sardinian terms for settings and alerts, and a consistent polite tone across dialogs.",
         "sd-Arab" to "Translate into standard Sindhi written exclusively in the Sindhi Arabic-Persian alphabet. Use concise active imperative verb forms for buttons and clear phrasing for system dialogs.",
         "sd-Deva" to "Translate strictly into standard Sindhi mobile UI microcopy written exclusively in Devanagari script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Preserve all format specifiers and HTML tags intact in Latin ASCII.",
         "se" to "Translate into natural standard Northern Sami mobile UI microcopy with standard orthography (č, đ, ŋ, š, ŧ, ž). Use concise imperative verb forms for buttons and preserve format specifiers intact.",
@@ -137,12 +138,12 @@ private object SteeringChunk2 {
         "xsr-Tibt" to "Translate into natural standard Sherpa mobile UI microcopy in Tibetan script. Use concise polite phrasing for action buttons and keep all format specifiers intact in Latin ASCII.",
         "yi" to "Translate strictly into standard Yiddish mobile UI microcopy written exclusively in the Hebrew alphabet with standard YIVO orthography. Use concise imperative verb forms for action buttons and clear right-to-left phrasing. Preserve all format specifiers and HTML tags intact in Latin ASCII.",
         "yo" to "Translate into natural standard Yoruba mobile UI microcopy with standard diacritics and tone marks (ẹ, ọ, ṣ). Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
-        "zh" to "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and alerts. Preserve all English format specifiers (%s, %1\$s, %d) and HTML markup intact without spaces.",
     )
 }
 
 private object SteeringChunk3 {
     val entries: List<Pair<String, String>> = listOf(
+        "zh" to "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and alerts. Preserve all English format specifiers (%s, %1\$s, %d) and HTML markup intact without spaces.",
         "zh-CN" to "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and dialogs. Copy every placeholder token, format specifier, XML tag and currency symbol exactly character for character without spaces.",
         "zh-TW" to "Translate strictly into standard Traditional Chinese for Taiwan (繁體中文/正體字). Write all characters in Traditional Chinese glyphs using standard Taiwanese mobile UI terminology (選填、本機、執行、線上、儲存、長度).",
         "zu" to "Translate into natural standard Zulu mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Maintain accurate noun class prefix concord and preserve all format specifiers and HTML markup intact.",
@@ -154,7 +155,7 @@ private object SteeringFamilyChunk0 {
 }
 
 object SteeringGenerated {
-    const val DATASET_VERSION: String = "dsv-f8ae693e8af2b9b4"
+    const val DATASET_VERSION: String = "dsv-95bc0487be8adf33"
 
     private val byTag: Map<String, String> by lazy {
         directives.associateBy({ it.first }, { it.second })

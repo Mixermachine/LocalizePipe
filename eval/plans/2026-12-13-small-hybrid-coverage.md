@@ -733,3 +733,43 @@ start S2 (code, 0 calls) and then S3/S4.
   now covers all 160 RED languages in Small and Extended (partials included)**; unmeasured (`sc`, `tk-Cyrl`) still
   refused by default; snapshot golden updated (180 lines: 20 partial Small + 160 Extended → RED_FLOOR).
   Kotlin suite: 407 tests, 6 skipped (opt-in live), 0 failed.
+
+## 2026-12-18 update — live re-settlement + sc shipment (operator-authorized)
+
+- After the steering-gap waves, `reproduce_small_hybrid_claim.js` failed table reproduction (shipping
+  `dsv-f8ae693e8af2b9b4` vs regenerated `dsv-22e8a2618a503639`; 181 cells shifted to gap runs on the same audited
+  bytes; 27 harm changes, 3 tier drops, 4 best-family swaps). Operator Q&A on 2026-12-18 chose
+  **"Re-settle live + ship sc"** (up to 116 table judge calls + 1–2 sc calls; regressions reviewed allowed) and
+  separately **"Authorize shipping sc"**.
+- Live audit was settled: 99 SINGLE + 1 CONFLICT staged; round1 100 calls gave 96 valid + 2 invalid + 2 pending;
+  resume 5 calls finished 4 singles; third draw 1 call made `mni-Beng/12b` INDETERMINATE. Table total **106/116**
+  calls (~$2.3195), all remaining SINGLE/CONFLICT resolved; `fj/or` NONCANON remain at attempt cap; 6 NOTHING
+  generation-blocked.
+- `sc` directive (24 words) added to `custom_steering_instructions.json`; same-byte confirmation (`resettle-sc-V1`)
+  1 call (~$0.0350): scored harm 405, ACCEPTABLE, script 10, placeholder 10; sc/12b SETTLED_SCORED; sc/9b NOTHING.
+  Final audit: SETTLED_SCORED 399, SETTLED_REFUSED 115, INDETERMINATE 17, NONCANON_ONLY 2, NOTHING 7, SOURCE 2.
+- Exported/promoted **`dsv-95bc0487be8adf33`** (contentHash `95bc0487…`, digest `7cd258181b525189`):
+  514 measured (12b 259/9b 255), 26 unmeasured; tiers EXCELLENT 49 / GOOD 85 / ACCEPTABLE 49 /
+  NOT_RECOMMENDED 331; SUPPORTED 110 / INDETERMINATE 160; RED 159 =137 floor +22 partial +0 capped;
+  unmeasurable 1 (`tk-Cyrl`); knockouts 115; directives 124; kinds base269/steered245.
+- Regenerated 4 Kotlin files; red set/unmeasured record (`tk-Cyrl` only)/promotion records updated; tests and
+  routing snapshot updated; fresh Kotlin suite **407 tests, 6 skipped, 0 failed**; all gates and
+  `reproduce_small_hybrid_claim.js` (`claim reproduces: ok`) pass. Delivery claim:
+  `eval/reports/small_hybrid_delivery_2026-12-13.md` (updated 2026-12-18). No `src/main` changes; worktree only,
+  HEAD remains `c4842d56`.
+
+## 2026-12-19 final shipping readiness review (Smart hybrid only)
+
+- Re-audited worktree: dataset `dsv-95bc0487be8adf33` (`v3.json` identical); 514 measured cells; 124
+  directives (`sc` confirmed/shipped); 514 selected cells all v3 instrument `ec907e04beca07b5`, heavy selected 0;
+  SUPPORTED 110 / INDETERMINATE 160; RED 159 = 137 floor + 22 partial + 0 capped; unmeasurable 1 (`tk-Cyrl`);
+  Extended hybrid remains hidden and resolves to Small hybrid; `src/main` unchanged.
+- Corrected stale `sc` provenance note in `custom_steering_instructions.json` (`same-byte confirmation and
+  shipment settlement verdict agrees`); did not change directive text or hashes.
+- Re-ran all static gates after edit: `reproduce_small_hybrid_claim.js` all 10 groups ok (`claim reproduces: ok`);
+  routing contract 16/16; `generate_routing_kotlin --check` OK; steering-gap verifier 65/0; promotions 8/0;
+  attempt ledger 9,474/0; red set, unmeasured, coverage, hold and v3/rating checks all ok.
+- Fresh visible-console Kotlin suite (`gradlew test --no-build-cache --rerun-tasks`): **BUILD SUCCESSFUL,
+  407 tests, 6 skipped (opt-in live), 0 failed**; JUnit XML latest 2026-12-19T11:43:57Z. Watcher wrapper exited
+  nonzero only because PowerShell's process `ExitCode` was null; suite log and XML are green.
+- Shipping-ready for Smart hybrid; tracked/untracked changes remain uncommitted at HEAD `c4842d56`.

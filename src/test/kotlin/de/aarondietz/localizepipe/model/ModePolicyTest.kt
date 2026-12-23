@@ -52,16 +52,16 @@ class ModePolicyTest {
 
     @Test
     fun anUnmeasuredLanguageIsNotAFloor() {
-        // sc has no measurement at all (both cells INDETERMINATE): absence must not become "no local model works".
+        // tk-Cyrl has no measurement at all (both cells INDETERMINATE): absence must not become "no local model works".
         val severity = SeverityEvaluator.evaluateForMode(
-            RoutingMode.SMALL_HYBRID, "sc", "translategemma-12b", sourceLocaleTag = "en",
+            RoutingMode.SMALL_HYBRID, "tk-Cyrl", "translategemma-12b", sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.NOT_MEASURED, severity.state)
     }
 
     @Test
     fun bothHybridModesRefuseAllOneHundredSixtyBelowBarLanguages() {
-        // Operator ruling (2026-12-15): all 160 RED languages (140 floor + 20 partial) are refused
+        // 2026-12-18 live re-settlement + sc shipment: 159 RED languages (137 floor + 22 partial) are refused
         // in Small hybrid and in Extended hybrid. Heavy families are unmeasured at this delivery,
         // so Extended resolves the same measured small families and must produce the same verdict.
         for (mode in listOf(RoutingMode.SMALL_HYBRID, RoutingMode.EXTENDED_HYBRID)) {
@@ -82,15 +82,15 @@ class ModePolicyTest {
                     assertNotNull("$mode/${language.tag} floored without a reason", severity.reason)
                 }
             }
-            assertEquals("$mode must refuse every below-bar language", 160, red)
-            assertEquals("$mode floor count", 160, floor)
+            assertEquals("$mode must refuse every below-bar language", 159, red)
+            assertEquals("$mode floor count", 159, floor)
         }
     }
 
     @Test
     fun theUnmeasurableLanguagesStayNotMeasuredInBothHybridModes() {
         for (mode in listOf(RoutingMode.SMALL_HYBRID, RoutingMode.EXTENDED_HYBRID)) {
-            for (tag in listOf("sc", "tk-Cyrl")) {
+            for (tag in listOf("tk-Cyrl")) {
                 val severity = SeverityEvaluator.evaluateForMode(
                     mode, tag, "translategemma-12b", sourceLocaleTag = "en",
                 )
@@ -195,10 +195,10 @@ class ModePolicyTest {
     @Test
     fun specificModeOnAnUnmeasuredModelIsNotMeasuredNotRed() {
         // Gate review 7, finding 7: a specific selection with no measurement used to become a RED
-        // carrying NOT_EVALUATED and the reason "score —".
+        // carrying NOT_EVALUATED and the reason "score —". tk-Cyrl is still unmeasured on both small families.
         val severity = SeverityEvaluator.evaluateForMode(
             mode = RoutingMode.SPECIFIC,
-            localeTag = "sc",
+            localeTag = "tk-Cyrl",
             selectedFamilyId = "translategemma-12b",
             sourceLocaleTag = "en",
         )
@@ -219,7 +219,7 @@ class ModePolicyTest {
     @Test
     fun aGoodLanguageInAWorkingModeIsQuiet() {
         val severity = SeverityEvaluator.evaluateForMode(
-            RoutingMode.EXTENDED_HYBRID, "ar", "translategemma-12b", sourceLocaleTag = "en",
+            RoutingMode.EXTENDED_HYBRID, "bg", "translategemma-12b", sourceLocaleTag = "en",
         )
         assertEquals(SeverityState.NONE, severity.state)
         assertEquals(GeneratedTierShim.EXCELLENT, GeneratedTierShim.of(severity.tier))
