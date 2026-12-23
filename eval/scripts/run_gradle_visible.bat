@@ -17,13 +17,14 @@ goto collect
 :run
 title LP gradle %LOGNAME%
 cd /d C:\git\LocalizePipe-2026-10-29
+set "GRADLE_OPTS=%GRADLE_OPTS% --enable-native-access=ALL-UNNAMED"
 echo ============================================================
 echo  gradlew %ARGS%
 echo  log: build\tmp\%LOGNAME%.log
 echo ============================================================
 echo.
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& { & .\gradlew.bat %ARGS% 2>&1 | Tee-Object -FilePath 'build\tmp\%LOGNAME%.log' }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& { & cmd.exe /c '.\gradlew.bat %ARGS% 2>&1' | Tee-Object -FilePath 'build\tmp\%LOGNAME%.log' }"
 
 set "RC=%ERRORLEVEL%"
 echo.

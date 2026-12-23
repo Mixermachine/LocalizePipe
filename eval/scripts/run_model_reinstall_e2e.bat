@@ -4,6 +4,7 @@ rem Output is teed: live in this window, and kept in build\tmp\reinstall-e2e.log
 setlocal
 title LP Model Reinstall E2E
 cd /d C:\git\LocalizePipe-2026-10-29
+set "GRADLE_OPTS=%GRADLE_OPTS% --enable-native-access=ALL-UNNAMED"
 
 echo ============================================================
 echo  Model reinstall E2E  -  %DATE% %TIME%
@@ -14,7 +15,7 @@ echo  Phase 4  translate "Settings" to Hindi through the service
 echo ============================================================
 echo.
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& { & .\gradlew.bat test --tests de.aarondietz.localizepipe.translation.service.ModelReinstallLiveTest --no-build-cache --rerun-tasks --console=plain 2>&1 | Tee-Object -FilePath 'build\tmp\reinstall-e2e.log' }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& { & cmd.exe /c '.\gradlew.bat test --tests de.aarondietz.localizepipe.translation.service.ModelReinstallLiveTest --no-build-cache --rerun-tasks --console=plain 2>&1' | Tee-Object -FilePath 'build\tmp\reinstall-e2e.log' }"
 
 set "RC=%ERRORLEVEL%"
 echo.
