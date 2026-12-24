@@ -26,7 +26,6 @@ object LanguageTagResolver {
         "zh-hant" to "zh-tw",
         "zh-hans-cn" to "zh-cn",
         "zh-hant-tw" to "zh-tw",
-        "sr-me" to "cnr-latn",
     )
 
     /** Lowercase tag -> generated row. Built once; the generated table is already canonical. */
@@ -42,6 +41,12 @@ object LanguageTagResolver {
     }
 
     /** Canonical spelling of a tag as it appears in the dataset, or null when not a target. */
+    /** Raw dataset-row lookup: exact tag, including alias rows; never base-fallback/aliases. */
+    fun rawTag(tag: String?): String? {
+        val normalized = normalizeKey(tag) ?: return null
+        return byLowerTag[normalized]?.tag
+    }
+
     fun canonicalTag(tag: String?): String? {
         val normalized = normalizeKey(tag) ?: return null
         val resolved = resolveKey(normalized) ?: return null

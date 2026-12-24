@@ -22,4 +22,5 @@ data class ScanOptions(
 data class ScanResult(
     val rows: List<StringEntryRow>,
     val detectedLocales: Set<String>,
+    val localeIssues: List<LocaleIssue> = emptyList(),
 )

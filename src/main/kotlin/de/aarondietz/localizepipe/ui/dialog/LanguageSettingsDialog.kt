@@ -14,18 +14,32 @@ import com.intellij.ui.components.*
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.JBUI
 import de.aarondietz.localizepipe.generated.SteeringGenerated
+import de.aarondietz.localizepipe.apply.LocaleMigrationOutcome
+import de.aarondietz.localizepipe.apply.LocaleMigrationPreview
+import de.aarondietz.localizepipe.apply.MigrationRequest
+import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
 import de.aarondietz.localizepipe.model.LanguageEvidenceReport
 import de.aarondietz.localizepipe.model.LanguageRecommendation
 import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
+import de.aarondietz.localizepipe.model.LocaleDisplayUtil
+import de.aarondietz.localizepipe.model.LocaleIssue
+import de.aarondietz.localizepipe.model.LocaleIssueProjector
+import de.aarondietz.localizepipe.model.LocaleIssueCode
+import de.aarondietz.localizepipe.model.PlatformLocaleRegistry
+import de.aarondietz.localizepipe.model.ProjectLocaleProfiles
+import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.localeDisplayLabel
 import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
+import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
 import de.aarondietz.localizepipe.ui.toolwindow.LocalizePipeToolWindowController
 import de.aarondietz.localizepipe.ui.toolwindow.ToolWindowUiState
 import java.awt.*
 import java.awt.event.MouseEvent
+import java.nio.file.Files
+import java.nio.file.Path
 import java.util.*
 import javax.swing.*
 import javax.swing.event.DocumentEvent
@@ -110,18 +124,93 @@ internal fun computeLanguageSettingsRows(
     return newRows
 }
 
+internal fun computePerRootLanguageSettingsRows(
+    detectedLocales: Set<String>,
+    languageTargets: List<de.aarondietz.localizepipe.model.LanguageAddTarget>,
+    settingsByRoot: Map<String, LocalizePipeSettings>,
+    extraLocaleTags: Set<String> = emptySet(),
+): List<LanguageSettingsRow> {
+    val rows = mutableListOf<LanguageSettingsRow>()
+    for (target in languageTargets) {
+        val rootPath = target.resourceRootPath
+        val settings = settingsByRoot[rootPath]
+        val rootRelative = LocalizePipeSettingsStore.rootRelativePath(rootPath)
+        val localeTags = linkedSetOf<String>()
+        localeTags.addAll(target.existingLocaleTags)
+        localeTags.addAll(settings?.languages?.keys.orEmpty())
+        if (languageTargets.size == 1) {
+            localeTags.addAll(detectedLocales)
+        } else {
+            // Detected locales is a project-wide union; only add a detected tag to a root when it
+            // is settings-known or existingLocaleTags already attributes it to this root.
+            localeTags.addAll(detectedLocales.filter { tag -> settings?.languages?.containsKey(tag) == true })
+        }
+        for (extra in extraLocaleTags) {
+            if (languageTargets.size == 1 || target.existingLocaleTags.any { it.equals(extra, ignoreCase = true) }) {
+                localeTags.add(extra)
+            }
+        }
+        val multipleRoots = languageTargets.map { it.resourceRootPath to it.originKind }.distinct().size > 1
+        for (localeTag in localeTags) {
+            if (localeTag.isBlank()) continue
+            val langSettings = settings?.languages?.get(localeTag)
+            val instructions = langSettings?.instructions?.trim()?.takeIf { it.isNotEmpty() }
+            val row = LanguageSettingsRow(
+                localeTag = localeTag,
+                displayName = if (multipleRoots) "${localeDisplayLabel(localeTag)} · $rootRelative (${target.originKind.name})" else localeDisplayLabel(localeTag),
+                disabled = langSettings?.disabled ?: false,
+                translationLocaleTag = langSettings?.translationLocaleTag,
+                instructions = instructions,
+                instructionsProvenance = if (instructions == null) null else langSettings?.instructionsProvenance,
+                instructionMode = if (instructions == null) InstructionMode.APPEND else langSettings?.instructionMode ?: InstructionMode.OVERWRITE,
+                presentInRoots = setOf(rootPath),
+                rootResourceRootPath = rootPath,
+                originKind = target.originKind,
+                rootRelativePath = rootRelative,
+                internalLocaleTag = localeTag,
+            )
+            rows.add(row)
+        }
+    }
+    return rows.sortedWith(
+        compareBy<LanguageSettingsRow> { it.displayName.lowercase() }
+            .thenBy { it.rootResourceRootPath }
+            .thenBy { it.localeTag },
+    )
+}
+
 internal fun buildSaveDataPerRoot(
     languageTargets: List<de.aarondietz.localizepipe.model.LanguageAddTarget>,
     rows: List<LanguageSettingsRow>,
+    existingSettingsByRoot: Map<String, LocalizePipeSettings> = emptyMap(),
+): Map<String, LocalizePipeSettings> = buildSaveDataPerRoot(
+    languageTargets = languageTargets,
+    rows = rows,
+    existingSettingsByRoot = existingSettingsByRoot,
+    profileByRoot = emptyMap(),
+)
+
+internal fun buildSaveDataPerRoot(
+    languageTargets: List<de.aarondietz.localizepipe.model.LanguageAddTarget>,
+    rows: List<LanguageSettingsRow>,
+    existingSettingsByRoot: Map<String, LocalizePipeSettings>,
+    profileByRoot: Map<String, String?>,
 ): Map<String, LocalizePipeSettings> {
     val settingsByRoot = mutableMapOf<String, LocalizePipeSettings>()
 
     for (target in languageTargets) {
         val rootPath = target.resourceRootPath
         val rootLanguages = mutableMapOf<String, LanguageSettings>()
+        val existing = existingSettingsByRoot[rootPath]
 
         for (row in rows) {
-            if (row.presentInRoots.contains(rootPath)) {
+            val rowRoot = row.rootResourceRootPath
+            val belongs = if (rowRoot.isNotBlank()) {
+                rowRoot == rootPath && (row.originKind == null || row.originKind == target.originKind)
+            } else {
+                row.presentInRoots.contains(rootPath)
+            }
+            if (belongs) {
                 val instructions = row.instructions?.trim()?.takeIf { it.isNotEmpty() }
                 rootLanguages[row.localeTag] = LanguageSettings(
                     translationLocaleTag = row.translationLocaleTag,
@@ -133,9 +222,75 @@ internal fun buildSaveDataPerRoot(
             }
         }
 
-        settingsByRoot[rootPath] = LocalizePipeSettings(languages = rootLanguages)
+        val profileId = if (profileByRoot.containsKey(rootPath)) {
+            profileByRoot[rootPath]?.takeIf { de.aarondietz.localizepipe.model.PlatformLocaleRegistry.profile(it)?.kind == target.originKind.name }
+        } else {
+            null
+        }
+        val bindings = de.aarondietz.localizepipe.model.PlatformLocaleRegistry.ensureCanonicalBindings(
+            resourceRootPath = rootPath,
+            kind = target.originKind,
+            profileId = profileId,
+            languages = rootLanguages,
+            existingBindings = existing?.folderBindings ?: emptyList(),
+        )
+        settingsByRoot[rootPath] = LocalizePipeSettings(
+            languages = rootLanguages,
+            folderBindings = bindings,
+            rootKind = target.originKind,
+            rootRelativePath = LocalizePipeSettingsStore.rootRelativePath(rootPath),
+            rootScopes = existing?.rootScopes ?: emptyMap(),
+        )
     }
     return settingsByRoot
+}
+
+internal fun explicitRebindFolderBindings(
+    existingBindings: List<de.aarondietz.localizepipe.model.FolderBinding>,
+    languages: Map<String, LanguageSettings>,
+    kind: ResourceKind,
+    profileId: String,
+    preservedTag: String,
+    qualifier: String,
+    platformTag: String,
+    scopeKey: String,
+): List<de.aarondietz.localizepipe.model.FolderBinding> {
+    if (!PlatformLocaleRegistry.bindingIdentityMatchesQualifier(preservedTag, qualifier, kind, profileId)) {
+        error("Identity '$preservedTag' does not correspond to platform group/qualifier '$qualifier'; cross-language binding is refused.")
+    }
+    val candidate = PlatformLocaleRegistry.candidateForFolderQualifier(qualifier, kind, profileId)
+        ?: error("Qualifier '$qualifier' is not a recognized folder qualifier for $profileId.")
+    if (!candidate.syntaxValid) error("Qualifier '$qualifier' has invalid folder syntax for $profileId.")
+    if (!candidate.bcp47Tag.equals(platformTag, ignoreCase = true)) error("Platform tag '$platformTag' does not match resolved candidate '${candidate.bcp47Tag}'.")
+    val conflicting = existingBindings.firstOrNull {
+        it.qualifier.equals(qualifier, ignoreCase = true) && !it.localeTag.equals(preservedTag, ignoreCase = true)
+    }
+    if (conflicting != null) error("Folder '$qualifier' is already bound to '${conflicting.localeTag}'; remove that binding explicitly first.")
+    val aliases = PlatformLocaleRegistry.groupAliases(preservedTag, kind, profileId)
+    val otherRows = languages.keys.filter {
+        !it.equals(preservedTag, ignoreCase = true) && it.lowercase(Locale.ROOT) in aliases
+    }
+    if (otherRows.isNotEmpty()) error("Multiple internal rows belong to this platform group (${otherRows.joinToString(", ")}); resolve them explicitly before rebind.")
+    val retained = existingBindings.filterNot {
+        it.localeTag.equals(preservedTag, ignoreCase = true) || it.qualifier.equals(qualifier, ignoreCase = true)
+    }
+    return retained + de.aarondietz.localizepipe.model.FolderBinding(
+        schemaVersion = 1,
+        id = PlatformLocaleRegistry.bindingId(scopeKey, platformTag, qualifier),
+        platformTag = platformTag,
+        qualifier = qualifier,
+        localeTag = preservedTag,
+        originOperationId = "explicit-rebind",
+    )
+}
+
+internal fun explicitRemoveFolderBindings(
+    existingBindings: List<de.aarondietz.localizepipe.model.FolderBinding>,
+    identity: String,
+    issueQualifier: String?,
+): List<de.aarondietz.localizepipe.model.FolderBinding> = existingBindings.filterNot { binding ->
+    binding.localeTag.equals(identity, ignoreCase = true) ||
+        (issueQualifier != null && binding.qualifier.equals(issueQualifier, ignoreCase = true))
 }
 
 internal data class LanguageSettingsRow(
@@ -149,7 +304,14 @@ internal data class LanguageSettingsRow(
     /** Fresh/blank rows show APPEND; stored entries supply their own paired mode. */
     var instructionMode: InstructionMode = InstructionMode.APPEND,
     val presentInRoots: Set<String> = emptySet(),
+    /** Per-root identity: root + kind + preserved internal locale key (never merged across roots). */
+    val rootResourceRootPath: String = "",
+    val originKind: ResourceKind? = null,
+    val rootRelativePath: String = "",
+    val internalLocaleTag: String = localeTag,
 ) {
+    val identityKey: String
+        get() = "${rootResourceRootPath}|${originKind?.name.orEmpty()}|$internalLocaleTag"
     val displayInstructionMode: InstructionMode
         get() = if (instructions.isNullOrBlank()) InstructionMode.APPEND else instructionMode
 
@@ -171,13 +333,23 @@ internal class LanguageSettingsDialog(
     private val stateProvider: (() -> ToolWindowUiState)? = null,
     private val settingsProvider: (() -> Map<String, LocalizePipeSettings>)? = null,
     private val saveConsumer: ((Map<String, LocalizePipeSettings>) -> Unit)? = null,
+    private val profileProvider: ((ResourceKind) -> String?)? = null,
+    private val migrationConfirmation: ((MigrationRequest, LocaleMigrationPreview) -> Boolean)? = null,
+    private val migrationExecutor: ((MigrationRequest) -> LocaleMigrationOutcome)? = null,
 ) : DialogWrapper(project, true) {
+    private fun profileFor(kind: ResourceKind): String? =
+        profileProvider?.invoke(kind) ?: ProjectLocaleProfiles.forProject(project, kind)
+
 
     private val rows = mutableListOf<LanguageSettingsRow>()
     private val tableModel = LanguageSettingsTableModel()
     private val table = JBTable(tableModel)
 
     private val selectedTitleLabel = JBLabel("Selected Language: None")
+    private val migrateFolderButton = JButton("Migrate folder…")
+    private val rebindFolderButton = JButton("Rebind…")
+    private val removeBindingButton = JButton("Remove binding…")
+    private var selectedLocaleIssue: LocaleIssue? = null
     private val disabledCheckBox = JBCheckBox("Disabled from translation")
     private val overrideTagField = JTextField()
     private val selectLanguageButton = JButton("Select Language", AllIcons.Actions.Find)
@@ -272,7 +444,17 @@ internal class LanguageSettingsDialog(
     private fun loadData(
         preserveLocaleTag: String? = null,
         pendingInitialSettingsMap: Map<String, LanguageSettings> = emptyMap(),
+        preserveIdentityKey: String? = null,
     ) {
+        val existingEditsByKey = rows.associate { row ->
+            row.identityKey to RowEdit(
+                disabled = row.disabled,
+                translationLocaleTag = row.translationLocaleTag,
+                instructions = row.instructions,
+                instructionsProvenance = row.instructionsProvenance,
+                instructionMode = row.instructionMode,
+            )
+        }.toMutableMap()
         val existingEditsByTag = rows.associate { row ->
             row.localeTag to RowEdit(
                 disabled = row.disabled,
@@ -296,10 +478,8 @@ internal class LanguageSettingsDialog(
 
         val state = currentState()
         val settingsByRoot = readLanguageSettings()
-
         val extraTags = (listOfNotNull(pendingLocaleTagToSelect) + pendingInitialSettings.keys + pendingInitialSettingsMap.keys).toSet()
-
-        val newRows = computeLanguageSettingsRows(
+        val newRows = computePerRootLanguageSettingsRows(
             detectedLocales = state.detectedLocales,
             languageTargets = state.languageTargets,
             settingsByRoot = settingsByRoot,
@@ -307,7 +487,10 @@ internal class LanguageSettingsDialog(
         )
 
         for (row in newRows) {
-            val edits = existingEditsByTag[row.localeTag] ?: continue
+            // Prefer exact per-root identity edits; fall back to tag edits for single-root/legacy flows.
+            val edits = existingEditsByKey[row.identityKey]
+                ?: (if (newRows.count { it.localeTag == row.localeTag } == 1) existingEditsByTag[row.localeTag] else null)
+            if (edits == null) continue
             row.disabled = edits.disabled
             row.translationLocaleTag = edits.translationLocaleTag
             row.instructions = edits.instructions
@@ -319,13 +502,14 @@ internal class LanguageSettingsDialog(
         rows.addAll(newRows)
         tableModel.fireTableDataChanged()
 
-        val targetIndex = if (preserveLocaleTag != null) {
-            rows.indexOfFirst { it.localeTag == preserveLocaleTag }.takeIf { it >= 0 }
+        val targetIndex = when {
+            preserveIdentityKey != null -> rows.indexOfFirst { it.identityKey == preserveIdentityKey }.takeIf { it >= 0 }
+                ?: rows.indexOfFirst { it.localeTag == preserveLocaleTag }.takeIf { it >= 0 }
                 ?: if (selectedIndex in rows.indices) selectedIndex else 0
-        } else if (selectedIndex in rows.indices) {
-            selectedIndex
-        } else {
-            0
+            preserveLocaleTag != null -> rows.indexOfFirst { it.localeTag == preserveLocaleTag }.takeIf { it >= 0 }
+                ?: if (selectedIndex in rows.indices) selectedIndex else 0
+            selectedIndex in rows.indices -> selectedIndex
+            else -> 0
         }
 
         if (rows.isNotEmpty()) {
@@ -341,7 +525,8 @@ internal class LanguageSettingsDialog(
 
     internal fun reloadForHostChange() {
         val target = pendingLocaleTagToSelect ?: if (selectedIndex in rows.indices) rows[selectedIndex].localeTag else null
-        loadData(preserveLocaleTag = target)
+        val identity = if (selectedIndex in rows.indices && pendingLocaleTagToSelect == null) rows[selectedIndex].identityKey else null
+        loadData(preserveLocaleTag = target, preserveIdentityKey = identity)
         pendingLocaleTagToSelect = null
     }
 
@@ -387,7 +572,73 @@ internal class LanguageSettingsDialog(
                 }
             }
         }
+        rebindFolderButton.name = "rebindLocaleFolder"
+        rebindFolderButton.isEnabled = false
+        rebindFolderButton.toolTipText = "Explicitly bind the selected preserved language identity to an existing folder qualifier. No folder or identity is automatically renamed."
+        if (rebindFolderButton.actionListeners.isEmpty()) rebindFolderButton.addActionListener { requestExplicitRebind() }
+        removeBindingButton.name = "removeLocaleBinding"
+        removeBindingButton.isEnabled = false
+        removeBindingButton.toolTipText = "Explicitly remove the selected folder binding. Folders and language rows are preserved and left for explicit repair."
+        if (removeBindingButton.actionListeners.isEmpty()) removeBindingButton.addActionListener { requestExplicitRemoveBinding() }
+        migrateFolderButton.name = "migrateLocaleFolder"
+        migrateFolderButton.isEnabled = false
+        migrateFolderButton.toolTipText = "Review and migrate the selected legacy/mismatched locale folder while preserving its internal identity and steering."
+        if (migrateFolderButton.actionListeners.isEmpty()) migrateFolderButton.addActionListener {
+            val issue = selectedLocaleIssue ?: return@addActionListener
+            val row = if (selectedIndex in rows.indices) rows[selectedIndex] else null
+            if (row != null && hasUnsavedRowEdits(row)) {
+                selectedTitleLabel.text = "Save or discard Language Settings edits before migrating the selected folder."
+                return@addActionListener
+            }
+            val source = issue.qualifier ?: return@addActionListener
+            val target = issue.canonicalQualifier ?: return@addActionListener
+            val preserved = row?.internalLocaleTag ?: issue.targetInternalTag ?: issue.internalLocaleTag ?: return@addActionListener
+            val kind = issue.kind
+            val request = MigrationRequest(
+                resourceRootPath = resolveIssueRootPath(row, issue),
+                kind = kind,
+                profileId = profileFor(kind),
+                sourceQualifier = source,
+                targetQualifier = target,
+                preservedLocaleTag = preserved,
+            )
+            val preview = de.aarondietz.localizepipe.apply.LocaleMigrationEngine.preview(request)
+            if (preview is de.aarondietz.localizepipe.apply.MigrationPreviewResult.Blocked) {
+                selectedTitleLabel.text = "Migration blocked (${preview.code}): ${preview.message}"
+                return@addActionListener
+            }
+            val validPreview = (preview as de.aarondietz.localizepipe.apply.MigrationPreviewResult.Valid).preview
+            val confirmMessage = buildString {
+                append("Migrate locale folder?\n\n")
+                append("Source: ${validPreview.sourcePath}\n")
+                append("Target: ${validPreview.targetPath}\n")
+                append("Preserved internal identity: '${validPreview.preservedLocaleTag}'\n")
+                append("Affected settings rows: ${validPreview.affectedLanguages.keys.joinToString(", ").ifBlank { "none (default row)" }}\n")
+                append("Binding: ${validPreview.binding.qualifier} → '${validPreview.binding.localeTag}'\n")
+                append("Source hashes: verification only (keys are preserved, never rewritten)\n\n")
+                append("No automatic rollback is offered after the journal is created; a crash resumes forward on the next scan. Profile: ${validPreview.profileId}")
+            }
+            val confirmed = migrationConfirmation?.invoke(request, validPreview) ?: (
+                com.intellij.openapi.ui.Messages.showYesNoDialog(
+                    project,
+                    confirmMessage,
+                    "LocalizePipe: Preview locale folder migration",
+                    com.intellij.openapi.ui.Messages.getQuestionIcon(),
+                ) == com.intellij.openapi.ui.Messages.YES
+            )
+            if (!confirmed) return@addActionListener
+            val outcome = migrationExecutor?.invoke(request)
+                ?: controller?.migrateLocaleFolder(request)
+                ?: de.aarondietz.localizepipe.apply.LocaleMigrationEngine.migrate(request)
+            if (outcome is LocaleMigrationOutcome.Blocked) {
+                selectedTitleLabel.text = "Migration blocked (${outcome.code}): ${outcome.message}"
+            }
+            loadData(preserveLocaleTag = row?.localeTag, preserveIdentityKey = row?.identityKey)
+        }
         val buttonPanel = JPanel(FlowLayout(FlowLayout.RIGHT, 0, 0))
+        buttonPanel.add(rebindFolderButton)
+        buttonPanel.add(removeBindingButton)
+        buttonPanel.add(migrateFolderButton)
         buttonPanel.add(addLanguageBtn)
         topPanel.add(buttonPanel, BorderLayout.EAST)
 
@@ -589,9 +840,169 @@ internal class LanguageSettingsDialog(
         updateDetailPanelState(selectedRow)
     }
 
+    private fun hasUnsavedRowEdits(row: LanguageSettingsRow): Boolean {
+        if (row.rootResourceRootPath.isBlank()) return false
+        val persisted = readLanguageSettings()[row.rootResourceRootPath]?.languages?.get(row.internalLocaleTag)
+        val rowInstructions = row.instructions?.trim()?.takeIf { it.isNotEmpty() }
+        val persistedInstructions = persisted?.instructions?.trim()?.takeIf { it.isNotEmpty() }
+        val modeMatches = if (rowInstructions == null && persistedInstructions == null) true else row.instructionMode == persisted?.instructionMode
+        return row.disabled != (persisted?.disabled ?: false) ||
+            row.translationLocaleTag != persisted?.translationLocaleTag ||
+            rowInstructions != persistedInstructions ||
+            (rowInstructions != null && row.instructionsProvenance != persisted?.instructionsProvenance) ||
+            !modeMatches
+    }
+
+    private fun resolveIssueRootPath(row: LanguageSettingsRow?, issue: LocaleIssue): String {
+        val issueRoot = LocaleIssueProjector.normalizeResourceRootPath(issue.resourceRootPath)
+        if (issueRoot.isNotBlank()) return issueRoot
+        return row?.rootResourceRootPath.orEmpty()
+    }
+
+    private fun requestExplicitRebind() {
+        val issue = selectedLocaleIssue ?: return
+        val row = rows.getOrNull(selectedIndex) ?: return
+        if (hasUnsavedRowEdits(row)) {
+            selectedTitleLabel.text = "Save or discard Language Settings edits before rebinding the selected folder."
+            return
+        }
+        val rootPath = resolveIssueRootPath(row, issue)
+        if (rootPath.isBlank()) {
+            selectedTitleLabel.text = "Cannot rebind: the selected resource root could not be resolved."
+            return
+        }
+        val kind = row.originKind ?: issue.kind
+        val profileId = profileFor(kind)
+        if (profileId == null) {
+            selectedTitleLabel.text = "Cannot rebind: the project's ${kind.name} platform profile is unknown or unsupported."
+            return
+        }
+        val preserved = row.internalLocaleTag.ifBlank { row.localeTag }.trim()
+        if (!PlatformLocaleRegistry.validateBindingTag(preserved, kind, profileId)) {
+            selectedTitleLabel.text = "Cannot rebind: '$preserved' is not a valid internal/BCP47 identity for this profile."
+            return
+        }
+        val defaultQualifier = issue.qualifier?.trim()?.takeIf { it.startsWith("values-") }
+            ?: PlatformLocaleRegistry.canonicalQualifierForTag(preserved, kind, profileId).orEmpty()
+        val raw = com.intellij.openapi.ui.Messages.showInputDialog(
+            project,
+            "Explicitly bind an existing folder qualifier for preserved identity '$preserved'.\nNo folder is renamed and no language identity is rewritten.",
+            "LocalizePipe: Explicit rebind",
+            null,
+            defaultQualifier,
+            null,
+        )?.trim() ?: return
+        val qualifier = if (raw.startsWith("values-")) raw else "values-$raw"
+        val candidate = PlatformLocaleRegistry.candidateForFolderQualifier(qualifier, kind, profileId)
+        if (candidate == null || !candidate.syntaxValid) {
+            selectedTitleLabel.text = "Rebind blocked: '$qualifier' is not a recognized valid folder qualifier for $profileId."
+            return
+        }
+        if (!PlatformLocaleRegistry.bindingIdentityMatchesQualifier(preserved, qualifier, kind, profileId)) {
+            selectedTitleLabel.text = "Rebind blocked: '$preserved' does not belong to the platform group for '$qualifier'; cross-language bindings are refused."
+            return
+        }
+        if (!Files.isDirectory(Path.of(rootPath).resolve(qualifier))) {
+            selectedTitleLabel.text = "Rebind blocked: folder '$qualifier' does not exist in $rootPath."
+            return
+        }
+        val scopeKey = LocalizePipeSettingsStore.scopeKey(kind, LocalizePipeSettingsStore.rootRelativePath(rootPath))
+        val result = LocalizePipeSettingsStore.updateRootScope(rootPath, kind) { scope ->
+            scope.copy(folderBindings = explicitRebindFolderBindings(
+                existingBindings = scope.folderBindings,
+                languages = scope.languages,
+                kind = kind,
+                profileId = profileId,
+                preservedTag = preserved,
+                qualifier = qualifier,
+                platformTag = candidate.bcp47Tag,
+                scopeKey = scopeKey,
+            ))
+        }
+        if (result is de.aarondietz.localizepipe.scan.SettingsWriteResult.Failure) {
+            selectedTitleLabel.text = "Rebind blocked (${result.code}): ${result.message}"
+            return
+        }
+        selectedTitleLabel.text = "Rebound preserved identity '$preserved' to '$qualifier'."
+        controller?.scheduleRescan(100)
+        loadData(preserveLocaleTag = row.localeTag, preserveIdentityKey = row.identityKey)
+    }
+
+    private fun requestExplicitRemoveBinding() {
+        val issue = selectedLocaleIssue ?: return
+        val row = rows.getOrNull(selectedIndex) ?: return
+        val rootPath = resolveIssueRootPath(row, issue)
+        if (rootPath.isBlank()) {
+            selectedTitleLabel.text = "Cannot remove binding: the selected resource root could not be resolved."
+            return
+        }
+        val kind = row.originKind ?: issue.kind
+        val identity = row.internalLocaleTag.ifBlank { row.localeTag }
+        val matching = readLanguageSettings()[rootPath]?.folderBindings.orEmpty().filter { binding ->
+            binding.localeTag.equals(identity, ignoreCase = true) ||
+                (issue.qualifier != null && binding.qualifier.equals(issue.qualifier, ignoreCase = true))
+        }
+        if (matching.isEmpty()) {
+            selectedTitleLabel.text = "No stored folder binding matches the selected language/folder."
+            return
+        }
+        val list = matching.joinToString("\n") { "${it.qualifier} -> ${it.localeTag} (${it.id})" }
+        val confirmed = com.intellij.openapi.ui.Messages.showYesNoDialog(
+            project,
+            "Remove the following explicit folder binding(s)?\n\n$list\n\nNo folder is renamed or deleted and no language/steering row is removed. A canonical folder with settings will remain reported as UNBOUND until explicitly rebound or migrated.",
+            "LocalizePipe: Remove locale folder binding",
+            com.intellij.openapi.ui.Messages.getQuestionIcon(),
+        ) == com.intellij.openapi.ui.Messages.YES
+        if (!confirmed) return
+        val result = LocalizePipeSettingsStore.updateRootScope(rootPath, kind) { scope ->
+            scope.copy(folderBindings = explicitRemoveFolderBindings(scope.folderBindings, identity, issue.qualifier))
+        }
+        if (result is de.aarondietz.localizepipe.scan.SettingsWriteResult.Failure) {
+            selectedTitleLabel.text = "Binding removal blocked (${result.code}): ${result.message}"
+            return
+        }
+        selectedTitleLabel.text = "Removed ${matching.size} folder binding(s) for '$identity'. Folders and language settings were preserved."
+        controller?.scheduleRescan(100)
+        loadData(preserveLocaleTag = row.localeTag, preserveIdentityKey = row.identityKey)
+    }
+
+    private fun localeIssueForRow(row: LanguageSettingsRow?): LocaleIssue? {
+        if (row == null) return null
+        val state = currentState()
+        val rowIdentity = row.internalLocaleTag.ifBlank { row.localeTag }.trim().replace('_', '-').lowercase(java.util.Locale.ROOT)
+        fun exactIdentity(issue: LocaleIssue): Int {
+            val direct = listOfNotNull(issue.internalLocaleTag, issue.targetInternalTag)
+                .map { it.trim().replace('_', '-').lowercase(java.util.Locale.ROOT) }
+            return if (rowIdentity in direct) 0 else 1
+        }
+        return state.localeIssues
+            .filter { issue -> LocaleIssueProjector.matchesRow(issue, row.rootResourceRootPath, row.originKind, row.internalLocaleTag, row.localeTag) }
+            .sortedWith(
+                compareBy<LocaleIssue> { if (it.severity == de.aarondietz.localizepipe.model.LocaleIssueSeverity.BLOCKING) 0 else 1 }
+                    .thenBy { it.code.name }
+                    .thenBy { exactIdentity(it) }
+                    .thenBy { it.qualifier.orEmpty() },
+            )
+            .firstOrNull()
+    }
+
     private fun updateDetailPanelState(row: LanguageSettingsRow?) {
         isUpdatingUi = true
         try {
+            selectedLocaleIssue = localeIssueForRow(row)
+            migrateFolderButton.isEnabled = selectedLocaleIssue?.migratable == true && row != null
+            val issue = selectedLocaleIssue
+            val bindingRepairable = row != null && issue != null && issue.qualifier != null &&
+                issue.code in setOf(LocaleIssueCode.STALE_BINDING, LocaleIssueCode.UNBOUND_FOLDER, LocaleIssueCode.BINDING_INVALID, LocaleIssueCode.CONFLICT)
+            rebindFolderButton.isEnabled = bindingRepairable
+            removeBindingButton.isEnabled = if (row == null || issue == null) false else {
+                val rootPath = resolveIssueRootPath(row, issue)
+                val identity = row.internalLocaleTag.ifBlank { row.localeTag }
+                readLanguageSettings()[rootPath]?.folderBindings.orEmpty().any { binding ->
+                    binding.localeTag.equals(identity, ignoreCase = true) ||
+                        (issue.qualifier != null && binding.qualifier.equals(issue.qualifier, ignoreCase = true))
+                }
+            }
             if (row == null) {
                 selectedTitleLabel.text = "Selected Language: None"
                 disabledCheckBox.isSelected = false
@@ -611,9 +1022,23 @@ internal class LanguageSettingsDialog(
                 modeWarningLabel.text = ""
                 modeWarningLabel.isVisible = false
                 instructionsHelp.text = ""
+                selectedTitleLabel.toolTipText = null
                 refreshRecommendation(null, null, null)
             } else {
-                selectedTitleLabel.text = "Selected Language: ${row.displayName}"
+                val issue = selectedLocaleIssue
+                selectedTitleLabel.text = if (issue == null) {
+                    "Selected Language: ${row.displayName}"
+                } else {
+                    "Selected Language: ${row.displayName} · ${issue.code.name}${if (issue.canonicalQualifier != null) " → ${issue.canonicalQualifier}" else ""}"
+                }
+                val profile = row.originKind?.let { profileFor(it) }
+                val canonicalFolder = row.originKind?.let { PlatformLocaleRegistry.canonicalQualifierForTag(row.localeTag, it, profile) }
+                selectedTitleLabel.toolTipText = issue?.let { i ->
+                    "Root: ${i.resourceRootPath} · Kind: ${i.kind.name} · Profile: ${LocaleIssueProjector.profileToken(i.profileId)} · Folder: ${i.qualifier.orEmpty()}\n${i.message}"
+                } ?: buildString {
+                        if (row.rootRelativePath.isNotBlank()) append("Root: ${row.rootRelativePath} · Kind: ${row.originKind?.name.orEmpty()}")
+                        if (canonicalFolder != null) append((if (isNotEmpty()) " · " else "") + "Canonical folder: $canonicalFolder")
+                    }.ifBlank { null }
                 disabledCheckBox.isSelected = row.disabled
                 disabledCheckBox.isEnabled = true
                 overrideTagField.text = row.translationLocaleTag.orEmpty()
@@ -720,9 +1145,12 @@ internal class LanguageSettingsDialog(
 
     internal fun settingsForSave(): Map<String, LocalizePipeSettings> {
         syncCurrentRowFromFields()
+        val state = currentState()
         return buildSaveDataPerRoot(
-            languageTargets = currentState().languageTargets,
+            languageTargets = state.languageTargets,
             rows = rows,
+            existingSettingsByRoot = readLanguageSettings(),
+            profileByRoot = state.languageTargets.associate { it.resourceRootPath to profileFor(it.originKind) },
         )
     }
 
@@ -768,6 +1196,7 @@ internal class LanguageSettingsDialog(
 private data class OverrideLocaleOption(
     val tag: String,
     val displayLabel: String,
+    val searchFields: List<String> = emptyList(),
 )
 
 internal class LanguageSelectionDialog(
@@ -788,23 +1217,7 @@ internal class LanguageSelectionDialog(
         setOKButtonText("Select")
         isResizable = true
 
-        val common = listOf(
-            "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "tr",
-            "ru", "ja", "ko", "zh-CN", "zh-TW", "ar",
-        )
-        val isoLanguages = Locale.getISOLanguages().toList()
-        val gemmaSupported = TranslateGemmaLanguageMapper.supportedLocaleTagsForUi()
-        val knownRecommendations = LanguageRecommendationRegistry.knownTags()
-
-        val allTags = (common + isoLanguages + gemmaSupported + knownRecommendations)
-            .map { it.replace('_', '-') }
-            .distinct()
-            .sortedBy { localeDisplayLabel(it) }
-
-        allOptions = allTags.map { tag ->
-            OverrideLocaleOption(tag = tag, displayLabel = localeDisplayLabel(tag))
-        }
-
+        allOptions = buildOverrideOptions(preselectedTag)
         init()
 
         list.cellRenderer = object : ColoredListCellRenderer<OverrideLocaleOption>() {
@@ -815,9 +1228,7 @@ internal class LanguageSelectionDialog(
                 selected: Boolean,
                 hasFocus: Boolean,
             ) {
-                if (value != null) {
-                    append(value.displayLabel)
-                }
+                if (value != null) append(value.displayLabel)
             }
         }
         list.selectionMode = ListSelectionModel.SINGLE_SELECTION
@@ -841,51 +1252,135 @@ internal class LanguageSelectionDialog(
         filterList(preselectedTag)
     }
 
-    private fun filterList(preferredTag: String? = null) {
-        val query = searchField.text.trim()
-        val filtered = if (query.isBlank()) {
-            allOptions
-        } else {
-            allOptions.filter {
-                it.displayLabel.contains(query, ignoreCase = true) ||
-                    it.tag.contains(query, ignoreCase = true)
-            }
+    private fun buildOverrideOptions(preferred: String?): List<OverrideLocaleOption> {
+        val common = listOf(
+            "de", "fr", "es", "it", "pt", "pt-BR", "nl", "pl", "tr",
+            "ru", "ja", "ko", "zh-CN", "zh-TW", "ar",
+        )
+        val datasetTags = LanguageRoutingGenerated.all.map { it.tag }
+        val gemmaSupported = TranslateGemmaLanguageMapper.supportedLocaleTagsForUi()
+        val knownRecommendations = LanguageRecommendationRegistry.knownTags()
+        val rawTags = mutableListOf<String>()
+        rawTags += common
+        rawTags += datasetTags
+        rawTags += gemmaSupported
+        rawTags += knownRecommendations
+        if (!preferred.isNullOrBlank()) rawTags += preferred
+
+        val uniqueByLower = linkedMapOf<String, String>()
+        for (raw in rawTags) {
+            val normalized = PlatformLocaleRegistry.normalizeTag(raw) ?: continue
+            if (normalized.isBlank()) continue
+            val key = normalized.lowercase()
+            if (!uniqueByLower.containsKey(key)) uniqueByLower[key] = normalized
         }
+        val kind = ResourceKind.ANDROID_RES
+        val profile = PlatformLocaleRegistry.ANDROID_DEFAULT_PROFILE
+        return uniqueByLower.values.map { tag ->
+            val entry = PlatformLocaleRegistry.catalogEntryForTag(tag, kind, profile)
+            val display = localeDisplayLabel(tag)
+            val fields = buildList {
+                add(normalizeSearch(tag))
+                add(normalizeSearch(display))
+                entry?.aliases?.forEach { add(normalizeSearch(it)) }
+                entry?.platformTag?.let { add(normalizeSearch(it)) }
+                entry?.canonicalQualifier?.let { add(normalizeSearch(it.removePrefix("values-"))) }
+                add(normalizeSearch(entry?.displayName.orEmpty()))
+            }.filter { it.isNotBlank() }.distinct()
+            OverrideLocaleOption(tag = tag, displayLabel = display, searchFields = fields)
+        }.sortedWith(compareBy<OverrideLocaleOption> { it.displayLabel.lowercase() }.thenBy { it.tag.lowercase() })
+    }
+
+    private fun normalizeSearch(value: String): String {
+        var v = value.trim().replace('_', '-').lowercase(java.util.Locale.ROOT)
+        if (v.startsWith("values-")) v = v.removePrefix("values-")
+        return v
+    }
+
+    private fun filterList(preferredTag: String? = null) {
+        val query = normalizeSearch(searchField.text)
+        val scored = allOptions.mapNotNull { option ->
+            val fields = option.searchFields
+            val rank = if (query.isBlank()) {
+                4
+            } else if (normalizeSearch(option.tag) == query) {
+                0
+            } else if (fields.any { it == query }) {
+                1
+            } else if (fields.any { it.startsWith(query) }) {
+                2
+            } else if (fields.any { it.contains(query) } || option.displayLabel.lowercase(java.util.Locale.ROOT).contains(query)) {
+                3
+            } else null
+            rank?.let { option to it }
+        }.sortedWith(compareBy<Pair<OverrideLocaleOption, Int>> { it.second }.thenBy { it.first.displayLabel.lowercase() }.thenBy { it.first.tag.lowercase() }).map { it.first }
 
         listModel.clear()
-        filtered.forEach { listModel.addElement(it) }
+        scored.forEach { listModel.addElement(it) }
 
-        val targetTag = preferredTag ?: searchField.text.trim()
-        val matchIndex = if (targetTag.isNotBlank()) {
-            filtered.indexOfFirst { it.tag.equals(targetTag, ignoreCase = true) }
-        } else -1
-
-        if (matchIndex >= 0) {
+        val targetTag = preferredTag?.let { PlatformLocaleRegistry.normalizeTag(it) } ?: searchField.text.trim().takeIf { it.isNotBlank() }
+        val exactPreferred = if (!targetTag.isNullOrBlank()) {
+            (0 until listModel.size()).firstOrNull { listModel.getElementAt(it).tag.equals(targetTag, ignoreCase = true) }
+        } else null
+        val aliasPreferred = if (exactPreferred == null && !preferredTag.isNullOrBlank()) {
+            val entry = PlatformLocaleRegistry.catalogEntryForTag(preferredTag, ResourceKind.ANDROID_RES, PlatformLocaleRegistry.ANDROID_DEFAULT_PROFILE)
+            if (entry != null) {
+                (0 until listModel.size()).firstOrNull { idx ->
+                    listModel.getElementAt(idx).tag.equals(entry.defaultInternalTag, ignoreCase = true)
+                }
+            } else null
+        } else null
+        val matchIndex = exactPreferred ?: aliasPreferred
+        if (matchIndex != null) {
             list.selectedIndex = matchIndex
             list.ensureIndexIsVisible(matchIndex)
-        } else if (filtered.isNotEmpty()) {
+        } else if (listModel.size() > 0) {
             list.selectedIndex = 0
         }
     }
 
     override fun createCenterPanel(): JComponent {
         val panel = JPanel(BorderLayout(0, 8))
-        panel.preferredSize = Dimension(500, 400)
-
-        searchField.textEditor.emptyText.text = "Filter languages by name or locale code"
+        panel.preferredSize = Dimension(520, 400)
+        searchField.textEditor.emptyText.text = "Filter languages by name, code, alias, or folder"
         panel.add(searchField, BorderLayout.NORTH)
-
-        val scrollPane = JBScrollPane(list)
-        panel.add(scrollPane, BorderLayout.CENTER)
-
+        panel.add(JBScrollPane(list), BorderLayout.CENTER)
         return panel
     }
 
     override fun doOKAction() {
         val selected = list.selectedValue
         if (selected != null) {
+            // Confirming the preselected alias returns that exact raw tag unchanged; selecting a
+            // different option returns that distinct translation identity.
             selectedLocaleTag = selected.tag
             super.doOKAction()
         }
+    }
+
+    internal fun buildCenterPanelForTest(): JComponent {
+        val panel = createCenterPanel()
+        filterList(preselectedTag)
+        return panel
+    }
+
+    internal fun visibleTagsForTest(): List<String> = (0 until listModel.size()).map { listModel.getElementAt(it).tag }
+
+    internal fun setQueryForTest(query: String) {
+        searchField.text = query
+        filterList()
+    }
+
+    internal fun selectTagForTest(tag: String) {
+        val normalized = PlatformLocaleRegistry.normalizeTag(tag) ?: tag
+        val idx = (0 until listModel.size()).firstOrNull { listModel.getElementAt(it).tag.equals(normalized, ignoreCase = true) }
+        if (idx != null) list.selectedIndex = idx
+    }
+
+    internal fun selectedTagForTest(): String? = list.selectedValue?.tag
+
+    internal fun confirmForTest(): String? {
+        selectedLocaleTag = list.selectedValue?.tag
+        return selectedLocaleTag
     }
 }

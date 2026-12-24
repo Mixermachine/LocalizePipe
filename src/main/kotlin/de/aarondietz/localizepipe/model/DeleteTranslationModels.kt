@@ -4,6 +4,8 @@ data class TranslationDeleteLocaleEntry(
     val localeTag: String,
     val localeQualifierRaw: String,
     val localeFilePath: String,
+    val rootRelativePath: String = "",
+    val internalLocaleTag: String = localeTag,
 )
 
 data class TranslationDeleteTarget(

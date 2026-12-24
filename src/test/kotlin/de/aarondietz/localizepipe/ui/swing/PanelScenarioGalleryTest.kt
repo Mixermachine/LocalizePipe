@@ -1,6 +1,9 @@
 package de.aarondietz.localizepipe.ui.swing
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import de.aarondietz.localizepipe.model.LocaleIssue
+import de.aarondietz.localizepipe.model.LocaleIssueCode
+import de.aarondietz.localizepipe.model.LocaleIssueSeverity
 import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
@@ -235,8 +238,44 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             },
         )
 
+        val localeWarning = idle.copy(
+            localeIssues = listOf(
+                LocaleIssue(
+                    id = "warn-1",
+                    code = LocaleIssueCode.LEGACY_NEEDS_MIGRATION,
+                    severity = LocaleIssueSeverity.BLOCKING,
+                    resourceRootPath = "C:/project/app/src/main/res",
+                    rootRelativePath = "res",
+                    profileId = "ANDROID_API_21",
+                    kind = ResourceKind.ANDROID_RES,
+                    qualifier = "values-cnr",
+                    internalLocaleTag = "cnr",
+                    platformTag = "sr-Latn-ME",
+                    canonicalQualifier = "values-b+sr+Latn+ME",
+                    message = "Folder 'values-cnr' needs migration to values-b+sr+Latn+ME (preserve internal identity 'cnr').",
+                    targetInternalTag = "cnr",
+                ),
+                LocaleIssue(
+                    id = "warn-2",
+                    code = LocaleIssueCode.LEGACY_NEEDS_MIGRATION,
+                    severity = LocaleIssueSeverity.BLOCKING,
+                    resourceRootPath = "C:/project/feature/src/main/res",
+                    rootRelativePath = "res",
+                    profileId = "ANDROID_API_21",
+                    kind = ResourceKind.ANDROID_RES,
+                    qualifier = "values-cnr",
+                    internalLocaleTag = "cnr",
+                    platformTag = "sr-Latn-ME",
+                    canonicalQualifier = "values-b+sr+Latn+ME",
+                    message = "Folder 'values-cnr' needs migration to values-b+sr+Latn+ME (preserve internal identity 'cnr').",
+                    targetInternalTag = "cnr",
+                    relatedQualifiers = listOf("values-b+cnr+Latn"),
+                ),
+            ),
+        )
         return listOf(
             Scenario("idle", idle),
+            Scenario("locale-warning", localeWarning),
             Scenario("missing-model", missingModel),
             Scenario("queued", queued),
             Scenario("loading", loading),
@@ -416,5 +455,46 @@ class PanelScenarioGalleryTest : BasePlatformTestCase() {
             if (child is java.awt.Container) found.addAll(findComponents(child, type))
         }
         return found
+    }
+
+    fun testLocaleWarningBannerRendersDistinctRootsUnclippedAt125Percent() {
+        val scenario = scenarios().single { it.name == "locale-warning" }
+        val panel = LocalizePipeSwingPanel(
+            project,
+            LocalizePipeToolWindowController(
+                project, de.aarondietz.localizepipe.settings.TranslationSettingsService(),
+                de.aarondietz.localizepipe.settings.ProjectScanSettingsService(), testRootDisposable,
+            ),
+            testRootDisposable,
+        )
+        panel.applyStateForPreview(scenario.state, emptySet())
+        panel.setSize(860, 800)
+        if (!panel.isDisplayable) panel.addNotify()
+        panel.validate()
+        panel.doLayout()
+        val labels = findComponents(panel, javax.swing.JLabel::class.java)
+        val warning = labels.firstOrNull { it.text?.startsWith("Locale folders need attention") == true }
+        assertNotNull("locale warning label must render", warning)
+        val tooltip = warning!!.toolTipText.orEmpty()
+        assertTrue("tooltip must include app absolute root: $tooltip", tooltip.contains("C:/project/app/src/main/res"))
+        assertTrue("tooltip must include feature absolute root: $tooltip", tooltip.contains("C:/project/feature/src/main/res"))
+        assertTrue("warning label must be visible with positive size", warning.isVisible && warning.width > 0 && warning.height > 0)
+
+        val ambientScale = panel.graphicsConfiguration?.defaultTransform?.scaleX?.takeIf { it > 0.0 } ?: 1.0
+        val scale = maxOf(ambientScale, 1.25)
+        val width = kotlin.math.ceil(panel.width * scale).toInt()
+        val height = kotlin.math.ceil(panel.height * scale).toInt()
+        val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
+        val g = image.createGraphics()
+        try {
+            g.scale(scale, scale)
+            panel.paint(g)
+        } finally {
+            g.dispose()
+        }
+        val metrics = measure(image, panel.background)
+        assertTrue("warning banner painted too little: ${metrics.painted}", metrics.painted > 3000)
+        assertTrue("content clipped at right edge: ${metrics.right} >= $width", metrics.right < width)
+        assertTrue("content clipped at bottom edge: ${metrics.bottom} >= $height", metrics.bottom < height)
     }
 }

@@ -10,9 +10,12 @@ import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.table.JBTable
 import de.aarondietz.localizepipe.model.GroupedStringRow
+import de.aarondietz.localizepipe.model.PlatformLocaleRegistry
+import de.aarondietz.localizepipe.model.ProjectLocaleProfiles
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.model.localeDisplayName
+import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.scan.ResourcePathClassifier
 import de.aarondietz.localizepipe.scan.StringsXmlValueExtractor
 import java.awt.BorderLayout
@@ -31,9 +34,11 @@ class KeyTranslationsDialog(
     private val group: GroupedStringRow,
 ) : DialogWrapper(project, true) {
 
-    private val allVariantRows: List<StringEntryRow> = resolveAllVariantsForKey(group)
+    private val allVariantRows: List<StringEntryRow> = resolveAllVariantsForKey(project, group)
     private val tableModel = TranslationsTableModel(allVariantRows)
     private val table = JBTable(tableModel)
+
+    internal fun allVariantRowsForTest(): List<StringEntryRow> = allVariantRows
 
     init {
         title = "Translations for '${group.key}'"
@@ -152,17 +157,41 @@ class KeyTranslationsDialog(
     }
 
     private companion object {
-        private fun resolveAllVariantsForKey(group: GroupedStringRow): List<StringEntryRow> {
+        private fun resolveAllVariantsForKey(project: Project, group: GroupedStringRow): List<StringEntryRow> {
             val existingByLocale = group.rows.associateBy { it.localeTag }.toMutableMap()
             val resourceRootDir = LocalFileSystem.getInstance().findFileByPath(group.resourceRootPath)
                 ?: return group.rows
-
+            val kind = group.rows.firstOrNull()?.originKind ?: if (group.resourceRootPath.contains("composeResources")) {
+                de.aarondietz.localizepipe.model.ResourceKind.COMPOSE_RESOURCES
+            } else {
+                de.aarondietz.localizepipe.model.ResourceKind.ANDROID_RES
+            }
+            val profile = ProjectLocaleProfiles.forProject(project, kind)
+            val settings = LocalizePipeSettingsStore.readScopeLenient(group.resourceRootPath, kind)
+            val relativeRoot = LocalizePipeSettingsStore.rootRelativePath(group.resourceRootPath)
             val children = resourceRootDir.children ?: emptyArray()
+            data class VariantFolder(
+                val stringsFile: com.intellij.openapi.vfs.VirtualFile,
+                val classified: de.aarondietz.localizepipe.scan.ClassifiedResourcePath?,
+                val resolution: de.aarondietz.localizepipe.model.ResolvedLocaleFolder,
+            )
+            val folderResolutions = mutableListOf<Pair<String, de.aarondietz.localizepipe.model.ResolvedLocaleFolder>>()
+            val variantFolders = mutableListOf<VariantFolder>()
             for (child in children) {
                 if (!child.isDirectory) continue
                 val stringsFile = child.findChild("strings.xml") ?: continue
                 val classified = ResourcePathClassifier.classify(stringsFile.path) ?: continue
-                val localeTag = classified.normalizedLocaleTag ?: continue
+                val resolution = PlatformLocaleRegistry.resolveFolder(classified.folderName, classified.kind, profile, group.resourceRootPath, settings)
+                folderResolutions += classified.folderName to resolution
+                variantFolders += VariantFolder(stringsFile, classified, resolution)
+            }
+            val duplicateConflictFolders = PlatformLocaleRegistry.duplicateConflictFolderNames(folderResolutions)
+            for (variantFolder in variantFolders) {
+                val stringsFile = variantFolder.stringsFile
+                val classified = variantFolder.classified ?: continue
+                val resolution = variantFolder.resolution
+                if (classified.folderName in duplicateConflictFolders) continue
+                val localeTag = PlatformLocaleRegistry.establishedInternalIdentity(resolution) ?: continue
                 if (existingByLocale.containsKey(localeTag)) continue
 
                 val xmlText = runCatching {
@@ -184,6 +213,8 @@ class KeyTranslationsDialog(
                     moduleName = group.moduleName,
                     originKind = classified.kind,
                     status = status,
+                    rootRelativePath = relativeRoot,
+                    internalLocaleTag = localeTag,
                 )
                 existingByLocale[localeTag] = filledRow
             }
@@ -191,13 +222,7 @@ class KeyTranslationsDialog(
             return existingByLocale.values.sortedBy { it.localeTag }
         }
 
-        private fun localeDisplayLabel(localeTag: String): String {
-            val displayName = localeDisplayName(localeTag)
-            return when {
-                displayName == localeTag -> localeTag
-                displayName.contains('(') || displayName.contains(')') -> "$displayName — $localeTag"
-                else -> "$displayName ($localeTag)"
-            }
-        }
+        private fun localeDisplayLabel(localeTag: String): String =
+            de.aarondietz.localizepipe.model.LocaleDisplayUtil.localeDisplayLabel(localeTag)
     }
 }

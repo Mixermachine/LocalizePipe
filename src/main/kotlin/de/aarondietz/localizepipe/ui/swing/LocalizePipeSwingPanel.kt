@@ -72,6 +72,11 @@ class LocalizePipeSwingPanel(
     private val setupHintPanel = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0))
     private val setupHintLabel = JBLabel()
     private val setupHintButton = JButton()
+    /** Non-dismissible locale warning banner; stays visible until folders/issues are resolved. */
+    private val localeWarningPanel = JPanel(BorderLayout(8, 0))
+    private val localeWarningLabel = JBLabel()
+    private val localeWarningButton = JButton("Review in Languages")
+    private val localeReadinessButton = JButton("Check locale readiness")
     /** A long block message belongs in its own wrapping row, not glued to the status counters. */
     private val messageArea = WrappingText()
     private lateinit var tableHost: JPanel
@@ -106,6 +111,7 @@ class LocalizePipeSwingPanel(
             add(TranslateSelectedAction())
             add(DeleteTranslationAction())
             add(LanguageSettingsAction())
+            add(LocaleReadinessAction())
             add(FinishSetupAction())
             add(SettingsAction())
         }
@@ -162,6 +168,25 @@ class LocalizePipeSwingPanel(
         infoPanel.add(setupHintPanel, gbc)
 
         topPanel.add(infoPanel)
+
+        localeWarningPanel.border = BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(1, 0, 1, 0, JBColor(0xD97706, 0xB45309)),
+            BorderFactory.createEmptyBorder(4, 8, 4, 8),
+        )
+        localeWarningPanel.isOpaque = false
+        localeWarningLabel.foreground = JBColor(0x92400E, 0xFCD34D)
+        localeWarningButton.addActionListener { openLanguageSettingsDialog(project, controller) }
+        localeReadinessButton.addActionListener { controller.checkLocaleReadiness() }
+        val warningButtons = JPanel(FlowLayout(FlowLayout.RIGHT, 4, 0)).apply {
+            isOpaque = false
+            add(localeWarningButton)
+            add(localeReadinessButton)
+        }
+        localeWarningPanel.add(localeWarningLabel, BorderLayout.CENTER)
+        localeWarningPanel.add(warningButtons, BorderLayout.EAST)
+        localeWarningPanel.isVisible = false
+        topPanel.add(localeWarningPanel)
+
         add(topPanel, BorderLayout.NORTH)
 
         // The run as a tree: model (expanded) -> language (collapsed) -> translations needing work.
@@ -380,6 +405,20 @@ class LocalizePipeSwingPanel(
 
     private fun updateState(newState: ToolWindowUiState) {
         currentState = newState
+        val issues = newState.localeIssues.distinctBy { it.id }
+        val blocking = issues.count { it.severity == de.aarondietz.localizepipe.model.LocaleIssueSeverity.BLOCKING }
+        val warnings = issues.size - blocking
+        localeWarningPanel.isVisible = issues.isNotEmpty()
+        if (issues.isNotEmpty()) {
+            val first = issues.first()
+            localeWarningLabel.text = "Locale folders need attention: ${issues.size} issue(s) ($blocking blocking, $warnings warning) — ${first.message}"
+            localeWarningLabel.toolTipText = issues.joinToString("\n") {
+                "${it.resourceRootPath} · ${it.kind.name} · ${de.aarondietz.localizepipe.model.LocaleIssueProjector.profileToken(it.profileId)} · ${it.qualifier ?: it.code.name}: ${it.message}"
+            }
+        } else {
+            localeWarningLabel.text = ""
+            localeWarningLabel.toolTipText = null
+        }
         groupedRows = GroupedStringRows.fromRows(newState.rows)
         tableModel.setRows(groupedRows)
 
@@ -820,6 +859,20 @@ class LocalizePipeSwingPanel(
         override fun actionPerformed(e: AnActionEvent) {
             if (currentState.languageTargets.isEmpty()) return
             openLanguageSettingsDialog(project, controller)
+        }
+    }
+
+    private inner class LocaleReadinessAction : AnAction("Locale readiness", "Check project locale folders against pinned platform evidence", AllIcons.Actions.Checked), CustomComponentAction {
+        override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
+        override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+        }
+        override fun update(e: AnActionEvent) {
+            e.presentation.text = if (currentState.localeIssues.any { it.severity == de.aarondietz.localizepipe.model.LocaleIssueSeverity.BLOCKING }) "Locale readiness (blocked)" else "Locale readiness"
+            e.presentation.isEnabled = !currentState.isBusy
+        }
+        override fun actionPerformed(e: AnActionEvent) {
+            controller.checkLocaleReadiness()
         }
     }
 

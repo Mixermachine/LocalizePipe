@@ -4,6 +4,7 @@ import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.diagnostic.Logger
+import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.module.ModuleUtilCore
 import com.intellij.openapi.progress.ProcessCanceledException
@@ -18,6 +19,10 @@ import com.intellij.openapi.vfs.VirtualFileManager
 import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.util.concurrency.AppExecutorUtil
+import de.aarondietz.localizepipe.apply.LocaleMigrationEngine
+import de.aarondietz.localizepipe.apply.LocaleMigrationOutcome
+import de.aarondietz.localizepipe.apply.MigrationRequest
+import de.aarondietz.localizepipe.apply.RecoveryOutcome
 import de.aarondietz.localizepipe.apply.TranslationApplier
 import de.aarondietz.localizepipe.translation.BatchPhase
 import de.aarondietz.localizepipe.translation.BatchState
@@ -237,6 +242,35 @@ class LocalizePipeToolWindowController(
                         checkCanceled(indicator)
                         false
                     }
+                    val readinessIssues = scanner.scanLocaleReadiness(options) {
+                        checkCanceled(indicator)
+                        false
+                    }
+                    val recoveryDiagnostics = mutableListOf<LocaleIssue>()
+                    for (target in languageTargets) {
+                        val profile = ProjectLocaleProfiles.forProject(project, target.originKind)
+                        when (val recovery = LocaleMigrationEngine.recover(target.resourceRootPath, target.originKind, profile)) {
+                            is RecoveryOutcome.Diagnostic -> recoveryDiagnostics += LocaleIssue(
+                                id = LocaleIssueProjector.issueId(
+                                    LocaleIssueCode.CONFLICT, target.resourceRootPath, target.originKind,
+                                    profile, null, null, "recovery|${recovery.code}",
+                                ),
+                                code = LocaleIssueCode.CONFLICT,
+                                severity = LocaleIssueSeverity.BLOCKING,
+                                resourceRootPath = target.resourceRootPath,
+                                rootRelativePath = LocalizePipeSettingsStore.rootRelativePath(target.resourceRootPath),
+                                profileId = profile,
+                                kind = target.originKind,
+                                qualifier = null,
+                                internalLocaleTag = null,
+                                platformTag = null,
+                                canonicalQualifier = null,
+                                message = "Locale migration recovery: ${recovery.message}",
+                            )
+                            is RecoveryOutcome.Completed -> scheduleRescan(100)
+                            RecoveryOutcome.NoJournal -> Unit
+                        }
+                    }
                     val oldRowsById = synchronized(lock) { state.rows.associateBy { it.id } }
 
                     val mergedRows = scanResult.rows.map { scannedRow ->
@@ -262,6 +296,7 @@ class LocalizePipeToolWindowController(
                             deleteTargets = deletionTargets,
                             languageTargets = languageTargets,
                             detectedLocales = scanResult.detectedLocales,
+                            localeIssues = (scanResult.localeIssues + readinessIssues + recoveryDiagnostics).distinctBy { it.id },
                             selectedRowId = selectedRowId?.takeIf { id -> mergedRows.any { it.id == id } }
                                 ?: mergedRows.firstOrNull()?.id,
                             statusText = "Idle",
@@ -520,15 +555,14 @@ class LocalizePipeToolWindowController(
                     indicator.text = "LocalizePipe translating"
                     indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
 
-                    val languageSettings = rowsToTranslate
+                    // Root-scoped settings: two roots sharing a parent (or carrying the same
+                    // internal locale key) must never overwrite/merge one another's values.
+                    val kindByRoot = rowsToTranslate.associate { it.resourceRootPath to it.originKind }
+                    val languageSettingsByRoot = rowsToTranslate
                         .map { it.resourceRootPath }
                         .distinct()
-                        .fold(mutableMapOf<String, LanguageSettings>()) { acc, rootPath ->
-                            val fileSettings = readLocalizePipeSettings(rootPath)
-                            fileSettings.languages.forEach { (localeTag, langSettings) ->
-                                acc.putIfAbsent(localeTag, langSettings)
-                            }
-                            acc
+                        .associateWith { rootPath ->
+                            readLocalizePipeSettings(rootPath, kindByRoot[rootPath] ?: inferKind(rootPath))
                         }
 
                     var writtenCount = 0
@@ -587,7 +621,7 @@ class LocalizePipeToolWindowController(
                             checkCanceled(indicator)
                             false
                         },
-                        languageSettings = languageSettings,
+                        languageSettingsByRoot = languageSettingsByRoot,
                     )
 
                     val translatedById = translatedRows.associateBy { it.id }
@@ -986,49 +1020,134 @@ class LocalizePipeToolWindowController(
     fun readAllLanguageSettings(): Map<String, LocalizePipeSettings> {
         val targets = snapshot().languageTargets
         return targets.associate { target ->
-            target.resourceRootPath to readLocalizePipeSettings(target.resourceRootPath)
+            target.resourceRootPath to readLocalizePipeSettings(target.resourceRootPath, target.originKind)
         }
     }
 
     fun writeAllLanguageSettings(settingsByRoot: Map<String, LocalizePipeSettings>) {
+        val targetsByRoot = snapshot().languageTargets.associateBy { it.resourceRootPath }
+        val failures = mutableListOf<String>()
         WriteCommandAction.writeCommandAction(project)
             .withName("Write LocalizePipe Language Settings")
             .run<Throwable> {
                 for ((resourceRootPath, settings) in settingsByRoot) {
-                    val filePath = LocalizePipeSettingsStore.settingsFilePath(resourceRootPath)
-                    val file = LocalFileSystem.getInstance().findFileByPath(filePath)
-
+                    val kind = targetsByRoot[resourceRootPath]?.originKind ?: inferKind(resourceRootPath)
                     val nonDefaultLanguages = settings.languages.filterValues {
                         it.translationLocaleTag != null || it.disabled || it.instructions != null
                     }
-
-                    if (nonDefaultLanguages.isEmpty()) {
-                        if (file != null && file.exists()) {
-                            file.delete(this)
-                        }
-                    } else {
-                        val directoryPath = filePath.substringBeforeLast('/', missingDelimiterValue = "")
-                        val fileName = filePath.substringAfterLast('/')
-                        val directory = LocalFileSystem.getInstance().findFileByPath(directoryPath)
-                            ?: continue
-                        val targetFile = file ?: directory.createChildData(this, fileName)
-                        val cleanedSettings = LocalizePipeSettings(languages = nonDefaultLanguages)
-                        VfsUtil.saveText(targetFile, LocalizePipeSettingsStore.serialize(cleanedSettings))
+                    val profileId = de.aarondietz.localizepipe.model.ProjectLocaleProfiles.forProject(project, kind)
+                    val result = LocalizePipeSettingsStore.updateRootScope(resourceRootPath, kind) { scope ->
+                        // Every writer preserves root-scoped bindings and sibling scopes. A file
+                        // containing only bindings is retained; malformed files already failed in
+                        // updateRootScope before this transform runs.
+                        val preservedBindings = if (settings.folderBindings.isNotEmpty()) settings.folderBindings else scope.folderBindings
+                        val boundBindings = de.aarondietz.localizepipe.model.PlatformLocaleRegistry.ensureCanonicalBindings(
+                            resourceRootPath = resourceRootPath,
+                            kind = kind,
+                            profileId = profileId,
+                            languages = nonDefaultLanguages,
+                            existingBindings = preservedBindings,
+                        )
+                        scope.copy(
+                            languages = nonDefaultLanguages,
+                            folderBindings = boundBindings,
+                        )
+                    }
+                    if (result is de.aarondietz.localizepipe.scan.SettingsWriteResult.Failure) {
+                        failures += "${LocalizePipeSettingsStore.settingsFilePath(resourceRootPath)}: ${result.code} — ${result.message}"
                     }
                 }
             }
-        scheduleRescan(100)
+        if (failures.isNotEmpty()) {
+            LOG.warn("Locale settings save failed: ${failures.joinToString("; ")}")
+            mutateState { copy(lastMessage = "Settings not saved: ${failures.first()}") }
+        } else {
+            scheduleRescan(100)
+        }
     }
 
-    internal fun readLocalizePipeSettings(resourceRootPath: String): LocalizePipeSettings {
-        val settingsFile = LocalFileSystem.getInstance()
-            .findFileByPath(LocalizePipeSettingsStore.settingsFilePath(resourceRootPath))
-            ?: return LocalizePipeSettings()
-        val rawJson = runCatching {
-            settingsFile.inputStream.bufferedReader().use { it.readText() }
-        }.getOrDefault("")
-        return LocalizePipeSettingsStore.parse(rawJson)
+    internal fun readLocalizePipeSettings(resourceRootPath: String): LocalizePipeSettings =
+        readLocalizePipeSettings(resourceRootPath, inferKind(resourceRootPath))
+
+    internal fun readLocalizePipeSettings(resourceRootPath: String, kind: ResourceKind): LocalizePipeSettings =
+        LocalizePipeSettingsStore.readScopeLenient(resourceRootPath, kind)
+
+    /** Run the in-product locale readiness check without mutating project files. */
+    fun checkLocaleReadiness(): List<LocaleIssue> {
+        val options = ScanOptions(
+            scope = ScanScope.WHOLE_PROJECT,
+            includeAndroidResources = projectScanSettings.includeAndroidResources,
+            includeComposeResources = projectScanSettings.includeComposeResources,
+            includeIdenticalToBase = projectScanSettings.includeIdenticalToBase,
+            trackSourceChanges = projectScanSettings.trackSourceChanges,
+            currentModuleName = null,
+        )
+        val issues = scanner.scanLocaleReadiness(options)
+        mutateState { copy(localeIssues = issues) }
+        return issues
     }
+
+    /**
+     * Explicit per-root migration action. Never called automatically. Preserves the exact
+     * internal settings key and all steering/hash entries; uses a durable journal for recovery.
+     */
+    fun migrateLocaleFolder(
+        request: MigrationRequest,
+        faultInjector: ((String) -> Unit)? = null,
+    ): LocaleMigrationOutcome {
+        val sourceDirPrefix = (
+            request.resourceRootPath.replace('\\', '/').trimEnd('/') + "/" + request.sourceQualifier.trim('/')
+        ).lowercase()
+        val unsavedDocument = FileEditorManager.getInstance(project).openFiles.firstOrNull { file ->
+            val path = file.path.replace('\\', '/').lowercase()
+            path == sourceDirPrefix || path.startsWith("$sourceDirPrefix/") && run {
+                val doc = FileDocumentManager.getInstance().getDocument(file)
+                doc != null && FileDocumentManager.getInstance().isDocumentUnsaved(doc)
+            }
+        }
+        if (unsavedDocument != null) {
+            val blocked = LocaleMigrationOutcome.Blocked(
+                "UNSAVED_DOCUMENTS",
+                "Save or close unsaved documents under ${request.sourceQualifier} before migrating folder.",
+            )
+            mutateState { copy(lastMessage = "Migration blocked (UNSAVED_DOCUMENTS): save or close documents under ${request.sourceQualifier} first") }
+            return blocked
+        }
+        val outcome = LocaleMigrationEngine.migrate(request, faultInjector)
+        if (outcome is LocaleMigrationOutcome.Completed) {
+            val root = LocalFileSystem.getInstance().refreshAndFindFileByPath(request.resourceRootPath)
+            root?.refresh(false, true)
+            VirtualFileManager.getInstance().syncRefresh()
+            mutateState {
+                copy(
+                    lastMessage = "Migrated ${outcome.sourceQualifier} → ${outcome.targetQualifier} preserving '${outcome.preservedLocaleTag}'",
+                    localeIssues = localeIssues.filterNot { issue ->
+                        LocaleIssueProjector.normalizeResourceRootPath(issue.resourceRootPath) ==
+                            LocaleIssueProjector.normalizeResourceRootPath(request.resourceRootPath) &&
+                            issue.kind == request.kind && issue.profileId == request.profileId &&
+                            (issue.qualifier == request.sourceQualifier || issue.qualifier == request.targetQualifier)
+                    },
+                )
+            }
+            scheduleRescan(60)
+        } else if (outcome is LocaleMigrationOutcome.Blocked) {
+            mutateState { copy(lastMessage = "Migration blocked (${outcome.code}): ${outcome.message}") }
+        }
+        return outcome
+    }
+
+    fun recoverLocaleMigrations(): List<RecoveryOutcome> {
+        val results = mutableListOf<RecoveryOutcome>()
+        for (target in snapshot().languageTargets) {
+            val profile = ProjectLocaleProfiles.forProject(project, target.originKind)
+            val outcome = LocaleMigrationEngine.recover(target.resourceRootPath, target.originKind, profile)
+            if (outcome != RecoveryOutcome.NoJournal) results += outcome
+        }
+        return results
+    }
+
+    private fun inferKind(resourceRootPath: String): ResourceKind =
+        if (resourceRootPath.replace('\\', '/').contains("composeResources")) ResourceKind.COMPOSE_RESOURCES else ResourceKind.ANDROID_RES
 
     private fun updateProgressIndicator(
         indicator: ProgressIndicator,
@@ -1058,6 +1177,7 @@ data class ToolWindowUiState(
     val deleteTargets: List<TranslationDeleteTarget> = emptyList(),
     val languageTargets: List<LanguageAddTarget> = emptyList(),
     val detectedLocales: Set<String> = emptySet(),
+    val localeIssues: List<LocaleIssue> = emptyList(),
     val rows: List<StringEntryRow> = emptyList(),
     val selectedRowId: String? = null,
     val statusText: String = "Idle",

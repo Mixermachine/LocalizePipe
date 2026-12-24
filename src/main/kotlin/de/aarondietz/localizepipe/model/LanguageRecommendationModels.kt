@@ -48,13 +48,13 @@ object LanguageRecommendationRegistry {
         LanguageRecommendation(
             localeTag = "cnr",
             recommendedOverrideTag = "cnr-Latn",
-            infoMessage = "TranslateGemma requires 'cnr-Latn' to avoid hallucinations. External LLMs may support direct 'cnr'. Compatible with both Android and Compose.",
+            infoMessage = "TranslateGemma requires 'cnr-Latn' to avoid hallucinations. External LLMs may support direct 'cnr'. Android uses the platform locale 'sr-Latn-ME' with folder 'values-b+sr+Latn+ME'; Compose Multiplatform may use a different platform folder.",
             severity = RecommendationSeverity.RECOMMENDATION,
         ),
         LanguageRecommendation(
             localeTag = "cnr-Latn",
             recommendedOverrideTag = null,
-            infoMessage = "TranslateGemma supports 'cnr-Latn' natively. Note: folder 'values-b+cnr+Latn' is Android-only; for Compose Multiplatform, use 'cnr' with override 'cnr-Latn'.",
+            infoMessage = "TranslateGemma supports 'cnr-Latn' natively. Android uses the platform locale 'sr-Latn-ME' with folder 'values-b+sr+Latn+ME'. Compose Multiplatform uses a version-specific qualifier; use the shared language catalog and platform labels to avoid guessing a folder name.",
             severity = RecommendationSeverity.INFO,
         ),
         LanguageRecommendation(

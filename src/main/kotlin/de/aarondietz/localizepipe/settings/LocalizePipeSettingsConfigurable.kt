@@ -728,14 +728,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         return if (TranslateGemmaLanguageMapper.toGemmaCode(preferred) != null) preferred else "de"
     }
 
-    private fun localeDisplayLabel(localeTag: String): String {
-        val displayName = localeDisplayName(localeTag)
-        return when {
-            displayName == localeTag -> localeTag
-            displayName.contains('(') || displayName.contains(')') -> "$displayName — $localeTag"
-            else -> "$displayName ($localeTag)"
-        }
-    }
+    private fun localeDisplayLabel(localeTag: String): String =
+        de.aarondietz.localizepipe.model.LocaleDisplayUtil.localeDisplayLabel(localeTag)
 
     private data class SettingsSnapshot(
         val routingMode: RoutingMode,

@@ -14,7 +14,12 @@ import com.intellij.util.ui.JBUI
 import de.aarondietz.localizepipe.generated.SteeringGenerated
 import de.aarondietz.localizepipe.model.LanguageAddTarget
 import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
+import de.aarondietz.localizepipe.model.LocaleDisplayUtil
+import de.aarondietz.localizepipe.model.PlatformLocaleCatalogEntry
+import de.aarondietz.localizepipe.model.PlatformLocaleRegistry
+import de.aarondietz.localizepipe.model.ProjectLocaleProfiles
 import de.aarondietz.localizepipe.model.ResourceKind
+import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.model.localeDisplayName
 import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
@@ -68,12 +73,16 @@ internal fun chooseAddLanguageRequest(
     return if (dialog.showAndGet()) dialog.selectedRequest else null
 }
 
-private class AddLanguageDialog(
-    project: Project,
+internal class AddLanguageDialog(
+    private val project: Project,
     private val targets: List<LanguageAddTarget>,
     preselectedLocaleTag: String?,
     preselectedTargetIds: Set<String>,
+    private val profileProvider: ((ResourceKind) -> String?)? = null,
 ) : DialogWrapper(project, true) {
+    private fun profileFor(kind: ResourceKind): String? =
+        profileProvider?.invoke(kind) ?: ProjectLocaleProfiles.forProject(project, kind)
+
     private val localeComboBox = ComboBox<LocaleOption>()
     private val localeFilterField = SearchTextField(false)
     private val recommendationPanel = LanguageRecommendationPanel(preferredContentWidth = null, showActionLink = false)
@@ -98,6 +107,13 @@ private class AddLanguageDialog(
 
     var selectedRequest: AddLanguageRequest? = null
         private set
+    internal var lastErrorForTest: String? = null
+        private set
+
+    private fun fail(message: String) {
+        lastErrorForTest = message
+        setErrorText(message)
+    }
 
     init {
         title = "Add Language"
@@ -198,7 +214,7 @@ private class AddLanguageDialog(
     override fun doOKAction() {
         val selectedLocale = localeComboBox.selectedItem as? LocaleOption
         if (selectedLocale == null) {
-            setErrorText("Select a language from the supported language list.")
+            fail("Select a language from the supported language list.")
             return
         }
         val localeTag = selectedLocale.tag
@@ -210,16 +226,39 @@ private class AddLanguageDialog(
             .toSet()
 
         if (selectedIds.isEmpty()) {
-            setErrorText("Select at least one resource root.")
+            fail("Select at least one resource root.")
             return
         }
 
         val selectedTargets = targets.filter { target -> target.id in selectedIds }
-        val localeAlreadyExistsEverywhere = selectedTargets.all { target ->
-            target.existingLocaleTags.any { existing -> existing.equals(localeTag, ignoreCase = true) }
+        var conflictMessage: String? = null
+        var everyRootAlreadyHas = true
+        for (target in selectedTargets) {
+            val profile = profileFor(target.originKind)
+            val settings = LocalizePipeSettingsStore.readScopeLenient(target.resourceRootPath, target.originKind)
+            val refusal = PlatformLocaleRegistry.addLanguageConflict(
+                rawTag = localeTag,
+                kind = target.originKind,
+                profileId = profile,
+                existingLocaleTags = target.existingLocaleTags,
+                existingSettings = settings,
+            )
+            if (refusal != null) {
+                // If one root has a platform-equivalent folder/settings conflict, refuse ALL targets
+                // before any VFS/settings write; no partial add is attempted.
+                conflictMessage = if (refusal.code == de.aarondietz.localizepipe.model.LocaleIssueCode.CONFLICT && target.existingLocaleTags.any { it.equals(localeTag, ignoreCase = true) }) {
+                    "Locale '$localeTag' already exists in ${target.resourceRootPath}: ${refusal.message}"
+                } else refusal.message
+                break
+            }
+            everyRootAlreadyHas = false
         }
-        if (localeAlreadyExistsEverywhere) {
-            setErrorText("Locale '$localeTag' already exists in all selected resource roots.")
+        if (conflictMessage != null) {
+            fail(conflictMessage)
+            return
+        }
+        if (selectedTargets.isNotEmpty() && everyRootAlreadyHas) {
+            fail("Locale '$localeTag' already exists in all selected resource roots.")
             return
         }
 
@@ -309,35 +348,49 @@ private class AddLanguageDialog(
     }
 
     private fun refreshLocaleOptions() {
+        val kind = selectedKind()
         val existingForKind = visibleTargetRows()
             .flatMap { row -> row.target.existingLocaleTags }
             .map { normalizeLocaleTag(it) ?: it.replace('_', '-') }
+            .map { it.lowercase() }
             .toSet()
-
         val previousSelectedTag = (localeComboBox.selectedItem as? LocaleOption)?.tag
-        allLocaleOptions = localeSuggestions(targets).map { tag ->
-            val normalizedTag = normalizeLocaleTag(tag) ?: tag
-            LocaleOption(
-                tag = normalizedTag,
-                displayLabel = "${localeDisplayName(normalizedTag)} ($normalizedTag)",
-                alreadyDetected = normalizedTag in existingForKind,
-            )
-        }
+        val profile = kind?.let { profileFor(it) }
+        val entries = if (kind != null && profile != null) PlatformLocaleRegistry.catalogEntries(kind, profile) else emptyList()
+        allLocaleOptions = entries.map { entry -> optionForEntry(entry, existingForKind) }
         val preferredTag = previousSelectedTag ?: pendingPreselectedLocaleTag
         applyLocaleFilter(localeFilterField.text, preferredTag)
-        if (preferredTag != null) {
-            pendingPreselectedLocaleTag = null
-        }
+        if (preferredTag != null) pendingPreselectedLocaleTag = null
+    }
+
+    private fun optionForEntry(entry: PlatformLocaleCatalogEntry, existingForKind: Set<String>): LocaleOption {
+        val aliases = entry.aliases.map { it.lowercase() }
+        val alreadyDetected = aliases.any { it in existingForKind } ||
+            entry.defaultInternalTag.lowercase() in existingForKind ||
+            entry.platformTag.lowercase() in existingForKind ||
+            entry.canonicalQualifier.removePrefix("values-").lowercase() in existingForKind
+        return LocaleOption(
+            tag = entry.defaultInternalTag,
+            displayLabel = "${LocaleDisplayUtil.localeDisplayName(entry.defaultInternalTag)} (${entry.defaultInternalTag}) — ${entry.canonicalQualifier} · ${entry.platformTag}",
+            alreadyDetected = alreadyDetected,
+            entry = entry,
+        )
     }
 
     private fun applyLocaleFilter(queryInput: String?, preferredTag: String? = null) {
         val query = queryInput?.trim().orEmpty()
+        val kind = selectedKind()
+        val profile = kind?.let { profileFor(it) }
         val filteredOptions = if (query.isBlank()) {
             allLocaleOptions
+        } else if (kind != null && profile != null) {
+            val byTag = allLocaleOptions.associateBy { it.tag }
+            PlatformLocaleRegistry.searchCatalogRanked(query, kind, profile).mapNotNull { result ->
+                byTag[result.entry.defaultInternalTag]
+            }
         } else {
             allLocaleOptions.filter { option ->
-                option.displayLabel.contains(query, ignoreCase = true) ||
-                        option.tag.contains(query, ignoreCase = true)
+                option.displayLabel.contains(query, ignoreCase = true) || option.tag.contains(query, ignoreCase = true)
             }
         }
 
@@ -345,15 +398,23 @@ private class AddLanguageDialog(
         try {
             localeComboBox.removeAllItems()
             filteredOptions.forEach { option -> localeComboBox.addItem(option) }
-
-            val preferredOption = filteredOptions.firstOrNull { option -> option.tag.equals(preferredTag, ignoreCase = true) }
-                ?: if (query.isBlank()) {
-                    filteredOptions.firstOrNull { option -> !option.alreadyDetected } ?: filteredOptions.firstOrNull()
-                } else {
-                    filteredOptions.firstOrNull()
-                }
-            if (preferredOption != null) {
-                localeComboBox.selectedItem = preferredOption
+            val normalizedPreferred = preferredTag?.let { PlatformLocaleRegistry.normalizeTag(it) }
+            val preferredOption = if (preferredTag == null) null else filteredOptions.firstOrNull { option ->
+                option.tag.equals(preferredTag, ignoreCase = true) ||
+                    option.entry?.aliases?.any { it.equals(preferredTag, ignoreCase = true) || it.equals(normalizedPreferred, ignoreCase = true) } == true ||
+                    option.entry?.platformTag?.equals(preferredTag, ignoreCase = true) == true
+            } ?: allLocaleOptions.firstOrNull { option ->
+                option.tag.equals(preferredTag, ignoreCase = true) ||
+                    option.entry?.aliases?.any { it.equals(preferredTag, ignoreCase = true) || it.equals(normalizedPreferred, ignoreCase = true) } == true
+            }
+            val selected = preferredOption ?: if (query.isBlank()) {
+                filteredOptions.firstOrNull { !it.alreadyDetected } ?: filteredOptions.firstOrNull()
+            } else {
+                filteredOptions.firstOrNull()
+            }
+            if (selected != null) {
+                val idx = (0 until localeComboBox.itemCount).firstOrNull { localeComboBox.getItemAt(it).tag == selected.tag }
+                if (idx != null) localeComboBox.selectedIndex = idx
             }
         } finally {
             isUpdatingLocaleOptions = false
@@ -396,20 +457,47 @@ private class AddLanguageDialog(
         return targetRows.values.filter { row -> row.checkbox.isVisible }
     }
 
+    internal fun buildCenterPanelForTest(): JComponent {
+        val panel = createCenterPanel()
+        refreshVisibleTargets()
+        refreshLocaleOptions()
+        updateSelectionState()
+        return panel
+    }
+
+    internal fun catalogOptionsForTest(): List<Pair<String, String>> = allLocaleOptions.map { it.tag to it.displayLabel }
+
+    internal fun selectTagForTest(tag: String) {
+        val normalized = PlatformLocaleRegistry.normalizeTag(tag)
+        val idx = (0 until localeComboBox.itemCount).firstOrNull { i ->
+            val option = localeComboBox.getItemAt(i)
+            option.tag.equals(tag, ignoreCase = true) ||
+                option.tag.equals(normalized, ignoreCase = true) ||
+                option.entry?.aliases?.any { it.equals(tag, ignoreCase = true) } == true
+        }
+        if (idx != null) localeComboBox.selectedIndex = idx
+    }
+
+    internal fun searchForTest(query: String): List<String> {
+        localeFilterField.text = query
+        return (0 until localeComboBox.itemCount).map { localeComboBox.getItemAt(it).tag }
+    }
+
+    internal fun applyForTest(): AddLanguageRequest? {
+        doOKAction()
+        return selectedRequest
+    }
+
+    internal fun errorTextForTest(): String? = lastErrorForTest
+
     private fun targetLabel(target: LanguageAddTarget): String {
         val module = target.moduleName ?: "-"
         return "module: $module | ${target.resourceRootPath}"
     }
 
     private fun normalizeLocaleTag(input: String?): String? {
-        val raw = input?.trim()?.replace('_', '-') ?: return null
-        if (raw.isBlank()) {
-            return null
-        }
-        val normalized = Locale.forLanguageTag(raw).toLanguageTag()
-        if (normalized.isBlank() || normalized == "und") {
-            return null
-        }
+        val normalized = PlatformLocaleRegistry.normalizeTag(input) ?: return null
+        if (normalized.isBlank() || normalized.equals("und", ignoreCase = true)) return null
         return normalized
     }
 
@@ -431,6 +519,7 @@ private data class LocaleOption(
     val tag: String,
     val displayLabel: String,
     val alreadyDetected: Boolean,
+    val entry: PlatformLocaleCatalogEntry? = null,
 )
 
 private data class TargetRow(

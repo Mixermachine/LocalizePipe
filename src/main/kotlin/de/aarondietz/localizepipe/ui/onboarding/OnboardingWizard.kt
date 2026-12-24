@@ -46,7 +46,6 @@ import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import de.aarondietz.localizepipe.settings.OllamaVersionRequirement
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import com.intellij.openapi.vfs.VfsUtil
-import com.intellij.openapi.vfs.VirtualFileManager
 import java.awt.BorderLayout
 import java.awt.CardLayout
 import java.awt.Component
@@ -930,53 +929,56 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
         if (rootPath == null) {
             throw IllegalStateException("No resource folder was found in this project; languages were not saved.")
         }
-        val path = LocalizePipeSettingsStore.settingsFilePath(rootPath)
-        val file = File(path)
-        val existingText = if (file.exists()) file.readText() else ""
-        val existing = if (existingText.isBlank()) {
-            LocalizePipeSettings()
+        val kind = if (rootPath.replace('\\', '/').contains("composeResources")) {
+            de.aarondietz.localizepipe.model.ResourceKind.COMPOSE_RESOURCES
         } else {
-            // An unreadable file is NOT treated as empty: overwriting it would delete the user's
-            // steering strings because of a BOM or a hand-edited comma.
-            val parsed = LocalizePipeSettingsStore.parse(existingText)
-            if (parsed.languages.isEmpty() && existingText.contains("languages")) {
-                throw IllegalStateException("$path could not be read; nothing was written")
+            de.aarondietz.localizepipe.model.ResourceKind.ANDROID_RES
+        }
+        val result = de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore.updateRootScope(rootPath, kind) { scope ->
+            val merged = LinkedHashMap(scope.languages)
+            // Removing a tick removes the target: an add-only merge made the page unable to ever
+            // drop a language, while still looking like it had. Steering/disabled rows and existing
+            // bindings are preserved.
+            merged.keys.retainAll { tag ->
+                tag in session.targets || merged.getValue(tag).instructions != null || merged.getValue(tag).disabled
             }
-            parsed
+            for (tag in session.targets) {
+                merged[tag] = merged[tag] ?: LanguageSettings(translationLocaleTag = tag)
+            }
+            val profileId = de.aarondietz.localizepipe.model.ProjectLocaleProfiles.forProject(session.project, kind)
+            val bindings = if (profileId == null) {
+                // Unknown profile: keep existing rows and bindings untouched; never guess a binding.
+                scope.folderBindings
+            } else {
+                de.aarondietz.localizepipe.model.PlatformLocaleRegistry.ensureCanonicalBindings(
+                    resourceRootPath = rootPath,
+                    kind = kind,
+                    profileId = profileId,
+                    languages = merged,
+                    existingBindings = scope.folderBindings,
+                )
+            }
+            scope.copy(languages = merged, folderBindings = bindings)
         }
-        val merged = LinkedHashMap(existing.languages)
-        // Removing a tick removes the target: an add-only merge made the page unable to ever drop a
-        // language, while still looking like it had.
-        merged.keys.retainAll { tag ->
-            tag in session.targets || merged.getValue(tag).instructions != null || merged.getValue(tag).disabled
+        if (result is de.aarondietz.localizepipe.scan.SettingsWriteResult.Failure) {
+            throw IllegalStateException("${result.code}: ${result.message}")
         }
-        for (tag in session.targets) {
-            merged[tag] = merged[tag] ?: LanguageSettings(translationLocaleTag = tag)
-        }
-        val target = File(path)
-        target.parentFile?.mkdirs()
-        // Files.move, not File.renameTo: the latter cannot replace an existing file on Windows, so
-        // every update silently fell back to a truncate-then-write.
-        val temp = File(path + ".tmp")
-        temp.writeText(LocalizePipeSettingsStore.serialize(LocalizePipeSettings(languages = merged)))
-        runCatching {
-            java.nio.file.Files.move(
-                temp.toPath(),
-                target.toPath(),
-                java.nio.file.StandardCopyOption.REPLACE_EXISTING,
-                java.nio.file.StandardCopyOption.ATOMIC_MOVE,
-            )
-        }.onFailure {
-            java.nio.file.Files.move(temp.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-        }
-        VirtualFileManager.getInstance().syncRefresh()
+        // Settings are persisted directly to disk (read by the scanner via LocalizePipeSettingsStore);
+        // no VFS refresh is needed here, and syncRefresh from blockOnWrite's pooled thread would
+        // violate the platform write-intent requirement.
     }
 
     private fun existingTargets(): Set<String> {
         val rootPath = projectResourceRoot() ?: return emptySet()
-        val file = File(LocalizePipeSettingsStore.settingsFilePath(rootPath))
-        if (!file.exists()) return emptySet()
-        return runCatching { LocalizePipeSettingsStore.parse(file.readText()).languages.keys }.getOrDefault(emptySet())
+        val kind = if (rootPath.replace('\\', '/').contains("composeResources")) {
+            de.aarondietz.localizepipe.model.ResourceKind.COMPOSE_RESOURCES
+        } else {
+            de.aarondietz.localizepipe.model.ResourceKind.ANDROID_RES
+        }
+        return when (val read = LocalizePipeSettingsStore.loadForRoot(rootPath, kind)) {
+            is de.aarondietz.localizepipe.scan.SettingsReadResult.Ok -> read.scope.languages.keys
+            is de.aarondietz.localizepipe.scan.SettingsReadResult.Failure -> emptySet()
+        }
     }
 
     /** Off the EDT: this runs inside a dialog button handler, and it touches the file system. */

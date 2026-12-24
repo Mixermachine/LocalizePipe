@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "documented-rule-only; operator probe evidence outstanding",
+  "incident": {
+    "id": "play-cnr-rejection-2026-12-23",
+    "reportedError": "bundle targets unrecognized languages (res/values-cnr)",
+    "artifactAvailable": false,
+    "probeUploadPerformed": false,
+    "blocker": "Original rejected AAB/Play Console access and operator upload permission were not available in this implementation turn.",
+    "evidenceRef": "incident:play-cnr-rejection-2026-12-23"
+  },
+  "ledger": [
+    {
+      "evidenceRef": "play:documented-language-qualifier-rule",
+      "type": "documented-rule",
+      "status": "documentedRuleAccepted",
+      "note": "Used only as a class rule for syntactically valid Android resource language qualifiers; does not claim per-tag Play probe acceptance."
+    },
+    {
+      "evidenceRef": "operator:android-cnr-mapping",
+      "type": "operator-decision",
+      "status": "operatorApproved",
+      "note": "cnr/cnr-Latn -> sr-Latn-ME -> values-b+sr+Latn+ME; cnr-Cyrl -> sr-Cyrl-ME -> values-b+sr+Cyrl+ME."
+    },
+    {
+      "evidenceRef": "incident:play-cnr-rejection-2026-12-23",
+      "type": "observed-rejected-reported",
+      "status": "observedRejected",
+      "note": "Reported Play rejection for res/values-cnr; raw artifact absent, recorded without inventing bundle hash."
+    }
+  ],
+  "perCandidateStatusPolicy": "No status changes without reviewed evidence; observedAccepted requires exact qualifier in a clean operator probe bundle for Android profiles."
+}

@@ -10,6 +10,7 @@ import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
 import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
+import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
 import de.aarondietz.localizepipe.settings.RoutingMode
@@ -65,12 +66,16 @@ class LocalAiTranslationService(
         onRowTranslated: (translatedRow: StringEntryRow) -> Unit = {},
         shouldCancel: () -> Boolean = { false },
         languageSettings: Map<String, LanguageSettings> = emptyMap(),
+        /** Per-root settings keyed by resourceRootPath; never merge one root's values into another. */
+        languageSettingsByRoot: Map<String, LocalizePipeSettings> = emptyMap(),
         /** Model-by-model lifecycle for the UI: queued, loading, generating, done. */
         onBatchState: (List<BatchState>) -> Unit = {},
     ): List<StringEntryRow> {
         checkCanceled(shouldCancel)
         val sourceLangCode = TranslateGemmaLanguageMapper.toGemmaCode(sourceLocaleTagProvider()) ?: "eng_Latn"
         val mutableRows = rows.toMutableList()
+        fun settingsForRow(row: StringEntryRow): LanguageSettings? =
+            languageSettingsByRoot[row.resourceRootPath]?.languages?.get(row.localeTag) ?: languageSettings[row.localeTag]
 
         // D10: infeasible/absent model blocks translation instead of silently substituting one.
         // Progress is still reported per row: returning without a single callback made the tool
@@ -103,7 +108,7 @@ class LocalAiTranslationService(
         // a comparator meant a /api/tags request per comparison.
         val installedForPlan = installedModelsProvider()
         val plan = ModelRouting.planExecution(
-            localeTags = rows.map { row -> languageSettings[row.localeTag]?.translationLocaleTag ?: row.localeTag },
+            localeTags = rows.map { row -> settingsForRow(row)?.translationLocaleTag ?: row.localeTag },
             mode = routingMode,
             selectedFamilyId = settings.selectedFamilyId(),
             installed = installedForPlan,
@@ -114,7 +119,7 @@ class LocalAiTranslationService(
 
         // One entry per batch up front, all queued: the UI shows the whole plan immediately rather
         // than growing a list as models happen to start.
-        val displayTags = rows.map { row -> languageSettings[row.localeTag]?.translationLocaleTag ?: row.localeTag }
+        val displayTags = rows.map { row -> settingsForRow(row)?.translationLocaleTag ?: row.localeTag }
         val batchStates = plan.batches.mapIndexed { position, batch ->
             BatchState(
                 callTag = batch.callTag,
@@ -142,7 +147,7 @@ class LocalAiTranslationService(
                 publishBatchStates()
             }
 
-            val langSettings = languageSettings[row.localeTag]
+            val langSettings = settingsForRow(row)
             if (langSettings?.disabled == true) {
                 onProgress(mutableRows.toList(), ++processedCount, null)
                 continue

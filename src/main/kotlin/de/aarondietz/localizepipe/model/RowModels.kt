@@ -24,4 +24,6 @@ data class StringEntryRow(
     val status: RowStatus,
     val message: String? = null,
     val translationContext: String? = null,
+    val rootRelativePath: String = "",
+    val internalLocaleTag: String = localeTag,
 )

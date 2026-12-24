@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-12-23",
+  "retrievalDate": "2026-12-23",
+  "authorities": [
+    {
+      "id": "iana",
+      "name": "IANA Language Subtag Registry",
+      "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+      "snapshot": "snapshots/language-subtag-registry.txt",
+      "sha256": "8e63b8727190f7cf5749eab38213958292d08d81da84efadf252ad2186aad113",
+      "decides": [
+        "subtag validity",
+        "Deprecated/Preferred-Value",
+        "Scope",
+        "Macrolanguage",
+        "Suppress-Script"
+      ],
+      "mustNotUseFor": [
+        "Android folder syntax",
+        "runtime matching",
+        "Play acceptance"
+      ]
+    },
+    {
+      "id": "aosp-locale-config",
+      "name": "AOSP locale_config.xml snapshot",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/xml/locale_config.xml",
+      "snapshot": "snapshots/aosp_locale_config.xml",
+      "sha256": "fe3f51c9e0e0dd140f8b9ec50097f50c302952a6ab194be7a1f9661cdb1eb5e6",
+      "decides": [
+        "device UI locale list only"
+      ],
+      "mustNotUseFor": [
+        "app-resource qualifier allowlist",
+        "Play acceptance"
+      ],
+      "items": 0
+    },
+    {
+      "id": "cldr49-likely-subtags",
+      "name": "CLDR 49 likelySubtags (repo snapshot)",
+      "url": "eval/dataset/cldr/likelySubtags.json",
+      "snapshot": "snapshots/cldr49_likelySubtags.json",
+      "sha256": "95447c75a7e54f7f9900f696ca96881aa2f6fab26d3c1f897f5f3c2a21e876fb",
+      "decides": [
+        "script/region consistency analysis only"
+      ],
+      "mustNotUseFor": [
+        "automatic script insertion",
+        "Android runtime/Play proof"
+      ]
+    },
+    {
+      "id": "aapt2",
+      "name": "AAPT2 qualifier syntax/rules",
+      "url": "https://developer.android.com/guide/topics/resources/providing-resources#LocaleQualifier",
+      "localTool": "C:\\Users\\admin\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt2.exe (sha256 0dcb0ba0cd02fefa8a49191e24a4c149119734f63583d2adf5efd449c9952d20)",
+      "snapshot": "snapshots/aapt2_tool_manifest.json",
+      "evidenceNote": "local tool manifest pinned; qualifier fixture run recorded separately in report",
+      "decides": [
+        "legal folder syntax",
+        "b+ requirements",
+        "compiled language metadata"
+      ],
+      "mustNotUseFor": [
+        "Play server acceptance"
+      ],
+      "localToolSha256": "0dcb0ba0cd02fefa8a49191e24a4c149119734f63583d2adf5efd449c9952d20"
+    },
+    {
+      "id": "android-runtime",
+      "name": "Android framework Locale/Lint behavior",
+      "evidenceNote": "documented platform rule; emulator probe not run in this implementation turn",
+      "url": "https://developer.android.com/reference/java/util/Locale",
+      "decides": [
+        "legacy runtime code behavior",
+        "b+ runtime constraints"
+      ],
+      "mustNotUseFor": [
+        "general BCP47 validity",
+        "Play server acceptance"
+      ]
+    },
+    {
+      "id": "compose",
+      "name": "Compose Multiplatform resources qualifier parser (pinned profiles)",
+      "evidenceNote": "pinned version profiles; Compose parser fixture/source snapshot not executed in this implementation turn",
+      "url": "https://github.com/JetBrains/compose-multiplatform",
+      "profiles": [
+        "COMPOSE_1_9",
+        "COMPOSE_1_10"
+      ],
+      "decides": [
+        "composeResources qualifier syntax/version behavior"
+      ],
+      "mustNotUseFor": [
+        "Android resource rules",
+        "Play acceptance"
+      ]
+    },
+    {
+      "id": "play",
+      "name": "Google Play bundle language validation (documented rule + operator probe ledger)",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9844778",
+      "evidenceNote": "documented class rule and reported cnr incident; operator probe/upload evidence outstanding (see play_evidence.json)",
+      "decides": [
+        "AAB language-code acceptance"
+      ],
+      "mustNotUseFor": [
+        "local syntax/runtime proof"
+      ]
+    }
+  ]
+}
