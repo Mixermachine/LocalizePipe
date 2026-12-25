@@ -18,7 +18,7 @@ data class LocaleFolderEditabilityRefusal(
  * unsupported/conflicting/unbound folders do not.
  */
 object LocaleFolderEditability {
-    private val applierBlockingCodes = setOf(
+    val applierBlockingIssueCodes: Set<LocaleIssueCode> = setOf(
         LocaleIssueCode.SYNTAX_INVALID,
         LocaleIssueCode.UNKNOWN_TAG,
         LocaleIssueCode.UNBOUND_FOLDER,
@@ -95,7 +95,7 @@ object LocaleFolderEditability {
             return null
         }
 
-        val blocking = resolution.issues.filter { it.code in applierBlockingCodes }
+        val blocking = resolution.issues.filter { it.code in applierBlockingIssueCodes }
         val candidate = resolution.candidate
         val approvedLegacySource = resolution.approvedLegacyMapping &&
             candidate?.policy == PlatformLocalePolicyClass.LEGACY_NEEDS_MIGRATION &&

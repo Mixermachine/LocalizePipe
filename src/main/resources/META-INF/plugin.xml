@@ -27,6 +27,7 @@
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.xml</depends>
+    <depends>com.intellij.modules.vcs</depends>
     <resource-bundle>messages.LocalizePipeBundle</resource-bundle>
     <!-- Extensions defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
@@ -40,6 +41,7 @@
         <!-- The wizard is reachable without it being open: `Finish setup` reopens at the first
              page whose output is not committed, and the empty tool window points at it (D4/D6). -->
         <postStartupActivity implementation="de.aarondietz.localizepipe.ui.onboarding.OnboardingStartupActivity"/>
+        <checkinHandlerFactory implementation="de.aarondietz.localizepipe.vcs.TranslationPreflightCheckinHandlerFactory"/>
         <notificationGroup id="LocalizePipe.Setup" displayType="BALLOON" key="onboarding.title"/>
         <projectConfigurable id="de.aarondietz.localizepipe.settings.project"
                              key="settings.display.name"

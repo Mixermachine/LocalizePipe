@@ -82,6 +82,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var ollamaKeepAliveMinutesSpinner: JSpinner
     private lateinit var sourceOrderSyncCheckBox: JCheckBox
     private lateinit var syncTranslationOrderButton: JButton
+    private lateinit var commitPreflightCheckBox: JCheckBox
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
@@ -172,6 +173,13 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             name = "syncTranslationOrderButton"
             toolTipText = "Runs the source-order sync once for all translations. Works whether the checkbox is off or on and does not change the setting."
         }
+        commitPreflightCheckBox = JCheckBox("Enable commit translation pre-flight").apply {
+            name = "commitPreflightCheckBox"
+            toolTipText = "Off by default. When enabled, the Commit dialog shows an unchecked " +
+                "'Run LocalizePipe translation pre-flight' checkbox for each commit. If ticked, LocalizePipe " +
+                "checks the whole project for missing, source-changed, identical-to-base or blocking locale errors " +
+                "before committing, and lets you Commit Anyway or Cancel."
+        }
         testSourceTextLabel = JLabel()
         testSourceTextField = JBTextField("Settings")
         testTargetLocaleCombo = ComboBox<String>().apply {
@@ -260,10 +268,20 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val qualityPanel = FormBuilder.createFormBuilder()
             .addComponent(allowBelowBarCheckBox)
             .panel
-        val translationFilesPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+        val sourceOrderRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
             isOpaque = false
             add(sourceOrderSyncCheckBox)
             add(syncTranslationOrderButton)
+        }
+        val commitPreflightRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+            isOpaque = false
+            add(commitPreflightCheckBox)
+        }
+        val translationFilesPanel = JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            isOpaque = false
+            add(sourceOrderRow)
+            add(commitPreflightRow)
         }
         val routingPanel = FormBuilder.createFormBuilder()
             .addComponent(hybridRoutingRadio)
@@ -358,6 +376,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
                 allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
                 sourceOrderSyncCheckBox.isSelected != appSettings.sourceOrderSyncEnabled() ||
+                commitPreflightCheckBox.isSelected != appSettings.commitPreflightEnabled() ||
                 (timeoutSecondsSpinner.value as Number).toLong() != appSettings.requestTimeoutSeconds() ||
                 (retryCountSpinner.value as Number).toInt() != appSettings.retryCount() ||
                 (temperatureSpinner.value as Number).toFloat() != appSettings.temperature()
@@ -390,6 +409,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
         appSettings.setAllowBelowBarTranslationsFromUi(allowBelowBarCheckBox.isSelected)
         appSettings.setSourceOrderSyncEnabledFromUi(sourceOrderSyncCheckBox.isSelected)
+        appSettings.setCommitPreflightEnabledFromUi(commitPreflightCheckBox.isSelected)
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
         appSettings.retryCountConfig = (retryCountSpinner.value as Number).toInt()
         appSettings.temperatureConfig = (temperatureSpinner.value as Number).toFloat()
@@ -420,6 +440,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
         allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
         sourceOrderSyncCheckBox.isSelected = appSettings.sourceOrderSyncEnabled()
+        commitPreflightCheckBox.isSelected = appSettings.commitPreflightEnabled()
         timeoutSecondsSpinner.value = appSettings.requestTimeoutSeconds()
         retryCountSpinner.value = appSettings.retryCount()
         temperatureSpinner.value = appSettings.temperature().toDouble()

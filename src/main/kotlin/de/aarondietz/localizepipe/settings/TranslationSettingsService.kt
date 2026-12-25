@@ -61,6 +61,7 @@ class TranslationSettingsService :
         var ollamaKeepAliveEnabled by property(false)
         var ollamaKeepAliveMinutes by property(OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT)
         var sourceOrderSyncEnabled by property(false)
+        var commitPreflightEnabled by property(false)
 
         // LEGACY, erased on load: the removed second provider's three keys. Declared so the values
         // can be DELETED from existing files — dropping the properties would leave a stored API
@@ -185,6 +186,12 @@ class TranslationSettingsService :
 
     fun setSourceOrderSyncEnabledFromUi(value: Boolean) {
         state.sourceOrderSyncEnabled = value
+    }
+
+    fun commitPreflightEnabled(): Boolean = state.commitPreflightEnabled
+
+    fun setCommitPreflightEnabledFromUi(value: Boolean) {
+        state.commitPreflightEnabled = value
     }
 
     /**
