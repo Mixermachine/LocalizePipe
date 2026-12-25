@@ -3,6 +3,7 @@ package de.aarondietz.localizepipe.settings
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.service
 import com.intellij.openapi.options.Configurable
+import com.intellij.openapi.progress.ProcessCanceledException
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
@@ -14,6 +15,8 @@ import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import de.aarondietz.localizepipe.apply.SourceChangeMarkerManager
+import de.aarondietz.localizepipe.apply.SourceOrderSyncManager
+import de.aarondietz.localizepipe.apply.SourceOrderSyncResult
 import de.aarondietz.localizepipe.model.ResourceKind
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
@@ -48,6 +51,13 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     /** Render seam: installed model tags to draw, so the "installed" states appear in a preview. */
     internal var installedModelsPreview: Set<String>? = null
 
+    /** Headless test seams for the one-shot translation order sync button. */
+    internal var sourceOrderSyncRunnerOverride: ((
+        onProgress: (processed: Int, total: Int, updated: Int) -> Unit,
+        shouldCancel: () -> Boolean,
+    ) -> SourceOrderSyncResult)? = null
+    internal var sourceOrderSummaryPresenter: ((SourceOrderSyncResult) -> Unit)? = null
+
     private fun appSettings(): TranslationSettingsService =
         settingsOverride ?: service<TranslationSettingsService>()
 
@@ -70,6 +80,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var ollamaRuntimeModeCombo: ComboBox<OllamaRuntimeMode>
     private lateinit var ollamaKeepAliveCheckBox: JCheckBox
     private lateinit var ollamaKeepAliveMinutesSpinner: JSpinner
+    private lateinit var sourceOrderSyncCheckBox: JCheckBox
+    private lateinit var syncTranslationOrderButton: JButton
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
@@ -150,6 +162,16 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             toolTipText = ollamaKeepAliveCheckBox.toolTipText
         }
         ollamaKeepAliveCheckBox.addActionListener { updateOllamaKeepAliveControls() }
+        sourceOrderSyncCheckBox = JCheckBox("Keep translated XML in source order").apply {
+            name = "sourceOrderSyncCheckBox"
+            toolTipText = "Uses each resource root's base values/strings.xml entry order for translations. " +
+                "Extra translations stay after source-ordered keys and non-string resources are untouched. " +
+                "Enabling affects future LocalizePipe writes only; use the button to sync existing translations once."
+        }
+        syncTranslationOrderButton = JButton("Sync all translation files now").apply {
+            name = "syncTranslationOrderButton"
+            toolTipText = "Runs the source-order sync once for all translations. Works whether the checkbox is off or on and does not change the setting."
+        }
         testSourceTextLabel = JLabel()
         testSourceTextField = JBTextField("Settings")
         testTargetLocaleCombo = ComboBox<String>().apply {
@@ -238,6 +260,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val qualityPanel = FormBuilder.createFormBuilder()
             .addComponent(allowBelowBarCheckBox)
             .panel
+        val translationFilesPanel = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+            isOpaque = false
+            add(sourceOrderSyncCheckBox)
+            add(syncTranslationOrderButton)
+        }
         val routingPanel = FormBuilder.createFormBuilder()
             .addComponent(hybridRoutingRadio)
             .addComponent(specificRoutingRadio)
@@ -251,6 +278,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             add(titled("Connection", connectionPanel))
             add(titled("Generation", generationPanel))
             add(titled("Quality", qualityPanel))
+            add(titled("Translation files", translationFilesPanel))
         }
         val advancedToggle = JCheckBox("Advanced")
         advancedBody.isVisible = false
@@ -289,6 +317,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
 
         populateSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = true) }
         removeSourceChangeMarkersButton.addActionListener { runSourceChangeMarkerMaintenance(populate = false) }
+        syncTranslationOrderButton.addActionListener { runSourceOrderSync() }
         testTranslateButton.addActionListener { runTestTranslation() }
         // Debounced: reload() probes /api/tags, and reloading per keystroke parked one pool thread
         // per character for up to the request timeout.
@@ -328,6 +357,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 (ollamaKeepAliveMinutesSpinner.value as Number).toInt() != appSettings.ollamaKeepAliveMinutes() ||
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
                 allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
+                sourceOrderSyncCheckBox.isSelected != appSettings.sourceOrderSyncEnabled() ||
                 (timeoutSecondsSpinner.value as Number).toLong() != appSettings.requestTimeoutSeconds() ||
                 (retryCountSpinner.value as Number).toInt() != appSettings.retryCount() ||
                 (temperatureSpinner.value as Number).toFloat() != appSettings.temperature()
@@ -359,6 +389,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         appSettings.setOllamaKeepAliveMinutesFromUi((ollamaKeepAliveMinutesSpinner.value as Number).toInt())
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
         appSettings.setAllowBelowBarTranslationsFromUi(allowBelowBarCheckBox.isSelected)
+        appSettings.setSourceOrderSyncEnabledFromUi(sourceOrderSyncCheckBox.isSelected)
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
         appSettings.retryCountConfig = (retryCountSpinner.value as Number).toInt()
         appSettings.temperatureConfig = (temperatureSpinner.value as Number).toFloat()
@@ -388,6 +419,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         updateOllamaKeepAliveControls()
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
         allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
+        sourceOrderSyncCheckBox.isSelected = appSettings.sourceOrderSyncEnabled()
         timeoutSecondsSpinner.value = appSettings.requestTimeoutSeconds()
         retryCountSpinner.value = appSettings.retryCount()
         temperatureSpinner.value = appSettings.temperature().toDouble()
@@ -590,6 +622,98 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 ),
             )
         }
+    }
+
+    private fun runSourceOrderSync() {
+        if (!::syncTranslationOrderButton.isInitialized || !syncTranslationOrderButton.isEnabled) return
+        syncTranslationOrderButton.isEnabled = false
+        val taskTitle = "LocalizePipe: Sync Translation XML Order"
+        val runnerOverride = sourceOrderSyncRunnerOverride
+        if (runnerOverride != null) {
+            try {
+                val result = runnerOverride.invoke({ _, _, _ -> }, { false })
+                deliverSourceOrderSyncCompletion(result, null, canceled = false)
+            } catch (canceled: ProcessCanceledException) {
+                deliverSourceOrderSyncCompletion(null, null, canceled = true)
+            } catch (error: Throwable) {
+                deliverSourceOrderSyncCompletion(null, error, canceled = false)
+            }
+            return
+        }
+        val manager = SourceOrderSyncManager(project)
+        ProgressManager.getInstance().run(object : Task.Backgroundable(project, taskTitle, true) {
+            override fun run(indicator: ProgressIndicator) {
+                indicator.isIndeterminate = false
+                indicator.fraction = 0.0
+                indicator.text = taskTitle
+                indicator.text2 = "Preparing..."
+                try {
+                    val result = manager.syncAllTranslations(
+                        onProgress = { processedCount, totalCount, updatedCount ->
+                            indicator.text = taskTitle
+                            indicator.text2 = "Scanning $processedCount / $totalCount (updated $updatedCount)"
+                            indicator.isIndeterminate = totalCount == 0
+                            if (totalCount > 0) {
+                                indicator.fraction = processedCount.toDouble() / totalCount.toDouble()
+                            }
+                        },
+                        shouldCancel = { indicator.isCanceled },
+                    )
+                    deliverSourceOrderSyncCompletion(result, null, canceled = false)
+                } catch (error: ProcessCanceledException) {
+                    throw error
+                } catch (error: Throwable) {
+                    deliverSourceOrderSyncCompletion(null, error, canceled = false)
+                }
+            }
+
+            override fun onCancel() {
+                completeSourceOrderSync(null, null, canceled = true)
+            }
+
+            override fun onThrowable(error: Throwable) {
+                completeSourceOrderSync(null, error, canceled = false)
+            }
+        })
+    }
+
+    private fun deliverSourceOrderSyncCompletion(result: SourceOrderSyncResult?, failure: Throwable?, canceled: Boolean) {
+        if (ApplicationManager.getApplication().isDispatchThread) {
+            completeSourceOrderSync(result, failure, canceled)
+        } else {
+            SwingUtilities.invokeLater { completeSourceOrderSync(result, failure, canceled) }
+        }
+    }
+
+    private fun completeSourceOrderSync(result: SourceOrderSyncResult?, failure: Throwable?, canceled: Boolean) {
+        if (::syncTranslationOrderButton.isInitialized) {
+            syncTranslationOrderButton.isEnabled = true
+        }
+        if (canceled) return
+        val presenter = sourceOrderSummaryPresenter
+        if (failure != null) {
+            val message = failure.message ?: failure.javaClass.simpleName
+            if (presenter != null) {
+                presenter(SourceOrderSyncResult(0, 0, 0, 0, listOf(message)))
+            } else {
+                Messages.showErrorDialog(project, message, "LocalizePipe")
+            }
+            return
+        }
+        val normalized = result ?: return
+        if (presenter != null) {
+            presenter(normalized)
+            return
+        }
+        val summary = "Updated ${normalized.updatedFiles} of ${normalized.processedFiles} translation files " +
+            "(${normalized.unchangedFiles} unchanged, ${normalized.skippedFiles} skipped, ${normalized.errors.size} errors)."
+        val details = if (normalized.errors.isEmpty()) {
+            summary
+        } else {
+            summary + "\n\n" + normalized.errors.take(10).joinToString("\n") +
+                if (normalized.errors.size > 10) "\n… and ${normalized.errors.size - 10} more." else ""
+        }
+        Messages.showInfoMessage(project, details, "LocalizePipe")
     }
 
     private fun updateOllamaKeepAliveControls() {

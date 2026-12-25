@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.apply
 
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.Logger
@@ -28,10 +29,19 @@ import de.aarondietz.localizepipe.scan.SettingsReadResult
 import de.aarondietz.localizepipe.scan.SettingsWriteResult
 import de.aarondietz.localizepipe.scan.StringsXmlValueExtractor
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
+import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import com.intellij.openapi.vfs.VirtualFile
 
-class TranslationApplier(private val project: Project) {
+class TranslationApplier @JvmOverloads constructor(
+    private val project: Project,
+    private val sourceOrderEnabled: () -> Boolean = defaultTranslationSourceOrderEnabled(),
+    sourceOrderSourceReader: ((VirtualFile) -> String?)? = null,
+) {
     private val projectScanSettings = project.service<ProjectScanSettingsService>()
     private val sourceChangeMarkerManager = SourceChangeMarkerManager(project)
+    private val sourceOrderCache = SourceOrderCache(sourceOrderSourceReader)
+
+    internal fun sourceOrderReadCount(): Int = sourceOrderCache.readCount
 
     fun apply(
         rows: List<StringEntryRow>,
@@ -61,6 +71,7 @@ class TranslationApplier(private val project: Project) {
                         val localeFile = ensureLocaleFile(row)
                         val wasApplied = upsertString(
                             localeFile = localeFile,
+                            resourceRootPath = row.resourceRootPath,
                             key = row.key,
                             translatedText = proposed,
                             kind = row.originKind,
@@ -331,33 +342,6 @@ class TranslationApplier(private val project: Project) {
         if (result is SettingsWriteResult.Failure) error("${result.code}: ${result.message}")
     }
 
-    private fun findSiblingLocaleConflict(
-        row: StringEntryRow,
-        folderName: String,
-        profileId: String?,
-        settings: LocalizePipeSettings,
-        selected: ResolvedLocaleFolder,
-        selectedIdentity: String,
-    ): String? {
-        val root = LocalFileSystem.getInstance().findFileByPath(row.resourceRootPath) ?: return null
-        val selectedCanonical = selected.canonicalQualifier
-        for (child in root.children) {
-            if (!child.isDirectory || child.name == folderName || child.name == "values" || !child.name.startsWith("values-")) continue
-            if (child.findChild("strings.xml") == null) continue
-            val sibling = PlatformLocaleRegistry.resolveFolder(child.name, row.originKind, profileId, row.resourceRootPath, settings)
-            if (sibling.candidate?.policy == PlatformLocalePolicyClass.UNSUPPORTED ||
-                (!sibling.syntaxValid && !sibling.approvedLegacyMapping)
-            ) continue
-            val siblingIdentity = sibling.resolvedInternalTag ?: sibling.parsedBcp47Tag
-            if (siblingIdentity != null && siblingIdentity.equals(selectedIdentity, ignoreCase = true)) {
-                return "Folder '$folderName' and sibling '${child.name}' both resolve to preserved internal identity '$selectedIdentity'; resolve the duplicate before applying translations."
-            }
-            if (selectedCanonical != null && sibling.canonicalQualifier != null && selectedCanonical.equals(sibling.canonicalQualifier, ignoreCase = true)) {
-                return "Folder '$folderName' and sibling '${child.name}' both map to canonical target '$selectedCanonical'; resolve the duplicate before applying translations."
-            }
-        }
-        return null
-    }
 
     private fun ensureLocaleFile(row: StringEntryRow): com.intellij.openapi.vfs.VirtualFile {
         val preservedIdentity = row.internalLocaleTag.ifBlank { row.localeTag }.trim()
@@ -411,70 +395,16 @@ class TranslationApplier(private val project: Project) {
                 settingsOk.scope.rootRelativePath, settingsOk.document.rootScopes,
             )
             val resolution = PlatformLocaleRegistry.resolveFolder(folderName, row.originKind, profileId, row.resourceRootPath, settings)
-            if (profileId == null) {
-                // UNKNOWN_PROFILE: existing syntax-valid folders stay operable/translatable with a
-                // warning, without guessing a profile or creating/rebinding/renaming anything.
-                if (!resolution.parsedSyntaxValid) {
-                    error("UNKNOWN_PROFILE: cannot establish valid syntax for existing folder '$folderName' in ${row.resourceRootPath}; refusing write.")
-                }
-                val bindingConflict = resolution.issues.firstOrNull {
-                    it.code in setOf(LocaleIssueCode.BINDING_INVALID, LocaleIssueCode.CONFLICT, LocaleIssueCode.UNBOUND_FOLDER)
-                }
-                if (bindingConflict != null) {
-                    error("${bindingConflict.code.name}: binding/identity conflict for folder '$folderName' under unknown profile: ${bindingConflict.message}; refusing write.")
-                }
-                val resolvedTag = resolution.resolvedInternalTag
-                    ?: error("UNKNOWN_PROFILE: cannot establish existing identity for folder '$folderName'; refusing write.")
-                if (!resolvedTag.equals(preservedIdentity, ignoreCase = true)) {
-                    error("IDENTITY_MISMATCH: folder '$folderName' resolves to '$resolvedTag' under unknown profile, but row preserved identity is '$preservedIdentity'; refusing write.")
-                }
-                val binding = resolution.binding
-                if (binding != null) {
-                    if (!PlatformLocaleRegistry.unknownProfileBindingPlatformMatches(
-                            resolution.parsedBcp47Tag, binding.platformTag, row.originKind,
-                        )
-                    ) {
-                        error("IDENTITY_MISMATCH: folder '$folderName' binding platform tag '${binding.platformTag}' does not agree with parsed folder tag '${resolution.parsedBcp47Tag}', refusing write.")
-                    }
-                    if (!binding.localeTag.equals(preservedIdentity, ignoreCase = true)) {
-                        error("IDENTITY_MISMATCH: folder '$folderName' binding references '${binding.localeTag}', but row preserved identity is '$preservedIdentity'; refusing write.")
-                    }
-                }
-                val siblingConflict = findSiblingLocaleConflict(row, folderName, profileId, settings, resolution, resolvedTag)
-                if (siblingConflict != null) error("CONFLICT: $siblingConflict")
-                return file
-            }
-            // Truth table: existing syntax-valid folders stay operable/translatable even when
-            // they carry runtime/Play/legacy warnings. Only structural ambiguity, invalid syntax
-            // or binding/identity conflicts block edits to an existing file.
-            val blocking = resolution.issues.filter {
-                it.code in setOf(
-                    LocaleIssueCode.SYNTAX_INVALID, LocaleIssueCode.UNKNOWN_TAG,
-                    LocaleIssueCode.UNBOUND_FOLDER, LocaleIssueCode.CONFLICT,
-                    LocaleIssueCode.BINDING_INVALID, LocaleIssueCode.STALE_BINDING,
-                )
-            }
-            val approvedLegacySource = resolution.approvedLegacyMapping &&
-                resolution.candidate?.policy == PlatformLocalePolicyClass.LEGACY_NEEDS_MIGRATION &&
-                resolution.candidate?.qualifier == folderName
-            if (blocking.isNotEmpty() || resolution.candidate == null || (!resolution.syntaxValid && !approvedLegacySource)) {
-                val message = blocking.firstOrNull()?.message ?: "Folder '$folderName' is not valid locale syntax for ${row.originKind}."
-                error("Migrate or resolve locale folder '$folderName' before applying translations: $message")
-            }
-            if (resolution.candidate!!.policy == de.aarondietz.localizepipe.model.PlatformLocalePolicyClass.UNSUPPORTED) {
-                error("Locale folder '$folderName' is unsupported for profile $profileId; migrate it first.")
-            }
-            val resolvedTag = resolution.resolvedInternalTag
-                ?: error("IDENTITY_MISMATCH: folder '$folderName' has no established identity for profile $profileId; refusing write.")
-            if (!resolvedTag.equals(preservedIdentity, ignoreCase = true)) {
-                error("IDENTITY_MISMATCH: folder '$folderName' resolves to '$resolvedTag', but stale row preserved identity is '$preservedIdentity'; rebind or rescan before applying.")
-            }
-            val binding = resolution.binding
-            if (binding != null && !binding.localeTag.equals(preservedIdentity, ignoreCase = true)) {
-                error("IDENTITY_MISMATCH: folder '$folderName' binding references '${binding.localeTag}', but row preserved identity is '$preservedIdentity'; rebind explicitly before applying.")
-            }
-            val siblingConflict = findSiblingLocaleConflict(row, folderName, profileId, settings, resolution, resolvedTag)
-            if (siblingConflict != null) error("CONFLICT: $siblingConflict")
+            val siblings = siblingResolutions(row.resourceRootPath, folderName, row.originKind, profileId, settings)
+            val refusal = LocaleFolderEditability.refusal(
+                resolution = resolution,
+                folderName = folderName,
+                kind = row.originKind,
+                profileId = profileId,
+                expectedIdentity = preservedIdentity,
+                siblings = siblings,
+            )
+            if (refusal != null) error(refusal.message)
             return file
         } else {
             val root = LocalFileSystem.getInstance().findFileByPath(row.resourceRootPath)
@@ -589,8 +519,26 @@ class TranslationApplier(private val project: Project) {
         }
     }
 
+    private fun siblingResolutions(
+        resourceRootPath: String,
+        folderName: String,
+        kind: ResourceKind,
+        profileId: String?,
+        settings: LocalizePipeSettings,
+    ): List<Pair<String, ResolvedLocaleFolder>> {
+        val root = LocalFileSystem.getInstance().findFileByPath(resourceRootPath) ?: return emptyList()
+        return root.children.mapNotNull { child ->
+            if (!child.isDirectory || child.name == folderName || child.name == "values" || !child.name.startsWith("values-")) {
+                return@mapNotNull null
+            }
+            if (child.findChild("strings.xml") == null) return@mapNotNull null
+            child.name to PlatformLocaleRegistry.resolveFolder(child.name, kind, profileId, resourceRootPath, settings)
+        }
+    }
+
     private fun upsertString(
         localeFile: com.intellij.openapi.vfs.VirtualFile,
+        resourceRootPath: String,
         key: String,
         translatedText: String,
         kind: ResourceKind,
@@ -627,13 +575,36 @@ class TranslationApplier(private val project: Project) {
         }
 
         val updatedText = upsertStringText(currentText = currentText, key = key, translatedText = normalizedText)
+        val finalText = applySourceOrderIfEnabled(updatedText, resourceRootPath, kind)
         if (document != null) {
-            document.setText(updatedText)
+            document.setText(finalText)
             FileDocumentManager.getInstance().saveDocument(document)
         } else {
-            VfsUtil.saveText(localeFile, updatedText)
+            VfsUtil.saveText(localeFile, finalText)
         }
         return true
+    }
+
+    private fun applySourceOrderIfEnabled(postUpsertText: String, resourceRootPath: String, kind: ResourceKind): String {
+        if (!sourceOrderEnabled()) return postUpsertText
+        val extraction = sourceOrderCache.extract(resourceRootPath, kind)
+        if (extraction !is SourceOrderExtraction.Success) {
+            val message = when (extraction) {
+                is SourceOrderExtraction.Missing -> extraction.message
+                is SourceOrderExtraction.Empty -> extraction.message
+                is SourceOrderExtraction.Failed -> extraction.message
+                is SourceOrderExtraction.Success -> ""
+            }
+            LOG.warn("Source-order sync skipped for $resourceRootPath ($kind): $message")
+            return postUpsertText
+        }
+        val rewrote = StringsXmlSourceOrder.reorderStringsXml(postUpsertText, extraction.keys)
+        if (rewrote.error != null) {
+            LOG.warn("Source-order reorder skipped for $resourceRootPath ($kind): ${rewrote.error}")
+            return postUpsertText
+        }
+        // Even when changed=false, the post-upsert text (which may contain a value update) must be written.
+        return rewrote.text
     }
 
     internal companion object {
@@ -855,3 +826,11 @@ data class AddLanguageResult(
 )
 
 private val LOG = Logger.getInstance(TranslationApplier::class.java)
+
+private fun defaultTranslationSourceOrderEnabled(): () -> Boolean = {
+    runCatching {
+        ApplicationManager.getApplication()
+            ?.getService(TranslationSettingsService::class.java)
+            ?.sourceOrderSyncEnabled()
+    }.getOrNull() ?: false
+}
