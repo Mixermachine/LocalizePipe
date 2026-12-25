@@ -262,4 +262,86 @@ class TranslationSettingsServiceTest {
             )
         }
     }
+
+    @Test
+    fun ollamaKeepAliveDefaultsOffWithFiveMinutes() {
+        val service = TranslationSettingsService()
+        assertFalse(service.ollamaKeepAliveEnabled())
+        assertEquals(5, service.ollamaKeepAliveMinutes())
+        assertNull(service.ollamaKeepAliveSeconds())
+    }
+
+    @Test
+    fun ollamaKeepAliveEnabledUsesConfiguredMinutesAsSeconds() {
+        val service = TranslationSettingsService()
+        service.setOllamaKeepAliveEnabledFromUi(true)
+        service.setOllamaKeepAliveMinutesFromUi(10)
+        assertTrue(service.ollamaKeepAliveEnabled())
+        assertEquals(10, service.ollamaKeepAliveMinutes())
+        assertEquals(600L, service.ollamaKeepAliveSeconds())
+        service.setOllamaKeepAliveEnabledFromUi(false)
+        assertNull(service.ollamaKeepAliveSeconds())
+    }
+
+    @Test
+    fun ollamaKeepAliveRoundTripsThroughStateAndMissingFieldsDefaultOff() {
+        val saved = TranslationSettingsService().apply {
+            setOllamaKeepAliveEnabledFromUi(true)
+            setOllamaKeepAliveMinutesFromUi(17)
+        }
+        val reloaded = TranslationSettingsService()
+        reloaded.loadState(saved.state)
+        assertTrue(reloaded.ollamaKeepAliveEnabled())
+        assertEquals(17, reloaded.ollamaKeepAliveMinutes())
+
+        val legacy = TranslationSettingsService.TranslationState()
+        val service = TranslationSettingsService()
+        service.loadState(legacy)
+        assertFalse(service.ollamaKeepAliveEnabled())
+        assertEquals(5, service.ollamaKeepAliveMinutes())
+        assertNull(service.ollamaKeepAliveSeconds())
+    }
+
+    @Test
+    fun ollamaKeepAliveInvalidStoredMinutesFallbackWithoutMutationAndUiClamps() {
+        val service = TranslationSettingsService()
+        for (invalid in listOf(0, -3, 1441)) {
+            service.state.ollamaKeepAliveMinutes = invalid
+            assertEquals(
+                "invalid stored $invalid must read as default 5",
+                5,
+                service.ollamaKeepAliveMinutes(),
+            )
+            assertEquals("read must not mutate state", invalid, service.state.ollamaKeepAliveMinutes)
+        }
+        service.setOllamaKeepAliveMinutesFromUi(0)
+        assertEquals(1, service.ollamaKeepAliveMinutes())
+        service.setOllamaKeepAliveMinutesFromUi(99999)
+        assertEquals(1440, service.ollamaKeepAliveMinutes())
+    }
+
+    @Test
+    fun generationSettingsSnapshotCopiesAndAppliesAllSharedFields() {
+        val source = TranslationSettingsService().apply {
+            timeoutSecondsConfig = 123L
+            retryCountConfig = 4
+            temperatureConfig = 0.7f
+            removeAddedTrailingPeriodConfig = false
+            setAllowBelowBarTranslationsFromUi(true)
+            setOllamaKeepAliveEnabledFromUi(true)
+            setOllamaKeepAliveMinutesFromUi(22)
+        }
+        val snapshot = source.captureGenerationSettings()
+        val target = TranslationSettingsService()
+        target.applyGenerationSettings(snapshot)
+
+        assertEquals(123L, target.requestTimeoutSeconds())
+        assertEquals(4, target.retryCount())
+        assertEquals(0.7f, target.temperature(), 0.0001f)
+        assertFalse(target.removeAddedTrailingPeriod())
+        assertTrue(target.allowBelowBarTranslations())
+        assertTrue(target.ollamaKeepAliveEnabled())
+        assertEquals(22, target.ollamaKeepAliveMinutes())
+        assertEquals(1320L, target.ollamaKeepAliveSeconds())
+    }
 }

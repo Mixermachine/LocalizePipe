@@ -20,6 +20,9 @@ enum class OllamaRuntimeMode(val label: String) {
 class TranslationSettingsService :
     SimplePersistentStateComponent<TranslationSettingsService.TranslationState>(TranslationState()) {
     companion object {
+        internal const val OLLAMA_KEEP_ALIVE_MINUTES_MIN = 1
+        internal const val OLLAMA_KEEP_ALIVE_MINUTES_MAX = 1440
+        internal const val OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT = 5
         private const val LEGACY_PROVIDER_HUGGING_FACE = "HUGGING_FACE"
 
         /** `providerMigratedAt` value meaning "migrated, notice already shown". */
@@ -55,6 +58,8 @@ class TranslationSettingsService :
         var ollamaModel by string()
         var ollamaModelManuallySelected by property(false)
         var ollamaRuntimeMode by enum(OllamaRuntimeMode.AUTO)
+        var ollamaKeepAliveEnabled by property(false)
+        var ollamaKeepAliveMinutes by property(OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT)
 
         // LEGACY, erased on load: the removed second provider's three keys. Declared so the values
         // can be DELETED from existing files — dropping the properties would leave a stored API
@@ -146,6 +151,34 @@ class TranslationSettingsService :
         set(value) {
             state.ollamaRuntimeMode = value
         }
+
+    fun ollamaKeepAliveEnabled(): Boolean = state.ollamaKeepAliveEnabled
+
+    fun setOllamaKeepAliveEnabledFromUi(value: Boolean) {
+        state.ollamaKeepAliveEnabled = value
+    }
+
+    fun ollamaKeepAliveMinutes(): Int {
+        val minutes = state.ollamaKeepAliveMinutes
+        return if (minutes in OLLAMA_KEEP_ALIVE_MINUTES_MIN..OLLAMA_KEEP_ALIVE_MINUTES_MAX) {
+            minutes
+        } else {
+            OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT
+        }
+    }
+
+    fun setOllamaKeepAliveMinutesFromUi(value: Int) {
+        state.ollamaKeepAliveMinutes = value.coerceIn(
+            OLLAMA_KEEP_ALIVE_MINUTES_MIN,
+            OLLAMA_KEEP_ALIVE_MINUTES_MAX,
+        )
+    }
+
+    fun ollamaKeepAliveSeconds(): Long? = if (ollamaKeepAliveEnabled()) {
+        ollamaKeepAliveMinutes() * 60L
+    } else {
+        null
+    }
 
     /**
      * True when a file was migrated away from Hugging Face and the notice has not been dismissed.
@@ -321,4 +354,36 @@ class TranslationSettingsService :
     fun removeAddedTrailingPeriod(): Boolean {
         return removeAddedTrailingPeriodConfig
     }
+}
+
+
+internal data class GenerationSettingsSnapshot(
+    val timeoutSeconds: Long,
+    val retryCount: Int,
+    val temperature: Float,
+    val removeAddedTrailingPeriod: Boolean,
+    val allowBelowBarTranslations: Boolean,
+    val ollamaKeepAliveEnabled: Boolean,
+    val ollamaKeepAliveMinutes: Int,
+)
+
+internal fun TranslationSettingsService.captureGenerationSettings(): GenerationSettingsSnapshot =
+    GenerationSettingsSnapshot(
+        timeoutSeconds = requestTimeoutSeconds(),
+        retryCount = retryCount(),
+        temperature = temperature(),
+        removeAddedTrailingPeriod = removeAddedTrailingPeriod(),
+        allowBelowBarTranslations = allowBelowBarTranslations(),
+        ollamaKeepAliveEnabled = ollamaKeepAliveEnabled(),
+        ollamaKeepAliveMinutes = ollamaKeepAliveMinutes(),
+    )
+
+internal fun TranslationSettingsService.applyGenerationSettings(snapshot: GenerationSettingsSnapshot) {
+    timeoutSecondsConfig = snapshot.timeoutSeconds
+    retryCountConfig = snapshot.retryCount
+    temperatureConfig = snapshot.temperature
+    removeAddedTrailingPeriodConfig = snapshot.removeAddedTrailingPeriod
+    setAllowBelowBarTranslationsFromUi(snapshot.allowBelowBarTranslations)
+    setOllamaKeepAliveEnabledFromUi(snapshot.ollamaKeepAliveEnabled)
+    setOllamaKeepAliveMinutesFromUi(snapshot.ollamaKeepAliveMinutes)
 }

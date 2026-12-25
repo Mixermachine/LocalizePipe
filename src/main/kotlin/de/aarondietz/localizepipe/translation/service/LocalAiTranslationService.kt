@@ -107,6 +107,9 @@ class LocalAiTranslationService(
         // they call, unloading at each boundary. The installed set is resolved ONCE: doing it inside
         // a comparator meant a /api/tags request per comparison.
         val installedForPlan = installedModelsProvider()
+        // Capture the keep-alive policy once per run so a settings edit racing with an in-flight
+        // run cannot mix payload values or unload decisions across rows/retries.
+        val keepAliveSeconds = settings.ollamaKeepAliveSeconds()
         val plan = ModelRouting.planExecution(
             localeTags = rows.map { row -> settingsForRow(row)?.translationLocaleTag ?: row.localeTag },
             mode = routingMode,
@@ -241,6 +244,7 @@ class LocalAiTranslationService(
                     ModelRouting.familyForTag(modelForRow)?.familyId,
                 ),
                 modelOverride = modelForRow,
+                keepAliveSeconds = keepAliveSeconds,
                 onChunk = { partialText, speed ->
                     if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.LOADING) {
                         // The load is over: the first token is the first evidence of generation.
@@ -282,10 +286,14 @@ class LocalAiTranslationService(
             }
 
             // Nothing more in this batch needs this model, so evict it now instead of hoping the
-            // server does it when the next one loads.
+            // server does it when the next one loads. When Ollama keep-alive is opted in, Ollama
+            // owns the unload timer and only the explicit unload is suppressed; lifecycle still
+            // reaches DONE here.
             plan.unloadAfter[index]?.let { tag ->
-                runCatching { unload(tag) }
-                    .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
+                if (keepAliveSeconds == null) {
+                    runCatching { unload(tag) }
+                        .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
+                }
                 completedUnloads.add(index)
                 if (batchPosition >= 0) {
                     batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.DONE)
@@ -294,11 +302,14 @@ class LocalAiTranslationService(
             }
         }
         } finally {
-            // Cancellation must not leave a model resident: unload whatever is still loaded.
-            val unfinished = plan.unloadAfter.entries.firstOrNull { it.key !in completedUnloads }
-            if (unfinished != null) {
-                runCatching { unload(unfinished.value) }
-                    .onFailure { LOG.warn("Could not unload '${unfinished.value}' on exit: ${it.message}") }
+            // Cancellation must not leave a model resident when LocalizePipe owns unload. With
+            // keep-alive opted in, Ollama owns expiry and no explicit unload is sent.
+            if (keepAliveSeconds == null) {
+                val unfinished = plan.unloadAfter.entries.firstOrNull { it.key !in completedUnloads }
+                if (unfinished != null) {
+                    runCatching { unload(unfinished.value) }
+                        .onFailure { LOG.warn("Could not unload '${unfinished.value}' on exit: ${it.message}") }
+                }
             }
         }
 
@@ -362,6 +373,7 @@ class LocalAiTranslationService(
         suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): StringEntryRow {
         var latestText: String? = null
@@ -378,6 +390,7 @@ class LocalAiTranslationService(
                 suppressThinking = suppressThinking,
                 languageInstructions = languageInstructions,
                 modelOverride = modelOverride,
+                keepAliveSeconds = keepAliveSeconds,
                 onChunk = onChunk,
             )
 
@@ -439,6 +452,7 @@ class LocalAiTranslationService(
         suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): TranslationOutcome {
         val attempts = (settings.retryCount() + 1).coerceAtLeast(1)
@@ -454,6 +468,7 @@ class LocalAiTranslationService(
                 suppressThinking = suppressThinking,
                 languageInstructions = languageInstructions,
                 modelOverride = modelOverride,
+                keepAliveSeconds = keepAliveSeconds,
                 onChunk = onChunk,
             )
 
@@ -475,6 +490,7 @@ class LocalAiTranslationService(
         suppressThinking: Boolean = false,
         languageInstructions: String? = null,
         modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): ProviderResult {
         // The entry point already blocks a null model; this is the second guard so a future
@@ -494,6 +510,7 @@ class LocalAiTranslationService(
             temperature = settings.temperature(),
             runtimeMode = settings.ollamaRuntimeMode(),
             suppressThinking = suppressThinking,
+            keepAliveSeconds = keepAliveSeconds,
         )
 
         // A model larger than the device's usable memory can still run from unified RAM, but
@@ -530,6 +547,7 @@ class LocalAiTranslationService(
                 temperature = settings.temperature(),
                 runtimeMode = OllamaRuntimeMode.CPU_ONLY,
                 suppressThinking = suppressThinking,
+                keepAliveSeconds = keepAliveSeconds,
             )
             return send(cpuPayload)
         }
@@ -720,18 +738,39 @@ class LocalAiTranslationService(
          * `/api/generate`; `chat_template_kwargs.enable_thinking=false` is silently ignored there
          * and the monologue streams into `response` verbatim.
          */
+        /**
+         * Explicit five-argument overload keeps binary compatibility for pre-existing compiled
+         * test/caller classes whose default-argument bridge predates the keep-alive parameter.
+         */
         internal fun buildOllamaPayload(
             model: String,
             prompt: String,
             temperature: Float,
             runtimeMode: OllamaRuntimeMode,
             suppressThinking: Boolean,
+        ): JsonObject = buildOllamaPayload(
+            model = model,
+            prompt = prompt,
+            temperature = temperature,
+            runtimeMode = runtimeMode,
+            suppressThinking = suppressThinking,
+            keepAliveSeconds = null,
+        )
+
+        internal fun buildOllamaPayload(
+            model: String,
+            prompt: String,
+            temperature: Float,
+            runtimeMode: OllamaRuntimeMode,
+            suppressThinking: Boolean,
+            keepAliveSeconds: Long?,
         ): JsonObject {
             return buildJsonObject {
                 put("model", model)
                 put("stream", JsonPrimitive(true))
                 put("prompt", prompt)
                 if (suppressThinking) put("think", false)
+                if (keepAliveSeconds != null) put("keep_alive", JsonPrimitive(keepAliveSeconds))
                 put("options", buildOllamaOptions(temperature = temperature, runtimeMode = runtimeMode))
             }
         }

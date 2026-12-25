@@ -299,4 +299,32 @@ class LocalAiTranslationServiceTest {
 
         assertTrue(translatedReadyRows.isEmpty())
     }
+
+    @Test
+    fun buildOllamaPayloadOmitsKeepAliveWhenDisabled() {
+        val payload = LocalAiTranslationService.buildOllamaPayload(
+            model = "translategemma:12b",
+            prompt = "Translate",
+            temperature = 0.1f,
+            runtimeMode = OllamaRuntimeMode.AUTO,
+            suppressThinking = false,
+            keepAliveSeconds = null,
+        )
+        assertNull(payload["keep_alive"])
+        assertNull((payload["options"] as kotlinx.serialization.json.JsonObject)["keep_alive"])
+    }
+
+    @Test
+    fun buildOllamaPayloadPutsKeepAliveAtTopLevelAsSeconds() {
+        val payload = LocalAiTranslationService.buildOllamaPayload(
+            model = "translategemma:12b",
+            prompt = "Translate",
+            temperature = 0.1f,
+            runtimeMode = OllamaRuntimeMode.AUTO,
+            suppressThinking = false,
+            keepAliveSeconds = 300L,
+        )
+        assertEquals("300", payload["keep_alive"]?.jsonPrimitive?.content)
+        assertNull((payload["options"] as kotlinx.serialization.json.JsonObject)["keep_alive"])
+    }
 }

@@ -68,6 +68,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private lateinit var specificRoutingRadio: JRadioButton
     private lateinit var specificModelRow: JPanel
     private lateinit var ollamaRuntimeModeCombo: ComboBox<OllamaRuntimeMode>
+    private lateinit var ollamaKeepAliveCheckBox: JCheckBox
+    private lateinit var ollamaKeepAliveMinutesSpinner: JSpinner
     private lateinit var timeoutSecondsSpinner: JSpinner
     private lateinit var retryCountSpinner: JSpinner
     private lateinit var temperatureSpinner: JSpinner
@@ -129,6 +131,25 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             add(specificModelCombo)
         }
         ollamaRuntimeModeCombo = ComboBox(OllamaRuntimeMode.entries.toTypedArray())
+        ollamaKeepAliveCheckBox = JCheckBox("Keep model loaded after translation").apply {
+            name = "ollamaKeepAliveCheckBox"
+            toolTipText = "Off (default): LocalizePipe asks Ollama to unload the model after each batch. " +
+                "On: requests keep the model loaded for the selected time and LocalizePipe skips its immediate unload. " +
+                "Hybrid runs may keep more than one model resident in VRAM; Ollama unloads after the time expires. " +
+                "Applies to the configured Ollama endpoint."
+        }
+        ollamaKeepAliveMinutesSpinner = JSpinner(
+            SpinnerNumberModel(
+                TranslationSettingsService.OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT,
+                TranslationSettingsService.OLLAMA_KEEP_ALIVE_MINUTES_MIN,
+                TranslationSettingsService.OLLAMA_KEEP_ALIVE_MINUTES_MAX,
+                1,
+            ),
+        ).apply {
+            name = "ollamaKeepAliveMinutesSpinner"
+            toolTipText = ollamaKeepAliveCheckBox.toolTipText
+        }
+        ollamaKeepAliveCheckBox.addActionListener { updateOllamaKeepAliveControls() }
         testSourceTextLabel = JLabel()
         testSourceTextField = JBTextField("Settings")
         testTargetLocaleCombo = ComboBox<String>().apply {
@@ -205,6 +226,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val connectionPanel = FormBuilder.createFormBuilder()
             .addLabeledComponent("Ollama base URL", ollamaBaseUrlField)
             .addLabeledComponent("Ollama runtime", ollamaRuntimeModeCombo)
+            .addComponent(ollamaKeepAliveCheckBox)
+            .addLabeledComponent("Keep loaded for (minutes)", ollamaKeepAliveMinutesSpinner)
             .panel
         val generationPanel = FormBuilder.createFormBuilder()
             .addLabeledComponent("Temperature (0 is the reference)", temperatureSpinner)
@@ -301,6 +324,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 ollamaBaseUrlField.text.trim() != appSettings.ollamaBaseUrl() ||
 
                 ollamaRuntimeModeCombo.selectedItem != appSettings.ollamaRuntimeMode() ||
+                ollamaKeepAliveCheckBox.isSelected != appSettings.ollamaKeepAliveEnabled() ||
+                (ollamaKeepAliveMinutesSpinner.value as Number).toInt() != appSettings.ollamaKeepAliveMinutes() ||
                 removeAddedTrailingPeriodCheckBox.isSelected != appSettings.removeAddedTrailingPeriod() ||
                 allowBelowBarCheckBox.isSelected != appSettings.allowBelowBarTranslations() ||
                 (timeoutSecondsSpinner.value as Number).toLong() != appSettings.requestTimeoutSeconds() ||
@@ -330,6 +355,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
         appSettings.ollamaRuntimeMode =
             ollamaRuntimeModeCombo.selectedItem as? OllamaRuntimeMode ?: OllamaRuntimeMode.AUTO
+        appSettings.setOllamaKeepAliveEnabledFromUi(ollamaKeepAliveCheckBox.isSelected)
+        appSettings.setOllamaKeepAliveMinutesFromUi((ollamaKeepAliveMinutesSpinner.value as Number).toInt())
         appSettings.removeAddedTrailingPeriodConfig = removeAddedTrailingPeriodCheckBox.isSelected
         appSettings.setAllowBelowBarTranslationsFromUi(allowBelowBarCheckBox.isSelected)
         appSettings.timeoutSecondsConfig = (timeoutSecondsSpinner.value as Number).toLong()
@@ -356,6 +383,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         specificModelCombo.selectedItem = appSettings.ollamaModel() ?: ""
         updateSpecificModelVisibility()
         ollamaRuntimeModeCombo.selectedItem = appSettings.ollamaRuntimeMode()
+        ollamaKeepAliveCheckBox.isSelected = appSettings.ollamaKeepAliveEnabled()
+        ollamaKeepAliveMinutesSpinner.value = appSettings.ollamaKeepAliveMinutes()
+        updateOllamaKeepAliveControls()
         removeAddedTrailingPeriodCheckBox.isSelected = appSettings.removeAddedTrailingPeriod()
         allowBelowBarCheckBox.isSelected = appSettings.allowBelowBarTranslations()
         timeoutSecondsSpinner.value = appSettings.requestTimeoutSeconds()
@@ -525,7 +555,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
     }
 
-    private fun settingsSnapshotFromUi(): SettingsSnapshot {
+    internal fun settingsSnapshotFromUi(): SettingsSnapshot {
         return SettingsSnapshot(
             routingMode = if (specificRoutingRadio.isSelected) RoutingMode.SPECIFIC else RoutingMode.SMALL_HYBRID,
             allowBelowBar = allowBelowBarCheckBox.isSelected,
@@ -537,7 +567,35 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             timeoutSeconds = (timeoutSecondsSpinner.value as Number).toLong(),
             retryCount = (retryCountSpinner.value as Number).toInt(),
             temperature = (temperatureSpinner.value as Number).toFloat(),
+            ollamaKeepAliveEnabled = ollamaKeepAliveCheckBox.isSelected,
+            ollamaKeepAliveMinutes = (ollamaKeepAliveMinutesSpinner.value as Number).toInt(),
         )
+    }
+
+    internal fun buildTestTranslationSettings(snapshot: SettingsSnapshot): TranslationSettingsService {
+        return TranslationSettingsService().apply {
+            routingMode = snapshot.routingMode
+            ollamaBaseUrl = snapshot.ollamaBaseUrl
+            snapshot.ollamaModel?.let { ollamaModel = it }
+            ollamaRuntimeMode = snapshot.ollamaRuntimeMode
+            applyGenerationSettings(
+                GenerationSettingsSnapshot(
+                    timeoutSeconds = snapshot.timeoutSeconds,
+                    retryCount = snapshot.retryCount,
+                    temperature = snapshot.temperature,
+                    removeAddedTrailingPeriod = snapshot.removeAddedTrailingPeriod,
+                    allowBelowBarTranslations = snapshot.allowBelowBar,
+                    ollamaKeepAliveEnabled = snapshot.ollamaKeepAliveEnabled,
+                    ollamaKeepAliveMinutes = snapshot.ollamaKeepAliveMinutes,
+                ),
+            )
+        }
+    }
+
+    private fun updateOllamaKeepAliveControls() {
+        if (::ollamaKeepAliveMinutesSpinner.isInitialized) {
+            ollamaKeepAliveMinutesSpinner.isEnabled = ollamaKeepAliveCheckBox.isSelected
+        }
     }
 
     private fun executeTestTranslation(
@@ -545,17 +603,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         sourceText: String,
         targetLocale: String,
     ): TestTranslationResult {
-        val tempSettings = TranslationSettingsService().apply {
-            routingMode = snapshot.routingMode
-            ollamaBaseUrl = snapshot.ollamaBaseUrl
-            snapshot.ollamaModel?.let { ollamaModel = it }
-            ollamaRuntimeMode = snapshot.ollamaRuntimeMode
-            removeAddedTrailingPeriodConfig = snapshot.removeAddedTrailingPeriod
-            timeoutSecondsConfig = snapshot.timeoutSeconds
-            retryCountConfig = snapshot.retryCount
-            temperatureConfig = snapshot.temperature
-            setAllowBelowBarTranslationsFromUi(snapshot.allowBelowBar)
-        }
+        val tempSettings = buildTestTranslationSettings(snapshot)
 
         val probeRow = StringEntryRow(
             id = "__test_translation__",
@@ -731,7 +779,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
     private fun localeDisplayLabel(localeTag: String): String =
         de.aarondietz.localizepipe.model.LocaleDisplayUtil.localeDisplayLabel(localeTag)
 
-    private data class SettingsSnapshot(
+    internal data class SettingsSnapshot(
         val routingMode: RoutingMode,
         val allowBelowBar: Boolean,
         val sourceLocaleTag: String,
@@ -743,6 +791,8 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val timeoutSeconds: Long,
         val retryCount: Int,
         val temperature: Float,
+        val ollamaKeepAliveEnabled: Boolean,
+        val ollamaKeepAliveMinutes: Int,
     )
 
     private data class TestTranslationResult(
