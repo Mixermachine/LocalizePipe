@@ -136,9 +136,16 @@ class ToolWindowActionsFailureAndCancelMockE2ETest : BaseUiTest() {
                 assertFalse(afterSelected.contains("Abbrechen"), "Unselected Cancel row must not be translated")
                 assertFalse(afterSelected.contains("Einstellungen"), "Unselected Settings row must not be translated")
 
-                // KeyTranslationsDialog via row double-click.
+                // KeyTranslationsDialog via row double-click. Select the row first and let the
+                // details panel settle so its layout does not shift between press and release.
                 val savePosition = ui.table().findRowColumn { it == "action_save" }
                 assertTrue(savePosition.first >= 0, "action_save row must exist")
+                ui.table().clickCell(savePosition.first, savePosition.second)
+                waitForCondition("action_save row selection settles before double-click", 30.seconds) {
+                    runCatching {
+                        ideTexts(driver).any { it.contains("Key: action_save") }
+                    }.getOrDefault(false)
+                }
                 ui.table().doubleClickCell(savePosition.first, savePosition.second)
                 val keyDialogAnchor = "Base text: Save"
                 waitForCondition("KeyTranslationsDialog shows key contents", 30.seconds) {

@@ -617,10 +617,39 @@ abstract class BaseUiTest {
                 error,
             )
         }
-        // Physical click, not ActionButtonUi.performAction: a modal action (Settings) starts a
-        // nested dialog event loop that would block a synchronous remote performAction call.
-        // Select the enabled match explicitly: toolbar accessibility can expose a disabled
-        // duplicate wrapper alongside the visible enabled button.
+        // Component-targeted posted click when the target driver SDK supports it (2026.3.2), not
+        // physical screen-coordinate click: a toolbar can re-wrap actions on the BGT while the
+        // physical mouse is in flight (Linux CI hit Languages instead of Locale readiness on
+        // 2026.3.2), and ActionButtonUi.performAction would block synchronously for modal actions
+        // (Settings) in a nested dialog loop. The 2026.1 driver SDK has no postClick; its physical
+        // click remains supported by the stable-bounds wait below. Select the enabled match
+        // explicitly: toolbar accessibility can expose a disabled duplicate wrapper alongside the
+        // visible enabled button.
+        val target = readyComponents().first()
+        val postClick = runCatching {
+            UiComponent::class.java.getMethod("postClick", java.awt.Point::class.java)
+        }.getOrNull()
+        if (postClick != null) {
+            runCatching { postClick.invoke(target, *arrayOf<Any?>(null)) }
+                .onFailure { throw AssertionError("Posted click failed for action button '$name'", it) }
+            return
+        }
+        // Fallback for 2026.1: wait until the action button's bounds stop moving before clicking
+        // so a toolbar re-wrap cannot turn the click into a different action.
+        var previousBounds: java.awt.Rectangle? = null
+        var stableChecks = 0
+        waitForCondition("action button '$name' layout stable", timeout) {
+            val bounds = runCatching {
+                readyComponents().firstOrNull()?.withComponent { component -> component.getBounds() }
+            }.getOrNull()
+            if (bounds != null && bounds == previousBounds) {
+                stableChecks += 1
+            } else {
+                stableChecks = 0
+                previousBounds = bounds
+            }
+            stableChecks >= 2
+        }
         readyComponents().first().click()
     }
 
@@ -646,6 +675,7 @@ abstract class BaseUiTest {
     ) {
         val dialog = driver.ui.waitForDialog(dialogTitle, timeout)
         val anchor = dialog.x { byAccessibleName(accessibleName) }
+        activateWindow(dialogTitle, force = true)
         runCatching { dialog.toFront() }
         waitForCondition("dialog control '$accessibleName' is focusable", timeout) {
             runCatching { anchor.present() && anchor.isEnabled() }.getOrDefault(false)

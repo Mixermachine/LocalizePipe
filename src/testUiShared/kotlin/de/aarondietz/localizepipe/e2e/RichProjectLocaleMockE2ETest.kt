@@ -198,6 +198,9 @@ class RichProjectLocaleMockE2ETest : BaseUiTest() {
                 // Locale readiness action must handle legacy/malformed folders without crashing or
                 // changing them.
                 ui.performActionButton("LocalizePipe.Toolbar.LocaleReadiness", 60.seconds)
+                waitForCondition("Locale readiness action does not open Language Settings", 10.seconds) {
+                    !ui.isDialogOpen("Language Settings")
+                }
                 waitForCondition("Locale readiness completes on rich project", 60.seconds) {
                     runCatching {
                         val texts = ideTexts(driver)

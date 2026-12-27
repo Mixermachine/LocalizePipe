@@ -115,8 +115,11 @@ class OnboardingWizardE2ETest : BaseUiTest() {
                 val sourceField = ui.textFieldByAccessible("LocalizePipe.Onboarding.SourceLocale")
                 assertEquals("en", sourceField.text.trim(), "Default source language in a fresh profile")
                 val search = ui.waitForAccessible("LocalizePipe.Onboarding.LanguageSearch")
-                search.setFocus()
+                focusDialogControl(driver, dialogTitle, "LocalizePipe.Onboarding.LanguageSearch")
                 search.click()
+                waitForCondition("language search field owns keyboard focus", 10.seconds) {
+                    runCatching { search.isFocusOwner() }.getOrDefault(false)
+                }
                 search.keyboard {
                     typeText("German", 20)
                 }

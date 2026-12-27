@@ -70,9 +70,9 @@ jobs:
           set -euo pipefail
           free -h
           nproc
-          if ! command -v xvfb-run >/dev/null 2>&1 || ! command -v openbox >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1; then
+          if ! command -v xvfb-run >/dev/null 2>&1 || ! command -v openbox >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
             sudo apt-get update
-            sudo apt-get install -y xvfb openbox tesseract-ocr
+            sudo apt-get install -y xvfb openbox tesseract-ocr xdotool
           fi
           xvfb-run --help | head -5
           tesseract --version | head -1

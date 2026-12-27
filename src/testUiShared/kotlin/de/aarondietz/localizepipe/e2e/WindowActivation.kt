@@ -9,12 +9,16 @@ import java.util.concurrent.TimeUnit
  *
  * Driver's component clicks are real desktop mouse events. On a developer desktop another
  * application can sit above the IDE even after the driver calls Window.toFront(); Windows then
- * delivers the click to the covering window. CI runs under Xvfb with only the IDE on screen, so
- * this helper is Windows-only and a no-op elsewhere.
+ * delivers the click to the covering window. Windows uses a native window-activation helper;
+ * Linux CI uses xdotool under Xvfb/openbox because project-open can steal focus from a modal
+ * dialog after it is shown (keyboard events then go to the main editor instead of the dialog).
+ * Other platforms remain a no-op.
  */
 internal object WindowActivation {
     private val isWindows: Boolean =
         System.getProperty("os.name", "").startsWith("Windows", ignoreCase = true)
+    private val isLinux: Boolean =
+        System.getProperty("os.name", "").startsWith("Linux", ignoreCase = true)
 
     /**
      * Bounds of the current foreground window, but only when it belongs to the IDEA process.
@@ -53,7 +57,12 @@ internal object WindowActivation {
     }
 
     fun activate(title: String): Boolean {
-        if (!isWindows) return true
+        if (isWindows) return activateWindows(title)
+        if (isLinux) return activateLinux(title)
+        return true
+    }
+
+    private fun activateWindows(title: String): Boolean {
         val encoded = Base64.getEncoder()
             .encodeToString("$ACTIVATE_SCRIPT\n".toByteArray(Charsets.UTF_16LE))
         val process = ProcessBuilder(
@@ -81,6 +90,66 @@ internal object WindowActivation {
         }
         return confirmed
     }
+
+    private fun activateLinux(title: String): Boolean {
+        if (!commandAvailable("xdotool", "--version")) return true
+        val ids = runXdotool("search", "--onlyvisible", "--name", ".")
+            ?.lines()
+            ?.map { it.trim() }
+            ?.filter { it.matches(Regex("\\d+")) }
+            .orEmpty()
+        if (ids.isEmpty()) {
+            System.err.println("[e2e] activate '$title' failed on Linux: xdotool found no visible windows")
+            return false
+        }
+        val named = ids.mapNotNull { id ->
+            runXdotool("getwindowname", id)?.trim()?.takeIf { it.isNotEmpty() }?.let { name -> id to name }
+        }
+        val exact = named.filter { it.second == title }
+        val matches = exact.ifEmpty { named.filter { it.second.contains(title) } }
+        if (matches.isEmpty()) {
+            System.err.println(
+                "[e2e] activate '$title' failed on Linux: matching visible windows=" +
+                    named.joinToString(", ") { "${it.first}:${it.second}" },
+            )
+            return false
+        }
+        // Prefer the most recently mapped matching window (dialogs can share a prefix).
+        val target = matches.last().first
+        runXdotool("windowactivate", "--sync", target)
+        repeat(10) {
+            val activeId = runXdotool("getactivewindow")?.trim()
+            if (activeId == target) return true
+            val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
+            if (activeName != null && (activeName == title || activeName.contains(title))) return true
+            Thread.sleep(120)
+        }
+        val activeId = runXdotool("getactivewindow")?.trim()
+        val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
+        System.err.println(
+            "[e2e] activate '$title' failed on Linux: target=$target active=$activeId ($activeName)",
+        )
+        return false
+    }
+
+    private fun commandAvailable(vararg command: String): Boolean =
+        runCatching {
+            val process = ProcessBuilder(*command).redirectErrorStream(true).start()
+            val finished = process.waitFor(5, TimeUnit.SECONDS)
+            if (!finished) process.destroyForcibly()
+            finished && process.exitValue() == 0
+        }.getOrDefault(false)
+
+    private fun runXdotool(vararg args: String): String? = runCatching {
+        val process = ProcessBuilder("xdotool", *args).redirectErrorStream(true).start()
+        val finished = process.waitFor(5, TimeUnit.SECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            return@runCatching null
+        }
+        val output = process.inputStream.bufferedReader().use { it.readText() }
+        if (process.exitValue() == 0) output else null
+    }.getOrNull()
 
     private const val DOLLAR = "$"
     private val ACTIVATE_SCRIPT = """
