@@ -114,9 +114,10 @@ internal object WindowActivation {
             System.err.println("[e2e] activate '$title' failed on Linux: invalid window id $targetHex")
             return false
         }
-        runCommand("wmctrl", "-i", "-a", targetHex)
-        runXdotool("windowactivate", "--sync", targetDecimal)
-        runXdotool("windowfocus", "--sync", targetDecimal)
+        if (runCommand("wmctrl", "-i", "-a", targetHex) == null) {
+            System.err.println("[e2e] activate '$title' failed on Linux: wmctrl could not activate $targetHex")
+            return false
+        }
         val clientIds = clientWindows.map { it.first.removePrefix("0x").toLongOrNull(16)?.toString() }.toSet()
         repeat(10) {
             val activeId = runXdotool("getactivewindow")?.trim()
