@@ -114,15 +114,13 @@ internal object WindowActivation {
             System.err.println("[e2e] activate '$title' failed on Linux: invalid window id $targetHex")
             return false
         }
-        if (runCommand("wmctrl", "-i", "-a", targetHex) == null) {
-            System.err.println("[e2e] activate '$title' failed on Linux: wmctrl could not activate $targetHex")
-            return false
-        }
-        runXdotool("windowfocus", "--sync", targetDecimal)
-        repeat(8) {
+        // EWMH activation through wmctrl focuses the client window at both X and Java levels;
+        // raw xdotool windowfocus destroys Java's focusedWindow on Linux, so never use it.
+        repeat(10) {
+            runCommand("wmctrl", "-i", "-a", targetHex)
             val focusId = runXdotool("getwindowfocus")?.trim()
             if (focusId == targetDecimal) return true
-            Thread.sleep(80)
+            Thread.sleep(120)
         }
         val focusId = runXdotool("getwindowfocus")?.trim()
         System.err.println(
