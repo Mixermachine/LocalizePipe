@@ -5,7 +5,9 @@ Status: **HOSTED LINUX CI GREEN ON BOTH TARGETS — FINAL RUN
 IDE 2026.1 (Java 21) and IDE 2026.3.2 (Java 25) at commit `9e404476`. The earlier run
 [52043787095](https://github.com/Mixermachine/LocalizePipe/actions/runs/52043787095) at `0c85b8d4`
 was the first green milestone; the final run includes the subsequent reliability, audit-scope,
-and review-note fixes and supersedes it. Independent review pending after this update.
+and review-note fixes and supersedes it. Independent review of the final state
+(`3ffc74f4`) (`eval/reports/e2e_ci_validation_review2_flash_2026-12-27.md`): **SOUND WITH MINOR
+NOTES** — no P0, no P1; P2 wording/residual-risk notes recorded in §6.
 
 Repository: `Mixermachine/LocalizePipe`; branch: `feature/e2e-ui-testing`; workflow:
 `.github/workflows/ui-tests.yml` (`UI E2E Tests`). Hosted CI runs the deterministic mock-mode
@@ -132,12 +134,16 @@ production code (`src/main`) changed (`f7f4d267..9e404476`).
   silently skipping. Activation uses EWMH `wmctrl -i -a` (after a brief focus cycle on another
   client to force a Java `FocusIn`) and never calls the focus-breaking `xdotool windowfocus` on
   the target.
-- Raw-log audit tolerates only exact platform messages with matching stack/context: Linux-scoped
-  profiler mismatch, exact Ultimate enable/shutdown/plugin-reload races, the
-  `CompositeBinaryBuilderMap`/`VfsAwareMapReduceIndex`/`UnindexedFilesScanner` index-dispose
-  races with their exception stack markers, `ApplicationImpl - Failed to save settings` with
-  `force leave modal` at driver exit, and `PerformanceWatcherImpl` UI-freeze diagnostics in logs
-  showing Ultimate's built-in trial JCEF tab auto-open. Any other SEVERE/ERROR fails.
+- Raw-log audit: every CI-era tolerance anchors an exact platform message to matching
+  stack/context: Linux-scoped profiler mismatch, exact Ultimate enable/shutdown/plugin-reload
+  races, the `CompositeBinaryBuilderMap`/`VfsAwareMapReduceIndex`/`UnindexedFilesScanner`
+  index-dispose races with their exception stack markers, `ApplicationImpl - Failed to save
+  settings` with `force leave modal` at driver exit, and `PerformanceWatcherImpl` UI-freeze
+  diagnostics in logs showing Ultimate's built-in trial JCEF tab auto-open. Two pre-existing
+  Windows-phase tolerances (`MapReduceIndex - java.io.IOException`, `RegistryUpdater - Could
+  not apply registry value`) are message-prefix-only, as reviewed in those earlier phases; the
+  trial-JCEF freeze tolerance is log-scoped, so a product-caused freeze in that same test log
+  would be masked (recorded residual risk in §6). Any other SEVERE/ERROR fails.
 
 ## 5. Retained local evidence
 
@@ -146,3 +152,28 @@ The final run artifacts and logs are archived locally under
 `run.json`, `ci.log`, `summary.txt`, and both `ui-e2e-ide-2026.*` download trees. The earlier
 first-green run remains archived under `hosted_run_52043787095/`. The authoritative copies are the
 GitHub Actions run page and attached artifacts for run `52086196987`.
+
+## 6. Independent review (final)
+
+Reviewer: `opencode-go/deepseek-v4.1-flash:high` (fresh independent review; read-only). Report:
+`eval/reports/e2e_ci_validation_review2_flash_2026-12-27.md`. Verdict: **SOUND WITH MINOR
+NOTES** — no P0, no P1. Verified: run/artifact facts, 16 prior failed/cancelled runs honestly
+listed, `src/main` unchanged from `f7f4d267` to `9e404476`, gates not improperly weakened
+(activation failures still fail; exact stack/context audit tolerances; OCR strict in CI),
+X11 activation loop and settings scroll/cancellation fixes safe.
+
+P2 notes (non-blocking; no source change after the final green commit `9e404476`/
+`3ffc74f4` so the reviewed CI result remains the shipping source state):
+- Report §4 wording clarified: two pre-existing Windows-phase audit tolerances are
+  message-prefix-only; the trial-JCEF freeze tolerance is log-scoped and records a disclosed
+  residual risk of masking a product freeze in the same test log.
+- `BaseUiTest`/`RichProjectLocaleMockE2ETest` wrap `driver.ui.robot.waitForIdle()` in
+  `runCatching`; a wait failure would degrade to the pre-fix async-click race (false flake, not
+  a false green) rather than failing loudly.
+- `SettingsTestTranslationAndReopenSetupE2ETest` `component is JScrollBar` silently no-ops on
+  a type mismatch; the subsequent 30 s labels wait still fails loudly without naming the scroll
+  step.
+- Linux `WindowActivation` selects the newest same-title wmctrl client without a PID check;
+  safe in the single-IDE Xvfb session, noted for future multi-IDE use.
+- Linux `.idea` cleanup before the empty-project second launch is disclosed and narrows cached
+  `.idea` reopen coverage on CI.
