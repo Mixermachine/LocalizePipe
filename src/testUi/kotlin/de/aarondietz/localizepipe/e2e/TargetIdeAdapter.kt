@@ -50,6 +50,20 @@ object TargetIdeAdapter {
     fun prepareContext(context: IDETestContext) {
         val options = context.paths.configDir.resolve("options")
         Files.createDirectories(options)
+        val isWindows = System.getProperty("os.name", "").startsWith("Windows", ignoreCase = true)
+        val winAsyncItem = if (isWindows) {
+            """
+                  <item configurationTypeId="WinAsyncProfilerConfigurationType">
+                    <WinAsyncProfilerConfigurationState name="Windows Async Profiler" />
+                  </item>
+            """.trimIndent()
+        } else {
+            ""
+        }
+        // WinAsyncProfilerConfigurationType is Windows-only; including its item on Linux makes
+        // every application-settings save log a platform SEVERE. JVMDTrace stays in the known-id
+        // list on every host because IDEA 2026.1 otherwise instantiates that macOS-only type
+        // from its default state.
         Files.writeString(
             options.resolve("profilerRunConfigurations.xml"),
             """
@@ -68,9 +82,7 @@ object TargetIdeAdapter {
                   <item configurationTypeId="AsyncProfilerConfiguration">
                     <AsyncProfilerConfigurationState name="Async Profiler" />
                   </item>
-                  <item configurationTypeId="WinAsyncProfilerConfigurationType">
-                    <WinAsyncProfilerConfigurationState name="Windows Async Profiler" />
-                  </item>
+                  $winAsyncItem
                   <item configurationTypeId="JFRSimpleConfiguration">
                     <JFRConfigurationState name="Java Flight Recorder" />
                   </item>

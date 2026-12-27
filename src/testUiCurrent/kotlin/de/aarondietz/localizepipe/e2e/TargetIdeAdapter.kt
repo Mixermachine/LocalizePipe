@@ -44,8 +44,49 @@ object TargetIdeAdapter {
         frame.waitForIndicators(5.minutes)
     }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun prepareContext(context: IDETestContext) = Unit
+    fun prepareContext(context: IDETestContext) {
+        val isWindows = System.getProperty("os.name", "").startsWith("Windows", ignoreCase = true)
+        if (isWindows) return
+        // 2026.3.2's default profiler state instantiates Windows Async Profiler on Linux, where
+        // that configuration type is not registered; every settings save then logs a platform
+        // SEVERE. Write a Linux-valid state without the Windows-only item.
+        val options = context.paths.configDir.resolve("options")
+        java.nio.file.Files.createDirectories(options)
+        java.nio.file.Files.writeString(
+            options.resolve("profilerRunConfigurations.xml"),
+            """
+            <application>
+              <component name="ProfilerRunConfigurations">
+                <profilerRunConfigurations>
+                  <item configurationTypeId="IntellijProfilerConfiguration">
+                    <IntellijProfilerConfigurationState name="IntelliJ Profiler" />
+                  </item>
+                  <item configurationTypeId="AsyncProfilerCPUConfiguration">
+                    <AsyncProfilerCPUConfigurationState name="CPU Profiler" />
+                  </item>
+                  <item configurationTypeId="AsyncProfilerMemoryConfiguration">
+                    <AsyncProfilerMemoryConfigurationState name="Allocation Profiler" />
+                  </item>
+                  <item configurationTypeId="AsyncProfilerConfiguration">
+                    <AsyncProfilerConfigurationState name="Async Profiler" />
+                  </item>
+                  <item configurationTypeId="JFRSimpleConfiguration">
+                    <JFRConfigurationState name="Java Flight Recorder" />
+                  </item>
+                </profilerRunConfigurations>
+                <knownConfigurationTypes>
+                  <id>IntellijProfilerConfiguration</id>
+                  <id>AsyncProfilerCPUConfiguration</id>
+                  <id>AsyncProfilerMemoryConfiguration</id>
+                  <id>AsyncProfilerConfiguration</id>
+                  <id>JFRSimpleConfiguration</id>
+                  <id>JVMDTraceProfilerConfiguration</id>
+                </knownConfigurationTypes>
+              </component>
+            </application>
+            """.trimIndent(),
+        )
+    }
 
     private fun failOnIdeFailureServer(): CIServer = object : CIServer by NoCIServer {
         override fun reportTestFailure(

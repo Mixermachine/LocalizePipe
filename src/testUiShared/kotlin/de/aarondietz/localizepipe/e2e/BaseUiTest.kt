@@ -633,6 +633,29 @@ abstract class BaseUiTest {
     protected fun Finder.isDialogOpen(title: String): Boolean =
         runCatching { dialog(title = title).present() }.getOrDefault(false)
 
+    /**
+     * Gives a modal dialog keyboard focus before a real-key action (e.g. Escape). On Linux CI,
+     * project-open can leave Java focus on the main frame while a modal dialog is visible; a
+     * harmless requestFocus on a dialog control puts focus back on that dialog window.
+     */
+    protected fun focusDialogControl(
+        driver: Driver,
+        dialogTitle: String,
+        accessibleName: String,
+        timeout: Duration = 10.seconds,
+    ) {
+        val dialog = driver.ui.waitForDialog(dialogTitle, timeout)
+        val anchor = dialog.x { byAccessibleName(accessibleName) }
+        runCatching { dialog.toFront() }
+        waitForCondition("dialog control '$accessibleName' is focusable", timeout) {
+            runCatching { anchor.present() && anchor.isEnabled() }.getOrDefault(false)
+        }
+        anchor.setFocus()
+        waitForCondition("dialog control '$accessibleName' owns keyboard focus", timeout) {
+            runCatching { anchor.isFocusOwner() || dialog.isFocused() }.getOrDefault(false)
+        }
+    }
+
     protected fun Finder.waitForDialog(title: String, timeout: Duration = 30.seconds): DialogUiComponent {
         waitForCondition("dialog '$title' open", timeout) { isDialogOpen(title) }
         activateWindow(title)
@@ -674,8 +697,12 @@ abstract class BaseUiTest {
         }
         val wizard = ui.waitForDialog("LocalizePipe setup")
         runCatching { wizard.toFront() }
-        waitForCondition("wizard 'LocalizePipe setup' focused", 10.seconds) {
-            runCatching { wizard.isFocused() }.getOrDefault(false)
+        // Under Xvfb/openbox the project-open focus request can win over a modal dialog's
+        // isFocused() even though the dialog is showing; require its Not now action instead.
+        waitForCondition("wizard 'LocalizePipe setup' Not now action present", 10.seconds) {
+            runCatching {
+                wizard.x { byAccessibleName("LocalizePipe.Onboarding.NotNow") }.present()
+            }.getOrDefault(false)
         }
         wizard.clickEnabledAccessible("LocalizePipe.Onboarding.NotNow")
         val skipDialog = ui.waitForDialog("Skip setup?", 30.seconds)

@@ -256,7 +256,9 @@ class OnboardingNegativePathsMockE2ETest : BaseUiTest() {
                 waitForDialogText(driver, dialogTitle, "Files LocalizePipe keeps")
 
                 // Escape uses the same durable Not now confirmation; Continue setup returns to
-                // the wizard without closing it.
+                // the wizard without closing it. Focus a dialog control first because Linux
+                // project-open can leave Java focus on the main frame under Xvfb.
+                focusDialogControl(driver, dialogTitle, "LocalizePipe.Onboarding.NotNow")
                 ui.waitForDialog(dialogTitle).keyboard { escape() }
                 ui.waitForDialog("Skip setup?", 30.seconds)
                 clickDialogVisibleText(driver, "Skip setup?", "Continue setup")
