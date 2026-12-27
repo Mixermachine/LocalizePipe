@@ -1,8 +1,27 @@
 name: UI E2E Tests
 
 on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "src/**"
+      - "build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+      - "eval/scripts/check_ui_test_results.js"
+      - "eval/scripts/ocr_audit_screenshots.js"
+      - "eval/scripts/audit_ui_ide_logs.js"
+      - ".github/workflows/ui-tests.yml"
   pull_request:
+    branches:
+      - main
   workflow_dispatch:
+
+concurrency:
+  group: ui-tests-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
