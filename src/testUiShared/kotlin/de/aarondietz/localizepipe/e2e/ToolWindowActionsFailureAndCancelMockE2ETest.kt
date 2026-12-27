@@ -216,34 +216,43 @@ class ToolWindowActionsFailureAndCancelMockE2ETest : BaseUiTest() {
                 }
 
                 // Cancellation: start translation, click Cancel while busy; no new writes occur.
+                // The mock stream is deliberately slow here so the Cancel click necessarily lands
+                // while the first row is still streaming (the 1.5 s default could let row 1 apply
+                // before a loaded CI runner delivers the click).
                 val beforeCancel = Files.readString(valuesDe, StandardCharsets.UTF_8)
-                ui.performActionButton("LocalizePipe.Toolbar.TranslateOrCancel", 60.seconds)
-                waitForCondition("translation enters busy state before cancel", 15.seconds) {
-                    runCatching {
-                        val action = ui.x { byAccessibleName("LocalizePipe.Toolbar.TranslateOrCancel") }
-                        val actionShowsCancel = action.getAllTexts().any { it.text.contains("Cancel") }
-                        val texts = ideTexts(driver)
-                        val busyStatus = texts.any { line ->
-                            line.trimStart().startsWith("Status:") &&
-                                (line.contains("Translating") || line.contains("/"))
-                        }
-                        actionShowsCancel && busyStatus
-                    }.getOrDefault(false)
+                val defaultGenerateDelayMs = server.generateDelayMs
+                server.generateDelayMs = 6_000L
+                try {
+                    ui.performActionButton("LocalizePipe.Toolbar.TranslateOrCancel", 60.seconds)
+                    waitForCondition("translation enters busy state before cancel", 15.seconds) {
+                        runCatching {
+                            val action = ui.x { byAccessibleName("LocalizePipe.Toolbar.TranslateOrCancel") }
+                            val actionShowsCancel = action.getAllTexts().any { it.text.contains("Cancel") }
+                            val texts = ideTexts(driver)
+                            val busyStatus = texts.any { line ->
+                                line.trimStart().startsWith("Status:") &&
+                                    (line.contains("Translating") || line.contains("/"))
+                            }
+                            actionShowsCancel && busyStatus
+                        }.getOrDefault(false)
+                    }
+                    ui.x { byAccessibleName("LocalizePipe.Toolbar.TranslateOrCancel") }.click()
+                    waitForCondition("cancel returns window to idle with cancelled translation", 60.seconds) {
+                        runCatching {
+                            val texts = ideTexts(driver)
+                            val stillBusy = texts.any { it.contains("Status: Translating") }
+                            !stillBusy &&
+                                texts.any { it.contains("Status: Idle") && it.contains("Errors: 0") } &&
+                                Files.readString(valuesDe, StandardCharsets.UTF_8) == beforeCancel
+                        }.getOrDefault(false)
+                    }
+                    assertTrue(
+                        Files.readString(valuesDe, StandardCharsets.UTF_8) == beforeCancel,
+                        "Cancelled translation must not write partial translations",
+                    )
+                } finally {
+                    server.generateDelayMs = defaultGenerateDelayMs
                 }
-                ui.x { byAccessibleName("LocalizePipe.Toolbar.TranslateOrCancel") }.click()
-                waitForCondition("cancel returns window to idle with cancelled translation", 60.seconds) {
-                    runCatching {
-                        val texts = ideTexts(driver)
-                        val stillBusy = texts.any { it.contains("Status: Translating") }
-                        !stillBusy &&
-                            texts.any { it.contains("Status: Idle") && it.contains("Errors: 0") } &&
-                            Files.readString(valuesDe, StandardCharsets.UTF_8) == beforeCancel
-                    }.getOrDefault(false)
-                }
-                assertTrue(
-                    Files.readString(valuesDe, StandardCharsets.UTF_8) == beforeCancel,
-                    "Cancelled translation must not write partial translations",
-                )
                 // Cancellation and Rescan interact cleanly: an explicit rescan after cancel
                 // returns to a non-busy four-row missing state with no stray writes.
                 ui.performActionButton("LocalizePipe.Toolbar.Rescan", 60.seconds)
