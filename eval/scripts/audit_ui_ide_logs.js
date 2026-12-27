@@ -10,9 +10,15 @@
  * benign WARN lines are counted and reported (e.g. a single SmoothRobot click-unavailable WARN on
  * 2026.1). The only tolerated SEVERE is IntelliJ platform's own project-disposal race during
  * teardown ("parent: com.intellij.build.SyncViewManager ... has already been disposed") together
- * with the platform metadata continuation lines (IntelliJ IDEA / JDK / VM / OS / Last Action);
- * every other SEVERE or ERROR still fails the audit. With --since-file every retained log must be
- * freshly written for the current run.
+ * with the platform metadata continuation lines (IntelliJ IDEA / JDK / VM / OS / Last Action).
+ * It also tolerates the exact Linux 2026.3.2 IntelliJ profiler-default mismatch where
+ * ProfilerRunConfigurationsManager tries to write the unavailable Windows Async Profiler
+ * configuration type on non-Windows instead of a single known state, plus the metadata
+ * continuation lines of that platform SEVERE. It also tolerates the exact 2026.3.2 platform
+ * shutdown race where Ultimate trial/plugin enablement fails while a pending write action is
+ * completing (LicenseManager + DynamicPluginsSupportImpl + MessageBusImpl stack blocks).
+ * Every other SEVERE or ERROR still fails the audit. With --since-file every retained log must
+ * be freshly written for the current run.
  */
 
 const fs = require('fs');
@@ -72,14 +78,35 @@ for (const log of logs) {
     failures += 1;
   }
   const text = fs.readFileSync(full, 'utf8');
-  const severeLines = text.split(/\r?\n/).filter((line) => /\bSEVERE\b/.test(line));
-  const benignSevere = severeLines.filter((line) =>
-    /SyncViewManager.*has already been disposed/.test(line) ||
-    / SEVERE - #c\.i\.u\.i\.i\.MapReduceIndex - java\.io\.IOException/.test(line) ||
-    / SEVERE - #c\.i\.p\.r\.c\.r\.RegistryUpdater - Could not apply registry value/.test(line) ||
-    / SEVERE - [^ ]+ - IntelliJ IDEA \d/.test(line) ||
-    / SEVERE - [^ ]+ - (?:JDK:|VM:|OS:|Last Action:)/.test(line)
-  ).length;
+  const logLines = text.split(/\r?\n/);
+  const severeLines = [];
+  let benignSevere = 0;
+  for (let i = 0; i < logLines.length; i += 1) {
+    const line = logLines[i];
+    if (!/\bSEVERE\b/.test(line)) continue;
+    severeLines.push(line);
+    const block = [line];
+    for (let j = i + 1; j < logLines.length; j += 1) {
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(logLines[j])) break;
+      block.push(logLines[j]);
+    }
+    const blockText = block.join('\n');
+    const benignLine =
+      /SyncViewManager.*has already been disposed/.test(line) ||
+      / SEVERE - #c\.i\.u\.i\.i\.MapReduceIndex - java\.io\.IOException/.test(line) ||
+      / SEVERE - #c\.i\.p\.r\.c\.r\.RegistryUpdater - Could not apply registry value/.test(line) ||
+      / SEVERE - #c\.i\.p\.a\.c\.ProfilerRunConfigurationsManager - Can't write state 'displayName = Windows Async Profiler .* of type 'WinAsyncProfilerConfigurationType'/.test(line) ||
+      / SEVERE - [^ ]+ - IntelliJ IDEA \d/.test(line) ||
+      / SEVERE - [^ ]+ - (?:JDK:|VM:|OS:|Last Action:)/.test(line);
+    const benignUltimateShutdownRace =
+      (/ SEVERE - #LicenseManager - Exception during enabling ultimate plugin/.test(line) &&
+        blockText.includes('This job has not completed yet')) ||
+      (/ SEVERE - #c\.i\.i\.p\.DynamicPluginsSupportImpl - Unloading failed/.test(line) &&
+        blockText.includes('startPendingWriteAction')) ||
+      (/ SEVERE - #c\.i\.u\.m\.i\.MessageBusImpl - Index 1 out of bounds for length 1/.test(line) &&
+        blockText.includes('startPendingWriteAction'));
+    if (benignLine || benignUltimateShutdownRace) benignSevere += 1;
+  }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;
   const error = (text.match(/ ERROR /g) || []).length;

@@ -95,7 +95,11 @@ class EmptyProjectLifecycleMockE2ETest : BaseUiTest() {
             assertNoProjectSettingsDebris(projectDir)
 
             // Second launch with the persisted options snapshot: auto-wizard stays suppressed;
-            // tool window keeps the empty state and setup hint; hint opens the wizard.
+            // tool window keeps the empty state and setup hint; hint opens the wizard. Remove
+            // the first launch's generated .idea cache so the project is reconstituted like a
+            // fresh IDE launch (261 Linux otherwise scans a cached JDK while Ultimate loads).
+            val generatedIdeaDir = projectDir.resolve(".idea")
+            if (Files.exists(generatedIdeaDir)) generatedIdeaDir.toFile().deleteRecursively()
             runWithIde(
                 "EmptyProjectLifecycleMockE2E",
                 projectDir,

@@ -79,6 +79,7 @@ object TargetIdeAdapter {
                   <id>AsyncProfilerCPUConfiguration</id>
                   <id>AsyncProfilerMemoryConfiguration</id>
                   <id>AsyncProfilerConfiguration</id>
+                  <id>WinAsyncProfilerConfigurationType</id>
                   <id>JFRSimpleConfiguration</id>
                   <id>JVMDTraceProfilerConfiguration</id>
                 </knownConfigurationTypes>
