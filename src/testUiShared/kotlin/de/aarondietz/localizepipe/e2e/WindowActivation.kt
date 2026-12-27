@@ -92,47 +92,38 @@ internal object WindowActivation {
     }
 
     private fun activateLinux(title: String): Boolean {
-        if (!commandAvailable("xdotool", "--version")) {
-            System.err.println("[e2e] xdotool is required for Linux window activation")
+        if (!commandAvailable("xdotool", "--version") || !commandAvailable("wmctrl", "-l")) {
+            System.err.println("[e2e] xdotool and wmctrl are required for Linux window activation")
             return false
         }
-        val ids = runXdotool("search", "--onlyvisible", "--name", ".")
-            ?.lines()
-            ?.map { it.trim() }
-            ?.filter { it.matches(Regex("\\d+")) }
-            .orEmpty()
-        if (ids.isEmpty()) {
-            System.err.println("[e2e] activate '$title' failed on Linux: xdotool found no visible windows")
-            return false
-        }
-        val named = ids.mapNotNull { id ->
-            runXdotool("getwindowname", id)?.trim()?.takeIf { it.isNotEmpty() }?.let { name -> id to name }
-        }
-        val exact = named.filter { it.second == title }
-        val matches = exact.ifEmpty { named.filter { it.second.contains(title) } }
+        // wmctrl lists WM-managed client windows only, avoiding the Openbox frame window that can
+        // share the same X11 title and would steal activation without focusing the Java dialog.
+        val clientWindows = wmctrlWindows()
+        val exact = clientWindows.filter { it.second == title }
+        val matches = exact.ifEmpty { clientWindows.filter { it.second.contains(title) } }
         if (matches.isEmpty()) {
             System.err.println(
-                "[e2e] activate '$title' failed on Linux: matching visible windows=" +
-                    named.joinToString(", ") { "${it.first}:${it.second}" },
+                "[e2e] activate '$title' failed on Linux: matching wmctrl clients=" +
+                    clientWindows.joinToString(", ") { "${it.first}:${it.second}" },
             )
             return false
         }
-        // Prefer the Java/IDEA client window over its Openbox frame (both can expose the same
-        // title). Activate lower-ranked candidates first so the highest-ranked client window is
-        // active last; otherwise focusing the frame can leave Java's focusedWindow on the main
-        // IDE frame and the dialog's text field focus request is silently denied.
-        val ranked = matches.sortedByDescending { (id, _) -> linuxWindowScore(id) }
-        for ((id, _) in ranked.reversed()) {
-            runXdotool("windowactivate", "--sync", id)
-            runXdotool("windowfocus", "--sync", id)
+        val targetHex = matches.last().first
+        val targetDecimal = targetHex.removePrefix("0x").toLongOrNull(16)?.toString()
+        if (targetDecimal == null) {
+            System.err.println("[e2e] activate '$title' failed on Linux: invalid window id $targetHex")
+            return false
         }
-        val preferred = ranked.first().first
+        runCommand("wmctrl", "-i", "-a", targetHex)
+        runXdotool("windowactivate", "--sync", targetDecimal)
+        runXdotool("windowfocus", "--sync", targetDecimal)
+        val clientIds = clientWindows.map { it.first.removePrefix("0x").toLongOrNull(16)?.toString() }.toSet()
         repeat(10) {
             val activeId = runXdotool("getactivewindow")?.trim()
-            if (activeId == preferred) return true
+            if (activeId == targetDecimal) return true
             val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
-            if (activeId != null && activeId !in ranked.map { it.first } &&
-                activeName != null && (activeName == title || activeName.contains(title))
+            if (activeId != null && activeId in clientIds && activeName != null &&
+                (activeName == title || activeName.contains(title))
             ) {
                 return true
             }
@@ -141,32 +132,22 @@ internal object WindowActivation {
         val activeId = runXdotool("getactivewindow")?.trim()
         val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
         System.err.println(
-            "[e2e] activate '$title' failed on Linux: target=$preferred active=$activeId ($activeName) " +
-                "candidates=" + ranked.joinToString(", ") { "${it.first}:${it.second}" },
+            "[e2e] activate '$title' failed on Linux: target=$targetDecimal active=$activeId ($activeName) " +
+                "clients=" + clientWindows.joinToString(", ") { "${it.first}:${it.second}" },
         )
         return false
     }
 
-    /**
-     * Ranks an X11 window by evidence that it is the IDEA client rather than the WM frame:
-     * a _NET_WM_PID whose /proc cmdline belongs to IDEA, versus an Openbox/Xvfb process or class.
-     */
-    private fun linuxWindowScore(id: String): Int {
-        var score = 0
-        val pid = runXdotool("getwindowpid", id)?.trim()?.toIntOrNull()
-        if (pid != null) {
-            score += 10
-            val cmdline = runCatching {
-                java.nio.file.Files.readString(java.nio.file.Path.of("/proc/$pid/cmdline"))
-            }.getOrNull()?.replace('\u0000', ' ')?.lowercase().orEmpty()
-            if (cmdline.contains("idea") || cmdline.contains("jetbrains")) score += 100
-            if (cmdline.contains("openbox") || cmdline.contains("xvfb")) score -= 100
-        }
-        val windowClass = runXdotool("getwindowclassname", id)?.trim().orEmpty()
-        if (windowClass.isNotEmpty()) score += 5
-        if (windowClass.contains("openbox", ignoreCase = true)) score -= 100
-        return score
-    }
+    /** Returns (hex window id, title) for WM-managed client windows from `wmctrl -lp`. */
+    private fun wmctrlWindows(): List<Pair<String, String>> =
+        runCommand("wmctrl", "-lp")
+            ?.lines()
+            ?.mapNotNull { line ->
+                WMCTRL_LINE.matchEntire(line)?.let { match ->
+                    match.groupValues[1] to match.groupValues[4].trim()
+                }
+            }
+            .orEmpty()
 
     private fun commandAvailable(vararg command: String): Boolean =
         runCatching {
@@ -176,8 +157,10 @@ internal object WindowActivation {
             finished && process.exitValue() == 0
         }.getOrDefault(false)
 
-    private fun runXdotool(vararg args: String): String? = runCatching {
-        val process = ProcessBuilder("xdotool", *args).redirectErrorStream(true).start()
+    private fun runXdotool(vararg args: String): String? = runCommand("xdotool", *args)
+
+    private fun runCommand(vararg command: String): String? = runCatching {
+        val process = ProcessBuilder(*command).redirectErrorStream(true).start()
         val finished = process.waitFor(5, TimeUnit.SECONDS)
         if (!finished) {
             process.destroyForcibly()
@@ -186,6 +169,8 @@ internal object WindowActivation {
         val output = process.inputStream.bufferedReader().use { it.readText() }
         if (process.exitValue() == 0) output else null
     }.getOrNull()
+
+    private val WMCTRL_LINE = Regex("^\\s*(0x[0-9a-fA-F]+)\\s+\\S+\\s+\\d+\\s+\\S+\\s+(.*)$")
 
     private const val DOLLAR = "$"
     private val ACTIVATE_SCRIPT = """
