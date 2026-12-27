@@ -18,8 +18,10 @@
  * same log contains that component's own "OS: Linux" metadata line. It also tolerates the exact
  * 2026.3.2 platform shutdown race where Ultimate trial/plugin enablement fails while a pending
  * write action is completing (LicenseManager + DynamicPluginsSupportImpl + MessageBusImpl stack
- * blocks). Every other SEVERE or ERROR still fails the audit. With --since-file every retained
- * log must be freshly written for the current run.
+ * blocks), and the exact platform index-dispose race (`CompositeBinaryBuilderMap - Can't
+ * resetPersistedState` with a `ClosedStorageException: Storage already closed` in the block)
+ * during plugin unload. Every other SEVERE or ERROR still fails the audit. With --since-file
+ * every retained log must be freshly written for the current run.
  */
 
 const fs = require('fs');
@@ -111,7 +113,10 @@ for (const log of logs) {
         blockText.includes('startPendingWriteAction')) ||
       (/ SEVERE - #c\.i\.u\.m\.i\.MessageBusImpl - Index 1 out of bounds for length 1/.test(line) &&
         blockText.includes('startPendingWriteAction'));
-    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace) benignSevere += 1;
+    const benignIndexShutdownRace =
+      / SEVERE - #c\.i\.p\.s\.CompositeBinaryBuilderMap - Can't resetPersistedState/.test(line) &&
+      blockText.includes('ClosedStorageException: Storage already closed');
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;
