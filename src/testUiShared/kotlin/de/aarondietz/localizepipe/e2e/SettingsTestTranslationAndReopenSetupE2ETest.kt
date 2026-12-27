@@ -76,7 +76,7 @@ class SettingsTestTranslationAndReopenSetupE2ETest : BaseUiTest() {
                 // if the newly-shown Advanced panel has not finished laying out the bar yet.
                 waitForCondition("Advanced scroll bar is showing", 30.seconds) {
                     runCatching {
-                        scrollBar.withComponent { component -> component.isShowing }
+                        scrollBar.withComponent { component -> component.isShowing() }
                     }.getOrDefault(false)
                 }
                 scrollBar.withComponent { component ->
