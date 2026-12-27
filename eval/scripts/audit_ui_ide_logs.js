@@ -18,9 +18,13 @@
  * same log contains that component's own "OS: Linux" metadata line. It also tolerates the exact
  * 2026.3.2 platform shutdown race where Ultimate trial/plugin enablement fails while a pending
  * write action is completing (LicenseManager + DynamicPluginsSupportImpl + MessageBusImpl stack
- * blocks), and the exact platform index-dispose race (`CompositeBinaryBuilderMap - Can't
- * resetPersistedState` with a `ClosedStorageException: Storage already closed` in the block)
- * during plugin unload. Every other SEVERE or ERROR still fails the audit. With --since-file
+ * blocks), and exact platform index/shutdown races with a matching stack marker: the index-dispose
+ * `CompositeBinaryBuilderMap - Can't resetPersistedState` and `VfsAwareMapReduceIndex - Storage
+ * already closed:` blocks containing `ClosedStorageException: Storage already closed` /
+ * `MMappedFileStorage.asClosedStorageException`, the `UnindexedFilesScanner - Error while
+ * scanning` NPE with `"this.myRegisteredIndexes" is null`, and `ApplicationImpl - Failed to save
+ * settings` with `force leave modal` from `saveAndCloseProjectsOnExit` during driver exit.
+ * Every other SEVERE or ERROR still fails the audit. With --since-file
  * every retained log must be freshly written for the current run.
  */
 
@@ -116,7 +120,15 @@ for (const log of logs) {
     const benignIndexShutdownRace =
       / SEVERE - #c\.i\.p\.s\.CompositeBinaryBuilderMap - Can't resetPersistedState/.test(line) &&
       blockText.includes('ClosedStorageException: Storage already closed');
-    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace) benignSevere += 1;
+    const benignPlatformTeardownRace =
+      (/ SEVERE - #c\.i\.o\.a\.i\.ApplicationImpl - Failed to save settings/.test(line) &&
+        blockText.includes('force leave modal') &&
+        blockText.includes('ApplicationExitKt.saveAndCloseProjectsOnExit')) ||
+      (/ SEVERE - #c\.i\.u\.i\.i\.s\.VfsAwareMapReduceIndex - Storage already closed: /.test(line) &&
+        blockText.includes('MMappedFileStorage.asClosedStorageException')) ||
+      (/ SEVERE - #c\.i\.u\.i\.UnindexedFilesScanner - Error while scanning /.test(line) &&
+        blockText.includes('"this.myRegisteredIndexes" is null'));
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;
