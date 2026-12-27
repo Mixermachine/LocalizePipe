@@ -163,6 +163,7 @@ class LocalizePipeSwingPanel(
         setupHintPanel.isOpaque = false
         setupHintPanel.add(setupHintLabel)
         setupHintButton.addActionListener { openWizard() }
+        setupHintButton.accessibleContext.accessibleName = "LocalizePipe.Panel.SetupHintButton"
         setupHintPanel.add(setupHintButton)
         setupHintPanel.isVisible = false
         infoPanel.add(setupHintPanel, gbc)
@@ -261,6 +262,7 @@ class LocalizePipeSwingPanel(
             border = BorderFactory.createEmptyBorder(8, 0, 0, 0)
         })
         emptyStatePanel.add(JButton("Finish setup").apply {
+            accessibleContext.accessibleName = "LocalizePipe.Panel.EmptyStateFinishSetup"
             alignmentX = Component.LEFT_ALIGNMENT
             addActionListener { openWizard() }
         })
@@ -396,7 +398,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent =
-            ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.FinishSetup" }
 
         override fun actionPerformed(e: AnActionEvent) {
             openWizard()
@@ -710,7 +712,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.Scope" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -730,7 +732,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.Rescan" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -738,7 +740,7 @@ class LocalizePipeSwingPanel(
         }
 
         override fun actionPerformed(e: AnActionEvent) {
-            controller.rescan()
+            controller.rescan(refreshFromDisk = true)
         }
     }
 
@@ -750,7 +752,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.TranslateSelected" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -783,7 +785,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.TranslateOrCancel" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -820,7 +822,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.DeleteTranslation" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -848,7 +850,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.Languages" }
         }
 
         override fun update(e: AnActionEvent) {
@@ -865,7 +867,7 @@ class LocalizePipeSwingPanel(
     private inner class LocaleReadinessAction : AnAction("Locale readiness", "Check project locale folders against pinned platform evidence", AllIcons.Actions.Checked), CustomComponentAction {
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.LocaleReadiness" }
         }
         override fun update(e: AnActionEvent) {
             e.presentation.text = if (currentState.localeIssues.any { it.severity == de.aarondietz.localizepipe.model.LocaleIssueSeverity.BLOCKING }) "Locale readiness (blocked)" else "Locale readiness"
@@ -880,7 +882,7 @@ class LocalizePipeSwingPanel(
         override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
 
         override fun createCustomComponent(presentation: Presentation, place: String): javax.swing.JComponent {
-            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE)
+            return ActionButtonWithText(this, presentation, place, ActionToolbar.DEFAULT_MINIMUM_BUTTON_SIZE).apply { accessibleContext.accessibleName = "LocalizePipe.Toolbar.Settings" }
         }
         override fun actionPerformed(e: AnActionEvent) {
             ShowSettingsUtil.getInstance()

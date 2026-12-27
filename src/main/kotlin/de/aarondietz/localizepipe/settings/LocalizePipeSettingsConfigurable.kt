@@ -8,6 +8,7 @@ import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.JBColor
@@ -115,10 +116,13 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         removeSourceChangeMarkersButton = JButton("Remove source change hashes")
 
         sourceLocaleCombo = ComboBox<String>().apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.SourceLocale"
             maximumRowCount = 18
         }
         refreshSourceLocaleOptions()
-        ollamaBaseUrlField = JBTextField()
+        ollamaBaseUrlField = JBTextField().apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.OllamaBaseUrl"
+        }
         timeoutSecondsSpinner = JSpinner(SpinnerNumberModel(45L, 5L, 600L, 1L))
         retryCountSpinner = JSpinner(SpinnerNumberModel(1, 0, 10, 1))
         temperatureSpinner = JSpinner(SpinnerNumberModel(0.1, 0.0, 2.0, 0.1))
@@ -146,6 +150,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         ollamaRuntimeModeCombo = ComboBox(OllamaRuntimeMode.entries.toTypedArray())
         ollamaKeepAliveCheckBox = JCheckBox("Keep model loaded after translation").apply {
             name = "ollamaKeepAliveCheckBox"
+            accessibleContext.accessibleName = "LocalizePipe.Settings.KeepModelLoaded"
             toolTipText = "Off (default): LocalizePipe asks Ollama to unload the model after each batch. " +
                 "On: requests keep the model loaded for the selected time and LocalizePipe skips its immediate unload. " +
                 "Hybrid runs may keep more than one model resident in VRAM; Ollama unloads after the time expires. " +
@@ -160,35 +165,47 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             ),
         ).apply {
             name = "ollamaKeepAliveMinutesSpinner"
+            accessibleContext.accessibleName = "LocalizePipe.Settings.KeepLoadedMinutes"
             toolTipText = ollamaKeepAliveCheckBox.toolTipText
         }
         ollamaKeepAliveCheckBox.addActionListener { updateOllamaKeepAliveControls() }
         sourceOrderSyncCheckBox = JCheckBox("Keep translated XML in source order").apply {
             name = "sourceOrderSyncCheckBox"
+            accessibleContext.accessibleName = "LocalizePipe.Settings.SourceOrderSync"
             toolTipText = "Uses each resource root's base values/strings.xml entry order for translations. " +
                 "Extra translations stay after source-ordered keys and non-string resources are untouched. " +
                 "Enabling affects future LocalizePipe writes only; use the button to sync existing translations once."
         }
         syncTranslationOrderButton = JButton("Sync all translation files now").apply {
             name = "syncTranslationOrderButton"
+            accessibleContext.accessibleName = "LocalizePipe.Settings.SyncTranslationOrder"
             toolTipText = "Runs the source-order sync once for all translations. Works whether the checkbox is off or on and does not change the setting."
         }
         commitPreflightCheckBox = JCheckBox("Enable commit translation pre-flight").apply {
             name = "commitPreflightCheckBox"
+            accessibleContext.accessibleName = "LocalizePipe.Settings.CommitPreflight"
             toolTipText = "Off by default. When enabled, the Commit dialog shows an unchecked " +
                 "'Run LocalizePipe translation pre-flight' checkbox for each commit. If ticked, LocalizePipe " +
                 "checks the whole project for missing, source-changed, identical-to-base or blocking locale errors " +
                 "before committing, and lets you Commit Anyway or Cancel."
         }
         testSourceTextLabel = JLabel()
-        testSourceTextField = JBTextField("Settings")
+        testSourceTextField = JBTextField("Settings").apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.TestSourceText"
+        }
         testTargetLocaleCombo = ComboBox<String>().apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.TestTargetLocale"
             maximumRowCount = 18
         }
         refreshTestTargetLocaleOptions()
-        testTranslateButton = JButton("Test translation")
-        testStatusLabel = JLabel()
+        testTranslateButton = JButton("Test translation").apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.TestTranslation"
+        }
+        testStatusLabel = JLabel().apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.TestStatus"
+        }
         testResultArea = JTextArea(1, 20).apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.TestResult"
             isEditable = false
             lineWrap = true
             wrapStyleWord = true
@@ -298,7 +315,9 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             add(titled("Quality", qualityPanel))
             add(titled("Translation files", translationFilesPanel))
         }
-        val advancedToggle = JCheckBox("Advanced")
+        val advancedToggle = JCheckBox("Advanced").apply {
+            accessibleContext.accessibleName = "LocalizePipe.Settings.Advanced"
+        }
         advancedBody.isVisible = false
         advancedToggle.addActionListener {
             advancedBody.isVisible = advancedToggle.isSelected
@@ -352,6 +371,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
             horizontalScrollBarPolicy = ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
             verticalScrollBarPolicy = ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
             verticalScrollBar.unitIncrement = 16
+            verticalScrollBar.accessibleContext.accessibleName = "LocalizePipe.Settings.ScrollBar"
         }
         return rootComponent!!
     }
@@ -669,6 +689,17 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 indicator.text = taskTitle
                 indicator.text2 = "Preparing..."
                 try {
+                    // Explicit Settings action: refresh the VFS from disk first so files edited by
+                    // external tools (or while the dialog stayed open) are reordered from their
+                    // real current content instead of a stale cached snapshot.
+                    runCatching {
+                        val basePath = project.basePath
+                        if (basePath != null) {
+                            LocalFileSystem.getInstance()
+                                .refreshAndFindFileByPath(basePath)
+                                ?.refresh(false, true)
+                        }
+                    }
                     val result = manager.syncAllTranslations(
                         onProgress = { processedCount, totalCount, updatedCount ->
                             indicator.text = taskTitle
@@ -743,10 +774,19 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         }
     }
 
-    private fun executeTestTranslation(
+    internal fun resolveInstalledModelsForTestTranslation(baseUrl: String): InstalledModels {
+        val names = OllamaModelAvailabilityChecker.installedModelNames(baseUrl, timeoutSeconds = 5)
+            ?: return InstalledModels.Unknown
+        val profiles = OllamaModelAvailabilityChecker.installedModelProfiles(baseUrl, names, timeoutSeconds = 5)
+        return InstalledModels.Known(names, profiles)
+    }
+
+    internal fun executeTestTranslation(
         snapshot: SettingsSnapshot,
         sourceText: String,
         targetLocale: String,
+        freeDiskGbOverride: Long? = null,
+        totalRamGbOverride: Long? = null,
     ): TestTranslationResult {
         val tempSettings = buildTestTranslationSettings(snapshot)
 
@@ -766,17 +806,15 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         )
         // E-7: the test button is an entry point too, so it refuses an infeasible mode instead of
         // sending a request that the batch path would block.
-        // Same installed set the batch path uses: hardcoding Unknown here skipped the disk check
-        // entirely, so the two guards disagreed (gate review 7, finding 8).
-        val installedForTest = OllamaModelAvailabilityChecker
-            .installedModelNames(snapshot.ollamaBaseUrl, timeoutSeconds = 5)
-            ?.let { InstalledModels.Known(it) }
-            ?: InstalledModels.Unknown
+        // Same profile-aware installed set the batch path uses, for both feasibility and the
+        // translation call: Unknown here skipped the disk check and made Settings Test request
+        // the catalog base tag even when only an HF pull or tuned variant was installed.
+        val installedForTest = resolveInstalledModelsForTestTranslation(snapshot.ollamaBaseUrl)
         val feasibility = ModelRouting.feasibility(
             mode = snapshot.routingMode,
             installed = installedForTest,
-            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
-            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+            freeDiskGb = freeDiskGbOverride ?: TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+            totalRamGb = totalRamGbOverride ?: TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
             selectedFamilyId = ModelCatalogGenerated.byProviderReference(snapshot.ollamaModel ?: "")
                 ?.familyId,
         )
@@ -787,7 +825,11 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
                 isError = true,
             )
         }
-        val translatedRow = LocalAiTranslationService(tempSettings, sourceLocaleTagProvider = { snapshot.sourceLocaleTag })
+        val translatedRow = LocalAiTranslationService(
+            tempSettings,
+            installedModelsProvider = { installedForTest },
+            sourceLocaleTagProvider = { snapshot.sourceLocaleTag },
+        )
             .translateRows(
                 rows = listOf(probeRow),
                 onProgress = { _, _, _ -> },
@@ -940,7 +982,7 @@ class LocalizePipeSettingsConfigurable(private val project: Project) : Configura
         val ollamaKeepAliveMinutes: Int,
     )
 
-    private data class TestTranslationResult(
+    internal data class TestTranslationResult(
         val statusText: String,
         val outputText: String,
         val isError: Boolean,

@@ -6,13 +6,10 @@ setlocal enabledelayedexpansion
 set "LOGNAME=%~1"
 shift
 
-rem %* still contains the log name after SHIFT, so rebuild the argument list.
+rem Rebuild the argument list from the raw %* tail so Windows batch parameter
+rem delimiters (notably '=' in -Pkey=value) are not lost by %1 expansion.
 set "ARGS="
-:collect
-if "%~1"=="" goto run
-set "ARGS=!ARGS! %~1"
-shift
-goto collect
+for /f "tokens=1* delims= " %%A in ("%*") do set "ARGS=%%B"
 
 :run
 title LP gradle %LOGNAME%

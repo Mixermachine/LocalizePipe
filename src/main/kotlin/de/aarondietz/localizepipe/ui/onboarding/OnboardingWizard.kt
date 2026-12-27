@@ -633,7 +633,9 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
 internal class VerifyPage(private val session: WizardSession) : WizardPage {
     override val page = Page.VERIFY
     private val status = JLabel("")
-    private val run = JButton(message("onboarding.verify.run"))
+    private val run = JButton(message("onboarding.verify.run")).apply {
+        accessibleContext.accessibleName = "LocalizePipe.Onboarding.Verify.Run"
+    }
     private var passed = false
 
     @Volatile
@@ -787,8 +789,12 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
  */
 internal class LanguagesPage(private val session: WizardSession) : WizardPage {
     override val page = Page.LANGUAGES
-    private val source = JTextField()
-    private val search = JTextField()
+    private val source = JTextField().apply {
+        accessibleContext.accessibleName = "LocalizePipe.Onboarding.SourceLocale"
+    }
+    private val search = JTextField().apply {
+        accessibleContext.accessibleName = "LocalizePipe.Onboarding.LanguageSearch"
+    }
     private val targetsPanel = JPanel()
     private val chosen = linkedSetOf<String>()
     private val countLabel = JLabel()
@@ -884,6 +890,7 @@ internal class LanguagesPage(private val session: WizardSession) : WizardPage {
                 continue
             }
             val check = JCheckBox(label).apply {
+                accessibleContext.accessibleName = "LocalizePipe.Onboarding.Target.$tag"
                 isOpaque = false
                 isSelected = chosen.contains(tag)
                 alignmentX = Component.LEFT_ALIGNMENT
@@ -1052,21 +1059,39 @@ internal class ContextPage(private val session: WizardSession) : WizardPage {
 
 internal class DonePage(private val session: WizardSession) : WizardPage {
     override val page = Page.DONE
+    private val summary = WrappingText("", wrapWidth = 540, maximumWidth = 620).apply {
+        border = JBUI.Borders.emptyTop(8)
+    }
+
     override fun title(): String = message("onboarding.done.title")
-    override fun component(): JComponent = JPanel().apply {
-        layout = BoxLayout(this, BoxLayout.Y_AXIS)
-        isOpaque = false
-        add(paragraph(message("onboarding.done.body")))
+
+    override fun component(): JComponent {
+        refreshSummary()
+        return JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            isOpaque = false
+            add(paragraph(message("onboarding.done.body")))
+            add(summary)
+            leftAligned()
+        }
+    }
+
+    override fun onEnter() = refreshSummary()
+
+    /**
+     * The page component is built with the wizard, before Languages commits the chosen targets
+     * and Mode commits a mode change. Refresh on entry so the summary reports the current state.
+     */
+    private fun refreshSummary() {
         // The mode the product actually has now: a stored single-model choice the wizard left
         // untouched is "Specific model only", not the Small hybrid the hidden page defaulted to.
         val actualMode = session.settings.routingMode.label
         val targets = session.targets.takeIf { it.isNotEmpty() }
             ?.joinToString(", ") { localeDisplayLabel(it) }
             ?: "—"
-        add(paragraph(message("onboarding.done.summary", actualMode, targets)).apply {
-            border = JBUI.Borders.emptyTop(8)
-        })
-        leftAligned()
+        summary.text = message("onboarding.done.summary", actualMode, targets)
+        summary.revalidate()
+        summary.repaint()
     }
 
     override fun primaryLabel(): String = message("onboarding.finish")
@@ -1117,6 +1142,8 @@ internal class OnboardingWizard(
         pages.forEachIndexed { i, page ->
             cards.add(wrap(page), "p$i")
         }
+        back.accessibleContext.accessibleName = "LocalizePipe.Onboarding.Back"
+        next.accessibleContext.accessibleName = "LocalizePipe.Onboarding.Next"
         back.addActionListener { goBack() }
         next.addActionListener { goNext() }
         val buttons = JPanel(FlowLayout(FlowLayout.RIGHT, 8, 0)).apply {
@@ -1159,6 +1186,11 @@ internal class OnboardingWizard(
         // button is hidden there instead of lying about what it does.
         cancelAction.isEnabled = pages[index].page != Page.DONE
         next.text = pages[index].primaryLabel()
+        next.accessibleContext.accessibleName = if (pages[index].page == Page.DONE) {
+            "LocalizePipe.Onboarding.Finish"
+        } else {
+            "LocalizePipe.Onboarding.Next"
+        }
         pageCounter.text = message("onboarding.pageOf", index + 1, pages.size)
         updateGate()
         cards.revalidate()
@@ -1242,6 +1274,13 @@ internal class OnboardingWizard(
      * button whose default `doOKAction` closed the wizard without committing anything.
      */
     override fun createActions(): Array<javax.swing.Action> = arrayOf(cancelAction)
+
+    override fun createJButtonForAction(action: javax.swing.Action): JButton =
+        super.createJButtonForAction(action).apply {
+            if (action === cancelAction) {
+                accessibleContext.accessibleName = "LocalizePipe.Onboarding.NotNow"
+            }
+        }
 
     override fun dispose() {
         pages.forEach { it.dispose() }

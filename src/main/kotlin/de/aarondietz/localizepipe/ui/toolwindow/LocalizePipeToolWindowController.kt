@@ -177,7 +177,7 @@ class LocalizePipeToolWindowController(
         }
     }
 
-    fun rescan() {
+    fun rescan(refreshFromDisk: Boolean = false) {
         if (isBusy()) {
             LOG.debug("Rescan requested while busy; queueing follow-up rescan")
             queueRescan()
@@ -228,6 +228,19 @@ class LocalizePipeToolWindowController(
             override fun run(indicator: ProgressIndicator) {
                 setCurrentProgressIndicator(indicator)
                 try {
+                    if (refreshFromDisk) {
+                        // The explicit toolbar Rescan must see files changed on disk by external
+                        // tools. Run the recursive refresh on this background task rather than
+                        // blocking the EDT that invoked the toolbar action.
+                        runCatching {
+                            val basePath = project.basePath
+                            if (basePath != null) {
+                                LocalFileSystem.getInstance()
+                                    .refreshAndFindFileByPath(basePath)
+                                    ?.refresh(false, true)
+                            }
+                        }.onFailure { LOG.warn("Rescan could not refresh project files from disk", it) }
+                    }
                     checkCanceled(indicator)
                     indicator.isIndeterminate = true
                     val scanResult = scanner.scan(options) {
@@ -275,9 +288,17 @@ class LocalizePipeToolWindowController(
 
                     val mergedRows = scanResult.rows.map { scannedRow ->
                         val previousRow = oldRowsById[scannedRow.id]
-                        if (previousRow?.proposedText != null && previousRow.proposedText != scannedRow.localizedText) {
+                        val previousProposalChanged = previousRow?.proposedText != null &&
+                            previousRow.proposedText != scannedRow.localizedText
+                        // A failed translation row has no proposed text, so it must still be kept
+                        // across the automatic post-translation rescan; otherwise the failure
+                        // flashes for ~100 ms and silently turns back into a Missing row before
+                        // the user can read or retry it.
+                        val failedRowStillMissing = previousRow?.status == RowStatus.ERROR &&
+                            scannedRow.status == RowStatus.MISSING
+                        if (previousProposalChanged || failedRowStillMissing) {
                             scannedRow.copy(
-                                proposedText = previousRow.proposedText,
+                                proposedText = previousRow.proposedText ?: scannedRow.proposedText,
                                 status = if (previousRow.status in setOf(RowStatus.READY, RowStatus.ERROR)) {
                                     previousRow.status
                                 } else {
@@ -522,8 +543,11 @@ class LocalizePipeToolWindowController(
                 LOG.warn("Translation blocked: ${runDecision.message}")
                 mutateState {
                     copy(
+                        statusText = "Idle",
                         isBusy = false,
                         activeOperation = UiOperation.IDLE,
+                        progressCurrent = 0,
+                        progressTotal = 0,
                         lastMessage = runDecision.message,
                     )
                 }

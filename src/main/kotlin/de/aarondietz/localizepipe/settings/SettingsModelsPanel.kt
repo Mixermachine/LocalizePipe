@@ -71,8 +71,12 @@ internal class SettingsModelsPanel(
      */
     private val machineOverride: Pair<Double?, Double?>? = null,
 ) {
-    private val machineSummary = JLabel()
-    private val machineWarning = JLabel()
+    private val machineSummary = JLabel().apply {
+        accessibleContext.accessibleName = "LocalizePipe.Models.MachineSummary"
+    }
+    private val machineWarning = JLabel().apply {
+        accessibleContext.accessibleName = "LocalizePipe.Models.MachineWarning"
+    }
     private val modeLabel = JLabel("Small hybrid — better of 9B and 12B per language")
     private val heavyNote = WrappingText(
         "Heavy models (27B, 35B) are not routed until measured.",
@@ -84,7 +88,9 @@ internal class SettingsModelsPanel(
     }
     private val requiredHeader = JLabel("Required")
     private val requiredRows = JPanel()
-    private val groupTotals = JLabel()
+    private val groupTotals = JLabel().apply {
+        accessibleContext.accessibleName = "LocalizePipe.Models.Totals"
+    }
     private val otherModelsToggle = JCheckBox("Other models in Ollama")
     private val otherModelsPanel = JPanel()
 
@@ -241,8 +247,14 @@ internal class SettingsModelsPanel(
     }
 
     private fun buildRow(family: GeneratedModelFamily): JPanel {
-        val state = JLabel("checking…").apply { foreground = JBColor.GRAY }
-        val action = JButton("Download").apply { isEnabled = false }
+        val state = JLabel("checking…").apply {
+            foreground = JBColor.GRAY
+            accessibleContext.accessibleName = "LocalizePipe.Models.State.${family.familyId}"
+        }
+        val action = JButton("Download").apply {
+            isEnabled = false
+            accessibleContext.accessibleName = "LocalizePipe.Models.Action.${family.familyId}"
+        }
         rows.add(Row(family, state, action))
         action.addActionListener {
             if (action.text == "Remove") removeFamily(family) else downloadFamily(family)
