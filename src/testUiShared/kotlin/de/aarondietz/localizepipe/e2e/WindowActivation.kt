@@ -115,7 +115,16 @@ internal object WindowActivation {
             return false
         }
         // EWMH activation through wmctrl focuses the client window at both X and Java levels;
-        // raw xdotool windowfocus destroys Java's focusedWindow on Linux, so never use it.
+        // raw xdotool windowfocus on the target destroys Java's focusedWindow on Linux, so never
+        // use it. When X focus already sits on the target but Java activeWindow is still the main
+        // IDE frame, wmctrl -a is a no-op; briefly focusing another client forces a fresh FocusIn
+        // on the target when wmctrl re-activates it. Verified locally under Xvfb + openbox.
+        val otherClient = clientWindows
+            .mapNotNull { (hex, _) -> hex.removePrefix("0x").toLongOrNull(16)?.toString() }
+            .firstOrNull { it != targetDecimal }
+        if (otherClient != null) {
+            runXdotool("windowfocus", otherClient)
+        }
         repeat(10) {
             runCommand("wmctrl", "-i", "-a", targetHex)
             val focusId = runXdotool("getwindowfocus")?.trim()
