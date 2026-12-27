@@ -1,6 +1,6 @@
 # E2E Ollama Modes — Phases 2–7 Full Implementation (2026-12-26)
 
-Status: **CORE PHASES 2–7 IMPLEMENTED + EXPLICIT DEFERRALS — final gates green; independent review SOUND WITH MINOR NOTES (no P0/P1); operator scope/deferral acceptance and commit/push pending**
+Status: **CORE PHASES 2–7 IMPLEMENTED + HOSTED LINUX CI GREEN ON BOTH TARGETS + EXPLICIT DEFERRALS — local Windows gates green; independent review SOUND WITH MINOR NOTES (no P0/P1); operator-authorized commit/push on feature branch for CI validated by final green run 52086196987 (first green milestone 52043787095)**
 Authorization: operator-directed full implementation of all phases in
 `eval/plans/2026-12-26-e2e-ollama-modes.md` §9; Phase 1 report retained at
 `eval/reports/e2e_ollama_modes_implementation_2026-12-26.md`.
@@ -125,13 +125,21 @@ Authorization: operator-directed full implementation of all phases in
 
 ### Phase 7 — CI and platform validation
 - CI workflow updated for markers, screenshots/OCR/logs, and 75 m job timeout.
-- Hosted validation could not be triggered because the workflow/feature branch is not on
-  `origin` and no commit/push was authorized: see
+- Hosted Linux validation is **green** on both targets: operator-authorized commit/push to
+  `feature/e2e-ui-testing` and final GitHub Actions run
+  [52086196987](https://github.com/Mixermachine/LocalizePipe/actions/runs/52086196987) (commit
+  `9e404476`) succeeded for IDE 2026.1 (Java 21, `testUi`, 22m 05s) and IDE 2026.3.2 (Java 25,
+  `testUiCurrent`, 26m 10s) with 11/11 testcases, XML/freshness/screenshot guard, OCR audit, and
+  raw-log audit all passing. The earlier run [52043787095](https://github.com/Mixermachine/LocalizePipe/actions/runs/52043787095)
+  at `0c85b8d4` was the first green milestone and was superseded by the final run after
+  additional Linux focus/audit/test-race fixes. Details and failure/fix history:
+  `eval/reports/e2e_ci_validation_2026-12-27.md`. The earlier unexecuted attempt is retained at
   `eval/reports/e2e_artifacts_2026-12-26/phase7_ci/hosted_validation_attempt.txt`.
 - Platform decisions: 2026.1 and 2026.3.2 remain pinned supported targets; Android Studio and
-  macOS are documented as out-of-scope future coverage; Windows local evidence is the only
-  validated crop/activation platform; fixture network/Gradle distribution remains a CI
-  cold-start variable with bounded 75 m timeout.
+  macOS are documented as out-of-scope future coverage; Windows local evidence remains the only
+  validated crop/activation desktop path, while Linux CI uses the documented non-Windows crop
+  fallback (17 lines allowed by the explicit CI flag) and xdotool window activation; fixture
+  network/Gradle distribution remains a CI cold-start variable with bounded 75 m timeout.
 
 ## 2. Verification and evidence (frozen source, post-review fixes)
 
@@ -139,13 +147,25 @@ Source provenance: production files were frozen by 21:12:25 and `src/testUiShare
 (before the first final snapshot run at 21:43:24); no test/production source changed afterward.
 The unit archive (`unit_full_phases2_7`, 21:20:30) predates the last `src/testUiShared` edit, but
 the unit source set does not compile `src/testUiShared` and every production file predates it.
-`audit_ui_ide_logs.js` was subsequently updated at 22:42:37; its current revision was re-run on
-all six final snapshots and recorded in `eval/reports/e2e_clean_audit_recheck.txt` (all pass).
-The last guard script edit (platform-aware crop flag) is script-only and was re-run in
-`e2e_xml_guard_validation.txt`. No commit or push was performed. Evidence roots:
-`eval/reports/e2e_artifacts_2026-12-26/phase2_7_clean_*` (final runs) and
-`eval/reports/e2e_artifacts_2026-12-26/unit_full_phases2_7/` (unit archive). Earlier iteration
-snapshots and guard samples are retained separately and never merged into final counts.
+`audit_ui_ide_logs.js` was subsequently updated at 22:42:37; that pre-CI revision was re-run on
+all six final Windows snapshots and recorded in `eval/reports/e2e_clean_audit_recheck.txt` (all
+pass). Later CI-only audit changes (Linux-scoped tolerances for the profiler/default settings,
+Ultimate enable/shutdown/plugin-reload races, index-dispose races, driver-exit save settings,
+and the Ultimate trial-tab JCEF freeze diagnostic) were exercised by hosted CI and local
+reruns on the hosted artifacts; the earlier Windows snapshots remain clean under the updated
+script. The last guard script edit (platform-aware crop flag) is script-only and was re-run in
+`e2e_xml_guard_validation.txt`. The local Windows snapshots above were taken on uncommitted
+source; after operator authorization the E2E work was committed (`f7f4d267`) and pushed with
+CI-only follow-up commits through `9e404476`; `src/main` is unchanged from `f7f4d267` through
+`9e404476`. Hosted Linux CI ran green on both targets at the final commit (run
+[52086196987](https://github.com/Mixermachine/LocalizePipe/actions/runs/52086196987)); see
+`eval/reports/e2e_ci_validation_2026-12-27.md` and §2.6. Evidence roots:
+`eval/reports/e2e_artifacts_2026-12-26/phase2_7_clean_*` (final Windows runs),
+`eval/reports/e2e_artifacts_2026-12-26/unit_full_phases2_7/` (unit archive), and
+`eval/reports/e2e_artifacts_2026-12-26/phase7_ci/hosted_run_52086196987/` (downloaded final
+hosted CI artifacts; earlier milestone archived under `hosted_run_52043787095/`). Earlier
+iteration snapshots and guard samples are retained separately and never merged into final
+counts.
 
 ### 2.1 Unit suite
 
@@ -188,10 +208,13 @@ testcases** (4 shared scenarios + `MockOllamaServerTest` + 6 mock-only classes).
   mock-only server binds loopback:11434 (Ollama stopped; no real daemon during mocks).
 - Raw `idea.log` retention: 10 logs per mock suite (one per IDE context; failure-proof test does
   not start an IDE). `audit_ui_ide_logs.js` fails on unexpected `SEVERE`/`ERROR`; its narrow
-  benign classification covers only IntelliJ platform disposal/registry teardown lines
+  benign classification covers IntelliJ platform disposal/registry teardown lines
   (`SyncViewManager ... already disposed`, `MapReduceIndex - java.io.IOException`,
-  `RegistryUpdater - Could not apply registry value` + platform metadata). Final logs pass with
-  zero unexpected SEVERE/ERROR; any benign lines are counted in `harness_audit.txt`.
+  `RegistryUpdater - Could not apply registry value` + platform metadata), plus the exact
+  Linux-2026.3.2 profiler-default mismatch (only in logs whose profiler component reports
+  `OS: Linux`) and the 2026.3.2 Ultimate enable/shutdown race blocks added for hosted CI.
+  Final Windows logs pass with zero unexpected SEVERE/ERROR; any benign lines are counted in
+  `harness_audit.txt`.
 - Mock transient assertions verified: staged `/api/generate`/`/api/pull` progress, missing-model
   onboarding Download/pull/recovery, tool-window busy/Cancel/disabled actions, model-plan phase
   text, Settings Test busy/disables; real-mode transient waits are gated to mock only.
@@ -238,13 +261,14 @@ testcases** (4 shared scenarios + `MockOllamaServerTest` + 6 mock-only classes).
   current workflow; `eval/scripts/snapshot_ui_run.sh` retained with marker/provenance archival;
   workflow min-screenshots 17; XML guard scans test stderr activation/crop lines; raw-log audit
   no longer reports a misleading activation count; `eval/scripts/audit_ui_ide_logs.js` only
-  tolerates narrowly documented platform teardown lines.
+  tolerates narrowly documented platform teardown and Linux-CI SEVERE lines.
 - P2 fixes: watchdog cancelled in an outer finally even on setup failure; transient real waits
   gated to mock; toolbar Rescan performs VFS refresh inside `Task.Backgroundable` rather than
   EDT; unit 607 run archived; markers/run script copied into snapshots; report wording nits
   folded. Residual P2 items (real cleanup unload branch not exercised, no injected platform
-  SEVERE proof, OCR local tesseract unavailable, hosted CI unexecuted, snapshot copy mtimes now
-  preserved via `cp -p`) are recorded in §3.
+  SEVERE proof, OCR local tesseract unavailable, snapshot copy mtimes now
+  preserved via `cp -p`) are recorded in §3. The formerly residual hosted-CI item is now closed
+  by the green hosted run `52086196987` in §2.6 (and earlier milestone `52043787095`).
 
 ### 2.5 Independent review
 
@@ -266,7 +290,42 @@ testcases** (4 shared scenarios + `MockOllamaServerTest` + 6 mock-only classes).
   closed by independent guard/audit reruns and source-freeze checks. Non-blocking notes: wording
   precision about the Linux crop-fallback exception in §1/§2.2 (updated here), abridged
   cross-mode output in the validation transcript, and the disclosed residual limits
-  (hosted CI/OCR, real unload branch, wiring-only SEVERE proof). No commit or push was made.
+  (hosted CI/OCR, real unload branch, wiring-only SEVERE proof). No commit or push was made at
+  that review stage; hosted CI validation and the CI-only commits followed under operator
+  authorization (§2.6).
+
+### 2.6 Hosted Linux CI validation (2026-12-27)
+
+- Workflow `.github/workflows/ui-tests.yml` (`UI E2E Tests`) ran on final GitHub Actions run
+  [52086196987](https://github.com/Mixermachine/LocalizePipe/actions/runs/52086196987) at commit
+  `9e404476` (push to `feature/e2e-ui-testing`):
+  - `UI E2E (IDE 2026.1)` (Java 21, `testUi`, job 161054103482): **success**, 22m 05s, 11/11
+    testcases, 0 failures/errors/skipped, 17 screenshots, 10 raw IDE logs.
+  - `UI E2E (IDE 2026.3.2)` (Java 25, `testUiCurrent`, job 161054103764): **success**, 26m 10s,
+    11/11 testcases, 0 failures/errors/skipped, 17 screenshots, 10 raw IDE logs.
+  - Both jobs passed the freshness-marker XML/screenshot guard (with the explicit Linux-only
+    `--allow-nonwindows-crop-fallback` flag; 17 expected crop-fallback lines per target, zero
+    activation failures), OCR audit (17 screenshot(s) with readable text), and raw IDE-log audit
+    (10 logs, zero unexpected SEVERE/ERROR).
+- The earlier run [52043787095](https://github.com/Mixermachine/LocalizePipe/actions/runs/52043787095)
+  at `0c85b8d4` was the first fully green milestone; it was superseded by the final run after
+  the Linux focus/X11 fixes, cancellation-stream timing, platform teardown/index tolerances,
+  trial-JCEF freeze tolerance, settings scroll guard, and posted-click settling fixes.
+- CI-only fixes across the preceding failed runs: UI worker `sun.nio.fs` exports on Linux
+  (`7e86cedb`), platform-aware profiler state and dialog focus handling (`f6b85478`), exact
+  Linux platform SEVERE tolerances plus `.idea` cache cleanup before the empty-project second
+  launch (`159f3c4a`), Linux xdotool/wmctrl activation and focus cycle, toolbar `postClick` on
+  2026.3.2 with stable-bounds fallback on 2026.1, dialog control focus, double-click settling
+  (`0c85b8d4`, `c0c33ea1`, `f326cf37`, `c95624e6`, `69cbc65a`, `dd0e68ff`, `68d93ca6`,
+  `65e20e12`, `00a88fbd`, `93b5e604`, `02cf2677`), cancellation mock-stream timing
+  (`c70ce37d`), teardown/index audit tolerances (`2924005f`), Advanced scroll guard and
+  trial-JCEF freeze tolerance (`9c538cc4`), and posted-action settling/Scope refresh
+  (`9e404476`). Full failure/fix history and artifact evidence:
+  `eval/reports/e2e_ci_validation_2026-12-27.md`; authoritative artifacts are attached to the
+  GitHub run, with a local archive under
+  `eval/reports/e2e_artifacts_2026-12-26/phase7_ci/hosted_run_52086196987/`.
+- Hosted CI is Linux mock mode only; real Ollama mode remains the local Windows smoke, and
+  macOS/Android Studio remain untested.
 
 ## 3. Boundaries, explicit deferrals, and intentional limits
 
@@ -308,8 +367,8 @@ recorded here so the deliverable is not overstated as every bullet of §9:
 | Phase 6 — Real platform SEVERE injection proof | `IdeFailureReportingProofTest` proves the DI `CIServer` override routes `reportTestFailure` to a JUnit failure on both targets; injecting a synthetic production `SEVERE` is bounded to existing unit/Starter fail-on-IDE checks rather than adding a production-only test hook. |
 | Phase 6 — Partial/multi-chunk NDJSON framing | Mock contract covers staged streaming, malformed JSON, timeout and cancellation, not explicit arbitrary partial-chunk splitting; framing parser is unit-covered. |
 | Phase 6 — Real cleanup unload branch | Selection/ownership helpers are unit-tested; final real runs observed product self-unload (`loadedBefore=[]/unloaded=[]/loadedAfter=[]`). A forced preloaded-tag unload E2E is not run because it would require leaving a real model loaded or altering product behavior; recorded residual risk. |
-| Phase 7 — Hosted CI/openbox/Xvfb | Blocked by no commit/push authorization; attempted `gh workflow run` recorded in `phase7_ci/hosted_validation_attempt.txt`; Linux Java 25/Starter/trial/openbox remain unvalidated in practice. |
-| Phase 7 — macOS/Windows crop coverage | Windows-only local evidence; macOS untested; documented in platform decisions. |
+| Phase 7 — Hosted CI/openbox/Xvfb | **Implemented and validated**: final GitHub Actions run [52086196987](https://github.com/Mixermachine/LocalizePipe/actions/runs/52086196987) at `9e404476` passed both targets (11/11 each, XML/freshness/screenshot guard, OCR, raw-log audit); earlier milestone run 52043787095 at `0c85b8d4` was also green; see `eval/reports/e2e_ci_validation_2026-12-27.md`. Real mode/macOS remain outside hosted CI. |
+| Phase 7 — macOS/Windows crop coverage | Windows-only local crop evidence; macOS untested; Linux CI uses the explicit non-Windows crop-fallback flag and wmctrl/xdotool activation; documented in platform decisions. |
 
 Other boundaries: local `tesseract` unavailable so local OCR gate used `--allow-missing-tesseract`; real mode remains four happy-path functional smoke tests per target with no request recording/quality/performance claims; tests remain serial on fixed port 11434.
 

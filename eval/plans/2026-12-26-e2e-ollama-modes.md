@@ -1,9 +1,8 @@
 # E2E Gap Closure — Phase 1: Selectable Mock / Real Ollama Backend
 
-Status: **APPROVED by operator (2026-12-26); PHASE 1 IMPLEMENTED; PHASES 2–7 CORE IMPLEMENTED + EXPLICIT DEFERRALS** — final Windows evidence green on frozen source (unit 607/83; mock 11/11 twice per target; real 4/4 per target; enhanced XML/raw-log guards clean); third independent v4.1-flash-high review **SOUND WITH MINOR NOTES** (no P0/P1/blocking P2). Phase 1 report: `eval/reports/e2e_ollama_modes_implementation_2026-12-26.md`; Phase 2–7 report: `eval/reports/e2e_ollama_modes_phases2_7_implementation_2026-12-26.md` with explicit deferrals/limits in §3; reviews: `e2e_ollama_modes_phases2_7_implementation_review_flash_2026-12-26.md`, `..._rereview_flash_2026-12-26.md`, `..._rereview2_flash_2026-12-26.md`. Pending operator scope/deferral acceptance and commit instruction; no commit/push; hosted Linux CI unexecuted.
+Status: **APPROVED by operator (2026-12-26); PHASE 1 IMPLEMENTED; PHASES 2–7 CORE IMPLEMENTED + EXPLICIT DEFERRALS; HOSTED LINUX CI GREEN ON BOTH TARGETS** — final Windows evidence green on frozen source (unit 607/83; mock 11/11 twice per target; real 4/4 per target; enhanced XML/raw-log guards clean); third independent v4.1-flash-high review **SOUND WITH MINOR NOTES** (no P0/P1/blocking P2); operator-authorized commit/push and final hosted CI run 52086196987 (commit `9e404476`) green on 2026.1 and 2026.3.2 (earlier first-green milestone run 52043787095 at `0c85b8d4`). Phase 1 report: `eval/reports/e2e_ollama_modes_implementation_2026-12-26.md`; Phase 2–7 report: `eval/reports/e2e_ollama_modes_phases2_7_implementation_2026-12-26.md` with explicit deferrals/limits in §3; hosted CI report: `eval/reports/e2e_ci_validation_2026-12-27.md`; reviews: `e2e_ollama_modes_phases2_7_implementation_review_flash_2026-12-26.md`, `..._rereview_flash_2026-12-26.md`, `..._rereview2_flash_2026-12-26.md`.
 Date: 2026-12-26
-Branch: `feature/e2e-ui-testing` (existing uncommitted E2E work; do not commit without operator
-instruction).
+Branch: `feature/e2e-ui-testing` (operator-committed and pushed for hosted CI execution; commits `f7f4d267`..`9e404476`).
 Predecessor: `eval/plans/2026-12-25-e2e-ui-testing.md` (implemented, four-scenario mock suite
 green on 2026.1 and 2026.3.2; implementation report and review in `eval/reports/`).
 
@@ -870,6 +869,11 @@ the Phase 2–7 implementation report with the daily hourly stall-nudge active.
 - **Hosted GitHub Actions validation:** run the workflow for real; verify openbox under Xvfb,
   Swing focus/click behavior, Linux Starter downloads, Linux Java 25 test-worker provisioning,
   Ultimate trial/license startup, RAM threshold, and 45-minute cold-download timing.
+  **Validated 2026-12-27 (final):** GitHub Actions run [52086196987](https://github.com/Mixermachine/LocalizePipe/actions/runs/52086196987)
+  at commit `9e404476` succeeded for both 2026.1 (Java 21, 22m 05s) and 2026.3.2 (Java 25,
+  26m 10s): 11/11 tests each, fresh markers, 17 screenshots, 10 raw logs, XML/OCR/log gates pass.
+  Earlier first-green milestone: run [52043787095](https://github.com/Mixermachine/LocalizePipe/actions/runs/52043787095)
+  at `0c85b8d4`. Details: `eval/reports/e2e_ci_validation_2026-12-27.md`.
 - **Platform coverage:** current CI is Linux-only; Windows `WindowActivation` and screenshot-crop
   path have only local evidence and macOS is untested — decide/validate Windows/macOS coverage.
 - **Network/fixture reproducibility:** fixture has no local Gradle wrapper and IDE import can
