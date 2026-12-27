@@ -92,7 +92,10 @@ internal object WindowActivation {
     }
 
     private fun activateLinux(title: String): Boolean {
-        if (!commandAvailable("xdotool", "--version")) return true
+        if (!commandAvailable("xdotool", "--version")) {
+            System.err.println("[e2e] xdotool is required for Linux window activation")
+            return false
+        }
         val ids = runXdotool("search", "--onlyvisible", "--name", ".")
             ?.lines()
             ?.map { it.trim() }

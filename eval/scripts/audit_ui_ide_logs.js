@@ -14,11 +14,12 @@
  * It also tolerates the exact Linux 2026.3.2 IntelliJ profiler-default mismatch where
  * ProfilerRunConfigurationsManager tries to write the unavailable Windows Async Profiler
  * configuration type on non-Windows instead of a single known state, plus the metadata
- * continuation lines of that platform SEVERE. It also tolerates the exact 2026.3.2 platform
- * shutdown race where Ultimate trial/plugin enablement fails while a pending write action is
- * completing (LicenseManager + DynamicPluginsSupportImpl + MessageBusImpl stack blocks).
- * Every other SEVERE or ERROR still fails the audit. With --since-file every retained log must
- * be freshly written for the current run.
+ * continuation lines of that platform SEVERE. The profiler message is tolerated only when the
+ * same log contains that component's own "OS: Linux" metadata line. It also tolerates the exact
+ * 2026.3.2 platform shutdown race where Ultimate trial/plugin enablement fails while a pending
+ * write action is completing (LicenseManager + DynamicPluginsSupportImpl + MessageBusImpl stack
+ * blocks). Every other SEVERE or ERROR still fails the audit. With --since-file every retained
+ * log must be freshly written for the current run.
  */
 
 const fs = require('fs');
@@ -79,6 +80,9 @@ for (const log of logs) {
   }
   const text = fs.readFileSync(full, 'utf8');
   const logLines = text.split(/\r?\n/);
+  const profilerOsLinux = text.includes(
+    'SEVERE - #c.i.p.a.c.ProfilerRunConfigurationsManager - OS: Linux',
+  );
   const severeLines = [];
   let benignSevere = 0;
   for (let i = 0; i < logLines.length; i += 1) {
@@ -95,9 +99,11 @@ for (const log of logs) {
       /SyncViewManager.*has already been disposed/.test(line) ||
       / SEVERE - #c\.i\.u\.i\.i\.MapReduceIndex - java\.io\.IOException/.test(line) ||
       / SEVERE - #c\.i\.p\.r\.c\.r\.RegistryUpdater - Could not apply registry value/.test(line) ||
-      / SEVERE - #c\.i\.p\.a\.c\.ProfilerRunConfigurationsManager - Can't write state 'displayName = Windows Async Profiler .* of type 'WinAsyncProfilerConfigurationType'/.test(line) ||
       / SEVERE - [^ ]+ - IntelliJ IDEA \d/.test(line) ||
       / SEVERE - [^ ]+ - (?:JDK:|VM:|OS:|Last Action:)/.test(line);
+    const benignLinuxProfiler =
+      profilerOsLinux &&
+      / SEVERE - #c\.i\.p\.a\.c\.ProfilerRunConfigurationsManager - Can't write state 'displayName = Windows Async Profiler .* of type 'WinAsyncProfilerConfigurationType'/.test(line);
     const benignUltimateShutdownRace =
       (/ SEVERE - #LicenseManager - Exception during enabling ultimate plugin/.test(line) &&
         blockText.includes('This job has not completed yet')) ||
@@ -105,7 +111,7 @@ for (const log of logs) {
         blockText.includes('startPendingWriteAction')) ||
       (/ SEVERE - #c\.i\.u\.m\.i\.MessageBusImpl - Index 1 out of bounds for length 1/.test(line) &&
         blockText.includes('startPendingWriteAction'));
-    if (benignLine || benignUltimateShutdownRace) benignSevere += 1;
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;

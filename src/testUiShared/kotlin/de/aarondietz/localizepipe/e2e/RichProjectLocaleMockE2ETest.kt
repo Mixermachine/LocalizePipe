@@ -198,6 +198,9 @@ class RichProjectLocaleMockE2ETest : BaseUiTest() {
                 // Locale readiness action must handle legacy/malformed folders without crashing or
                 // changing them.
                 ui.performActionButton("LocalizePipe.Toolbar.LocaleReadiness", 60.seconds)
+                // postClick queues the gesture on the IDE event queue; drain it so the dialog
+                // absence check observes the action result rather than an empty queue.
+                runCatching { driver.ui.robot.waitForIdle() }
                 waitForCondition("Locale readiness action does not open Language Settings", 10.seconds) {
                     !ui.isDialogOpen("Language Settings")
                 }
