@@ -24,6 +24,9 @@
  * `MMappedFileStorage.asClosedStorageException`, the `UnindexedFilesScanner - Error while
  * scanning` NPE with `"this.myRegisteredIndexes" is null`, and `ApplicationImpl - Failed to save
  * settings` with `force leave modal` from `saveAndCloseProjectsOnExit` during driver exit.
+ * It also tolerates the platform `PerformanceWatcherImpl - UI was frozen for ...` diagnostic when
+ * the same log shows Ultimate's built-in trial promo auto-opening a JCEF tab
+ * (`TrialTabVisionContent - Will open TRIAL_ACTIVE tab`).
  * Every other SEVERE or ERROR still fails the audit. With --since-file
  * every retained log must be freshly written for the current run.
  */
@@ -120,6 +123,10 @@ for (const log of logs) {
     const benignIndexShutdownRace =
       / SEVERE - #c\.i\.p\.s\.CompositeBinaryBuilderMap - Can't resetPersistedState/.test(line) &&
       blockText.includes('ClosedStorageException: Storage already closed');
+    const benignTrialJcefFreeze =
+      / SEVERE - #c\.i\.d\.PerformanceWatcherImpl - UI was frozen for \d+ms, details saved to /.test(line) &&
+      blockText.includes('PerformanceWatcherImplKt.postProcessReportFolder') &&
+      text.includes('TrialTabVisionContent - Will open TRIAL_ACTIVE tab');
     const benignPlatformTeardownRace =
       (/ SEVERE - #c\.i\.o\.a\.i\.ApplicationImpl - Failed to save settings/.test(line) &&
         blockText.includes('force leave modal') &&
@@ -128,7 +135,7 @@ for (const log of logs) {
         blockText.includes('MMappedFileStorage.asClosedStorageException')) ||
       (/ SEVERE - #c\.i\.u\.i\.UnindexedFilesScanner - Error while scanning /.test(line) &&
         blockText.includes('"this.myRegisteredIndexes" is null'));
-    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace) benignSevere += 1;
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;

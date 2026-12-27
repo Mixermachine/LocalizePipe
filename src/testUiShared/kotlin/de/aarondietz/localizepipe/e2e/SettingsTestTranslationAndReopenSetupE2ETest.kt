@@ -71,7 +71,19 @@ class SettingsTestTranslationAndReopenSetupE2ETest : BaseUiTest() {
                 waitForCondition("Advanced scroll bar present", 30.seconds) {
                     runCatching { scrollBar.present() }.getOrDefault(false)
                 }
-                scrollBar.scrollToMaximum()
+                // Scroll the bar directly in the IDE instead of AssertJ's mouse simulator: the
+                // simulator calls getLocationOnScreen, which throws IllegalComponentStateException
+                // if the newly-shown Advanced panel has not finished laying out the bar yet.
+                waitForCondition("Advanced scroll bar is showing", 30.seconds) {
+                    runCatching {
+                        scrollBar.withComponent { component -> component.isShowing }
+                    }.getOrDefault(false)
+                }
+                scrollBar.withComponent { component ->
+                    if (component is javax.swing.JScrollBar) {
+                        component.value = component.maximum
+                    }
+                }
                 val advancedLabels = listOf(
                     "Ollama base URL",
                     "Keep model loaded after translation",
