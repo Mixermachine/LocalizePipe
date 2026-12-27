@@ -118,22 +118,15 @@ internal object WindowActivation {
             System.err.println("[e2e] activate '$title' failed on Linux: wmctrl could not activate $targetHex")
             return false
         }
-        val clientIds = clientWindows.map { it.first.removePrefix("0x").toLongOrNull(16)?.toString() }.toSet()
-        repeat(10) {
-            val activeId = runXdotool("getactivewindow")?.trim()
-            if (activeId == targetDecimal) return true
-            val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
-            if (activeId != null && activeId in clientIds && activeName != null &&
-                (activeName == title || activeName.contains(title))
-            ) {
-                return true
-            }
-            Thread.sleep(120)
+        runXdotool("windowfocus", "--sync", targetDecimal)
+        repeat(8) {
+            val focusId = runXdotool("getwindowfocus")?.trim()
+            if (focusId == targetDecimal) return true
+            Thread.sleep(80)
         }
-        val activeId = runXdotool("getactivewindow")?.trim()
-        val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
+        val focusId = runXdotool("getwindowfocus")?.trim()
         System.err.println(
-            "[e2e] activate '$title' failed on Linux: target=$targetDecimal active=$activeId ($activeName) " +
+            "[e2e] activate '$title' failed on Linux: target=$targetDecimal inputFocus=$focusId " +
                 "clients=" + clientWindows.joinToString(", ") { "${it.first}:${it.second}" },
         )
         return false

@@ -676,11 +676,14 @@ abstract class BaseUiTest {
         val dialog = driver.ui.waitForDialog(dialogTitle, timeout)
         val anchor = dialog.x { byAccessibleName(accessibleName) }
         activateWindow(dialogTitle, force = true)
-        runCatching { dialog.toFront() }
+        runCatching {
+            dialog.toFront()
+            dialog.withComponent { component -> component.requestFocus() }
+        }
         waitForCondition("dialog control '$accessibleName' is focusable", timeout) {
             runCatching { anchor.present() && anchor.isEnabled() }.getOrDefault(false)
         }
-        anchor.setFocus()
+        anchor.withComponent { component -> component.requestFocus() }
         var lastRetryAt = 0L
         waitForCondition("dialog control '$accessibleName' owns keyboard focus", timeout) {
             val focused = runCatching { anchor.isFocusOwner() || dialog.isFocused() }.getOrDefault(false)
@@ -689,7 +692,8 @@ abstract class BaseUiTest {
                 if (now - lastRetryAt >= 2_000L) {
                     lastRetryAt = now
                     runCatching { activateWindow(dialogTitle, force = true) }
-                    runCatching { anchor.setFocus() }
+                    runCatching { dialog.withComponent { component -> component.requestFocus() } }
+                    runCatching { anchor.withComponent { component -> component.requestFocus() } }
                 }
             }
             focused
