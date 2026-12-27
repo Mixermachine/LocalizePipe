@@ -144,7 +144,7 @@ internal object WindowActivation {
             ?.lines()
             ?.mapNotNull { line ->
                 WMCTRL_LINE.matchEntire(line)?.let { match ->
-                    match.groupValues[1] to match.groupValues[4].trim()
+                    match.groupValues[1] to match.groupValues[2].trim()
                 }
             }
             .orEmpty()
