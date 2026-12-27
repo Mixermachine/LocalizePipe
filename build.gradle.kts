@@ -179,6 +179,13 @@ tasks {
     withType<Test> {
         if (name == "testUi" || name == "testUiCurrent") {
             systemProperty("localizepipe.e2e.ollama.mode", e2eOllamaMode)
+            // Starter unpacks the Linux IDE tar.gz through IntelliJ's MultiRoutingFsPath, which
+            // accesses sun.nio.fs classes from its unnamed module. JDK 17+ strong encapsulation
+            // rejects that with IllegalAccessError unless sun.nio.fs is exported to unnamed code.
+            jvmArgs(
+                "--add-exports=java.base/sun.nio.fs=ALL-UNNAMED",
+                "--add-opens=java.base/sun.nio.fs=ALL-UNNAMED",
+            )
             systemProperty("user.language", "en")
             systemProperty("user.country", "US")
             systemProperty("localizepipe.e2e.watchdog.seconds", "900")
