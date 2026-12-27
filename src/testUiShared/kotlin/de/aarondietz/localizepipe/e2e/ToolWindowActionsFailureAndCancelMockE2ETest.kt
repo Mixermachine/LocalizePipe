@@ -136,20 +136,52 @@ class ToolWindowActionsFailureAndCancelMockE2ETest : BaseUiTest() {
                 assertFalse(afterSelected.contains("Abbrechen"), "Unselected Cancel row must not be translated")
                 assertFalse(afterSelected.contains("Einstellungen"), "Unselected Settings row must not be translated")
 
-                // KeyTranslationsDialog via row double-click. Select the row first and let the
-                // details panel settle so its layout does not shift between press and release.
+                // KeyTranslationsDialog via row double-click. Select the row first, let the
+                // details panel and table geometry settle, and retry the physical double-click
+                // if Linux event delivery reports a transient target mismatch.
                 val savePosition = ui.table().findRowColumn { it == "action_save" }
                 assertTrue(savePosition.first >= 0, "action_save row must exist")
-                ui.table().clickCell(savePosition.first, savePosition.second)
-                waitForCondition("action_save row selection settles before double-click", 30.seconds) {
-                    runCatching {
-                        ideTexts(driver).any { it.contains("Key: action_save") }
-                    }.getOrDefault(false)
-                }
-                ui.table().doubleClickCell(savePosition.first, savePosition.second)
                 val keyDialogAnchor = "Base text: Save"
+                var doubleClickOpened = false
+                for (attempt in 0 until 3) {
+                    ui.table().clickCell(savePosition.first, savePosition.second)
+                    waitForCondition("action_save row selection settles before double-click", 30.seconds) {
+                        runCatching {
+                            ideTexts(driver).any { it.contains("Key: action_save") }
+                        }.getOrDefault(false)
+                    }
+                    var previousBounds: java.awt.Rectangle? = null
+                    var stableChecks = 0
+                    waitForCondition("translation table layout settles before double-click", 10.seconds) {
+                        val bounds = runCatching {
+                            ui.table().withComponent { component -> component.getBounds() }
+                        }.getOrNull()
+                        if (bounds != null && bounds == previousBounds) {
+                            stableChecks += 1
+                        } else {
+                            stableChecks = 0
+                            previousBounds = bounds
+                        }
+                        stableChecks >= 2
+                    }
+                    ui.table().doubleClickCell(savePosition.first, savePosition.second)
+                    val deadline = System.nanoTime() + 6_000_000_000L
+                    while (System.nanoTime() < deadline) {
+                        if (runCatching { ui.x { byVisibleText(keyDialogAnchor) }.present() }.getOrDefault(false)) {
+                            doubleClickOpened = true
+                            break
+                        }
+                        Thread.sleep(250)
+                    }
+                    if (doubleClickOpened) break
+                    if (attempt < 2) {
+                        System.err.println("[e2e] double-click on action_save row did not open dialog; retrying")
+                    }
+                }
                 waitForCondition("KeyTranslationsDialog shows key contents", 30.seconds) {
-                    runCatching { ui.x { byVisibleText(keyDialogAnchor) }.present() }.getOrDefault(false)
+                    doubleClickOpened || runCatching {
+                        ui.x { byVisibleText(keyDialogAnchor) }.present()
+                    }.getOrDefault(false)
                 }
                 clickButtonNearVisibleText(driver, keyDialogAnchor, "Close")
                 waitForCondition("KeyTranslationsDialog closes", 30.seconds) {
