@@ -117,22 +117,55 @@ internal object WindowActivation {
             )
             return false
         }
-        // Prefer the most recently mapped matching window (dialogs can share a prefix).
-        val target = matches.last().first
-        runXdotool("windowactivate", "--sync", target)
+        // Prefer the Java/IDEA client window over its Openbox frame (both can expose the same
+        // title). Activate lower-ranked candidates first so the highest-ranked client window is
+        // active last; otherwise focusing the frame can leave Java's focusedWindow on the main
+        // IDE frame and the dialog's text field focus request is silently denied.
+        val ranked = matches.sortedByDescending { (id, _) -> linuxWindowScore(id) }
+        for ((id, _) in ranked.reversed()) {
+            runXdotool("windowactivate", "--sync", id)
+            runXdotool("windowfocus", "--sync", id)
+        }
+        val preferred = ranked.first().first
         repeat(10) {
             val activeId = runXdotool("getactivewindow")?.trim()
-            if (activeId == target) return true
+            if (activeId == preferred) return true
             val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
-            if (activeName != null && (activeName == title || activeName.contains(title))) return true
+            if (activeId != null && activeId !in ranked.map { it.first } &&
+                activeName != null && (activeName == title || activeName.contains(title))
+            ) {
+                return true
+            }
             Thread.sleep(120)
         }
         val activeId = runXdotool("getactivewindow")?.trim()
         val activeName = activeId?.let { runXdotool("getwindowname", it)?.trim() }
         System.err.println(
-            "[e2e] activate '$title' failed on Linux: target=$target active=$activeId ($activeName)",
+            "[e2e] activate '$title' failed on Linux: target=$preferred active=$activeId ($activeName) " +
+                "candidates=" + ranked.joinToString(", ") { "${it.first}:${it.second}" },
         )
         return false
+    }
+
+    /**
+     * Ranks an X11 window by evidence that it is the IDEA client rather than the WM frame:
+     * a _NET_WM_PID whose /proc cmdline belongs to IDEA, versus an Openbox/Xvfb process or class.
+     */
+    private fun linuxWindowScore(id: String): Int {
+        var score = 0
+        val pid = runXdotool("getwindowpid", id)?.trim()?.toIntOrNull()
+        if (pid != null) {
+            score += 10
+            val cmdline = runCatching {
+                java.nio.file.Files.readString(java.nio.file.Path.of("/proc/$pid/cmdline"))
+            }.getOrNull()?.replace('\u0000', ' ')?.lowercase().orEmpty()
+            if (cmdline.contains("idea") || cmdline.contains("jetbrains")) score += 100
+            if (cmdline.contains("openbox") || cmdline.contains("xvfb")) score -= 100
+        }
+        val windowClass = runXdotool("getwindowclassname", id)?.trim().orEmpty()
+        if (windowClass.isNotEmpty()) score += 5
+        if (windowClass.contains("openbox", ignoreCase = true)) score -= 100
+        return score
     }
 
     private fun commandAvailable(vararg command: String): Boolean =

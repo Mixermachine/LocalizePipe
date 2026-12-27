@@ -681,8 +681,18 @@ abstract class BaseUiTest {
             runCatching { anchor.present() && anchor.isEnabled() }.getOrDefault(false)
         }
         anchor.setFocus()
+        var lastRetryAt = 0L
         waitForCondition("dialog control '$accessibleName' owns keyboard focus", timeout) {
-            runCatching { anchor.isFocusOwner() || dialog.isFocused() }.getOrDefault(false)
+            val focused = runCatching { anchor.isFocusOwner() || dialog.isFocused() }.getOrDefault(false)
+            if (!focused) {
+                val now = System.currentTimeMillis()
+                if (now - lastRetryAt >= 2_000L) {
+                    lastRetryAt = now
+                    runCatching { activateWindow(dialogTitle, force = true) }
+                    runCatching { anchor.setFocus() }
+                }
+            }
+            focused
         }
     }
 
