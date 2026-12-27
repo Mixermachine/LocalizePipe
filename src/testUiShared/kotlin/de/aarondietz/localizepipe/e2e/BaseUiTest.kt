@@ -632,6 +632,9 @@ abstract class BaseUiTest {
         if (postClick != null) {
             runCatching { postClick.invoke(target, *arrayOf<Any?>(null)) }
                 .onFailure { throw AssertionError("Posted click failed for action button '$name'", it) }
+            // posted clicks are asynchronous; let the IDE process the click so the next action
+            // cannot race the resulting state transition.
+            runCatching { driver.ui.robot.waitForIdle() }
             return
         }
         // Fallback for 2026.1: wait until the action button's bounds stop moving before clicking

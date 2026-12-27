@@ -58,20 +58,29 @@ class ToolWindowActionsFailureAndCancelMockE2ETest : BaseUiTest() {
                 val initialScopeTexts = ui.x { byAccessibleName("LocalizePipe.Toolbar.Scope") }
                     .getAllTexts().map { it.text }
                 assertTrue(initialScopeTexts.any { it == "Project" }, "Scope must start as Project: $initialScopeTexts")
-                ui.performActionButton("LocalizePipe.Toolbar.Scope", 60.seconds)
-                waitForCondition("Scope toggles to Module", 30.seconds) {
-                    ui.x { byAccessibleName("LocalizePipe.Toolbar.Scope") }
-                        .getAllTexts().any { it.text == "Module" }
+                fun waitForScope(label: String, description: String) {
+                    var nudges = 0
+                    waitForCondition(description, 60.seconds) {
+                        runCatching {
+                            if (nudges % 4 == 0) {
+                                activateWindow(activeProjectName, force = true)
+                            }
+                            if (nudges < 20) {
+                                ui.nudgeActionToolbar("LocalizePipe.Toolbar.Scope", nudges)
+                            }
+                            nudges += 1
+                            val texts = ideTexts(driver)
+                            ui.x { byAccessibleName("LocalizePipe.Toolbar.Scope") }
+                                .getAllTexts().any { it.text == label } &&
+                                texts.any { it.contains("Strings: 4 | Locale rows: 4") } &&
+                                texts.any { it.contains("Status: Idle") }
+                        }.getOrDefault(false)
+                    }
                 }
                 ui.performActionButton("LocalizePipe.Toolbar.Scope", 60.seconds)
-                waitForCondition("Scope toggles back to Project and scan settles", 60.seconds) {
-                    runCatching {
-                        ui.x { byAccessibleName("LocalizePipe.Toolbar.Scope") }
-                            .getAllTexts().any { it.text == "Project" } &&
-                            ideTexts(driver).any { it.contains("Strings: 4 | Locale rows: 4") } &&
-                            ideTexts(driver).any { it.contains("Status: Idle") }
-                    }.getOrDefault(false)
-                }
+                waitForScope("Module", "Scope toggles to Module")
+                ui.performActionButton("LocalizePipe.Toolbar.Scope", 60.seconds)
+                waitForScope("Project", "Scope toggles back to Project and scan settles")
                 assertTrue(server.paths().size >= baselinePaths, "Rescan action must not corrupt server traffic")
                 ui.performActionButton("LocalizePipe.Toolbar.LocaleReadiness", 60.seconds)
                 waitForCondition("Locale readiness action completes without busy state", 30.seconds) {
