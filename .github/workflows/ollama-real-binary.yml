@@ -38,6 +38,11 @@ permissions:
 
 jobs:
   real-binary:
+    concurrency:
+      # Arm64 GitHub-hosted runners can be capacity-constrained; serialize the macOS 26 job
+      # shared by both workflows on the same ref so two simultaneous requests do not starve.
+      group: ${{ (matrix.os == 'macos-26' && 'ollama-macos-26-shared') || format('ollama-{0}-{1}', github.workflow, matrix.os) }}-${{ github.ref }}
+      cancel-in-progress: false
     name: Real Ollama binary (${{ matrix.os }})
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft != true
     runs-on: ${{ matrix.os }}

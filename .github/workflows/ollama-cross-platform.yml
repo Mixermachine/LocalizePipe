@@ -50,6 +50,11 @@ permissions:
 
 jobs:
   ollama-platform:
+    concurrency:
+      # Arm64 GitHub-hosted runners can be capacity-constrained; serialize the macOS 26 job
+      # shared by both workflows on the same ref so two simultaneous requests do not starve.
+      group: ${{ (matrix.os == 'macos-26' && 'ollama-macos-26-shared') || format('ollama-{0}-{1}', github.workflow, matrix.os) }}-${{ github.ref }}
+      cancel-in-progress: false
     name: Ollama platform (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
