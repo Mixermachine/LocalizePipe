@@ -63,13 +63,15 @@ else
   tar -xzf "$asset" -C extracted
 fi
 
-bin="$(find extracted -type f -name ollama 2>/dev/null | head -n 1 || true)"
+extracted="$work/extracted"
+bin="$(find "$extracted" -type f -name ollama 2>/dev/null | head -n 1 || true)"
 if [ -z "$bin" ] || [ ! -f "$bin" ]; then
   echo "ollama binary was not found after extracting $asset" >&2
   exit 1
 fi
 chmod +x "$bin"
-bin_dir="$(dirname "$bin")"
+bin_dir="$(cd "$(dirname "$bin")" && pwd)"
+test -x "$bin_dir/ollama"
 if [ -n "${GITHUB_PATH:-}" ]; then
   echo "$bin_dir" >> "$GITHUB_PATH"
 else
