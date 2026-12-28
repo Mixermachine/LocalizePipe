@@ -1,0 +1,103 @@
+name: Ollama Real Binary Tests (PR)
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+    paths:
+      - "src/main/kotlin/de/aarondietz/localizepipe/ollama/**"
+      - "src/main/kotlin/de/aarondietz/localizepipe/settings/**"
+      - "src/main/kotlin/de/aarondietz/localizepipe/ui/onboarding/**"
+      - "src/main/kotlin/de/aarondietz/localizepipe/ui/toolwindow/LocalizePipeToolWindowController.kt"
+      - "src/main/resources/messages/LocalizePipeBundle.properties"
+      - "src/test/kotlin/de/aarondietz/localizepipe/ollama/**"
+      - "src/test/kotlin/de/aarondietz/localizepipe/settings/**"
+      - "src/test/kotlin/de/aarondietz/localizepipe/testing/**"
+      - "src/test/kotlin/de/aarondietz/localizepipe/ui/onboarding/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+      - "eval/scripts/install_ollama_ci.sh"
+      - "eval/scripts/install_ollama_ci.ps1"
+      - ".github/workflows/ollama-real-binary.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ollama-real-binary-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  real-binary:
+    name: Real Ollama binary (${{ matrix.os }})
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft != true
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      OLLAMA_VERSION: "0.40.7"
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install official Ollama binary (Linux/macOS, no models)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash eval/scripts/install_ollama_ci.sh "$OLLAMA_VERSION"
+
+      - name: Install official Ollama binary (Windows, no models)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./eval/scripts/install_ollama_ci.ps1 -Version "$env:OLLAMA_VERSION"
+
+      - name: Run real Ollama binary smoke (owned, no models)
+        shell: bash
+        env:
+          LOCALIZEPIPE_REAL_OLLAMA_SMOKE: owned
+        run: |
+          ./gradlew test --no-configuration-cache --console=plain \
+            --tests "de.aarondietz.localizepipe.ollama.RealOllamaProcessSmokeTest"
+
+      - name: Verify real smoke executed and was not skipped
+        shell: bash
+        run: |
+          xml="build/test-results/test/TEST-de.aarondietz.localizepipe.ollama.RealOllamaProcessSmokeTest.xml"
+          test -f "$xml"
+          grep -q 'tests="1"' "$xml"
+          grep -q 'skipped="0"' "$xml"
+          grep -q 'failures="0"' "$xml"
+          grep -q 'errors="0"' "$xml"
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollama-real-binary-${{ matrix.os }}
+          if-no-files-found: ignore
+          path: |
+            build/test-results/test/
+            build/reports/tests/test/
