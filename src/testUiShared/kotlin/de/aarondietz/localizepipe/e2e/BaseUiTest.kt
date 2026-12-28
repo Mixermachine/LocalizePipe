@@ -708,6 +708,10 @@ abstract class BaseUiTest {
     internal fun dialogTexts(driver: Driver, title: String): List<String> =
         runCatching { driver.ui.dialog(title = title).getAllTexts().map { it.text } }.getOrDefault(emptyList())
 
+    /** All dialog texts joined with normalized whitespace, for sentences that wrap across lines. */
+    internal fun normalizedDialogText(driver: Driver, title: String): String =
+        dialogTexts(driver, title).joinToString(" ").replace(Regex("\\s+"), " ").trim()
+
     internal fun ideTexts(driver: Driver): List<String> =
         runCatching {
             driver.ui.x("//div[@class='IdeFrameImpl']").getAllTexts().map { it.text }

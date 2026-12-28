@@ -32,6 +32,12 @@ import de.aarondietz.localizepipe.model.*
 import de.aarondietz.localizepipe.onboarding.HardwareRequirements
 import de.aarondietz.localizepipe.onboarding.RunDecision
 import de.aarondietz.localizepipe.onboarding.RunGate
+import de.aarondietz.localizepipe.ollama.OllamaAutoStartTrigger
+import de.aarondietz.localizepipe.ollama.OllamaGateResult
+import de.aarondietz.localizepipe.ollama.OllamaOperationGate
+import de.aarondietz.localizepipe.ollama.OllamaProcessStarter
+import de.aarondietz.localizepipe.ollama.productionOllamaProcessStarter
+import de.aarondietz.localizepipe.ollama.startFailureMessage
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
@@ -46,6 +52,34 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 
+/**
+ * Auto-start gate for the tool-window translation preflight. Runs inside the translation
+ * background task before installed-model/RunGate checks; disabled auto-start skips without
+ * resolving any process service.
+ */
+internal fun ensureOllamaBeforeTranslation(
+    baseUrl: String,
+    executablePathOverride: String?,
+    autoStartEnabled: Boolean,
+    shouldCancel: () -> Boolean,
+    starterProvider: () -> OllamaProcessStarter?,
+): OllamaGateResult {
+    if (!autoStartEnabled) return OllamaGateResult.Skipped
+    return runCatching {
+        OllamaOperationGate.ensureAvailable(
+            baseUrl = baseUrl,
+            executablePathOverride = executablePathOverride,
+            autoStartEnabled = true,
+            trigger = OllamaAutoStartTrigger.TOOL_WINDOW_TRANSLATE,
+            shouldCancel = shouldCancel,
+            starterProvider = starterProvider,
+        )
+    }.getOrElse { OllamaGateResult.Failed(it.message ?: "Ollama start could not be prepared.") }
+}
+
+internal fun translationAutoStartFailureMessage(reason: String): String =
+    startFailureMessage(reason).take(400)
+
 class LocalizePipeToolWindowController(
     private val project: Project,
     private val settings: TranslationSettingsService,
@@ -53,6 +87,10 @@ class LocalizePipeToolWindowController(
     parentDisposable: Disposable,
 ) {
     private val scanner = StringsXmlScanner(project)
+
+    /** Test seam for the local-Ollama auto-start gate; production resolves lazily off EDT. */
+    internal var ollamaStarterOverride: OllamaProcessStarter? = null
+
     /**
      * Cached per operation so a 50-row batch does not ask Ollama 50 times. Cleared at the start of
      * every translation run, which is also when the mode's feasibility is checked.
@@ -512,62 +550,14 @@ class LocalizePipeToolWindowController(
         }
         // D3 amended: requirements are advice. An installed-model gap blocks (a fact); a short
         // requirement does NOT, because detection can be wrong and a wrong red mark must never
-        // stop the product. A failed attempt is explained afterwards instead.
+        // stop the product. A failed attempt is explained afterwards instead. The whole preflight
+        // (optional auto-start gate, installed-model lookup, hardware feasibility) runs inside the
+        // background task so it never blocks the EDT.
         val mode = settings.routingMode
-        installedModelsCache = null
-        val installed = currentInstalledModels()
-        // Feasibility is a statement about local hardware, and every request runs locally now that
-        // there is one provider (D1).
-        val feasibility = ModelRouting.feasibility(
-            mode = mode,
-            installed = installed,
-            freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
-            totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
-            selectedFamilyId = settings.selectedFamilyId(),
-        )
-        val requirements = HardwareRequirements.forMode(mode, settings.selectedFamilyId())
         val selectedFamilyId = settings.selectedFamilyId()
-        val runDecision = RunGate.decide(
-            mode = mode,
-            requirements = requirements,
-            memoryAvailableGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble(),
-            diskAvailableGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble(),
-            // Feasibility reports the families the MODE wants; a hybrid stays usable while any of
-            // them is installed, and SPECIFIC only ever considers the one model it selected.
-            missingFamilies = feasibility.missingFamilies,
-            consideredFamilies = if (mode == RoutingMode.SPECIFIC) 1 else mode.familyIds.size,
-            configuredModelMissing = mode == RoutingMode.SPECIFIC && selectedFamilyId == null,
-        )
-        val requirementNote = when (runDecision) {
-            is RunDecision.Block -> {
-                LOG.warn("Translation blocked: ${runDecision.message}")
-                mutateState {
-                    copy(
-                        statusText = "Idle",
-                        isBusy = false,
-                        activeOperation = UiOperation.IDLE,
-                        progressCurrent = 0,
-                        progressTotal = 0,
-                        lastMessage = runDecision.message,
-                    )
-                }
-                return
-            }
-
-            // Attempting is the point: a spill-over success must never be turned into an error by
-            // a measurement. The note is used only if the attempt actually fails.
-            is RunDecision.Attempt -> {
-                LOG.info("Requirements not met for ${mode.name}, attempting anyway: ${runDecision.note}")
-                runDecision.note
-            }
-
-            RunDecision.Proceed -> null
-        }
-
-        LOG.info(
-            "Starting translation (rows=${rowsToTranslate.size}, mode=$mode, " +
-                "model=${settings.activeModel()})",
-        )
+        val baseUrlForGate = settings.ollamaBaseUrl()
+        val executablePathForGate = settings.ollamaExecutablePath()
+        val autoStartResolved = settings.autoStartLocalOllamaEnabled()
 
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, "LocalizePipe translating", true) {
             override fun run(indicator: ProgressIndicator) {
@@ -578,6 +568,108 @@ class LocalizePipeToolWindowController(
                     indicator.fraction = 0.0
                     indicator.text = "LocalizePipe translating"
                     indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
+
+                    if (autoStartResolved) {
+                        indicator.text2 = "Checking Ollama…"
+                        val gate = ensureOllamaBeforeTranslation(
+                            baseUrl = baseUrlForGate,
+                            executablePathOverride = executablePathForGate,
+                            autoStartEnabled = true,
+                            shouldCancel = { indicator.isCanceled },
+                            starterProvider = { ollamaStarterOverride ?: productionOllamaProcessStarter() },
+                        )
+                        when (gate) {
+                            is OllamaGateResult.Failed -> {
+                                val message = translationAutoStartFailureMessage(gate.reason)
+                                mutateState {
+                                    copy(
+                                        statusText = "Idle",
+                                        isBusy = false,
+                                        activeOperation = UiOperation.IDLE,
+                                        progressCurrent = 0,
+                                        progressTotal = 0,
+                                        lastMessage = message,
+                                    )
+                                }
+                                return
+                            }
+                            OllamaGateResult.Cancelled -> {
+                                if (indicator.isCanceled) throw ProcessCanceledException()
+                                mutateState {
+                                    copy(
+                                        statusText = "Idle",
+                                        isBusy = false,
+                                        activeOperation = UiOperation.IDLE,
+                                        progressCurrent = 0,
+                                        progressTotal = 0,
+                                        lastMessage = "Ollama start was cancelled",
+                                    )
+                                }
+                                return
+                            }
+                            else -> Unit
+                        }
+                        checkCanceled(indicator)
+                        indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
+                    }
+
+                    installedModelsCache = null
+                    val installed = currentInstalledModels()
+                    checkCanceled(indicator)
+                    // Feasibility is a statement about local hardware, and every request runs
+                    // locally now that there is one provider (D1).
+                    val feasibility = ModelRouting.feasibility(
+                        mode = mode,
+                        installed = installed,
+                        freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+                        totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+                        selectedFamilyId = selectedFamilyId,
+                    )
+                    val requirements = HardwareRequirements.forMode(mode, selectedFamilyId)
+                    val runDecision = RunGate.decide(
+                        mode = mode,
+                        requirements = requirements,
+                        memoryAvailableGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble(),
+                        diskAvailableGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble(),
+                        // Feasibility reports the families the MODE wants; a hybrid stays usable
+                        // while any of them is installed, and SPECIFIC only ever considers the one
+                        // model it selected.
+                        missingFamilies = feasibility.missingFamilies,
+                        consideredFamilies = if (mode == RoutingMode.SPECIFIC) 1 else mode.familyIds.size,
+                        configuredModelMissing = mode == RoutingMode.SPECIFIC && selectedFamilyId == null,
+                    )
+                    val requirementNote = when (runDecision) {
+                        is RunDecision.Block -> {
+                            LOG.warn("Translation blocked: ${runDecision.message}")
+                            mutateState {
+                                copy(
+                                    statusText = "Idle",
+                                    isBusy = false,
+                                    activeOperation = UiOperation.IDLE,
+                                    progressCurrent = 0,
+                                    progressTotal = 0,
+                                    lastMessage = runDecision.message,
+                                )
+                            }
+                            return
+                        }
+
+                        // Attempting is the point: a spill-over success must never be turned into
+                        // an error by a measurement. The note is used only if the attempt fails.
+                        is RunDecision.Attempt -> {
+                            LOG.info("Requirements not met for ${mode.name}, attempting anyway: ${runDecision.note}")
+                            runDecision.note
+                        }
+
+                        RunDecision.Proceed -> null
+                    }
+                    checkCanceled(indicator)
+                    indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
+
+                    LOG.info(
+                        "Starting translation (rows=${rowsToTranslate.size}, mode=$mode, " +
+                            "model=${settings.activeModel()})",
+                    )
 
                     // Root-scoped settings: two roots sharing a parent (or carrying the same
                     // internal locale key) must never overwrite/merge one another's values.

@@ -14,6 +14,15 @@ import de.aarondietz.localizepipe.generated.LanguageRoutingGenerated
 import de.aarondietz.localizepipe.generated.ModelCatalogGenerated
 import de.aarondietz.localizepipe.model.LanguageTagResolver
 import de.aarondietz.localizepipe.model.localeDisplayLabel
+import de.aarondietz.localizepipe.ollama.ManagedEndpointResult
+import de.aarondietz.localizepipe.ollama.OllamaAutoStartTrigger
+import de.aarondietz.localizepipe.ollama.OllamaEndpoint
+import de.aarondietz.localizepipe.ollama.OllamaEnsureResult
+import de.aarondietz.localizepipe.ollama.OllamaGateResult
+import de.aarondietz.localizepipe.ollama.OllamaOperationGate
+import de.aarondietz.localizepipe.ollama.OllamaProcessControl
+import de.aarondietz.localizepipe.ollama.productionOllamaProcessControl
+import de.aarondietz.localizepipe.ollama.startFailureMessage
 import de.aarondietz.localizepipe.onboarding.Advice
 import de.aarondietz.localizepipe.onboarding.CancelBehavior
 import de.aarondietz.localizepipe.onboarding.AdvicePolicy
@@ -78,9 +87,15 @@ internal class WizardSession(
     val scanSettings: ProjectScanSettingsService,
     val probe: HardwareProbe = SystemHardwareProbe,
     val downloader: ModelDownloader? = null,
+    /** Explicitly injected by the production wizard entry; null in direct/light-test construction. */
+    val processControl: OllamaProcessControl? = null,
 ) {
     var target: SetupTarget = SetupTarget.LOCAL
-    var baseUrl: String = OnboardingProgressDefaults.BASE_URL
+    var baseUrl: String = OllamaEndpoint.normalizedDisplayUrl(
+        runCatching { settings.ollamaBaseUrl() }.getOrNull(),
+    )
+    /** Startup auto-open suppresses auto-start for its initial page entry only. */
+    var autoStartAllowedOnNextEnter: Boolean = true
     /**
      * Seeded from the stored mode: a resumed run (VERIFY / LANGUAGES / FILES) may never enter page 3,
      * and would otherwise verify - and rebuild the Models page - against Small Hybrid on an Extended
@@ -104,10 +119,6 @@ internal class WizardSession(
 /** The one string the verification translates; the echo check compares against it. */
 private const val VERIFY_SOURCE_TEXT = "Settings"
 
-private object OnboardingProgressDefaults {
-    const val BASE_URL = "http://127.0.0.1:11434"
-}
-
 /** One page of the wizard. Gates live in [canLeave]; everything visual is [component]. */
 internal interface WizardPage {
     val page: Page
@@ -116,6 +127,9 @@ internal interface WizardPage {
 
     /** Called every time the page becomes visible, so a probe or a refresh can run then. */
     fun onEnter() {}
+
+    /** Called when the user leaves this page (Back/Continue/close) so pending UI callbacks stop. */
+    fun onLeave() {}
 
     /** Every block is a disabled primary button plus the sentence beside it. */
     fun canLeave(): Boolean = true
@@ -198,17 +212,33 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
     override val page = Page.TARGET
     private val local = JRadioButton(message("onboarding.target.local"), true)
     private val remote = JRadioButton(message("onboarding.target.remoteDisabled")).apply { isEnabled = false }
-    private val status = JLabel(message("onboarding.target.checking")).apply {
+    private val status = WrappingText(message("onboarding.target.checking"), wrapWidth = 540).apply {
         foreground = JBColor.GRAY
-        // Two pixels of breathing room: the label is laid out at exactly its text width, so the
-        // last glyph of "answering" was painted against the border and lost its edge.
-        border = JBUI.Borders.emptyRight(4)
     }
     private val checkAgain = JButton(message("onboarding.target.checkAgain"))
+    private val startOllama = JButton(message("onboarding.target.startOllama")).apply {
+        accessibleContext.accessibleName = "LocalizePipe.Onboarding.StartOllama"
+        isVisible = false
+        isEnabled = false
+    }
+    private val autoStartCheckBox = JCheckBox(message("onboarding.target.autoStart")).apply {
+        accessibleContext.accessibleName = "LocalizePipe.Onboarding.AutoStartOllama"
+        toolTipText = "Applies only to a local loopback endpoint. LocalizePipe starts an installed Ollama only " +
+            "when a user-initiated action needs it; external Ollama is never stopped. Changeable later in " +
+            "Settings \u25b8 Advanced \u25b8 Connection."
+        isOpaque = false
+    }
+    private val autoStartNote = WrappingText(message("onboarding.target.autoStartRemoteNote"), wrapWidth = 540).apply {
+        foreground = JBColor.GRAY
+        isVisible = false
+    }
     private var versionOk = false
     /** Install instructions are advice for a failure state, not furniture: hidden while it answers. */
     private var install: JPanel? = null
     private val installIntro = JLabel()
+    private var pageActive = false
+    private var probeGeneration = 0L
+    private var pageStarting = false
 
     override fun title(): String = message("onboarding.target.title")
 
@@ -217,13 +247,22 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
             add(local)
             add(remote)
         }
-        checkAgain.addActionListener { probe() }
+        refreshAutoStartControl()
+        checkAgain.addActionListener { probe(allowAutoStart = true) }
+        startOllama.addActionListener { startOllamaExplicit() }
+        val autoStartBlock = JPanel().apply {
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            isOpaque = false
+            add(autoStartCheckBox)
+            add(autoStartNote)
+        }
         val radios = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             isOpaque = false
             add(local)
             add(JLabel("    " + message("onboarding.target.localDetail")).apply { foreground = JBColor.GRAY })
             add(remote)
+            add(autoStartBlock)
         }
         install = JPanel().apply {
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
@@ -250,29 +289,52 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 add(radios)
                 add(install)
                 // The answer sits under the instructions: pinned to the bottom of the dialog it
-                // read as a footer, 400 px away from the thing it answers.
-                // A horizontal BoxLayout row: the label takes the space it needs and the button
-                // keeps its own width. FlowLayout clipped the answer ("Ollama 0.40.7 answerin")
-                // because it lays the row out at the width measured while the label was still empty.
-                add(JPanel().apply {
-                    layout = BoxLayout(this, BoxLayout.X_AXIS)
+                // read as a footer, 400 px away from the thing it answers. The sentence wraps
+                // instead of clipping (the not-answering copy names both buttons), and the buttons
+                // sit on their own row so Start Ollama never gets pushed past the dialog edge.
+                add(object : JPanel() {
+                    override fun getMaximumSize(): Dimension = Dimension(Int.MAX_VALUE, preferredSize.height)
+                }.apply {
+                    layout = BoxLayout(this, BoxLayout.Y_AXIS)
                     isOpaque = false
                     border = JBUI.Borders.emptyTop(8)
                     add(status)
-                    add(javax.swing.Box.createHorizontalStrut(8))
-                    add(checkAgain.apply {
-                        maximumSize = preferredSize
-                        alignmentY = Component.CENTER_ALIGNMENT
+                    add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+                        isOpaque = false
+                        add(checkAgain)
+                        add(startOllama)
+                        alignmentX = Component.LEFT_ALIGNMENT
+                        maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
                     })
                     alignmentX = Component.LEFT_ALIGNMENT
-                    maximumSize = Dimension(Int.MAX_VALUE, preferredSize.height)
                 })
                 leftAligned()
             }, BorderLayout.NORTH)
         }
     }
 
-    override fun onEnter() = probe()
+    override fun onEnter() {
+        pageActive = true
+        probeGeneration++
+        refreshAutoStartControl()
+        probe(allowAutoStart = session.autoStartAllowedOnNextEnter)
+    }
+
+    /** Re-seeds from stored settings on entry so Back/Continue discards an uncommitted toggle. */
+    private fun refreshAutoStartControl() {
+        val localManaged = OllamaEndpoint.parseManaged(session.baseUrl) is ManagedEndpointResult.Managed
+        autoStartCheckBox.isSelected = session.settings.autoStartLocalOllamaEnabled()
+        autoStartCheckBox.isEnabled = localManaged
+        autoStartNote.isVisible = !localManaged
+    }
+
+    override fun onLeave() {
+        pageActive = false
+        probeGeneration++
+        pageStarting = false
+    }
+
+    override fun dispose() = onLeave()
 
     /**
      * The wizard re-evaluates the primary button after an asynchronous answer. Without this,
@@ -347,19 +409,134 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
 
     override fun commit() {
         session.target = SetupTarget.LOCAL
+        if (autoStartCheckBox.isEnabled) {
+            session.settings.setAutoStartLocalOllamaEnabledFromUi(autoStartCheckBox.isSelected)
+        }
     }
 
-    private fun probe() {
+    private fun pageInactive(generation: Long): Boolean =
+        !pageActive || generation != probeGeneration
+
+    private fun probe(allowAutoStart: Boolean = true) {
+        val generation = ++probeGeneration
+        pageStarting = false
         status.text = message("onboarding.target.checking")
         status.foreground = JBColor.GRAY
         versionOk = false
         install?.isVisible = false
         install?.parent?.revalidate()
+        startOllama.isVisible = false
+        startOllama.isEnabled = false
         val baseUrl = session.baseUrl
+        val localManaged = OllamaEndpoint.parseManaged(baseUrl) is ManagedEndpointResult.Managed
+        val control = session.processControl
+        val autoStart = allowAutoStart && session.settings.autoStartLocalOllamaEnabled() &&
+            localManaged && control != null
+        if (autoStart) {
+            pageStarting = true
+            status.text = message("onboarding.target.startingOllama")
+            status.foreground = JBColor.GRAY
+            ApplicationManager.getApplication().executeOnPooledThread {
+                val gate = runCatching {
+                    OllamaOperationGate.ensureAvailable(
+                        baseUrl = baseUrl,
+                        executablePathOverride = null,
+                        autoStartEnabled = true,
+                        trigger = OllamaAutoStartTrigger.ONBOARDING_TARGET,
+                        shouldCancel = { pageInactive(generation) },
+                        starterProvider = { control },
+                    )
+                }.getOrElse { OllamaGateResult.Failed(it.message ?: "Could not start Ollama.") }
+                if (pageInactive(generation)) return@executeOnPooledThread
+                when (gate) {
+                    is OllamaGateResult.Failed -> SwingUtilities.invokeLater {
+                        if (!pageInactive(generation)) applyStartFailure(gate.reason)
+                    }
+                    OllamaGateResult.Cancelled -> SwingUtilities.invokeLater {
+                        if (!pageInactive(generation)) applyVersion(null)
+                    }
+                    else -> {
+                        if (pageInactive(generation)) return@executeOnPooledThread
+                        val version = session.probe.daemonVersion(baseUrl)
+                        SwingUtilities.invokeLater {
+                            if (!pageInactive(generation)) applyVersion(version)
+                        }
+                    }
+                }
+            }
+            return
+        }
         ApplicationManager.getApplication().executeOnPooledThread {
             val version = session.probe.daemonVersion(baseUrl)
-            SwingUtilities.invokeLater { applyVersion(version) }
+            SwingUtilities.invokeLater {
+                if (!pageInactive(generation)) applyVersion(version)
+            }
         }
+    }
+
+    private fun startOllamaExplicit() {
+        val control = session.processControl ?: return
+        if (pageStarting) return
+        val baseUrl = session.baseUrl
+        if (OllamaEndpoint.parseManaged(baseUrl) !is ManagedEndpointResult.Managed) return
+        val generation = ++probeGeneration
+        pageStarting = true
+        status.text = message("onboarding.target.startingOllama")
+        status.foreground = JBColor.GRAY
+        install?.isVisible = false
+        startOllama.isVisible = true
+        startOllama.isEnabled = false
+        startOllama.parent?.revalidate()
+        install?.parent?.revalidate()
+        ApplicationManager.getApplication().executeOnPooledThread {
+            val result = runCatching {
+                control.startManually(baseUrl, null)
+            }.getOrElse { OllamaEnsureResult.Failed(it.message ?: "Could not start Ollama.") }
+            if (pageInactive(generation)) return@executeOnPooledThread
+            SwingUtilities.invokeLater {
+                if (pageInactive(generation)) return@invokeLater
+                when (result) {
+                    is OllamaEnsureResult.Available -> {
+                        pageStarting = false
+                        probe(allowAutoStart = false)
+                    }
+                    is OllamaEnsureResult.Failed -> applyStartFailure(result.reason)
+                    OllamaEnsureResult.NotManaged -> applyStartFailure(
+                        "Local Ollama process management supports only http://127.0.0.1 or http://[::1].",
+                    )
+                    OllamaEnsureResult.Cancelled -> {
+                        pageStarting = false
+                        applyVersion(null)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun applyStartFailure(reason: String) {
+        val generation = probeGeneration
+        pageStarting = false
+        versionOk = false
+        val full = startFailureMessage(reason)
+        val detail = full.removePrefix("Could not start Ollama:").trim().ifEmpty { full }
+        status.text = message("onboarding.target.startFailed", detail.take(300))
+        status.foreground = JBColor.RED
+        installIntro.text = message("onboarding.target.installIntro")
+        install?.isVisible = true
+        install?.parent?.revalidate()
+        install?.parent?.repaint()
+        updateStartButton(null)
+        onGateChanged()
+        if (generation != probeGeneration) return
+    }
+
+    private fun updateStartButton(version: String?) {
+        val localManaged = OllamaEndpoint.parseManaged(session.baseUrl) is ManagedEndpointResult.Managed
+        val reachableAndAvailable = localManaged && session.processControl != null && version == null && !pageStarting
+        startOllama.isVisible = reachableAndAvailable
+        startOllama.isEnabled = reachableAndAvailable
+        startOllama.parent?.revalidate()
+        startOllama.parent?.repaint()
     }
 
     /**
@@ -371,7 +548,10 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
     internal fun applyVersion(version: String?) {
         when {
             version == null -> {
-                status.text = message("onboarding.target.notAnswering", session.baseUrl)
+                status.text = message(
+                    "onboarding.target.notAnswering",
+                    OllamaEndpoint.sanitizeForMessage(session.baseUrl),
+                )
                 status.foreground = JBColor(0xAD6800, 0xE6B450)
                 versionOk = false
                 installIntro.text = message("onboarding.target.installIntro")
@@ -389,7 +569,9 @@ internal class TargetPage(private val session: WizardSession) : WizardPage {
                 versionOk = true
             }
         }
+        pageStarting = false
         install?.isVisible = !versionOk
+        updateStartButton(version)
         status.revalidate()
         install?.parent?.revalidate()
         install?.parent?.repaint()
@@ -606,6 +788,8 @@ internal class ModelsPage(private val session: WizardSession) : WizardPage {
             session.mode,
             showModeSelector = false,
             machineOverride = session.probe.totalMemoryGb() to session.probe.freeDiskGb(session.project.basePath),
+            autoStartTrigger = OllamaAutoStartTrigger.ONBOARDING_DOWNLOAD,
+            processControlProvider = { session.processControl },
         )
         models.installedTagsOverride = installedTagsOverride
         // Without this the page was two empty boxes: the panel builds its rows on reload(), and no
@@ -637,14 +821,27 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
         accessibleContext.accessibleName = "LocalizePipe.Onboarding.Verify.Run"
     }
     private var passed = false
+    private var passedStatusText: String? = null
+
+    private class RunCancellation {
+        @Volatile
+        var cancelled: Boolean = false
+    }
 
     @Volatile
-    private var cancelled = false
+    private var activeRun: RunCancellation? = null
+    @Volatile
+    private var pageActive = true
+    @Volatile
+    private var generation = 0L
+
+    /** Test seam: replaces the real translation call so cancellation can be asserted deterministically. */
+    internal var translateForTest: ((shouldCancel: () -> Boolean) -> String)? = null
 
     override fun title(): String = message("onboarding.verify.title")
 
     override fun component(): JComponent {
-        run.addActionListener { runVerification() }
+        run.addActionListener { runVerification(explicit = true) }
         return JPanel(BorderLayout(0, 8)).apply {
             add(paragraph(session.copy(Page.VERIFY, "intro")), BorderLayout.NORTH)
             add(JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
@@ -656,12 +853,30 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
     }
 
     override fun onEnter() {
-        if (!passed) runVerification()
+        pageActive = true
+        if (!passed) {
+            runVerification(explicit = false)
+        } else {
+            // Back/re-entry after a cancelled second run must not leave the page stuck disabled.
+            run.isEnabled = true
+            passedStatusText?.let { text ->
+                status.text = text
+                status.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
+            }
+        }
+    }
+
+    override fun onLeave() {
+        pageActive = false
+        activeRun?.cancelled = true
+        generation++
     }
 
     override fun dispose() {
         // A silent daemon must not leave the dialog stuck on "Translating …" with no way out.
-        cancelled = true
+        activeRun?.cancelled = true
+        pageActive = false
+        generation++
     }
 
     override fun canLeave(): Boolean = passed || session.settings.routingMode != RoutingMode.SPECIFIC
@@ -683,16 +898,55 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
             // is not the source, never the source itself (de -> de proved nothing).
             ?: if (session.sourceLocale == "de") "fr" else "de"
 
-    private fun runVerification() {
+    private fun runVerification(explicit: Boolean) {
+        val generationAtStart = ++generation
+        val runCancellation = RunCancellation()
+        activeRun = runCancellation
         run.isEnabled = false
-        status.text = message("onboarding.verify.running", languageName(verifyTarget))
+        val baseUrl = session.baseUrl
+        val localManaged = OllamaEndpoint.parseManaged(baseUrl) is ManagedEndpointResult.Managed
+        val autoStart = session.settings.autoStartLocalOllamaEnabled() && localManaged &&
+            session.processControl != null && (explicit || session.autoStartAllowedOnNextEnter)
+        if (autoStart) {
+            status.text = message("onboarding.target.startingOllama")
+        } else {
+            status.text = message("onboarding.verify.running", languageName(verifyTarget))
+        }
         status.foreground = JBColor.GRAY
         val started = System.currentTimeMillis()
         ApplicationManager.getApplication().executeOnPooledThread {
-            val result = runCatching { verify() }
+            val gateFailure: String? = if (autoStart) {
+                val gate = runCatching {
+                    OllamaOperationGate.ensureAvailable(
+                        baseUrl = baseUrl,
+                        executablePathOverride = null,
+                        autoStartEnabled = true,
+                        trigger = OllamaAutoStartTrigger.ONBOARDING_VERIFY,
+                        shouldCancel = {
+                            runCancellation.cancelled || !pageActive || generationAtStart != generation
+                        },
+                        starterProvider = { session.processControl },
+                    )
+                }.getOrElse { OllamaGateResult.Failed(it.message ?: "Could not start Ollama.") }
+                when (gate) {
+                    is OllamaGateResult.Failed -> startFailureMessage(gate.reason)
+                    OllamaGateResult.Cancelled -> "Ollama start was cancelled."
+                    else -> null
+                }
+            } else {
+                null
+            }
+            if (runCancellation.cancelled || !pageActive || generationAtStart != generation) {
+                return@executeOnPooledThread
+            }
+            val result: Result<String>? = if (gateFailure != null) null else runCatching { verify(runCancellation) }
+            if (runCancellation.cancelled || !pageActive || generationAtStart != generation) {
+                return@executeOnPooledThread
+            }
             SwingUtilities.invokeLater {
+                if (runCancellation.cancelled || !pageActive || generationAtStart != generation) return@invokeLater
                 run.isEnabled = true
-                val outcome = result.getOrNull()
+                val outcome = result?.getOrNull()
                 if (outcome != null) {
                     passed = true
                     status.text = message(
@@ -701,23 +955,27 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
                         ((System.currentTimeMillis() - started) / 1000).toString(),
                         outcome,
                     )
+                    passedStatusText = status.text
                     status.foreground = JBColor(0x1F7A1F, 0x7ACF7A)
                 } else {
                     passed = false
-                    status.text = message(
-                        "onboarding.verify.failed",
-                        result.exceptionOrNull()?.message ?: "no answer",
-                    )
+                    passedStatusText = null
+                    val failureMessage = OllamaEndpoint.sanitizeForMessage(
+                        gateFailure ?: result?.exceptionOrNull()?.message ?: "no answer",
+                    ).ifBlank { "no answer" }
+                    status.text = message("onboarding.verify.failed", failureMessage)
                     status.foreground = JBColor.RED
                 }
             }
         }
     }
 
-    private fun verify(): String {
+    private fun verify(runCancellation: RunCancellation): String {
         // null means "could not ask", which must not be reported as "nothing installed".
         val tags = session.probe.installedTags(session.baseUrl)
-            ?: throw IllegalStateException("Nothing answers at ${session.baseUrl}. Is Ollama running?")
+            ?: throw IllegalStateException(
+                "Nothing answers at ${OllamaEndpoint.sanitizeForMessage(session.baseUrl)}. Is Ollama running?",
+            )
         val installed = InstalledModels.Known(tags)
         // The SMALLEST installed family, because the page promises not to test the heavy models.
         val family = session.mode.familyIds
@@ -765,14 +1023,17 @@ internal class VerifyPage(private val session: WizardSession) : WizardPage {
             originKind = de.aarondietz.localizepipe.model.ResourceKind.ANDROID_RES,
             status = de.aarondietz.localizepipe.model.RowStatus.MISSING,
         )
-        val result = service.translateRows(
-            rows = listOf(row),
-            onProgress = { _, _, _ -> },
-            shouldCancel = { cancelled },
-        ).first()
-        val text = result.proposedText?.trim().orEmpty()
-        if (result.status == de.aarondietz.localizepipe.model.RowStatus.ERROR || text.isBlank()) {
-            throw IllegalStateException(result.message ?: "the pipeline returned no text")
+        val text: String = translateForTest?.invoke { runCancellation.cancelled } ?: run {
+            val result = service.translateRows(
+                rows = listOf(row),
+                onProgress = { _, _, _ -> },
+                shouldCancel = { runCancellation.cancelled },
+            ).first()
+            val resultText = result.proposedText?.trim().orEmpty()
+            if (result.status == de.aarondietz.localizepipe.model.RowStatus.ERROR || resultText.isBlank()) {
+                throw IllegalStateException(result.message ?: "the pipeline returned no text")
+            }
+            resultText
         }
         // A model that answers with its own reasoning is exactly the failure this exists to catch,
         // and the rule is shared with its test rather than inlined here.
@@ -1110,8 +1371,11 @@ internal class OnboardingWizard(
     private val scanSettings: ProjectScanSettingsService,
     startAt: Page,
     private val onFinished: () -> Unit = {},
+    private val processControl: OllamaProcessControl? = null,
+    private val autoOpened: Boolean = false,
+    probe: HardwareProbe = SystemHardwareProbe,
 ) : DialogWrapper(project, false) {
-    private val session = WizardSession(project, settings, scanSettings)
+    private val session = WizardSession(project, settings, scanSettings, probe = probe, processControl = processControl)
     private val pages: List<WizardPage> = listOf(
         WelcomePage(session),
         TargetPage(session),
@@ -1124,6 +1388,7 @@ internal class OnboardingWizard(
         DonePage(session),
     )
     private var index: Int = pages.indexOfFirst { it.page == startAt }.coerceAtLeast(0)
+    private var shownIndex: Int = -1
     private val cards = JPanel(CardLayout())
     private val back = JButton(message("onboarding.back"))
     private val next = JButton(message("onboarding.next"))
@@ -1164,7 +1429,12 @@ internal class OnboardingWizard(
         // Wire the asynchronous gate: without this, "Check again" could turn the status green while
         // Continue stayed disabled until the page was re-entered.
         pages.filterIsInstance<TargetPage>().firstOrNull()?.gateCallback { updateGate() }
+        // Startup auto-open must not spawn Ollama on its initial page entry (even when resumed at
+        // TARGET/VERIFY with auto-start already enabled). Explicit actions and later navigation
+        // restore auto-start normally.
+        session.autoStartAllowedOnNextEnter = !autoOpened
         showPage(index)
+        session.autoStartAllowedOnNextEnter = true
         return body
     }
 
@@ -1178,7 +1448,12 @@ internal class OnboardingWizard(
     }
 
     private fun showPage(newIndex: Int) {
-        index = newIndex.coerceIn(0, pages.lastIndex)
+        val target = newIndex.coerceIn(0, pages.lastIndex)
+        if (shownIndex in pages.indices && shownIndex != target) {
+            pages[shownIndex].onLeave()
+        }
+        index = target
+        shownIndex = target
         (cards.layout as CardLayout).show(cards, "p$index")
         pages[index].onEnter()
         back.isEnabled = index > 0
@@ -1293,18 +1568,20 @@ internal fun openOnboardingWizard(
     project: Project,
     startAt: Page? = null,
     onFinished: () -> Unit = {},
+    autoOpened: Boolean = false,
+    processControl: OllamaProcessControl? = null,
 ) {
     val store = OnboardingStore.instance()
     val progress = store.progress()
     val wizard = OnboardingWizard(
         project = project,
         store = store,
-        settings = project.getService(TranslationSettingsService::class.java)
-            ?: com.intellij.openapi.application.ApplicationManager.getApplication()
-                .getService(TranslationSettingsService::class.java),
+        settings = com.intellij.openapi.components.service<TranslationSettingsService>(),
         scanSettings = project.getService(ProjectScanSettingsService::class.java),
         startAt = startAt ?: progress.nextIncomplete(),
         onFinished = onFinished,
+        processControl = processControl ?: productionOllamaProcessControl(),
+        autoOpened = autoOpened,
     )
     wizard.show()
 }
@@ -1315,6 +1592,6 @@ internal fun maybeAutoOpenOnboarding(project: Project) {
     if (!store.progress().shouldAutoOpen) return
     // Marked only after the wizard actually opened: an exception while building it would otherwise
     // consume the one automatic offer for this installation.
-    runCatching { openOnboardingWizard(project) }
+    runCatching { openOnboardingWizard(project, autoOpened = true) }
         .onSuccess { store.markAutoOpened(System.currentTimeMillis()) }
 }

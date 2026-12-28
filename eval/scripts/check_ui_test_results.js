@@ -77,6 +77,10 @@ const MOCK_ONLY_TESTCASES = [
     'de.aarondietz.localizepipe.e2e.IdeFailureReportingProofTest',
     ['targetCisServerOverrideFailsTheTestWhenIdeErrorIsReported()'],
   ],
+  [
+    'de.aarondietz.localizepipe.e2e.OllamaProcessManagementMockE2ETest',
+    ['processControlsPersistAndOnboardingStartFailureIsActionable()'],
+  ],
 ];
 
 function currentExpectedTestcases(mode) {

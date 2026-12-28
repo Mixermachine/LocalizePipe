@@ -1,0 +1,34 @@
+Verdict: **NEEDS WORK — 0 P1 blockers, 1 P2 residual (credential sanitization in VerifyPage failure path), plus P3 notes.** All listed P1/P2 fixes are present and the P1 fixes are correctly targeted; I found no ownership/spawn regression in the changed service paths.
+
+## Verification of the fixes
+
+- **P1-1 — fixed.** `OllamaProcessService.kt:506-546` now runs the pre-probe before `locator.find`; `OllamaVersion` returns `Available(external=true)` without consulting the locator. `OllamaProcessServiceTest.kt:190-214` genuinely exercises both `startManually` and `ensureRunning` with `locator(found=false)` and asserts zero runner starts and `stopOwned() == false`.
+- **P1-2 — fixed.** `stopOwned` post-check at `OllamaProcessService.kt:850-863` terminates a still-alive owned handle after joining/cancelling an active job. Test `:1016-1051` fails pre-fix (owned handle survives) and passes post-fix. Endpoint-switch early-stop path reviewed: if Stop arrives before `executeStart`'s `oldHandle` block (`:456-482`), the job returns `Cancelled` at `:462` without stopping old owned, and the post-check terminates it; if Stop arrives during old-handle termination the handle is cleared and the job is cancelled; post-spawn races are covered by `abortImmediately`/`abortSpawnedJob`/post-check. Sound, though no dedicated endpoint-switch stop test exists.
+- **P2-1 — fixed in code.** Early-exit (`:614-628`) and timeout (`:661-685`) cleanup both re-check `job.stopRequested || isDisposed()` and map to `Cancelled`/`STOPPED`. No dedicated regression test simulates stop/dispose arriving during cleanup.
+- **P2-2 — fixed.** Key includes endpoint + trimmed override (`:359`, compared `:403`); test `:1054-1111` verifies both jobs serialize and spawn `pathA` then `pathB`.
+- **P2-3 — fixed.** `TargetPage.onEnter` calls `refreshAutoStartControl()` (`OnboardingWizard.kt:316-329`); test `OnboardingProcessManagementTest.kt:423-451` covers uncommitted toggle reset on re-entry.
+- **P2-4 — fixed.** Per-run `RunCancellation`, `onLeave` cancellation/generation bump, and `translateForTest` seam are present (`OnboardingWizard.kt:825-860, 891-958, 1014`); predicate-flip test `:481-507` is deterministic and isolates the behavior.
+- **P2-5 — fixed.** `SettingsModelsPanel` seams (`:125-126`, used `:492-510`, `:588-600`) run in `Task.Backgroundable`; `SettingsModelsProcessGateTest` covers off-EDT gate/version checks, Remove failure-before-delete, skip-when-off, and ensure-before-delete ordering.
+- **P2-6 — fixed.** Wizard probe seam, startup auto-opened suppression (`OnboardingWizard.kt:1423-1425`), TARGET/VERIFY auto-open tests, and `WizardPageRenderTest.testTargetPageProcessControlsFitWithInjectedControl` are present and isolate behavior.
+- **P2-7 — partially fixed (P2 residual below).** `OllamaEndpoint` KDoc, primary Target/Verify unreachable messages (`OnboardingWizard.kt:553, 965`), and credential test `OnboardingProcessManagementTest.kt:453-479` are fixed; doc has overclaims noted below.
+- **P3 — present.** `BoundedLineReader` + tests; `createFakeOllama` throws loudly on missing csc/node; dead `OnboardingProgressDefaults` removed; dead-owned pruning, timeout child cleanup, and reuse-stop tests added.
+
+## Findings
+
+**P2 — `src/main/kotlin/de/aarondietz/localizepipe/ui/onboarding/OnboardingWizard.kt:951-954`: VerifyPage can still echo credential-bearing URLs in its failure status.**
+`VerifyPage.runVerification` sanitizes the gate-failure path (`:922`, via `startFailureMessage`) and `verify()` sanitizes the `installedTags == null` message (`:965`), but the generic failure path passes `result?.exceptionOrNull()?.message` verbatim into `onboarding.verify.failed`. `LocalAiTranslationService.kt:674` formats translation failures as `"Could not reach Ollama at $baseUrl$detail"` using the stored base URL, which can contain userinfo/query credentials when `installedTags` succeeded (or via `translateForTest`). `doc/OLLAMA_PROCESS_MANAGEMENT.md:17-18` claims failure/status messages redact credentials, and the new test at `OnboardingProcessManagementTest.kt:453-479` only exercises the tags-null path.
+**Concrete fix:** sanitize and bound `failureMessage` before formatting, e.g. `val displayFailure = OllamaEndpoint.sanitizeForMessage(failureMessage)` at `:951-954` (or sanitize `result.message` when rethrowing in `verify()`), and add a VerifyPage test with `translateForTest` throwing `IllegalStateException("Could not reach Ollama at http://user:secret@example.com:11434?token=abc123")` asserting no credential echo.
+
+**P3 — VerifyPage stuck Run button after cancelled re-run (`OnboardingWizard.kt:854-857, 891-895, 933-938`).** If verification passed, the user clicks Run again and navigates away, `onLeave` cancels before the EDT callback re-enables `run`; on re-entry `passed == true` makes `onEnter` skip `runVerification`, leaving `run.isEnabled == false` and status on `Translating …`. Fix: re-enable `run`/restore the passed status in `onEnter` when `passed` (or reset in `onLeave`).
+
+**P3 — `SettingsModelsPanel.kt:497-498`: test seam null fallthrough.** `versionCheckerForTest?.invoke(...) ?: OllamaModelAvailabilityChecker.daemonVersion(...)` means a test seam returning `null` to simulate “not answering” invokes the real network checker. Fix with an explicit null check around the seam result.
+
+**P3 — doc overclaims.**
+- `doc/OLLAMA_PROCESS_MANAGEMENT.md:44-45`: “An accepted listener is reported as an external daemon” is wrong for non-Ollama listeners; `OllamaEndpointProbe` returns `ListeningUnrecognized` and the service fails with “something is already listening … Nothing was started.” Reword accordingly.
+- `doc/OLLAMA_PROCESS_MANAGEMENT.md:58`: lists “MCP translation” as an auto-start trigger, but MCP is not implemented (only `OllamaAutoStartTrigger.MCP_TRANSLATE` exists); remove or mark future/deferred.
+- `doc/OLLAMA_PROCESS_MANAGEMENT.md:87`: claims Windows task verification includes real local Ollama process/HTTP checks; no report or test in the workspace exercises real Ollama through process management (the new E2E is mock-only and uses a fake executable; real-mode E2E uses an external daemon). Cite the report/evidence or qualify the statement.
+
+**P3 — test-quality notes.**
+- `OllamaProcessSettingsStoreTest.kt:35`: `oldXmlWithoutProcessKeysLoadsWithDefaults` constructs a new `TranslationState` whose new fields already default correctly; it does not actually deserialize legacy XML/missing keys.
+- P2-1 cleanup-stop/dispose behavior and the endpoint-switch early-stop path have no direct regression tests.
+- `OnboardingProcessManagementTest`’s Models-download test comment says the trigger is `ONBOARDING_DOWNLOAD`, but `FakeOllamaProcessControl.EnsureCall` does not record the trigger, so the test cannot detect a wrong trigger.

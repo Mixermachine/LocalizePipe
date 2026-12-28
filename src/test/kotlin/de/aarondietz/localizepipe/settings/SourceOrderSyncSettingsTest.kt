@@ -2,6 +2,7 @@ package de.aarondietz.localizepipe.settings
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import de.aarondietz.localizepipe.apply.SourceOrderSyncResult
+import de.aarondietz.localizepipe.testing.FakeOllamaProcessControl
 import java.awt.Component
 import java.awt.Container
 import javax.swing.JButton
@@ -17,6 +18,7 @@ class SourceOrderSyncSettingsTest : BasePlatformTestCase() {
         settings = TranslationSettingsService().also(initial)
         configurable = LocalizePipeSettingsConfigurable(project).apply {
             settingsOverride = settings
+            ollamaProcessOverride = FakeOllamaProcessControl()
             scanSettingsOverride = ProjectScanSettingsService()
             installedModelsPreview = emptySet()
         }

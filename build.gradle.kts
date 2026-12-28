@@ -27,6 +27,7 @@ val mockOnlyE2eClasses = listOf(
     "de.aarondietz.localizepipe.e2e.EmptyProjectLifecycleMockE2ETest",
     "de.aarondietz.localizepipe.e2e.RichProjectLocaleMockE2ETest",
     "de.aarondietz.localizepipe.e2e.IdeFailureReportingProofTest",
+    "de.aarondietz.localizepipe.e2e.OllamaProcessManagementMockE2ETest",
 )
 
 repositories {

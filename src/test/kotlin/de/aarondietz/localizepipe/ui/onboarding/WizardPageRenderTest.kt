@@ -5,12 +5,18 @@ import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.util.ui.JBUI
 import de.aarondietz.localizepipe.LocalizePipeBundle.message
+import de.aarondietz.localizepipe.ollama.OllamaProcessControl
+import de.aarondietz.localizepipe.ollama.OllamaProcessSnapshot
+import de.aarondietz.localizepipe.ollama.OllamaProcessState
 import de.aarondietz.localizepipe.onboarding.HardwareProbe
 import de.aarondietz.localizepipe.onboarding.Page
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
 import de.aarondietz.localizepipe.settings.RoutingMode
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import de.aarondietz.localizepipe.testing.FakeOllamaProcessControl
 import java.awt.BorderLayout
+import java.awt.Component
+import java.awt.Container
 import java.awt.Dimension
 import java.awt.FlowLayout
 import java.awt.Font
@@ -19,9 +25,11 @@ import java.nio.file.Files
 import java.nio.file.Path
 import javax.imageio.ImageIO
 import javax.swing.JButton
+import javax.swing.JCheckBox
 import javax.swing.JComponent
 import javax.swing.JLabel
 import javax.swing.JPanel
+import javax.swing.SwingUtilities
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 
@@ -45,13 +53,17 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         override fun installedTags(baseUrl: String): Set<String> = setOf("translategemma:12b", "index-translate:9b")
     }
 
-    private fun session(mode: RoutingMode = RoutingMode.SMALL_HYBRID): WizardSession {
+    private fun session(
+        mode: RoutingMode = RoutingMode.SMALL_HYBRID,
+        processControl: OllamaProcessControl? = null,
+    ): WizardSession {
         val settings = TranslationSettingsService().apply { routingMode = mode }
         return WizardSession(
             project = project,
             settings = settings,
             scanSettings = ProjectScanSettingsService(),
             probe = FakeProbe(),
+            processControl = processControl,
         ).apply {
             this.mode = mode
             sourceLocale = "en"
@@ -65,6 +77,8 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         enter: Boolean = true,
         /** Runs after onEnter and before paint: the place for an answer that normally arrives async. */
         after: ((T) -> Unit)? = null,
+        /** Runs after layout, before paint, with the page and its fixed-size card component. */
+        inspect: ((T, JComponent) -> Unit)? = null,
     ): Path {
         // Built before anything is applied to it: a page creates its widgets in component(), so an
         // answer applied first found nothing to update.
@@ -123,6 +137,7 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         content.setSize(frame.width, frame.height)
         content.doLayout()
         content.validate()
+        inspect?.invoke(page, component)
         val image = BufferedImage(content.width, content.height, BufferedImage.TYPE_INT_ARGB)
         val graphics = image.createGraphics()
         try {
@@ -332,5 +347,67 @@ class WizardPageRenderTest : BasePlatformTestCase() {
         assertTrue(Files.exists(render("files", FilesPage(session()))))
         assertTrue(Files.exists(render("context", ContextPage(session()))))
         assertTrue(Files.exists(render("welcome", WelcomePage(session()))))
+    }
+
+    fun testTargetPageProcessControlsFitWithInjectedControl() {
+        val control = FakeOllamaProcessControl(
+            OllamaProcessSnapshot(
+                state = OllamaProcessState.STOPPED,
+                configuredEndpointBaseUrl = "http://127.0.0.1:11434",
+                binaryFound = true,
+            ),
+        )
+        val page = TargetPage(session(processControl = control))
+        fun findAccessible(container: Container, name: String): Component? {
+            for (child in container.components) {
+                if (child.accessibleContext?.accessibleName == name) return child
+                if (child is Container) findAccessible(child, name)?.let { return it }
+            }
+            return null
+        }
+        var start: JButton? = null
+        var check: JCheckBox? = null
+        var statusText = ""
+        var startBounds: java.awt.Rectangle? = null
+        var pageSize: Dimension? = null
+        val image = render(
+            "target-process-controls",
+            page,
+            after = { it.applyVersion(null) },
+            inspect = { _, component ->
+                start = findAccessible(component, "LocalizePipe.Onboarding.StartOllama") as? JButton
+                check = findAccessible(component, "LocalizePipe.Onboarding.AutoStartOllama") as? JCheckBox
+                startBounds = start?.let { button ->
+                    SwingUtilities.convertRectangle(button.parent, button.bounds, component)
+                }
+                pageSize = component.size
+                fun texts(c: Container): List<String> = buildList {
+                    for (child in c.components) {
+                        when (child) {
+                            is JLabel -> add(child.text.orEmpty())
+                            is javax.swing.JTextArea -> add(child.text.orEmpty())
+                        }
+                        if (child is Container) addAll(texts(child))
+                    }
+                }
+                statusText = texts(component).joinToString(" ")
+            },
+        )
+        assertTrue(Files.exists(image))
+        assertTrue("mock control should make Start visible", start != null && start!!.isVisible && start!!.isEnabled)
+        assertTrue("auto-start checkbox should be present on the rendered page", check != null && check!!.isVisible)
+        assertTrue(
+            "not-answering copy should be rendered with the Start row: $statusText",
+            statusText.contains("Nothing answers at http://127.0.0.1:11434") &&
+                statusText.contains("Press Start Ollama"),
+        )
+        val bounds = startBounds
+        assertTrue("Start must be laid out: $bounds", bounds != null)
+        assertTrue("Start must have non-zero size: $bounds", bounds!!.width > 0 && bounds.height > 0)
+        assertTrue("Start must not be laid out above the page: $bounds", bounds.y >= 0 && bounds.x >= 0)
+        assertTrue(
+            "Start must fit within the page content: $bounds vs $pageSize",
+            pageSize != null && bounds.y + bounds.height <= pageSize!!.height + 1,
+        )
     }
 }

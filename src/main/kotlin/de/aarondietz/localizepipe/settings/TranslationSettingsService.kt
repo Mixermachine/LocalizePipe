@@ -60,6 +60,12 @@ class TranslationSettingsService :
         var ollamaRuntimeMode by enum(OllamaRuntimeMode.AUTO)
         var ollamaKeepAliveEnabled by property(false)
         var ollamaKeepAliveMinutes by property(OLLAMA_KEEP_ALIVE_MINUTES_DEFAULT)
+
+        // Local Ollama process management (additive keys; old files load with these defaults).
+        var ollamaAutoStartEnabled by property(false)
+        var ollamaExecutablePath by string()
+        var ollamaStopOwnedOnExit by property(true)
+
         var sourceOrderSyncEnabled by property(false)
         var commitPreflightEnabled by property(false)
 
@@ -180,6 +186,27 @@ class TranslationSettingsService :
         ollamaKeepAliveMinutes() * 60L
     } else {
         null
+    }
+
+    fun autoStartLocalOllamaEnabled(): Boolean = state.ollamaAutoStartEnabled
+
+    /** Pure state mutation: never resolves or calls OllamaProcessService (light-test safe). */
+    fun setAutoStartLocalOllamaEnabledFromUi(value: Boolean) {
+        state.ollamaAutoStartEnabled = value
+    }
+
+    fun ollamaExecutablePath(): String = state.ollamaExecutablePath?.trim().orEmpty()
+
+    /** Blank means auto-detect. Preserves spaces; surrounding quotes are rejected by the locator. */
+    fun setOllamaExecutablePathFromUi(value: String?) {
+        state.ollamaExecutablePath = value?.trim().orEmpty()
+    }
+
+    fun stopOwnedOllamaOnExit(): Boolean = state.ollamaStopOwnedOnExit
+
+    /** Pure state mutation: never resolves or calls OllamaProcessService (light-test safe). */
+    fun setStopOwnedOllamaOnExitFromUi(value: Boolean) {
+        state.ollamaStopOwnedOnExit = value
     }
 
     fun sourceOrderSyncEnabled(): Boolean = state.sourceOrderSyncEnabled

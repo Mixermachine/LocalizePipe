@@ -1,6 +1,7 @@
 package de.aarondietz.localizepipe.settings
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import de.aarondietz.localizepipe.testing.FakeOllamaProcessControl
 import java.awt.image.BufferedImage
 import java.nio.file.Files
 import java.nio.file.Path
@@ -30,6 +31,7 @@ class SettingsPanelRenderTest : BasePlatformTestCase() {
 
         val configurable = LocalizePipeSettingsConfigurable(project).apply {
             settingsOverride = appSettings
+            ollamaProcessOverride = FakeOllamaProcessControl()
             scanSettingsOverride = scanSettings
             // Both hybrids installed, one of them only under its Hugging Face reference: the states
             // Part 3 draws (installed / not installed / reference line) without a live daemon.

@@ -330,6 +330,19 @@ class ToolWindowActionsFailureAndCancelMockE2ETest : BaseUiTest() {
                             ui.table().content().values.any { it[1] == "extra_key" }
                     }.getOrDefault(false)
                 }
+                // The fixture write queued the controller's 700 ms debounced VFS rescan. Let that
+                // follow-up scan finish before checking the blocked-run message, otherwise it can
+                // overwrite the transient message right after the blocked task reports it.
+                Thread.sleep(1_200)
+                waitForCondition("pending VFS rescan settles after external edit", 30.seconds) {
+                    runCatching {
+                        val texts = ideTexts(driver)
+                        texts.any { it.contains("Strings: 1 | Locale rows: 1") } &&
+                            texts.any { it.contains("Status: Idle") } &&
+                            texts.none { it.contains("Status: Scanning") } &&
+                            ui.table().content().values.any { it[1] == "extra_key" }
+                    }.getOrDefault(false)
+                }
                 server.tags.clear()
                 ui.performActionButton("LocalizePipe.Toolbar.TranslateOrCancel", 60.seconds)
                 waitForCondition("missing models block translation with explanatory message", 60.seconds) {

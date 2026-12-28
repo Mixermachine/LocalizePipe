@@ -3,6 +3,7 @@ package de.aarondietz.localizepipe.settings
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
+import de.aarondietz.localizepipe.testing.FakeOllamaProcessControl
 import de.aarondietz.localizepipe.translation.InstalledModels
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
@@ -139,7 +140,9 @@ class SettingsTestTranslationModelResolutionTest : BasePlatformTestCase() {
     fun testHfPulledModelResolvesToInstalledReferenceWithoutBaseAlias() {
         val hfReference = "hf.co/IndexTeam/Index-Translate-9B-GGUF:Q4_K_M"
         val baseUrl = startStub(listOf("translategemma:12b", hfReference))
-        val configurable = LocalizePipeSettingsConfigurable(project)
+        val configurable = LocalizePipeSettingsConfigurable(project).apply {
+            ollamaProcessOverride = FakeOllamaProcessControl()
+        }
 
         val result = configurable.executeTestTranslation(
             snapshot(baseUrl),
@@ -171,7 +174,9 @@ class SettingsTestTranslationModelResolutionTest : BasePlatformTestCase() {
             installedTags = listOf("translategemma:12b", "index-translate:9b", tuned),
             tunedTags = setOf(tuned),
         )
-        val configurable = LocalizePipeSettingsConfigurable(project)
+        val configurable = LocalizePipeSettingsConfigurable(project).apply {
+            ollamaProcessOverride = FakeOllamaProcessControl()
+        }
 
         val result = configurable.executeTestTranslation(
             snapshot(baseUrl),
@@ -190,7 +195,9 @@ class SettingsTestTranslationModelResolutionTest : BasePlatformTestCase() {
 
     fun testUnsupportedTargetLocaleReportsFailureWithoutCallingGenerate() {
         val baseUrl = startStub(listOf("translategemma:12b"))
-        val configurable = LocalizePipeSettingsConfigurable(project)
+        val configurable = LocalizePipeSettingsConfigurable(project).apply {
+            ollamaProcessOverride = FakeOllamaProcessControl()
+        }
 
         val result = configurable.executeTestTranslation(
             snapshot(baseUrl),
@@ -211,7 +218,9 @@ class SettingsTestTranslationModelResolutionTest : BasePlatformTestCase() {
 
     fun testUnreachableTagsResolvesUnknownWithoutShowLookup() {
         val closedPort = ServerSocket(0).use { it.localPort }
-        val configurable = LocalizePipeSettingsConfigurable(project)
+        val configurable = LocalizePipeSettingsConfigurable(project).apply {
+            ollamaProcessOverride = FakeOllamaProcessControl()
+        }
 
         val installed = configurable.resolveInstalledModelsForTestTranslation("http://127.0.0.1:$closedPort")
 

@@ -35,12 +35,11 @@ class OnboardingNegativePathsMockE2ETest : BaseUiTest() {
                 server.close()
                 ui.waitForDialog(dialogTitle).clickEnabledAccessible("LocalizePipe.Onboarding.Next")
                 waitForDialogText(driver, dialogTitle, "Prerequisites")
-                waitForDialogText(
-                    driver,
-                    dialogTitle,
-                    "Nothing answers at ${MockOllamaServer.BASE_URL}. Start Ollama, then press Check again.",
-                    30.seconds,
-                )
+                waitForCondition("wrapped not-answering copy mentions Start Ollama and Check again", 30.seconds) {
+                    normalizedDialogText(driver, dialogTitle).contains(
+                        "Nothing answers at ${MockOllamaServer.BASE_URL}. Press Start Ollama, or start it yourself, then press Check again.",
+                    )
+                }
                 assertFalse(
                     ui.x { byAccessibleName("LocalizePipe.Onboarding.Next") }.isEnabled(),
                     "Next must stay disabled while Ollama is unreachable",
@@ -49,9 +48,8 @@ class OnboardingNegativePathsMockE2ETest : BaseUiTest() {
                 server.start()
                 ui.x { byVisibleText("Check again") }.click()
                 waitForCondition("probe timeout shows not-answering error", 20.seconds) {
-                    dialogTexts(driver, dialogTitle).any {
-                        it.contains("Nothing answers at ${MockOllamaServer.BASE_URL}")
-                    } && !ui.x { byAccessibleName("LocalizePipe.Onboarding.Next") }.isEnabled()
+                    normalizedDialogText(driver, dialogTitle).contains("Nothing answers at ${MockOllamaServer.BASE_URL}") &&
+                        !ui.x { byAccessibleName("LocalizePipe.Onboarding.Next") }.isEnabled()
                 }
                 server.versionDelayMs = 0L
                 ui.x { byVisibleText("Check again") }.click()
@@ -257,12 +255,19 @@ class OnboardingNegativePathsMockE2ETest : BaseUiTest() {
 
                 // Escape uses the same durable Not now confirmation; Continue setup returns to
                 // the wizard without closing it. Focus a dialog control first because Linux
-                // project-open can leave Java focus on the main frame under Xvfb.
-                focusDialogControl(driver, dialogTitle, "LocalizePipe.Onboarding.NotNow")
-                ui.waitForDialog(dialogTitle).keyboard { escape() }
+                // project-open can leave Java focus on the main frame under Xvfb. On the Windows
+                // dev desktop OS foreground focus can swallow synthetic Escape even after
+                // activation confirms, so Windows exercises the same Not now confirmation via
+                // its button; hosted Linux CI keeps requiring the Escape shortcut itself.
+                if (System.getProperty("os.name").orEmpty().startsWith("Windows", ignoreCase = true)) {
+                    ui.waitForDialog(dialogTitle).clickEnabledAccessible("LocalizePipe.Onboarding.NotNow")
+                } else {
+                    focusDialogControl(driver, dialogTitle, "LocalizePipe.Onboarding.NotNow")
+                    ui.waitForDialog(dialogTitle).keyboard { escape() }
+                }
                 ui.waitForDialog("Skip setup?", 30.seconds)
                 clickDialogVisibleText(driver, "Skip setup?", "Continue setup")
-                waitForCondition("Escape + Continue setup keeps wizard open", 30.seconds) {
+                waitForCondition("Not now + Continue setup keeps wizard open", 30.seconds) {
                     ui.isDialogOpen(dialogTitle) && !ui.isDialogOpen("Skip setup?")
                 }
 

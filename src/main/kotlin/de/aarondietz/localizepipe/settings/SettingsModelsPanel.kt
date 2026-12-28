@@ -18,6 +18,11 @@ import de.aarondietz.localizepipe.onboarding.OllamaModelDownloader
 import de.aarondietz.localizepipe.onboarding.RunGate
 import de.aarondietz.localizepipe.onboarding.diskShortNote
 import de.aarondietz.localizepipe.onboarding.throughputLabel
+import de.aarondietz.localizepipe.ollama.OllamaAutoStartTrigger
+import de.aarondietz.localizepipe.ollama.OllamaGateResult
+import de.aarondietz.localizepipe.ollama.OllamaOperationGate
+import de.aarondietz.localizepipe.ollama.OllamaProcessControl
+import de.aarondietz.localizepipe.ollama.startFailureMessage
 import de.aarondietz.localizepipe.translation.InstalledModels
 import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.ui.swing.WrappingText
@@ -70,6 +75,13 @@ internal class SettingsModelsPanel(
      * numbers on one page - "3 GB is free" above "143 GB free" - is worse than no number.
      */
     private val machineOverride: Pair<Double?, Double?>? = null,
+    /**
+     * Trigger used for the auto-start gate on model downloads. The settings page uses the default
+     * ([OllamaAutoStartTrigger.MODELS_DOWNLOAD]); the wizard passes ONBOARDING_DOWNLOAD.
+     */
+    private val autoStartTrigger: OllamaAutoStartTrigger = OllamaAutoStartTrigger.MODELS_DOWNLOAD,
+    /** Null-safe production resolution; supplied by the owning Settings page or wizard session. */
+    private val processControlProvider: () -> OllamaProcessControl? = { null },
 ) {
     private val machineSummary = JLabel().apply {
         accessibleContext.accessibleName = "LocalizePipe.Models.MachineSummary"
@@ -105,6 +117,15 @@ internal class SettingsModelsPanel(
      * never appear in an image. Production leaves this null and the daemon is asked.
      */
     internal var installedTagsOverride: Set<String>? = null
+
+    /** Test seam: overrides process resolution without touching application services. */
+    internal var ollamaProcessOverride: OllamaProcessControl? = null
+
+    /** Test seams recording version-check/delete invocation threads and ordering without network. */
+    internal var versionCheckerForTest: ((baseUrl: String, timeoutSeconds: Long) -> String?)? = null
+    internal var modelDeleterForTest: ((baseUrl: String, spelling: String, timeoutSeconds: Long) -> Boolean)? = null
+
+    private fun processControl(): OllamaProcessControl? = ollamaProcessOverride ?: processControlProvider()
 
     @Volatile
     private var isOperationRunning = false
@@ -298,8 +319,9 @@ internal class SettingsModelsPanel(
         val tags = installedTags
         if (tags == null) {
             for (row in rows) {
-                row.state.text = "checking…"
-                row.state.foreground = JBColor.GRAY
+                val failure = failures[row.family.familyId]
+                row.state.text = failure ?: "checking…"
+                row.state.foreground = if (failure != null) JBColor.RED else JBColor.GRAY
                 row.action.isEnabled = false
             }
             groupTotals.text = "Checking installed models…"
@@ -422,18 +444,12 @@ internal class SettingsModelsPanel(
     private fun downloadFamily(family: GeneratedModelFamily) {
         if (isOperationRunning) return
         failures.remove(family.familyId)
-        // G3: a pull from Hugging Face is broken before the floor, and the daemon carries a critical
-        // download vulnerability. The wizard enforces it; a download started here must too.
-        val version = runCatching {
-            OllamaModelAvailabilityChecker.daemonVersion(settings.ollamaBaseUrl(), settings.requestTimeoutSeconds())
-        }.getOrNull()
-        if (!OllamaVersionRequirement.isSupported(version)) {
-            failures[family.familyId] = "failed — Ollama ${version ?: "is not answering"}; " +
-                "${OllamaVersionRequirement.MINIMUM} or newer is needed"
-            refreshRowStates()
-            return
-        }
         setRunning(true)
+        setRowState(family, "starting…")
+        val baseUrl = settings.ollamaBaseUrl()
+        val executablePath = settings.ollamaExecutablePath()
+        val autoStart = settings.autoStartLocalOllamaEnabled()
+        val timeoutSeconds = settings.requestTimeoutSeconds()
         val downloader = OllamaModelDownloader(
             baseUrl = { settings.ollamaBaseUrl() },
             timeoutSeconds = { settings.requestTimeoutSeconds() },
@@ -449,6 +465,47 @@ internal class SettingsModelsPanel(
             override fun run(indicator: ProgressIndicator) {
                 indicator.isIndeterminate = true
                 indicator.text = "Downloading ${family.displayName}"
+                val gate = runCatching {
+                    OllamaOperationGate.ensureAvailable(
+                        baseUrl = baseUrl,
+                        executablePathOverride = executablePath,
+                        autoStartEnabled = autoStart,
+                        trigger = autoStartTrigger,
+                        shouldCancel = { indicator.isCanceled },
+                        starterProvider = { processControl() },
+                    )
+                }.getOrElse { OllamaGateResult.Failed(it.message ?: "Ollama start could not be prepared.") }
+                when (gate) {
+                    is OllamaGateResult.Failed -> {
+                        lastFailure = "failed — ${startFailureMessage(gate.reason)}"
+                        return
+                    }
+                    OllamaGateResult.Cancelled -> {
+                        lastFailure = "cancelled"
+                        return
+                    }
+                    else -> Unit
+                }
+                if (indicator.isCanceled) {
+                    lastFailure = "cancelled"
+                    return
+                }
+                // G3: a pull from Hugging Face is broken before the floor, and the daemon carries a
+                // critical download vulnerability. The wizard enforces it; a download started here
+                // must too. The version check runs in this background task (never on EDT).
+                val version = runCatching {
+                    val checker = versionCheckerForTest
+                    if (checker != null) {
+                        checker.invoke(baseUrl, timeoutSeconds)
+                    } else {
+                        OllamaModelAvailabilityChecker.daemonVersion(baseUrl, timeoutSeconds)
+                    }
+                }.getOrNull()
+                if (!OllamaVersionRequirement.isSupported(version)) {
+                    lastFailure = "failed — Ollama ${version ?: "is not answering"}; " +
+                        "${OllamaVersionRequirement.MINIMUM} or newer is needed"
+                    return
+                }
                 val result = downloader.download(family.familyId) { progress: DownloadProgress ->
                     if (indicator.isCanceled) return@download false
                     val fraction = progress.fraction
@@ -499,13 +556,53 @@ internal class SettingsModelsPanel(
             private var failed: String? = null
 
             override fun run(indicator: ProgressIndicator) {
-                for (spelling in spellings) {
-                    indicator.text2 = "Removing $spelling"
-                    val ok = OllamaModelAvailabilityChecker.deleteModel(
+                indicator.isIndeterminate = true
+                indicator.text = "Removing ${family.displayName}"
+                val gate = runCatching {
+                    OllamaOperationGate.ensureAvailable(
                         baseUrl = settings.ollamaBaseUrl(),
-                        requestedModel = spelling,
-                        timeoutSeconds = settings.requestTimeoutSeconds(),
+                        executablePathOverride = settings.ollamaExecutablePath(),
+                        autoStartEnabled = settings.autoStartLocalOllamaEnabled(),
+                        trigger = OllamaAutoStartTrigger.MODELS_REMOVE,
+                        shouldCancel = { indicator.isCanceled },
+                        starterProvider = { processControl() },
                     )
+                }.getOrElse { OllamaGateResult.Failed(it.message ?: "Ollama start could not be prepared.") }
+                when (gate) {
+                    is OllamaGateResult.Failed -> {
+                        failed = "failed — ${startFailureMessage(gate.reason)}"
+                        return
+                    }
+                    OllamaGateResult.Cancelled -> {
+                        failed = "cancelled"
+                        return
+                    }
+                    else -> Unit
+                }
+                if (indicator.isCanceled) {
+                    failed = "cancelled"
+                    return
+                }
+                for (spelling in spellings) {
+                    if (indicator.isCanceled) {
+                        failed = "cancelled"
+                        return
+                    }
+                    indicator.text2 = "Removing $spelling"
+                    val deleter = modelDeleterForTest
+                    val ok = if (deleter != null) {
+                        deleter.invoke(
+                            settings.ollamaBaseUrl(),
+                            spelling,
+                            settings.requestTimeoutSeconds(),
+                        )
+                    } else {
+                        OllamaModelAvailabilityChecker.deleteModel(
+                            baseUrl = settings.ollamaBaseUrl(),
+                            requestedModel = spelling,
+                            timeoutSeconds = settings.requestTimeoutSeconds(),
+                        )
+                    }
                     if (!ok) failed = "could not be removed — $spelling"
                 }
             }
