@@ -234,7 +234,9 @@ process/window after real E2E.
   `OllamaProcessManagementMockE2ETest` once lost the physical Settings toolbar click on Linux CI
   after leaving onboarding (`Settings controls appear` timeout); an explicit
   `activateWindow(activeProjectName, force = true)` before that click now matches the rest of the
-  suite. A fresh UI E2E run on the final commit was triggered after these fixes.
+  suite. The fresh UI E2E run `52268024548` on commit `398ea5e1` then passed both targets
+  (2026.1 and 2026.3.2), including XML/screenshot gates, OCR sanity, and raw IDE log audits; the
+  cross-platform Ollama matrix remains green from run `52258079872`.
 
 ## Files changed / commit
 
