@@ -22,7 +22,8 @@
  * `CompositeBinaryBuilderMap - Can't resetPersistedState` and `VfsAwareMapReduceIndex - Storage
  * already closed:` blocks containing `ClosedStorageException: Storage already closed` /
  * `MMappedFileStorage.asClosedStorageException`, the `UnindexedFilesScanner - Error while
- * scanning` NPE with `"this.myRegisteredIndexes" is null`, and `ApplicationImpl - Failed to save
+ * scanning` NPE with `"this.myRegisteredIndexes" is null` or its `ClosedStorageException` /
+ * `MMappedFileStorage.asClosedStorageException` shutdown variant, and `ApplicationImpl - Failed to save
  * settings` with `force leave modal` from `saveAndCloseProjectsOnExit` during driver exit.
  * It also tolerates the platform `PerformanceWatcherImpl - UI was frozen for ...` diagnostic when
  * the same log shows Ultimate's built-in trial promo auto-opening a JCEF tab
@@ -134,7 +135,9 @@ for (const log of logs) {
       (/ SEVERE - #c\.i\.u\.i\.i\.s\.VfsAwareMapReduceIndex - Storage already closed: /.test(line) &&
         blockText.includes('MMappedFileStorage.asClosedStorageException')) ||
       (/ SEVERE - #c\.i\.u\.i\.UnindexedFilesScanner - Error while scanning /.test(line) &&
-        blockText.includes('"this.myRegisteredIndexes" is null'));
+        (blockText.includes('"this.myRegisteredIndexes" is null') ||
+          (blockText.includes('ClosedStorageException: Storage already closed') &&
+            blockText.includes('MMappedFileStorage.asClosedStorageException'))));
     if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze) benignSevere += 1;
   }
   const severe = severeLines.length;
