@@ -222,15 +222,19 @@ process/window after real E2E.
 - **Runner note:** initial run `52255565215` passed Ubuntu and Windows but its `macos-latest` job
   was cancelled after ~15 min queue time ("not acquired by Runner of type hosted"; macOS arm64
   capacity notice). Switching to `macos-15-intel` acquired a runner and passed.
-- **UI E2E audit tolerance follow-up:** branch pushes triggered the existing Linux mock UI E2E.
-  The 2026.3.2 job's tests passed but the raw IDE log audit failed on two narrow IntelliJ platform
-  shutdown/registration diagnostics: `UnindexedFilesScanner` `ClosedStorageException`
-  (`MMappedFileStorage.asClosedStorageException`) shutdown variant (commit `b21ded5c`), and the
-  bundled Database Tools `CodeStyleSettingsServiceImpl$2` slow EDT extension-point listener
-  notice (`ExtensionPointImpl ... notification took too long: ... SqlGeneralCodeStyleSettingsProvider`).
-  Both are tolerated only with exact class/stack/plugin markers in
-  `eval/scripts/audit_ui_ide_logs.js`; both retained failed-run log sets now pass the audit
-  locally. A fresh UI E2E run on the final commit was triggered after the second tolerance update.
+- **UI E2E follow-up:** branch pushes triggered the existing Linux mock UI E2E. The 2026.3.2 job's
+  tests passed but the raw IDE log audit failed on narrow IntelliJ platform diagnostics:
+  `UnindexedFilesScanner` `ClosedStorageException` (`MMappedFileStorage.asClosedStorageException`)
+  shutdown variant (commit `b21ded5c`); the bundled Database Tools
+  `CodeStyleSettingsServiceImpl$2` slow EDT extension-point listener notice (commit `bc71b324`);
+  and the 2026.3.2 `SshEelMrfsBackend` extension-load failure during Gradle daemon-registry access
+  (`MultiRoutingFileSystemProvider` / `PersistentDaemonRegistry.removeStopEvents`). All are
+  tolerated only with exact class/stack/plugin markers in `eval/scripts/audit_ui_ide_logs.js`, and
+  all three retained failed-run log sets pass the audit locally. On 2026.1, the new
+  `OllamaProcessManagementMockE2ETest` once lost the physical Settings toolbar click on Linux CI
+  after leaving onboarding (`Settings controls appear` timeout); an explicit
+  `activateWindow(activeProjectName, force = true)` before that click now matches the rest of the
+  suite. A fresh UI E2E run on the final commit was triggered after these fixes.
 
 ## Files changed / commit
 

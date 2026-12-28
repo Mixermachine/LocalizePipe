@@ -29,7 +29,9 @@
  * the same log shows Ultimate's built-in trial promo auto-opening a JCEF tab
  * (`TrialTabVisionContent - Will open TRIAL_ACTIVE tab`), and the 2026.3.2 bundled Database Tools
  * slow `CodeStyleSettingsServiceImpl$2` extension-point listener diagnostic during dynamic plugin
- * enable only with its exact SqlGeneralCodeStyleSettingsProvider and Database Tools plugin markers.
+ * enable only with its exact SqlGeneralCodeStyleSettingsProvider and Database Tools plugin markers,
+ * and the 2026.3.2 `SshEelMrfsBackend` extension-load failure during Gradle daemon-registry access
+ * only with its exact MultiRoutingFileSystemProvider/PersistentDaemonRegistry stack markers.
  * Every other SEVERE or ERROR still fails the audit. With --since-file
  * every retained log must be freshly written for the current run.
  */
@@ -134,6 +136,11 @@ for (const log of logs) {
       / SEVERE - #c\.i\.o\.e\.i\.ExtensionPointImpl - \(EDT\) ExtensionPoint listener `class com\.intellij\.psi\.codeStyle\.CodeStyleSettingsServiceImpl\$2` notification took too long: /.test(line) &&
       blockText.includes('SimpleConstructorInjectionAdapter(implementation=com.intellij.database.sql.common.impl.formatter.settings.SqlGeneralCodeStyleSettingsProvider') &&
       blockText.includes('PluginMainDescriptor(name=Database Tools and SQL, id=com.intellij.database');
+    const benignSshEelExtensionLoad =
+      / SEVERE - #c\.i\.o\.e\.i\.ExtensionPointImpl - Cannot create extension \(class=com\.intellij\.platform\.ijent\.ssh\.impl\.SshEelMrfsBackend\) \[Plugin: com\.intellij\.platform\.ssh\]/.test(line) &&
+      blockText.includes('MultiRoutingFileSystemProvider.getDelegate') &&
+      blockText.includes('PersistentDaemonRegistry.removeStopEvents') &&
+      blockText.includes('Cannot invoke "java.io.FileDescriptor.closeAll(java.io.Closeable)" because "this.fd" is null');
     const benignPlatformTeardownRace =
       (/ SEVERE - #c\.i\.o\.a\.i\.ApplicationImpl - Failed to save settings/.test(line) &&
         blockText.includes('force leave modal') &&
@@ -144,7 +151,7 @@ for (const log of logs) {
         (blockText.includes('"this.myRegisteredIndexes" is null') ||
           (blockText.includes('ClosedStorageException: Storage already closed') &&
             blockText.includes('MMappedFileStorage.asClosedStorageException'))));
-    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze || benignSlowCodeStyleListener) benignSevere += 1;
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze || benignSlowCodeStyleListener || benignSshEelExtensionLoad) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;

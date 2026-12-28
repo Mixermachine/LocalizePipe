@@ -92,6 +92,7 @@ class OllamaProcessManagementMockE2ETest : BaseUiTest() {
                     }.getOrDefault(false)
                 }
                 val uiNow = driver.ui
+                activateWindow(activeProjectName, force = true)
                 uiNow.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
                 waitForCondition("Settings controls appear", 60.seconds) {
                     runCatching { uiNow.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present() }
