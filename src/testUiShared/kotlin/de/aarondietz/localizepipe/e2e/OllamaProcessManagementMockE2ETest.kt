@@ -92,12 +92,7 @@ class OllamaProcessManagementMockE2ETest : BaseUiTest() {
                     }.getOrDefault(false)
                 }
                 val uiNow = driver.ui
-                activateWindow(activeProjectName, force = true)
-                uiNow.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
-                waitForCondition("Settings controls appear", 60.seconds) {
-                    runCatching { uiNow.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present() }
-                        .getOrDefault(false)
-                }
+                openSettings(driver)
                 activateWindow("Settings", force = true)
                 expandAdvanced(uiNow)
                 ensureSettingsControlVisible(driver, "LocalizePipe.Settings.AutoStartOllama")
@@ -147,12 +142,7 @@ class OllamaProcessManagementMockE2ETest : BaseUiTest() {
                 clickSettingsButton(driver, "OK", expectClose = true)
 
                 // Reopen Settings: controls load the persisted values.
-                activateWindow(activeProjectName, force = true)
-                driver.ui.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
-                waitForCondition("Settings controls reappear", 60.seconds) {
-                    runCatching { driver.ui.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present() }
-                        .getOrDefault(false)
-                }
+                openSettings(driver, description = "Settings controls reappear")
                 activateWindow("Settings", force = true)
                 expandAdvanced(driver.ui)
                 ensureSettingsControlVisible(driver, "LocalizePipe.Settings.AutoStartOllama")
@@ -223,12 +213,7 @@ class OllamaProcessManagementMockE2ETest : BaseUiTest() {
                     // Real LocalizePipe process lifecycle against a deterministic fake executable:
                     // explicit Start/Stop owns and terminates the process, then manual Finish setup
                     // auto-starts a new owned process that IDE exit must stop.
-                    activateWindow(activeProjectName, force = true)
-                    driver.ui.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
-                    waitForCondition("Settings controls reappear for lifecycle", 60.seconds) {
-                        runCatching { driver.ui.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present() }
-                            .getOrDefault(false)
-                    }
+                    openSettings(driver, description = "Settings controls reappear for lifecycle")
                     activateWindow("Settings", force = true)
                     expandAdvanced(driver.ui)
                     ensureSettingsControlVisible(driver, "LocalizePipe.Settings.OllamaExecutablePath")

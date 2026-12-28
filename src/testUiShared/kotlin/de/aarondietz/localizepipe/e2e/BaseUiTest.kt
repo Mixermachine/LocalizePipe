@@ -502,6 +502,57 @@ abstract class BaseUiTest {
         }
     }
 
+    /**
+     * Opens the plugin Settings dialog and waits for its configurable controls. On Linux 2026.1 a
+     * physical toolbar click is occasionally lost before modal focus settles; retry the click while
+     * the dialog is still closed instead of letting one swallowed click consume the whole timeout.
+     */
+    protected fun openSettings(
+        driver: Driver,
+        timeout: Duration = 60.seconds,
+        description: String = "Settings controls appear",
+    ) {
+        val deadlineNanos = System.nanoTime() + timeout.inWholeNanoseconds
+        var clickAttempts = 0
+        var lastError: Throwable? = null
+        fun controlsPresent(): Boolean =
+            runCatching {
+                driver.ui.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present()
+            }.getOrDefault(false)
+
+        while (true) {
+            if (controlsPresent()) return
+            val now = System.nanoTime()
+            if (now >= deadlineNanos) break
+            val dialogOpen = runCatching { driver.ui.isDialogOpen("Settings") }.getOrDefault(false)
+            if (!dialogOpen && clickAttempts < 4) {
+                activateWindow(activeProjectName, force = true)
+                clickAttempts += 1
+                if (clickAttempts > 1) {
+                    System.err.println("[e2e] retrying Settings toolbar action (attempt $clickAttempts)")
+                }
+                runCatching {
+                    driver.ui.performActionButton("LocalizePipe.Toolbar.Settings", 15.seconds)
+                }.onFailure {
+                    lastError = it
+                    System.err.println("[e2e] Settings toolbar click attempt $clickAttempts failed: ${it.message}")
+                }
+            }
+            val sliceDeadline = minOf(deadlineNanos, System.nanoTime() + 6_000_000_000L)
+            while (System.nanoTime() < sliceDeadline) {
+                if (controlsPresent()) return
+                runCatching { Thread.sleep(250) }.onFailure {
+                    Thread.currentThread().interrupt()
+                    throw AssertionError("Interrupted while waiting for $description", it)
+                }
+            }
+        }
+        throw AssertionError(
+            "$description: Settings controls did not appear within $timeout (toolbar click attempts=$clickAttempts)",
+            lastError,
+        )
+    }
+
     protected fun waitForFile(
         path: Path,
         timeout: Duration = 60.seconds,

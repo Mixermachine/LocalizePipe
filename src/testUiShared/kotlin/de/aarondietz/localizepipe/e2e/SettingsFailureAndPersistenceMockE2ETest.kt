@@ -277,16 +277,6 @@ class SettingsFailureAndPersistenceMockE2ETest : BaseUiTest() {
         }
     }
 
-    private fun openSettings(driver: Driver) {
-        activateWindow(activeProjectName, force = true)
-        driver.ui.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
-        waitForCondition("Settings controls appear", 60.seconds) {
-            runCatching {
-                driver.ui.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present()
-            }.getOrDefault(false)
-        }
-    }
-
     private fun testStatus(driver: Driver): String =
         runCatching {
             driver.ui.x { byAccessibleName("LocalizePipe.Settings.TestStatus") }

@@ -26,12 +26,7 @@ class SettingsTestTranslationAndReopenSetupE2ETest : BaseUiTest() {
                 }
 
                 // Open Settings from the unique toolbar action.
-                activateWindow(activeProjectName, force = true)
-                ui.performActionButton("LocalizePipe.Toolbar.Settings", 60.seconds)
-                waitForCondition("Settings configurable controls appear", 60.seconds) {
-                    runCatching { ui.x { byAccessibleName("LocalizePipe.Settings.TestTranslation") }.present() }
-                        .getOrDefault(false)
-                }
+                openSettings(driver, description = "Settings configurable controls appear")
 
                 activateWindow("Settings", force = true)
                 val targetCombo = ui.accessibleComboBox {
