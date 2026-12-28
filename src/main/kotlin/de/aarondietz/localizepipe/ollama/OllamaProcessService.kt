@@ -443,8 +443,10 @@ class OllamaProcessService internal constructor(
                 job.result = finalResult
                 if (activeJob === job) activeJob = null
             }
-            job.completion.countDown()
+            // Notify before releasing waiters: once awaitJob returns, no late listener callback
+            // from this start job may race a caller that already removed its listener or stopped.
             notifyListeners()
+            job.completion.countDown()
         }
     }
 
