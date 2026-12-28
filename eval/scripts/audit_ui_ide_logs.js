@@ -27,7 +27,9 @@
  * settings` with `force leave modal` from `saveAndCloseProjectsOnExit` during driver exit.
  * It also tolerates the platform `PerformanceWatcherImpl - UI was frozen for ...` diagnostic when
  * the same log shows Ultimate's built-in trial promo auto-opening a JCEF tab
- * (`TrialTabVisionContent - Will open TRIAL_ACTIVE tab`).
+ * (`TrialTabVisionContent - Will open TRIAL_ACTIVE tab`), and the 2026.3.2 bundled Database Tools
+ * slow `CodeStyleSettingsServiceImpl$2` extension-point listener diagnostic during dynamic plugin
+ * enable only with its exact SqlGeneralCodeStyleSettingsProvider and Database Tools plugin markers.
  * Every other SEVERE or ERROR still fails the audit. With --since-file
  * every retained log must be freshly written for the current run.
  */
@@ -128,6 +130,10 @@ for (const log of logs) {
       / SEVERE - #c\.i\.d\.PerformanceWatcherImpl - UI was frozen for \d+ms, details saved to /.test(line) &&
       blockText.includes('PerformanceWatcherImplKt.postProcessReportFolder') &&
       text.includes('TrialTabVisionContent - Will open TRIAL_ACTIVE tab');
+    const benignSlowCodeStyleListener =
+      / SEVERE - #c\.i\.o\.e\.i\.ExtensionPointImpl - \(EDT\) ExtensionPoint listener `class com\.intellij\.psi\.codeStyle\.CodeStyleSettingsServiceImpl\$2` notification took too long: /.test(line) &&
+      blockText.includes('SimpleConstructorInjectionAdapter(implementation=com.intellij.database.sql.common.impl.formatter.settings.SqlGeneralCodeStyleSettingsProvider') &&
+      blockText.includes('PluginMainDescriptor(name=Database Tools and SQL, id=com.intellij.database');
     const benignPlatformTeardownRace =
       (/ SEVERE - #c\.i\.o\.a\.i\.ApplicationImpl - Failed to save settings/.test(line) &&
         blockText.includes('force leave modal') &&
@@ -138,7 +144,7 @@ for (const log of logs) {
         (blockText.includes('"this.myRegisteredIndexes" is null') ||
           (blockText.includes('ClosedStorageException: Storage already closed') &&
             blockText.includes('MMappedFileStorage.asClosedStorageException'))));
-    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze) benignSevere += 1;
+    if (benignLine || benignLinuxProfiler || benignUltimateShutdownRace || benignIndexShutdownRace || benignPlatformTeardownRace || benignTrialJcefFreeze || benignSlowCodeStyleListener) benignSevere += 1;
   }
   const severe = severeLines.length;
   const unexpectedSevere = severe - benignSevere;

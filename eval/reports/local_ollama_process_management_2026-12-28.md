@@ -198,6 +198,40 @@ process/window after real E2E.
   retest pass merged for the gate).
 - Verifier matrix outside cached 2026.1/2026.3.2 is deliberately unrun per operator decision.
 
+## Cross-platform CI addendum (2026-12-28, after review 4)
+
+- **New workflow** `.github/workflows/ollama-cross-platform.yml` (commit `6e20c0bd`, macOS label
+  adjusted in `b21ded5c`): runs on `ubuntu-latest`, `windows-latest`, and `macos-15-intel`
+  (standard Intel x64 macOS runner) with Java 21 and Node 22, no Ollama installation, no model
+  pull, and no tensors. It runs the Ollama package/settings/onboarding suites plus the new
+  `OllamaPlatformProcessSmokeTest` with `LOCALIZEPIPE_OLLAMA_PLATFORM_SMOKE=1`.
+- **`OllamaPlatformProcessSmokeTest`** (skipped in hermetic unit runs; enabled only by env): builds a
+  fake daemon at runtime (C# executable via .NET Framework `csc.exe` on Windows; executable
+  shell+Node HTTP server on Linux/macOS), then exercises real OS process behavior through
+  `SystemOllamaProcessRunner` and `OllamaProcessService`: actual locator handling of the configured
+  path (including Windows `.cmd` rejection and Unix executable-bit rejection), owned start,
+  `/api/version` and empty `/api/ps`, reuse with one PID, Stop + descendant/port checks,
+  stop-on-exit true/false dispose behavior, and external-daemon preservation. It never starts
+  Ollama and uses no tensors.
+- **CI evidence:** run `52258079872` (commit `b21ded5c`) **success** on all three runners. Each job
+  reported 12 test suites, 124 tests, 0 failures, 0 errors, 0 skipped. `OllamaPlatformProcessSmokeTest`
+  times: Ubuntu 0.794 s, Windows 2.339 s, macOS 15 Intel 4.018 s (macOS clean build took longer due
+  to first-run dependency resolution; job timeout 45 min). Local Windows run: same 124 tests pass;
+  local full hermetic unit suite after adding the test: 96 suites / 733 tests / 0 failures /
+  0 errors / 8 skipped (the new opt-in platform smoke plus the 7 previous skips).
+- **Runner note:** initial run `52255565215` passed Ubuntu and Windows but its `macos-latest` job
+  was cancelled after ~15 min queue time ("not acquired by Runner of type hosted"; macOS arm64
+  capacity notice). Switching to `macos-15-intel` acquired a runner and passed.
+- **UI E2E audit tolerance follow-up:** branch pushes triggered the existing Linux mock UI E2E.
+  The 2026.3.2 job's tests passed but the raw IDE log audit failed on two narrow IntelliJ platform
+  shutdown/registration diagnostics: `UnindexedFilesScanner` `ClosedStorageException`
+  (`MMappedFileStorage.asClosedStorageException`) shutdown variant (commit `b21ded5c`), and the
+  bundled Database Tools `CodeStyleSettingsServiceImpl$2` slow EDT extension-point listener
+  notice (`ExtensionPointImpl ... notification took too long: ... SqlGeneralCodeStyleSettingsProvider`).
+  Both are tolerated only with exact class/stack/plugin markers in
+  `eval/scripts/audit_ui_ide_logs.js`; both retained failed-run log sets now pass the audit
+  locally. A fresh UI E2E run on the final commit was triggered after the second tolerance update.
+
 ## Files changed / commit
 
 - Product: `src/main/kotlin/de/aarondietz/localizepipe/ollama/*` (6 new files),
