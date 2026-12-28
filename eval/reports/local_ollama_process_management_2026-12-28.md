@@ -257,3 +257,27 @@ process/window after real E2E.
 - MCP plan/reviews remain uncommitted and unstarted on purpose.
 - Branch: `feature/local-ollama-management` (from `75362212`). Feature commit created after
   verification and pushed to origin; exact SHA is shown in the final handoff/git log.
+
+### Final PR #1 CI verification (commit `8e5d0f49`)
+
+- PR #1 (`[DO NOT MERGE] Add local Ollama process management`) was opened against `main` only
+  for CI validation because this branch is stacked on earlier unmerged work; it remains open and
+  unmerged.
+- **Ollama Real Binary Tests (PR)** run `52297886852` **passed** on `ubuntu-latest`,
+  `windows-latest`, and `macos-26` (Apple Silicon). The workflow is PR-only (non-draft PR to
+  `main` matching Ollama paths) plus manual dispatch; it downloads the official checksum-verified
+  Ollama 0.40.7 binary, verifies the archive SHA256, installs no models/tensors, and verifies the
+  owned-process smoke actually executed (`skipped="0"`). Windows and Linux installs use
+  `eval/scripts/install_ollama_ci.ps1` / `.sh`; macOS uses arm64 `ollama-darwin.tgz`.
+- **Ollama Cross-Platform Tests** run `52297886839` **passed** on all three runners after rerunning
+  the capacity-cancelled `macos-26` job: each 12 suites / 124 tests / 0 failures / 0 errors /
+  0 skipped; `OllamaPlatformProcessSmokeTest` passed on Arm64 macOS (`3.119 s`).
+- **UI E2E Tests** run `52297886804` **passed** on both IDE targets: IDE 2026.1 (29m18s) and
+  IDE 2026.3.2 (24m44s), including XML/screenshot gates, OCR, and raw IDE log audits.
+- Fixes found during verification:
+  - `828ce363` — notify start listeners before releasing waiters in `OllamaProcessService`,
+    eliminating a Windows CI flake where a late listener callback could race a removed listener.
+  - `8e5d0f49` — make `install_ollama_ci.sh` register an absolute binary directory on
+    `GITHUB_PATH`; the relative path worked locally but not for Gradle workers on Ubuntu/macOS.
+- All PR checks on commit `8e5d0f49` are green (`gh pr checks 1`: 8/8 pass); no checks were
+  weakened to get there.
