@@ -1,0 +1,44 @@
+{
+  "target_tag": "ig",
+  "gemma_code": "ig",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:03:55.321Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 6,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe context leakage across multiple strings (status_offline, fmt_filesize_float, fmt_bidi_remaining, err_password_rule, dialog_delete_account) where prompt context descriptions were translated into the target text. Crucial placeholders were dropped (%1$s in fmt_bidi_remaining), and basic UI actions were mistranslated (btn_save used 'Họrọ' [choose] instead of 'Chekwaa' [save]).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The model frequently leaked and translated developer prompt metadata into the final UI strings. It also dropped a required positional placeholder (%1$s) and mistranslated fundamental UI verbs like 'Save' as 'Choose'. While standard Igbo orthography was maintained, the output is unusable for production."
+}

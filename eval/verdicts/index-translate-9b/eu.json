@@ -1,0 +1,42 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:52:34.668Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.75,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to placeholder corruption ('$s' instead of '$%s'), prompt leakage in fmt_filesize_float, hallucinated neologisms ('kontraseguruak', 'irrevokablerez'), malapropisms ('Politarekin' instead of 'Politikarekin'), and broken Basque ergative/subordinate syntax in dialog_permission_location and fmt_plural_unread.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Short UI action verbs and basic SOV argument reordering are handled accurately. However, longer strings exhibit prompt leakage, lexical hallucinations, distorted grammatical cases, and corrupted variable placeholders."
+}

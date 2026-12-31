@@ -1,0 +1,36 @@
+{
+  "target_tag": "sn",
+  "gemma_code": "sn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:32:28.725Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.3,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.13,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe semantic hallucinations and lexical failures make the output unacceptable for mobile UI. Crucial errors include translating 'Welcome back' as a farewell ('Garai zvakanaka' / 'Goodbye'), translating 'characters' as 'huturu' ('toxicity' or 'venom'), translating 'By continuing' as 'Nei uchiripo' ('Why are you here?'), inventing non-existent words ('yakonodza', 'semuenzera'), and rendering 'Offline' as the meaningless fragment 'Isina'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While the model correctly disambiguated the verb and adjective senses of 'Close' and handled ICU plural classes, it suffers from critical semantic inversions and hallucinations. Multiple strings convey the exact opposite or nonsensical meanings, such as turning password character length into poison/toxicity and greetings into goodbyes. The grammatical noun class concordances also fail frequently across UI labels."
+}

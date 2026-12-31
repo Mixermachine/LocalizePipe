@@ -1,0 +1,79 @@
+{
+  "target_tag": "iu-Cans",
+  "gemma_code": "iu-Cans",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:13:26.944Z",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 1,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Catastrophic generation failure characterized by degenerate repetition loops, hallucinated Inuktitut syllabic sequences, complete loss of UI context, and total corruption of ICU syntax, HTML markup, and variable placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found []"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model suffered catastrophic collapse, producing repetitive gibberish across nearly all strings. While the Canadian Aboriginal Syllabics script was rendered correctly, the text lacks lexical coherence and grammatical validity. Critical format parameters and markup elements were discarded or severely malformed."
+}

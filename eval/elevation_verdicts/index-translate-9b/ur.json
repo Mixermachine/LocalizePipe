@@ -1,0 +1,29 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:18:43.793Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "String fmt_plural_unread suffered a catastrophic generation loop that emitted endless repeated Latin tokens ('nephehe pahele...'), causing severe script contamination and grammatical failure. Additional issues include unidiomatic calques ('دوری ڈیٹا' for remote data, 'کیا آپ یقین رکھتے ہیں؟' for 'Are you sure?') and agreement errors ('ہمارے خدمت کی شرائط').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "hint_email",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While many static UI strings and complex XLIFF tokens were handled accurately, a catastrophic degenerative hallucination loop in fmt_plural_unread contaminated the Urdu text with repetitive Latin gibberish. Minor grammatical errors and rigid calques also appear in longer modal texts."
+}

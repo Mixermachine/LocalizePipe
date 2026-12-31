@@ -1,0 +1,72 @@
+{
+  "target_tag": "gd",
+  "gemma_code": "gd",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:54:25.070Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.8,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model produces severe lexical hallucinations and catastrophic semantic inversions across Scottish Gaelic UI strings. Examples include translating 'Tap the heart' as 'Bàs a' chridhe' (death of the heart), 'Version' as 'Bùraid' (fool/dunce), 'Tap to retry' as 'Tapadh airson a-rithist' (thank you for again), 'Keep editing' as 'Cuir a-mach' (vomit/expel), 'Save changes' as 'Sofaibh a’ cur às' (delete/destroy), and 'database' as 'bàsaichean àiteachais' (agricultural deaths). Additionally, placeholder format specifiers were corrupted in fmt_currency_range.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from extensive false-friend hallucinations, nonsensical word coinages, and dangerous semantic reversals throughout standard mobile UI elements. Placeholder typing was violated in fmt_currency_range, triggering a mandatory knockout. The output is entirely unfit for mobile software localization."
+}

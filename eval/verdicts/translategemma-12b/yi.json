@@ -1,0 +1,48 @@
+{
+  "target_tag": "yi",
+  "gemma_code": "yi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:28:57.969Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe lexical hallucination and grammatical breakdown across the set. Crucial UI terms are replaced with non-words or semantic nonsense (e.g., 'צולעס' for Close, 'שימער' for Save, 'דין געגעבן' for Download complete, 'פליגענדיק' [flying] for remaining, and 'געזונט' [healthy] for invited). In addition, HTML tag syntax was corrupted in legal_terms_html.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 1/2"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model exhibits catastrophic failure in Yiddish vocabulary, generating nonsensical neologisms and false cognates. Sentence structures crumble into ungrammatical word salad in multi-sentence dialogs. Tag integrity is also compromised in legal microcopy."
+}

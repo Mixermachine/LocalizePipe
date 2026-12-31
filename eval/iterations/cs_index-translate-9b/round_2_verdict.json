@@ -1,0 +1,73 @@
+{
+  "target_tag": "cs",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.1,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 8.5,
+    "lexical_naturalness": 7.8,
+    "grammar_accuracy": 7.6,
+    "script_orthography_compliance": 8.5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "fmt_search_results",
+      "category": "placeholder_markup_integrity",
+      "severity": "major",
+      "description": "Missing closing quotation mark around the placeholder argument: 'pro \"%3$s'."
+    },
+    {
+      "string_id": "dialog_discard_confirm",
+      "category": "grammar_morphology",
+      "severity": "moderate",
+      "description": "Incorrect preposition vocalization: 've úpravách' violates standard Czech phonology; it must be 'v úpravách'."
+    },
+    {
+      "string_id": "fmt_named_tokens",
+      "category": "lexical_ui_naturalness",
+      "severity": "moderate",
+      "description": "Register clash: mixes informal greeting ('Ahoj') with formal possessive pronoun ('vaše')."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "category": "script_fidelity",
+      "severity": "minor",
+      "description": "Missing diacritic on participle: 'Nahrano' should be 'Nahráno'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "category": "script_fidelity",
+      "severity": "minor",
+      "description": "Missing diacritic: 'zakaženo' should be 'zakázáno'."
+    },
+    {
+      "string_id": "fmt_update_release_notes",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Redundant labeling: 'Release:' is translated as 'Verze:', creating repeated lines ('Verze %1$s... Verze: %2$s') instead of 'Vydání:'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "Incomplete CLDR pluralization: Czech requires the 'few' category for counts 2-4 ('# položky')."
+    }
+  ],
+  "review_notes": "The model handles tricky semantic disambiguations well (e.g., distinguishing verbal and adjectival 'Close') and correctly handles XLIFF tagging and instrumental declension in legal strings. However, it suffers from syntax truncation in fmt_search_results, diacritic omissions ('Nahrano', 'zakaženo'), vocalization errors ('ve úpravách'), and inconsistent register mixing."
+}

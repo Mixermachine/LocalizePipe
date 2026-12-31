@@ -1,0 +1,146 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.515,
+  "overall_score": 9.03,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 7,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "„Abbrechen“ signals cancellation rather than simply closing the dialog. Use „Schließen“."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "ambiguous status",
+      "note": "„Suchen…“ can read like an action label. „Suche läuft…“ clearly conveys an ongoing search."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "word order",
+      "note": "„Vor %s aktualisiert“ is more idiomatic as a standalone timestamp."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "lost nuance",
+      "note": "„Verfügbar“ gives the available quantity but loses the cue that this is what remains. „Noch %2$d Artikel verfügbar“ retains it."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "typography",
+      "note": "The standard spelling is „z. B.“ with a space."
+    },
+    {
+      "row": 21,
+      "severity": "minor",
+      "kind": "missing article",
+      "note": "The full-sentence validation message sounds clipped without „Das“ before „Passwort“."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "wordiness",
+      "note": "„Möchten Sie, dass … nutzen darf“ is cumbersome for a permission prompt. A direct question with „auf Ihren Standort zugreifen“ is clearer."
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both opening <b> tags were changed to malformed <b\"> tags; the closing tags are unchanged.; tag-mismatch"
+    },
+    {
+      "row": 29,
+      "severity": "major",
+      "kind": "wrong status",
+      "note": "„Synchronisiert“ suggests synchronization has finished, contradicting the progress indicator. „Wird synchronisiert…“ conveys the ongoing state. The %d%% token is intact."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "awkward banner",
+      "note": "The subjectless „Zeigt“ reads awkwardly in a standalone results banner; the counts can lead directly."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "„Änderungen beibehalten“ suggests retaining the changes, but does not tell users they will return to editing. Use „Weiter bearbeiten“."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted detail",
+      "note": "The fallback is preserved, but the explicit reference to searching for an online stream is omitted."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "awkward alert",
+      "note": "„Sprachwechsel schließt Ihre App“ sounds clipped and unnatural. „Beim Wechsel der Sprache wird die App geschlossen“ is clearer."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "misleading deletion wording",
+      "note": "„Gelöscht“ can imply account deletion, whereas the source only states that the account will be removed from the app. „Entfernt“ preserves that distinction."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "gender agreement",
+      "note": "„Ein vollständiger Datensynchronisierung“ has incorrect article and adjective agreement. The correct phrase is „Eine vollständige Datensynchronisierung“."
+    }
+  ],
+  "summary_notes": "Most strings read naturally in German UI, and all format and interpolation tokens are intact. The malformed bold tags in row 25 put markup integrity below the EXCELLENT threshold. The main linguistic risks are misleading action labels and a sync status that reads as complete while progress is ongoing. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 5,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 25 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T08:01:01.610Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

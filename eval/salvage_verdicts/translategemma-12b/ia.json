@@ -1,0 +1,60 @@
+{
+  "target_tag": "ia",
+  "gemma_code": "ia",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:52:58.002Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic language drift into Spanish, Portuguese, and Italian, including a completely Spanish string with 'ñ' (state_disabled_parenthetical), Portuguese verbal forms (fechar for both verb and adjective 'Close'), corrupted placeholders (%s.2f in fmt_currency_range and hallucinated %s in dialog_delete_account), and severe truncation (hint_empty_favorite).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_delete_account",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The model fails to maintain Interlingua, continually contaminating strings with Spanish, Portuguese, and Italian grammar and vocabulary. Key navigation labels are translated incorrectly (using Portuguese 'fechar' for both verb and adjective 'Close'), and several placeholders are corrupted or hallucinated."
+}

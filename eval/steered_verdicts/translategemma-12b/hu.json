@@ -1,0 +1,46 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:47:24.625Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set triggered a mandatory knockout due to placeholder corruption in fmt_currency_range, where floating-point formatting specifiers were altered to positional string tokens. Additionally, the translations suffer from pluralization errors in ICU syntax (using plural 'elemek' after numerals where Hungarian strictly requires singular), grammatical errors like causative verb confusion ('Feltöltette' instead of 'Feltöltötte'), incorrect temporal prepositions ('%s óta' for '%s ago'), and mixed formality register (interleaving informal 'tegezés' with formal 'önözés').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$s,%2$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "fmt_relative_time",
+    "btn_retry",
+    "legal_terms_html",
+    "crypto_e2ee_identity_reset",
+    "fmt_plural_unread",
+    "hint_email"
+  ],
+  "summary_notes": "Context disambiguation between verb and adjective for 'Close' was handled correctly, and Hungarian orthography is intact. However, placeholder corruption in fmt_currency_range forces a NOT_RECOMMENDED tier. Several grammatical defects also exist, including plural agreement violations in ICU syntax and mistranslated temporal postpositions."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "gl",
+  "gemma_code": "gl",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:04:28.415Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 8.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "The tier is capped at ACCEPTABLE due to placeholder and markup formatting issues, notably a truncated closing HTML tag in markup_inline_link and pre-check placeholder spacing defects. In addition, the spatial adjective 'Close' was mistranslated as 'Axudado' ('helped'), and plural agreement failed in fmt_onboarding_step ('Pasos' instead of 'Paso').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % c"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_onboarding_step",
+    "dialog_delete_account",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link"
+  ],
+  "summary_notes": "Galician translations are grammatically sound and natural overall, but lexical disambiguation failed severely on label_close_adj. Markup corruption in markup_inline_link and unbalanced quotes in fmt_search_results further compromise output integrity. Enclitic pronoun orthography also showed minor standard rule violations."
+}

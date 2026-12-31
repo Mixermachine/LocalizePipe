@@ -1,0 +1,150 @@
+{
+  "target_tag": "mg",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 6
+  },
+  "defects": [
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Close' rendered as 'Hiditra' (means 'enter'); should be 'Hidiana'/'Katona'"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Adjectival 'Close' also rendered as 'Hiditra' (enter), same verb error"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tazomy ny fanovana' unnatural; expected 'Tehirizo ny fanovana'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Manafaingana ny kaonty?' ('hasten the account?') wrong verb for 'Delete account?'; also 'fivarotana mavitrika' mistranslates 'subscriptions' as 'active sales'"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'miaina ny radio' ('living the radio') unidiomatic for 'a radio or mix is playing'"
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'kalitao ara-dalàna' unnatural for 'default quality'; 'Mitadiava mandeha' awkward for 'Automatically search'"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tsindrio ny anaty amin'ny hira' garbled; heart metaphor lost"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Misy ankehitriny' is semantically thin for 'Active now'"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mampakatra'/'Mampidina' inverted: 'Mampakatra' used for Upload (means 'lift'), 'Mampidina' for Download is okay but pairing is confusing; also 'fametrahana vaovao feno' mistranslates 'synchronization'"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped '$' currency symbol before %s (deterministic slot corruption)"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped both '$' symbols around %.2f placeholders (deterministic slot corruption)"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing double quote after \"%3$s"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'laharan-taratasinao' means 'letter/document number'; expected 'laharan-telefaoninao' for phone number"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'mombamomba an-tsary' garbled compound for 'digital identity'"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Hiditra' means 'enter', not 'close' — severe mistranslation of core UI verb"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Hiditra' wrong for 'Close' adjective label; should be e.g. 'Hidiana'/'Akatony'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Manafaingana ny kaonty?' is nonsensical ('hasten the account'); should be 'Hamafa ny kaonty?'"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'mombamomba an-tsary' (image metadata) is wrong for 'digital identity'"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tsindrio ny anaty amin'ny hira rehetra' is garbled; 'anaty' alone cannot mean heart"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'miaina ny radio' (the radio is alive) unidiomatic for 'playing'"
+    }
+  ],
+  "summary_notes": "Core placeholders (%s, %d, %1$s, xliff, ICU, <a>, <b>) are structurally preserved, but the two flagged currency strings lost '$' signs and fmt_search_results lost a closing quote. Major lexical problems: 'Close' translated as 'enter', wrong verbs for delete/save, and several unidiomatic renderings. Grammar and script are mostly sound Malagasy with correct diacritics. | Malagasy script is clean throughout, but lexical UI naturalness suffers from mistranslated core verbs (Close→Hiditra, Delete→Manafaingana) and garbled phrasing (hint_empty_favorite, state_disabled_parenthetical). Currency symbols omitted in both flagged slot strings, plus a missing closing quote in fmt_search_results; other %s/%d/%1$s and XLIFF/HTML markup are intact. | Placeholder handling is mostly clean but two strings lose '$' currency symbols (paywall_subscription_pricing, fmt_currency_range) and fmt_search_results drops a closing quote. Major lexical errors: 'Hiditra' (Enter) for Close on both close strings, 'Ampio' (Add) for Turn on, 'Manafaingana' (Hurry) for Delete, and phone number mistranslated as mailbox number. Script fidelity is solid throughout; no orthography or diacritic issues in Malagasy text.",
+  "overall_score": 6.2,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:57:28.299Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

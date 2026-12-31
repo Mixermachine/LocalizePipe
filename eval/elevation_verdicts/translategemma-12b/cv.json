@@ -1,0 +1,51 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:54:17.651Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.33,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits severe degeneration including catastrophic repetition loops in hint_empty_favorite and dialog_sync_conflict_long, completely dropping critical placeholders (%1$s, %2$d). Additionally, it suffers from heavy Russian language drift ('Здравствуйте', 'Пример: имя@сайт.com', 'изменения') and pervasive lexical hallucinations that render standard UI microcopy nonsensical.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_permission_location",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Chuvash output exhibits catastrophic degenerative repetition loops, discarding placeholders and corrupting sentence structures. Frequent code-mixing with Russian and severe lexical hallucinations make basic navigation labels unintelligible. The model is completely unsuitable for Chuvash localization."
+}

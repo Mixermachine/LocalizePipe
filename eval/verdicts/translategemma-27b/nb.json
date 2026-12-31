@@ -1,0 +1,36 @@
+{
+  "target_tag": "nb",
+  "gemma_code": "nb",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:27:59.117Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 8.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set failed mandatory placeholder integrity requirements because '%s' was deleted and replaced with hardcoded currency ('9,99 kr') in paywall_subscription_pricing. A split compound in status_offline ('Fra koblet') and minor grammatical agreement issues in dialog_delete_account were also detected.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Linguistic quality and terminology in Norwegian Bokmål are generally fluent and accurate. However, the model hardcoded pricing figures and removed the %s placeholder token in paywall_subscription_pricing, triggering a hard knockout. Minor orthographic defects include the split compound 'Fra koblet'."
+}

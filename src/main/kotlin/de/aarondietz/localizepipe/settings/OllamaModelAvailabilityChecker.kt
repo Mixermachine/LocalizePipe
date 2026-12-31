@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.settings
 
+import de.aarondietz.localizepipe.translation.OllamaModelProfile
 import kotlinx.serialization.json.*
 import java.io.BufferedReader
 import java.net.URI
@@ -10,6 +11,9 @@ import java.time.Duration
 
 internal object OllamaModelAvailabilityChecker {
     private val json = Json { ignoreUnknownKeys = true }
+
+    /** Bounded so a machine with a large library cannot turn one snapshot into a long request. */
+    private const val MAX_PROFILE_LOOKUPS = 16
 
     internal fun check(baseUrl: String, requestedModel: String, timeoutSeconds: Long): OllamaModelCheckResult {
         val trimmedModel = requestedModel.trim()
@@ -65,6 +69,131 @@ internal object OllamaModelAvailabilityChecker {
                 message = "Model '$trimmedModel' is not local. Run `ollama pull $trimmedModel`.",
             )
         }
+    }
+
+    /**
+     * E-2: the WHOLE installed set, not just whether one model is present.
+     *
+     * Returns null when Ollama is unreachable or answers nonsense — the caller must map that to
+     * [de.aarondietz.localizepipe.translation.InstalledModels.Unknown] rather than to an empty set,
+     * because "cannot see Ollama" is not "nothing is installed".
+     */
+    internal fun installedModelNames(baseUrl: String, timeoutSeconds: Long): Set<String>? {
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/tags",
+            timeoutSeconds = timeout,
+            postJsonBody = null,
+        ).getOrElse { return null }
+
+        if (response.statusCode() !in 200..299) return null
+        val parsedTags = parseTagsPayload(response.body())
+        if (!parsedTags.validShape) return null
+        return parsedTags.modelNames.toSet()
+    }
+
+    /**
+     * Delete an installed model. `DELETE /api/delete` is Ollama's own removal; there is no
+     * "uninstall" that leaves the blob behind.
+     *
+     * Returns true when the daemon accepted it. A failure is reported to the caller rather than
+     * thrown: a removal problem must never take the settings page down.
+     */
+    internal fun deleteModel(baseUrl: String, requestedModel: String, timeoutSeconds: Long): Boolean {
+        val trimmedModel = requestedModel.trim()
+        if (trimmedModel.isBlank()) return false
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val body = "{\"model\":" + JsonPrimitive(trimmedModel) + "}"
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/delete",
+            timeoutSeconds = timeoutSeconds.coerceIn(3L, 30L),
+            postJsonBody = body,
+        ).getOrElse { return false }
+        return response.statusCode() in 200..299
+    }
+
+    /**
+     * The answering daemon's version, or null when nothing answers or the payload is unexpected.
+     *
+     * A version is a fact about a program, unlike a machine measurement, so onboarding treats it as
+     * a gate (0.35.0) rather than advice.
+     */
+    internal fun daemonVersion(baseUrl: String, timeoutSeconds: Long): String? {
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/version",
+            timeoutSeconds = timeout,
+            postJsonBody = null,
+        ).getOrElse { return null }
+        if (response.statusCode() !in 200..299) return null
+        return runCatching {
+            json.parseToJsonElement(response.body()).jsonObject["version"]?.jsonPrimitive?.contentOrNull
+        }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    /**
+     * Ask Ollama to evict a model now. `keep_alive: 0` on `/api/generate` is Ollama's documented
+     * unload, and a resident model is VRAM the next family cannot use.
+     *
+     * Returns true when the server accepted the request. Failure is reported to the caller rather
+     * than thrown: an unload problem must never fail a translation batch.
+     */
+    /**
+     * Per-tag Modelfile artifacts, so a locally tuned model can be recognised and preferred.
+     *
+     * Optional enrichment: a failure returns an empty map rather than null, because "could not ask
+     * what the Modelfile says" must not become "nothing is installed".
+     */
+    internal fun installedModelProfiles(
+        baseUrl: String,
+        references: Set<String>,
+        timeoutSeconds: Long,
+    ): Map<String, OllamaModelProfile> {
+        if (references.isEmpty()) return emptyMap()
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val timeout = timeoutSeconds.coerceIn(3L, 30L)
+        val profiles = LinkedHashMap<String, OllamaModelProfile>()
+        for (reference in references.take(MAX_PROFILE_LOOKUPS)) {
+            val body = buildString {
+                append("{\"model\":")
+                append(JsonPrimitive(reference))
+                append("}")
+            }
+            val response = executeRequest(
+                url = "$normalizedBaseUrl/api/show",
+                timeoutSeconds = timeout,
+                postJsonBody = body,
+            ).getOrNull() ?: continue
+            if (response.statusCode() !in 200..299) continue
+            profiles[reference] = parseProfilePayload(reference, response.body())
+        }
+        return profiles
+    }
+
+    private fun parseProfilePayload(reference: String, body: String): OllamaModelProfile {
+        val element = runCatching { json.parseToJsonElement(body) }.getOrNull() as? JsonObject
+        val parameters = (element?.get("parameters") as? JsonPrimitive)?.contentOrNull
+        val modelfile = (element?.get("modelfile") as? JsonPrimitive)?.contentOrNull
+        return OllamaModelProfile.from(reference, parameters, modelfile)
+    }
+
+    internal fun unload(baseUrl: String, requestedModel: String, timeoutSeconds: Long): Boolean {
+        val trimmedModel = requestedModel.trim()
+        if (trimmedModel.isBlank()) return false
+        val normalizedBaseUrl = baseUrl.trim().ifBlank { "http://127.0.0.1:11434" }.trimEnd('/')
+        val body = buildString {
+            append("{\"model\":")
+            append(JsonPrimitive(trimmedModel))
+            append(",\"keep_alive\":0}")
+        }
+        val response = executeRequest(
+            url = "$normalizedBaseUrl/api/generate",
+            timeoutSeconds = timeoutSeconds.coerceIn(3L, 30L),
+            postJsonBody = body,
+        ).getOrElse { return false }
+        return response.statusCode() in 200..299
     }
 
     internal fun pull(baseUrl: String, requestedModel: String, timeoutSeconds: Long): OllamaModelPullResult {
@@ -231,6 +360,8 @@ internal object OllamaModelAvailabilityChecker {
                 OllamaPullProgressUpdate(
                     status = parsed.status.ifBlank { "Downloading..." },
                     fraction = parsed.fraction,
+                    completedBytes = parsed.completedBytes,
+                    totalBytes = parsed.totalBytes,
                 ),
             )
             if (!shouldContinue) {
@@ -263,6 +394,10 @@ internal object OllamaModelAvailabilityChecker {
             ParsedPullProgressLine(
                 status = status,
                 fraction = fraction,
+                // Kept, not just divided: the downloader derives a throughput from them and the
+                // bars print "12.4 of 17.4 GB". Discarding them was why no rate could exist.
+                completedBytes = completed,
+                totalBytes = total,
                 errorMessage = errorMessage,
             )
         }.getOrNull()
@@ -307,6 +442,8 @@ internal enum class OllamaModelPullStatus {
 internal data class OllamaPullProgressUpdate(
     val status: String,
     val fraction: Double?,
+    val completedBytes: Long? = null,
+    val totalBytes: Long? = null,
 )
 
 private data class ParsedTagsPayload(
@@ -317,6 +454,8 @@ private data class ParsedTagsPayload(
 internal data class ParsedPullProgressLine(
     val status: String,
     val fraction: Double?,
+    val completedBytes: Long? = null,
+    val totalBytes: Long? = null,
     val errorMessage: String?,
 )
 

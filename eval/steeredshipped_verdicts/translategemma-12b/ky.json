@@ -1,0 +1,150 @@
+{
+  "target_tag": "ky",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 4,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped placeholder %2$d ('of %2$d'); only %1$d retained."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholders corrupted: $%.2f rendered as %2f twice; precision and currency lost."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped placeholder %1$s (server address) entirely; %2$d preserved."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source '$%s / month' currency '$' dropped; 'cancel anytime' mistranslated as 'restore possible' and the '/month' structure lost."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "HTML <b> tags removed and replaced with quotation marks."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Lost opening quote before %3$s; phrase structure around %2$d ('%2$d санында') garbled."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source label 'Release:' rendered as a new heading 'Чыгарылган дата:'; newline preserved but semantics shifted."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loanword 'Черновикты' instead of Kyrgyz 'таркатма'/'үлгү'; also wrong case ending on loanword."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Четтеги режим' is unnatural for mobile UI 'Offline'; standard is 'Оффлайн'."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loanword 'Парольтун' with broken morphology; Kyrgyz 'сырсөз' expected."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian 'Поддержкага' instead of Kyrgyz 'колдоо кызматына'."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian 'заказңыз'; Kyrgyz 'буйрутма' expected."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Синхрондуулаштырып жатат' is a malformed coinage; standard 'Синхрондоп жатат...'."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'окуп жеген эмес кат' is broken/ungrammatical; correct 'окулбаган кат'."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "'Кайрыңыз' is a noun 'creation/appeal', not the verb 'Кайтып келиңиз'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'өчүрүп бегесизби' typo ('бегесизби' vs 'бегесизби' aside, standard 'өчүрүүнү калайсызбы'); 'кайра каралбай туруптур' ungrammatical ending."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'өзгөртүү ... жабылат' subject-verb agreement broken; 'Чыгармачылыкка макулбусузбу' is a semantic mistranslation of 'Are you sure?'."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "grammar_morphology",
+      "issue": "Garbled clause order and wrong verb 'сактап койсоңуз... жүрөк белгисине тийиңіз'; source meaning distorted."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Төмөлөө' typo for 'Түшүрүү' (download); 'аяктады' acceptable."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Соңку жаңыртуу: %s мурда' colon construction awkward vs 'акыркы жаңыртуу %s мурун'."
+    }
+  ],
+  "summary_notes": "Major issues: five-plus placeholder corruptions including two dropped placeholders, %f precision loss, stripped <b> tags and lost currency symbol; pervasive Russian loanwords with broken Kyrgyz morphology (Черновикты, Парольтун, Поддержкага, заказ); several ungrammatical or mistranslated strings (greeting, unread, lifecycle warning, favorite hint). Script fidelity mostly intact Kyrgyz Cyrillic; loanwords are the main script/lexical drag. | Deterministic slot corruption confirmed in 5 strings plus fmt_search_results quote loss and dialog_sync_conflict_long %1$s omission. Frequent Russian lexical loans (Черновик, Поддержка, Пароль), several ungrammatical constructions, and a few semantically scrambled strings. Cyrillic script is largely clean; placeholder integrity is the weakest dimension. | Deterministic slot corruption confirmed in 5 flagged strings plus fmt_search_results quoting. Pervasive Russian loanwords (Черновик, Пароль, Поддержка, заказ) and several garbled sentences (fmt_greeting_single, fmt_plural_unread, hint_empty_favorite) indicate low-quality generation. Cyrillic script itself is consistently Kyrgyz with proper ө/ү/ң letters, so script_fidelity is high. Placeholder discipline is the weakest dimension: dropped slots, corrupted float formats, and stripped HTML markup.",
+  "overall_score": 4.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 8 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:36.395Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

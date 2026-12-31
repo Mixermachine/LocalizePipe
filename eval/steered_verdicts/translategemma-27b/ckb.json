@@ -1,0 +1,63 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:03:09.259Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.82,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption (fmt_currency_range substituted float tokens with %s, markup_inline_link truncated closing </a> tag) triggered a hard knockout. Additionally, the model suffers from catastrophic lexical hallucinations in UI terminology: translating 'Optional' as 'سەرپێچ' (disobedience/headscarf), 'Keep editing' as 'سەرچاوەدان' (sourcing), 'Discard' as 'هەڵبگرە' (keep/save), 'subscriptions' as 'سەروشتەکان' (natures), and 'field' as 'زەنجیرە' (chain/string).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While the Kurdish Sorani Arabic script is rendered cleanly, placeholder integrity is breached and lexical quality collapses across mobile UI terminology. Critical action buttons convey inverted meanings (discard translated as save) and nonsensical false friends abound throughout alerts and labels. Unfit for production use."
+}

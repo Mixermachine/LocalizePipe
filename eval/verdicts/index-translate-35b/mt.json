@@ -1,0 +1,29 @@
+{
+  "target_tag": "mt",
+  "gemma_code": "mt",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:55:51.533Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical misinterpretations degrade critical UI buttons, notably translating 'Save' as 'Issejjaħ' (call/summon), 'draft' as 'boċċa' (marble/boule), and 'Uploaded' as 'Tlett' (three). In addition, the translation invents non-existent morphological forms like 'qariuti' instead of 'moqrija'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Orthography, diacritics, and markup preservation are solid. However, core mobile actions suffer from catastrophic word-choice errors (such as translating draft into boules/marbles). Morphological errors also appear in participle formation."
+}

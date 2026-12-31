@@ -1,0 +1,53 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:39:53.992Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.53,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model displays severe deficiencies in Basque grammar, frequently failing ergative-absolutive alignment and producing broken verbal forms such as 'mezuz idazki ez dituzu' and 'itxialdiez'. Lexical quality is severely degraded by hallucinations ('Hila' for 'Add to queue', 'Gauza ezabatu' for 'Discard draft'), semantic inversion ('Aldaketak gordetzen jarraitu' for 'Keep editing'), failure to disambiguate spatial 'Close', and corrupted template variables.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Basque localization fails due to poor morphological control over ergative cases, ungrammatical suffixes, and severe UI term mistranslations. Injection of an extraneous variable placeholder into named token strings breaks format validation."
+}

@@ -1,0 +1,45 @@
+{
+  "target_tag": "zu",
+  "gemma_code": "zu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:49:53.827Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Failed hard ICU placeholder validation by dropping the '#' variable token in fmt_icu_items. Furthermore, the model suffered severe lexical hallucinations and semantic errors: 'min' was mistranslated as 'namahloni' (shame), 'invited' as 'uyekelele' (neglected/relinquished), 'voice message' as 'umlutho womlomo' (mouth addiction), 'characters' as 'amazwana' (comments), and 'permanently' as 'ngokuphindaphindekayo' (repeatedly).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently invents terms or picks catastrophic false friends, translating abbreviations like 'min' into 'amahloni' (shame) and standard UI concepts into nonsense phrases. Syntactic noun class agreements are inconsistent across complex clauses. ICU formatting is corrupted by omitting mandatory variable tokens."
+}

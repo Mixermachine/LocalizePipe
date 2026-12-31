@@ -1,0 +1,67 @@
+{
+  "target_tag": "nl",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.3,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "lexical_naturalness": 7.8,
+    "grammar_accuracy": 7.5,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "grammar_morphology",
+      "severity": "major",
+      "description": "'Worp concept weg' uses an invalid verbal form ('worp' is a noun or past-tense root). Expected imperative or infinitive such as 'Concept verwerpen' or 'Concept weggooien'."
+    },
+    {
+      "string_id": "fmt_search_results",
+      "issue_type": "placeholder_markup_integrity",
+      "severity": "minor",
+      "description": "Unbalanced quotation marks around '%3$s'; the trailing closing quote was omitted."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'de ondersteuning' is an unnatural literal calque for customer support; standard Dutch UI uses 'support' or 'klantenservice'."
+    },
+    {
+      "string_id": "dialog_discard_confirm",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'Blijf bewerken' is a rigid calque of 'Keep editing'. 'Doorgaan met bewerken' or 'Bewerken voortzetten' is standard for action buttons."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "T-V register inconsistency. Switches to formal address ('uw', 'u') while the rest of the app consistently uses informal 'je/jouw'."
+    },
+    {
+      "string_id": "label_close_adj",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "trivial",
+      "description": "Over-translated adjective 'Close' as 'Dichtbij jou' instead of neutral 'Dichtbij'."
+    }
+  ],
+  "review_notes": "Solid baseline translation with intact tokens and XML tags. However, it is dragged down by a glaring grammatical failure in 'btn_discard' ('Worp concept weg'), register drift between informal 'je' and formal 'u', and minor quotation truncation in 'fmt_search_results'."
+}

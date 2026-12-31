@@ -1,0 +1,98 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.9,
+    "grammar_morphology": 9.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 9.26,
+  "overall_score": 9.37,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "Stilted status label",
+      "note": "The postposed „verbleibend“ reads like a literal translation rather than a natural inventory status."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The source’s literal dollar sign and %s placeholder have been fused into %$s. This is not a valid replacement for %s and may prevent the price from rendering.; missing"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted legal phrasing",
+      "note": "„Durch die Fortsetzung“ is an awkward nominalization for a short consent notice. The meaning and bold tags are preserved."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Stilted progress label",
+      "note": "„Synchronisiere…“ sounds like the app is narrating its own action rather than displaying a neutral status. The format specifiers are intact."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "Unclosed quotation",
+      "note": "The closing German quotation mark after %3$s is missing, leaving the displayed search query visibly unclosed. All three positional placeholders are intact."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "Awkward playback phrasing",
+      "note": "„Ein Radiosender … abgespielt wird“ sounds unnatural in German; the intended disabled-state condition is still clear."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Stilted fallback wording",
+      "note": "„Fallback auf Standardqualität, falls nicht gefunden“ reads like internal technical shorthand rather than a polished user-facing explanation."
+    }
+  ],
+  "summary_notes": "Most strings are concise, grammatical German UI copy. The price-format corruption is the most serious defect, and the search banner is visibly missing its closing quotation mark. Direct address varies between du and Sie; whether that is acceptable depends on whether the strings share one product voice. The marked single-form counts were not penalized for number agreement.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 1,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T07:43:12.973Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context"
+}

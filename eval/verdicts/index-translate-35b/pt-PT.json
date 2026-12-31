@@ -1,0 +1,33 @@
+{
+  "target_tag": "pt-PT",
+  "gemma_code": "pt-PT",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T06:18:15.748Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe Brazilian Portuguese (pt-BR) dialect contamination throughout the strings. It uses pt-BR vocabulary ('estoque' instead of 'stock', 'senha' instead of 'palavra-passe', 'aplicativo' instead of 'aplicação', 'excluir' instead of 'eliminar'), pt-BR grammar/syntax (gerund 'pesquisando' instead of infinitive 'a pesquisar', 'acesse sua' instead of 'aceda à sua', pervasive 'você'), untranslated English plural ('items' instead of 'itens' in ICU), and an inappropriate currency substitution ('R$' for '$').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "label_close_adj",
+    "search_loading",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While basic strings and placeholders are technically functional, the model exhibits strong Brazilian Portuguese leakage in terminology and syntax. Critical UI terms such as 'senha' (ticket in Portugal) and 'estoque' fail European Portuguese conventions. Additionally, hallucinating the Brazilian Real currency symbol ('R$') undermines localization credibility."
+}

@@ -1,0 +1,70 @@
+{
+  "target_tag": "sr-Cyrl",
+  "gemma_code": "sr-Cyrl",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:52:14.454Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe script contamination, outputting entire strings in Latin script and mixing Latin and Cyrillic glyphs within individual words (e.g., 'Претраživanje', 'обavezno', 'Гласovno'). Additionally, the engine suffered heavy language drift into Russian, Bulgarian, and Macedonian, produced nonsensical lexical hallucinations, and corrupted UI variable placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "btn_discard",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [], found [%1$.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from systemic script contamination, including whole-string Latin output and intra-token script mixing. Widespread language drift into Russian and Macedonian renders UI copy unidiomatic and grammatically incoherent. Critical placeholder corruption in btn_discard further invalidates the set for production."
+}

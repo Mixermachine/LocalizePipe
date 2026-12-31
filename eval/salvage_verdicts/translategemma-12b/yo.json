@@ -1,0 +1,87 @@
+{
+  "target_tag": "yo",
+  "gemma_code": "yo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:47:57.977Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 3,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe lexical degradation and placeholder corruption across the corpus. Common UI primitives are nonsensically translated ('Close' as 'Fọ' [wash] and 'Ṣí' [open], 'Offline' as 'Ọ̀pọ̀' [many], 'views' as 'ìbínú' [anger], 'messages' as 'ìtajà' [merchandise], and 'field' as 'Ìlẹ̀' [land]). Furthermore, critical placeholder specifiers were corrupted ('$%.2f' mangled into '$%s.2f') and dropped ('%2$d' omitted entirely in dialog_sync_conflict_long).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates catastrophic semantic inaccuracy in standard UI contexts, mistranslating basic verbs and nouns into completely unrelated concepts. Variable tokens are either corrupted or omitted in complex strings. This model cannot be safely used for Yoruba mobile interfaces."
+}

@@ -1,0 +1,64 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:57:43.277Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 1.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered total script failure, rendering numerous strings in Cyrillic and mixed Perso-Arabic scripts instead of Crimean Tatar Latin. It also exhibited extreme language drift into Volga Tatar, Azerbaijani, and Turkmen, corrupted variable tokens, and leaked '</think>' tags into all strings.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations fail fundamentally due to pervasive Cyrillic script contamination, Arabic alphabet insertions, and uncontrolled language drift into Tatar and Azerbaijani. Model reasoning tags leaked into every string, and variable placeholders were stripped or corrupted. The output is entirely unsuitable for a production crh-Latn mobile UI."
+}

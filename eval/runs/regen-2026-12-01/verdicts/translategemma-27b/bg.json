@@ -1,0 +1,196 @@
+{
+  "target_tag": "bg",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.82,
+  "overall_score": 9.18,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward action label",
+      "kind_class": "other",
+      "note": "„Изхвърлете черновата“ sounds like throwing away a physical object. „Отхвърли черновата“ is more natural for a dialog action."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward greeting",
+      "kind_class": "placeholder_or_markup",
+      "note": "„Добре дошъл/а обратно“ is a literal calque with a conspicuous slash form. „Радваме се да ви видим отново, %s!“ is idiomatic and gender-neutral."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "abbreviation punctuation",
+      "kind_class": "other",
+      "note": "The abbreviation „бр.“ is missing its period."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "email example",
+      "kind_class": "other",
+      "note": "Localizing the address removes the reserved example.com domain and introduces a Cyrillic local part that some validators reject. Keep the illustrative address unchanged."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward dialog title",
+      "kind_class": "other",
+      "note": "„Изтриване на акаунт?“ reads like a generic heading with a question mark rather than a confirmation about this account. „Да се изтрие ли акаунтът?“ is clearer."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency corruption",
+      "kind_class": "placeholder_or_markup",
+      "note": "The dollar sign in $%s is lost and replaced with „лв.“, changing the currency to Bulgarian leva. Locale-specific placement does not justify changing the currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "stilted legal phrasing",
+      "kind_class": "other",
+      "note": "„Продължавайки нататък“ is redundant and stiff. „Като продължите“ is more natural."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward progress phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "„%d%% завършено“ reads like an English calque. „Синхронизиране… %d%%“ conveys the progress naturally."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unclosed quotation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. The format token and the sentence content are intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "abbreviation punctuation",
+      "kind_class": "other",
+      "note": "The abbreviation „мин.“ is missing its period."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "ambiguous scope",
+      "kind_class": "other",
+      "note": "„До всяка песен“ can suggest tapping the heart on every song, rather than choosing a song to save. „До песента, която искате да запазите тук“ makes the choice explicit."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "wordy disabled-state explanation",
+      "kind_class": "other",
+      "note": "„Е в процес на възпроизвеждане“ is unnecessarily bureaucratic for a context menu. „Докато се възпроизвежда радио или микс“ is more direct."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "omitted search scope",
+      "kind_class": "other",
+      "note": "The translation omits that the app looks for the higher-bitrate stream on the internet. The bitrate and fallback behavior are preserved."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "security meaning reversal",
+      "kind_class": "other",
+      "note": "„Беше възстановена“ means that the identity was restored, not reset. This misstates the event in a security alert."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "grammar and warning clarity",
+      "kind_class": "other",
+      "note": "„Са се разминавали“ suggests a past or recurring discrepancy rather than the current divergence. In the final sentence, „Избирайки“ has no valid subject: the local changes are not making the choice. U"
+    }
+  ],
+  "summary_notes": "Most strings are clear and natural, with full Cyrillic fidelity for natural-language text and generally sound token and markup preservation. The dollar-to-lev substitution and the mistranslated security reset are the most consequential defects. No penalties were applied for count agreement on the designated single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 3,
+    "minor": 12
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:14:50.157Z",
+  "judge_usage": {
+    "input": 4063,
+    "output": 1505,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 392,
+    "totalTokens": 5568,
+    "cost": {
+      "input": 0.008126,
+      "output": 0.015050000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.023176000000000002,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "09d8758cd51596045df334324c62e71b1e058045b60caaca4e6dc40c7685a52b",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

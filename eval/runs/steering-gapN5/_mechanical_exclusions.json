@@ -1,0 +1,55 @@
+{
+  "round": "gapN5",
+  "at": "2026-12-17T13:31:00.000Z",
+  "note": "Mechanical/instrument failure recorded per plan: mechanical failures do not consume an attempt; valid paid verdicts kept; missing baseline translation recorded here; candidate arms still measured/judged.",
+  "cells": [
+    {
+      "arm": "A0",
+      "tag": "rhg-Latn",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 22 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 22/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1.",
+      "attempts": "2 invocations x 3 generation attempts on row 22 (repeat limit reached); 22/44 rows; no verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN5/A0/index-translate-9b/rhg-Latn.json",
+        "eval/reports/steering_gapN5.log"
+      ]
+    },
+    {
+      "arm": "A0",
+      "tag": "ss",
+      "family": "translategemma-12b",
+      "type": "translation-measure",
+      "reason": "Mechanical baseline translation failure: translategemma:12b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1.",
+      "attempts": "2 invocations x 3 generation attempts on row 15 (repeat limit reached); 15/44 rows; no verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN5/A0/translategemma-12b/ss.json",
+        "eval/reports/steering_gapN5.log"
+      ]
+    },
+    {
+      "arm": "C1",
+      "tag": "rhg-Latn",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 22 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 22/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 22 (repeat limit reached); 22/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN5/C1/index-translate-9b/rhg-Latn.json",
+        "eval/reports/steering_gapN5.log"
+      ]
+    },
+    {
+      "arm": "C2",
+      "tag": "na",
+      "family": "translategemma-12b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: translategemma:12b-opt repeatedly aborted row 43 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 43/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 43 (repeat limit reached); 43/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN5/C2/translategemma-12b/na.json",
+        "eval/reports/steering_gapN5.log"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "target_tag": "an",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 6.81,
+  "overall_score": 8.15,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 6,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 1,
+      "severity": "minor",
+      "kind": "button register",
+      "note": "The save action is clear, but the label uses an infinitive rather than the requested imperative."
+    },
+    {
+      "row": 2,
+      "severity": "minor",
+      "kind": "button register",
+      "note": "The discard action is clear, but the label uses an infinitive rather than the requested imperative."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "stock status",
+      "note": "The badge says the product is available without specifying that it is currently in stock."
+    },
+    {
+      "row": 7,
+      "severity": "minor",
+      "kind": "button register",
+      "note": "The verb matches the dismissal action, but it is an infinitive rather than the requested imperative."
+    },
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "wrong sense",
+      "note": "The target means to shut or close something, not that a location is nearby."
+    },
+    {
+      "row": 10,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The greeting is left in Spanish, although the name placeholder is intact."
+    },
+    {
+      "row": 16,
+      "severity": "critical",
+      "kind": "wrong language",
+      "note": "The notification is left in Spanish, notably in its verb and word for messages. This is not a count-agreement issue."
+    },
+    {
+      "row": 19,
+      "severity": "critical",
+      "kind": "invented placeholder",
+      "note": "The example email address is replaced by a Spanish instruction and an invented template token, so the field no longer shows a usable example."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "credential terminology",
+      "note": "The wording uses the general term for a word where a clear password term is needed in a registration error."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "cancellation meaning",
+      "note": "The target says users can cancel as many times as they like, rather than that they can cancel at any time."
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both opening bold tags contain a stray quotation mark and no longer match the source markup.; tag-mismatch"
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "prompt register",
+      "note": "The infinitive makes the retry prompt read like an action description rather than a direct instruction."
+    },
+    {
+      "row": 28,
+      "severity": "critical",
+      "kind": "leaked context",
+      "note": "As supplied, the badge label is followed by a tagged English context note that would be visible to users."
+    },
+    {
+      "row": 30,
+      "severity": "major",
+      "kind": "shipping status",
+      "note": "The final verb conveys following or continuing, not that the order has been dispatched. Both named variables are preserved."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "inconsistent address",
+      "note": "The help question uses third-person or formal address, but the link switches to an informal singular command. The link markup is intact."
+    },
+    {
+      "row": 34,
+      "severity": "minor",
+      "kind": "button register",
+      "note": "The label communicates the right action but uses an infinitive rather than the requested imperative."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "range phrasing",
+      "note": "The bounds are intact, but the phrasing is awkward for a price filter and less direct than a clear lower-to-upper range."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "playback wording",
+      "note": "The label uses an infinitive, and the disabled-state explanation is awkward because it describes playing a radio rather than playing a station or radio stream."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "misleading recovery warning",
+      "note": "The opening says synchronization is incomplete instead of explaining that significant divergence requires a full synchronization. The final sentence also has broken gender agreement unrelated to the c"
+    }
+  ],
+  "summary_notes": "Most format tokens and the Latin script are preserved. The most serious issues are malformed legal markup, leaked context in the optional badge, Spanish-only strings, and mistranslations affecting cancellation, order status, and synchronization. Shared vocabulary and plausible Aragonese variants were not treated as errors merely for resembling Spanish. No count-agreement penalty was applied to the six single-form rows. The tier reflects the numeric thresholds only.",
+  "defect_counts": {
+    "critical": 5,
+    "major": 5,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "5 critical defect(s) on row(s) 10, 16, 19, 25, 28 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:33:24.332Z",
+  "judge_usage": {
+    "input": 3843,
+    "output": 2245,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 1003,
+    "totalTokens": 6088,
+    "cost": {
+      "input": 0.007685999999999999,
+      "output": 0.02245,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.030136,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

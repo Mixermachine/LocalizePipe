@@ -1,0 +1,33 @@
+{
+  "target_tag": "ar-MA",
+  "gemma_code": "ar-MA",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:17:53.804Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to a critical placeholder knockout where required ICU tokens ('#') were completely omitted in fmt_icu_items. Additionally, button microcopy conventions were violated (btn_discard translated as a question sentence rather than an action verb), and grammatical gender agreement errors occurred in form validation strings (err_password_rule).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_icu_items",
+    "err_password_rule",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Arabic script fidelity is solid and Standard Arabic localization conventions are generally respected. However, critical ICU placeholder syntax corruption in fmt_icu_items triggers a deterministic knockout. Noticeable microcopy issues include rendering an action button as an interrogative sentence and gender agreement errors in password validation."
+}

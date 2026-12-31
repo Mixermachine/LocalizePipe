@@ -1,0 +1,32 @@
+{
+  "target_tag": "zh",
+  "gemma_code": "zh-CN",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:37:42.141Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Placeholder and markup integrity failed the critical threshold because HTML <b> tags were stripped in legal_terms_html and replaced with book title marks, triggering a mandatory knockout despite fluent Chinese copy.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "fmt_relative_time",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Linguistic quality and UI naturalness are high with correct disambiguation of navigation and proximity terms. However, the model stripped HTML <b> tags in legal_terms_html and dropped the currency symbol in paywall_subscription_pricing, triggering a mandatory knockout."
+}

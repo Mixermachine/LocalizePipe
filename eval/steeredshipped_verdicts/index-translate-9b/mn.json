@@ -1,0 +1,150 @@
+{
+  "target_tag": "mn",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped placeholder %d%% corrupted to %d%, losing the literal percent; reported by deterministic slot check."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quotation mark around %3$s dropped; target starts with %3$s\" leaving unbalanced quote."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote around the account xliff tag dropped; %1$s content now unbalanced with trailing quote after хаяг."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Урвууг хаях is unnatural for UI microcopy; стандарт хэлбэр нь ноорог хаях/цоорхог хаях."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Агуулагдаж байна unnatural commerce wording; standard is Бэлэн байгаа/Агуулахад байгаа."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Ачаалах for Upload is confusing (means boot/upload mismatch); төхөөрөмж дээрх element reorder slightly distorts meaning."
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Амьт зурвас nonstandard; Дуут зурвас is the standard accessibility term."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "grammar_morphology",
+      "issue": "Дарахад дахин оролдно is awkward conditional chain; imperative Дахин оролдоорой fits button microcopy."
+    },
+    {
+      "id": "err_required",
+      "dimension": "grammar_morphology",
+      "issue": "Бөглөрөх ёстой is grammatical but stilted; заавал бөглөнө үү/бөглөх шаардлагатай is standard."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "grammar_morphology",
+      "issue": "Мэдээгдэлүүдийг идэвхжүүлэх has awkward plural accusative; Мэдэгдэл идэвхжүүлэх is cleaner."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped double percent %d%% reduced to single %d%; trailing percent corrupted."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quotation mark around search term dropped; stray closing quote remains (%3$s\" with no opening \")."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote around account name dropped; opening quote inside xliff tag missing, closing quote preserved."
+    },
+    {
+      "id": "err_required",
+      "dimension": "grammar_morphology",
+      "issue": "Misspelled verb form бөглөрөх (should be бөглөх)."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Урвууг хаях unnatural for Discard draft; standard UI term would be Ноорог хаях."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "e.g. omitted entirely; hint reads as bare example address."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Дарахад дахин оролдно awkward; natural microcopy is Дахин оролдохыг дарна уу."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "grammar_morphology",
+      "issue": "Hyphen join бодлого-д зөвшөөрч instead of proper dative attachment."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "локал хадгалах бааз is a calque; өөрчлөлт орлуулна truncates meaning of replace all local changes."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Escaped percent slot corrupted: source %d%% rendered as %d%, losing the literal percent sign."
+    }
+  ],
+  "summary_notes": "Deterministic slot corruption confirmed at fmt_percent_progress (%% lost). Two additional quote-corruption cases (fmt_search_results, account_delete_xliff_fmt) hurt markup integrity. Lexicon has a few unnatural picks (badge_stock, btn_discard, амьт зурвас); Cyrillic script is fully consistent throughout. Placeholders otherwise preserved including ICU plural and named tokens. | Cyrillic script consistent throughout. Two escaped/quote markup corruptions plus the flagged %% slot corruption drive placeholder score down; lexicon mostly solid with a few calques and one misspelled verb. | Cyrillic script fully faithful; most microcopy natural with correct imperative forms. Main losses: percent-slot corruption (fmt_percent_progress), unbalanced quotes in xliff/search strings, and a few lexical misses (Optional, Discard draft, e.g. hint).",
+  "overall_score": 7.7,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 8,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:53:00.929Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

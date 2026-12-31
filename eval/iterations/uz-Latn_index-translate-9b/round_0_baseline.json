@@ -1,0 +1,46 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:00:55.644Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation set suffered dual knockout failures: corrupted placeholder tokens ($s in paywall_subscription_pricing) and Cyrillic script contamination in status_offline ('Тордан узилиш') and fmt_currency_range ('дан', 'гача'). Additionally, multiple severe lexical errors occur in core UI labels, such as lbl_optional mistranslated as 'Iltimos' ('Please' instead of 'Ixtiyoriy'), btn_discard mistranslated as discarding an image ('Tasvirni'), and a hallucinated word 'Retsizga' for queue.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % b"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "status_offline",
+    "fmt_currency_range",
+    "lbl_optional",
+    "btn_discard",
+    "state_disabled_parenthetical",
+    "fmt_named_tokens",
+    "nav_close_verb"
+  ],
+  "summary_notes": "Cyrillic contamination breaches the uz-Latn script specification, alongside broken price formatting tokens. Severe lexical inaccuracies in standard mobile controls like 'Optional' and 'Discard draft' render the output unfit for production. Complex syntactic strings with positional reordering were mostly handled well, but microcopy quality is poor."
+}

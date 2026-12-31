@@ -1,0 +1,150 @@
+{
+  "target_tag": "my",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Leading/trailing quote marks around %3$s dropped/mangled: 'for \"%3$s\" rendered as '%3$s\"' — quotes unbalanced."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote dropped; stray '\"' after the first xliff:g tag breaks the sentence structure."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Sentence truncated: 'အစားထိုးမ' cuts off mid-word; final clause incomplete."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အချက်အလက်ရှိပါသည်' (information exists) is semantically wrong for 'In stock'; should be stock/inventory term."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Colloquial 'ပြန်လာခဲ့တာ ကြိုဆိုပါတယ်' mixes informal spoken register with the directive's polite UI standard."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Uses informal 'မင်း' (you) inconsistent with polite imperative UI register elsewhere."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'သိမ်းဆည်းပါ' acceptable but 'သိမ်းပါ' is the more natural concise UI form; slight verbosity."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အော့ဖ်လိုင်း' transliteration acceptable but inconsistent loanword rendering vs 'ဒေါင်းလုဒ်' elsewhere."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'အရင်' colloquial for 'ago'; 'အတန်ကြာပြီ' or standard '…မှ' phrasing more natural."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Adj-sense 'Close' (e.g. dialog label) rendered same as verb 'ပိတ်ပါ'; context-incorrect translation."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Keep editing' translated as imperative 'ဆက်လက်ပြင်ဆင်ပါ' — acceptable as button but literal."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Mistranslation: 'In stock' rendered as 'အချက်အလက်ရှိပါသည်' (has information/data) instead of stock-availability sense like 'ဆိုင်ရှိသည်'."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Last updated %s ago' rendered as '%s အရင်' which is unnatural; standard pattern is 'လွန်ခဲ့သော %s' or '%s ကျော်လွန်ခဲ့သည်'."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Uses informal second person 'မင်း' while the rest of the corpus uses polite register (သင်/ကျွန်ုပ်); inconsistent politeness level."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "Mixes colloquial spoken form 'ပြန်လာခဲ့တာ...ပါတယ်' with formal written register used elsewhere; register inconsistency."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "String truncated mid-sentence: ends 'အစားထိုးမ' (missing final ည် and sentence-closing particle), sentence incomplete."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Reordering is fine, but the closing double-quote of the source '%3$s' was dropped and no opening quote rendered: target shows stray '%3$s\"' with unbalanced quote punctuation."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source quotes around the xliff-wrapped account token are unbalanced in target: opening quote lost, stray closing quote placed after </xliff:g>."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening double quote around %3$s dropped; only closing quote present (%3$s\"), breaking symmetric quotation of the search term."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Quote placement corrupted: stray trailing quote after %1$s tag and missing opening quote before အကောင့်, misaligning punctuation with the source's quoted account name."
+    }
+  ],
+  "summary_notes": "Register mostly polite/consistent with directive, but colloquial forms slip in (fmt_greeting_single, fmt_named_tokens). Serious issues: truncated dialog_sync_conflict_long, dropped quote marks breaking placeholders in fmt_search_results and account_delete_xliff_fmt, and semantic error on badge_stock. Script fidelity high; occasional mixed register and awkward 'ago' phrasing. | Script fidelity is high throughout; all Myanmar script is well-formed with correct vowel signs. Main issues are lexical (badge_stock semantic error, informal/colloquial register mixing in fmt_named_tokens, fmt_greeting_single), one truncated long string (dialog_sync_conflict_long), and two quote-punctuation losses around placeholders (fmt_search_results, account_delete_xliff_fmt). Placeholder tokens themselves all verify intact. | Core script fidelity is strong with correct Myanmar Unicode throughout and no script substitution. Deterministic placeholders all verify, but quote-mark placement is broken in fmt_search_results and account_delete_xliff_fmt. Main weakness is register consistency: colloquial greeting, informal မင်း, and mistranslated commerce term badge_stock. Long sync dialog appears truncated at the tail.",
+  "overall_score": 7.3,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 0,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:53:51.364Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

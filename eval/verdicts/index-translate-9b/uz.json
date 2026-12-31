@@ -1,0 +1,36 @@
+{
+  "target_tag": "uz",
+  "gemma_code": "uz",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:10:19.252Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.4,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe script schizophrenia, randomly alternating between Uzbek Latin (14 strings) and Uzbek Cyrillic (11 strings) within the same dataset. Additionally, status_offline suffered from severe context/prompt leakage, btn_discard mistranslated 'draft' as 'tasvir' (image), and search_loading contained a misspelled/hallucinated verb form.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translation set is disqualified due to severe script inconsistency, mixing Latin and Cyrillic arbitrary across UI elements. Furthermore, status_offline leaks internal context prompt text into the UI, and btn_discard mistranslates draft as picture."
+}

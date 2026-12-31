@@ -1,0 +1,33 @@
+{
+  "note": "A_PM: per-model Icelandic directives, because the four families fail on different rows (9b one lexical gap, 27b meaning on long strings, 35b added markup tags on rows 5/7/28). This is the lever the four-family run identified and the earlier rounds never pulled.",
+  "arms": {
+    "A0": {
+      "is": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      },
+      "cnr-Latn": {
+        "text": "",
+        "axis": "baseline-none",
+        "words": 0
+      }
+    },
+    "A_PM": {
+      "is": {
+        "axis": "structural+meaning-per-model",
+        "textByFamily": {
+          "translategemma-27b": "Translate every clause of each source string into Icelandic and carry the full meaning of the whole sentence. Choose the verb that names the requested action precisely, and keep placeholder tokens exactly as written.",
+          "index-translate-35b": "Use only the markup tags that appear in the source, keeping each one exactly as written and in the same order, and translate the full sentence around them."
+        }
+      },
+      "cnr-Latn": {
+        "axis": "omission",
+        "textByFamily": {
+          "translategemma-27b": "Translate every clause of each source string into Montenegrin Latin, including short qualifiers and adverbs, and carry the full meaning of the whole sentence.",
+          "index-translate-35b": "Translate every clause of each source string into Montenegrin Latin, including short qualifiers and adverbs, and carry the full meaning of the whole sentence."
+        }
+      }
+    }
+  }
+}

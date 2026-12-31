@@ -1,0 +1,69 @@
+{
+  "target_tag": "co",
+  "gemma_code": "co",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:49:44.789Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from extensive language drift, with multiple dialogs and buttons output in standard Italian (dialog_delete_account, dialog_sync_conflict_long, btn_retry, lbl_optional) or French-influenced hybrids (legal_terms_html, state_disabled_parenthetical) instead of Corsican. Named placeholder tokens were corrupted ({username} converted to %s in fmt_named_tokens), ICU plural syntax was left untranslated, and several key actions were mistranslated (e.g. 'Chiusura' for modal dismissal, 'dialettu' for UI language, and 'fàttura' for editing).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently collapses into standard Italian or French code-switching rather than generating authentic Corsican. Critical UI actions and system prompts fail lexical disambiguation and natural mobile conventions. Multiple variable formats and named tokens are broken or left in English."
+}

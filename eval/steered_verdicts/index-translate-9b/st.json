@@ -1,0 +1,32 @@
+{
+  "target_tag": "st",
+  "gemma_code": "st",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:57:23.617Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.9,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.26,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several core UI actions and technical terms suffer from severe lexical hallucinations and polysemy errors: 'Save' is translated as 'Folosa' (download/lower), 'Turn on' as 'Ntlafatsa' (update), 'personal data' as 'bohahlauli ba botho' (personal tourism), and form 'field' as 'lebala' (sports pitch/open courtyard). Additionally, 'lbl_optional' is rendered as the nonsensical token 'Ongaka', and 'state_disabled_parenthetical' loses its negation ('ha e sebetsa').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_search_results",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard conversational templates and placeholder formatting are handled well, critical mobile microcopy is severely degraded by dictionary mismatches and hallucinations. High-impact errors such as translating 'personal data' as 'tourism' and inversion of disabled states prevent a production-ready rating."
+}

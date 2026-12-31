@@ -1,0 +1,40 @@
+{
+  "target_tag": "sw",
+  "gemma_code": "sw",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:18:12.383Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical ICU syntax corruption in fmt_icu_items triggered an automatic knockout. Additionally, the translation suffers from severe false friends ('Hesabu' for user account), nonsensical vocabulary ('Mwepesi sasa' for 'Active now', 'folio' for queue, 'kujarua' for retry), and morphosyntactic errors.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_active",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "btn_retry",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model corrupts ICU syntax by omitting '#' tokens and commits major lexical blunders such as translating 'account' as arithmetic ('Hesabu') and hallucinating non-words like 'kujarua'. While Latin script fidelity is intact and close/nearby disambiguation succeeded, critical mobile UI actions and noun class agreements are unreliable."
+}

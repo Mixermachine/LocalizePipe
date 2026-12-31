@@ -1,0 +1,41 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:08:58.670Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Deterministic pre-check failed due to corrupted placeholder syntax in fmt_greeting_single (%s altered to %1$s). In addition, untranslated Russian text ('Шаг %1$d из %2$d') leaked into fmt_onboarding_step, triggering script/language drift penalties.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%s], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "Bashkir morphology and case affixation are generally handled well, including positional argument suffixes. However, placeholder mutation in fmt_greeting_single and Russian language leakage in onboarding step indicators severely breach pipeline integrity."
+}

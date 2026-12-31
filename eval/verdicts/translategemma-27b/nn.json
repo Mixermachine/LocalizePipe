@@ -1,0 +1,41 @@
+{
+  "target_tag": "nn",
+  "gemma_code": "nn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:28:36.421Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption occurred in paywall_subscription_pricing, where the variable token '%s' was dropped and replaced with hardcoded text. Additionally, there are multiple instances of Bokmål lexical leakage ('Lukk', 'fortsette', 'uleste', 'Velkommen') and a grammatical passive error ('kan ikkje angre').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation suffered a critical placeholder knockout by dropping '%s' in favor of hardcoded pricing. It also exhibits substantial Bokmål contamination in vocabulary and inflection, along with a passive voice failure in dialog_delete_account."
+}

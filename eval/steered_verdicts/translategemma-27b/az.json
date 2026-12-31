@@ -1,0 +1,45 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:02:22.370Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Critical placeholder corruptions occurred in fmt_currency_range (%$.2f syntax corruption) and fmt_percent_progress. Furthermore, fmt_percent_progress contains Cyrillic character contamination ('х' in 'Sinхronizasiya'), lbl_optional is mistranslated as 'İstənilən' ('any' instead of 'optional'), and dialog_sync_conflict_long ambiguously translates both 'Upload' and 'Download' as 'Yüklə'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_currency_range",
+    "lbl_optional",
+    "btn_discard",
+    "status_offline",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While morphological inflection and word order are handled reasonably well for Azerbaijani, severe variable corruptions break formatting tokens in price and progress strings. Cyrillic contamination is present in Latin text, and conflicting lexical choices create critical UX ambiguity between upload and download actions."
+}

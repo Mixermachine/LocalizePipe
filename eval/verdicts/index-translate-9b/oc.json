@@ -1,0 +1,29 @@
+{
+  "target_tag": "oc",
+  "gemma_code": "oc",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:05:29.676Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred in fmt_filesize_float and hint_email where the prompt context was translated and prepended into the output. In addition, the translations show French orthographic contamination ('Dernièra' instead of 'Darrièra'), literal calques ('Benvengut tornat'), and grammatical agreement errors ('Totes vòstres donadas' and corrupted participle 'desfaça').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "hint_email",
+    "fmt_greeting_single",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard short buttons and toggle labels are accurate, index-translate:9b leaked metadata explanations directly into multiple output strings. Grammatical agreement in compound dialogs and calqued greetings further degrade mobile UI quality."
+}

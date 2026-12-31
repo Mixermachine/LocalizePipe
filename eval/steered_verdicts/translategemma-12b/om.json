@@ -1,0 +1,67 @@
+{
+  "target_tag": "om",
+  "gemma_code": "om",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:07:15.561Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe placeholder corruption dropped placeholders entirely in dialog_sync_conflict_long and hallucinated a token in err_password_rule. The translation suffers from catastrophic semantic breakdowns, bizarre lexical hallucinations (translating 'order' as medicine 'qoricha', both 'Upload' and 'Download' as stomach 'Garaa', and 'Active' as root 'Hundee dha'), untranslated English, and lexical drift from Somali ('waxaaga').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Oromo translations exhibit pervasive semantic collapse, rendering UI elements unintelligible or absurdly mistranslated. Critical placeholder errors corrupt navigation and dialog logic. Somali lexical interference and broken morphology make the output unsuitable for production use."
+}

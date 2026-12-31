@@ -1,0 +1,168 @@
+{
+  "target_tag": "hi",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 7.85,
+  "overall_score": 8.95,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "button phrased as a question",
+      "note": "The discard button reads like another confirmation prompt rather than the action that discards the draft."
+    },
+    {
+      "row": 7,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "रद्द करें means Cancel, not Close; it implies canceling an operation rather than simply dismissing the modal."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "awkward attribution",
+      "note": "अपलोड किया: %s reads like an incomplete clause and does not clearly label the name as the uploader."
+    },
+    {
+      "row": 13,
+      "severity": "major",
+      "kind": "reversed step counts",
+      "note": "The Hindi wording puts the current step before में से, where the total belongs, and makes the total read as the selected step."
+    },
+    {
+      "row": 16,
+      "severity": "minor",
+      "kind": "stiff register",
+      "note": "अपठित is correct but bookish for a compact message notification."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "inventory nuance",
+      "note": "The target says the items are currently available but does not explicitly say this is the stock remaining."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "misleading email example",
+      "note": "The localized address drops the reserved example.com domain and suggests a Unicode address format that the field may not accept."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "ambiguous password rule",
+      "note": "8 अक्षरों can be read as eight letters plus a digit, whereas the source requires eight characters total, including at least one digit."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "stiff confirmation copy",
+      "note": "खाता हटाना? is an awkward confirmation title, and यह क्रिया पूर्ववत नहीं की जा सकती is unnecessarily formal for a mobile alert."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "kind": "unclear permission scope",
+      "note": "The placement of ऐप उपयोग करते समय obscures that access is limited to when the user is using the app. The question also asks about preference rather than permission."
+    },
+    {
+      "row": 25,
+      "severity": "major",
+      "kind": "possessive grammar",
+      "note": "हमारे सेवा की शर्तों is grammatically malformed in a user-facing legal disclaimer."
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "omitted interaction cue",
+      "note": "The target says to retry but omits the tap instruction, which helps identify the prompt as interactive."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "stiff progress copy",
+      "note": "%d%% पूर्ण is unnecessarily formal for a live sync indicator."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "unpaired quotation mark",
+      "note": "The opening quote before %3$s is missing, leaving a dangling closing quote in the visible search banner. The placeholder itself is intact."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "The repeated पर makes the tap instruction clumsy, and सुरक्षित रहे suggests protection rather than keeping a song in the library."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "literal confirmation wording",
+      "note": "क्या आप निश्चित हैं? is understandable but stilted in a mobile confirmation dialog."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "imprecise accessibility label",
+      "note": "वर्तमान स्थिति can mean current status and does not clearly identify the value as the playback position."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "case marking",
+      "note": "खाता … को incorrectly combines the direct form खाता with को. The passive sentence can omit को and retain खाता."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "omitted sync requirement",
+      "note": "The warning never states that a full synchronization is required. The download clause also says local changes will be changed rather than clearly stating that they will be overwritten."
+    }
+  ],
+  "summary_notes": "Devanagari fidelity is strong, and all verified placeholders and markup are intact. Most short labels are usable, but several action labels, instructions, and warnings need revision before shipping. The unmatched quote in row 31 is visible punctuation, not a token or markup defect. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 10,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T08:04:02.227Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

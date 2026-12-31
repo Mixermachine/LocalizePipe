@@ -1,0 +1,32 @@
+{
+  "target_tag": "ig",
+  "gemma_code": "ig",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:42:20.020Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.1,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.46,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical semantic inversions and awkward machine translation artifacts undermine usability. Most notably, 'Save changes' was translated as 'Hichapụ mgbanwe' (Delete/erase changes), 'Turn on' was translated as a literal calque ('Tụgharịa ọkụ'), and several UI verbs ('abụrụla' for shipped, 'edebe' for replace) distort the intended functionality.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "fmt_named_tokens",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Technical formatting and placeholder integrity are completely preserved. However, critical UI actions suffer from dangerous lexical inversions, including translating save as delete and replace as keep. The translations require substantial post-editing before production use."
+}

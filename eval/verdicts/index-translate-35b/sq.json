@@ -1,0 +1,29 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:16.214Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.58,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation dropped into ACCEPTABLE due to multiple severe issues: context leakage in dialog_delete_account where prompt metadata was translated into the UI string, a semantic reversal in fmt_plural_unread ('të lexuara' means read rather than unread), basic gender agreement failure in err_required ('Ky fushë' instead of 'Kjo fushë'), and redundant phrasing in fmt_filesize_float.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While short action verbs and ICU patterns are handled accurately, the model exhibits prompt context leakage in dialog_delete_account and inverted the meaning of unread in fmt_plural_unread. Basic agreement errors like 'Ky fushë' further degrade UI quality."
+}

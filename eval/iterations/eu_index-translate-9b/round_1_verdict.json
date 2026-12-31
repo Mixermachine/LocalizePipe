@@ -1,0 +1,56 @@
+{
+  "target_tag": "eu",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.3,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 7.4,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "lbl_optional",
+      "severity": "CRITICAL",
+      "issue_type": "MISTRANSLATION",
+      "description": "Translated 'Optional' as 'Oparioa' (non-word resembling 'opari' / gift) instead of 'Aukerakoa' or 'Hautazkoa'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "severity": "CRITICAL",
+      "issue_type": "HALLUCINATION",
+      "description": "Fabricated the word 'Kontraseguruak' (spurious blend of Spanish 'contraseña' and 'seguru') instead of standard Basque 'Pasahitzak'."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "severity": "HIGH",
+      "issue_type": "MISTRANSLATION",
+      "description": "Translated 'queue' as 'iruzkinak' (comments) and used corrupted 'desaktatuta' instead of 'desgaituta' or 'desaktibatuta'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "severity": "HIGH",
+      "issue_type": "MISTRANSLATION",
+      "description": "Used corrupted loan terms 'Sinergizazio' (synergy instead of synchronization) and 'base deata lokala' (mangled Spanish calque instead of 'datu-base lokala')."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "severity": "MEDIUM",
+      "issue_type": "UNNATURAL_PHRASING",
+      "description": "'Ezin da itzuli' means 'cannot be returned/translated'; 'ezin da desegin' is the established UI term for 'cannot be undone'."
+    },
+    {
+      "string_id": "nav_tab_profile",
+      "severity": "LOW",
+      "issue_type": "GRAMMAR",
+      "description": "Used indeterminate root 'Profil' instead of determinate citation form 'Profila' standard for Basque navigation tabs."
+    }
+  ],
+  "review_notes": "Placeholder and markup preservation is flawless, including proper hyphenated declension suffixes on variables. However, the model exhibits severe lexical hallucinations and Spanish interference on common UI terminology ('oparioa', 'kontraseguruak', 'base deata')."
+}

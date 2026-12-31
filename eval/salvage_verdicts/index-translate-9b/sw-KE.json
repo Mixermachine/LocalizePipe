@@ -1,0 +1,44 @@
+{
+  "target_tag": "sw-KE",
+  "gemma_code": "sw-KE",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:30:41.852Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model suffered critical placeholder corruption in ICU syntax, alongside severe lexical mistranslations and morphological failures: translating 'Active now' as 'Mwepesi sasa' ('light/fast now'), 'views' as 'Angalizo' ('caution/notice'), 'account' as 'Hesabu' ('math/bill'), and confusing 'Upload' with 'Pakua' (download). Additionally, it generated non-existent verb formations and typos like 'kujarua' instead of 'kujaribu' and 'kujiaribia'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations exhibit fatal terminology confusion, notably translating 'account' as 'Hesabu' and inverting upload/download in critical dialogues. Swahili noun class concordance repeatedly breaks down, with malformed verbs like 'kujiaribia' and 'ukitopatikana'. ICU syntax integrity was violated by stripping the hash placeholder."
+}

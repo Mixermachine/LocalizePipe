@@ -1,0 +1,46 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:06:15.997Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered from critical script contamination, arbitrarily alternating between Latin and Cyrillic scripts throughout the UI and even mixing scripts within single strings (e.g. Cyrillic 'од' in Latin sentences). It also frequently drifted into Serbian Ekavian forms (e.g., 'obaveštenja', 'primer', 'zameniće') instead of the Ijekavian standard required for sr-ME, alongside grammatical calques and spelling errors.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "hint_email",
+    "nav_tab_profile",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The batch fails due to disruptive script oscillation between Latin and Cyrillic, including mixed-script sentences. It consistently mixes Ekavian and Ijekavian orthography while introducing grammatical calques like 'pretražuje za' and missing punctuation."
+}

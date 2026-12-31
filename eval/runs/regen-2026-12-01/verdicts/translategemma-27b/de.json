@@ -1,0 +1,140 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 9.23,
+  "overall_score": 9.38,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 15,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward word order",
+      "kind_class": "placeholder_or_markup",
+      "note": "The timestamp is clear, but „Zuletzt vor %s aktualisiert“ reads more naturally."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency corruption",
+      "kind_class": "placeholder_or_markup",
+      "note": "The source dollar sign is lost and replaced with a euro sign. German formatting may move the currency symbol, but it must not change the currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward status phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "„Synchronisiere…“ reads like a clipped first-person statement. „Wird synchronisiert …“ is more natural for a system status. The escaped percent sign is intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "abbreviation punctuation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The German abbreviation „Min.“ is missing its period. Both time placeholders are intact."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "playback context mistranslation",
+      "kind_class": "other",
+      "note": "„Während eines Radiosenders“ does not express that radio playback is in progress, and „Mischung“ is not idiomatic for a music mix."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement and omission",
+      "kind_class": "plural_agreement",
+      "note": "„Audiostream“ is masculine and requires „einem“ here. The translation also omits that the stream is sought on the internet."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "stilted alert phrasing",
+      "kind_class": "other",
+      "note": "„Die Sprachänderung führt zum Schließen der App“ is understandable but unnecessarily bureaucratic for a short confirmation dialog."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "account action ambiguity",
+      "kind_class": "other",
+      "note": "„Von … gelöscht“ can imply that the app deletes the account itself. The source says the account is removed from the app; the confirmation should preserve that distinction."
+    }
+  ],
+  "summary_notes": "Most strings read naturally in German and retain their placeholders and markup. The price string changes the currency, and the account removal warning risks implying deletion. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 4
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:32:45.683Z",
+  "judge_usage": {
+    "input": 3841,
+    "output": 1022,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 340,
+    "totalTokens": 4863,
+    "cost": {
+      "input": 0.007682,
+      "output": 0.010220000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.017902,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "d3eac18a6c5e0fce9386c5fdeb9c67ebd361d2ef290a88655e2e3bdde54392ae",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

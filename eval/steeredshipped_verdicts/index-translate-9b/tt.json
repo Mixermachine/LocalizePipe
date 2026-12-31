@@ -1,0 +1,150 @@
+{
+  "target_tag": "tt",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 9
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian borrowing 'Проектне' instead of Tatar 'Кәгазьне/төзәтмәне ташла'"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian borrowing 'Пароль' instead of Tatar 'серсүз'"
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian borrowing 'поле' instead of Tatar 'куллану мәйданы'"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Сезимгә' (to feeling) — mistranslation of 'queue'; should be 'тәртипкә/очередьга өстәү'"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "grammar_morphology",
+      "issue": "'нумарлы' nonstandard; should be 'номерлы'"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "'Кайтадан рәхим ит' unidiomatic; expected 'Кайтканыңа рәхим ит' or 'Кабат рәхим ит'"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped opening quote before %3$s; only one quotation mark retained"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing opening quotation mark before xliff:account tag present in source"
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loanword 'поле' instead of Tatar 'кыр' or 'мәйдан'."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loanword 'пароль' instead of Tatar 'серсүз'."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Складында бар' is Russian-calque; natural UI would be 'Калдыкта бар' or 'Бар'."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Сезимгә' is not natural Tatar for 'queue'; should be 'Очеркага өстәү'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Белдirmәләр' is standard; 'Белгеләнешләрне кабызыгыз' is heavy for a toggle microcopy; 'Кабызу' fits but full imperative is verbose for toggle label."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Проектне ташла' awkward for 'Discard draft'; 'Черновикны ташлагыз' or 'Ташла' reads better; inconsistent verb register (infinitive vs imperative across buttons)."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Үзгәрешләрне саклау' uses infinitive while sibling strings use imperatives; inconsistent register for a Save button."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Кайтадан рәхим ит' is unnatural; standard greeting is 'Тагын кайтканыгыз өчен рәхим ит'."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Түзәтүне дәвам ит' is unidiomatic; 'Түзәтүне дәвам итегез' is the standard imperative form."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ябу мөмкин' calque of 'cancel anytime'; natural is 'теләсә кайчан гамәлдән чыгарып була'."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "Possessive suffix with proper noun '%1$sның' is acceptable but 'цифрлы идентификациясе яңадан көйләнде' reads as machine-calque; verb agreement fine but awkward compound."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "'%3$s\" өчен' drops the opening quotation mark and trailing dash-word order 'нәтиҗәнең %1$d-се' is stilted; missing source closing context."
+    }
+  ],
+  "summary_notes": "Placeholders and xliff tags all preserved; deterministic check passed. Main quality losses are unassimilated Russian lexical borrowings (проект, пароль, поле), one semantic mistranslation (queue→feeling), and minor punctuation/markup drift on quoted tokens. Script is full Cyrillic, mostly consistent morphology with a few unidiomatic forms. | All Cyrillic, no Latin-mix, placeholders pass deterministic checks. Main weaknesses: Russian loanwords (пароль, поле, склад), inconsistent button register (infinitive vs imperative), unnatural calques in confirmation/idiom slots, one dropped opening quote in fmt_search_results, wrong ICU plural form 'элементы', and added context ('тәэминат системасыннан') in the xliff account string. | Overall solid Tatar Cyrillic with good placeholder/token discipline and mostly natural UI register. Main flaws: several Russian loanwords left raw ('поле', 'склад', 'проект'), one semantic verb mismatch ('йөкләгез' for a completion notice, 'ябу' for cancel), awkward ordinal/ablative constructions in a few strings, and unbalanced quotes in fmt_search_results.",
+  "overall_score": 7.5,
+  "tier": "GOOD",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 9
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:56:08.304Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

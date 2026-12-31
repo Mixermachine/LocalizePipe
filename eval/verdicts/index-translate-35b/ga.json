@@ -1,0 +1,32 @@
+{
+  "target_tag": "ga",
+  "gemma_code": "ga",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:48:16.831Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.62,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model demonstrates significant grammatical breakdowns in complex syntax, missing initial mutations (urú after 'lenár'), unelided possessives ('do uimhir' instead of 'd'uimhir'), and hallucinated context words ('an fotha' in fmt_relative_time). Additionally, it confuses 'fógraíochtaí' (advertisements) with notifications and produces garbled syntax in validation and confirmation strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Short simple strings and disambiguated verbs are translated well, but multi-clause sentences suffer from severe grammatical deformation. Initial mutations (eclipsis), gender-based article usage, and elision are frequently handled incorrectly. Lexical accuracy also falters on technical UI domain terms like notifications."
+}

@@ -1,0 +1,106 @@
+{
+  "target_tag": "sl",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.45,
+  "scores": {
+    "placeholder_markup_integrity": 2,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "MARKUP_CORRUPTION",
+      "description": "Hallucinated placeholder '%s' inside opening HTML tag '<b%s>', leaving tags malformed and unbalanced."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "SYNTAX_TRUNCATION",
+      "description": "Closing tag truncated to '</a', causing unclosed HTML anchor syntax."
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "issue_type": "PLACEHOLDER_DROPPED",
+      "description": "Currency symbols dropped entirely from range format."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "LEXICAL_MISTRANSLATION",
+      "description": "Translated 'unread messages' as 'neprenesenih sporočil' (undownloaded/untransferred) instead of 'neprebranih sporočil'."
+    },
+    {
+      "string_id": "fmt_named_tokens",
+      "issue_type": "GRAMMATICAL_AGREEMENT",
+      "description": "Number and gender mismatch: 'vaša naročila št. ... je bilo odposlano' combines plural/feminine with singular neuter verb."
+    },
+    {
+      "string_id": "err_password_rule",
+      "issue_type": "GENDER_AGREEMENT",
+      "description": "Neuter noun 'geslo' paired with masculine adjective 'dolg' instead of 'dolgo'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "INFLECTION_ERROR",
+      "description": "Incorrect demonstrative case/gender 'tem napravi' instead of feminine locative 'tej napravi'."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "issue_type": "CASE_GOVERNMENT",
+      "description": "Negated passive construction requires genitive 'Tega dejanja ni mogoče razveljaviti', not nominative/accusative 'To dejanje'."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "UI_PUNCTUATION_INCONSISTENCY",
+      "description": "Unwarranted terminal periods appended to microcopy action buttons and status labels."
+    }
+  ],
+  "review_notes": "Knockout triggered by corrupted HTML markup and truncated tags in legal_terms_html and markup_inline_link. In addition to severe markup failures, the translation suffers from critical grammatical agreement mismatches (gender and number errors), case government slips under negation, and a lexical mistranslation of 'unread' as 'neprenesenih'."
+}

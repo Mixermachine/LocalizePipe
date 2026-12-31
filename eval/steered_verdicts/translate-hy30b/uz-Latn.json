@@ -1,0 +1,45 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:59:42.448Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.58,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set suffered from variable token corruption, several critical lexical hallucinations, and severe mistranslations. Notable errors include translating 'app' as 'iloningizga' (snake), 'subscriptions' as 'oborotlaringiz' (financial turnover), 'draft' as 'kelib chiqgan matn', and 'ago' as 'avlodan' (generation).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "markup_inline_link",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The model exhibited severe semantic and morphological degradations alongside placeholder syntax corruption in fmt_filesize_float. Critical UI strings contained hallucinated vocabulary such as 'iloningizga' (snake) for application and 'taklit qildi' (imitated) for invited. While Latin script conventions were maintained, the translation quality is unusable for production."
+}

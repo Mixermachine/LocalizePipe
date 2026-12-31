@@ -1,0 +1,125 @@
+name: UI E2E Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "build.gradle.kts"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+      - "eval/scripts/check_ui_test_results.js"
+      - "eval/scripts/ocr_audit_screenshots.js"
+      - "eval/scripts/audit_ui_ide_logs.js"
+      - ".github/workflows/ui-tests.yml"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ui-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ui-tests:
+    name: UI E2E (IDE ${{ matrix.ide }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ide: "2026.1"
+            java: "21"
+            task: testUi
+            results: build/test-results/testUi
+            reports: build/reports/tests/testUi
+            screenshots: build/reports/ui-test-screenshots/testUi
+          - ide: "2026.3.2"
+            java: "25"
+            task: testUiCurrent
+            results: build/test-results/testUiCurrent
+            reports: build/reports/tests/testUiCurrent
+            screenshots: build/reports/ui-test-screenshots/testUiCurrent
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Preflight diagnostics
+        run: |
+          set -euo pipefail
+          free -h
+          nproc
+          if ! command -v xvfb-run >/dev/null 2>&1 || ! command -v openbox >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1 || ! command -v wmctrl >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb openbox tesseract-ocr xdotool wmctrl
+          fi
+          xvfb-run --help | head -5
+          tesseract --version | head -1
+          node --version
+          ./gradlew --version
+
+      - name: Create rerun freshness marker
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          date +%s > build/ui-e2e-start-marker
+
+      - name: Run UI E2E suite (${{ matrix.ide }})
+        env:
+          TASK: ${{ matrix.task }}
+        run: >-
+          xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24"
+          bash -c 'openbox >/dev/null 2>&1 & exec ./gradlew "$TASK" --rerun-tasks --no-configuration-cache --console=plain'
+
+      - name: Verify JUnit XML, freshness, and screenshot evidence (${{ matrix.ide }})
+        if: always()
+        run: >
+          node eval/scripts/check_ui_test_results.js "${{ matrix.results }}" --mode mock
+          --screenshots "${{ matrix.screenshots }}" --min-screenshots 17
+          --since-file build/ui-e2e-start-marker --allow-nonwindows-crop-fallback
+
+      - name: OCR screenshot sanity audit (${{ matrix.ide }})
+        if: always()
+        run: node eval/scripts/ocr_audit_screenshots.js "${{ matrix.screenshots }}"
+
+      - name: Verify retained raw IDE logs (${{ matrix.ide }})
+        if: always()
+        run: >
+          node eval/scripts/audit_ui_ide_logs.js "${{ matrix.screenshots }}/raw_logs"
+          --since-file build/ui-e2e-start-marker
+
+      - name: Upload UI E2E diagnostics (${{ matrix.ide }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-e2e-ide-${{ matrix.ide }}
+          if-no-files-found: ignore
+          path: |
+            ${{ matrix.reports }}/
+            ${{ matrix.results }}/
+            ${{ matrix.screenshots }}/
+            out/ide-tests/tests/**/log/
+            out/ide-tests/tests/**/reports/
+            out/ide-tests/tests/**/snapshots/
+            out/artifacts/

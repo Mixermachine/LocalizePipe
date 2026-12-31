@@ -1,0 +1,166 @@
+{
+  "target_tag": "fi",
+  "scores": {
+    "lexical_ui_naturalness": 7.7,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "pure_linguistic_score": 7.925,
+  "overall_score": 8.45,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "misspelling",
+      "note": "The standard spelling is “netissä,” not “nettissä.”"
+    },
+    {
+      "row": 11,
+      "severity": "major",
+      "kind": "wrong speech act",
+      "note": "“Lataa” reads as a command to upload or download, not as credit to the person who uploaded the video."
+    },
+    {
+      "row": 12,
+      "severity": "major",
+      "kind": "fragile case endings",
+      "note": "The fixed endings on the invitee and destination do not work with arbitrary names. In particular, “:ään” cannot serve as a general destination ending."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "awkward permission wording",
+      "note": "Repeating “sovellus” in an impersonal construction makes the permission prompt stilted and leaves the user’s role implicit."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "currency replaced",
+      "note": "The dollar symbol was replaced with a euro symbol. Moving the symbol is permitted; changing the currency is not."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both pairs of required <b> tags are missing. “Jatkaaksesi, hyväksyt” also reads as purpose rather than as agreement by the act of continuing.; tag-count-mismatch"
+    },
+    {
+      "row": 27,
+      "severity": "major",
+      "kind": "broken action prompt",
+      "note": "“Yrit” is an incomplete verb form, and the construction does not connect tapping with retrying."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "percentage typography",
+      "note": "Standard Finnish puts a space between the number and the percent sign. The escaped percentage token itself is intact."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "kind": "wrong count relation",
+      "note": "The Finnish describes a range from one result count to another, rather than a displayed count out of a total."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "malformed range wording",
+      "note": "The row is flagged by the deterministic report, but both %.2f tokens and both dollar signs are visible. The textual defect is the redundant combination of “Alkaen” with a spaced hyphen for the range."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "awkward instruction",
+      "note": "The phrasing makes the heart sound as if it were inside the song, rather than a control associated with the song."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "unsupported specificity",
+      "note": "“Julkaisupäivä” specifies a release date, while “Release” and the supplied context do not establish that the second value is a date."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "imprecise streaming terminology",
+      "note": "“Äänilähetys” suggests a broadcast rather than a stream, and the explicit reference to internet availability is omitted."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "vague playback wording",
+      "note": "“Nykyinen kohta” is understandable but vague for a screen-reader label identifying the current playback position."
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "security meaning changed",
+      "note": "“Palautettu” suggests the identity was restored, not reset. That distinction matters in a warning about changed identity keys."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "overwrite direction reversed",
+      "note": "The download warning says local changes overwrite remote data, when downloading actually replaces local changes. The clause “ovat eroavat” is also ungrammatical, and “tuotteella” wrongly implies that "
+    }
+  ],
+  "summary_notes": "Most short labels and buttons are natural standard Finnish, and no script defects were found. The most consequential failures are the currency substitution, missing legal markup, misleading security alert, and reversed download warning. The deterministic flag on row 35 does not correspond to visible loss of a placeholder or currency symbol. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 8,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 25 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T11:16:39.251Z",
+  "judge_usage": {
+    "input": 3916,
+    "output": 1792,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 620,
+    "totalTokens": 5708,
+    "cost": {
+      "input": 0.007832,
+      "output": 0.017920000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.025752000000000004,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

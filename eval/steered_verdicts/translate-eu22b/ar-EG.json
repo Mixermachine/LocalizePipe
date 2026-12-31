@@ -1,0 +1,71 @@
+{
+  "target_tag": "ar-EG",
+  "gemma_code": "ar-EG",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:47:17.829Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set suffered severe token corruption and model degradation defects: fmt_positional_reorder devolved into an infinite character repetition loop omitting positional arguments; fmt_update_release_notes dropped version argument %1$s and truncated content; dialog_sync_conflict_long leaked multi-line conversational commentary and duplicated tokens into the string; and fmt_percent_progress was left entirely untranslated in English.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found [%1$s]"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%2$s]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%2$d",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%1$s,%2$d,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_positional_reorder",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standalone UI labels show acceptable Arabic terminology, the run is disqualified due to severe placeholder corruption, an infinite character repetition loop, an untranslated English string, and explanatory markdown notes injected into production copy."
+}

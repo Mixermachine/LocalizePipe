@@ -1,0 +1,35 @@
+{
+  "target_tag": "cnr-Latn",
+  "gemma_code": "cnr-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:03:26.298Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 8.39,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "The tier is capped at ACCEPTABLE due to placeholder integrity issues flagged during pre-check (% z whitespace in fmt_percent_progress). Quality is further degraded by Ekavian Serbian dialect drift in several strings (e.g., 'primer', 'zamenićete', 'izmene' instead of Ijekavian 'primjer', 'zamijenićete', 'izmjene'), an unclosed quote in fmt_search_results, and untranslated English in btn_discard ('draft').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "hint_email",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translations are generally comprehensible and grammatically sound, but the rating is capped due to variable corruption in the progress percentage string. The model also exhibits Serbian Ekavian intrusions rather than adhering strictly to Montenegrin Ijekavian orthography, along with a few minor UI calques."
+}

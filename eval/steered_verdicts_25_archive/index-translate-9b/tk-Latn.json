@@ -1,0 +1,30 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:21:22.766Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.62,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation exhibits recurrent morphological corruptions, hallucinated terminology, and ungrammatical verb forms. Notable failures include broken morphology ('oka mändi' instead of 'okalmadyk', 'Gözlegýär' instead of 'Gözleýär/Gözlenýär', and 'belgiziňizi' instead of 'belgiňizi'), semantic drift ('ätiýaçlyk' for spare stock, 'bellikler' for notifications), and a hallucinated noun with broken syntax in the permission dialog ('Ulag programma... rugsat beriňmi?').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Latin script adherence and placeholder safety are solid. Severe morphological and lexical glitches undermine overall quality, notably non-words like 'Gözlegýär' and 'oka mändi'. Permission prompt introduces unprompted hallucinated vocabulary and broken grammar."
+}

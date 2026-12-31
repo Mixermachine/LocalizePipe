@@ -1,0 +1,170 @@
+{
+  "target_tag": "bg",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 9,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.56,
+  "overall_score": 9.24,
+  "tier": "EXCELLENT",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "button wording",
+      "kind_class": "commentary",
+      "note": "„Изхвърлете черновата“ sounds like an instruction to throw away a physical object rather than a standard action in a discard dialog."
+    },
+    {
+      "row": 3,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "toggle wording",
+      "kind_class": "commentary",
+      "note": "„Включете известията“ reads as an instruction; „Известия“ would be more natural as the label for a switch."
+    },
+    {
+      "row": 11,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "corrupted word",
+      "kind_class": "other",
+      "note": "„Затовено“ is not a recognizable rendering of 'Uploaded'; the uploader attribution should read „Качено от“."
+    },
+    {
+      "row": 16,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "mixed script",
+      "kind_class": "other",
+      "note": "„nepрочетени“ begins with Latin letters and misspells the Bulgarian word „непрочетени“."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "broken permission question",
+      "kind_class": "other",
+      "note": "„Позволете ли“ incorrectly combines an imperative with a question particle, and „да достига до местоположението“ is not idiomatic for location access."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "cancellation wording",
+      "kind_class": "commentary",
+      "note": "„Отменете по всяко време“ reads like an instruction to cancel rather than an assurance that the subscription can be canceled at any time."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward legal phrasing",
+      "kind_class": "other",
+      "note": "„С продължаването си“ is a stiff calque; „Като продължите“ is more natural in a consent notice."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "The detached „%d%% завършена“ reads awkwardly as a progress label, although the percentage and its meaning are clear."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unpaired quotation mark",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. The query placeholder itself is intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "abbreviation punctuation",
+      "kind_class": "other",
+      "note": "The conventional Bulgarian abbreviation „мин.“ is missing its period, making the two time-unit abbreviations inconsistent."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward UI wording",
+      "kind_class": "other",
+      "note": "„Сърцето върху всяка песен“ is too literal and can suggest tapping the heart on every song rather than on any song the user wants to save."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unit typography",
+      "kind_class": "other",
+      "note": "The technical unit can stay in Latin script, but there should be a space between the value and the unit: „320 kbps“."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "misleading data terminology",
+      "kind_class": "other",
+      "note": "„Далечните ви данни“ suggests physically distant data and does not clearly identify the server data that Upload will overwrite."
+    }
+  ],
+  "summary_notes": "Most strings are clear and idiomatic, and all format tokens and markup are preserved. The most consequential defects are the malformed uploader label, the mixed-script typo, the broken location permission question, and unclear wording about cancellation and server-data overwrite. Count agreement was not penalized on the six single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 5,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-02T14:14:47.891Z",
+  "judge_usage": {
+    "input": 4029,
+    "output": 1765,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 771,
+    "totalTokens": 5794,
+    "cost": {
+      "input": 0.008058,
+      "output": 0.017650000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.025708,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "132690980d7b509a2917c17800a88d16223453c0cc26acb62d5af8e18113e1f0",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

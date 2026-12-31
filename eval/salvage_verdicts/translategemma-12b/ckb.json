@@ -1,0 +1,70 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T17:14:23.250Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from severe lexical failures, nonsensical literal translations, placeholder dropping/escaping defects, and script contamination. Key UI terms are completely wrong (e.g., 'Discard draft' translated as 'reason for rejection', 'In stock' as 'in the end', 'Close' as 'behind/go back', 'required' as 'forever needed', and account deletion asking literally to 'kill your account'). Furthermore, %1$s was omitted in dialog_sync_conflict_long, floating-point placeholders were corrupted to '%%.2f' in fmt_currency_range, and a Latin 'û' contaminated Arabic-script Sorani text in crypto_e2ee_identity_reset.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Sorani Kurdish output exhibits severe grammatical incoherence, comical semantic hallucinations, and UI microcopy breakdowns across short labels and multi-sentence dialogs. Placeholders are corrupted or dropped in numeric and database conflict strings. The model also introduces mid-token Latin script contamination in cryptographic security notices."
+}

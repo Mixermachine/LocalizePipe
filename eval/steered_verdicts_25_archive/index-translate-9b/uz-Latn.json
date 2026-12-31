@@ -1,0 +1,30 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:21:31.035Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.79,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation set failed the script fidelity check due to Cyrillic script contamination in multiple strings (e.g., 'Мавжуд', 'Тордан узилиш', and ICU plural values). Furthermore, lexical errors like translating 'draft' as 'tasvir' (image) in btn_discard, abrupt imperative phrasing ('Yop'), and faulty case governance in dialog permissions severely impair UI usability.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Multiple strings drifted into Cyrillic script despite the uz-Latn target tag. Discard draft suffers from a severe lexical error translating draft as image, and permission prompts exhibit case government errors. While placeholder integrity remained intact, script contamination triggers a hard knockout."
+}

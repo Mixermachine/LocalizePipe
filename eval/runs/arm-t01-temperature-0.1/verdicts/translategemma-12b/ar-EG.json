@@ -1,0 +1,134 @@
+{
+  "target_tag": "ar-EG",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.615,
+  "overall_score": 9.08,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "Imprecise stock status",
+      "note": "متاح is a usable availability badge, but it does not explicitly say the item is in stock."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "Status nuance",
+      "note": "متاح الآن suggests availability rather than indicating that the contact is currently active or online."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "kind": "Stilted word order",
+      "note": "The unmarked subject-first order is stiff in a short activity-feed item. دعا %1$s %2$s إلى %3$s flows more naturally and preserves all three arguments."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Awkward timestamp",
+      "note": "تم التحديث الأخير منذ %s is unnecessarily stiff; آخر تحديث منذ %s reads more naturally."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "ICU branch wording",
+      "note": "The ICU syntax is intact, but the other branch uses # عناصر for all counts routed to that branch, including values such as 0, 2, and 11, for which this wording is not grammatical in Arabic."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "Misleading email example",
+      "note": "The Arabic metasyntactic labels and underscores no longer demonstrate a conventional email address a user could recognize and imitate."
+    },
+    {
+      "row": 29,
+      "severity": "major",
+      "kind": "Broken progress phrasing",
+      "note": "The trailing %d%% تم is not a coherent standalone progress label, and جاري should be جارٍ in this construction. The %d and %% tokens themselves are intact."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "Currency slot mismatch",
+      "note": "The deterministic check flags the row: both dollar signs moved from before to after their corresponding %.2f specifiers. Both symbols and both specifiers are present, so this is a positioning mismatch"
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Wrong playback action",
+      "note": "قائمة التشغيل commonly reads as a playlist. The action adds the item to the playback queue, not to a playlist."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "Wrong audio terminology",
+      "note": "بدقة describes resolution or precision, not bitrate. The translation also omits that the stream is sought on the internet."
+    },
+    {
+      "row": 42,
+      "severity": "minor",
+      "kind": "Formal agreement",
+      "note": "In edited MSA, تمت إعادة تعيين is preferable to تم إعادة تعيين with the feminine verbal noun إعادة."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Ambiguous overwrite direction",
+      "note": "تحميل can be read as downloading, making it a risky label for the action that overwrites server data; رفع would make the direction clear. The first sentence also omits that the local database and the "
+    }
+  ],
+  "summary_notes": "Most strings read naturally in regional MSA, and Arabic script, format specifiers, and markup are well preserved. The most consequential issue is the ambiguous upload action in an irreversible synchronization dialog. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 7,
+    "minor": 6
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T10:34:16.609Z",
+  "judge_usage": {
+    "input": 3881,
+    "output": 1668,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 710,
+    "totalTokens": 5549,
+    "cost": {
+      "input": 0.007762,
+      "output": 0.01668,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024442,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

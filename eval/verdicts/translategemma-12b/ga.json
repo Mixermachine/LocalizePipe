@@ -1,0 +1,53 @@
+{
+  "target_tag": "ga",
+  "gemma_code": "ga",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:13:11.432Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The output suffers from severe linguistic degradation, including hallucinated non-words ('Iona', 'Cuirigh', 'Críoidh'), catastrophic lexical mistranslations ('Agallamh' [interview] for Searching, 'nuachtán' [newspaper] in relative time, 'Buntáiste' [advantage] for Policy), pervasive numeral-noun agreement failures, and placeholder/markup corruption.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model fails to generate viable Irish UI text, inventing non-existent words and introducing wild mistranslations such as 'interview' for searching and 'newspaper' for updates. Grammar is deeply broken across Irish initial mutations, numeral inflections, and verbal syntax. Additionally, placeholder formatting and HTML tags are corrupted."
+}

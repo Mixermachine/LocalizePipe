@@ -1,0 +1,150 @@
+{
+  "target_tag": "mg",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'Tahitra ny fanovana' uses noun, not imperative verb; should be 'Tahirizo ny fanovana'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Aoka ny fampandrenesana' means 'let notifications be', not 'Turn on notifications'; correct is 'Alefaso ny fampandrenesana'."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fahatonga' is not a natural close verb; 'Hidiana' or 'Katona' expected for the button context."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fahatonga' is not an established adjectival 'close' label in Malagasy UI."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fanokafana' (opening) mistranslates 'Release'; should be 'Famoahana'."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'mix mihira' is unidiomatic; 'mihira' means 'singing'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Download' rendered as 'Afidy' (put away) instead of 'Ampidino'; also untranslated French 'base de données' in Malagasy UI text."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'maha-olon-tsarobidin'i' is a garbled rendering of 'digital identity'; should be e.g. 'ny maha-izy azy ara-drafitra'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote after %3$s: 'ho an'ny \"%3$s' loses the source's trailing double-quote delimiter."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tahitra' is a noun (savings/storage), not the imperative 'Tehirizo' required for a button."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fandao' is a noun form, not imperative; 'sora-maso' is not a natural term for 'draft'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Aoka ny fampandrenesana' reads as 'let's not notifications'; toggle label should be action-oriented, e.g. 'Ampidiro ny fampandrenesana'."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fahatonga' means 'arrival', not 'Close'; wrong lexical choice for both close verb and adjective."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'mihira' means 'singing'; intended sense is 'playing' ('mandeha'/'mihetsika')."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'lohamilina' (mainframe) is wrong for 'server'; 'base de données' left in French untranslated; 'Ampidiro'/'Afidy' inconsistently render Upload/Download ('Afidy' means 'choose')."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Navao farany %s lasa izay' has awkward tense/aspect stacking for 'Last updated %s ago'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote after %3$s is dropped, corrupting the quoted-string markup around the placeholder."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Reported deterministic slot corruption; the xliff:id tokens and %1$s/%2$s appear intact but this string is flagged and must be verified downstream."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tahitra ny fanovana' is a noun form, not natural imperative microcopy; expected 'Tehirizo ny fanovana'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Fandao' is a noun; button should use imperative 'Ario'."
+    }
+  ],
+  "summary_notes": "Overall solid Malagasy with correct diacritics and preserved placeholders/markup (XLIFF tags and %s/%d tokens intact except fmt_search_results missing closing quote). Main issues: several non-imperative or mistranslated button/verb labels (btn_save, toggle_notif, nav_close_verb), lexical slips in UI terms (Release, Download), a garbled identity phrase, and one missing quote delimiter in fmt_search_results. | Good overall script fidelity and intact xliff/ICU/named-token markup, but several core UI verbs are wrong or noun-for-verb ('Tahitra', 'Fandao', 'Aoka', 'Fahatonga'), the sync dialog contains French residue and a mistranslated 'server', and fmt_search_results loses its closing quote. The xliff slot-corruption warning is deterministic noise and needs pipeline verification. | Systemic verb-form errors on action buttons (noun forms instead of imperatives) hurt UI naturalness. Semantic errors: toggle_notif negates meaning; sync dialog swaps Upload/Download. placeholder issue: fmt_search_results drops a closing quote; account_delete_xliff_fmt flagged by slot check. Script fidelity is solid, including ICU plural and apostrophe usage.",
+  "overall_score": 7.05,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 0,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:51:19.235Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

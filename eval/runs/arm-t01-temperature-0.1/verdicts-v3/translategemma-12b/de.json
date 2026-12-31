@@ -1,0 +1,134 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 8.95,
+  "overall_score": 9.255,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 7,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "«Abbrechen» implies canceling an operation rather than simply dismissing the dialog. Use «Schließen»."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "ambiguous status",
+      "note": "«Suchen…» can read as a search command rather than a loading state. «Suche läuft …» makes the ongoing action clear."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "kind": "lost nuance",
+      "note": "«Verfügbar» conveys availability but drops the remaining-stock emphasis. «Noch %2$d Artikel verfügbar» preserves it."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "misleading example",
+      "note": "The example marker is gone, and the added brackets may look like part of the expected input. «Z. B. name@example.com» is clearer."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "wordy permission prompt",
+      "note": "«Möchten Sie, dass … nutzen darf» is indirect for a permission dialog. «Darf die App während der Nutzung auf Ihren Standort zugreifen?» is more direct."
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both opening <b> tags are malformed as <b\">, and a stray quotation mark follows the second closing tag.; tag-mismatch"
+    },
+    {
+      "row": 29,
+      "severity": "major",
+      "kind": "wrong progress state",
+      "note": "«Synchronisiert» reads as completed, but this indicator describes an ongoing sync. Use «Synchronisierung läuft … %d%% abgeschlossen»."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "unclear results status",
+      "note": "«Anzahl:» sounds like a count label and does not clearly say that the first number is how many results are being displayed."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "kind": "wrong action",
+      "note": "«Änderungen beibehalten» promises to retain changes but does not tell users they will return to editing. Use «Weiter bearbeiten»."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "«Während der Wiedergabe von Radio oder Mix» is stiff and makes «Radio» sound like the playback object rather than a playback mode."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted qualifier",
+      "note": "The translation leaves the online scope of the stream search implicit."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "awkward alert",
+      "note": "«Sprachwechsel schließt Ihre App» is telegraphic and «Ihre App» sounds unnatural in the app’s own dialog. «Beim Sprachwechsel wird die App geschlossen» reads more naturally."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "article agreement",
+      "note": "«Ein vollständiger Datensynchronisierung» has incorrect gender agreement. It should be «Eine vollständige Datensynchronisierung»."
+    }
+  ],
+  "summary_notes": "Most strings are clear and idiomatic, and all format placeholders are preserved. Row 25 is the only markup failure and puts markup integrity below the EXCELLENT threshold. The main linguistic issues are misleading action or progress labels and the agreement error in row 44. No single-form count row was penalized for number agreement.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 25 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T07:42:17.745Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

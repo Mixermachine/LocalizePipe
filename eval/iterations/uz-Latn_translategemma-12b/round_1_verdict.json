@@ -1,0 +1,71 @@
+{
+  "target_tag": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.72,
+  "scores": {
+    "placeholder_markup_integrity": 2,
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 6.8,
+    "lexical_naturalness": 5.5,
+    "grammar_accuracy": 6.5,
+    "script_orthography_compliance": 6.8
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "fmt_named_tokens: Corrupted named placeholders {username} and {orderId} into printf specifiers %s and %d",
+    "markup_inline_link: Malformed HTML tag with truncated closing tag '</a'",
+    "fmt_percent_progress: Script intrusion with mixed Cyrillic letters in 'Sинхронизация'",
+    "dialog_sync_conflict_long: Critical semantic collision translating both 'Upload' and 'Download' as identical 'Yuklab olish'",
+    "fmt_currency_range: Omitted currency symbol '$'",
+    "dialog_lifecycle_warning: False friend calque 'Siz ishonchlisiz?' ('Are you reliable?') instead of 'Ishonchingiz komilmi?'",
+    "fmt_update_release_notes: Mistranslation of software 'Release' as 'Nishonga' ('target/aim')",
+    "btn_discard: Hallucinated/corrupted token 'Rasmani' for draft ('qoralama')",
+    "err_required: Incorrect domain terminology using 'soha' (domain/sphere) instead of 'maydon' (form field)",
+    "Typographical errors in microcopy: 'Yukiqlandi' (Yuklandi), 'urinash' (urinish), and 'radiyo' (radio)"
+  ],
+  "review_notes": "The model suffered critical placeholder regressions by substituting named braces with positional specifiers, emitted broken HTML markup, and introduced mixed Cyrillic script. Catastrophic UX errors include translating both 'Upload' and 'Download' to the identical phrase and using severe literal calques."
+}

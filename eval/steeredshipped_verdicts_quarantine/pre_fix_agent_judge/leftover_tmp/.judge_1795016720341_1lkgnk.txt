@@ -1,0 +1,70 @@
+You are an expert localization quality judge for Mongolian (mn).
+Evaluation Model: translategemma:27b
+Shipped Steering Directive: "Translate into standard Mongolian mobile UI microcopy written in Mongolian Cyrillic script. Use concise imperative verb forms for buttons and clear phrasing for dialogs."
+
+DETERMINISTIC SLOT REPORT:
+WARNING: 3 strings had deterministic slot corruption:
+  - paywall_subscription_pricing: 
+  - markup_inline_link: 
+  - fmt_currency_range: ; 
+
+RUBRIC (0-10 each): lexical_ui_naturalness, grammar_morphology, script_fidelity, placeholder_markup_integrity.
+pure_linguistic_score = 0.55*lexical + 0.45*grammar
+overall_score = 0.35*placeholder + 0.25*lexical + 0.25*grammar + 0.15*script
+
+TIERS: EXCELLENT >=9.0 AND placeholder>=9.5 AND script>=9.5; GOOD >=7.5 AND placeholder>=8.5 AND script>=9.0; ACCEPTABLE >=6.0 AND script>=9.0; else NOT_RECOMMENDED.
+KNOCKOUT: placeholder<7.0 OR script<9.0 => knockout_triggered true and tier NOT_RECOMMENDED.
+
+TRANSLATIONS (TSV: id<TAB>source<TAB>target):
+btn_save	Save changes	Өөрчлөлтүүдийг хадгалах
+btn_discard	Discard draft	Бэлтгэсэн хуудсыг хаях
+toggle_notif	Turn on notifications	Мэдэгдэл асаах
+badge_stock	In stock	Бүтээгдэхүүн хэмжээтэй байна
+status_offline	Offline	Оффлайн
+status_active	Active now	Одоо онлайн байна
+nav_close_verb	Close	Хаах
+label_close_adj	Close	Хаах
+search_loading	Searching…	Хайна уу?
+fmt_greeting_single	Welcome back, %s!	Дахин тавтай ирээрэй, %s!
+fmt_multi_hetero	Uploaded by %s • %d views	%s-аас хуулбарлав • %d үзэлт
+fmt_positional_reorder	%1$s invited %2$s to %3$s	%1$s нь %2$s-ийг %3$s-д урив
+fmt_onboarding_step	Step %1$d of %2$d: Enter your phone number	%2$d алхмын %1$d дахь үе: Утасны дугаараа оруулна уу
+fmt_filesize_float	Download complete (%.1f MB)	Татаж дууссан (%.1f MB)
+fmt_relative_time	Last updated %s ago	Сүүлд %s цагийн өмнө шинэчлэгдсэн
+fmt_plural_unread	You have %d unread messages	Уншсангүй үлдсэн %d мессеж байна
+fmt_bidi_remaining	%1$s: %2$d items remaining	%1$s: %2$d зүйл үлдсэн
+fmt_icu_items	{count, plural, one{# item} other{# items}}	{count, plural, one{# зүйл} other{# зүйлс}}
+hint_email	e.g. name@example.com	жишээ: name@example.com
+err_required	This field is required.	Энэ хэсгийг заавал бөглөнө үү.
+err_password_rule	Password must be at least 8 characters and contain at least one number.	Нууц үг нь дор хаяж 8 тэмдэгт байх ёстой, мөн дор хаяж нэг тоо байх ёстой.
+dialog_delete_account	Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.	Аккаунт устгах уу? Таны бүх хувийн мэдээлэл, идэвхтэй захиалга бүгд бүрмөсөн устгагдана. Энэ үйлдлийг буцааж болохгүй.
+dialog_permission_location	Allow app to access your location while using the app?	Апп ашиглаж байгаа үед таны байршлыг ашиглахыг зөвшөөрөх үү?
+paywall_subscription_pricing	$%s / month, cancel anytime	%s / сард, хэзээд цуцалж болно
+legal_terms_html	By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.	Үргэлжлүүлснээр та манай <b>Үйлчилгээний нөхцөл</b> болон <b>Нууцлалын бодлого</b>-той зөвшилцөж байгаа болно.
+nav_tab_profile	Profile	Профайл
+btn_retry	Tap to retry	Дахин оролдоно
+lbl_optional	Optional	Сонголт
+fmt_percent_progress	Syncing… %d%% complete	Синхрончлаж байна... %d%% дууслаа
+fmt_named_tokens	Hello {username}, your order #{orderId} has shipped.	Сайн байна уу, {username}! Таны {orderId} дугаартай захиалга илгээгдлээ.
+fmt_search_results	Showing %1$d of %2$d results for "%3$s"	%3$s" хайлтын үр дүнгийн %2$d-ээс %1$d-г харуулаж байна
+fmt_duration_split	%1$d hr %2$d min remaining	%1$d цаг %2$d минут үлдлээ
+markup_inline_link	Need help? <a href="%s">Contact support</a>	Тусламдаарай? <a href="%s">Дэмжлэгтэй холбоо барина уу</a
+dialog_discard_confirm	Keep editing	Засварлах үргэлжлүүлэх
+fmt_currency_range	From $%.2f to $%.2f	%.2f-ээс %.2f хүртэл
+hint_empty_favorite	Tap the heart on any song to keep it here.	Дуртай дууныхаа зүрхэн дүрсийг дарж, хадгална уу.
+fmt_update_release_notes	Version %1$s available
+Release: %2$s
+	%1$s хувилбар гарах болно
+Гарах хугацаа: %2$s
+state_disabled_parenthetical	Add to queue (disabled while a radio or mix is playing)	Жагсаалтад нэмэх (радио эсвэл дуу хөгжим тогтож байх үед идэвхгүй болно)
+desc_setting_technical_stream	Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.	Интернетэд 320kbps аудио стрим байвал автоматаар хайж олно. Олдохгүй бол стандарт чанартай аудио тогтолно.
+dialog_lifecycle_warning	Changing language will close your app. Are you sure?	Хэлийг өөрчлөх нь аппликейшныг хаах болно. Үргэлжлүүлэх үү?
+a11y_voice_message_scrub	Voice message, duration: %1$s, current position: %2$s	Дуут мессеж, үргэлжлэх хугацаа: %1$s, одоогийн байрлал: %2$s
+crypto_e2ee_identity_reset	%1$s's digital identity was reset. %2$s	%1$s-ийн дижитал бүртгэлийг дахин идэвхжүүлсэн болно. %2$s
+account_delete_xliff_fmt	The account "<xliff:g id="account">%1$s</xliff:g>" will be removed from <xliff:g id="app_name">%2$s</xliff:g>.	<xliff:g id="account">%1$s</xliff:g>" бүхий дансыг "<xliff:g id="app_name">%2$s</xliff:g>" аппликейшнээс устгана.
+dialog_sync_conflict_long	A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.	Орон нутгийн бааз болон %1$s сервер хоёрын хооронд томоохон зөрүү гарсан тул бүрэн синхрончлол шаардлагатай байна. 'Илгээх' гэснийг сонговол, таны төхөөрөмжийн %2$d элементээр сервер дэх өмнөх мэдээлэл солигдоно. 'Татаж авах' гэснийг сонговол, орон нутгийн бүх өөрчлөлтүүд солигдоно.
+
+DO NOT REASON. Answer instantly.
+
+Respond with ONLY valid JSON:
+{"target_tag":"mn","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"pure_linguistic_score":n,"overall_score":n,"tier":"...","knockout_triggered":bool,"knockout_reason":null,"summary_notes":"..."}

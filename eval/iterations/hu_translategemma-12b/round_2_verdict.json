@@ -1,0 +1,51 @@
+{
+  "target_tag": "hu",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.38,
+  "scores": {
+    "placeholder_markup_integrity": 5,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 9.2,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 9.2
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    "[fmt_currency_range] Stripped currency symbols entirely ('$%.2f' -> '%1$.2f-tól %2$.2f-ig').",
+    "[fmt_relative_time] Semantic mistranslation: '%s óta' means 'since %s' rather than '%s ago' (should be '%s ezelőtt').",
+    "[dialog_delete_account] Semantic mistranslation: 'Törölheti a fiókját?' shifts confirmation prompt ('Delete account?') to permission statement ('You can delete your account?').",
+    "[fmt_icu_items] Grammatical error in plural category: Hungarian numerals strictly require singular nouns ('# elem'), making '{other{# elemek}}' ungrammatical.",
+    "[fmt_multi_hetero] Morphological error: 'Feltöltette' is causative ('had someone upload it') instead of indicative past 'Feltöltötte'.",
+    "[legal_terms_html] Definite article syntax error: 'a Adatvédelmi' violates Hungarian phonotactics (must be 'az Adatvédelmi').",
+    "[account_delete_xliff_fmt] Spelling mistake 'fiok' (missing accent, should be 'fiók') and added unwarranted quotes around the app name placeholder.",
+    "[hint_email] Dropped the 'e.g.' prefix entirely ('pl. name@example.com').",
+    "[crypto_e2ee_identity_reset] Clunky passive calque ('visszaállítva lett' instead of 'visszaállították' or 'alaphelyzetbe állt').",
+    "[register] Inconsistent T/V address: alternates arbitrarily between informal tegezés ('Kapcsold be', 'rendelésed') and formal magázás ('Adja meg', 'Kattintson', 'folytatja')."
+  ],
+  "review_notes": "The model produces legible Hungarian but suffers from critical placeholder omissions, incorrect ICU plural mechanics (Hungarian never pluralizes nouns after quantities), register inconsistency, and several semantic mistranslations."
+}

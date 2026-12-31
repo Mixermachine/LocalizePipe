@@ -1,0 +1,40 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:54:04.587Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translations exhibit severe script contamination by interjecting Cyrillic words into Latin-script phrases. Further defects include Ekavian dialect drift ('promena', 'zamenite', 'podrazumevani') instead of standard Ijekavian for sr-ME, unclosed HTML markup in 'markup_inline_link', and noun-adjective gender agreement errors ('Digitalna identitet').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "markup_inline_link",
+    "crypto_e2ee_identity_reset",
+    "fmt_relative_time",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The output suffers from blatant script mixing between Latin and Cyrillic within identical sentences. It also introduces Ekavian dialect intrusions contrary to Montenegrin conventions, malformed HTML markup tags, and grammatical agreement failures."
+}

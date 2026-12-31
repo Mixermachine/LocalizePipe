@@ -1,0 +1,45 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:55:15.949Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder and markup corruption triggered an automatic knockout. The model hallucinated tags and an unprompted placeholder in 'status_active' ('<b\">%s</b>'), duplicated text across markup tags in 'legal_terms_html', and produced grammatical defects including an uninflected truncation in 'btn_retry' ('yrit uudelleen') and incorrect plural case selection in 'fmt_icu_items' ('kohteet' instead of partitive 'kohdetta').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "status_active",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_percent_progress",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "fmt_search_results"
+  ],
+  "summary_notes": "While standard standalone navigation and settings labels are natural and accurate in Finnish, the output suffers from severe markup corruption and placeholder hallucination. Morphological handling fails on plural cases in ICU syntax and broken verb forms in button labels. Variable token integrity failures trigger a hard knockout to NOT_RECOMMENDED."
+}

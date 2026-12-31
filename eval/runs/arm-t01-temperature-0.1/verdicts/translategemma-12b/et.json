@@ -1,0 +1,208 @@
+{
+  "target_tag": "et",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.4
+  },
+  "pure_linguistic_score": 7.75,
+  "overall_score": 8.34,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "Wrong UI function",
+      "note": "The button asks a confirmation question instead of naming the action. “Kavand” is also the wrong term for a message draft; “Kustuta mustand” fits."
+    },
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Wrong proximity label",
+      "note": "“Lähis” does not work as a standalone proximity label. Use “Lähedal.”"
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Literal greeting",
+      "note": "“Tere tagasi” is an English calque. “Tore, et oled tagasi, %s!” is more idiomatic."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "kind": "Unsupported assumption",
+      "note": "“Üritusele” assumes that %3$s names an event, which the context does not establish."
+    },
+    {
+      "row": 16,
+      "severity": "major",
+      "kind": "Wrong possession construction",
+      "note": "“Teie juures on” means roughly “at your place there are,” not “you have.” Use “Teil on %d lugemata sõnumit.”"
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "kind": "ICU placeholder corruption",
+      "note": "The other branch adds a {count} interpolation alongside #, so it can print the count twice. The one branch also redundantly spells out “üks” after #."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "kind": "Wrong object case",
+      "note": "“Sisaldama” takes a partitive object here: “sisaldama vähemalt üht numbrit,” not “sisaldama vähemalt ühe numbri.”"
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "kind": "Missing confirmation action",
+      "note": "The title becomes a generic “Are you sure?” and no longer states that the account itself will be deleted."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "Repetitive wording",
+      "note": "“Rakendus … kasutada rakenduse kasutamise ajal” is unnecessarily repetitive for a permission prompt."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "Currency substitution",
+      "note": "The dollar sign is replaced with a euro sign. This changes the advertised currency; it is not just a locale-specific change of symbol position."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "major",
+      "kind": "Wrong legal terminology",
+      "note": "“Kasutusnõuded” means usage requirements, not Terms of Service. “Kasutustingimused” is the standard label. The comma after “Jätkates” is also unnecessary."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "Awkward results wording",
+      "note": "The long relative clause makes a short results banner harder to scan and leaves the scope of the query match less clear than in the source."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Awkward support label",
+      "note": "“Võtke ühendust toega” is understandable, but “Võtke ühendust kasutajatoega” sounds more natural and clearly identifies customer support."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "kind": "Wrong action label",
+      "note": "“Muuda jätkamiseks” means “Edit to continue,” not “Keep editing.” Use “Jätka muutmist.”"
+    },
+    {
+      "row": 35,
+      "severity": "critical",
+      "kind": "Lost currency symbols",
+      "note": "Both required dollar signs are missing. Spelling out “dollar” preserves the currency meaning but does not preserve the symbols."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "Release label and layout",
+      "note": "“Release” becomes a second “Versioon” label, losing the distinction between the two lines. The internal line break is preserved, but the source's final line break is missing."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "kind": "Awkward loanword",
+      "note": "“Muusikamix” reads as a hybrid spelling. A localized label such as “miks” would fit better."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Unidiomatic technical term",
+      "note": "“Helivool” is unnatural for a digital audio stream. “Helivoog” is idiomatic in this context."
+    },
+    {
+      "row": 40,
+      "severity": "major",
+      "kind": "Broken case construction",
+      "note": "“Keel muutmise tõttu” is ungrammatical. “Keele muutmisel rakendus sulgub” is a natural way to state the consequence."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "kind": "Wrong playback terminology",
+      "note": "“Praegune asend” suggests a physical position or orientation. A screen-reader announcement should identify the current playback position, for example “praegune esituskoht.”"
+    },
+    {
+      "row": 42,
+      "severity": "major",
+      "kind": "Broken possessive construction",
+      "note": "A contact name inserted directly before “digitaalne identiteet” is not reliably grammatical without inflection or a construction that keeps the name unchanged."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "Removal versus deletion",
+      "note": "“Konto kustutatakse” can imply that the account itself is deleted, whereas the source only promises to remove it from the named app. The XLIFF tags and placeholders are intact."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Misleading synchronization warning",
+      "note": "The text compares the local database with the server itself rather than with the server-side data. It also describes upload as deleting server data before replacing it, instead of saying that it overw"
+    }
+  ],
+  "summary_notes": "Many routine labels are concise and natural, and Estonian diacritics, format specifiers, and HTML/XLIFF tags are generally preserved. The returned set nevertheless contains an added ICU interpolation, two currency-symbol failures, and meaning errors in several confirmation and security messages. Count agreement was excluded from scoring on the six marked single-form rows.",
+  "defect_counts": {
+    "critical": 3,
+    "major": 14,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "3 critical defect(s) on row(s) 18, 24, 35 (threshold 1)",
+  "tier_suggestion": "ACCEPTABLE",
+  "timestamp": "2026-12-01T11:13:01.269Z",
+  "judge_usage": {
+    "input": 3955,
+    "output": 2656,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 976,
+    "totalTokens": 6611,
+    "cost": {
+      "input": 0.00791,
+      "output": 0.026560000000000004,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.03447,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

@@ -1,0 +1,41 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T11:47:02.163Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Critical placeholder corruption in fmt_filesize_float (%1.1f instead of %.1f) triggers a knockout under the rubric. In addition, severe script contamination occurred with Simplified Chinese characters appearing in zh-TW strings (e.g., '欢迎回来', '在线', '项', '丢', and '删').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_greeting_single",
+    "status_active",
+    "fmt_icu_items",
+    "btn_discard",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Linguistic grammar and disambiguation between actions and proximity labels are handled well. However, placeholder corruption in fmt_filesize_float and persistent Simplified Chinese script leaks render the output unsuitable for Taiwan Traditional Chinese production."
+}

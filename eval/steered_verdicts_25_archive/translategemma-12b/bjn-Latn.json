@@ -1,0 +1,39 @@
+{
+  "target_tag": "bjn-Latn",
+  "gemma_code": "bjn-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:12:07.310Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.37,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits pervasive drift into Indonesian (e.g., 'Tidak ada jaringan', 'Masukkan nomor telepon kamu', 'Unduhan sudah selesai', 'Kotak ini wajib diisi') alongside invented or corrupt tokens ('anamu', 'kahiri', 'parasan', 'Sakua', 'Dek nang haja'). Furthermore, it produces catastrophic polarity reversal in legal_terms_html ('Kada malanju' for 'By continuing') and leaves ICU content in English.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Translation quality is poor due to heavy Indonesian intrusion and pseudo-cognate fabrication. Crucial UI terms are misconstrued or reversed, including spatial proximity and legal consent clauses. The output is unsuited for production Banjar mobile interfaces."
+}

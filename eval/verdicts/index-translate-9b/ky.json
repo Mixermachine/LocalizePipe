@@ -1,0 +1,29 @@
+{
+  "target_tag": "ky",
+  "gemma_code": "ky",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:04:17.308Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translations exhibit severe context leakage in status_offline (where prompt context was translated and output as label text), terminology errors for standard mobile UI concepts (draft translated as structure 'түзүм', notifications translated as marks 'белгилөөлөр'), and a tautological mistranslation in err_required ('Бул талап кылынуучу талап').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "err_required",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Kyrgyz morphology and positional reordering are generally handled well. However, quality is compromised by prompt context leakage in status_offline, inaccurate mobile terminology for notifications and drafts, and an unnatural tautology in form validation."
+}

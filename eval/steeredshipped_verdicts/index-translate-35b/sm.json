@@ -1,0 +1,150 @@
+{
+  "target_tag": "sm",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 2,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked English reasoning text, not a translation"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "status_active",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked reasoning; proposed 'fa'aputuputū' is not the standard UI term for Close"
+    },
+    {
+      "id": "search_loading",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated; source ellipsis dropped"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text; %s placeholder lost"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption flagged; target is leaked reasoning text with %1$s/%2$s/%3$s unresolved, truncates mid-word 'na fa'afeiloa'i'"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text; %.1f placeholder lost"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text; %s placeholder lost"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated; %d placeholder lost"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text; ICU plural syntax {count, plural, ...} destroyed"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated; question mark lost"
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, truncated"
+    }
+  ],
+  "summary_notes": "Severe systemic failure: 24 of 40 strings contain leaked English chain-of-thought instead of translations, destroying placeholders, ICU syntax, and markup. Among actual translations, quality is mediocre with inconsistent diacritics, untranslated loans, and unnatural calques. The fmt_positional_reorder slot corruption is compounded by leaked reasoning. | Catastrophic output corruption: 19+ strings shipped leaked English chain-of-thought instead of translations, including 6 format strings whose placeholders (%s, %d, %.1f, %.2f, ICU plural, positional %1$s-%3$s) were entirely lost — consistent with the deterministic fmt_positional_reorder corruption flag. Delivered Samoan strings have systematic diacritic omissions (missing glottal stops in fa'a- prefixes, missing macrons), one untranslated English word ('minute' in fmt_duration_split), a severe mistranslation ('Tapu' = forbidden in hint_empty_favorite), a wrong verb ('Fa'afefiloi' = mix for 'Syncing'), and a truncation dropping a closing quote in fmt_search_results. Non-corrupted strings like err_required, fmt_multi_hetero, account_delete_xliff_fmt, and markup_inline_link are serviceable but still show minor diacritic and register issues. | Systemic failure: 24 of 38 strings emit raw English chain-of-thought instead of translations, destroying placeholder integrity on all affected format strings. Completed translations show inconsistent diacritic use (missing macrons/glottal stops), several wrong or invented lexemes (mālū for Close, fa'afefiloi for syncing, tapu/fatu mistranslation, su'esu'ega). The shipped steering directive did not prevent reasoning leakage; the model's reasoning trace must be stripped and diacritic enforcement tightened.",
+  "overall_score": 1.9,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0 and script_fidelity 3 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 2,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 1,
+        "grammar_morphology": 2,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 1
+      },
+      {
+        "lexical_ui_naturalness": 1,
+        "grammar_morphology": 2,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 4,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:04:36.786Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

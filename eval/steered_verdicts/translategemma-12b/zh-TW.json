@@ -1,0 +1,42 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:54:53.769Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.4,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.58,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical variable and markup corruption triggered a hard knockout: 'paywall_subscription_pricing' altered the '%s' specifier to '%.2f', and 'markup_inline_link' produced a truncated closing tag ('</a'). Additionally, multiple short UI microcopy elements inappropriately retain trailing periods.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "markup_inline_link",
+    "fmt_onboarding_step",
+    "fmt_named_tokens",
+    "toggle_notif",
+    "btn_retry",
+    "lbl_optional"
+  ],
+  "summary_notes": "Traditional Chinese phrasing and grammar are largely accurate and idiomatic, with good context disambiguation for spatial proximity versus dismissal. However, serious variable corruption (%s replaced by %.2f) and an unclosed HTML anchor tag require immediate remediation. Short action microcopy also suffers from unnecessary full stops."
+}

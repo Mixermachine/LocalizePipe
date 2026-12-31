@@ -1,0 +1,16 @@
+{
+  "target_tag": "ckb",
+  "arm": "C",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 6.8
+  },
+  "pure_linguistic_score": 7.07,
+  "overall_score": 7.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity fell below 7.0 (6.8/10) due to unclosed straight quotation mark in fmt_search_results, English email domain translation/truncation in hint_email, and ICU message bracket content injection.",
+  "summary_notes": "Knockout triggered on token/markup preservation. fmt_search_results drops the closing double quote around %3$s. hint_email translates the ASCII example domain into Kurdish text (ناو@نموونە). Lexical naturalness suffers from translating 'Close' as 'داخڵ' (enter/insert) in both action button and proximity contexts."
+}

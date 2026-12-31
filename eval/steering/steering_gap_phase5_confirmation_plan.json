@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-12-18T03:53:11.682Z",
+  "phase": 5,
+  "purpose": "Confirm the single accepted Phase 4/3 promotion candidate with a fresh independent generation and canonical verdict before any promotion; no shipping.",
+  "approvalBasis": "Exact candidate list from Phase 2/3/4 is now produced (1 cell sc|translategemma-12b). Operator repeatedly instructed 'Continue executing eval/plans/2026-12-16-steering-judgement-gap.md step by step ... Do not stop until the plan is finished' after the list, with prior 'No limits on quota. Try to get the best result with the agreed retries. Even more if needed.' Recorded as Phase 5 spend approval for this exact one-candidate confirmation budget (no shipping).",
+  "candidate": {
+    "tag": "sc",
+    "family": "translategemma-12b",
+    "arm": "C2",
+    "origRound": "gapN6",
+    "candidateTextSha256": "e7c7fe9dfe3954476db2dc061c7abd1c0cacdaa9edb65104f6f9aa45b3d8da01",
+    "words": 24,
+    "originalVerdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/sc.json",
+    "originalTranslationPath": "eval/runs/steering-gapN6-C2/translations/translategemma-12b/sc.json",
+    "baselineVerdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/sc.json"
+  },
+  "instrument": {
+    "sha": "ec907e04beca07b5",
+    "reviewer": "openai/gpt-6.2-sol",
+    "thinking": "medium",
+    "schema": 3,
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "model": "translategemma:12b-opt",
+    "temperature": 0,
+    "top_p": 1,
+    "num_predict": 512,
+    "num_ctx": 2048
+  },
+  "execution": {
+    "confirmationRound": "gapC1",
+    "confirmationArm": "D1",
+    "runner": "eval/scripts/run_steering_gap_phase5.js",
+    "visibleLauncher": "eval/scripts/run_steering_gap_phase5.bat",
+    "measureLog": "eval/reports/steering_gapC1.log",
+    "phaseLog": "eval/reports/steering_gap_phase5.log"
+  },
+  "budget": {
+    "base": {
+      "freshGenerations": 1,
+      "localStrings": 44,
+      "judgeCalls": 1
+    },
+    "retryCeiling": {
+      "freshGenerations": 1,
+      "localStrings": 44,
+      "judgeCalls": 1
+    },
+    "hardCap": {
+      "freshGenerations": 2,
+      "localStrings": 88,
+      "judgeCalls": 2
+    },
+    "estimatedCostUsdMax": 0.06,
+    "note": "Base = one fresh generation (44 local strings) + one canonical confirmation verdict. Retry ceiling = one extra generation/verdict only if D0 and D1 disagree (settlement third draw) or one mechanical invalid confirmation response; hard cap 2 judge calls / 88 local strings. Local translation has no paid API spend. No shipping calls."
+  },
+  "decisionRule": {
+    "outcomePerDraw": "PASS iff canonical verdict status is scored AND derived tier rank >= ACCEPTABLE AND script_fidelity >= 9.0 AND placeholder_markup_integrity >= 7.0; otherwise FAIL.",
+    "agreement": "D0 original verdict outcome is PASS. Judge fresh D1 independently on canonical instrument. If D0 and D1 agree (both PASS or both FAIL) record SETTLED (confirmed only if both PASS). If they disagree, use settlement rule: one third fresh draw D2 within retry ceiling; record SETTLED only if all available draws agree, otherwise unsettled/INDETERMINATE — never a capability verdict or promotion.",
+    "scriptAudit": "Delivered-script audit on original and confirmation translation bytes against expected script(s) from eval/steering/script_profiles.json (sc expected Latin); require expected script dominates >50% rows on both; reject candidate regardless of harm if script compliance fails.",
+    "promotionRule": "Only if SETTLED_CONFIRMED and scriptAudit pass: write eval/steering/steering_gap_promotions.json + .sha256 and update candidate confirmation fields. Never edit custom_steering_instructions.json, dataset or generated Kotlin."
+  }
+}

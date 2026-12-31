@@ -1,0 +1,150 @@
+{
+  "target_tag": "tk",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Çevrimdäki' is a Turkish loanword, not standard Turkmen; should be 'Tora birikmedik' or 'Internede däl'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Mistranslation: source is 'Download complete' but target says 'Gözleýiş tamamlandy' (search complete)."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'Sizdiň okalmagyň ýaly' is grammatically broken and semantically nonsensical ('like your not-reading')."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'ýaňylandy' is not valid Turkmen; the whole 'soňky gezek ... öň ýaňylandy' construction is garbled for 'last updated'."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Saýlanan ähli' corrupts 'All your'; also 'abuneleriň doly ýok ediljek' has broken agreement and 'işlem' is a Turkish loan for 'action'."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'dikeldildi' means 're-restored/re-erected', wrong verb for 'reset'; should be 'ýeniden düzüldi' or similar."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Duplicated 'Ýükle' for both 'Upload' and 'Download' buttons, garbling the choice semantics; Cyrillic 'х' inside 'synхronizasiýa'."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "grammar_morphology",
+      "issue": "'awtomatik seret' (look) is wrong verb for 'automatically search'; should be 'gözle'."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "script_fidelity",
+      "issue": "Contains Cyrillic 'х' in 'synхronizasiýa', violating Latin-script fidelity."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Şu anda ulanyjy' is not idiomatic Turkmen for 'Active now'; Turkish-influenced 'şu anda'."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU keyword translated: 'plural'→'köplük', 'one'→'bir', 'other'→'beýleki', 'count'→'san'; ICU tokens must remain untranslated."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'$%s / month' stripped the '$' before placeholder; target has '%s / aý' losing currency marker."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'From $%.2f' lost the '$' symbol and awkwardly repositioned it after the placeholder: '%.2f $ -dan'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Quote structure broken: opening quote dropped, trailing '\"' orphaned after %3$s with wrong order semantics ('%2$d-den %1$d')."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "grammar_morphology",
+      "issue": "'ylymashýarsyňyz' is a malformed/nonexistent verb form for 'agree'."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "grammar_morphology",
+      "issue": "'ýerleşýän ýeriňize girmegine' is garbled: 'access your location' rendered as 'enter your located place'; 'programanyň' wrong possessive."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ýazylan nusgany ýok et' is acceptable but 'Çalynyň' register inconsistency noted elsewhere; toggle_notif uses polite 'açyň' vs btn_save plain 'sakla' — inconsistent register across buttons."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Üýtgetmäni dowam ediň' acceptable but source id 'Keep editing' vs sibling 'Dowam etmek' inconsistent stems."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural keywords one/other replaced with non-standard 'köplük, bir/beýleki'; selector renamed from count to san; corrupted structure"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "$ dropped before %s, currency symbol misplaced"
+    }
+  ],
+  "summary_notes": "Mixed register (plain vs polite imperatives), heavy Turkish lexical interference (çevrimdäki, şu anda, işlem), several semantic mistranslations (filesize, plural_unread, sync_conflict), Cyrillic contamination, and three confirmed deterministic slot corruptions (ICU keywords translated, '$' symbols stripped/repositioned, quote markup broken). | Severe grammar breakdowns (fmt_plural_unread, fmt_relative_time, btn_retry gibberish 'Gahrydan'), Turkish calques (Çevremdäki/Şu anda), Cyrillic contamination in dialog_sync_conflict_long, and confirmed slot corruption in fmt_icu_items, paywall_subscription_pricing, fmt_currency_range plus quote loss in fmt_search_results and account_delete_xliff_fmt. Diacritics mostly consistent (ä, ň, ý) outside the noted script mixing; several semantic drifts (Download→Search, reset→restored, printed→available). Imperative forms mostly used but with errors. | Frequent Turkish calques (status_offline, status_active), one Cyrillic character contaminating Latin script (dialog_sync_conflict_long), broken ICU plural keywords, dropped currency symbols, and several garbled or ungrammatical morphological constructions (fmt_plural_unread, fmt_onboarding_step, dialog_delete_account).",
+  "overall_score": 4.3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 6 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 1,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 3,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:00:13.492Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

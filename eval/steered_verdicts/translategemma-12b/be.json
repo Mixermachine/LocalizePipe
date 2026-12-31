@@ -1,0 +1,44 @@
+{
+  "target_tag": "be",
+  "gemma_code": "be",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T15:01:18.436Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Corrupted variable placeholders in fmt_currency_range (escaped %%.2f) and malformed HTML syntax in markup_inline_link triggered a hard knock-out. The output also exhibits critical UI mistranslations (such as translating modal dismissal 'Close' as physical lock 'Замкнуць', and 'retry' as 'спампаваць'), typos, and grammatical agreement defects.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "btn_retry",
+    "lbl_optional",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_delete_account",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Placeholder tokens in fmt_currency_range were corrupted into literal escaped percent signs and markup_inline_link dropped the closing angle bracket. Crucial mobile UI actions suffered from semantic errors ('Замкнуць' for dismiss and 'спампаваць' for retry) alongside gender agreement errors like 'Гэтую дзеянне'."
+}

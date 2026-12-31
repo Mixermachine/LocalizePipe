@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-10T13:54:33.841Z",
+  "decision": "Ship exactly these three steering directives (operator instruction, 2026-12-10).",
+  "certified": false,
+  "note": "These are shipped on an explicit operator decision, NOT on a certified measurement. Each candidate reproduced its direction on fresh generations but failed the acceptance gates (noise floor unmeasurable with a single replicate pair; secondary-code / abstention / currency-bound failures). Recorded so the decision can be reviewed against its own evidence and reverted as a data change.",
+  "entries": [
+    {
+      "tag": "tt-Latn",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": "eval/reports/multiscript_selection_ms8.json",
+      "confirmation": "eval/reports/steering_msconf_decision_msconf.json",
+      "decisionAccepted": true,
+      "decisionFile": "eval/reports/steering_ms8_decision_ms8.json",
+      "certified": false,
+      "certification": null,
+      "certificationSummary": "2026-12-10 (second pass): the tt-Latn certification was retracted. The confirmation rounds store floorHarm 954 and 370, not the selection round 240; at the confirming round floor the 99% LCB is negative. Zero cells are certified. See eval/steering/certifications.json retractions[0]."
+    },
+    {
+      "tag": "bjn-Latn",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": "eval/reports/multiscript_selection_ms13.json",
+      "confirmation": "eval/reports/steering_ms13c_decision_ms13c.json",
+      "decisionAccepted": false,
+      "decisionFile": "eval/reports/steering_ms13_decision_ms13.json"
+    },
+    {
+      "tag": "uz-Cyrl",
+      "family": "translategemma-12b",
+      "arm": "T1b",
+      "selection": "eval/reports/multiscript_selection_ms14.json",
+      "confirmation": "eval/reports/steering_ms14c_decision_ms14c.json",
+      "decisionAccepted": false,
+      "decisionFile": "eval/reports/steering_ms14_decision_ms14b.json"
+    }
+  ],
+  "revert": "Remove the three keys from eval/dataset/custom_steering_instructions.json and re-run .pi/scripts/generate_routing_kotlin.js.",
+  "correction": "On review (2026-12-10) the selection reports had been produced by a script that omitted the significance gate and quoted the wrong statistic. Re-derived against the decision files: only tt-Latn was accepted by the rule. bjn-Latn (ladder p 0.061) and uz-Cyrl (significant=false) were NOT accepted, and they ship anyway as operator decisions. That distinction is stated here rather than hidden in a report.",
+  "certificationNote": "2026-12-10 (second pass): the tt-Latn certification was retracted. The confirmation rounds store floorHarm 954 and 370, not the selection round 240; at the confirming round floor the 99% LCB is negative. Zero cells are certified. See eval/steering/certifications.json retractions[0]."
+}

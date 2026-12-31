@@ -1,0 +1,37 @@
+{
+  "target_tag": "za",
+  "gemma_code": "za",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:06:04.169Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.5,
+    "grammar_morphology": 1.5,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 1.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe language drift and multilingual contamination instead of standard Zhuang (Vahcuengh). Several strings are output in Simplified Chinese characters (fmt_positional_reorder, dialog_permission_location), Hmong (btn_discard, fmt_bidi_remaining), Hawaiian (fmt_greeting_single), and pseudo-creole containing Spanish (dialog_delete_account). Furthermore, err_password_rule degenerated into a repetitive hallucination loop, and multiple strings left technical terms and entire phrases untranslated.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model completely failed to generate valid Zhuang, substituting Chinese Hanzi, Hmong, Hawaiian, and Spanish across multiple prompts. Extreme hallucination loops and heavy untranslated English fragments make this model unusable for mobile UI localization in this locale."
+}

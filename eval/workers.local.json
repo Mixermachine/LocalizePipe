@@ -1,0 +1,36 @@
+{
+  "run": "regen-2026-12-04",
+  "temperature": 0,
+  "note": "Local machine (30.7 GB unified). index-translate-35b runs with the -opt profile (num_gpu 0, num_thread 8, num_ctx 2048) because 22.3 GB of weights thrash the iGPU when placed there: measured 3.81 s/string and stalls with num_gpu unset, 1.64 s/string CPU-only. 35b is therefore measured CPU-only while the other three families ran on the GPU host.",
+  "claimTtlMinutes": 30,
+  "workers": {
+    "local": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 11434,
+      "direction": "start",
+      "families": [
+        {
+          "id": "index-translate-9b",
+          "model": "index-translate:9b",
+          "concurrency": 1
+        },
+        {
+          "id": "index-translate-35b",
+          "model": "index-translate:35b-opt",
+          "concurrency": 1
+        },
+        {
+          "id": "translategemma-12b",
+          "model": "translategemma:12b",
+          "concurrency": 1
+        },
+        {
+          "id": "translategemma-27b",
+          "model": "translategemma:27b",
+          "concurrency": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:50:08.003Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations exhibit widespread catastrophic semantic errors, severe grammatical breakdown, and placeholder corruption. Basic UI terms are mistranslated into unrelated concepts (e.g., 'Save' as 'саҡырыу' [invite], 'Delete' hallucinated as 'һигеҙ' [eight], 'Offline' as 'тормоштан булыу' [being out of life]). Placeholders were hallucinated, altered, and dropped, and strings suffered from Tatar grammatical infiltration and generative repetition loops.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    },
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d,%d]"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model displays severe deficiency in Bashkir, frequently outputting nonsensical vocabulary, Tatar morphological loans, and calqued Russian phrases. Key UI actions are completely unintelligible or dangerously misleading for end users. Multiple strings also suffer from corrupted placeholder syntax and severe degeneration loops."
+}

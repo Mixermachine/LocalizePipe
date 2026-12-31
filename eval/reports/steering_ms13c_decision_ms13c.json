@@ -1,0 +1,246 @@
+{
+  "rule": "ladder",
+  "round": "ms13c",
+  "baseline": "A0",
+  "baselineReplicate": "A0r2",
+  "candidates": [
+    "C1"
+  ],
+  "selectionFamilies": [
+    "translategemma-12b"
+  ],
+  "identity": {
+    "instrument": "ec907e04beca07b5",
+    "policy": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a"
+  },
+  "armsFile": "eval\\steering\\arms_ms13c.json",
+  "armsSha256": "1436dd8454f866e3782ec2f6245a8cb6147f7831bd595decf05f6e6c2efdc28b",
+  "lintRecord": "eval\\reports\\steering_arms_lint_arms_ms13c.json",
+  "lintTextsChecked": 2,
+  "holmN": 1,
+  "holmPadding": 0,
+  "declaredHolmN": null,
+  "plannedComparisons": 1,
+  "gatedComparisons": 1,
+  "diagnosticComparisons": 0,
+  "shipping": {
+    "bjn-Latn": [
+      "translategemma-12b"
+    ]
+  },
+  "acceptedCells": [],
+  "acceptedCellCount": 0,
+  "familywiseFalseAcceptProbabilityUnderGlobalNull": 0.05,
+  "expectedFalsePassesWithoutMultiplicityControl": 0.05,
+  "noiseFloor": {
+    "translategemma-12b": {
+      "rows": 44,
+      "flips": 3,
+      "pairs": 1,
+      "skippedLanguageFailure": 0,
+      "rate": 0.06818181818181818,
+      "floorRows": 6,
+      "floorMeasured": false,
+      "harmPairs": 1,
+      "harmDiffSum": 106,
+      "harmDiffMax": 106,
+      "floorHarm": 212,
+      "harmFloorMeasured": false
+    }
+  },
+  "weakFloors": [
+    "translategemma-12b"
+  ],
+  "unreplicatedCells": [],
+  "comparisons": 1,
+  "acceptedComparisons": 0,
+  "acceptedTargets": [],
+  "acceptedCellList": [],
+  "numericWinnersNotSelected": [],
+  "inconsistentAccepted": 0,
+  "provisional": false,
+  "comparisons_detail": [
+    {
+      "arm": "C1",
+      "tag": "bjn-Latn",
+      "family": "translategemma-12b",
+      "targeted": "meaning",
+      "axis": "terminology",
+      "ladder": {
+        "ladderVersion": "severity-ladder-v1",
+        "ladderSha256": "fc6f39b77a00ecebe3dc3fa49a5c8084e57babd78f7782b13b01a11a06ae511e",
+        "H": {
+          "baseline": [
+            22,
+            7,
+            2,
+            2,
+            11
+          ],
+          "candidate": [
+            14,
+            9,
+            1,
+            8,
+            12
+          ]
+        },
+        "harmBase": 2278,
+        "harmCand": 1501,
+        "harmDrop": 777,
+        "floorHarm": 212,
+        "harmFloorMeasured": false,
+        "dominanceOk": true,
+        "better": 13,
+        "worse": 10,
+        "brevitySuppressed": 2,
+        "unrankedBaseline": [],
+        "unrankedCandidate": [],
+        "targetedFallsReported": true,
+        "relDropReported": 0.364,
+        "pRaw": 0.6776394844055187,
+        "invalid": null,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": false,
+          "dualBound": false,
+          "dominance": true,
+          "harmDrop": true,
+          "abstention": false,
+          "significant": false,
+          "provenance": true
+        },
+        "p": 0.6776
+      },
+      "wordsForComparison": 42,
+      "baseline": {
+        "J": 22,
+        "ok": 7,
+        "m": 3,
+        "U": 2,
+        "codes": {
+          "meaning": 5,
+          "wrong_language": 16,
+          "untranslated": 1,
+          "grammar": 1,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 7,
+            "M": 10,
+            "m": 3,
+            "U": 2
+          },
+          "unknown_uncertain": {
+            "ok": 7,
+            "M": 10,
+            "m": 3,
+            "U": 2
+          }
+        },
+        "unRanged": 0
+      },
+      "candidate": {
+        "J": 14,
+        "ok": 8,
+        "m": 5,
+        "U": 3,
+        "codes": {
+          "wrong_language": 10,
+          "untranslated": 1,
+          "meaning": 3,
+          "other": 1,
+          "omission": 1
+        },
+        "status": "scored",
+        "bounds": {
+          "unknown_ok": {
+            "ok": 8,
+            "M": 14,
+            "m": 5,
+            "U": 3
+          },
+          "unknown_uncertain": {
+            "ok": 8,
+            "M": 14,
+            "m": 5,
+            "U": 3
+          }
+        },
+        "unRanged": 0
+      },
+      "drop": 8,
+      "relDrop": 0.364,
+      "floor": 6,
+      "improved": 11,
+      "worsened": 3,
+      "p": 0.05737,
+      "pRaw": 0.057373046875000125,
+      "invalid": null,
+      "gate7": {
+        "provenancePresent": true,
+        "wordsWithinBudget": true,
+        "axisKnown": true,
+        "axisDeltaRecorded": true,
+        "wordsDeclared": true,
+        "linterClean": true
+      },
+      "testBasis": "row-paired McNemar",
+      "carriedFrom": null,
+      "gates": {
+        "dropHalf": false,
+        "aboveFloor": true,
+        "significant": false,
+        "targetedFalls": true,
+        "secondaryCodesDoNotRise": false,
+        "noJudgeIncrease": true,
+        "floorMeasured": false,
+        "abstentionAndCompensationBothBounds": false,
+        "codeTotalsNotUp": true,
+        "evaluable": true,
+        "gate7": true
+      },
+      "diagnostic": false,
+      "holmN": 1,
+      "pAdj": 0.6776,
+      "accepted": false
+    }
+  ],
+  "targets": [
+    {
+      "arm": "C1",
+      "tag": "bjn-Latn",
+      "gatedFamilies": 1,
+      "accepted": false,
+      "totalDrop": 8,
+      "words": 42,
+      "families": [
+        {
+          "family": "translategemma-12b",
+          "accepted": false,
+          "invalid": null,
+          "gated": true,
+          "gates": {
+            "evaluable": true,
+            "floorMeasured": false,
+            "dualBound": false,
+            "dominance": true,
+            "harmDrop": true,
+            "abstention": false,
+            "significant": false,
+            "provenance": true
+          },
+          "harmDrop": 777,
+          "p": 0.6776,
+          "pAdj": 0.6776
+        }
+      ],
+      "why": "translategemma-12b: floorMeasured,dualBound,abstention,significant",
+      "selected": false,
+      "unselectedBecause": "no gated cell passed"
+    }
+  ],
+  "at": "2026-12-10T08:52:27.043Z"
+}

@@ -1,0 +1,49 @@
+{
+  "target_tag": "lv",
+  "gemma_code": "lv",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:53:11.626Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.21,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout due to placeholder and markup corruption, including mutating a string variable '%s' into a floating-point token '%.2f' in paywall_subscription_pricing and leaving an unclosed HTML anchor tag '</a' in markup_inline_link. In addition, the model produced bizarre lexical choices such as 'Ofraidē' for offline, mistranslated unread messages as 'neatbildītie ziņojumi' (unanswered), and generated typos such as 'atjaisināts' and 'pārraksti'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % p"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "markup_inline_link",
+    "status_offline",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_multi_hetero",
+    "btn_discard",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Latvian UI disambiguation was generally good for navigation actions versus proximity labels, and the standard Latin script was preserved without drift. However, critical placeholder mutation (%s to %.2f) and malformed HTML syntax break client runtime safety. Several lexical errors and grammatical typos further undermine the professional quality of the localized microcopy."
+}

@@ -1,0 +1,40 @@
+{
+  "target_tag": "zh-CN",
+  "gemma_code": "zh-CN",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:10:07.175Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.4,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.58,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in paywall_subscription_pricing where %s was converted to %.2f, triggering a mandatory knockout. Several UI labels also suffer from translationese, including redundant phrasing in status_active ('正在在线') and overly literal wording in legal_terms_html ('通过继续') and lbl_optional ('可选的').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "status_active",
+    "lbl_optional",
+    "fmt_relative_time",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Simplified Chinese translation demonstrates solid grammatical fluency and script adherence, but fails deterministically due to placeholder mutation in the paywall pricing string. Several UI labels also exhibit mild translationese."
+}

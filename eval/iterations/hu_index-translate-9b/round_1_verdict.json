@@ -1,0 +1,62 @@
+{
+  "target_tag": "hu",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.25,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "grammar_morphology",
+      "severity": "critical",
+      "description": "Appended inessive suffix '%dban' creates severe syntactic nonsense (meaning 'in %d'). Expected '%d olvasatlan üzeneted van'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "major",
+      "description": "Hallucinated or corrupted noun 'Elvetítés'. The standard UI term for 'Discard' is 'Elvetés'."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "major",
+      "description": "Unnatural phrasing 'Mentés a módosításokhoz' (Save towards modifications). Standard microcopy is 'Módosítások mentése'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "grammar_morphology",
+      "severity": "medium",
+      "description": "Hungarian grammar mandates singular nouns after numerals. 'other{# elemek}' violates Hungarian pluralization rules; it must be '{# elem}'."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "medium",
+      "description": "Register clash within the same sentence: informal 'szükséged' paired with formal 'Lépjen kapcsolatba'."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "issue_type": "grammar_morphology",
+      "severity": "minor",
+      "description": "Definite article mismatch 'a alapértelmezett' instead of 'az alapértelmezett'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "grammar_morphology",
+      "severity": "medium",
+      "description": "Grammatical case and agreement error: 'a távoli adatokod felülírja az ezen az eszközön lévő %2$d elemmel' lacks an accusative object and mixes verb agreement."
+    }
+  ],
+  "review_notes": "Tag and placeholder retention is technically solid, but the model struggles with Hungarian agglutinative morphology and UI conventions. Critical flaws include adding an erroneous inessive case to an integer placeholder (%dban), hallucinating UI terms ('Elvetítés'), pluralizing after counts in ICU, and mixing formal and informal registers."
+}

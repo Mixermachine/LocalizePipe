@@ -1,0 +1,46 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:57:42.385Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to critical placeholder and markup corruptions, notably double-escaping the float format token in fmt_filesize_float and dropping HTML bold tags in legal_terms_html. The model also hallucinated unsolicited XML/HTML tags in nav_tab_profile and dialog_discard_confirm, while producing unnatural calques such as 'שלום חזרה' and lexical confusions like 'אופסנה' instead of 'אופסה'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "While standard Hebrew phrasing and script fidelity are largely sound, severe markup failures and token corruption trigger a hard knockout. The model introduced spurious tags, omitted required HTML formatting, and generated literal calques that detract from mobile UI quality."
+}

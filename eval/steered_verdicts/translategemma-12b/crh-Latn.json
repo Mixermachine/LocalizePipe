@@ -1,0 +1,61 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:51:42.800Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe language drift toward standard Turkish and Uzbek, frequently introducing invalid Crimean Tatar Latin letters such as 'ä'. Multiple translations disintegrated into ungrammatical gibberish (e.g., 'Bu saña alğan olmalı' and 'Parol enqazı...'), mistranslated core mobile UI actions (using 'urğunuz' [hit/strike] for tap and 'açıqla' [explain] for turn on), and corrupted variable tokens by replacing named placeholders with '%d' and escaping currency floats to '%%.2f'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations are unusable for a Crimean Tatar mobile application due to rampant Turkish and Uzbek contamination alongside nonsensical lexical choices. Foreign characters outside the official Crimean Tatar Latin alphabet appear in several strings. Placeholders are severely malformed, including replacing curly-brace variables with printf tokens and mangling float specifiers."
+}

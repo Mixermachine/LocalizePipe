@@ -1,0 +1,85 @@
+{
+  "startedAt": "2026-12-12T22:15:43.250Z",
+  "simulate": false,
+  "run": "steering-planCfix-A0",
+  "requested": 2,
+  "ceiling": null,
+  "workers": {},
+  "inflight": {},
+  "attempts": {
+    "translategemma-12b/dz": 1,
+    "translategemma-12b/tt": 1,
+    "translategemma-12b/xsr-Tibt": 1
+  },
+  "done": [
+    "translategemma-12b/xsr-Tibt"
+  ],
+  "failed": [],
+  "blocked": [],
+  "invalid": [
+    {
+      "key": "translategemma-12b/tt",
+      "error": "invalid v3 response: row 1: evidence \"Üzemne\" is not in the target row; row 34: evidence \"Үзгәрүләрне бетерү\" is not in the target row",
+      "at": "2026-12-12T22:18:10.373Z"
+    },
+    {
+      "key": "translategemma-12b/dz",
+      "error": "invalid v3 response: row 37: evidence \"available\\nRelease: %2$s\\n\" is not in the target row; row 40: evidence \"ార\" is not in the target row",
+      "at": "2026-12-12T22:18:45.054Z"
+    }
+  ],
+  "retries": 0,
+  "spawned": 2,
+  "restarts": 0,
+  "stalls": 0,
+  "throttles": 0,
+  "stops": 0,
+  "idleAtZero": false,
+  "protocolErrors": 0,
+  "ledgerFailures": 0,
+  "restartExhausted": false,
+  "preBlocked": 0,
+  "excludedByTasks": 0,
+  "stackDepth": 0,
+  "spend": {
+    "calls": 3,
+    "tokensIn": 7420,
+    "tokensOut": 2317,
+    "tokens": 9737,
+    "cost": 0.03801
+  },
+  "durations": [
+    51956
+  ],
+  "lastOkAt": 1797113942336,
+  "stopped": {
+    "code": 3,
+    "reason": null,
+    "at": "2026-12-12T22:19:02.740Z"
+  },
+  "effective": 2,
+  "doneCount": 1,
+  "failedCount": 0,
+  "blockedCount": 0,
+  "judged": [
+    {
+      "key": "translategemma-12b/xsr-Tibt",
+      "index": {
+        "N": 44,
+        "ok": 2,
+        "C": 26,
+        "M": 15,
+        "m": 0,
+        "U": 1,
+        "score": 0.45,
+        "veto": true,
+        "veto_share_threshold": 0,
+        "critical_share": 0.5909,
+        "veto_source": "both",
+        "uncertain_share": 0.023
+      },
+      "veto": "both",
+      "instrument": "fbeb18725d15bb72"
+    }
+  ]
+}

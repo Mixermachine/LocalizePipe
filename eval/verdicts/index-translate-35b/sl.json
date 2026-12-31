@@ -1,0 +1,37 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:00:34.906Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality suffered catastrophic token corruption (%$s instead of $%s or %s) and context leakage where prompt metadata was prepended into the output strings (fmt_filesize_float and dialog_delete_account). Grammatical agreement errors also occurred in case and gender declensions.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Core UI terminology and disambiguation (Zapri vs. Blizu) are localized accurately. However, the model leaked context instructions directly into multiple UI strings and corrupted the pricing placeholder to %$s. Minor case and agreement defects appear in dialog_delete_account and legal_terms_html."
+}

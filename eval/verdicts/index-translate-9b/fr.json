@@ -1,0 +1,29 @@
+{
+  "target_tag": "fr",
+  "gemma_code": "fr",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T05:34:44.259Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.82,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage defects: several strings (status_offline, status_active, fmt_filesize_float, hint_email, dialog_delete_account) include translated prompt instructions and metadata prefixes ('Texte :', context descriptions) directly in the localized copy. Additionally, 'Searching…' was mistranslated as 'Chargement en cours…' (Loading).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_filesize_float",
+    "hint_email",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Grammar and morphological agreements are solid across standard UI strings. However, multiple outputs suffer from severe context leakage where prompt descriptions were translated into the target text. Disambiguation between close verb/adjective was handled correctly, but prompt bleeding renders several strings unusable without manual trimming."
+}

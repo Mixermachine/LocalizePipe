@@ -1,0 +1,35 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:51:12.880Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translations exhibit script contamination with Latin glyphs embedded in Cyrillic words (e.g. 'Гласovno'), gender agreement errors ('Дигитална идентитет'), and widespread dialect drift into Serbian Ekavian ('обавештења', 'промена', 'заменити', 'подразумевани', 'овде') rather than Montenegrin Ijekavian.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "hint_email",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Evaluation failed due to Latin script contamination inside Cyrillic words and heavy Serbian Ekavian drift instead of Montenegrin Ijekavian. Morphological agreement errors further reduce UI usability."
+}

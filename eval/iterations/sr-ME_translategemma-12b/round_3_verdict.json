@@ -1,0 +1,113 @@
+{
+  "target_tag": "sr-ME",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.93,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 5.2,
+    "lexical_naturalness": 6.4,
+    "grammar_accuracy": 5.8,
+    "script_orthography_compliance": 5.2
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "severity": "critical",
+      "description": "Malformed closing tag '</a' breaks HTML markup; agreement error in 'Potreban vam je pomoć' (masculine adjective with feminine noun)."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "script_fidelity",
+      "severity": "major",
+      "description": "Arbitrary script mixing: Cyrillic word 'непрочитаних' injected into an otherwise Latin-script translation."
+    },
+    {
+      "string_id": "lbl_optional",
+      "category": "script_fidelity",
+      "severity": "major",
+      "description": "Script mismatch: entire string rendered in Cyrillic ('Опционално') while application standard is Latin."
+    },
+    {
+      "string_id": "state_disabled_parenthetical",
+      "category": "script_fidelity",
+      "severity": "major",
+      "description": "Script mixing: Cyrillic word 'неактивно' used mid-sentence within a Latin string."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "script_fidelity",
+      "severity": "moderate",
+      "description": "Plural token values ('ставка', 'ставки') are rendered in Cyrillic and omit the mandatory Slavic 'few' plural category."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Gender mismatch: feminine adjective 'Digitalna' modifies masculine noun 'identitet'."
+    },
+    {
+      "string_id": "btn_retry",
+      "category": "grammar_morphology",
+      "severity": "moderate",
+      "description": "Grammatical case/agreement failure: 'za ponovno pokušaj' should be 'za ponovni pokušaj' or 'Pokušajte ponovo'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Ungrammatical verb construction 'prepišite se vaše podatke' conflates reflexive imperative with transitive declarative syntax."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "Missing diacritic on verb imperative: 'Otkazite' instead of 'Otkažite'."
+    },
+    {
+      "string_id": "hint_empty_favorite",
+      "category": "lexical_ui_naturalness",
+      "severity": "major",
+      "description": "Ekavian intrusions ('pesme', 'ovde') violate Montenegrin (sr-ME) Ijekavian dialect norms ('pjesme', 'ovdje')."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Ekavian leak 'podrazumevana' instead of Ijekavian 'podrazumijevana'."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Extraneous trailing period added to standalone UI button microcopy."
+    }
+  ],
+  "review_notes": "The model demonstrates catastrophic script instability, arbitrarily mixing Serbian Cyrillic words into Latin-script strings. It also produces repeated grammatical agreement errors and violates Montenegrin locale conventions via Ekavian lexical leaks."
+}

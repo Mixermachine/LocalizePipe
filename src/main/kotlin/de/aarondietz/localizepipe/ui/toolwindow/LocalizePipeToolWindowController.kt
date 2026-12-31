@@ -4,6 +4,7 @@ import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.diagnostic.Logger
+import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.module.ModuleUtilCore
 import com.intellij.openapi.progress.ProcessCanceledException
@@ -18,18 +19,66 @@ import com.intellij.openapi.vfs.VirtualFileManager
 import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.util.concurrency.AppExecutorUtil
+import de.aarondietz.localizepipe.apply.LocaleMigrationEngine
+import de.aarondietz.localizepipe.apply.LocaleMigrationOutcome
+import de.aarondietz.localizepipe.apply.MigrationRequest
+import de.aarondietz.localizepipe.apply.RecoveryOutcome
 import de.aarondietz.localizepipe.apply.TranslationApplier
+import de.aarondietz.localizepipe.translation.BatchPhase
+import de.aarondietz.localizepipe.translation.BatchState
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.model.*
+import de.aarondietz.localizepipe.onboarding.HardwareRequirements
+import de.aarondietz.localizepipe.onboarding.RunDecision
+import de.aarondietz.localizepipe.onboarding.RunGate
+import de.aarondietz.localizepipe.ollama.OllamaAutoStartTrigger
+import de.aarondietz.localizepipe.ollama.OllamaGateResult
+import de.aarondietz.localizepipe.ollama.OllamaOperationGate
+import de.aarondietz.localizepipe.ollama.OllamaProcessStarter
+import de.aarondietz.localizepipe.ollama.productionOllamaProcessStarter
+import de.aarondietz.localizepipe.ollama.startFailureMessage
 import de.aarondietz.localizepipe.scan.LanguageSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettings
 import de.aarondietz.localizepipe.scan.LocalizePipeSettingsStore
 import de.aarondietz.localizepipe.scan.StringsXmlScanner
 import de.aarondietz.localizepipe.settings.ProjectScanSettingsService
+import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
+import de.aarondietz.localizepipe.settings.RoutingMode
+import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
 import de.aarondietz.localizepipe.translation.service.LocalAiTranslationService
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
+
+/**
+ * Auto-start gate for the tool-window translation preflight. Runs inside the translation
+ * background task before installed-model/RunGate checks; disabled auto-start skips without
+ * resolving any process service.
+ */
+internal fun ensureOllamaBeforeTranslation(
+    baseUrl: String,
+    executablePathOverride: String?,
+    autoStartEnabled: Boolean,
+    shouldCancel: () -> Boolean,
+    starterProvider: () -> OllamaProcessStarter?,
+): OllamaGateResult {
+    if (!autoStartEnabled) return OllamaGateResult.Skipped
+    return runCatching {
+        OllamaOperationGate.ensureAvailable(
+            baseUrl = baseUrl,
+            executablePathOverride = executablePathOverride,
+            autoStartEnabled = true,
+            trigger = OllamaAutoStartTrigger.TOOL_WINDOW_TRANSLATE,
+            shouldCancel = shouldCancel,
+            starterProvider = starterProvider,
+        )
+    }.getOrElse { OllamaGateResult.Failed(it.message ?: "Ollama start could not be prepared.") }
+}
+
+internal fun translationAutoStartFailureMessage(reason: String): String =
+    startFailureMessage(reason).take(400)
 
 class LocalizePipeToolWindowController(
     private val project: Project,
@@ -38,7 +87,73 @@ class LocalizePipeToolWindowController(
     parentDisposable: Disposable,
 ) {
     private val scanner = StringsXmlScanner(project)
-    private val translationService = LocalAiTranslationService(settings) { projectScanSettings.sourceLocaleTag() }
+
+    /** Test seam for the local-Ollama auto-start gate; production resolves lazily off EDT. */
+    internal var ollamaStarterOverride: OllamaProcessStarter? = null
+
+    /**
+     * Cached per operation so a 50-row batch does not ask Ollama 50 times. Cleared at the start of
+     * every translation run, which is also when the mode's feasibility is checked.
+     */
+    @Volatile
+    private var installedModelsCache: InstalledModels? = null
+
+    /** Latest batch lifecycle, so every progress tick can describe what the run is doing. */
+    @Volatile
+    private var batchStates: List<BatchState> = emptyList()
+
+    private val translationService = LocalAiTranslationService(
+        settings = settings,
+        installedModelsProvider = { currentInstalledModels() },
+        sourceLocaleTagProvider = { projectScanSettings.sourceLocaleTag() },
+    )
+
+    /**
+     * Snapshot for the UI. Never queries Ollama on the caller's thread: an unreachable daemon
+     * would freeze the EDT for the whole timeout. Unknown until the background warm-up lands.
+     */
+    fun cachedInstalledModels(): InstalledModels = installedModelsCache ?: InstalledModels.Unknown
+
+    /**
+     * "Translating" alone said nothing during a load, which is 15-40 s of no visible work. Naming
+     * the model and its phase is the difference between "busy" and "hung".
+     */
+    private fun translateStatus(batches: List<BatchState>): String {
+        val active = batches.firstOrNull { it.phase == BatchPhase.LOADING || it.phase == BatchPhase.GENERATING }
+            ?: return "Translating"
+        return "Translating — ${active.callTag}: ${active.phase.label} (${active.position}/${active.count})"
+    }
+
+    /**
+     * Warm the cache off the EDT and repaint, so states that depend on installation (notably
+     * RED_UPGRADE) become reachable without waiting for a translation run to populate it.
+     */
+    fun warmInstalledModels() {
+        installedModelsCache = null
+        scheduler.execute {
+            runCatching { currentInstalledModels() }
+            ApplicationManager.getApplication().invokeLater {
+                if (!project.isDisposed) listeners.forEach { it.invoke() }
+            }
+        }
+    }
+
+    private fun currentInstalledModels(): InstalledModels {
+        installedModelsCache?.let { return it }
+        val baseUrl = settings.ollamaBaseUrl()
+        val names = OllamaModelAvailabilityChecker.installedModelNames(baseUrl, timeoutSeconds = 5)
+        val resolved: InstalledModels = if (names == null) {
+            // Unreachable is UNKNOWN, never "nothing installed".
+            InstalledModels.Unknown
+        } else {
+            // One extra request per tag, on a background thread, once per snapshot: it is what
+            // lets a model the operator tuned for this machine be recognised and called.
+            val profiles = OllamaModelAvailabilityChecker.installedModelProfiles(baseUrl, names, timeoutSeconds = 5)
+            InstalledModels.Known(names, profiles)
+        }
+        installedModelsCache = resolved
+        return resolved
+    }
     private val applier = TranslationApplier(project)
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
     private val scheduler = AppExecutorUtil.getAppScheduledExecutorService()
@@ -100,7 +215,7 @@ class LocalizePipeToolWindowController(
         }
     }
 
-    fun rescan() {
+    fun rescan(refreshFromDisk: Boolean = false) {
         if (isBusy()) {
             LOG.debug("Rescan requested while busy; queueing follow-up rescan")
             queueRescan()
@@ -151,6 +266,19 @@ class LocalizePipeToolWindowController(
             override fun run(indicator: ProgressIndicator) {
                 setCurrentProgressIndicator(indicator)
                 try {
+                    if (refreshFromDisk) {
+                        // The explicit toolbar Rescan must see files changed on disk by external
+                        // tools. Run the recursive refresh on this background task rather than
+                        // blocking the EDT that invoked the toolbar action.
+                        runCatching {
+                            val basePath = project.basePath
+                            if (basePath != null) {
+                                LocalFileSystem.getInstance()
+                                    .refreshAndFindFileByPath(basePath)
+                                    ?.refresh(false, true)
+                            }
+                        }.onFailure { LOG.warn("Rescan could not refresh project files from disk", it) }
+                    }
                     checkCanceled(indicator)
                     indicator.isIndeterminate = true
                     val scanResult = scanner.scan(options) {
@@ -165,13 +293,50 @@ class LocalizePipeToolWindowController(
                         checkCanceled(indicator)
                         false
                     }
+                    val readinessIssues = scanner.scanLocaleReadiness(options) {
+                        checkCanceled(indicator)
+                        false
+                    }
+                    val recoveryDiagnostics = mutableListOf<LocaleIssue>()
+                    for (target in languageTargets) {
+                        val profile = ProjectLocaleProfiles.forProject(project, target.originKind)
+                        when (val recovery = LocaleMigrationEngine.recover(target.resourceRootPath, target.originKind, profile)) {
+                            is RecoveryOutcome.Diagnostic -> recoveryDiagnostics += LocaleIssue(
+                                id = LocaleIssueProjector.issueId(
+                                    LocaleIssueCode.CONFLICT, target.resourceRootPath, target.originKind,
+                                    profile, null, null, "recovery|${recovery.code}",
+                                ),
+                                code = LocaleIssueCode.CONFLICT,
+                                severity = LocaleIssueSeverity.BLOCKING,
+                                resourceRootPath = target.resourceRootPath,
+                                rootRelativePath = LocalizePipeSettingsStore.rootRelativePath(target.resourceRootPath),
+                                profileId = profile,
+                                kind = target.originKind,
+                                qualifier = null,
+                                internalLocaleTag = null,
+                                platformTag = null,
+                                canonicalQualifier = null,
+                                message = "Locale migration recovery: ${recovery.message}",
+                            )
+                            is RecoveryOutcome.Completed -> scheduleRescan(100)
+                            RecoveryOutcome.NoJournal -> Unit
+                        }
+                    }
                     val oldRowsById = synchronized(lock) { state.rows.associateBy { it.id } }
 
                     val mergedRows = scanResult.rows.map { scannedRow ->
                         val previousRow = oldRowsById[scannedRow.id]
-                        if (previousRow?.proposedText != null && previousRow.proposedText != scannedRow.localizedText) {
+                        val previousProposalChanged = previousRow?.proposedText != null &&
+                            previousRow.proposedText != scannedRow.localizedText
+                        // A failed translation row has no proposed text, so it must still be kept
+                        // across the automatic post-translation rescan; otherwise the failure
+                        // flashes for ~100 ms and silently turns back into a Missing row before
+                        // the user can read or retry it.
+                        val failedRowStillMissing = previousRow?.status == RowStatus.ERROR &&
+                            scannedRow.status == RowStatus.MISSING
+                        if (previousProposalChanged || failedRowStillMissing) {
                             scannedRow.copy(
-                                proposedText = previousRow.proposedText,
+                                proposedText = previousRow.proposedText ?: scannedRow.proposedText,
                                 status = if (previousRow.status in setOf(RowStatus.READY, RowStatus.ERROR)) {
                                     previousRow.status
                                 } else {
@@ -190,6 +355,7 @@ class LocalizePipeToolWindowController(
                             deleteTargets = deletionTargets,
                             languageTargets = languageTargets,
                             detectedLocales = scanResult.detectedLocales,
+                            localeIssues = (scanResult.localeIssues + readinessIssues + recoveryDiagnostics).distinctBy { it.id },
                             selectedRowId = selectedRowId?.takeIf { id -> mergedRows.any { it.id == id } }
                                 ?: mergedRows.firstOrNull()?.id,
                             statusText = "Idle",
@@ -243,7 +409,14 @@ class LocalizePipeToolWindowController(
         })
     }
 
-    fun translate() {
+    fun translate() = translateRowsOf(null)
+
+    /**
+     * Translate only the given rows. Without this the smallest unit of work was the whole project,
+     * so adding one key meant re-running every missing row in every language to translate it.
+     * A null scope keeps the previous whole-project behaviour.
+     */
+    fun translateRowsOf(scopeRowIds: Set<String>?) {
         if (isBusy()) {
             LOG.debug("Translate ignored because another operation is in progress")
             mutateState { copy(lastMessage = "Translation already in progress") }
@@ -255,14 +428,16 @@ class LocalizePipeToolWindowController(
 
         val (rowsToTranslate, rowsToWrite) = synchronized(lock) {
             val rows = state.rows
-            val translatable = rows.filter { row ->
+            val inScope = { id: String -> scopeRowIds == null || id in scopeRowIds }
+            val translatable = rows.filter { row -> inScope(row.id) && (
+                row.status == RowStatus.MISSING ||
                 row.status == RowStatus.MISSING ||
                         row.status == RowStatus.IDENTICAL ||
                         row.status == RowStatus.SOURCE_CHANGED ||
-                        row.status == RowStatus.ERROR
+                        row.status == RowStatus.ERROR)
             }
             val writable = rows.filter { row ->
-                !row.proposedText.isNullOrBlank() && row.status != RowStatus.ERROR
+                inScope(row.id) && !row.proposedText.isNullOrBlank() && row.status != RowStatus.ERROR
             }
             translatable to writable
         }
@@ -365,6 +540,7 @@ class LocalizePipeToolWindowController(
         mutateState {
             copy(
                 statusText = "Translating",
+                modelPlan = emptyList(),
                 isBusy = true,
                 activeOperation = UiOperation.TRANSLATING,
                 progressCurrent = 0,
@@ -372,9 +548,16 @@ class LocalizePipeToolWindowController(
                 lastMessage = "Translating 0 / ${rowsToTranslate.size}",
             )
         }
-        LOG.info(
-            "Starting translation (rows=${rowsToTranslate.size}, provider=${settings.providerType}, model=${settings.activeModel()})",
-        )
+        // D3 amended: requirements are advice. An installed-model gap blocks (a fact); a short
+        // requirement does NOT, because detection can be wrong and a wrong red mark must never
+        // stop the product. A failed attempt is explained afterwards instead. The whole preflight
+        // (optional auto-start gate, installed-model lookup, hardware feasibility) runs inside the
+        // background task so it never blocks the EDT.
+        val mode = settings.routingMode
+        val selectedFamilyId = settings.selectedFamilyId()
+        val baseUrlForGate = settings.ollamaBaseUrl()
+        val executablePathForGate = settings.ollamaExecutablePath()
+        val autoStartResolved = settings.autoStartLocalOllamaEnabled()
 
         ProgressManager.getInstance().run(object : Task.Backgroundable(project, "LocalizePipe translating", true) {
             override fun run(indicator: ProgressIndicator) {
@@ -386,15 +569,116 @@ class LocalizePipeToolWindowController(
                     indicator.text = "LocalizePipe translating"
                     indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
 
-                    val languageSettings = rowsToTranslate
+                    if (autoStartResolved) {
+                        indicator.text2 = "Checking Ollama…"
+                        val gate = ensureOllamaBeforeTranslation(
+                            baseUrl = baseUrlForGate,
+                            executablePathOverride = executablePathForGate,
+                            autoStartEnabled = true,
+                            shouldCancel = { indicator.isCanceled },
+                            starterProvider = { ollamaStarterOverride ?: productionOllamaProcessStarter() },
+                        )
+                        when (gate) {
+                            is OllamaGateResult.Failed -> {
+                                val message = translationAutoStartFailureMessage(gate.reason)
+                                mutateState {
+                                    copy(
+                                        statusText = "Idle",
+                                        isBusy = false,
+                                        activeOperation = UiOperation.IDLE,
+                                        progressCurrent = 0,
+                                        progressTotal = 0,
+                                        lastMessage = message,
+                                    )
+                                }
+                                return
+                            }
+                            OllamaGateResult.Cancelled -> {
+                                if (indicator.isCanceled) throw ProcessCanceledException()
+                                mutateState {
+                                    copy(
+                                        statusText = "Idle",
+                                        isBusy = false,
+                                        activeOperation = UiOperation.IDLE,
+                                        progressCurrent = 0,
+                                        progressTotal = 0,
+                                        lastMessage = "Ollama start was cancelled",
+                                    )
+                                }
+                                return
+                            }
+                            else -> Unit
+                        }
+                        checkCanceled(indicator)
+                        indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
+                    }
+
+                    installedModelsCache = null
+                    val installed = currentInstalledModels()
+                    checkCanceled(indicator)
+                    // Feasibility is a statement about local hardware, and every request runs
+                    // locally now that there is one provider (D1).
+                    val feasibility = ModelRouting.feasibility(
+                        mode = mode,
+                        installed = installed,
+                        freeDiskGb = TranslateGemmaSizingGuide.detectAvailableStorageGb(),
+                        totalRamGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb(),
+                        selectedFamilyId = selectedFamilyId,
+                    )
+                    val requirements = HardwareRequirements.forMode(mode, selectedFamilyId)
+                    val runDecision = RunGate.decide(
+                        mode = mode,
+                        requirements = requirements,
+                        memoryAvailableGb = TranslateGemmaSizingGuide.detectTotalSystemRamGb()?.toDouble(),
+                        diskAvailableGb = TranslateGemmaSizingGuide.detectAvailableStorageGb()?.toDouble(),
+                        // Feasibility reports the families the MODE wants; a hybrid stays usable
+                        // while any of them is installed, and SPECIFIC only ever considers the one
+                        // model it selected.
+                        missingFamilies = feasibility.missingFamilies,
+                        consideredFamilies = if (mode == RoutingMode.SPECIFIC) 1 else mode.familyIds.size,
+                        configuredModelMissing = mode == RoutingMode.SPECIFIC && selectedFamilyId == null,
+                    )
+                    val requirementNote = when (runDecision) {
+                        is RunDecision.Block -> {
+                            LOG.warn("Translation blocked: ${runDecision.message}")
+                            mutateState {
+                                copy(
+                                    statusText = "Idle",
+                                    isBusy = false,
+                                    activeOperation = UiOperation.IDLE,
+                                    progressCurrent = 0,
+                                    progressTotal = 0,
+                                    lastMessage = runDecision.message,
+                                )
+                            }
+                            return
+                        }
+
+                        // Attempting is the point: a spill-over success must never be turned into
+                        // an error by a measurement. The note is used only if the attempt fails.
+                        is RunDecision.Attempt -> {
+                            LOG.info("Requirements not met for ${mode.name}, attempting anyway: ${runDecision.note}")
+                            runDecision.note
+                        }
+
+                        RunDecision.Proceed -> null
+                    }
+                    checkCanceled(indicator)
+                    indicator.text2 = "Translating 0 / ${rowsToTranslate.size}"
+
+                    LOG.info(
+                        "Starting translation (rows=${rowsToTranslate.size}, mode=$mode, " +
+                            "model=${settings.activeModel()})",
+                    )
+
+                    // Root-scoped settings: two roots sharing a parent (or carrying the same
+                    // internal locale key) must never overwrite/merge one another's values.
+                    val kindByRoot = rowsToTranslate.associate { it.resourceRootPath to it.originKind }
+                    val languageSettingsByRoot = rowsToTranslate
                         .map { it.resourceRootPath }
                         .distinct()
-                        .fold(mutableMapOf<String, LanguageSettings>()) { acc, rootPath ->
-                            val fileSettings = readLocalizePipeSettings(rootPath)
-                            fileSettings.languages.forEach { (localeTag, langSettings) ->
-                                acc.putIfAbsent(localeTag, langSettings)
-                            }
-                            acc
+                        .associateWith { rootPath ->
+                            readLocalizePipeSettings(rootPath, kindByRoot[rootPath] ?: inferKind(rootPath))
                         }
 
                     var writtenCount = 0
@@ -418,13 +702,22 @@ class LocalizePipeToolWindowController(
                                 val merged = rows.map { row -> partialById[row.id] ?: row }
                                 copy(
                                     rows = merged,
-                                    statusText = "Translating",
+                                    statusText = translateStatus(batchStates),
                                     isBusy = true,
                                     activeOperation = UiOperation.TRANSLATING,
                                     progressCurrent = processedCount,
                                     progressTotal = rowsToTranslate.size,
                                     currentTokenSpeed = speed,
                                     lastMessage = "Translating $processedCount / ${rowsToTranslate.size}$speedStr",
+                                )
+                            }
+                        },
+                        onBatchState = { batches ->
+                            batchStates = batches
+                            mutateState {
+                                copy(
+                                    modelPlan = batches,
+                                    statusText = translateStatus(batches),
                                 )
                             }
                         },
@@ -444,7 +737,7 @@ class LocalizePipeToolWindowController(
                             checkCanceled(indicator)
                             false
                         },
-                        languageSettings = languageSettings,
+                        languageSettingsByRoot = languageSettingsByRoot,
                     )
 
                     val translatedById = translatedRows.associateBy { it.id }
@@ -465,7 +758,24 @@ class LocalizePipeToolWindowController(
                             activeOperation = UiOperation.IDLE,
                             progressCurrent = 0,
                             progressTotal = 0,
-                            lastMessage = "Translation + write complete: $writtenCount written, $errors translation errors, $writeErrors write errors",
+                            // A failed attempt on a machine that does not meet the mode's
+                            // requirement explains itself here; a successful one says nothing
+                            // about requirements at all.
+                            // The requirement note explains a run that failed as a whole. A row that
+                            // failed for its own reason (unsupported locale, below-bar refusal, a
+                            // daemon 500) must not be blamed on the machine, and a mostly successful
+                            // run must not be called "complete" when it wasn't.
+                            lastMessage = when {
+                                errors == 0 && writeErrors == 0 ->
+                                    "Translation + write complete: $writtenCount written"
+                                requirementNote != null && errors == rowsToTranslate.size ->
+                                    "Translation failed — $requirementNote. " +
+                                        "($errors of ${rowsToTranslate.size} rows) " +
+                                        "Open Settings › LocalizePipe for a smaller mode."
+                                else ->
+                                    "Translation finished with errors: $writtenCount written, " +
+                                        "$errors of ${rowsToTranslate.size} translation errors, $writeErrors write errors"
+                            },
                         )
                     }
                     LOG.info(
@@ -599,7 +909,11 @@ class LocalizePipeToolWindowController(
         })
     }
 
-    fun addLanguage(localeTag: String, targetIds: Set<String>) {
+    fun addLanguage(
+        localeTag: String,
+        targetIds: Set<String>,
+        initialSettings: LanguageSettings? = null,
+    ) {
         if (isBusy()) {
             LOG.debug("Add language ignored because another operation is in progress")
             mutateState { copy(lastMessage = "Another operation is already running") }
@@ -647,6 +961,7 @@ class LocalizePipeToolWindowController(
                     val addResult = applier.addLanguage(
                         localeTag = normalizedLocaleTag,
                         targets = targets,
+                        initialSettings = initialSettings,
                         onProgress = { processedCount, createdCount ->
                             checkCanceled(indicator)
                             updateProgressIndicator(
@@ -821,49 +1136,134 @@ class LocalizePipeToolWindowController(
     fun readAllLanguageSettings(): Map<String, LocalizePipeSettings> {
         val targets = snapshot().languageTargets
         return targets.associate { target ->
-            target.resourceRootPath to readLocalizePipeSettings(target.resourceRootPath)
+            target.resourceRootPath to readLocalizePipeSettings(target.resourceRootPath, target.originKind)
         }
     }
 
     fun writeAllLanguageSettings(settingsByRoot: Map<String, LocalizePipeSettings>) {
+        val targetsByRoot = snapshot().languageTargets.associateBy { it.resourceRootPath }
+        val failures = mutableListOf<String>()
         WriteCommandAction.writeCommandAction(project)
             .withName("Write LocalizePipe Language Settings")
             .run<Throwable> {
                 for ((resourceRootPath, settings) in settingsByRoot) {
-                    val filePath = LocalizePipeSettingsStore.settingsFilePath(resourceRootPath)
-                    val file = LocalFileSystem.getInstance().findFileByPath(filePath)
-
+                    val kind = targetsByRoot[resourceRootPath]?.originKind ?: inferKind(resourceRootPath)
                     val nonDefaultLanguages = settings.languages.filterValues {
                         it.translationLocaleTag != null || it.disabled || it.instructions != null
                     }
-
-                    if (nonDefaultLanguages.isEmpty()) {
-                        if (file != null && file.exists()) {
-                            file.delete(this)
-                        }
-                    } else {
-                        val directoryPath = filePath.substringBeforeLast('/', missingDelimiterValue = "")
-                        val fileName = filePath.substringAfterLast('/')
-                        val directory = LocalFileSystem.getInstance().findFileByPath(directoryPath)
-                            ?: continue
-                        val targetFile = file ?: directory.createChildData(this, fileName)
-                        val cleanedSettings = LocalizePipeSettings(languages = nonDefaultLanguages)
-                        VfsUtil.saveText(targetFile, LocalizePipeSettingsStore.serialize(cleanedSettings))
+                    val profileId = de.aarondietz.localizepipe.model.ProjectLocaleProfiles.forProject(project, kind)
+                    val result = LocalizePipeSettingsStore.updateRootScope(resourceRootPath, kind) { scope ->
+                        // Every writer preserves root-scoped bindings and sibling scopes. A file
+                        // containing only bindings is retained; malformed files already failed in
+                        // updateRootScope before this transform runs.
+                        val preservedBindings = if (settings.folderBindings.isNotEmpty()) settings.folderBindings else scope.folderBindings
+                        val boundBindings = de.aarondietz.localizepipe.model.PlatformLocaleRegistry.ensureCanonicalBindings(
+                            resourceRootPath = resourceRootPath,
+                            kind = kind,
+                            profileId = profileId,
+                            languages = nonDefaultLanguages,
+                            existingBindings = preservedBindings,
+                        )
+                        scope.copy(
+                            languages = nonDefaultLanguages,
+                            folderBindings = boundBindings,
+                        )
+                    }
+                    if (result is de.aarondietz.localizepipe.scan.SettingsWriteResult.Failure) {
+                        failures += "${LocalizePipeSettingsStore.settingsFilePath(resourceRootPath)}: ${result.code} — ${result.message}"
                     }
                 }
             }
-        scheduleRescan(100)
+        if (failures.isNotEmpty()) {
+            LOG.warn("Locale settings save failed: ${failures.joinToString("; ")}")
+            mutateState { copy(lastMessage = "Settings not saved: ${failures.first()}") }
+        } else {
+            scheduleRescan(100)
+        }
     }
 
-    internal fun readLocalizePipeSettings(resourceRootPath: String): LocalizePipeSettings {
-        val settingsFile = LocalFileSystem.getInstance()
-            .findFileByPath(LocalizePipeSettingsStore.settingsFilePath(resourceRootPath))
-            ?: return LocalizePipeSettings()
-        val rawJson = runCatching {
-            settingsFile.inputStream.bufferedReader().use { it.readText() }
-        }.getOrDefault("")
-        return LocalizePipeSettingsStore.parse(rawJson)
+    internal fun readLocalizePipeSettings(resourceRootPath: String): LocalizePipeSettings =
+        readLocalizePipeSettings(resourceRootPath, inferKind(resourceRootPath))
+
+    internal fun readLocalizePipeSettings(resourceRootPath: String, kind: ResourceKind): LocalizePipeSettings =
+        LocalizePipeSettingsStore.readScopeLenient(resourceRootPath, kind)
+
+    /** Run the in-product locale readiness check without mutating project files. */
+    fun checkLocaleReadiness(): List<LocaleIssue> {
+        val options = ScanOptions(
+            scope = ScanScope.WHOLE_PROJECT,
+            includeAndroidResources = projectScanSettings.includeAndroidResources,
+            includeComposeResources = projectScanSettings.includeComposeResources,
+            includeIdenticalToBase = projectScanSettings.includeIdenticalToBase,
+            trackSourceChanges = projectScanSettings.trackSourceChanges,
+            currentModuleName = null,
+        )
+        val issues = scanner.scanLocaleReadiness(options)
+        mutateState { copy(localeIssues = issues) }
+        return issues
     }
+
+    /**
+     * Explicit per-root migration action. Never called automatically. Preserves the exact
+     * internal settings key and all steering/hash entries; uses a durable journal for recovery.
+     */
+    fun migrateLocaleFolder(
+        request: MigrationRequest,
+        faultInjector: ((String) -> Unit)? = null,
+    ): LocaleMigrationOutcome {
+        val sourceDirPrefix = (
+            request.resourceRootPath.replace('\\', '/').trimEnd('/') + "/" + request.sourceQualifier.trim('/')
+        ).lowercase()
+        val unsavedDocument = FileEditorManager.getInstance(project).openFiles.firstOrNull { file ->
+            val path = file.path.replace('\\', '/').lowercase()
+            path == sourceDirPrefix || path.startsWith("$sourceDirPrefix/") && run {
+                val doc = FileDocumentManager.getInstance().getDocument(file)
+                doc != null && FileDocumentManager.getInstance().isDocumentUnsaved(doc)
+            }
+        }
+        if (unsavedDocument != null) {
+            val blocked = LocaleMigrationOutcome.Blocked(
+                "UNSAVED_DOCUMENTS",
+                "Save or close unsaved documents under ${request.sourceQualifier} before migrating folder.",
+            )
+            mutateState { copy(lastMessage = "Migration blocked (UNSAVED_DOCUMENTS): save or close documents under ${request.sourceQualifier} first") }
+            return blocked
+        }
+        val outcome = LocaleMigrationEngine.migrate(request, faultInjector)
+        if (outcome is LocaleMigrationOutcome.Completed) {
+            val root = LocalFileSystem.getInstance().refreshAndFindFileByPath(request.resourceRootPath)
+            root?.refresh(false, true)
+            VirtualFileManager.getInstance().syncRefresh()
+            mutateState {
+                copy(
+                    lastMessage = "Migrated ${outcome.sourceQualifier} → ${outcome.targetQualifier} preserving '${outcome.preservedLocaleTag}'",
+                    localeIssues = localeIssues.filterNot { issue ->
+                        LocaleIssueProjector.normalizeResourceRootPath(issue.resourceRootPath) ==
+                            LocaleIssueProjector.normalizeResourceRootPath(request.resourceRootPath) &&
+                            issue.kind == request.kind && issue.profileId == request.profileId &&
+                            (issue.qualifier == request.sourceQualifier || issue.qualifier == request.targetQualifier)
+                    },
+                )
+            }
+            scheduleRescan(60)
+        } else if (outcome is LocaleMigrationOutcome.Blocked) {
+            mutateState { copy(lastMessage = "Migration blocked (${outcome.code}): ${outcome.message}") }
+        }
+        return outcome
+    }
+
+    fun recoverLocaleMigrations(): List<RecoveryOutcome> {
+        val results = mutableListOf<RecoveryOutcome>()
+        for (target in snapshot().languageTargets) {
+            val profile = ProjectLocaleProfiles.forProject(project, target.originKind)
+            val outcome = LocaleMigrationEngine.recover(target.resourceRootPath, target.originKind, profile)
+            if (outcome != RecoveryOutcome.NoJournal) results += outcome
+        }
+        return results
+    }
+
+    private fun inferKind(resourceRootPath: String): ResourceKind =
+        if (resourceRootPath.replace('\\', '/').contains("composeResources")) ResourceKind.COMPOSE_RESOURCES else ResourceKind.ANDROID_RES
 
     private fun updateProgressIndicator(
         indicator: ProgressIndicator,
@@ -893,6 +1293,7 @@ data class ToolWindowUiState(
     val deleteTargets: List<TranslationDeleteTarget> = emptyList(),
     val languageTargets: List<LanguageAddTarget> = emptyList(),
     val detectedLocales: Set<String> = emptySet(),
+    val localeIssues: List<LocaleIssue> = emptyList(),
     val rows: List<StringEntryRow> = emptyList(),
     val selectedRowId: String? = null,
     val statusText: String = "Idle",
@@ -903,6 +1304,8 @@ data class ToolWindowUiState(
     val progressTotal: Int = 0,
     val hasCompletedInitialScan: Boolean = false,
     val currentTokenSpeed: Float? = null,
+    /** Model batches for this run: queued, loading, generating, done. Empty when idle. */
+    val modelPlan: List<BatchState> = emptyList(),
 )
 
 enum class UiOperation(val displayName: String) {

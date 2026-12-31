@@ -1,0 +1,64 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:03:43.865Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translations exhibit severe placeholder corruption (such as `%3$’e` and `%$.2f`), broken HTML markup (`</a`), Uzbek verbal morphology drift ('kiriting'), and heavy Turkish lexical intrusion with incorrect case and voice alignments.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found [%1$s,%2$s]"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently confuses Crimean Tatar with standard Turkish and occasionally Uzbek. Critical placeholder tokens were malformed or omitted, and HTML tags were left unclosed. Core UI vocabulary is erratic, choosing reflexive or unrelated stems for standard actions."
+}

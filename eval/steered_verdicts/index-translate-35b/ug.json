@@ -1,0 +1,42 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:13:38.925Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Variable interpolation is broken in fmt_multi_hetero because the placeholder '%d' was localized into Arabic script as '%د'. Additionally, err_password_rule experienced severe language drift into Latin-script Uzbek, and dialog_permission_location mistranslated 'app' as 'ئىلان' (advertisement).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "err_password_rule",
+    "dialog_permission_location",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Placeholder token corruption and complete language drift into Uzbek Latin trigger hard knockouts. Core navigation terminology is frequently acceptable, but severe semantic errors, reasoning artifact leaks, and truncated strings degrade production viability."
+}

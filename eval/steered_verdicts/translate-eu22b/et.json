@@ -1,0 +1,33 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:50:22.011Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical lexical disambiguation failures (e.g., 'Sõna' for password, imperative verb 'Sulge' for proximity close, 'segamismäng' for music mix), broken case syntax in multi-variable templates ('%1$s kutsus %2$s %3$s'), plural quantifier agreement errors ('Kogu su isiklikud andmed'), and invalid ICU plural forms ('üksused' instead of partitive singular 'üksust' following numerals).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "err_password_rule",
+    "fmt_filesize_float",
+    "state_disabled_parenthetical",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "lbl_optional",
+    "fmt_onboarding_step",
+    "dialog_delete_account",
+    "desc_setting_technical_stream"
+  ],
+  "summary_notes": "Basic standalone UI labels and markup formatting are preserved, but the model struggles with context disambiguation and dynamic string syntax. Severe vocabulary errors occur in security and media terms, and Estonian case governance is omitted in multi-token templates. Extensive post-editing is required for production use."
+}

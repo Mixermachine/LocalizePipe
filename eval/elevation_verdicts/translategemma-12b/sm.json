@@ -1,0 +1,64 @@
+{
+  "target_tag": "sm",
+  "gemma_code": "sm",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:41:02.823Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.79,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Catastrophic lexical failures and severe semantic hallucinations across mobile UI strings. Crucial labels are mistranslated with dangerous or nonsensical vocabulary: 'Close' is translated as 'ʻIa maliu' ('May you die'), 'Discard' as 'Faʻatele' ('Enlarge'), 'Profile' as 'Aiga' ('Family'), 'Cancel' as 'faʻamatalaina' ('Explain'), and database actions 'Upload' / 'Download' as 'Fa'afilemu' ('Pacify') / 'Lilo' ('Secret'). Additionally, placeholder and ICU syntax was corrupted.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Samoan output exhibits critical lexical breakdown, producing grotesque mistranslations like 'Close' mapped to death honorifics ('ʻIa maliu') and common UI verbs rendered as unrelated concepts. Syntax and morphology are heavily fractured with literal word-for-word calques. Placeholder and ICU markup formatting failed deterministic verification."
+}

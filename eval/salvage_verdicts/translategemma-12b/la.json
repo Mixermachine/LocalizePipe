@@ -1,0 +1,64 @@
+{
+  "target_tag": "la",
+  "gemma_code": "la",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:52:53.929Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe quality collapse across multiple dimensions: Japanese characters were hallucinated in subscription pricing ('いつでも解約'), critical placeholders and HTML tags were dropped or corrupted (missing <b> tags, escaped %%.2f, phantom %d token), and translations exhibited pervasive grammatical breakdowns including non-existent barbarisms ('Accountem', 'itemis'), gender mismatches ('Hoc campus necessarius est'), and ungrammatical calques ('Mane scribere').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails critically on Latin UI localization. In addition to severe placeholder and markup corruption, it produces script drift into Japanese, unidiomatic verbal morphology, and pseudo-Latin barbarisms. The resulting output is unusable in a production environment."
+}

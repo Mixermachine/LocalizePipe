@@ -1,0 +1,29 @@
+{
+  "target_tag": "lb",
+  "gemma_code": "lb",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:53:33.503Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.7,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.88,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from German lexical contamination ('Zuletzt', 'Schritt', 'Hochgeluede'), a critical false friend semantic error ('ongeleeën' means inconvenient/inopportune rather than unread), an imperative conjugation error ('Gëtt' instead of 'Gitt'), and a nonsensical hallucinated phrase for 'cancel anytime' ('jeeër ofbloeën').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "fmt_plural_unread",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_multi_hetero",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The model correctly differentiates context-sensitive items like spatial versus dismissive 'Close', and handles complex sentence syntax reasonably well. However, it displays noticeable German orthographic drift, false friend semantic confusion, and an unidiomatic hallucination on subscription microcopy."
+}

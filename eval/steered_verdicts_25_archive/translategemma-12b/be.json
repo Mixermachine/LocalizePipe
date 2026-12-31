@@ -1,0 +1,33 @@
+{
+  "target_tag": "be",
+  "gemma_code": "be",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:11:33.918Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation translated functional ICU MessageFormat keywords ({count, plural, one, other}) into Cyrillic Belarusian words, corrupting runtime evaluation. Additionally, standard UI terms like 'Close' were mistranslated ('Замкнуць' means to physically lock), and an invalid email placeholder was produced.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_icu_items",
+    "hint_email"
+  ],
+  "summary_notes": "Grammar and script fidelity in running text are generally solid, but critical failures occur in structured formatting. The model translated ICU syntax keywords into Belarusian, broke email placeholder formatting, and selected 'Замкнуць' (to lock) instead of 'Закрыць' for closing a dialog."
+}

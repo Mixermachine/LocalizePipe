@@ -1,0 +1,30 @@
+{
+  "target_tag": "pa-Arab",
+  "eval_model": "index-translate:9b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 3.5,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 0,
+    "grammar_morphology": 0,
+    "script_fidelity": 0,
+    "lexical_naturalness": 0,
+    "grammar_accuracy": 0,
+    "script_orthography_compliance": 0
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "severity": "CRITICAL",
+      "string_id": "GLOBAL",
+      "description": "Entire translation set is rendered in Gurmukhi script (pa-Guru) instead of the requested Arabic/Shahmukhi script (pa-Arab)."
+    },
+    {
+      "severity": "MAJOR",
+      "string_id": "btn_discard",
+      "description": "Malformed script mixing: contains Devanagari vowel diacritics combined with Gurmukhi consonants in 'ਮੁਸੱਧਾ ਫेंਕੋ'."
+    }
+  ],
+  "review_notes": "Catastrophic failure due to complete script mismatch. The model generated East Punjabi Gurmukhi text instead of West Punjabi Shahmukhi (Arabic script), rendering the entire interface illegible for the target locale."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "ny",
+  "gemma_code": "ny",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:03:22.481Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.72,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage into output strings (status_offline, fmt_filesize_float, err_password_rule), literal mistranslations like 'munda' (agricultural field) for form fields and 'akatswiri' (experts) for active status, and invented vocabulary like 'namubwalo' and 'simulani'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "err_required",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model frequently copies prompt context descriptions directly into translated UI strings. Crucial UI terminology suffers from egregious semantic errors, such as translating 'Terms of Service' into factory rules and 'Close' into an ungrammatical verb form. Due to pervasive context leaks and nonsensical lexical choices, it is unfit for production."
+}

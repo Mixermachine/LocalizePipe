@@ -1,0 +1,35 @@
+{
+  "target_tag": "oc",
+  "gemma_code": "oc",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:15:57.012Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 7.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from fatal semantic errors, prominent Romance language drift, and ungrammatical phrasing. Most critically, 'Offline' was translated as 'En linha' (Online), reversing the UI state. Both verb and adjective forms of 'Close' were rendered as Portuguese 'Fechar'. Additionally, the model hallucinated French words ('Ce camp', 'abonnements', 'nos Condicions') and produced bizarre lexical substitutions such as 'borranc' (ravine) for 'draft' and 'Afechir' for 'Add'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "lbl_optional",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Occitan output is compromised by heavy language contamination from French and Portuguese. Severe UI defects include an inverted network status ('En linha' for Offline) and treating proximity 'Close' as the verb 'Fechar'. Fundamental vocabulary errors make this model unfit for production Occitan localization."
+}

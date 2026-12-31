@@ -1,0 +1,55 @@
+{
+  "target_tag": "so",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.13,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 6.7,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "mistranslation",
+      "description": "Source 'Need help?' translated as 'Maalgelin ma u baahan tahay?' ('Do you need investment/funding?'), confusing general help with financial capital."
+    },
+    {
+      "string_id": "err_password_rule",
+      "issue_type": "terminology_error",
+      "description": "Source 'Password' translated as 'Kala-sarrayntu' ('Hierarchy/ranking') instead of 'Furaha sirta ah' or 'Ereyga sirta ah'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "mistranslation",
+      "description": "'Discard draft' translated as 'Ka talo qoraalka' ('Advise/consult about the text'), losing the destructive discard action."
+    },
+    {
+      "string_id": "fmt_onboarding_step",
+      "issue_type": "pronominal_mismatch",
+      "description": "'your phone number' translated as 'lambarkeeda taleefanka' (3rd person feminine 'her phone number') instead of 2nd person 'lambarkaaga taleefanka'."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "issue_type": "polarity_error",
+      "description": "'Delete account?' translated with inverted negative polarity as 'Ma doonayso inaad akoonka ka tirtirto?' ('Don't you want to delete the account?')."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "fragmentation",
+      "description": "Sentence trails off with an incomplete possessive fragment '...ee aan.' at the end of the clause."
+    },
+    {
+      "string_id": "dialog_lifecycle_warning",
+      "issue_type": "grammatical_agreement",
+      "description": "Subject-verb gender mismatch: feminine subject 'Beddelidda' paired with masculine inflection 'waxay xidhayaa' instead of feminine 'waxay xidhaysaa'."
+    }
+  ],
+  "review_notes": "Formatting tags and ICU syntax are maintained cleanly, but the model exhibits critical lexical confusions in technical and action UI terms, including translating 'help' as 'investment' and 'password' as 'hierarchy'."
+}

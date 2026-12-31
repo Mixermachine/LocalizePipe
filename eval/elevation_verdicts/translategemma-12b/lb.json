@@ -1,0 +1,66 @@
+{
+  "target_tag": "lb",
+  "gemma_code": "lb",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:54:46.113Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder format token corruptions trigger an automatic knockout. Furthermore, the translation suffers from severe lexical failures (e.g. translating proximity 'Close' as the verb 'Ofschléissen', 'Searching…' as 'Wielt…' [Select], and 'Uploaded' as 'Erhale' [Received]), morphological defects, and strong German grammatical drift.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "The model fails context disambiguation and hallucinates incorrect lexical items such as 'Wielt…' for search and 'Erhale' for uploaded. Multiple variable placeholder types were altered, breaking app runtime formatting. Substantial German syntactic drift and ungrammatical verb forms further undermine suitability for production UI."
+}

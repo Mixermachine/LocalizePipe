@@ -1,0 +1,95 @@
+{
+  "target_tag": "mo",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8
+  },
+  "defects": [
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source 'Syncing… %d%% complete' requires literal double percent; target '%d% completat' renders as single %, corrupting the escaped percent placeholder."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote missing after %3$s; source '\"%3$s\" vs target '\"%3$s'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Descărcare completă' is the natural UI phrasing; 'Descărcați complet' reads as an imperative, not a status."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source has %d%% (escaped literal percent); target renders %d% — lost escaped percent, corrupts format specifier."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s; target ends with an unterminated quote."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "grammar_morphology",
+      "issue": "'Descărcați complet' is an imperative-like phrasing for a completion status; 'Descărcare completă' is the natural UI form."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Double percent escape %% collapsed to single %; corrupted printf token."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s; source has paired quotes around the search term."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Descărcare completă' or 'Descărcat complet' is natural; 'Descărcați complet' reads as an imperative, unnatural for a completion status."
+    }
+  ],
+  "summary_notes": "Overall strong Moldavian/Romanian UI microcopy with correct diacritics, natural imperative/infinitive button forms, and preserved placeholders, tags (b, a, xliff:g), and ICU syntax. Main defects: corrupted percent escape in fmt_percent_progress, missing closing quote in fmt_search_results, and awkward status phrasing in fmt_filesize_float. | Overall fluent, natural Moldavian/Romanian Latin UI microcopy. Single deterministic slot corruption in fmt_percent_progress (dropped escaped %%). One truncated quote in fmt_search_results. Minor status-phrase wording in fmt_filesize_float. | Overall strong, natural Moldavian/Romanian Latin-script UI microcopy with correct diacritics and appropriate imperative/infinite forms. Main issues are the deterministic %d%% corruption in fmt_percent_progress, a lost closing quote in fmt_search_results, and an awkward status phrasing in fmt_filesize_float. Grammar and script fidelity otherwise clean.",
+  "overall_score": 8.8,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 8,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:53:29.746Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

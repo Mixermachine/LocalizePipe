@@ -1,0 +1,30 @@
+{
+  "target_tag": "is",
+  "gemma_code": "is",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:50:58.434Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.67,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Quality is degraded by prompt context leakage in fmt_filesize_float ('Hleðslu tilkynningu lokið' pulled from context), morphological errors ('ólestin' instead of 'ólesin', non-existent verb form 'snera' for 'snúa', genitive typo 'appins'), missing temporal particle 'síðan' in fmt_relative_time, and a severe lexical hallucination ('Privathlýðnisstefnu' instead of 'Persónuverndarstefnu').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Standard button labels and short phrases are translated accurately, but complex sentences suffer from morphological errors and context leakage. Severe compound hallucination on privacy policy and missing temporal adverbs make the output feel unpolished. Requires human post-editing before production use."
+}

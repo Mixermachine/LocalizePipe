@@ -1,0 +1,33 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:13:48.040Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produces severe lexical hallucinations and mistranslations on core mobile UI controls, such as inventing 'Կապույտացրեք' ('make blue') for 'Turn on notifications', 'Մեծնել' and 'Մերձեցրել է' for 'Upload'/'Uploaded', 'Ստուգագիրը լքել' for 'Discard draft', and 'Անկասկա՞հ եք' for 'Are you sure?'. Additionally, it displays grammatical issues including pluralization after cardinal numbers ('%d չկարդացած հաղորդագրություններ') and malformed range syntax.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "lbl_optional",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Armenian script fidelity and technical placeholder preservation are flawless. However, critical UI action terms suffer from bizarre lexical hallucinations and unidiomatic word choices that severely impact usability. Grammatical morphology is mostly sound except for numeral-noun plural agreement and case assignment in multi-token strings."
+}

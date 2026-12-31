@@ -1,0 +1,150 @@
+{
+  "target_tag": "ky",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 9
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "'Өзгәрүүлерди' uses Kazakh letter 'ә' and Turkic '-leri'; standard Kyrgyz Cyrillic is 'Өзгөрүүлөрдү сакта'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "grammar_morphology",
+      "issue": "'Убактыы' misspelled; correct 'Убактылуу билдирүүлөр' or 'Билдирүүлөрдү күйгүзүү'. Also imperative is awkward for a settings toggle."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "grammar_morphology",
+      "issue": "one{# элемен} truncated form 'элемен' is unnatural; expected 'элемент' or proper singular 'буюм'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote before %3$s dropped: '%3$s\" үчүн' vs source \"...\" — quote pairing broken."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote around %1$s dropped: '<xliff:g...>%1$s</xliff:g>\" аккаунту' vs source \"...\"."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Таржымадан баш тартуу' is a nominal phrase, not the concise imperative required for a button; also 'таржымадан' is a calque of 'draft' as 'translation'."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Жабуу' is the verb 'close (action)'; adjective slot expected 'Жабык'."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Жеңил' means 'light/easy'; UI convention for Optional is 'Милдеттүү эмес'."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Кайра келгениңизге кубанамыз' is formal long prose; mobile UI convention: 'Кайра кош келиңиз, %s!'"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "Uses Cyrillic ә (Kazakh/Uzbek letter) in 'Өзгәрүүлерди'; Kyrgyz alphabet has no ә. Should be 'Өзгөрүүлөрдү'."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'Өзгәрүүлерди' shows Uzbek-style vowel harmony (-лер-); Kyrgyz requires 'Өзгөрүүлөрдү'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Таржымадан баш тартуу' uses Uzbek loanword 'таржума' (translation) for 'draft'; unnatural for Kyrgyz UI. Better: 'Кылдаттаманы өчүрүү' / 'Түзөтүүлөрдөн баш тартуу'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Убактыы' is a malformed/unnecessary modifier for 'Turn on notifications'; natural UI: 'Билдирүүлөрдү күйгүзүңүз'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote before %3$s is dropped: target has '%3$s\" үчүн' but should be '\"%3$s\" үчүн' to match source quoting."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "grammar_morphology",
+      "issue": "ICU plural stems inconsistent: one{# элемен} vs other{# элементи}; 'элемен' is truncated/ungrammatical, should be one{# элемент} or consistent singular form."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "'%1$d-и' suffix awkward after 'натижанын'; 'көрсөтүлүүдө' with -и genitive chain is clumsy; more natural: '%2$d натыйжанын %1$dси көрсөтүлүп жатат'."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "Uses Kazakh letter ә ('Өзгәрүүлерди') instead of Kyrgyz Cyrillic ө/е ('Өзгөрүүлөрдү')."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Таржымадан баш тартуу' mistranslates 'Discard draft' (таржыма = translation); should be e.g. 'Чөйтөктү ыргытуу'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "grammar_morphology",
+      "issue": "'Убактыы' misspelled (should be 'Убактылуу'); verb form acceptable."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "grammar_morphology",
+      "issue": "'Изденип жатат' nonstandard; should be 'Издеп жатат…'."
+    }
+  ],
+  "summary_notes": "Placeholders and xliff/ICU tags largely intact; two dropped opening quotes and an ICU one-form truncation. Main quality gaps: Kazakh 'ә' script contamination (btn_save), misspellings (Убактыы), non-imperative button labels, and lexical calques (Таржымадан, Жеңил). | Overall solid Kyrgyz UI translation with good imperative register and consistent -ңыз politeness. Main defects: one non-Kyrgyz glyph (ә) with wrong vowel harmony in btn_save, an Uzbek loanword in btn_discard, a dropped opening quote around %3$s in fmt_search_results, and an inconsistent ICU plural stem in fmt_icu_items. Placeholders, xliff tags, HTML markup, and positional reordering (%1$d/%2$d swap in fmt_onboarding_step) all handled correctly. | Overall solid natural Kyrgyz UI prose with good idiomatic dialogs and correct aстиmplicative constructions. Main issues: one Kazakh ә intrusion, two typos (убактыы, элемен), a semantic mistranslation (btn_discard), adjective/verb 'Close' conflated, and unbalanced quoting in fmt_search_results. Placeholders/tokens otherwise intact per deterministic check.",
+  "overall_score": 7.7,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 9
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:51:13.787Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

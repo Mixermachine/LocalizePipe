@@ -1,0 +1,43 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:55:43.275Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation set triggered a hard knock-out due to placeholder and markup corruption: named tokens ({username}, {orderId}) were converted into positional tokens (%s, %d), and unauthorized pseudo-HTML tags were hallucinated (<b yerni_aniqlash> and unprompted <b> tags). Several core UI strings also feature severe mistranslations, including rendering 'download' as 'yutilish' (swallowing/absorption), 'form field' as 'soha' (field/domain), and 'tap to retry' as an overly wordy calque.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "fmt_filesize_float",
+    "err_required",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link"
+  ],
+  "summary_notes": "While Uzbek Latin morphology is largely sound, the model critically corrupts template tokens and injects hallucinated markup tags. Lexical choices for common mobile UI contexts are frequently unnatural or mistranslated."
+}

@@ -1,0 +1,41 @@
+{
+  "target_tag": "ji",
+  "gemma_code": "yi",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:23:47.944Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produces severe semantic inversions ('Offline' translated as 'Online' in status_offline), hallucinates non-existent words ('גענוינט', 'באַנוטיקונגען', 'דערהיינט'), generates grotesque literal calques ('ווי געקומען' for welcome back, 'דרייען אָן' for turn on), and exhibits basic grammatical breakdowns including pronoun agreement clashes, missing verbs/copulas, and noun gender errors.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While Hebrew script fidelity and placeholder handling are intact, the translations suffer from severe semantic breakdowns, notably reversing 'Offline' to 'Online'. Heavy English calquing, non-existent vocabulary, and syntactic errors make this output unusable for production mobile UI."
+}

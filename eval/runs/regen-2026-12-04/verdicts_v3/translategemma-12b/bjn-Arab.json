@@ -1,0 +1,125 @@
+{
+  "target_tag": "bjn-Arab",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 40,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 4
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 40,
+    "M": 0,
+    "m": 0,
+    "U": 4,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9091,
+    "veto_source": "judge",
+    "uncertain_share": 0.091
+  },
+  "defect_counts": {
+    "critical": 40,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 4
+  },
+  "code_totals": {},
+  "wrong_language_rows": 40,
+  "language_rows": {
+    "wrong": 40,
+    "untranslated": 0,
+    "uncertain": 4
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 40,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Arabic"
+    ],
+    "row_count": 44,
+    "rows_failing": 2,
+    "failing_rows": [
+      15,
+      43
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-04T12:43:01.889Z",
+  "judge_usage": {
+    "input": 5408,
+    "output": 534,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 399,
+    "totalTokens": 5942,
+    "cost": {
+      "input": 0.010816,
+      "output": 0.00534,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.016156,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": "b42ccdb8cab8c3c5f6524838569a7cbf7ea21339ebacb36155a596f779cd9ca7",
+    "delivery": "raw",
+    "host": "192.168.178.41:11434",
+    "concurrency": 3,
+    "language": "Banjar (Arabic)",
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "74cb6c58afc62d476bce3a395d9b5ca2ad562157243fd5e8b8b64802caebe4eb",
+  "verdict_schema_version": 3,
+  "policy_sha256": "692f31b602c07f6a9d30490653a6a1a8fe395e0308d12a299e9b0f4eaacdb8d3",
+  "instrument_sha256": "4916a343ddcf732e",
+  "translation_sha256": "add50c482df7e59f857f87144a45ae15019c704728a51ebcecd4366632cf708b"
+}

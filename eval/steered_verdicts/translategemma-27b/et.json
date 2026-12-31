@@ -1,0 +1,35 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:04:00.421Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.7,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.61,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "Tier is capped at ACCEPTABLE due to the deterministic placeholder integrity pre-check penalty (8.5). Additionally, the evaluation identified morphological breakdown in positional reordering, a severe lexical error in permission prompts ('rakusel' instead of 'rakendusel'), and semantic inaccuracy ('taastatud' instead of 'lähtestatud' for reset).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_positional_reorder",
+    "dialog_permission_location",
+    "hint_email",
+    "crypto_e2ee_identity_reset",
+    "fmt_search_results"
+  ],
+  "summary_notes": "General UI strings and standard buttons are localized well into natural Estonian. However, quality degrades on complex strings, showing hallucinated vocabulary ('rakusel'), syntax corruption on argument reordering, and a placeholder pre-check failure."
+}

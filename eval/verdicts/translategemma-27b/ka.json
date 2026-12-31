@@ -1,0 +1,35 @@
+{
+  "target_tag": "ka",
+  "gemma_code": "ka",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:23:41.419Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "ICU syntax keywords were completely translated into Georgian, breaking the parser. The translation also exhibits non-existent hallucinated vocabulary ('წაუქვირილი'), demonstrative pronoun agreement errors ('ეს ველის' instead of 'ამ ველის'), and severe semantic mistranslations like 'ქონაშია' for 'in stock'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Georgian output is written in proper Mkhedruli script, but variable syntax is critically damaged by translating ICU keywords. Lexical choices also suffer from hallucinated words and mistranslated status terms. Morphological agreement errors further degrade UI usability."
+}

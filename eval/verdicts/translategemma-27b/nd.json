@@ -1,0 +1,36 @@
+{
+  "target_tag": "nd",
+  "gemma_code": "nd",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:28:16.772Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe semantic failures and grammatical breakdowns throughout key UI strings. The model inverted meanings (e.g., translating 'Discard draft' as 'Write draft'), hallucinated nonsensical phrases for common UI statuses ('Inokuhlangene' for 'Offline', 'Manje sekunjalo' for 'Active now', and 'Uyakucabangisa i-akhawunti?' for 'Delete account?'), and failed Nguni noun class concord and locative morphology (e.g., 'ngenyeni', 'Le senzo ayikwazi', 'Unemi').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation suffers from critical semantic distortions, reversing discard actions and generating gibberish for system states. Morphology and noun class concords are heavily broken, with invalid verb forms and fractured locatives. The model lacks sufficient Northern Ndebele communicative competence for user-facing production UI."
+}

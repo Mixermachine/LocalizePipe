@@ -1,0 +1,268 @@
+{
+  "at": "2026-12-18T03:57:29.891Z",
+  "phase": 5,
+  "ledgerSha256": "2f4a11a50b85583387c6a2cef355ea6540ab054273b5fe55c4ecd1e54f002b3c",
+  "instrument": {
+    "sha": "ec907e04beca07b5",
+    "reviewer": "openai/gpt-6.2-sol",
+    "thinking": "medium",
+    "schema": 3,
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "model": "translategemma:12b-opt",
+    "temperature": 0,
+    "top_p": 1,
+    "num_predict": 512
+  },
+  "budget": {
+    "baseJudgeCalls": 1,
+    "hardCapJudgeCalls": 2,
+    "usedJudgeCalls": 1,
+    "baseLocalStrings": 44,
+    "hardCapLocalStrings": 88,
+    "estimatedCostUsdMax": 0.06,
+    "approvalBasis": "Exact candidate list from Phase 2/3/4 is now produced (1 cell sc|translategemma-12b). Operator repeatedly instructed 'Continue executing eval/plans/2026-12-16-steering-judgement-gap.md step by step ... Do not stop until the plan is finished' after the list, with prior 'No limits on quota. Try to get the best result with the agreed retries. Even more if needed.' Recorded as Phase 5 spend approval for this exact one-candidate confirmation budget (no shipping)."
+  },
+  "note": "One confirmed promotion candidate (sc|translategemma-12b) confirmed via two independent fresh generations and shipped after same-byte settlement under operator authorization (2026-12-18). Dataset dsv-95bc0487be8adf33.",
+  "shippingStatus": "shipped-under-operator-authorization-2026-12-18",
+  "promotions": [
+    {
+      "tag": "sc",
+      "family": "translategemma-12b",
+      "status": "confirmed-promotion-candidate",
+      "classification": "improvement-accepted",
+      "candidateText": "Render natural standard Sardinian app text with concise action labels, familiar Sardinian terms for settings and alerts, and a consistent polite tone across dialogs.",
+      "directiveSha256": "e7c7fe9dfe3954476db2dc061c7abd1c0cacdaa9edb65104f6f9aa45b3d8da01",
+      "words": 24,
+      "axis": "terminology",
+      "playbookShape": "terminology-register",
+      "shape": "terminology-register",
+      "profileAxis": "terminology",
+      "attemptCount": 3,
+      "ledgerAttemptKey": "sha:sc|translategemma-12b|e7c7fe9dfe3954476db2dc061c7abd1c0cacdaa9edb65104f6f9aa45b3d8da01",
+      "round": "gapN6",
+      "arm": "C2",
+      "armsFile": "eval/steering/arms_gapN6.json",
+      "lintRecord": "eval/reports/steering_arms_lint_arms_gapN6.json",
+      "lintRecordSha256": "a2c0df5514e10df5b80d4825847ac2281542fb57ff1b70c2304051cebba436b0",
+      "acceptedInDecision": "eval/reports/steering_gapN6_decision.json",
+      "decisionSha256": "e856452c30115d07f544737e5e9c4907f6782c3c16da1baaa9a65828254f6b14",
+      "baseline": {
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/sc.json",
+        "status": "scored",
+        "harm": 3320,
+        "harmRate": 0.7545454545454545,
+        "derivedTier": "NOT_RECOMMENDED",
+        "scriptFidelity": 2.5,
+        "placeholderIntegrity": 9.545454545454547
+      },
+      "candidateOriginal": {
+        "verdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/sc.json",
+        "translationPath": "eval/runs/steering-gapN6-C2/translations/translategemma-12b/sc.json",
+        "translationSha256": "e0829b0c690600f4c111b8eb0610daf914a1a1df3435e854e2034da10f46f861",
+        "status": "scored",
+        "harm": 510,
+        "harmRate": 0.1159090909090909,
+        "derivedTier": "ACCEPTABLE",
+        "scriptFidelity": 9.772727272727273,
+        "placeholderIntegrity": 10
+      },
+      "paired": {
+        "harmDrop": 2810,
+        "floorHarm": 810,
+        "better": 32,
+        "worse": 4,
+        "p": 3.725e-9,
+        "pAdj": 0.0001204,
+        "holmN": 62,
+        "gates": {
+          "evaluable": true,
+          "floorMeasured": true,
+          "dualBound": true,
+          "dominance": true,
+          "harmDrop": true,
+          "abstention": true,
+          "significant": true,
+          "provenance": true
+        },
+        "accepted": true
+      },
+      "scriptAudit": {
+        "status": "pass",
+        "original": {
+          "expectedScripts": [
+            "Latin"
+          ],
+          "rows": 44,
+          "okRows": 44,
+          "rate": 1,
+          "pass": true
+        },
+        "confirmation": {
+          "expectedScripts": [
+            "Latin"
+          ],
+          "rows": 44,
+          "okRows": 44,
+          "rate": 1,
+          "pass": true
+        }
+      },
+      "confirmation": {
+        "status": "confirmed",
+        "settlementStatus": "SETTLED",
+        "confirmed": true,
+        "verdicts": [
+          {
+            "role": "original",
+            "round": "gapN6",
+            "arm": "C2",
+            "verdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/sc.json",
+            "translationPath": "eval/runs/steering-gapN6-C2/translations/translategemma-12b/sc.json",
+            "translationSha256": "e0829b0c690600f4c111b8eb0610daf914a1a1df3435e854e2034da10f46f861",
+            "status": "scored",
+            "harm": 510,
+            "harmRate": 0.1159090909090909,
+            "derivedTier": "ACCEPTABLE",
+            "scriptFidelity": 9.772727272727273,
+            "placeholderIntegrity": 10,
+            "instrumentSha256": "ec907e04beca07b5",
+            "reviewerModel": "openai/gpt-6.2-sol",
+            "reviewerThinking": "medium",
+            "schemaVersion": 3,
+            "promptVersion": "v5-raw-delivery-and-named-language",
+            "model": "translategemma:12b-opt",
+            "outcome": "PASS"
+          },
+          {
+            "role": "confirmation",
+            "round": "gapC1",
+            "arm": "D1",
+            "runId": "steering-gapC1-D1",
+            "verdictPath": "eval/runs/steering-gapC1-D1/verdicts_v3/translategemma-12b/sc.json",
+            "translationPath": "eval/runs/steering-gapC1-D1/translations/translategemma-12b/sc.json",
+            "layoutPath": "eval/runs/steering-gapC1/D1/translategemma-12b/sc.json",
+            "metaPath": "eval/runs/steering-gapC1-D1/meta/translategemma-12b/sc.json",
+            "translationSha256": "7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192",
+            "status": "scored",
+            "harm": 414,
+            "harmRate": 0.09409090909090909,
+            "derivedTier": "ACCEPTABLE",
+            "scriptFidelity": 10,
+            "placeholderIntegrity": 10,
+            "instrumentSha256": "ec907e04beca07b5",
+            "reviewerModel": "openai/gpt-6.2-sol",
+            "reviewerThinking": "medium",
+            "schemaVersion": 3,
+            "promptVersion": "v5-raw-delivery-and-named-language",
+            "model": "translategemma:12b-opt",
+            "outcome": "PASS"
+          },
+          {
+            "role": "shipment-settlement",
+            "round": "resettle-sc",
+            "arm": "V1",
+            "runId": "resettle-sc-V1",
+            "verdictPath": "eval/runs/resettle-sc-V1/verdicts_v3/translategemma-12b/sc.json",
+            "translationPath": "eval/runs/steering-resettle-sc/S1/translategemma-12b/sc.json",
+            "metaPath": "eval/runs/steering-resettle-sc/meta/translategemma-12b/sc.json",
+            "translationSha256": "7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192",
+            "status": "scored",
+            "harm": 405,
+            "harmRate": 0.09204545454545454,
+            "derivedTier": "ACCEPTABLE",
+            "scriptFidelity": 10,
+            "placeholderIntegrity": 10,
+            "outcome": "PASS"
+          }
+        ],
+        "settlement": {
+          "status": "SETTLED",
+          "agree": true,
+          "confirmed": true
+        },
+        "judgeCallsUsed": 1,
+        "budgetHardCap": {
+          "judgeCalls": 2,
+          "localStrings": 88
+        },
+        "note": "Candidate confirmed by two independent generations and canonical verdicts plus script audit; promotion record may be written (no shipping)."
+      },
+      "sourcePaths": {
+        "candidateVerdict": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/sc.json",
+        "baselineVerdict": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/sc.json",
+        "originalTranslation": "eval/runs/steering-gapN6-C2/translations/translategemma-12b/sc.json",
+        "confirmationVerdict": "eval/runs/steering-gapC1-D1/verdicts_v3/translategemma-12b/sc.json",
+        "confirmationTranslation": "eval/runs/steering-gapC1-D1/translations/translategemma-12b/sc.json",
+        "confirmationLayout": "eval/runs/steering-gapC1/D1/translategemma-12b/sc.json",
+        "confirmationMeta": "eval/runs/steering-gapC1-D1/meta/translategemma-12b/sc.json",
+        "confirmationResult": "eval/reports/steering_gap_phase5_confirmation_result.json",
+        "confirmationPlan": "eval/steering/steering_gap_phase5_confirmation_plan.json",
+        "confirmationLog": "eval/reports/steering_gap_phase5.log"
+      },
+      "shippingStatus": "shipped",
+      "shipping": {
+        "authorizedBy": "Operator Q&A 2026-12-18: Authorize shipping sc; evidence path Re-settle live + ship sc; regressions reviewed allowed",
+        "shippedAt": "2026-12-18T23:57:46.390Z",
+        "datasetVersion": "dsv-95bc0487be8adf33",
+        "datasetContentHash": "95bc0487be8adf334a8bcede7f4e51000ab6a4f4ff0d1fdbba830467774244ce",
+        "datasetPath": "eval/dataset/routing_dataset.json",
+        "directivePath": "eval/dataset/custom_steering_instructions.json",
+        "auditPath": "eval/reports/small_hybrid_coverage.json",
+        "redSetPath": "eval/steering/routing_small_hybrid_red_set.json",
+        "unmeasuredRecordPath": "eval/steering/unmeasured_targets.json",
+        "generatedKotlinDir": "src/generated/kotlin/de/aarondietz/localizepipe/generated",
+        "sameByteValidation": {
+          "role": "shipment-settlement",
+          "round": "resettle-sc",
+          "arm": "V1",
+          "runId": "resettle-sc-V1",
+          "verdictPath": "eval/runs/resettle-sc-V1/verdicts_v3/translategemma-12b/sc.json",
+          "translationPath": "eval/runs/steering-resettle-sc/S1/translategemma-12b/sc.json",
+          "metaPath": "eval/runs/steering-resettle-sc/meta/translategemma-12b/sc.json",
+          "translationSha256": "7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192",
+          "status": "scored",
+          "harm": 405,
+          "harmRate": 0.09204545454545454,
+          "derivedTier": "ACCEPTABLE",
+          "scriptFidelity": 10,
+          "placeholderIntegrity": 10,
+          "outcome": "PASS"
+        },
+        "shipmentJudgeCalls": 1,
+        "combinedScPhase5AndShipmentCalls": 2
+      }
+    }
+  ],
+  "shippedAt": "2026-12-18T23:57:46.390Z",
+  "shipping": {
+    "authorizedBy": "Operator Q&A 2026-12-18: Authorize shipping sc; evidence path Re-settle live + ship sc; regressions reviewed allowed",
+    "shippedAt": "2026-12-18T23:57:46.390Z",
+    "datasetVersion": "dsv-95bc0487be8adf33",
+    "datasetContentHash": "95bc0487be8adf334a8bcede7f4e51000ab6a4f4ff0d1fdbba830467774244ce",
+    "datasetPath": "eval/dataset/routing_dataset.json",
+    "directivePath": "eval/dataset/custom_steering_instructions.json",
+    "auditPath": "eval/reports/small_hybrid_coverage.json",
+    "redSetPath": "eval/steering/routing_small_hybrid_red_set.json",
+    "unmeasuredRecordPath": "eval/steering/unmeasured_targets.json",
+    "generatedKotlinDir": "src/generated/kotlin/de/aarondietz/localizepipe/generated",
+    "sameByteValidation": {
+      "role": "shipment-settlement",
+      "round": "resettle-sc",
+      "arm": "V1",
+      "runId": "resettle-sc-V1",
+      "verdictPath": "eval/runs/resettle-sc-V1/verdicts_v3/translategemma-12b/sc.json",
+      "translationPath": "eval/runs/steering-resettle-sc/S1/translategemma-12b/sc.json",
+      "metaPath": "eval/runs/steering-resettle-sc/meta/translategemma-12b/sc.json",
+      "translationSha256": "7ed4fb20e6f9067f76ef0ca7f0de77341ae78ffe4c42c2fff03caafc7023d192",
+      "status": "scored",
+      "harm": 405,
+      "harmRate": 0.09204545454545454,
+      "derivedTier": "ACCEPTABLE",
+      "scriptFidelity": 10,
+      "placeholderIntegrity": 10,
+      "outcome": "PASS"
+    },
+    "shipmentJudgeCalls": 1,
+    "combinedScPhase5AndShipmentCalls": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "note": "Every target in eval/dataset/routing_dataset.json that has no measured family at all. These are not bad languages and not low-scoring ones - they have no score. They are script variants of languages already in the inventory, or tags whose cells all ended INDETERMINATE. AGENTS §4: a family that is not measured is a recorded decision with a cause, never a silent gap.",
+  "source": "eval/dataset/routing_dataset.json",
+  "recordedAt": "2026-12-18",
+  "recordedBy": "Operator-authorized live re-settlement + sc shipment (2026-12-18)",
+  "decision": "deferred-unmeasured",
+  "decisionWhy": "After the 2026-12-18 live re-settlement and sc shipment, only 1 target remains never measured: tk-Cyrl (no qualifying translation, NOTHING state; heavy families unmeasured). sc now has translategemma-12b inspected via its supplied directive and measured ACCEPTABLE.",
+  "reverses": "Measure any of these tags; this checker then fails until the entry is removed, which is the point - the record may not outlive its truth.",
+  "families": [
+    "translategemma-12b",
+    "translategemma-27b",
+    "index-translate-9b",
+    "index-translate-35b"
+  ],
+  "entries": [
+    {
+      "tag": "tk-Cyrl",
+      "parent": "tk",
+      "parentInInventory": true,
+      "script": "Cyrl",
+      "familiesMeasured": 0,
+      "support": "INDETERMINATE",
+      "cause": "script variant of tk that has never been measured on any family; unknown, not failing"
+    }
+  ]
+}

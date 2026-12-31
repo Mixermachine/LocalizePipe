@@ -1,0 +1,42 @@
+{
+  "target_tag": "om",
+  "gemma_code": "om",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:05:34.091Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe prompt context leakage occurred across multiple strings (status_offline, fmt_filesize_float, fmt_plural_unread), where the model translated English instructions into target text prefixes like 'Tekstii:'. This caused placeholder corruption in fmt_plural_unread (%d duplicated). Additionally, critical lexical errors appear in UI copy, such as using 'barbaachisaa jira' (it is necessary) for 'Searching…' and 'gadi fageeffannaa' (deepening) for 'download'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d], found [%d,%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread"
+  ],
+  "summary_notes": "The model suffered critical prompt contamination, echoing translated context descriptions and 'Tekstii:' prefixes directly into UI output strings. This triggered deterministic placeholder duplication in fmt_plural_unread. Several core mobile terms were also mistranslated, including searching and downloading."
+}

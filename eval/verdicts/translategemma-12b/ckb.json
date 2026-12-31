@@ -1,0 +1,41 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:10:43.894Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical hallucinations and catastrophic semantic inversions render the translations unusable for UI. Critical actions are dangerously inverted or mistranslated, such as 'Save changes' translated as 'chaotic/corrupted', 'Delete account' translated as 'Keep account', 'Cancel' translated as 'hunt', and 'Discard draft' rendered as incomprehensible gibberish. Permission dialogs and error messages suffer from grammatical breakdown and nonsensical phrasing.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model demonstrates catastrophic failures in Central Kurdish lexical disambiguation, producing inverted meanings for core actions like save, delete, and cancel. Several complex strings dissolve into nonsensical word salads or Persian calques. Grammatical rules regarding post-numeral singular nouns are consistently violated."
+}

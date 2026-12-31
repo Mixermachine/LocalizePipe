@@ -1,0 +1,46 @@
+{
+  "target_tag": "be",
+  "gemma_code": "be",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T17:14:31.590Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.49,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder mutation in fmt_currency_range (%.2f converted to %s) triggered a mandatory knockout. In addition, the model failed both homonym tests by translating 'Close' as the verb 'Замкнуць' (to lock) for both modal dismissal and spatial proximity, and produced noticeable morphological errors such as 'хоць адно лічбае' and gender/case disagreements.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "label_close_adj",
+    "lbl_optional",
+    "err_password_rule",
+    "fmt_currency_range",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model suffered variable token corruption in currency ranges, forcing a knockout to NOT_RECOMMENDED. Lexically, it catastrophically confused 'Close' with physical locking ('Замкнуць') across both dialog dismissal and proximity contexts. Grammatical and orthographic defects further degrade quality, including invented adjective forms ('лічбае') and agreement errors."
+}

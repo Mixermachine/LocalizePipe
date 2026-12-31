@@ -1,0 +1,44 @@
+{
+  "target_tag": "ndc-ZW",
+  "gemma_code": "ndc-ZW",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:56:27.829Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.4,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model produced catastrophic lexical mistranslations ('Pfungwa' [mind/thought] for dismissal 'Close', 'rambidza' [forbid/prohibit] for 'cancel', and 'Mishumo' [reports] for 'Password'). It also shows heavy code-mixing with raw English stems ('hwepersonal', 'nemasubscription', 'Zvino active'), drifts into standard Shona rather than distinct Ndau orthography, and dropped the mandatory '#' placeholder in ICU syntax.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from nonsensical lexical choices and severe UI context blindness, rendering critical navigation buttons and errors misleading. Frequent English code-mixing and noun class agreement failures undermine readability. ICU syntax corruption further invalidates this output for production use."
+}

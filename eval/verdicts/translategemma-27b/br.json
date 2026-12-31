@@ -1,0 +1,54 @@
+{
+  "target_tag": "br",
+  "gemma_code": "br",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:17:11.635Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.6,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.38,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model displays catastrophic lexical degradation, nonsensical vocabulary hallucinations, and language drift. It mistranslates core terms bizarrely (translating 'password' as 'geriadur' [dictionary], 'character' as 'liter' [litre], 'item' as 'eogenn' [salmon], and 'account' as 'diac'hant' [moneyless]), invents non-existent verb inflections ('Moullañkit'), leaves entire strings in English ('Download completed'), leaks French phrasing ('n'importe'), and drops critical variable placeholders.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The Breton output is practically unusable across mobile UI surfaces due to pervasive hallucinations, invented words, and severe semantic distortion. It fails basic grammatical syntax and agreement while leaking both English and French fragments. Placeholder integrity is compromised by hardcoding pricing values and dropping dynamic format specifiers."
+}

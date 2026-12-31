@@ -1,0 +1,35 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:14:54.004Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produces severe lexical hallucinations, non-existent words, and catastrophic mistranslations. Notable failures include translating 'Close' as 'Հարյուր' (meaning 'one hundred'), coining the non-word 'Հաշվեկրիթը' for account, translating 'By continuing' as 'Ավանդելուց հետո' ('After depositing'), translating 'characters' as 'տողից' ('lines'), and turning modal prompts into convoluted, ungrammatical sentences.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While Armenian script and placeholder markup are fully preserved, the translations suffer from severe semantic errors and morphological breakdowns. Key UI labels contain fabricated words and incorrect vocabulary, such as proximity 'Close' translated as 100 and characters translated as lines. System dialogs exhibit convoluted, calqued sentence structures unsuitable for production mobile interfaces."
+}

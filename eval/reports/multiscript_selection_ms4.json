@@ -1,0 +1,856 @@
+{
+  "note": "Selection over three steering shapes per configuration, then the per-language tag preference. Selection is attempt-corrected (ATTEMPTS x p_raw) and Holm-corrected across configurations; a configuration without a winner is reported as a no-winner baseline. The per-language preference is a description of measured directions, not a difference of maxima.",
+  "round": "ms4",
+  "baseline": "A0",
+  "arms": [
+    "T1a",
+    "T1b",
+    "T1c"
+  ],
+  "attemptsPerConfiguration": 3,
+  "configurations": 8,
+  "configurationsWithWinner": 0,
+  "noWinnerBaselines": 8,
+  "holmFamilySize": 5,
+  "selected": [
+    {
+      "family": "index-translate-9b",
+      "tag": "ms",
+      "decisionAccepted": null,
+      "winner": null,
+      "bestArm": "T1c",
+      "pRaw": 0.125,
+      "pAdj": 0.375,
+      "harmBase": 2,
+      "harmCand": 15,
+      "harmDrop": -13,
+      "floorHarm": 74,
+      "gatesOk": false,
+      "failures": [
+        "dualBound",
+        "dominance",
+        "harmDrop",
+        "abstention",
+        "significant"
+      ],
+      "attempts": [
+        {
+          "arm": "T1c",
+          "pRaw": 0.125,
+          "harmDrop": -13,
+          "selected": true
+        },
+        {
+          "arm": "T1b",
+          "pRaw": 1,
+          "harmDrop": -19,
+          "selected": false
+        },
+        {
+          "arm": "T1a",
+          "pRaw": 0.007812500000000002,
+          "harmDrop": -503,
+          "selected": false
+        }
+      ],
+      "holmThreshold": 0.0125,
+      "holmPass": false
+    },
+    {
+      "family": "translategemma-12b",
+      "tag": "ms",
+      "decisionAccepted": null,
+      "winner": null,
+      "bestArm": "T1b",
+      "pRaw": 0.17956542968750017,
+      "pAdj": 0.5386962890625004,
+      "harmBase": 360,
+      "harmCand": 231,
+      "harmDrop": 129,
+      "floorHarm": 189.6,
+      "gatesOk": false,
+      "failures": [
+        "harmDrop",
+        "significant"
+      ],
+      "attempts": [
+        {
+          "arm": "T1b",
+          "pRaw": 0.17956542968750017,
+          "harmDrop": 129,
+          "selected": true
+        },
+        {
+          "arm": "T1c",
+          "pRaw": 0.3876953125000009,
+          "harmDrop": 117,
+          "selected": false
+        },
+        {
+          "arm": "T1a",
+          "pRaw": 1,
+          "harmDrop": 88,
+          "selected": false
+        }
+      ],
+      "holmThreshold": 0.016666666666666666,
+      "holmPass": false
+    },
+    {
+      "family": "index-translate-9b",
+      "tag": "ms-Arab",
+      "attempts": [
+        {
+          "family": "index-translate-9b",
+          "tag": "ms-Arab",
+          "arm": "T1a",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "ms-Arab",
+          "arm": "T1b",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "ms-Arab",
+          "arm": "T1c",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        }
+      ],
+      "winner": null,
+      "pRaw": null,
+      "pAdj": null,
+      "gatesOk": false,
+      "why": "baseline unusable and candidate also failed: the family cannot produce this script",
+      "failures": [
+        "family cannot produce this script"
+      ]
+    },
+    {
+      "family": "translategemma-12b",
+      "tag": "ms-Arab",
+      "attempts": [
+        {
+          "family": "translategemma-12b",
+          "tag": "ms-Arab",
+          "arm": "T1a",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: candidate cell failed outright",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "ms-Arab",
+          "arm": "T1b",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: candidate cell failed outright",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "ms-Arab",
+          "arm": "T1c",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "language_failure cell cannot be row-paired",
+          "testBasis": "unpaired: candidate cell failed outright",
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        }
+      ],
+      "winner": null,
+      "pRaw": null,
+      "pAdj": null,
+      "gatesOk": false,
+      "why": "no usable attempt (invalid or missing data)",
+      "failures": [
+        "no usable attempt"
+      ]
+    },
+    {
+      "family": "index-translate-9b",
+      "tag": "pa",
+      "decisionAccepted": null,
+      "winner": null,
+      "bestArm": "T1a",
+      "pRaw": 1,
+      "pAdj": 1,
+      "harmBase": 212,
+      "harmCand": 25,
+      "harmDrop": 187,
+      "floorHarm": 74,
+      "gatesOk": false,
+      "failures": [
+        "dominance",
+        "significant"
+      ],
+      "attempts": [
+        {
+          "arm": "T1a",
+          "pRaw": 1,
+          "harmDrop": 187,
+          "selected": true
+        },
+        {
+          "arm": "T1c",
+          "pRaw": 0.4531250000000003,
+          "harmDrop": 93,
+          "selected": false
+        },
+        {
+          "arm": "T1b",
+          "pRaw": 0.6249999999999999,
+          "harmDrop": -12,
+          "selected": false
+        }
+      ],
+      "holmThreshold": 0.025,
+      "holmPass": false
+    },
+    {
+      "family": "translategemma-12b",
+      "tag": "pa",
+      "decisionAccepted": null,
+      "winner": null,
+      "bestArm": "T1a",
+      "pRaw": 0.7744140625000022,
+      "pAdj": 1,
+      "harmBase": 365,
+      "harmCand": 387,
+      "harmDrop": -22,
+      "floorHarm": 189.6,
+      "gatesOk": false,
+      "failures": [
+        "dualBound",
+        "dominance",
+        "harmDrop",
+        "significant"
+      ],
+      "attempts": [
+        {
+          "arm": "T1a",
+          "pRaw": 0.7744140625000022,
+          "harmDrop": -22,
+          "selected": true
+        },
+        {
+          "arm": "T1c",
+          "pRaw": 0.5078125000000007,
+          "harmDrop": -120,
+          "selected": false
+        },
+        {
+          "arm": "T1b",
+          "pRaw": 0.26684570312500033,
+          "harmDrop": -138,
+          "selected": false
+        }
+      ],
+      "holmThreshold": 0.05,
+      "holmPass": false
+    },
+    {
+      "family": "index-translate-9b",
+      "tag": "pa-Arab",
+      "attempts": [
+        {
+          "family": "index-translate-9b",
+          "tag": "pa-Arab",
+          "arm": "T1a",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "baseline cell missing",
+          "testBasis": null,
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "pa-Arab",
+          "arm": "T1b",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "baseline cell missing",
+          "testBasis": null,
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "pa-Arab",
+          "arm": "T1c",
+          "pRaw": null,
+          "pBinary": null,
+          "p": null,
+          "invalid": "baseline cell missing",
+          "testBasis": null,
+          "gates": null,
+          "harmBase": null,
+          "harmCand": null,
+          "harmDrop": null,
+          "floorHarm": null,
+          "dominanceOk": null,
+          "abstentionOk": null,
+          "dualBound": null
+        }
+      ],
+      "winner": null,
+      "pRaw": null,
+      "pAdj": null,
+      "gatesOk": false,
+      "why": "no usable attempt (invalid or missing data)",
+      "failures": [
+        "no usable attempt"
+      ]
+    },
+    {
+      "family": "translategemma-12b",
+      "tag": "pa-Arab",
+      "decisionAccepted": null,
+      "winner": null,
+      "bestArm": "T1b",
+      "pRaw": 4.6286731958389383e-7,
+      "pAdj": 0.0000013886019587516814,
+      "harmBase": 1059,
+      "harmCand": 3524,
+      "harmDrop": -2465,
+      "floorHarm": 189.6,
+      "gatesOk": false,
+      "failures": [
+        "dualBound",
+        "dominance",
+        "harmDrop",
+        "abstention"
+      ],
+      "attempts": [
+        {
+          "arm": "T1b",
+          "pRaw": 4.6286731958389383e-7,
+          "harmDrop": -2465,
+          "selected": true
+        },
+        {
+          "arm": "T1a",
+          "pRaw": 2.463348209857932e-7,
+          "harmDrop": -2558,
+          "selected": false
+        }
+      ],
+      "holmThreshold": 0.01,
+      "holmPass": false
+    }
+  ],
+  "languages": [
+    {
+      "language": "ms",
+      "tags": [
+        "ms",
+        "ms",
+        "ms-Arab",
+        "ms-Arab"
+      ],
+      "preferred": null,
+      "decisive": false,
+      "detail": [
+        {
+          "family": "index-translate-9b",
+          "tag": "ms",
+          "decisionAccepted": null,
+          "winner": null,
+          "bestArm": "T1c",
+          "pRaw": 0.125,
+          "pAdj": 0.375,
+          "harmBase": 2,
+          "harmCand": 15,
+          "harmDrop": -13,
+          "floorHarm": 74,
+          "gatesOk": false,
+          "failures": [
+            "dualBound",
+            "dominance",
+            "harmDrop",
+            "abstention",
+            "significant"
+          ],
+          "attempts": [
+            {
+              "arm": "T1c",
+              "pRaw": 0.125,
+              "harmDrop": -13,
+              "selected": true
+            },
+            {
+              "arm": "T1b",
+              "pRaw": 1,
+              "harmDrop": -19,
+              "selected": false
+            },
+            {
+              "arm": "T1a",
+              "pRaw": 0.007812500000000002,
+              "harmDrop": -503,
+              "selected": false
+            }
+          ],
+          "holmThreshold": 0.0125,
+          "holmPass": false
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "ms",
+          "decisionAccepted": null,
+          "winner": null,
+          "bestArm": "T1b",
+          "pRaw": 0.17956542968750017,
+          "pAdj": 0.5386962890625004,
+          "harmBase": 360,
+          "harmCand": 231,
+          "harmDrop": 129,
+          "floorHarm": 189.6,
+          "gatesOk": false,
+          "failures": [
+            "harmDrop",
+            "significant"
+          ],
+          "attempts": [
+            {
+              "arm": "T1b",
+              "pRaw": 0.17956542968750017,
+              "harmDrop": 129,
+              "selected": true
+            },
+            {
+              "arm": "T1c",
+              "pRaw": 0.3876953125000009,
+              "harmDrop": 117,
+              "selected": false
+            },
+            {
+              "arm": "T1a",
+              "pRaw": 1,
+              "harmDrop": 88,
+              "selected": false
+            }
+          ],
+          "holmThreshold": 0.016666666666666666,
+          "holmPass": false
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "ms-Arab",
+          "attempts": [
+            {
+              "family": "index-translate-9b",
+              "tag": "ms-Arab",
+              "arm": "T1a",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "index-translate-9b",
+              "tag": "ms-Arab",
+              "arm": "T1b",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "index-translate-9b",
+              "tag": "ms-Arab",
+              "arm": "T1c",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: baseline cell failed outright, no row pairing and no test",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            }
+          ],
+          "winner": null,
+          "pRaw": null,
+          "pAdj": null,
+          "gatesOk": false,
+          "why": "baseline unusable and candidate also failed: the family cannot produce this script",
+          "failures": [
+            "family cannot produce this script"
+          ]
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "ms-Arab",
+          "attempts": [
+            {
+              "family": "translategemma-12b",
+              "tag": "ms-Arab",
+              "arm": "T1a",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: candidate cell failed outright",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "translategemma-12b",
+              "tag": "ms-Arab",
+              "arm": "T1b",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: candidate cell failed outright",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "translategemma-12b",
+              "tag": "ms-Arab",
+              "arm": "T1c",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "language_failure cell cannot be row-paired",
+              "testBasis": "unpaired: candidate cell failed outright",
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            }
+          ],
+          "winner": null,
+          "pRaw": null,
+          "pAdj": null,
+          "gatesOk": false,
+          "why": "no usable attempt (invalid or missing data)",
+          "failures": [
+            "no usable attempt"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "pa",
+      "tags": [
+        "pa",
+        "pa",
+        "pa-Arab",
+        "pa-Arab"
+      ],
+      "preferred": null,
+      "decisive": false,
+      "detail": [
+        {
+          "family": "index-translate-9b",
+          "tag": "pa",
+          "decisionAccepted": null,
+          "winner": null,
+          "bestArm": "T1a",
+          "pRaw": 1,
+          "pAdj": 1,
+          "harmBase": 212,
+          "harmCand": 25,
+          "harmDrop": 187,
+          "floorHarm": 74,
+          "gatesOk": false,
+          "failures": [
+            "dominance",
+            "significant"
+          ],
+          "attempts": [
+            {
+              "arm": "T1a",
+              "pRaw": 1,
+              "harmDrop": 187,
+              "selected": true
+            },
+            {
+              "arm": "T1c",
+              "pRaw": 0.4531250000000003,
+              "harmDrop": 93,
+              "selected": false
+            },
+            {
+              "arm": "T1b",
+              "pRaw": 0.6249999999999999,
+              "harmDrop": -12,
+              "selected": false
+            }
+          ],
+          "holmThreshold": 0.025,
+          "holmPass": false
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "pa",
+          "decisionAccepted": null,
+          "winner": null,
+          "bestArm": "T1a",
+          "pRaw": 0.7744140625000022,
+          "pAdj": 1,
+          "harmBase": 365,
+          "harmCand": 387,
+          "harmDrop": -22,
+          "floorHarm": 189.6,
+          "gatesOk": false,
+          "failures": [
+            "dualBound",
+            "dominance",
+            "harmDrop",
+            "significant"
+          ],
+          "attempts": [
+            {
+              "arm": "T1a",
+              "pRaw": 0.7744140625000022,
+              "harmDrop": -22,
+              "selected": true
+            },
+            {
+              "arm": "T1c",
+              "pRaw": 0.5078125000000007,
+              "harmDrop": -120,
+              "selected": false
+            },
+            {
+              "arm": "T1b",
+              "pRaw": 0.26684570312500033,
+              "harmDrop": -138,
+              "selected": false
+            }
+          ],
+          "holmThreshold": 0.05,
+          "holmPass": false
+        },
+        {
+          "family": "index-translate-9b",
+          "tag": "pa-Arab",
+          "attempts": [
+            {
+              "family": "index-translate-9b",
+              "tag": "pa-Arab",
+              "arm": "T1a",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "baseline cell missing",
+              "testBasis": null,
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "index-translate-9b",
+              "tag": "pa-Arab",
+              "arm": "T1b",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "baseline cell missing",
+              "testBasis": null,
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            },
+            {
+              "family": "index-translate-9b",
+              "tag": "pa-Arab",
+              "arm": "T1c",
+              "pRaw": null,
+              "pBinary": null,
+              "p": null,
+              "invalid": "baseline cell missing",
+              "testBasis": null,
+              "gates": null,
+              "harmBase": null,
+              "harmCand": null,
+              "harmDrop": null,
+              "floorHarm": null,
+              "dominanceOk": null,
+              "abstentionOk": null,
+              "dualBound": null
+            }
+          ],
+          "winner": null,
+          "pRaw": null,
+          "pAdj": null,
+          "gatesOk": false,
+          "why": "no usable attempt (invalid or missing data)",
+          "failures": [
+            "no usable attempt"
+          ]
+        },
+        {
+          "family": "translategemma-12b",
+          "tag": "pa-Arab",
+          "decisionAccepted": null,
+          "winner": null,
+          "bestArm": "T1b",
+          "pRaw": 4.6286731958389383e-7,
+          "pAdj": 0.0000013886019587516814,
+          "harmBase": 1059,
+          "harmCand": 3524,
+          "harmDrop": -2465,
+          "floorHarm": 189.6,
+          "gatesOk": false,
+          "failures": [
+            "dualBound",
+            "dominance",
+            "harmDrop",
+            "abstention"
+          ],
+          "attempts": [
+            {
+              "arm": "T1b",
+              "pRaw": 4.6286731958389383e-7,
+              "harmDrop": -2465,
+              "selected": true
+            },
+            {
+              "arm": "T1a",
+              "pRaw": 2.463348209857932e-7,
+              "harmDrop": -2558,
+              "selected": false
+            }
+          ],
+          "holmThreshold": 0.01,
+          "holmPass": false
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-10T14:18:52.505Z"
+}

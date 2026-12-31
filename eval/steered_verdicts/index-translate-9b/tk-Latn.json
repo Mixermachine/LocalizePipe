@@ -1,0 +1,48 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:00:23.591Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.29,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Corrupted placeholders ($s missing percent token), Cyrillic script intrusion in dialog_lifecycle_warning ('сы'), severe vocabulary hallucinations ('ulag' for app, 'ýeňil' for optional, 'söýleýiş' for queue), and ungrammatical coinages ('Gözlegýär', 'oka mändi').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "search_loading",
+    "fmt_plural_unread",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translation quality is unacceptable due to dropped placeholders, Cyrillic script contamination, and catastrophic lexical mistranslations like 'ulag' for app and 'ýeňil' for optional."
+}

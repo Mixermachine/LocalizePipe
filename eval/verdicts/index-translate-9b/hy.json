@@ -1,0 +1,28 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:55:38.574Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.52,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation falls to ACCEPTABLE due to several critical lexical hallucinations and severe mistranslations on key UI strings. Most notably, 'cancel' was translated as 'չարդարացնել' (to not justify), 'uploaded' as 'մերձեցված է' (converged/drawn near), 'in stock' produced the non-existent word 'անվանապատակում', and 'discard draft' hallucinated 'signature' with incorrect case government.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Armenian script fidelity and context disambiguation for 'Close' (Փակել vs Մոտ) are flawless. However, multiple high-visibility strings suffer from catastrophic lexical errors, including hallucinated roots and nonsensical word choices. Grammatical number agreement with numerals is also violated in plural notification strings."
+}

@@ -1,0 +1,188 @@
+{
+  "target_tag": "ar-MA",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.98,
+  "overall_score": 9.12,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "imprecise action",
+      "kind_class": "other",
+      "note": "«تجاهل المسودة» reads as ignoring the draft rather than discarding it. A destructive action label should make clear that the draft will be removed."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "ambiguous upload wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "«تم تحميله بواسطة» can also mean 'downloaded by'. «رفعه %s» would identify the uploader unambiguously."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "spelling",
+      "kind_class": "other",
+      "note": "The past-tense verb meaning 'invited' is spelled «دعا», not «دعى»."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "narrow inventory term",
+      "kind_class": "other",
+      "note": "«قطعة» assumes physical pieces or units, while 'items' is generic. «عنصر» is more broadly applicable."
+    },
+    {
+      "row": 18,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "plural wording",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but «# عناصر» reads naturally for counts such as 3–10, not for counts such as 2 or 11, which also fall into the supplied other branch."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "misleading email example",
+      "kind_class": "other",
+      "note": "The translation replaces the standard ASCII example address with an internationalized one. That is not a safe example for a generic email field whose validator may not accept Arabic-script addresses."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«يتكون» does not agree with the feminine «كلمة المرور». The phrase should read «يجب أن تتكون كلمة المرور»."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "missing currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The required dollar sign is missing from $%s. The price is displayed without its specified currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "broken format token",
+      "kind_class": "placeholder_or_markup",
+      "note": "Changing %d%% to %%d removes the integer conversion, so progress cannot render as intended. «جارٍ المزامنة» is also ungrammatical; «المزامنة جارية» is natural."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "missing closing quote",
+      "kind_class": "placeholder_or_markup",
+      "note": "The opening quote before %3$s has no matching closing quote. All three positional placeholders are intact."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "destination changed",
+      "kind_class": "other",
+      "note": "The translation refers to a favorites list rather than saying the song will be kept in the current view. That weakens the empty-state guidance."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "release wording",
+      "kind_class": "other",
+      "note": "The source announces that version %1$s is available; the Arabic can read as an update to that version. It also labels %2$s as a release date, although the source only says 'Release'."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "playback mode changed",
+      "kind_class": "other",
+      "note": "«قائمة التشغيل» means a playlist, not a mix. This makes the queue restriction appear to apply during ordinary playlist playback."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous overwrite action",
+      "kind_class": "other",
+      "note": "«تحميل» can mean either upload or download, which is risky in an irreversible overwrite dialog. Use «رفع» for the action that sends local data to the server, matching the actual button label. Separate"
+    }
+  ],
+  "summary_notes": "The translation generally uses clear Modern Standard Arabic appropriate for Moroccan mobile UI. Most placeholders and all supplied markup are preserved, but the missing dollar sign in row 24 and the broken progress format in row 29 are critical defects. The upload action in row 44 also needs an unambiguous label. The six marked single-form rows were not penalized for count agreement.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 5,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 24, 29 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:53:18.044Z",
+  "judge_usage": {
+    "input": 3963,
+    "output": 1766,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 619,
+    "totalTokens": 5729,
+    "cost": {
+      "input": 0.007925999999999999,
+      "output": 0.017660000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.025586,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "01130d4863b44eb70b6335cb732673df1a133ce1bc3c64afb5c341e1ba29cb55",
+  "translation_provenance": {
+    "model": "translategemma:27b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

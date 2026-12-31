@@ -1,0 +1,74 @@
+UI XML guard validation — regenerated 2026-12-26T23:09:33Z against current 11-mock / 4-real manifest
+Script: eval/scripts/check_ui_test_results.js (node --check clean)
+Workflow static summary (Linux CI runs expect non-Windows crop fallback):
+13:    runs-on: ubuntu-latest
+14:    timeout-minutes: 75
+67:          date +%s > build/ui-e2e-start-marker
+74:          bash -c 'openbox >/dev/null 2>&1 & exec ./gradlew "$TASK" --rerun-tasks --no-configuration-cache --console=plain'
+80:          --screenshots "${{ matrix.screenshots }}" --min-screenshots 17
+81:          --since-file build/ui-e2e-start-marker --allow-nonwindows-crop-fallback
+85:        run: node eval/scripts/ocr_audit_screenshots.js "${{ matrix.screenshots }}"
+90:          node eval/scripts/audit_ui_ide_logs.js "${{ matrix.screenshots }}/raw_logs"
+91:          --since-file build/ui-e2e-start-marker
+
+== Positive mock frozen runs (strict crop default) ==
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\results: 11 testcases across 11 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\run.start.
+rc=0
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run2\results: 11 testcases across 11 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run2\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run2\run.start.
+rc=0
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run1\results: 11 testcases across 11 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run1\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run1\run.start.
+rc=0
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run2\results: 11 testcases across 11 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run2\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_263_run2\run.start.
+rc=0
+
+== Positive real frozen runs (strict crop default) ==
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_261_run1\results: 4 testcases across 4 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_261_run1\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_261_run1\run.start.
+rc=0
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_263_run1\results: 4 testcases across 4 suite(s), zero skipped/failed/errored, zero activation/crop fallback lines, screenshots=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_263_run1\screenshots, freshSince=C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_263_run1\run.start.
+rc=0
+
+== Cross-mode negatives ==
+mock-as-real rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\results:
+ - de.aarondietz.localizepipe.e2e.EmptyProjectLifecycleMockE2ETest#emptyProjectSetupHintDurableSkipAndSecondLaunchPersistence(): unexpected testcase for this suite
+ - de.aarondietz.localizepipe.e2e.IdeFailureReportingProofTest#targetCisServerOverrideFailsTheTestWhenIdeErrorIsReported(): unexpected testcase for this suite
+ - de.aarondietz.localizepipe.e2e.MockOllamaServerTest#mockContractCoversRequestClassificationPromptExtractionTranslationsAndEndpoints(): unexpected testcase for this suite
+real-as-mock rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_261_run1\results:
+ - de.aarondietz.localizepipe.e2e.MockOllamaServerTest#mockContractCoversRequestClassificationPromptExtractionTranslationsAndEndpoints(): expected testcase is missing
+ - de.aarondietz.localizepipe.e2e.OnboardingNegativePathsMockE2ETest#prerequisiteFailureRecoveryModelsFailuresVerifyFailureAndLanguageNavigation(): expected testcase is missing
+ - de.aarondietz.localizepipe.e2e.SettingsFailureAndPersistenceMockE2ETest#settingsFailureStatesPersistenceEffectsAndModelActions(): expected testcase is missing
+
+== Negative: invalid mode / missing directory / screenshot min ==
+invalid-mode rc=1
+ERROR: usage: node eval/scripts/check_ui_test_results.js <results-directory> --mode mock|real [--screenshots <dir>] [--min-screenshots <n>] [--since-file <file>] [--allow-nonwindows-crop-fallback]
+missing-dir rc=1
+ERROR: results directory does not exist: C:\Users\admin\AppData\Local\Temp\no-such-ui-results
+mock-with-10-screens rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\results:
+ - expected at least 17 screenshots (mock mode), found 10 in C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_real_261_run1\screenshots
+
+== Negative: stale since-file / injected failure ==
+stale-marker rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\eval\reports\e2e_artifacts_2026-12-26\phase2_7_clean_mock_261_run1\results:
+ - TEST-de.aarondietz.localizepipe.e2e.EmptyProjectLifecycleMockE2ETest.xml: XML timestamp predates the run marker (eval/reports/e2e_artifacts_2026-12-26/phase2_7_clean_real_261_run1/run.start); task did not rerun this file
+ - TEST-de.aarondietz.localizepipe.e2e.IdeFailureReportingProofTest.xml: XML timestamp predates the run marker (eval/reports/e2e_artifacts_2026-12-26/phase2_7_clean_real_261_run1/run.start); task did not rerun this file
+ - TEST-de.aarondietz.localizepipe.e2e.MockOllamaServerTest.xml: XML timestamp predates the run marker (eval/reports/e2e_artifacts_2026-12-26/phase2_7_clean_real_261_run1/run.start); task did not rerun this file
+injected-failure rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\build\tmp\guard_final_fail:
+ - TEST-de.aarondietz.localizepipe.e2e.OnboardingWizardE2ETest.xml: testsuite has failures=1
+
+== Negative: injected activation stderr line (strict and Linux flag) ==
+injected-activation rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\build\tmp\guard_final_fail:
+ - TEST-de.aarondietz.localizepipe.e2e.OnboardingWizardE2ETest.xml: contains 1 [e2e] window activation did not confirm stderr line(s)
+injected-activation-with-linux-flag rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\build\tmp\guard_final_fail:
+ - TEST-de.aarondietz.localizepipe.e2e.OnboardingWizardE2ETest.xml: contains 1 [e2e] window activation did not confirm stderr line(s)
+
+== Negative/positive: injected crop fallback line ==
+crop-fallback-strict rc=1
+UI test XML gate failed for C:\git\LocalizePipe-2026-10-29\build\tmp\guard_final_fail:
+ - TEST-de.aarondietz.localizepipe.e2e.OnboardingWizardE2ETest.xml: contains 1 [e2e] screenshot crop fallback stderr line(s)
+crop-fallback-linux-ci-flag rc=0
+UI test XML gate passed for C:\git\LocalizePipe-2026-10-29\build\tmp\guard_final_fail: 11 testcases across 11 suite(s), zero skipped/failed/errored, 1 expected non-Windows crop fallback line(s) allowed.

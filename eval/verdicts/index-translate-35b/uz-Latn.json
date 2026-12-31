@@ -1,0 +1,45 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T01:17:21.741Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A critical placeholder corruption occurred in fmt_multi_hetero where '%s' was truncated to '%', breaking runtime format string interpolation. Additionally, the model generated an invalid hallucinated verb form ('rozilasheksiz' instead of 'rozi bo‘lasiz') in legal_terms_html and an unnatural e-commerce status in badge_stock ('Savdo mavjud').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Uzbek Latin orthography, apostrophe usage, and case inflections on positional arguments are generally strong. However, string interpolation is broken by a mangled variable token in fmt_multi_hetero, accompanied by an invented verb inflection in legal terms."
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "jv",
+  "gemma_code": "jv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:57:18.158Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.74,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred where developer instructions and context notes were translated directly into the UI string (dialog_delete_account, hint_email, and fmt_filesize_float). Additionally, critical lexical errors like 'Sugeng tuku' (Happy buying) for 'Welcome back' and significant Indonesian language bleeding (Tersedia, Masukan, Bidang) degrade mobile UI usability.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Multiple strings suffer from catastrophic context echoing where prompt metadata was prepended into the output. Lexical accuracy is compromised by hallucinated greetings and heavy Indonesian substitution. Speech levels are also inconsistent, mixing informal Ngoko ('kowe') with polite Madya ('sampeyan')."
+}

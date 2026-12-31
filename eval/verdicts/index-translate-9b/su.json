@@ -1,0 +1,27 @@
+{
+  "target_tag": "su",
+  "gemma_code": "su",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:47.912Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage defects in multiple strings where context descriptions were translated directly into the UI output (status_offline, dialog_delete_account) or substituted for the source text (fmt_filesize_float). Furthermore, fmt_relative_time is ungrammatical with a dangling trailing particle.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Sundanese vocabulary and grammar are generally accurate on isolated strings, correctly disambiguating verb and adjective forms of 'Close'. However, prompt context was hallucinated into the visible UI strings for status_offline, dialog_delete_account, and fmt_filesize_float. Additionally, fmt_relative_time suffers from an incomplete trailing particle construction."
+}

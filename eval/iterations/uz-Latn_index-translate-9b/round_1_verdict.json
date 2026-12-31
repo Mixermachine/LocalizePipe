@@ -1,0 +1,55 @@
+{
+  "target_tag": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "tier": "ACCEPTABLE",
+  "overall_score": 7.33,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 5,
+    "lexical_naturalness": 5.5,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "key": "status_offline",
+      "severity": "CRITICAL",
+      "message": "Script violation: translated into Cyrillic ('Тордан узилиш') instead of Latin Uzbek ('Oflayn' or 'Tarmoqdan uzilgan')."
+    },
+    {
+      "key": "fmt_currency_range",
+      "severity": "CRITICAL",
+      "message": "Script violation: Cyrillic suffixes ('дан ... гача') used instead of Latin ('dan ... gacha')."
+    },
+    {
+      "key": "lbl_optional",
+      "severity": "CRITICAL",
+      "message": "Severe mistranslation: 'Optional' translated as 'Iltimos' ('Please') instead of 'Ixtiyoriy'."
+    },
+    {
+      "key": "btn_discard",
+      "severity": "MAJOR",
+      "message": "Semantic error: 'draft' translated as 'tasvir' ('image/picture') instead of 'qoralama'."
+    },
+    {
+      "key": "state_disabled_parenthetical",
+      "severity": "MAJOR",
+      "message": "Corrupted terminology: 'Retsizga' is nonsensical for 'queue' ('Navbatga qo‘shish'), and 'aralashma o‘ynayotganida' is a poor literal calque."
+    },
+    {
+      "key": "fmt_named_tokens",
+      "severity": "MINOR",
+      "message": "Typo / morphological error: '#{orderId}-buyuringiz' used instead of '#{orderId}-buyurtmangiz' ('order')."
+    },
+    {
+      "key": "nav_close_verb",
+      "severity": "MINOR",
+      "message": "Register mismatch: 'Yop' is an abrupt, informal imperative; standard UI infinitive is 'Yopish'."
+    }
+  ],
+  "review_notes": "Placeholder and tag preservation is perfect, but the model suffers from severe Cyrillic leakage in uz-Latn strings, critical lexical errors ('Iltimos' for Optional, 'tasvir' for draft), and nonsensical coined words like 'Retsizga'."
+}

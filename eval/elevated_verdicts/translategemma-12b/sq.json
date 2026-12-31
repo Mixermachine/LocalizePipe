@@ -1,0 +1,37 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:37:50.969Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.82,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from critical semantic inversions, severe mistranslations, and hallucinated morphological forms. Most critically, 'Keep editing' is inverted to 'Ruani ndryshimet' ('Save changes'), and destructive actions ('overwrite', 'replace') in database conflict warnings are mistranslated as 'zbulojë' ('reveal'). The model also produces non-existent vocabulary and verb forms ('vendndërtimin', 'hippohet', 'do të hiqin'), fails basic noun-adjective gender agreement ('Ky fushë është i detyrueshëm'), and confuses homographs by rendering spatial proximity 'Close' as the verb 'Mbyll'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Albanian output displays dangerous UI failure modes, including inverted action intents and mistranslated data-loss warnings. Multiple strings contain hallucinated grammatical forms and lexical corruption. The model cannot be recommended for production without comprehensive human post-editing."
+}

@@ -1,0 +1,32 @@
+{
+  "target_tag": "xh",
+  "gemma_code": "xh",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:07:15.865Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.54,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context contamination across multiple strings where translator metadata and context descriptions were translated directly into the UI text. The model also suffers from critical mistranslations, including rendering 'permanently' as 'repeatedly' and 'messages' as 'commands', alongside grammatical concord errors like 'lo nyathelo'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Extensive prompt context leakage pollutes multiple strings with translated meta-instructions. Semantic accuracy is degraded by serious lexical errors such as translating 'permanently' as 'ngokuphindaphindekayo' (repeatedly) and hallucinations in validation rules. Basic noun concord errors further undermine production viability."
+}

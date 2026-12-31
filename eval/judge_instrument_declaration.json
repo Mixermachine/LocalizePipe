@@ -1,0 +1,17 @@
+{
+  "declarationVersion": 1,
+  "declaredAt": "2026-12-14T00:17:08.281Z",
+  "purpose": "C.1 - declare the judge decoding that every canonical verdict was produced under, WITHOUT touching judge_policy_v3.json, which is part of the instrument composite. Changing the policy would orphan the 2891 canonical verdicts; stating the effort here binds it instead.",
+  "instrument": "ec907e04beca07b5",
+  "composition": {
+    "eval/scripts/lib/judge_prompt_v3.js": "ad12a354fc1d6e99615e2d1bf940ba2ee0c67fc0cd6a5c666bcb19b821864687",
+    "eval/judge_policy_v3.json": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+    "eval/scripts/lib/judge_v3.js": "bae190c89c073881d8b849206e0488d33cb61e2e259c1ec94c35cc094b965e26"
+  },
+  "reviewer": {
+    "model": "openai/gpt-6.2-sol",
+    "thinking": "medium"
+  },
+  "evidence": "reviewer_thinking is recorded as medium on 2891 of 2891 v3 verdicts; the policy file has no thinking field, so the effort was unstated rather than pinned.",
+  "rule": "A verdict may only be counted on the canonical instrument when its reviewer_model and reviewer_thinking match this declaration. A run at another effort is a different instrument and must declare its own."
+}

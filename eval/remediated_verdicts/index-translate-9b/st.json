@@ -1,0 +1,41 @@
+{
+  "target_tag": "st",
+  "gemma_code": "st",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:58:07.363Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.63,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several primary action labels and technical concepts suffer from semantic mistranslations: 'Save' is translated as 'Folosa' (descend/lower) instead of 'Boloka', 'Turn on' as 'Ntlafatsa' (update/improve), and 'Download' as 'Tlhahiso' (presentation). In the sync conflict dialog, both 'Upload' and 'Download' are conflated into the identical label 'Kenya'. Additionally, there are grammatical issues like truncated imperatives ('Tlohle'), incorrect negation forms ('ha e sebetsa'), and hallucinated modifiers ('e ka bang').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_search_results",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model preserves all placeholders and markup with valid Sesotho orthography and diacritics. However, core UI verbs fail basic semantic accuracy, including save, toggle, and download actions. Syntactic errors and duplicate translations for contrasting actions keep this model in the Acceptable tier.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": null,
+    "previous_score": null,
+    "elevated_score": 6.63,
+    "elevated_tier": "NOT_RECOMMENDED",
+    "baseline_reference": 6.26
+  }
+}

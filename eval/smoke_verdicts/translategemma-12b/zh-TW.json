@@ -1,0 +1,77 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:55:39.785Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.43,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder and markup corruption across multiple strings, including mutating '%s' to '%.2f', altering '%.1f' to '%1$.1f', hallucinating invalid tags like '<%b>', and spontaneously injecting bold tags into plain text strings. In addition, the spatial proximity label 'Close' was mistranslated as the dismissal action '關閉', and trailing periods were inappropriately added to interactive UI buttons and toggles.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d",
+        "%b"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%2$d,%b]"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%s], found [%.2f]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/2"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "dialog_discard_confirm"
+  ],
+  "summary_notes": "While standard dialogue prose and Traditional Chinese grammar are reasonably well rendered, the model repeatedly injects unwanted HTML markup into plain-text strings. Critical placeholder mutations and invalid syntax break localization integrity. Mobile UI conventions are frequently violated by trailing punctuation on controls and context confusion on 'Close'."
+}

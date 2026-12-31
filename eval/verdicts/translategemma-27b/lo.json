@@ -1,0 +1,34 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:26:02.152Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model completely stripped required HTML tags (<b>...</b>) in legal_terms_html and omitted the currency symbol in paywall_subscription_pricing. Additionally, it suffered from lexical inaccuracies in UI terminology, such as translating form 'field' as 'ຟາກ' (side/bank) in err_required and 'item' as 'ຫົວຂໍ້' (topic/subject) in fmt_icu_items.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "paywall_subscription_pricing",
+    "err_required",
+    "fmt_icu_items",
+    "fmt_relative_time"
+  ],
+  "summary_notes": "Lao script rendering and general sentence structure are fluent, with correct context disambiguation for Close (verb vs adjective). However, severe markup loss in legal disclaimer strings and missed currency markers trigger a hard knockout. Several UI-specific lexical terms are also mistranslated."
+}

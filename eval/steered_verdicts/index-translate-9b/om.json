@@ -1,0 +1,33 @@
+{
+  "target_tag": "om",
+  "gemma_code": "om",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:16:30.688Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from critical terminology failures on standard UI concepts: 'download' is mistranslated as both 'gadi fageessuun' (deepening) and 'gadi-haali' (down-deny), 'editing' is hallucinated as 'sulullee', 'offline' is rendered via a bizarre phonological loan 'ofloosii', and 'searching' is confused with 'barbaachisaa' (necessary). While long-form descriptive copy and grammatical structure are relatively coherent, core interactive microcopy is unreliable.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model correctly disambiguated homonyms like close ('cufi' vs 'dhihoo') and handled basic sentence structure well. However, it generated multiple severe lexical errors for routine UI terms like download, edit, and offline. These terminology hallucinations prevent the model from reaching the Good tier."
+}

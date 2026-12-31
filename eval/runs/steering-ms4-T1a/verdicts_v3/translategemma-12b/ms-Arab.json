@@ -1,0 +1,166 @@
+{
+  "target_tag": "ms-Arab",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 42,
+        "major": 1,
+        "minor": 1,
+        "uncertain": 0
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 42,
+    "M": 1,
+    "m": 1,
+    "U": 0,
+    "score": 0.11,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9545,
+    "veto_source": "judge",
+    "uncertain_share": 0
+  },
+  "defect_counts": {
+    "critical": 42,
+    "major": 1,
+    "minor": 1,
+    "uncertain": 0
+  },
+  "code_totals": {},
+  "wrong_language_rows": 42,
+  "language_rows": {
+    "wrong": 42,
+    "untranslated": 0,
+    "uncertain": 0
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 42,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 18,
+      "id": "fmt_icu_items",
+      "issues": [
+        {
+          "type": "icu-structure-mismatch",
+          "argName": "count",
+          "expectedKeys": "one,other"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "id": "legal_terms_html",
+      "issues": [
+        {
+          "type": "tag-mismatch",
+          "index": 1,
+          "expected": "<b>",
+          "actual": "<b style=\"font-weight: bold;\">"
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Arabic"
+    ],
+    "row_count": 44,
+    "rows_failing": 29,
+    "failing_rows": [
+      2,
+      3,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      23,
+      24,
+      25,
+      29,
+      31,
+      33,
+      34
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-09T10:31:02.661Z",
+  "judge_usage": {
+    "input": 5553,
+    "output": 793,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 688,
+    "totalTokens": 6346,
+    "cost": {
+      "input": 0.011106,
+      "output": 0.007930000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019036,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "5120567fbfa93d35ce7b019c8ad6b58b135419460ccc6b62044be1902e3d26fb",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "5e7b6e099a00baa22c5db08c2363b79a563727b819d638e68ade43edd0ef0278"
+}

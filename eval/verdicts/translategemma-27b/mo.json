@@ -1,0 +1,28 @@
+{
+  "target_tag": "mo",
+  "gemma_code": "mo",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:27:06.984Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.35,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe grammatical and syntactic breakdowns undermine an otherwise solid base: fmt_positional_reorder degenerated into ungrammatical nonsense ('a %2$s-a %3$s-a invită'), fmt_plural_unread doubled conflicting verb forms ('Ai aveți'), err_required failed basic grammatical gender agreement ('Această câmp'), and status_active produced unnatural phrasing ('Acest moment activ').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required"
+  ],
+  "summary_notes": "Standard Romanian/Moldovan vocabulary and script conventions are respected, and UI disambiguations for 'Close' are accurate. Quality degrades sharply on multi-token formatting and agreement, producing garbled syntax and conflicting verb forms. Core dialogs and legal copy are acceptable, but grammar issues prevent a higher tier."
+}

@@ -1,0 +1,35 @@
+{
+  "target_tag": "ig",
+  "gemma_code": "ig",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:22:36.949Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered language contamination by injecting Yoruba phrasing ('awọn ọna 8, ati pe o gbọdọ ni') into password validation, and experienced a catastrophic repetition loop in the location permission dialog. Furthermore, multiple translations are semantically inverted or garbled (e.g., 'Site na-agaghị' for 'By continuing', 'N'ime' for 'In stock').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Unusable output characterized by cross-lingual contamination with Yoruba and severe model degeneration in permissions copy. Standard UI paradigms like stock status and account deletion are heavily mistranslated. It fails basic production quality thresholds for Igbo mobile UI."
+}

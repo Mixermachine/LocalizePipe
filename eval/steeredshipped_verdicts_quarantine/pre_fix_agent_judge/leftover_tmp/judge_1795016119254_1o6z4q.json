@@ -1,0 +1,15 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 9.0,
+    "grammar_morphology": 9.0,
+    "script_fidelity": 10.0,
+    "placeholder_markup_integrity": 5.0
+  },
+  "pure_linguistic_score": 9.0,
+  "overall_score": 7.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5.0 < 7.0: fmt_percent_progress lost the literal %% escape (target renders a single bare % after %d, breaking Android literal-percent escaping); fmt_currency_range dropped both $ currency literals, leaving bare %.2f floats with no currency symbol. Both flagged by the deterministic slot report.",
+  "summary_notes": "Strong idiomatic French microcopy: correct imperatives (Enregistrer, Fermer, Touchez), good typographic conventions (espaces fines, « guillemets », n°), intact ICU plural, XLIFF, positional and named placeholders elsewhere. Grammar and agreement solid (messages non lus, éléments). Two deterministic slot corruptions sink placeholder integrity below the knockout floor: %d%% must render as %d %% and the $ literals in the currency range must survive translation. Marked improvement over the earlier fr run: no reasoning leakage, no %$s corruption, XLIFF intact, hint_email literal preserved."
+}

@@ -1,0 +1,39 @@
+{
+  "target_tag": "co",
+  "gemma_code": "co",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:03:37.145Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.3,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Placeholder and markup defects include an unclosed HTML anchor tag in markup_inline_link and dropped currency formatting in paywall_subscription_pricing. Additionally, the translation suffers from lexical mistranslations of mobile gestures (translating 'Tap' as 'Truvate' / 'Find'), gender discordances, and Portuguese/Italian lexical drift.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % c"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_relative_time",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "dialog_permission_location",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard dialogs and disambiguated verbs are rendered well, mobile touch interactions are mistranslated using 'truvà' (find) instead of 'tuccà/appughjà'. Markup and placeholder formatting exhibit syntax truncation such as malformed HTML closing tags. Grammatical slips including gender mismatch and incorrect participle morphology further degrade overall quality."
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "iu",
+  "gemma_code": "iu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T16:26:29.559Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited near-total language drift, outputting Greenlandic (Kalaallisut) orthography and vocabulary instead of Inuktitut. Additionally, string fmt_plural_unread suffered an infinite morphological stutter/repetition loop, while core terminology suffered severe lexical hallucinations such as translating 'password' as 'oqimaassuseq' (weight/heaviness) and 'item' as 'nunaat' (lands).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model systematically drifted to Greenlandic (kl) rather than generating Inuktitut (iu). Several UI terms are mistranslated to unrelated concepts, including password as weight and items as territories. An infinite repetition loop on unread messages further disqualifies this output for production."
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "yi",
+  "gemma_code": "yi",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:05:45.887Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Failed due to script contamination with unexempted Latin characters ('צuletzt' in fmt_relative_time), severe German calquing and pseudo-cognates ('קינדען' for cancel, 'באַווײַזונגען' for notifications), ungrammatical neologisms ('צו צוטריטן'), and mistranslating digital 'save' as life-saving rescue ('ראַטעוועט').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_relative_time",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model produced script contamination in fmt_relative_time by concatenating a Hebrew letter with Latin German characters ('צuletzt'). Microcopy naturalness is poor, featuring semantic mistranslations like 'ראַטעוועט' (rescue) for saving data, an ungrammatical verbification 'צו צוטריטן', and garbled German calques like 'קינדען'."
+}

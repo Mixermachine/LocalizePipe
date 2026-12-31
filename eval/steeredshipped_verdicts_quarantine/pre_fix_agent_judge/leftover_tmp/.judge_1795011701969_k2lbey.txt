@@ -1,0 +1,293 @@
+You are an expert localization quality judge for Khmer (km).
+Evaluation Model: translategemma:12b
+Shipped Steering Directive: "Translate into standard Khmer mobile UI microcopy written in Khmer script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs."
+
+DETERMINISTIC SLOT REPORT:
+WARNING: 9 strings had deterministic slot corruption:
+  - fmt_relative_time: 
+  - paywall_subscription_pricing: 
+  - legal_terms_html: 
+  - fmt_percent_progress: 
+  - fmt_duration_split: 
+  - markup_inline_link: 
+  - a11y_voice_message_scrub: 
+  - account_delete_xliff_fmt: 
+  - dialog_sync_conflict_long: 
+
+RUBRIC (0-10 each): lexical_ui_naturalness, grammar_morphology, script_fidelity, placeholder_markup_integrity.
+pure_linguistic_score = 0.55*lexical + 0.45*grammar
+overall_score = 0.35*placeholder + 0.25*lexical + 0.25*grammar + 0.15*script
+
+TIERS: EXCELLENT >=9.0 AND placeholder>=9.5 AND script>=9.5; GOOD >=7.5 AND placeholder>=8.5 AND script>=9.0; ACCEPTABLE >=6.0 AND script>=9.0; else NOT_RECOMMENDED.
+KNOCKOUT: placeholder<7.0 OR script<9.0 => knockout_triggered true and tier NOT_RECOMMENDED.
+
+TRANSLATIONS:
+[
+  {
+    "id": "btn_save",
+    "source": "Save changes",
+    "context": "Primary action button on user profile editing screen",
+    "target": "រក្សាការណ៍។"
+  },
+  {
+    "id": "btn_discard",
+    "source": "Discard draft",
+    "context": "Button inside a message compose discard alert",
+    "target": "លុបចោលគម្រោង។"
+  },
+  {
+    "id": "toggle_notif",
+    "source": "Turn on notifications",
+    "context": "Settings toggle switch description label",
+    "target": "បើកការជូនដំណឹង។"
+  },
+  {
+    "id": "badge_stock",
+    "source": "In stock",
+    "context": "Product availability status badge on e-commerce catalog",
+    "target": "មានក្នុងស្តុក។"
+  },
+  {
+    "id": "status_offline",
+    "source": "Offline",
+    "context": "Network status indicator chip in header bar",
+    "target": "បាត់អ៊ីនធឺណិត។"
+  },
+  {
+    "id": "status_active",
+    "source": "Active now",
+    "context": "Chat avatar online status indicator",
+    "target": "កំពុងដំណើរការ។"
+  },
+  {
+    "id": "nav_close_verb",
+    "source": "Close",
+    "context": "Action button on modal dialog header to dismiss the window",
+    "target": "បិទ"
+  },
+  {
+    "id": "label_close_adj",
+    "source": "Close",
+    "context": "Proximity label indicating nearby location (e.g. 'Close to you')",
+    "target": "បិទ"
+  },
+  {
+    "id": "search_loading",
+    "source": "Searching…",
+    "context": "Search screen loading state with ellipsis indicating ongoing background search",
+    "target": "កំពុងរាវរក..."
+  },
+  {
+    "id": "fmt_greeting_single",
+    "source": "Welcome back, %s!",
+    "context": "Greeting banner on dashboard where %s is the user's first name",
+    "target": "សូមស្វាគមន៍វិញ, %s!"
+  },
+  {
+    "id": "fmt_multi_hetero",
+    "source": "Uploaded by %s • %d views",
+    "context": "Video metadata subtitle under video player",
+    "target": "បង្ហោះដោយ %s • មើលចំនួន %d సార్లు"
+  },
+  {
+    "id": "fmt_positional_reorder",
+    "source": "%1$s invited %2$s to %3$s",
+    "context": "Social activity feed item testing argument reordering in SOV/VSO languages",
+    "target": "%1$s បាន​ក دعوت %2$s ទៅកាន់ %3$s"
+  },
+  {
+    "id": "fmt_onboarding_step",
+    "source": "Step %1$d of %2$d: Enter your phone number",
+    "context": "Onboarding multi-step wizard step indicator",
+    "target": "ដំណាក់កាល៖ %1$d ក្នុងចំណោម %2$d៖ ໃ្យបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក។"
+  },
+  {
+    "id": "fmt_filesize_float",
+    "source": "Download complete (%.1f MB)",
+    "context": "Download notification completion summary",
+    "target": "​ទាញយកចប់ (%.1f MB)"
+  },
+  {
+    "id": "fmt_relative_time",
+    "source": "Last updated %s ago",
+    "context": "Feed refresh timestamp where %s is a time span like '5 minutes'",
+    "target": "បានអាប់ដេតចុងក្រោយ តើកាលពីណា?"
+  },
+  {
+    "id": "fmt_plural_unread",
+    "source": "You have %d unread messages",
+    "context": "Notification pill where %d is an integer count (plural agreement)",
+    "target": "អ្នកមានសារដែលមិនទាន់បានអានចំនួន %d ។"
+  },
+  {
+    "id": "fmt_bidi_remaining",
+    "source": "%1$s: %2$d items remaining",
+    "context": "Inventory status line with mixed LTR/RTL token boundary",
+    "target": "%1$s: ថ្នាក់ទៀត %2$d មុខ។"
+  },
+  {
+    "id": "fmt_icu_items",
+    "source": "{count, plural, one{# item} other{# items}}",
+    "context": "ICU message format string syntax preservation test. Syntax keywords 'count', 'plural', 'one', 'other' and '#' must be preserved.",
+    "target": "{count, plural, one{# ធាតុមួយ} other{# ធាតុ}}"
+  },
+  {
+    "id": "hint_email",
+    "source": "e.g. name@example.com",
+    "context": "Placeholder ghost text inside email text input field",
+    "target": "name@example.com"
+  },
+  {
+    "id": "err_required",
+    "source": "This field is required.",
+    "context": "Form submission validation error below an empty required input",
+    "target": "វាជាតម្រូវការ។"
+  },
+  {
+    "id": "err_password_rule",
+    "source": "Password must be at least 8 characters and contain at least one number.",
+    "context": "Validation error message displayed beneath password registration input",
+    "target": "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 8 តួ និងមានលេខមួយយ៉ាងហោច។"
+  },
+  {
+    "id": "dialog_delete_account",
+    "source": "Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.",
+    "context": "Confirmation dialog title and body when user requests permanent account deletion",
+    "target": "លុបគណនី? ព័ត៌មានផ្ទាល់ខ្លួន និងសេវាកម្មដែលកំពុងប្រើទាំងអស់នឹងត្រូវបានលុបចោលជាអចិន្រ្តៃ។ មិនអាចស្តារបានទេ។"
+  },
+  {
+    "id": "dialog_permission_location",
+    "source": "Allow app to access your location while using the app?",
+    "context": "System runtime permission modal body for GPS access",
+    "target": "អនុញ្ញាតឱ្យកម្មវិធីប្រើប្រាស់ទីតាំងរបស់អ្នកក្នុងអំឡុងពេលប្រើប្រាស់?"
+  },
+  {
+    "id": "paywall_subscription_pricing",
+    "source": "$%s / month, cancel anytime",
+    "context": "Subscription tier pricing button where %s is a localized price like 9.99 (currency symbol position may follow target locale convention)",
+    "target": "តម្លៃ៖ $ ច្រើន/ខែ។ អាចยกលែងបានគ្រប់ពេល។"
+  },
+  {
+    "id": "legal_terms_html",
+    "source": "By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.",
+    "context": "Legal disclaimer footer with HTML bold tags preserved strictly",
+    "target": "ដោយបន្ត, លោកយល់ព្រមយល់ព្រមតាម <b стиле=\"font-weight: bold;\">លក្ខខណ្ឌ​ការ​ប្រើប្រាស់</b> និង <b стиле=\"font-weight: bold;\">គោល​នីតិ​សម្ងាត់</b>។"
+  },
+  {
+    "id": "nav_tab_profile",
+    "source": "Profile",
+    "context": "Bottom navigation tab bar label for the user account view",
+    "target": "គម្រោងផ្ទាល់ខ្លួន"
+  },
+  {
+    "id": "btn_retry",
+    "source": "Tap to retry",
+    "context": "Action prompt underneath an empty state or network error illustration",
+    "target": "ប៉ុងម្តងទៀត។"
+  },
+  {
+    "id": "lbl_optional",
+    "source": "Optional",
+    "context": "Input label badge indicating a field does not require completion",
+    "target": "មិនចាំបាច់"
+  },
+  {
+    "id": "fmt_percent_progress",
+    "source": "Syncing… %d%% complete",
+    "context": "Sync progress indicator with an escaped literal percentage sign %% following %d",
+    "target": "កំពុងធ្វើតំណើរភ្ជាប់... ដំណើរការបានចប់ចំនួន %d%"
+  },
+  {
+    "id": "fmt_named_tokens",
+    "source": "Hello {username}, your order #{orderId} has shipped.",
+    "context": "Order fulfillment notification with modern named template variables in curly braces",
+    "target": "ជំរាបសួរ លោក/អ្នក {username}។ ដំណ Bestellung លេខ # {orderId} របស់អ្នកបានដឹកជញ្ជូនរួចហើយ។"
+  },
+  {
+    "id": "fmt_search_results",
+    "source": "Showing %1$d of %2$d results for \"%3$s\"",
+    "context": "Search query results banner containing reorderable counts and a quoted search string",
+    "target": "បង្ហាញ៖ %1$d នៃ %2$d នៃលទ្ធផលសម្រាប់ \"%3$s\""
+  },
+  {
+    "id": "fmt_duration_split",
+    "source": "%1$d hr %2$d min remaining",
+    "context": "GPS turn-by-turn navigation or download time remaining with split time units",
+    "target": "សល់ ១ ម៉ោង ៥៩ នាទី។"
+  },
+  {
+    "id": "markup_inline_link",
+    "source": "Need help? <a href=\"%s\">Contact support</a>",
+    "context": "Help card containing an inline HTML hyperlink with a URL placeholder parameter",
+    "target": "ត្រូវការជំនួយ? សូមទំនាក់ទំនងផ្នែកជំនួយ។"
+  },
+  {
+    "id": "dialog_discard_confirm",
+    "source": "Keep editing",
+    "context": "Secondary action button in unsaved changes modal that cancels discard and returns to form",
+    "target": "បន្តកែសម្រួល"
+  },
+  {
+    "id": "fmt_currency_range",
+    "source": "From $%.2f to $%.2f",
+    "context": "Product pricing filter card showing min and max floating point prices with two decimals",
+    "target": "ពី $%.2f ដល់ $%.2f"
+  },
+  {
+    "id": "hint_empty_favorite",
+    "source": "Tap the heart on any song to keep it here.",
+    "context": "Empty library view placeholder onboarding tooltip guiding user to favorite songs",
+    "target": "ចុចលើរូប сердца លើបទចម្រៀងណាមួយ ដើម្បីរក្សាវាទុក។"
+  },
+  {
+    "id": "fmt_update_release_notes",
+    "source": "Version %1$s available\nRelease: %2$s\n",
+    "context": "App update available popup containing newlines and positional version strings",
+    "target": "កំណែ %1$s មាន។\nចេញផ្សាយ: %2$s"
+  },
+  {
+    "id": "state_disabled_parenthetical",
+    "source": "Add to queue (disabled while a radio or mix is playing)",
+    "context": "Context menu item disabled state explanation in parentheses during active radio playback",
+    "target": "បន្ថែមទៅក្នុងបញ្ជី (មិនអាចប្រើបានក្នុងពេលកំពុងស្តាប់វិทยុ ឬ បញ្ជីចំង្រៀង)"
+  },
+  {
+    "id": "desc_setting_technical_stream",
+    "source": "Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.",
+    "context": "Audio stream bitrate setting description with technical terms and conditional fallback logic",
+    "target": "ស្វែងរកដោយស្វ័យប្រវត្តិ នូវខ្សែផ្សាយសំឡេង ១៦០ គីឡាប៊ីតក្នុងមួយវិនាទី (kbps) នៅពេលមានអ៊ីនធឺណិត។ បើរកមិនឃើញ នឹងប្រើប្រាស់គុណភាពរាល់។"
+  },
+  {
+    "id": "dialog_lifecycle_warning",
+    "source": "Changing language will close your app. Are you sure?",
+    "context": "Modal confirmation dialog prompt before restarting the application process for language switch",
+    "target": "ការផ្លាស់ប្តូរភាសាអាចបិទកម្មវិធី។ តើអ្នកពិតជាចង់ផ្លាស់ប្តូរទេ?"
+  },
+  {
+    "id": "a11y_voice_message_scrub",
+    "source": "Voice message, duration: %1$s, current position: %2$s",
+    "context": "Screen reader accessibility announcement for a paused voice message with dynamic duration and playback scrub position",
+    "target": "សារសំឡេង, ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖ ៖"
+  },
+  {
+    "id": "crypto_e2ee_identity_reset",
+    "source": "%1$s's digital identity was reset. %2$s",
+    "context": "End-to-end encryption security alert when a contact's cryptographic identity keys change, where %2$s is an advisory warning",
+    "target": "អត្តសញ្ញាណឌីជីថលរបស់ %1$s ត្រូវបានកំណត់ឡើងវិញ។ %2$s"
+  },
+  {
+    "id": "account_delete_xliff_fmt",
+    "source": "The account \"<xliff:g id=\"account\">%1$s</xliff:g>\" will be removed from <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+    "context": "Account deletion confirmation dialog containing Android XLIFF parameter tags and quotation marks",
+    "target": "គណនី \"‎%1$s\" នឹងត្រូវបានលុបចោលពីកម្មវិធី \"%2$s\"."
+  },
+  {
+    "id": "dialog_sync_conflict_long",
+    "source": "A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.",
+    "context": "Irreversible database synchronization conflict modal warning user about overwrite consequences across 3 sentences",
+    "target": "ត្រូវការធ្វើតំណើរការតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរតំណើរត"
+  }
+]
+
+Respond with ONLY valid JSON:
+{"target_tag":"km","scores":{"lexical_ui_naturalness":n,"grammar_morphology":n,"script_fidelity":n,"placeholder_markup_integrity":n},"pure_linguistic_score":n,"overall_score":n,"tier":"...","knockout_triggered":bool,"knockout_reason":null,"summary_notes":"..."}

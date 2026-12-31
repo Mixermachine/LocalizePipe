@@ -1,0 +1,31 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:14:11.802Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.34,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is undermined by hallucinated vocabulary ('تلاپا' for syncing), severe context mistranslations ('رہائی' meaning prison release for software release), literal English calques ('کیا آپ یقین سے ہیں؟'), gender agreement breakdowns ('آپ کی مقام', 'ہمارے خدمات کی شرائط'), and inverted numerical logic in search result counts.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "fmt_search_results",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "fmt_multi_hetero",
+    "hint_empty_favorite"
+  ],
+  "summary_notes": "Urdu script fidelity and placeholder handling are preserved cleanly. However, multiple UI strings suffer from unidiomatic machine calques, grammatical gender agreement errors, inverted placeholder logic in count ranges, and lexical hallucinations such as 'تلاپا' and 'رہائی'."
+}

@@ -1,0 +1,46 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:02:25.523Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in fmt_named_tokens where named parameter #{orderId} was replaced with %s. The model also suffers from severe UI calques ('Һеҙ ысынмы?' for 'Are you sure?', 'Барлығы бар' for 'In stock'), identical translations for opposing actions ('Upload' and 'Download' both translated as 'Йөкләргә' in dialog_sync_conflict_long), grammatical inconsistencies across polite registers, and heavy Russian loanwords.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_named_tokens",
+    "badge_stock",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "err_required",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long",
+    "btn_discard"
+  ],
+  "summary_notes": "Bashkir Cyrillic morphology and specific alphabet characters are generally rendered correctly, but UI naturalness is undermined by literal calques and Russian loan adaptations. Crucially, named variable syntax was corrupted in fmt_named_tokens and opposing actions were translated identically in dialog_sync_conflict_long, making the output unsafe for production."
+}

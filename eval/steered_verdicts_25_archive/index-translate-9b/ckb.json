@@ -1,0 +1,29 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:19:35.614Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical mistranslations and literal word-order calques impair key UI strings. Crucially, 'subscriptions' was translated as 'ژێرنووسانە' (subtitles) alongside spelling and agreement errors in dialog_delete_account, 'in stock' was translated nonsensically as 'لە هەڵکەوتدایە' in badge_stock, and relative time uses an English calque ('%s پێش').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_relative_time",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Sorani Kurdish script fidelity and technical tokens are preserved without corruption. Standard buttons and navigation labels are handled well, but critical terminology errors (confusing subscriptions with subtitles and stock with coincidence) degrade mobile UI reliability."
+}

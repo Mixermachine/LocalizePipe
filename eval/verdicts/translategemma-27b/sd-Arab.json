@@ -1,0 +1,67 @@
+{
+  "target_tag": "sd-Arab",
+  "gemma_code": "sd-Arab",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:22:53.413Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2.2,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic language drift: the vast majority of segments are output in Standard Arabic, Urdu, or Persian rather than Sindhi. Additionally, fmt_positional_reorder collapsed into invisible BiDi control codes with zero text or placeholders, and fmt_filesize_float modified the format specifier to %1.1f.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found []"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model fails to maintain Sindhi, instead outputting Arabic, Urdu, and Persian for over 80% of the prompts. Only isolated strings use authentic Sindhi morphology and orthography. Placeholders are corrupted or stripped entirely."
+}

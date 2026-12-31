@@ -1,0 +1,38 @@
+{
+  "target_tag": "fo",
+  "gemma_code": "fo",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:20:19.290Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model demonstrates severe lexical and grammatical deficiency in Faroese. Standard UI concepts are mistranslated into nonsensical phrases (e.g., 'Í løgnum' for 'In stock', 'Ól á nettinum' for 'Offline', 'Royna breytingarnar' for 'Save changes', and 'Niðurlistingin er løgd' for 'Download complete'). Additionally, it suffers from heavy Danish lexical interference ('avbryt', 'slett'), incorrect plural morphology ('vørar' instead of 'vørur'), and frequent gender/case agreement errors.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Faroese generation is unsuitable for production UI. Crucial buttons and indicators produce gibberish or incorrect semantics, while grammatical agreement across gender and cases repeatedly breaks down. Danish loan forms and calques frequently corrupt otherwise basic Faroese sentences."
+}

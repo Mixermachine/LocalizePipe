@@ -1,0 +1,69 @@
+{
+  "target_tag": "af",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 5.25,
+  "scores": {
+    "placeholder_markup_integrity": 2.5,
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.5,
+    "grammar_accuracy": 6,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_filesize_float",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '%.1f' in String fmt_filesize_float"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "markup_inline_link: Malformed closing tag '</a' missing closing bracket '>'",
+    "fmt_filesize_float: Injected positional index '%1$.1f' where simple '%.1f' was expected",
+    "dialog_delete_account: Severe mistranslations; 'Verwysing' (reference) used for 'Delete', and 'intekenare' (subscribers/people) used for subscriptions",
+    "dialog_lifecycle_warning: Dutch loanword error with 'Ben jy seker?' instead of grammatical Afrikaans 'Is jy seker?'",
+    "btn_save: Semantically incorrect 'Stuur veranderinge in' (Submit changes) instead of 'Stoor veranderinge'",
+    "fmt_bidi_remaining & fmt_duration_split: Clunky syntactic trailing infinitive 'oorbly' instead of particle 'oor'",
+    "dialog_sync_conflict_long: Dutch transfer 'Opslaan' used instead of 'Laai op' (Upload), and untranslated 'server' instead of 'bediener'",
+    "UI punctuation: Inconsistent trailing periods added across single-word and button microcopy ('Sluit.', 'Stuur veranderinge in.', 'Tik om weer te probeer.')"
+  ],
+  "review_notes": "The model demonstrates significant Dutch language interference ('Ben jy seker', 'Opslaan') and critical lexical errors in system actions ('Verwysing van rekening' for account deletion). Additionally, syntax errors such as truncated closing HTML tags and trailing periods on action labels degrade mobile UI quality."
+}

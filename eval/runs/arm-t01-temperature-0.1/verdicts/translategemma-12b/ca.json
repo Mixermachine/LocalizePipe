@@ -1,0 +1,172 @@
+{
+  "target_tag": "ca",
+  "scores": {
+    "lexical_ui_naturalness": 7.7,
+    "grammar_morphology": 8.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.8
+  },
+  "pure_linguistic_score": 7.88,
+  "overall_score": 8.53,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 1,
+      "severity": "major",
+      "kind": "duplicated verb",
+      "note": "The button label stacks two verbs for saving instead of giving one clear action."
+    },
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "Spanish loan",
+      "note": "«Borrador» is not standard Catalan for a message draft; the usual term is «esborrany»."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "badge wording",
+      "note": "«Disponibles» reads as a plural label for several products rather than a stock badge for an individual product."
+    },
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "wrong sense",
+      "note": "«Tanca» is a command to close something, not a label indicating proximity."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "metadata meaning",
+      "note": "«Publicat» identifies who published the video, which is not necessarily who uploaded it."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "kind": "awkward syntax",
+      "note": "The first «a» is unnecessary in this construction and makes the invitee and destination less immediately distinct."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "missing example",
+      "note": "The ghost text replaces the sample email address with an instruction, losing the example of the expected input format."
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "kind": "broken clause",
+      "note": "The deletion clause lacks a grammatical passive construction, and the singular verb does not agree with the coordinated subject."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "awkward offer wording",
+      "note": "The bare infinitive followed by «quan vulguis» reads awkwardly and makes the cancellation option sound more like a command than a benefit."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "capitalization",
+      "note": "The legal document names follow English-style title capitalization instead of ordinary Catalan sentence case."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "progress wording",
+      "note": "«%d%% complet» is an awkward way to express how much of the synchronization has finished. The percentage tokens themselves are intact."
+    },
+    {
+      "row": 30,
+      "severity": "major",
+      "kind": "gender agreement",
+      "note": "«El teu comanda» uses masculine forms with the feminine noun «comanda»."
+    },
+    {
+      "row": 33,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The closing anchor tag is missing its final «>». The URL placeholder is intact.; tag-count-mismatch"
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "release label",
+      "note": "«Publicació» names the act of publishing and is ambiguous as a label for release metadata."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "wrong playback mode",
+      "note": "«Llista» means a list or playlist, not necessarily a mix, so the disabled-state explanation names the wrong playback mode."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted detail",
+      "note": "The translation omits that availability refers to an internet stream, though it retains the bitrate and fallback behavior."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "missing elision",
+      "note": "«De idioma» requires elision: «d’idioma»."
+    },
+    {
+      "row": 43,
+      "severity": "minor",
+      "kind": "missing elision",
+      "note": "«Es eliminarà» requires elision: «s’eliminarà». The XLIFF tags and placeholders are intact."
+    },
+    {
+      "row": 44,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "The server placeholder %1$s is missing. The translation attributes the remote overwrite to Download instead of Upload and omits the warning that Download replaces local changes. It also uses the femin; positional-index-mismatch"
+    }
+  ],
+  "summary_notes": "Many short labels are natural Catalan, and the script, ICU syntax, and XLIFF markup are preserved. The most serious defects are the malformed link in row 33 and the missing server token and reversed data-loss warning in row 44. No singular-versus-plural penalty was applied to the single-form count rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 7,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 33, 44 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:52:51.782Z",
+  "judge_usage": {
+    "input": 3866,
+    "output": 1955,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 710,
+    "totalTokens": 5821,
+    "cost": {
+      "input": 0.007731999999999999,
+      "output": 0.01955,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.027282,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

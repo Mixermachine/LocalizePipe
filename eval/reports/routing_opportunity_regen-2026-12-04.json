@@ -1,0 +1,7870 @@
+{
+  "run": "regen-2026-12-04",
+  "at": "2026-12-06T11:14:32.759Z",
+  "margin": 2,
+  "perHalfMargin": 1,
+  "defaultFamily": "translategemma-12b",
+  "families": [
+    "index-translate-35b",
+    "index-translate-9b",
+    "translategemma-12b",
+    "translategemma-27b"
+  ],
+  "languagesTotal": 230,
+  "languagesInstrumentPure": 137,
+  "mixedInstrument": {
+    "count": 91,
+    "languages": [
+      "ab",
+      "bo",
+      "ch",
+      "cnr",
+      "co",
+      "cr",
+      "crh-Latn",
+      "cs",
+      "cu",
+      "cv",
+      "cy",
+      "da",
+      "de",
+      "dv",
+      "dz",
+      "ee",
+      "el",
+      "eo",
+      "es",
+      "et",
+      "fa",
+      "ff",
+      "gn",
+      "ku",
+      "ndc-ZW",
+      "nr",
+      "os",
+      "qu",
+      "rn",
+      "rw",
+      "sa",
+      "sat-Latn",
+      "sc",
+      "sd-Arab",
+      "sd-Deva",
+      "sd",
+      "se",
+      "sg",
+      "si",
+      "sk",
+      "sl",
+      "sm",
+      "sn",
+      "so",
+      "sq",
+      "sr-Cyrl",
+      "sr-Latn",
+      "sr-ME",
+      "sr",
+      "ss",
+      "st",
+      "su",
+      "sv",
+      "sw-KE",
+      "sw-TZ",
+      "sw",
+      "ta",
+      "te",
+      "tg",
+      "th",
+      "ti",
+      "tk-Latn",
+      "tk",
+      "tl",
+      "tn",
+      "to",
+      "tr",
+      "ts",
+      "tt",
+      "tw",
+      "ty",
+      "ug",
+      "uk",
+      "unr-Deva",
+      "ur",
+      "uz-Latn",
+      "uz",
+      "ve",
+      "vi",
+      "vo",
+      "wa",
+      "wo",
+      "xh",
+      "xsr-Tibt",
+      "yi",
+      "yo",
+      "za",
+      "zh-CN",
+      "zh-TW",
+      "zh",
+      "zu"
+    ]
+  },
+  "excludedNoDefault": [
+    "fj",
+    "pi"
+  ],
+  "singleFamily": {
+    "count": 0,
+    "languages": []
+  },
+  "decisive": 60,
+  "cleanUnderPostHocBest": 38,
+  "sumDefaultJ": 1657,
+  "sumBestJ": 1051,
+  "boundVsDefault": 36.6,
+  "note": "boundVsDefault is an upper bound (best family chosen on the same rows); the held-out figures are the estimate",
+  "validated": {
+    "method": "select the best family on even-numbered rows (margin 1 per half), keep translategemma-12b unless decisive, score on odd-numbered rows",
+    "conditionalOn": "both the default and the chosen cell are row-scored",
+    "languagesScored": 129,
+    "languagesExcluded": 8,
+    "routed": 75,
+    "improved": 53,
+    "worsened": 6,
+    "tied": 16,
+    "grossRemoved": 189,
+    "lost": -13,
+    "netDelta": 176,
+    "meanPerRouted": 2.35,
+    "meanOverAllScored": 1.36,
+    "signTest": {
+      "better": 53,
+      "worse": 6,
+      "p": 1.7539187463500142e-10
+    },
+    "excluded": [
+      {
+        "tag": "iu-Latn",
+        "gap": 11,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "hoc-Wara",
+        "gap": 10,
+        "reason": "default family failed outright (one synthetic row, cannot split)"
+      },
+      {
+        "tag": "ks",
+        "gap": 10,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "bjn-Arab",
+        "gap": 6,
+        "reason": "default family failed outright (one synthetic row, cannot split)"
+      },
+      {
+        "tag": "bm-Nkoo",
+        "gap": 5,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "ks-Deva",
+        "gap": 4,
+        "reason": "default family failed outright (one synthetic row, cannot split)"
+      },
+      {
+        "tag": "lif-Limb",
+        "gap": 2,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "ii",
+        "gap": 0,
+        "reason": "default family failed outright (one synthetic row, cannot split)"
+      }
+    ],
+    "rows": [
+      {
+        "tag": "aa",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 5,
+        "defaultOdd": 17,
+        "delta": 12,
+        "selectionHalf": "even",
+        "selectionGap": 8
+      },
+      {
+        "tag": "ckb",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 10,
+        "delta": 9,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ae",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 17,
+        "delta": 8,
+        "selectionHalf": "even",
+        "selectionGap": 7
+      },
+      {
+        "tag": "kv",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 10,
+        "defaultOdd": 18,
+        "delta": 8,
+        "selectionHalf": "even",
+        "selectionGap": 5
+      },
+      {
+        "tag": "mi",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 10,
+        "delta": 8,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "kl",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 6,
+        "defaultOdd": 13,
+        "delta": 7,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "grt-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 5,
+        "defaultOdd": 11,
+        "delta": 6,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "bh",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 7,
+        "delta": 6,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ln",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 17,
+        "delta": 6,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ie",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 6,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 5
+      },
+      {
+        "tag": "kg",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 16,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "ba",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 6,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "or",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 5,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "as",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 6,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "om",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 3,
+        "defaultOdd": 8,
+        "delta": 5,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "kj",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 5,
+        "defaultOdd": 9,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 6
+      },
+      {
+        "tag": "rhg-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 5,
+        "defaultOdd": 9,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 5
+      },
+      {
+        "tag": "ji",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 5,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "fo",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 4,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 5,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ku-Latn",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 3,
+        "defaultOdd": 7,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "rm",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 5,
+        "delta": 4,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ms-Arab",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 4,
+        "defaultOdd": 7,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 8
+      },
+      {
+        "tag": "ccp-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 6,
+        "defaultOdd": 9,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 5
+      },
+      {
+        "tag": "nd",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 3,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "lg",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 12,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "fa-AF",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 3,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "kw",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 6,
+        "defaultOdd": 9,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "be",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 3,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "kn",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 3,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ne",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 4,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "pa",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 4,
+        "delta": 3,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ay",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 13,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 4
+      },
+      {
+        "tag": "io",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 3,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "is",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 2,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "jv",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 3,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "ml",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 2,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "oc",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 2,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ak",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 13,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "bi",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 7,
+        "defaultOdd": 9,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ga",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 3,
+        "defaultOdd": 5,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "lt",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 2,
+        "delta": 2,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mni-Mtei",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 12,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "af",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 1,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "hu",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 1,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "br",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 7,
+        "defaultOdd": 8,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "fy",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 3,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "hy",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 3,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ky",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 3,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "nn",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 1,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "pt-PT",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 1,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ru",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 1,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "kk",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 3,
+        "delta": 1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "pa-Arab",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 8
+      },
+      {
+        "tag": "ce",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 14,
+        "defaultOdd": 14,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "iu-Cans",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 8,
+        "defaultOdd": 8,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "ng",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 8,
+        "defaultOdd": 8,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 5
+      },
+      {
+        "tag": "bjn-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 13,
+        "defaultOdd": 13,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 4
+      },
+      {
+        "tag": "gv",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 11,
+        "defaultOdd": 11,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ho",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 11,
+        "defaultOdd": 11,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "na",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 5,
+        "defaultOdd": 5,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "an",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "bm-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 10,
+        "defaultOdd": 10,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "iu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 10,
+        "defaultOdd": 10,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 3
+      },
+      {
+        "tag": "lu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 13,
+        "defaultOdd": 13,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar-EG",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "av",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 9,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "eu",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ha",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 6,
+        "defaultOdd": 6,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ki",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 8,
+        "defaultOdd": 8,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "mg",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 6,
+        "defaultOdd": 6,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "bn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "bs",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "cnr-Cyrl",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "fi",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "gu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "he",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "hr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "hz",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 9,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ig",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ik",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 10,
+        "defaultOdd": 10,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "la",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 7,
+        "defaultOdd": 7,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "lb",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "lo",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "lv",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mh",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 7,
+        "defaultOdd": 7,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ms",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mt",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "nb",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "nv",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 10,
+        "defaultOdd": 10,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "pl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "pt",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "pt-BR",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "am",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar-MA",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "az",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "bg",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ca",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "cnr-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "fr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "fr-CA",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "gd",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 6,
+        "defaultOdd": 6,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "gl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "hi",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ht",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "id",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "in",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "it",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "iw",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 2,
+        "defaultOdd": 2,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ja",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ka",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "km",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ko",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "mk",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mo",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "mr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "my",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "nl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "no",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 1,
+        "defaultOdd": 1,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ny",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 4,
+        "defaultOdd": 4,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ps",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 3,
+        "defaultOdd": 3,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "ro",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenOdd": 0,
+        "defaultOdd": 0,
+        "delta": 0,
+        "selectionHalf": "even",
+        "selectionGap": null
+      },
+      {
+        "tag": "bm",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 12,
+        "defaultOdd": 11,
+        "delta": -1,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ia",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 3,
+        "defaultOdd": 2,
+        "delta": -1,
+        "selectionHalf": "even",
+        "selectionGap": 1
+      },
+      {
+        "tag": "li",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 2,
+        "defaultOdd": 1,
+        "delta": -1,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "kr",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 7,
+        "delta": -2,
+        "selectionHalf": "even",
+        "selectionGap": 4
+      },
+      {
+        "tag": "oj",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenOdd": 9,
+        "defaultOdd": 7,
+        "delta": -2,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ber-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenOdd": 11,
+        "defaultOdd": 5,
+        "delta": -6,
+        "selectionHalf": "even",
+        "selectionGap": 2
+      }
+    ]
+  },
+  "validatedSwap": {
+    "method": "select on odd rows, score on even rows",
+    "languagesScored": 129,
+    "languagesExcluded": 8,
+    "routed": 50,
+    "improved": 42,
+    "worsened": 3,
+    "tied": 5,
+    "grossRemoved": 171,
+    "lost": -5,
+    "netDelta": 166,
+    "signTest": {
+      "better": 42,
+      "worse": 3,
+      "p": 8.654978955746668e-10
+    },
+    "excluded": [
+      {
+        "tag": "iu-Latn",
+        "gap": 11,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "hoc-Wara",
+        "gap": 10,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "ks",
+        "gap": 10,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "bjn-Arab",
+        "gap": 6,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "bm-Nkoo",
+        "gap": 5,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "ks-Deva",
+        "gap": 4,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "lif-Limb",
+        "gap": 2,
+        "reason": "fewer than two row-scored families"
+      },
+      {
+        "tag": "ii",
+        "gap": 0,
+        "reason": "fewer than two row-scored families"
+      }
+    ],
+    "rows": [
+      {
+        "tag": "kg",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 10,
+        "defaultEven": 20,
+        "delta": 10,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ccp-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 13,
+        "delta": 9,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "or",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 0,
+        "defaultEven": 9,
+        "delta": 9,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "aa",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 7,
+        "defaultEven": 15,
+        "delta": 8,
+        "selectionHalf": "odd",
+        "selectionGap": 12
+      },
+      {
+        "tag": "ms-Arab",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 11,
+        "delta": 8,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "ae",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 9,
+        "defaultEven": 16,
+        "delta": 7,
+        "selectionHalf": "odd",
+        "selectionGap": 8
+      },
+      {
+        "tag": "ie",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 9,
+        "delta": 7,
+        "selectionHalf": "odd",
+        "selectionGap": 4
+      },
+      {
+        "tag": "ji",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 9,
+        "delta": 7,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "kj",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 7,
+        "defaultEven": 13,
+        "delta": 6,
+        "selectionHalf": "odd",
+        "selectionGap": 4
+      },
+      {
+        "tag": "rhg-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 10,
+        "delta": 6,
+        "selectionHalf": "odd",
+        "selectionGap": 4
+      },
+      {
+        "tag": "fy",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 8,
+        "delta": 6,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "kv",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 11,
+        "defaultEven": 16,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 8
+      },
+      {
+        "tag": "mi",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 8,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ku-Latn",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 9,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "mg",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 10,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "as",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 7,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ga",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 9,
+        "delta": 5,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "nd",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 9,
+        "delta": 4,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "ay",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 9,
+        "defaultEven": 13,
+        "delta": 4,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "bi",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 9,
+        "defaultEven": 13,
+        "delta": 4,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "lg",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 7,
+        "defaultEven": 10,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "is",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 1,
+        "defaultEven": 4,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "fo",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 5,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ml",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 0,
+        "defaultEven": 3,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ha",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 7,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "om",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 8,
+        "delta": 3,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "grt-Latn",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 9,
+        "defaultEven": 11,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 6
+      },
+      {
+        "tag": "fa-AF",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 0,
+        "defaultEven": 2,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "io",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 6,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "mni-Mtei",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 11,
+        "defaultEven": 13,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "af",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 0,
+        "defaultEven": 2,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "kl",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 10,
+        "defaultEven": 12,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "oc",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 1,
+        "defaultEven": 3,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ia",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 5,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ig",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 5,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ky",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 6,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ka",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 4,
+        "defaultEven": 6,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ne",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 1,
+        "defaultEven": 3,
+        "delta": 2,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "bh",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 3,
+        "delta": 1,
+        "selectionHalf": "odd",
+        "selectionGap": 6
+      },
+      {
+        "tag": "kw",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 8,
+        "defaultEven": 9,
+        "delta": 1,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "hy",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 4,
+        "delta": 1,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ln",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 11,
+        "defaultEven": 12,
+        "delta": 1,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "pa-Arab",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 5,
+        "defaultEven": 5,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 10
+      },
+      {
+        "tag": "iu-Cans",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 8,
+        "defaultEven": 8,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "ng",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 7,
+        "defaultEven": 7,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ba",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ber-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 11,
+        "defaultEven": 11,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 6
+      },
+      {
+        "tag": "bjn-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 10,
+        "defaultEven": 10,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "gv",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 9,
+        "defaultEven": 9,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 4
+      },
+      {
+        "tag": "ho",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 10,
+        "defaultEven": 10,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "na",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "an",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "bm-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 14,
+        "defaultEven": 14,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "iu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 8,
+        "defaultEven": 8,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "jv",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "lu",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 12,
+        "defaultEven": 12,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      },
+      {
+        "tag": "mn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar-EG",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "av",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 13,
+        "defaultEven": 13,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "be",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ckb",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 9,
+        "defaultEven": 9,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "eu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 8,
+        "defaultEven": 8,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "hu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ki",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 10,
+        "defaultEven": 10,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "kn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 5,
+        "defaultEven": 5,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "kr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 10,
+        "defaultEven": 10,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "rm",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ak",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 13,
+        "defaultEven": 13,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "bm",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 12,
+        "defaultEven": 12,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "bn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "br",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 12,
+        "defaultEven": 12,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "bs",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "cnr-Cyrl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "fi",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "gu",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "he",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "hr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "hz",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 9,
+        "defaultEven": 9,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ik",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 10,
+        "defaultEven": 10,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "lb",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 4,
+        "defaultEven": 4,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "li",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 4,
+        "defaultEven": 4,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "lo",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "lt",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "lv",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "mh",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 8,
+        "defaultEven": 8,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ms",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "nb",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "nn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "nv",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 7,
+        "defaultEven": 7,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "pl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "pt",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "pt-BR",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "pt-PT",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ru",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "am",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ar-MA",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "az",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 5,
+        "defaultEven": 5,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "bg",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ca",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "cnr-Latn",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "fr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "fr-CA",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "gd",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 9,
+        "defaultEven": 9,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "gl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "hi",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ht",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "id",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "in",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "it",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "iw",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ja",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "kk",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 4,
+        "defaultEven": 4,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "km",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ko",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "mk",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "mo",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "mr",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 3,
+        "defaultEven": 3,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "my",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 6,
+        "defaultEven": 6,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "nl",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 2,
+        "defaultEven": 2,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "no",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 0,
+        "defaultEven": 0,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ny",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 7,
+        "defaultEven": 7,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "oj",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 9,
+        "defaultEven": 9,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "pa",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ps",
+        "chosen": "index-translate-9b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 5,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": 1
+      },
+      {
+        "tag": "ro",
+        "chosen": "translategemma-12b",
+        "routed": false,
+        "chosenEven": 1,
+        "defaultEven": 1,
+        "delta": 0,
+        "selectionHalf": "odd",
+        "selectionGap": null
+      },
+      {
+        "tag": "ce",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 12,
+        "defaultEven": 11,
+        "delta": -1,
+        "selectionHalf": "odd",
+        "selectionGap": 6
+      },
+      {
+        "tag": "la",
+        "chosen": "index-translate-35b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 4,
+        "delta": -1,
+        "selectionHalf": "odd",
+        "selectionGap": 2
+      },
+      {
+        "tag": "mt",
+        "chosen": "translategemma-27b",
+        "routed": true,
+        "chosenEven": 5,
+        "defaultEven": 2,
+        "delta": -3,
+        "selectionHalf": "odd",
+        "selectionGap": 3
+      }
+    ]
+  },
+  "joint": {
+    "computedOn": "languages scored by both folds",
+    "languagesBothFolds": 129,
+    "languagesFold1Only": 0,
+    "languagesFold2Only": 0,
+    "routedEitherFold": 85,
+    "routedBothFolds": 40,
+    "sameFamilyChosen": 70,
+    "meanPerLanguageOverFullRows": 1.33,
+    "note": "paired halves of the same languages: never add the two folds; the joint figure is the mean over each language full 44 rows"
+  },
+  "rows": [
+    {
+      "tag": "aa",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 32,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 12,
+          "ok": 1,
+          "U": 16,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 12,
+      "secondJ": 32,
+      "defaultJ": 32,
+      "gap": 20,
+      "gainVsDefault": 20,
+      "decisive": true
+    },
+    {
+      "tag": "pa-Arab",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 35,
+          "ok": 8,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 27,
+          "ok": 14,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 9,
+      "secondJ": 27,
+      "defaultJ": 9,
+      "gap": 18,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "ae",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 33,
+          "ok": 0,
+          "U": 10,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 18,
+          "ok": 0,
+          "U": 18,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 18,
+      "secondJ": 33,
+      "defaultJ": 33,
+      "gap": 15,
+      "gainVsDefault": 15,
+      "decisive": true
+    },
+    {
+      "tag": "kv",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 34,
+          "ok": 2,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 21,
+          "ok": 3,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 21,
+      "secondJ": 34,
+      "defaultJ": 34,
+      "gap": 13,
+      "gainVsDefault": 13,
+      "decisive": true
+    },
+    {
+      "tag": "iu-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 31,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 30,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 19,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 40,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 19,
+      "secondJ": 30,
+      "defaultJ": 19,
+      "gap": 11,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "ms-Arab",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 42,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 7,
+          "ok": 6,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 7,
+      "secondJ": 18,
+      "defaultJ": 18,
+      "gap": 11,
+      "gainVsDefault": 11,
+      "decisive": true
+    },
+    {
+      "tag": "hoc-Wara",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 34,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 24,
+          "ok": 0,
+          "U": 19,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-27b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 24,
+      "secondJ": 34,
+      "defaultJ": 44,
+      "gap": 10,
+      "gainVsDefault": 20,
+      "decisive": true
+    },
+    {
+      "tag": "kj",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 0,
+          "U": 12,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 12,
+          "ok": 1,
+          "U": 8,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 12,
+      "secondJ": 22,
+      "defaultJ": 22,
+      "gap": 10,
+      "gainVsDefault": 10,
+      "decisive": true
+    },
+    {
+      "tag": "ks",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 34,
+          "ok": 2,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 20,
+          "ok": 5,
+          "U": 2,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 33,
+          "ok": 3,
+          "U": 4,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 20,
+      "secondJ": 30,
+      "defaultJ": 20,
+      "gap": 10,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "rhg-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 22,
+          "ok": 8,
+          "U": 8,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 19,
+          "ok": 4,
+          "U": 9,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 9,
+          "ok": 17,
+          "U": 12,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 9,
+      "secondJ": 19,
+      "defaultJ": 19,
+      "gap": 10,
+      "gainVsDefault": 10,
+      "decisive": true
+    },
+    {
+      "tag": "ccp-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 19,
+          "ok": 8,
+          "U": 10,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 28,
+          "ok": 3,
+          "U": 12,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 0,
+          "U": 18,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 10,
+          "ok": 9,
+          "U": 10,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 10,
+      "secondJ": 19,
+      "defaultJ": 22,
+      "gap": 9,
+      "gainVsDefault": 12,
+      "decisive": true
+    },
+    {
+      "tag": "ie",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 12,
+          "ok": 4,
+          "U": 2,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 25,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 15,
+          "ok": 9,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 3,
+      "secondJ": 12,
+      "defaultJ": 15,
+      "gap": 9,
+      "gainVsDefault": 12,
+      "decisive": true
+    },
+    {
+      "tag": "grt-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 34,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 36,
+          "ok": 2,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 14,
+          "ok": 2,
+          "U": 3,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 14,
+      "secondJ": 22,
+      "defaultJ": 22,
+      "gap": 8,
+      "gainVsDefault": 8,
+      "decisive": true
+    },
+    {
+      "tag": "kg",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 21,
+          "ok": 3,
+          "U": 11,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 29,
+          "ok": 0,
+          "U": 15,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 36,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 29,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 21,
+      "secondJ": 29,
+      "defaultJ": 36,
+      "gap": 8,
+      "gainVsDefault": 15,
+      "decisive": true
+    },
+    {
+      "tag": "bh",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 28,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 26,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 10,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 22,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 3,
+      "secondJ": 10,
+      "defaultJ": 10,
+      "gap": 7,
+      "gainVsDefault": 7,
+      "decisive": true
+    },
+    {
+      "tag": "nd",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 5,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 36,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 12,
+          "ok": 10,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 14,
+          "ok": 13,
+          "U": 3,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 5,
+      "secondJ": 12,
+      "defaultJ": 12,
+      "gap": 7,
+      "gainVsDefault": 7,
+      "decisive": true
+    },
+    {
+      "tag": "ay",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 31,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 26,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 1,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 20,
+      "secondJ": 26,
+      "defaultJ": 26,
+      "gap": 6,
+      "gainVsDefault": 6,
+      "decisive": true
+    },
+    {
+      "tag": "bjn-Arab",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 36,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-27b": {
+          "J": 42,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 36,
+      "secondJ": 42,
+      "defaultJ": 36,
+      "gap": 6,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "lg",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 26,
+          "ok": 1,
+          "U": 5,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 1,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 16,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 16,
+      "secondJ": 22,
+      "defaultJ": 22,
+      "gap": 6,
+      "gainVsDefault": 6,
+      "decisive": true
+    },
+    {
+      "tag": "bm-Nkoo",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 39,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 39,
+      "secondJ": 44,
+      "defaultJ": 39,
+      "gap": 5,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "ce",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 34,
+          "ok": 2,
+          "U": 4,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 25,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 3,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 20,
+      "secondJ": 25,
+      "defaultJ": 25,
+      "gap": 5,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "fa-AF",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 32,
+          "ok": 11,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 41,
+          "ok": 3,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 5,
+      "defaultJ": 5,
+      "gap": 5,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "iu-Cans",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 32,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 21,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 16,
+      "secondJ": 21,
+      "defaultJ": 16,
+      "gap": 5,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "ji",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 10,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 14,
+          "ok": 8,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 8,
+          "ok": 10,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 3,
+      "secondJ": 8,
+      "defaultJ": 14,
+      "gap": 5,
+      "gainVsDefault": 11,
+      "decisive": true
+    },
+    {
+      "tag": "ng",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 15,
+          "ok": 0,
+          "U": 9,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 0,
+          "U": 9,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 15,
+      "secondJ": 20,
+      "defaultJ": 15,
+      "gap": 5,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "ba",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 12,
+          "ok": 3,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 7,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 5,
+      "defaultJ": 12,
+      "gap": 4,
+      "gainVsDefault": 11,
+      "decisive": true
+    },
+    {
+      "tag": "ber-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 27,
+          "ok": 2,
+          "U": 7,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 1,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 16,
+      "secondJ": 20,
+      "defaultJ": 16,
+      "gap": 4,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "bjn-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 32,
+          "ok": 4,
+          "U": 6,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 35,
+          "ok": 6,
+          "U": 1,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 23,
+          "ok": 8,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 27,
+          "ok": 14,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 23,
+      "secondJ": 27,
+      "defaultJ": 23,
+      "gap": 4,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "gv",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 33,
+          "ok": 2,
+          "U": 2,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 36,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 20,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 16,
+          "ok": 1,
+          "U": 5,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 16,
+      "secondJ": 20,
+      "defaultJ": 20,
+      "gap": 4,
+      "gainVsDefault": 4,
+      "decisive": true
+    },
+    {
+      "tag": "ho",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 25,
+          "ok": 1,
+          "U": 17,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 32,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 21,
+          "ok": 0,
+          "U": 15,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 21,
+      "secondJ": 25,
+      "defaultJ": 21,
+      "gap": 4,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "io",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 34,
+          "ok": 8,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 32,
+          "ok": 7,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 14,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 5,
+          "ok": 15,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 5,
+      "secondJ": 9,
+      "defaultJ": 9,
+      "gap": 4,
+      "gainVsDefault": 4,
+      "decisive": true
+    },
+    {
+      "tag": "is",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 6,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 5,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 1,
+      "secondJ": 5,
+      "defaultJ": 6,
+      "gap": 4,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "ks-Deva",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 41,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 34,
+          "ok": 3,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-27b": {
+          "J": 38,
+          "ok": 2,
+          "U": 2,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 34,
+      "secondJ": 38,
+      "defaultJ": 34,
+      "gap": 4,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "kw",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 26,
+          "ok": 3,
+          "U": 9,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 33,
+          "ok": 1,
+          "U": 9,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 14,
+          "ok": 1,
+          "U": 3,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 14,
+      "secondJ": 18,
+      "defaultJ": 18,
+      "gap": 4,
+      "gainVsDefault": 4,
+      "decisive": true
+    },
+    {
+      "tag": "na",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 32,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 33,
+          "ok": 0,
+          "U": 11,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 1,
+          "U": 24,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 15,
+          "ok": 0,
+          "U": 18,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 11,
+      "secondJ": 15,
+      "defaultJ": 11,
+      "gap": 4,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "an",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 18,
+          "ok": 16,
+          "U": 5,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 24,
+          "ok": 17,
+          "U": 3,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 30,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 2,
+      "secondJ": 5,
+      "defaultJ": 5,
+      "gap": 3,
+      "gainVsDefault": 3,
+      "decisive": true
+    },
+    {
+      "tag": "bm-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-9b": {
+          "J": 34,
+          "ok": 1,
+          "U": 6,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 24,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 21,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 21,
+      "secondJ": 24,
+      "defaultJ": 24,
+      "gap": 3,
+      "gainVsDefault": 3,
+      "decisive": true
+    },
+    {
+      "tag": "fo",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 22,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 8,
+          "ok": 13,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 5,
+      "defaultJ": 9,
+      "gap": 3,
+      "gainVsDefault": 7,
+      "decisive": true
+    },
+    {
+      "tag": "iu",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 32,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 31,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 21,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 18,
+      "secondJ": 21,
+      "defaultJ": 18,
+      "gap": 3,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "jv",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 6,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 19,
+          "ok": 16,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 4,
+      "defaultJ": 6,
+      "gap": 3,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "lu",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 30,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 32,
+          "ok": 0,
+          "U": 12,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 25,
+          "ok": 0,
+          "U": 15,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 22,
+          "ok": 1,
+          "U": 7,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 22,
+      "secondJ": 25,
+      "defaultJ": 25,
+      "gap": 3,
+      "gainVsDefault": 3,
+      "decisive": true
+    },
+    {
+      "tag": "mi",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 8,
+          "ok": 22,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 4,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 16,
+          "ok": 9,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 5,
+      "secondJ": 8,
+      "defaultJ": 18,
+      "gap": 3,
+      "gainVsDefault": 13,
+      "decisive": true
+    },
+    {
+      "tag": "ml",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 30,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 3,
+      "defaultJ": 5,
+      "gap": 3,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "mn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 6,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 12,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 3,
+      "secondJ": 6,
+      "defaultJ": 11,
+      "gap": 3,
+      "gainVsDefault": 8,
+      "decisive": true
+    },
+    {
+      "tag": "mni-Mtei",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 25,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 22,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 22,
+      "secondJ": 25,
+      "defaultJ": 25,
+      "gap": 3,
+      "gainVsDefault": 3,
+      "decisive": true
+    },
+    {
+      "tag": "or",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 14,
+          "ok": 9,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 7,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 3,
+      "defaultJ": 14,
+      "gap": 3,
+      "gainVsDefault": 14,
+      "decisive": true
+    },
+    {
+      "tag": "af",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 2,
+      "defaultJ": 3,
+      "gap": 2,
+      "gainVsDefault": 3,
+      "decisive": true
+    },
+    {
+      "tag": "ar-EG",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 37,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 2,
+      "defaultJ": 2,
+      "gap": 2,
+      "gainVsDefault": 2,
+      "decisive": true
+    },
+    {
+      "tag": "av",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 36,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 2,
+          "U": 7,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 3,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 20,
+      "secondJ": 22,
+      "defaultJ": 22,
+      "gap": 2,
+      "gainVsDefault": 2,
+      "decisive": true
+    },
+    {
+      "tag": "be",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 28,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 28,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 2,
+      "defaultJ": 5,
+      "gap": 2,
+      "gainVsDefault": 5,
+      "decisive": true
+    },
+    {
+      "tag": "ckb",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 4,
+          "ok": 26,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 19,
+          "ok": 4,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 8,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 2,
+      "secondJ": 4,
+      "defaultJ": 19,
+      "gap": 2,
+      "gainVsDefault": 17,
+      "decisive": true
+    },
+    {
+      "tag": "eu",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 27,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 10,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 8,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 3,
+      "secondJ": 5,
+      "defaultJ": 10,
+      "gap": 2,
+      "gainVsDefault": 7,
+      "decisive": true
+    },
+    {
+      "tag": "ha",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 7,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 13,
+          "ok": 7,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 4,
+      "secondJ": 6,
+      "defaultJ": 13,
+      "gap": 2,
+      "gainVsDefault": 9,
+      "decisive": true
+    },
+    {
+      "tag": "hu",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 22,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 2,
+      "defaultJ": 2,
+      "gap": 2,
+      "gainVsDefault": 2,
+      "decisive": true
+    },
+    {
+      "tag": "ki",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 42,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 18,
+      "secondJ": 20,
+      "defaultJ": 18,
+      "gap": 2,
+      "gainVsDefault": 0,
+      "decisive": true
+    },
+    {
+      "tag": "kl",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 15,
+          "ok": 10,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 13,
+          "ok": 10,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 25,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 1,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 13,
+      "secondJ": 15,
+      "defaultJ": 25,
+      "gap": 2,
+      "gainVsDefault": 12,
+      "decisive": true
+    },
+    {
+      "tag": "kn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 8,
+          "ok": 22,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 29,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 3,
+      "defaultJ": 8,
+      "gap": 2,
+      "gainVsDefault": 7,
+      "decisive": true
+    },
+    {
+      "tag": "kr",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 42,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 34,
+          "ok": 0,
+          "U": 10,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 17,
+          "ok": 0,
+          "U": 22,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 15,
+          "ok": 0,
+          "U": 23,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 15,
+      "secondJ": 17,
+      "defaultJ": 17,
+      "gap": 2,
+      "gainVsDefault": 2,
+      "decisive": true
+    },
+    {
+      "tag": "ku-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 6,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 30,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 6,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 11,
+          "ok": 14,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 4,
+      "secondJ": 6,
+      "defaultJ": 16,
+      "gap": 2,
+      "gainVsDefault": 12,
+      "decisive": true
+    },
+    {
+      "tag": "lif-Limb",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 34,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 32,
+          "ok": 0,
+          "U": 6,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 32,
+      "secondJ": 34,
+      "defaultJ": 34,
+      "gap": 2,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "mg",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 10,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 8,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 6,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 13,
+          "ok": 14,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 8,
+      "secondJ": 10,
+      "defaultJ": 16,
+      "gap": 2,
+      "gainVsDefault": 8,
+      "decisive": true
+    },
+    {
+      "tag": "oc",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 3,
+      "defaultJ": 5,
+      "gap": 2,
+      "gainVsDefault": 4,
+      "decisive": true
+    },
+    {
+      "tag": "rm",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 4,
+      "defaultJ": 11,
+      "gap": 2,
+      "gainVsDefault": 9,
+      "decisive": true
+    },
+    {
+      "tag": "ak",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 21,
+          "ok": 1,
+          "U": 3,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 35,
+          "ok": 1,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 26,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 3,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 20,
+      "secondJ": 21,
+      "defaultJ": 26,
+      "gap": 1,
+      "gainVsDefault": 6,
+      "decisive": false
+    },
+    {
+      "tag": "as",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 13,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 2,
+      "defaultJ": 13,
+      "gap": 1,
+      "gainVsDefault": 12,
+      "decisive": false
+    },
+    {
+      "tag": "bi",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 13,
+          "ok": 8,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 31,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 22,
+          "ok": 7,
+          "U": 2,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 14,
+          "ok": 7,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 13,
+      "secondJ": 14,
+      "defaultJ": 22,
+      "gap": 1,
+      "gainVsDefault": 9,
+      "decisive": false
+    },
+    {
+      "tag": "bm",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-9b": {
+          "J": 38,
+          "ok": 0,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 23,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 22,
+          "ok": 0,
+          "U": 2,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 22,
+      "secondJ": 23,
+      "defaultJ": 23,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "bn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 3,
+      "gap": 1,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "br",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 14,
+          "ok": 3,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 33,
+          "ok": 2,
+          "U": 2,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 20,
+          "ok": 5,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 13,
+          "ok": 7,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 13,
+      "secondJ": 14,
+      "defaultJ": 20,
+      "gap": 1,
+      "gainVsDefault": 7,
+      "decisive": false
+    },
+    {
+      "tag": "bs",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 33,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "cnr-Cyrl",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 33,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 2,
+      "defaultJ": 3,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "fi",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 3,
+      "gap": 1,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "fy",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 2,
+      "secondJ": 3,
+      "defaultJ": 11,
+      "gap": 1,
+      "gainVsDefault": 9,
+      "decisive": false
+    },
+    {
+      "tag": "ga",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 5,
+          "ok": 23,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 24,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 14,
+          "ok": 8,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 10,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 5,
+      "secondJ": 6,
+      "defaultJ": 14,
+      "gap": 1,
+      "gainVsDefault": 9,
+      "decisive": false
+    },
+    {
+      "tag": "gu",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 0,
+      "gap": 1,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "he",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 4,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 1,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "hr",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 0,
+      "gap": 1,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "hy",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 25,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 7,
+          "ok": 16,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 3,
+      "secondJ": 4,
+      "defaultJ": 7,
+      "gap": 1,
+      "gainVsDefault": 4,
+      "decisive": false
+    },
+    {
+      "tag": "hz",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 28,
+          "ok": 0,
+          "U": 8,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 18,
+          "ok": 0,
+          "U": 19,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 17,
+          "ok": 1,
+          "U": 14,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 17,
+      "secondJ": 18,
+      "defaultJ": 18,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "ia",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 5,
+          "ok": 12,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 16,
+          "ok": 9,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 7,
+          "ok": 20,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 4,
+      "secondJ": 5,
+      "defaultJ": 7,
+      "gap": 1,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "ig",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 5,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 8,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 10,
+          "ok": 13,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 5,
+      "secondJ": 6,
+      "defaultJ": 9,
+      "gap": 1,
+      "gainVsDefault": 4,
+      "decisive": false
+    },
+    {
+      "tag": "ik",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 36,
+          "ok": 0,
+          "U": 4,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 20,
+          "ok": 1,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 21,
+          "ok": 1,
+          "U": 4,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 20,
+      "secondJ": 21,
+      "defaultJ": 20,
+      "gap": 1,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "ky",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 5,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 19,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 12,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 5,
+          "ok": 19,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 4,
+      "secondJ": 5,
+      "defaultJ": 9,
+      "gap": 1,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "la",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 6,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 9,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 13,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 7,
+          "ok": 16,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 6,
+      "secondJ": 7,
+      "defaultJ": 11,
+      "gap": 1,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "lb",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 8,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 3,
+      "defaultJ": 8,
+      "gap": 1,
+      "gainVsDefault": 6,
+      "decisive": false
+    },
+    {
+      "tag": "li",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 10,
+          "ok": 22,
+          "U": 5,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 36,
+          "ok": 2,
+          "U": 3,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 16,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 26,
+          "U": 3,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 4,
+      "secondJ": 5,
+      "defaultJ": 5,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "lo",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 4,
+          "ok": 19,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 3,
+      "defaultJ": 4,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "lt",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 1,
+      "secondJ": 2,
+      "defaultJ": 5,
+      "gap": 1,
+      "gainVsDefault": 4,
+      "decisive": false
+    },
+    {
+      "tag": "lv",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 3,
+      "gap": 1,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "mh",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 29,
+          "ok": 1,
+          "U": 7,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 30,
+          "ok": 0,
+          "U": 7,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 15,
+          "ok": 0,
+          "U": 14,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 16,
+          "ok": 1,
+          "U": 5,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 15,
+      "secondJ": 16,
+      "defaultJ": 15,
+      "gap": 1,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "ms",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "mt",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 6,
+          "ok": 14,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 5,
+          "ok": 22,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 5,
+      "secondJ": 6,
+      "defaultJ": 6,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "nb",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 1,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "nn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "nv",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 18,
+          "ok": 0,
+          "U": 8,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 33,
+          "ok": 0,
+          "U": 11,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 17,
+          "ok": 1,
+          "U": 11,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-12b",
+      "bestJ": 17,
+      "secondJ": 18,
+      "defaultJ": 17,
+      "gap": 1,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "pl",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "translategemma-27b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "pt",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 41,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 1,
+      "gap": 1,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "pt-BR",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 41,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "pt-PT",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 4,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 4,
+      "gap": 1,
+      "gainVsDefault": 4,
+      "decisive": false
+    },
+    {
+      "tag": "ru",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 1,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "am",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 9,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 9,
+          "ok": 14,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 10,
+          "ok": 6,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 10,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 9,
+      "secondJ": 9,
+      "defaultJ": 10,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "ar",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 0,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "ar-MA",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 0,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "az",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 8,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 8,
+      "gap": 0,
+      "gainVsDefault": 7,
+      "decisive": false
+    },
+    {
+      "tag": "bg",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "ca",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 0,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "cnr-Latn",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 34,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 1,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "fr",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 34,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 0,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "fr-CA",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 3,
+      "gap": 0,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "gd",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 4,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 15,
+          "ok": 4,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 11,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 4,
+      "secondJ": 4,
+      "defaultJ": 15,
+      "gap": 0,
+      "gainVsDefault": 11,
+      "decisive": false
+    },
+    {
+      "tag": "gl",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 1,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "hi",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 3,
+      "gap": 0,
+      "gainVsDefault": 3,
+      "decisive": false
+    },
+    {
+      "tag": "ht",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 28,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 6,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 6,
+      "gap": 0,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "id",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "ii",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 42,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": true
+        },
+        "index-translate-9b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 42,
+          "ok": 0,
+          "U": 1,
+          "languageFailure": true
+        },
+        "translategemma-27b": {
+          "J": 44,
+          "ok": 0,
+          "U": 0,
+          "languageFailure": true
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 42,
+      "secondJ": 42,
+      "defaultJ": 42,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "in",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 1,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "it",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 40,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "iw",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 35,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 30,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 2,
+      "defaultJ": 3,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "ja",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 0,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 0,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "ka",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 4,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 5,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 13,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 4,
+      "secondJ": 4,
+      "defaultJ": 9,
+      "gap": 0,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "kk",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 7,
+          "ok": 16,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 2,
+      "secondJ": 2,
+      "defaultJ": 7,
+      "gap": 0,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "km",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 4,
+          "ok": 17,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 4,
+          "ok": 26,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 3,
+      "secondJ": 3,
+      "defaultJ": 4,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "ko",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 37,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 0,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-9b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "ln",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 20,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 40,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": true
+        },
+        "translategemma-12b": {
+          "J": 29,
+          "ok": 1,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 20,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 20,
+      "secondJ": 20,
+      "defaultJ": 29,
+      "gap": 0,
+      "gainVsDefault": 9,
+      "decisive": false
+    },
+    {
+      "tag": "mk",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 2,
+          "ok": 28,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 2,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 3,
+          "ok": 23,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 2,
+      "secondJ": 2,
+      "defaultJ": 3,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "mo",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 36,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 2,
+      "decisive": false
+    },
+    {
+      "tag": "mr",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 3,
+          "ok": 25,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 3,
+          "ok": 27,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 4,
+          "ok": 26,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 3,
+          "ok": 29,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 3,
+      "secondJ": 3,
+      "defaultJ": 4,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "my",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 4,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 4,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 9,
+          "ok": 6,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 5,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 4,
+      "secondJ": 4,
+      "defaultJ": 9,
+      "gap": 0,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "ne",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 31,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 7,
+          "ok": 20,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 2,
+          "ok": 25,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 7,
+      "gap": 0,
+      "gainVsDefault": 6,
+      "decisive": false
+    },
+    {
+      "tag": "nl",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 39,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 2,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 2,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "no",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 38,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 33,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 1,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "ny",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 6,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 11,
+          "ok": 2,
+          "U": 1,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 11,
+          "ok": 18,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 6,
+      "secondJ": 6,
+      "defaultJ": 11,
+      "gap": 0,
+      "gainVsDefault": 5,
+      "decisive": false
+    },
+    {
+      "tag": "oj",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 16,
+          "ok": 0,
+          "U": 19,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 17,
+          "ok": 0,
+          "U": 24,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 19,
+          "ok": 0,
+          "U": 5,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 16,
+      "secondJ": 16,
+      "defaultJ": 16,
+      "gap": 0,
+      "gainVsDefault": 0,
+      "decisive": false
+    },
+    {
+      "tag": "om",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 6,
+          "ok": 15,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 6,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 16,
+          "ok": 3,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 16,
+          "ok": 4,
+          "U": 1,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 6,
+      "secondJ": 6,
+      "defaultJ": 16,
+      "gap": 0,
+      "gainVsDefault": 10,
+      "decisive": false
+    },
+    {
+      "tag": "pa",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 5,
+          "ok": 24,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 32,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 1,
+      "secondJ": 1,
+      "defaultJ": 5,
+      "gap": 0,
+      "gainVsDefault": 4,
+      "decisive": false
+    },
+    {
+      "tag": "ps",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 7,
+          "ok": 27,
+          "U": 1,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 7,
+          "ok": 21,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 8,
+          "ok": 10,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 7,
+          "ok": 18,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 7,
+      "secondJ": 7,
+      "defaultJ": 8,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    },
+    {
+      "tag": "ro",
+      "instrument": "4916a343ddcf732e",
+      "families": {
+        "index-translate-35b": {
+          "J": 0,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        },
+        "index-translate-9b": {
+          "J": 0,
+          "ok": 30,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-12b": {
+          "J": 1,
+          "ok": 36,
+          "U": 0,
+          "languageFailure": false
+        },
+        "translategemma-27b": {
+          "J": 1,
+          "ok": 35,
+          "U": 0,
+          "languageFailure": false
+        }
+      },
+      "bestFamily": "index-translate-35b",
+      "bestJ": 0,
+      "secondJ": 0,
+      "defaultJ": 1,
+      "gap": 0,
+      "gainVsDefault": 1,
+      "decisive": false
+    }
+  ]
+}

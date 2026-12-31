@@ -1,0 +1,32 @@
+{
+  "target_tag": "jv",
+  "gemma_code": "jv",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:23:33.273Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model frequently hallucinates standard Indonesian instead of Javanese. Entire segments like 'Terakhir diperbarui %s yang lalu' (fmt_relative_time) and 'bisa dibatalkan kapan saja' (paywall_subscription_pricing) are completely in Indonesian rather than Javanese ('Paling pungkasan dianyari %s kepungkur' and 'bisa dibatalake kapan wae'). Key UI terms like 'Dekat' (Indonesian for Javanese 'cedhak') and 'Simpan perubahan' (Indonesian for Javanese 'Simpen owah-owahan') demonstrate a failure to maintain target language boundaries. Additionally, the model introduces truncation typos for the polite pronoun 'sampeyan' ('sampe' and 'sampeya') and uses semantic mismatches like 'Naliti' (investigating) for searching.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_relative_time",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from heavy language contamination from Indonesian, completely replacing Javanese in several strings. Several labels also suffer from grammatical quirks such as using active nasal verbs ('Nutup') on buttons and truncating polite pronouns ('sampe', 'sampeya'). The presence of pure Indonesian sentences triggers a script fidelity knockout."
+}

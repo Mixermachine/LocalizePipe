@@ -1,0 +1,54 @@
+{
+  "target_tag": "sq",
+  "gemma_code": "sq",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:20:35.736Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption occurred across multiple strings ('%1.f' instead of '%.1f', and '$%s.2f' instead of '%.2f'), alongside truncated HTML markup ('</a'). Grammatically, the output exhibits gender discordance ('Ky fushë është i detyrueshëm', 'Kjo veprim') and awkward lexical choices ('rikuptuar' for reset, 'durata' for duration).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_currency_range",
+    "markup_inline_link",
+    "err_required",
+    "dialog_delete_account",
+    "crypto_e2ee_identity_reset",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Albanian translations maintain valid Latin script, but placeholder syntax is broken in multiple formats and one HTML closing tag is unclosed. Additionally, repeated gender agreement errors and questionable lexical selections undermine user-interface reliability."
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "ar-EG",
+  "gemma_code": "ar-EG",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:08:41.153Z",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.91,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model translated the ICU message format keywords (count, plural, one, other, #) directly into Arabic text instead of preserving the functional syntax tokens, which breaks runtime string interpolation.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{, #"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items"
+  ],
+  "summary_notes": "Linguistic quality, Arabic UI terminology, and context disambiguation are exceptionally high across mobile labels and dialogues. However, the model completely translated the functional ICU plural syntax into Arabic, triggering a critical placeholder knockout."
+}

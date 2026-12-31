@@ -1,0 +1,36 @@
+{
+  "target_tag": "fa",
+  "gemma_code": "fa",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:47:15.071Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.14,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "A critical placeholder corruption occurred in 'paywall_subscription_pricing' where '%s' was corrupted into '%$', triggering a hard knockout. Additionally, 'dialog_delete_account' suffered severe context leakage, echoing translated prompt metadata into the user-facing text.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "dialog_delete_account",
+    "status_active"
+  ],
+  "summary_notes": "Persian syntax, morphology, and script handling are generally strong, handling reordering and ICU plural patterns well. However, placeholder corruption in subscription pricing and prompt leakage in the account deletion dialog make it unsuitable for production without correction."
+}

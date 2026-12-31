@@ -1,0 +1,25 @@
+{
+  "target_tag": "vi",
+  "gemma_code": "vi",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T06:19:12.541Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibited prompt context leakage in fmt_filesize_float and dialog_delete_account, translating the English context description and prepending it with 'Văn bản:' directly into the UI string. Additionally, 'Bước %1$d của %2$d' in fmt_onboarding_step uses a literal calque of 'of' rather than idiomatic UI phrasing like 'trên' or a slash.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Standard UI labels and grammatical structures are otherwise well-rendered with proper diacritics and correct homonym disambiguation. However, severe context hallucination leaks descriptive prompt metadata into two strings, significantly degrading UI usability."
+}

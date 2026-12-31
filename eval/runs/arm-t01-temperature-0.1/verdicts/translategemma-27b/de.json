@@ -1,0 +1,124 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.5
+  },
+  "pure_linguistic_score": 9.27,
+  "overall_score": 9.48,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "awkward word order",
+      "note": "The time phrase feels tacked on. «Zuletzt vor %s aktualisiert» reads more naturally."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "currency substitution",
+      "note": "The dollar sign is replaced with a euro sign. Localizing the symbol's position does not permit changing the currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "legal terminology",
+      "note": "«Datenschutzrichtlinie» is understandable, but «Datenschutzerklärung» is the standard German label for this user-facing legal link."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "awkward status phrasing",
+      "note": "«Synchronisiere» reads like an instruction or an implied first-person statement. «Synchronisierung läuft» is clearer as a system status."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "kind": "abbreviation punctuation",
+      "note": "The standard German abbreviation «Min.» is missing its period."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "mistranslated playback condition",
+      "note": "«Während eines Radiosenders oder einer Mischung» does not clearly refer to active playback, and «Mischung» is not idiomatic for a music mix."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "gender error and omission",
+      "note": "«Nach einer 320-kbps-Audiostream» uses the wrong gender; it should be «nach einem 320-kbps-Audiostream». The translation also omits that availability refers to an internet stream."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "bureaucratic phrasing",
+      "note": "«Führt zum Schließen der App» is stiff for a confirmation dialog. «Wenn Sie die Sprache ändern, wird die App geschlossen» is more direct."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "removal versus deletion",
+      "note": "«Wird von … gelöscht» suggests account deletion rather than removal from the named app. That distinction matters in a confirmation dialog."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "misstated sync conflict",
+      "note": "The German says the local database and the server differ as objects, rather than that the local and server-side data have diverged. This obscures why a full sync is required."
+    }
+  ],
+  "summary_notes": "Most strings are idiomatic German UI copy, especially the short actions and labels. Format arguments, markup, and line breaks are preserved; row 24 changes the currency. The tier reflects the numeric thresholds only.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 5,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "EXCELLENT",
+  "timestamp": "2026-12-01T08:11:15.247Z",
+  "judge_usage": {
+    "input": 3799,
+    "output": 1201,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 391,
+    "totalTokens": 5000,
+    "cost": {
+      "input": 0.007598,
+      "output": 0.012010000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019608,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context"
+}

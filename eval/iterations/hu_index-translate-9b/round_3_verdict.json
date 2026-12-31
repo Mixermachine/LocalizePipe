@@ -1,0 +1,68 @@
+{
+  "target_tag": "hu",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 7.75,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.2,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_greeting_single",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Appends an accusative suffix '-t' directly to the vocative name placeholder ('Üdv újra, %s-t!'), producing ungrammatical greetings like 'Üdv újra, Anna-t!'."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "grammar_morphology",
+      "severity": "critical",
+      "description": "Hallucinates an inessive case suffix onto the number placeholder ('%dban olvasatlan üzeneted van'), creating nonsense syntax ('5-ben olvasatlan üzeneted van' instead of '%d olvasatlan üzeneted van')."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Uses plural noun form '# tételek' for ICU 'other'. Hungarian numerals grammatically require singular nouns ('# tétel')."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Features erroneous morphology and syntax in 'a távoli adatokod felülírja': incorrect possessive plural ('adatokod' instead of 'adataidat') and transitive subject-object agreement failure."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "lexical_ui_naturalness",
+      "severity": "moderate",
+      "description": "Clashes grammatical registers within a single string, combining informal 'szükséged' with formal polite 'Lépjen'."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "moderate",
+      "description": "'Mentés a módosításokhoz' is an unnatural literal calque; standard Hungarian UI action copy is 'Módosítások mentése'."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "moderate",
+      "description": "Uses first-person singular 'Elvetem a tervezetet' instead of infinitive/imperative UI conventions ('Piszkozat elvetése'), and uses 'tervezet' rather than 'piszkozat' for draft."
+    },
+    {
+      "string_id": "desc_setting_technical_stream",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Uses imperative 'keresse meg' for an automatic feature description and literal calque 'audioáram' instead of 'hangfolyam' or 'audióstream'."
+    }
+  ],
+  "review_notes": "Placeholder and markup syntax remain completely intact, but the model exhibits critical Hungarian inflection failures. It attaches improper case suffixes directly to numeric and string placeholders ('%dban', '%s-t'), violates Hungarian singular agreement rules after numerals in ICU plurals, and fluctuates erratically between formal ('magázás') and informal ('tegezés') registers."
+}

@@ -1,0 +1,33 @@
+{
+  "target_tag": "tk",
+  "gemma_code": "tk",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:34:45.429Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from acute language drift, outputting an entirely Uzbek sentence for fmt_plural_unread ('Sizda %d o‘qilmagan xabar bor') and mixing Turkish vocabulary ('çevrimiçi', 'yüklendi'). Several strings are broken or nonsensical, notably toggle_notif ('Bildirişleri ýörite') and fmt_bidi_remaining ('nähile galan'). Furthermore, legal_terms_html contains a severe mistranslation, rendering 'Privacy Policy' as 'Gynançlylyk Syýasatymyz' (Condolence/Sorrow Policy).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "btn_discard",
+    "status_offline",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model frequently drifts into Uzbek and Turkish syntax and orthography. Severe lexical errors corrupt critical UI elements, including a mistranslation of 'Privacy Policy' into 'Sorrow Policy' and meaningless phrases like 'nähile galan'. These defects make the model unsuitable for production Turkmen localization."
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "tg",
+  "gemma_code": "tg",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:34:40.542Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.43,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model invents non-existent Tajik vocabulary ('корсодҳо' for notifications, 'бароридон' for download completion), selects unidiomatic lexical choices ('фаромӯш кунед' [forget] for discard, 'назар' [opinion] for views), and introduces grammatical slips such as truncated greetings ('Хуш омад' instead of 'Хуш омадед') and ungrammatical converb phrasing ('Бо инро идома дода').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "btn_discard",
+    "fmt_filesize_float",
+    "fmt_multi_hetero",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "hint_email"
+  ],
+  "summary_notes": "Basic system navigation, positional argument reordering, and validation rules are rendered accurately in Cyrillic Tajik. However, quality degrades on technical mobile UI terms where the model invents pseudo-words and applies literal or unidiomatic verbs. The output requires post-editing for mobile microcopy conventions."
+}

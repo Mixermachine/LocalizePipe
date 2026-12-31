@@ -1,0 +1,59 @@
+{
+  "target_tag": "km",
+  "gemma_code": "km",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:28:01.996Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic multilingual script contamination and hallucinations across multiple strings, including Telugu (సార్లు in fmt_multi_hetero), Arabic (دعوت in fmt_positional_reorder), Lao (ໃ in fmt_onboarding_step), CJK characters (欄 in err_required), and German (Bestellung in fmt_named_tokens). Additionally, a11y_voice_message_scrub collapsed into an infinite repetition loop dropping all placeholders, fmt_currency_range altered placeholder types, and label_close_adj incorrectly reused the closing verb 'បិទ'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "err_required",
+    "nav_tab_profile",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub"
+  ],
+  "summary_notes": "The translations suffer from severe script bleed with intrusions from Telugu, Arabic, Lao, and Chinese scripts alongside German vocabulary. Critical placeholder errors and an infinite punctuation generation loop make the output completely unusable for production mobile UI. Core UI terms like Close (spatial) and Profile also suffered severe lexical mistranslations."
+}

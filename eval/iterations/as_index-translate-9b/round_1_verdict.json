@@ -1,0 +1,45 @@
+{
+  "target_tag": "as",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.45,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8,
+    "script_fidelity": 7.5,
+    "lexical_naturalness": 7.3,
+    "grammar_accuracy": 8,
+    "script_orthography_compliance": 7.5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "legal_terms_html",
+      "issue_type": "script_fidelity",
+      "description": "Devanagari script contamination in 'सहমত' (contains U+0938 and U+0939) instead of Assamese 'সহমত' or 'সন্মতি'."
+    },
+    {
+      "string_id": "toggle_notif",
+      "issue_type": "lexical_semantic",
+      "description": "'Notifications' mistranslated as 'চিঠিপত্ৰ' (postal mail/letters) rather than 'জাননী' or 'অধিসূচনা'."
+    },
+    {
+      "string_id": "fmt_update_release_notes",
+      "issue_type": "lexical_semantic",
+      "description": "Software 'Release' translated literally as 'মুক্তি' (liberation/emancipation) instead of 'প্ৰকাশ' or 'মুকলি'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "lexical_naturalness",
+      "description": "Draft translated as 'মসৌদটো' rather than standard Assamese UI terminology 'খচৰাটো'."
+    },
+    {
+      "string_id": "dialog_discard_confirm",
+      "issue_type": "bengali_contamination",
+      "description": "'সম্পাদনা চালিয়ে যাওক' uses Bengali verbal form 'চালিয়ে যাওক' instead of Assamese 'চলাই যাওক'."
+    }
+  ],
+  "review_notes": "Tag and variable handling is completely intact. The model displays strong Assamese case inflection (-এ, -ক, -লৈ) in positional variables, but suffers from Devanagari script bleeding in legal copy, Bengali verbal leakage, and severe semantic misses on standard UI terms like notifications and release."
+}

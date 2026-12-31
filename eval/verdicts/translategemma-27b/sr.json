@@ -1,0 +1,30 @@
+{
+  "target_tag": "sr",
+  "gemma_code": "sr",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:32:54.039Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered from severe script contamination, outputting 19 strings in standard Serbian Cyrillic and 6 strings in Latin script. In addition, the currency symbol was dropped in the paywall string, and positional reordering used an incorrect conjunction ('да' instead of 'на').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations demonstrate decent grammar and correctly disambiguate UI contexts like 'Close'. However, arbitrary switching between Cyrillic and Latin script breaks locale consistency and triggers a hard knockout. Minor issues include dropped currency symbols and syntactic mismatch in positional formatting."
+}

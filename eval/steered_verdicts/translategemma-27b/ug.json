@@ -1,0 +1,58 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:06:40.255Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic translation quality characterized by script contamination (e.g. mixed Latin-Arabic 'سۇبسكripsiyalارىڭىز' and 'دagi'), corrupted placeholders in fmt_currency_range and fmt_named_tokens, inverted semantic polarity ('Turn on' translated as cancel/destroy in toggle_notif), and bizarre hallucinations such as translating 'Contact support' as a religious blessing ('تەڭرى كۈتۈرسۈن').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Uyghur output exhibits critical failures including mid-word Latin script contamination, broken placeholders, and severe semantic hallucinations. Polarity reversals and word-salad translations make the strings unsafe for production UI."
+}

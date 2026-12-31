@@ -1,0 +1,46 @@
+{
+  "target_tag": "dv",
+  "gemma_code": "dv",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:13:11.598Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.2,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.33,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe breakdown in translation quality characterized by translated ICU control tokens, injected style attributes in HTML markup, hallucinated nonsense words, and catastrophic semantic shifts such as translating 'phone number' as 'birth number' and 'Active now' as 'Found this is'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/2"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model displays poor command of Dhivehi UI localization, producing ungrammatical sentences, phonetic transliterations, and hallucinated vocabulary. Critical syntax in ICU and HTML strings was corrupted or rewritten. Lexical choices are inappropriate for mobile interfaces and frequently reverse or distort the source meaning."
+}

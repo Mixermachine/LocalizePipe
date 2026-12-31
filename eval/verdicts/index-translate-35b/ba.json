@@ -1,0 +1,54 @@
+{
+  "target_tag": "ba",
+  "gemma_code": "ba",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:43:22.085Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe placeholder corruption occurs in format strings (%s replaced by Cyrillic %с and %h). Critical UI copy errors include translating 'draft' as an engineering blueprint ('чертеж') and 'in stock' as 'totality/existence' ('барлыҡ'). Russian language drift also leaks untranslated text into multi-step UI indicators.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d",
+        "%h"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d,%h]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_icu_items"
+  ],
+  "summary_notes": "The model corrupts placeholders into Cyrillic lookalikes and invalid specifiers. Key mobile actions suffer from gross polysemy errors like technical drawing for draft. Russian text leaks into wizard steps without translation."
+}

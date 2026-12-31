@@ -1,0 +1,47 @@
+{
+  "target_tag": "xsr-Tibt",
+  "gemma_code": "xsr-Tibt",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:57:39.981Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality failed critically due to token loss and text truncation in dialog_sync_conflict_long (missing %2$d), alongside pervasive lexical errors where mobile UI concepts were severely mistranslated. Crucial UI terms suffered catastrophic calques, such as translating 'tap' as 'jump' (འཕར་), 'discard' as 'rob/snatch' (འཕྲོག་པ), 'optional' as 'no need to go' (འགྲོ་མི་དགོས་པ), and 'profile' as 'acting performance' (འཁྲབ་ཚུལ). Furthermore, the model defaulted to formal Written Tibetan dictionary glosses rather than natural Sherpa phrasing.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations exhibit significant lexical hallucination and nonsensical calquing of standard UI affordances into Tibetan script. Truncation in dialog_sync_conflict_long dropped a required numerical variable and severed the sentence mid-word. Severe terminology defects across core buttons and status indicators render the UI largely unusable."
+}

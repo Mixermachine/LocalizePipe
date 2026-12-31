@@ -1,0 +1,31 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:07:06.024Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model randomly alternates between Latin and Cyrillic across strings and mixes both scripts in paywall_subscription_pricing. Additionally, status_offline leaks context text into the output string, fmt_plural_unread mistranslates 'unread' as 'непроведених' (unspent/unconducted), and strings inconsistently alternate between Serbian Ekavian and Montenegrin Ijekavian forms.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations suffer from chaotic script flipping between Latin and Cyrillic, including intra-string mixing in paywall copy. Significant quality issues include metadata leakage in status_offline, incorrect lexical choices like 'непроведених', and inconsistent Ekavian/Ijekavian dialectal switching."
+}

@@ -1,0 +1,78 @@
+{
+  "target_tag": "cr",
+  "gemma_code": "cr",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:45:28.548Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.1,
+    "grammar_morphology": 1.1,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1.1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic failure characterized by degenerate repetition loops, untranslated English strings, corrupted placeholder tokens, and extreme language drift into Hindi (Devanagari script) and Northern Sami.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%1$s,%2$d]"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % d"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d], found []"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model failed across almost all strings with degenerate infinite character loops and severe hallucinations. Multiple strings drifted into unrelated languages including Hindi and Northern Sami while others remained entirely untranslated English. Critical placeholder and HTML markup formatting was missing or severely corrupted."
+}

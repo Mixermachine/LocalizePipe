@@ -1,0 +1,19 @@
+{
+  "target_tag": "ky",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 6
+  },
+  "pure_linguistic_score": 7.5,
+  "overall_score": 7.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6.0 < 7.0: two deterministic slot corruptions — fmt_positional_reorder glues Kyrgyz suffixes into the positional specs (%2$сты, %3$ка break %2$s/%3$s type characters), and fmt_currency_range corrupts the $.2f arguments per the slot report.",
+  "summary_notes": "Clean Kyrgyz Cyrillic throughout with consistent imperative button register per the directive (сактаңыз-style forms in most dialogs). Placeholders otherwise largely intact: %s/%d, %.1f, ICU plural skeleton, XLIFF tags, <b>/<a> markup all preserved except the two flagged slots. Lexical defects: badge_stock 'Корунда бар' is garbled (expect 'Короода бар'/'Складда бар'); btn_save uses bare stem 'сакта' instead of imperative 'сактаңыз'; fmt_search_results drops the opening quote before %3$s; fmt_icu_items translates the plural counts as 'зат/заттар' acceptably; 'Пароль' is unadapted Russian (prefer 'Сырсөз'). Regenerate fmt_positional_reorder and fmt_currency_range and the tier clears GOOD.",
+  "timestamp": "2026-11-18T15:40:51.139Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

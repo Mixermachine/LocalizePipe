@@ -1,0 +1,154 @@
+{
+  "target_tag": "bg",
+  "scores": {
+    "lexical_ui_naturalness": 8.3,
+    "grammar_morphology": 8.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 8.57,
+  "overall_score": 9.02,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "kind": "awkward action label",
+      "note": "„Изхвърляне на черновата“ is understandable but sounds literal. „Изтриване на черновата“ is more natural in a compose dialog."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "literal greeting",
+      "note": "„Добре дошли обратно“ is an English calque. „Радваме се да ви видим отново, %s!“ sounds natural."
+    },
+    {
+      "row": 13,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "„Номера си на телефон“ is clumsy. „Телефонния си номер“ is the idiomatic phrasing."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "email example",
+      "note": "The translation replaces the reserved example.com address with an internationalized address that some email fields may reject, making it a less reliable input example."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "weakened confirmation warning",
+      "note": "„Ще бъдат изтрити необратимо“ conveys permanence, but the explicit warning that the action itself cannot be undone is no longer stated separately."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "kind": "ambiguous reference",
+      "note": "The repeated „използва … използвате“ is awkward, and „го“ can refer grammatically to either the app or the location."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "currency corruption",
+      "note": "The source dollar sign is missing and has been replaced with „лв.“, changing the advertised currency. The %s token is intact."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "awkward progress label",
+      "note": "„%d%% завършено“ reads like a literal translation rather than a natural Bulgarian progress indicator. The format token and escaped percent sign are intact."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "awkward results label",
+      "note": "„Показва“ implies an unstated subject. „Показват се“ is more natural for a standalone results banner."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "ambiguous instruction",
+      "note": "„До всяка песен“ can sound like an instruction to tap every song’s heart rather than the heart beside any song the user wants to save."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "ambiguous metadata label",
+      "note": "„Версия:“ repeats the concept already used for %1$s and does not clearly distinguish the release information carried by %2$s."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted qualifier",
+      "note": "The translation omits that availability refers to an internet stream. The bitrate and fallback behavior are preserved."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "kind": "gender agreement",
+      "note": "„Гласова съобщение“ has incorrect gender agreement. The neuter noun requires „Гласово съобщение“."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "action scope",
+      "note": "„Ще бъде изтрит“ suggests deletion rather than removal from the named app. „Ще бъде премахнат“ preserves the source action without implying permanent deletion."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "broken grammar and added meaning",
+      "note": "„Са се различават“ is ungrammatical. The added heading „Необратим конфликт при синхронизацията.“ also calls the conflict irreversible, although the source describes how to resolve it and warns that th"
+    }
+  ],
+  "summary_notes": "Most strings are clear, use appropriate Bulgarian UI terminology, and preserve formatting and template syntax. The most serious issue is the currency change in row 24. Technical units, address text, and markup were not treated as Cyrillic violations. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 11
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:43:03.234Z",
+  "judge_usage": {
+    "input": 4019,
+    "output": 1638,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 562,
+    "totalTokens": 5657,
+    "cost": {
+      "input": 0.008038,
+      "output": 0.016380000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024418000000000002,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

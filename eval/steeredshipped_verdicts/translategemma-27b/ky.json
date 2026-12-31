@@ -1,0 +1,150 @@
+{
+  "target_tag": "ky",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Kyrgyz case suffixes glued onto placeholders: %2$сты, %3$ка corrupt the format tokens."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both $ currency symbols dropped; source $%.2f → %.2f."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quotation mark before %3$s dropped: '%3$s\" үчүн' has unbalanced quotes."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'#{orderId}' rendered as '# {orderId}' with inserted space, breaking token format."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "'%s' lacks vocative/dative harmony; acceptable but 'Кайра кош келиңиз, %s!' misses natural comma handling for Kyrgyz address form."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Корунда бар' is unnatural; standard form is 'Сактагычта' / 'Камсыздалган' or 'Запаста бар' style stock wording."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Азыр онлайн' adds source-absent 'online' term; acceptable but 'Азыр жүрдө' more idiomatic; minor."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Пароль' and 'символ' are Russian loans; Kyrgyz equivalents ('сырсөз', 'белги') preferred in standard mobile UI."
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Cyrillic case suffixes glued directly onto placeholders: '%2$сты' and '%3$ка' corrupt the slot syntax and will break substitution; also semantically garbled rendering of 'invited to'."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency range rendered with suffix-dependent phrasing glued around %.2f slots, producing fragile placeholder-adjacent text flagged as deterministic slot corruption."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Source is the adjective sense of 'Close', but target uses the verb form 'Жаап кой', wrong lexical choice for a label; also colloquial register clash with the -ңыз imperative style used elsewhere (btn_save, toggle_notif)."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Корунда бар' is not a natural Kyrgyz term for 'In stock'; expected stock/inventory wording (e.g. 'запаста бар' style) is missing."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Unbalanced quotation: closing '\"' after %3$s present but opening quote dropped, corrupting the quoted-query markup around the slot."
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Spacing corruption around '# {orderId}': hash separated from placeholder by a space, breaking the '#orderId' order-number token pattern."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "grammar_morphology",
+      "issue": "Reordered ordinal construction '%2$d кадамдын %1$d-чы' is grammatically strained; '-чы' ordinal suffix directly attached to placeholder is fragile and awkward."
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "grammar_morphology",
+      "issue": "'%d көрүүлөр' pluralizes 'көрүү' unnaturally ('көрүү' vs 'көрүүлөр' usage is non-idiomatic for view counts)."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Каражатты' means funds/resources, not draft; semantically wrong for 'Discard draft'."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Корунда бар' is unnatural/nonstandard for 'In stock' (should be e.g. 'Складда бар' or 'Запаста')."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Жаап кой' translates the verb sense; adjective 'Close' (proximity) is mistranslated."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "Missing polite imperative plural -ңыз; UI buttons conventionally use 'сактаңыз', inconsistent with siblings."
+    }
+  ],
+  "summary_notes": "Core UI strings are fluent, imperative forms used correctly, Cyrillic script consistent with proper Kyrgyz letters (ө, ү, ң). Main damage is slot corruption in fmt_positional_reorder (suffixed placeholders) and fmt_currency_range (dropped $), plus quote imbalance in fmt_search_results and token spacing in fmt_named_tokens. Lexical naturalness slightly degraded by Russian loanwords in system terminology strings. | Main damage is slot corruption: glued Cyrillic case suffixes on placeholders (fmt_positional_reorder, fmt_onboarding_step), unbalanced quote in fmt_search_results, and broken '# {orderId}' token. Register is inconsistent — colloquial 'Жаап кой' / 'Жаап кой' vs polite -ңыз imperatives elsewhere; label_close_adj uses the verb sense for an adjective source. Script is consistently Kyrgyz Cyrillic with only benign Latin borrowings (Оффлайн, Пароль, Профиль). | Cyrillic script is clean and consistent throughout. Main issues: lexical errors in btn_discard and badge_stock, mistranslated adjective in label_close_adj, register inconsistency in button imperatives, and confirmed deterministic slot corruption in fmt_positional_reorder and fmt_currency_range plus risky suffix-glued placeholders elsewhere.",
+  "overall_score": 6.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:57:10.091Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

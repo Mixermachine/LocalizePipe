@@ -1,0 +1,37 @@
+{
+  "target_tag": "os",
+  "gemma_code": "os",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:04:06.974Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.6,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.27,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from pervasive lexical errors, comical mistranslations, and language drift. Key action verbs are badly garbled: 'Close' became 'bind/tie' (Бастын кæнын), 'Delete' became 'overturn/capsize' (афæлдæхын), and 'Cancel' became 'chase away/evict' (ратæр). Furthermore, Russian grammatical phrases slipped in unadapted ('Шаг %1$d из %2$d'), along with alien Central Asian vocabulary ('махсус').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model fails basic mobile UI localization conventions in Ossetic, mistranslating standard verbs into nonsensical equivalents like capsizing an account or tying a window. Several strings exhibit untranslated Russian grammar and spurious foreign loanwords. It is not viable for production."
+}

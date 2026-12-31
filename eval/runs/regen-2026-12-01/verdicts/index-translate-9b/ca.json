@@ -1,0 +1,146 @@
+{
+  "target_tag": "ca",
+  "scores": {
+    "lexical_ui_naturalness": 8.7,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.61,
+  "overall_score": 9.3,
+  "tier": "EXCELLENT",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "missing article",
+      "kind_class": "other",
+      "note": "The alert refers to the current draft. «Descartar l’esborrany» sounds more natural."
+    },
+    {
+      "row": 22,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "«Tots els teus dades» uses masculine forms with the feminine noun «dades». Use «Totes les teves dades»."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "inconsistent address",
+      "kind_class": "plural_agreement",
+      "note": "«Permeteu», «vostra» and «utilitzeu» shift to a different form of address from the singular «tu» used elsewhere. The wording is grammatical on its own."
+    },
+    {
+      "row": 30,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "vocative punctuation",
+      "kind_class": "other",
+      "note": "Separate the name from «Hola» and start the notification body as a new sentence: «Hola, {username}! La teva comanda…»."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unclosed quotation",
+      "kind_class": "other",
+      "note": "The closing quotation mark after %3$s is missing. The format specifier and the sentence content are otherwise intact."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "support label",
+      "kind_class": "other",
+      "note": "«Contacta amb el suport» is understandable but sounds less natural than «Contacta amb el servei d’assistència»."
+    },
+    {
+      "row": 37,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous release label",
+      "kind_class": "other",
+      "note": "Using «Versió» for both «Version» and «Release» makes the two values look like competing version identifiers. Verify what %2$s contains and use a distinct release label."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "technical typography",
+      "kind_class": "other",
+      "note": "The bitrate is cramped as «320kbps»; standard unit styling is «320 kb/s»."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "missing elision",
+      "kind_class": "placeholder_or_markup",
+      "note": "«es eliminarà» must be «s’eliminarà». The XLIFF tags and placeholders are intact."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "repeated missing elision",
+      "kind_class": "other",
+      "note": "Both instances of «es substituiran» must be «se substituiran»: «es» takes the full form «se» before a verb beginning with an s followed by a consonant."
+    }
+  ],
+  "summary_notes": "Most strings are concise and natural. Placeholders and markup are preserved throughout, and single-form counts were not penalized. The numeric tier is EXCELLENT, but several consequential dialogs still need grammatical fixes before shipping.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 4,
+    "minor": 6
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-02T14:32:11.363Z",
+  "judge_usage": {
+    "input": 3901,
+    "output": 1200,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 397,
+    "totalTokens": 5101,
+    "cost": {
+      "input": 0.007802,
+      "output": 0.012,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019802,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "4d7d24f1d63a9e119d20d82a748b8e201d175a7cf83f8575924776fb7663f6e7",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

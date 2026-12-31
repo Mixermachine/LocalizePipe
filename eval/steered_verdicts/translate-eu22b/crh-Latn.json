@@ -1,0 +1,69 @@
+{
+  "target_tag": "crh-Latn",
+  "gemma_code": "crh-Latn",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:49:50.694Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.2,
+    "grammar_morphology": 3,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.11,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe language contamination, heavily drifting into Azerbaijani (frequent use of the foreign letter 'ə', Azerbaijani lexical items like 'tələb olunur', 'nəticə', 'dəqiqə') and Standard Turkish ('Kapat', 'Adım', 'numaranızı girin', 'sevk edildi'). Multiple strings remain entirely untranslated in English, while non-Crimean Latin glyphs and Cyrillic homoglyphs infiltrate the text. Additionally, fmt_update_release_notes dropped required placeholder %2$s.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_update_release_notes",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "status_offline",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails to maintain Crimean Tatar (crh-Latn) identity, mixing Azerbaijani orthography and lexicon with standard Turkish grammar. Several strings are left completely untranslated in English or contain raw loanwords. Placeholder corruption in release notes triggers an immediate hard knockout alongside alphabet and language drift failures."
+}

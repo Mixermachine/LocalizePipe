@@ -1,0 +1,32 @@
+{
+  "target_tag": "eu",
+  "gemma_code": "eu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:41:47.560Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.34,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical lexical hallucinations and pseudo-words, such as 'Kontraseguruak' for password, 'Oparioa' (gift) for optional, 'iruzkinetara' (comments) for queue, and non-existent formations like 'irrevokablerez' and 'base deata'. Additionally, complex sentences exhibit ungrammatical case government and clause subordination errors (e.g. dialog_permission_location and legal_terms_html).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "lbl_optional",
+    "err_password_rule",
+    "state_disabled_parenthetical",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "dialog_sync_conflict_long",
+    "nav_tab_profile",
+    "hint_email"
+  ],
+  "summary_notes": "Simple microcopy and short UI strings are mostly correct with proper Basque ergative and allative case marking. However, multiple critical lexical errors (e.g. inventing 'Kontraseguruak' for password and translating optional as 'gift') and ungrammatical subordination in dialog strings severely degrade usability."
+}

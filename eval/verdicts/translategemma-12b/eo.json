@@ -1,0 +1,34 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:11:56.345Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered critical language drift by outputting Korean Hangul ('언제든지') inside an Esperanto UI string. Furthermore, it produced catastrophic lexical mistranslations and false friends across core UI elements ('notojn' for notifications, 'vidpunktoj' for views, 'signifoj' for characters, 'alŝirita' for uploaded), along with corrupted orthography ('Servokondyĉojn').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "err_required",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Esperanto output is unacceptable due to foreign script contamination (Korean characters) and frequent lexical hallucinations. Crucial UI terminology like notifications, video views, and character counts are mistranslated to unrelated words. Grammatical suffixes and orthography are also corrupted in multiple strings."
+}

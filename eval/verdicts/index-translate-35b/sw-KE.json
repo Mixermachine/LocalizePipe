@@ -1,0 +1,32 @@
+{
+  "target_tag": "sw-KE",
+  "gemma_code": "sw-KE",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:02:23.357Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffers from severe semantic inversions and incorrect domain terminology: 'In stock' was translated as 'Ipo gharama' (cost/expense), 'upload' and 'download' were inverted in both directions ('Imepakuliwa' for uploaded, 'Upakiaji' for download), 'views' became 'maoni' (comments), and 'subscriptions' was translated as 'michango' (charitable contributions). Additionally, 'status_active' generated the non-existent morphological form 'Mewepo', and 'status_offline' was left in English.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Standard conversational and navigation strings are translated cleanly with correct placeholder handling. However, critical UI terminology is severely degraded by directional inversions between upload and download, alongside hallucinations like translating stock status as cost. Morphological agreement errors and literalisms further impair mobile usability."
+}

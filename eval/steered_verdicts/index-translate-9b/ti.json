@@ -1,0 +1,46 @@
+{
+  "target_tag": "ti",
+  "gemma_code": "ti",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:57:28.392Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered critical placeholder corruption in fmt_plural_unread (dropping the 'd' from '%d'). It also exhibited pronounced language drift into Amharic (using Amharic genitive prefix 'የ-', vocabulary like 'ቢያንስ', 'ይገኝ', and 'መተግበሪያ'), mistranslated key UI actions (e.g., 'ምዝገባ' for editing, 'ክትቅረጽ' for cancel), and truncated dialog_sync_conflict_long mid-sentence.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Tigrinya output is severely degraded by heavy contamination from Amharic morphology and vocabulary. Critical defects include broken placeholder syntax in fmt_plural_unread, hallucinations like 'ወደቕኑ', and an incomplete truncated translation in dialog_sync_conflict_long."
+}

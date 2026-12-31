@@ -1,0 +1,31 @@
+{
+  "target_tag": "an",
+  "gemma_code": "an",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:15:22.488Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations exhibit widespread language contamination from Catalan and Spanish rather than genuine Aragonese, including Catalan possessives ('la teva') and vocabulary ('tots', 'benvingut'). Furthermore, there are serious grammatical defects including garbled syntax in positional reordering ('%1$s a %2$s a %3$s a convidó') and false noun-adjective gender agreement ('Ista campo ye obligatoria').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "The Aragonese output is heavily contaminated with Catalan, Spanish, and Asturian forms instead of standard Aragonese morphology. Grammatical integrity collapses completely in argument reordering and gender agreement. Due to severe language drift and grammatical breakdown, the model is not viable for production Aragonese UI copy."
+}

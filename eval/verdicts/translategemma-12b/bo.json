@@ -1,0 +1,63 @@
+{
+  "target_tag": "bo",
+  "gemma_code": "bo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:09:43.484Z",
+  "scores": {
+    "lexical_ui_naturalness": 1,
+    "grammar_morphology": 1,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Complete failure to generate Tibetan. The model produced chaotic multilingual outputs combining Gujarati, Urdu, Kannada, Telugu, Bengali, Hebrew, and Cyrillic, with no Tibetan script or vocabulary present whatsoever.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "toggle_notif",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model suffered total multilingual hallucination and failed to output any Tibetan script. Translations were erroneously rendered in Gujarati, Urdu, Kannada, Bengali, and various other unrelated languages. Placeholder and ICU syntax integrity were also corrupted."
+}

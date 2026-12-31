@@ -1,0 +1,29 @@
+{
+  "target_tag": "bh",
+  "gemma_code": "bh",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:43:47.862Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic language drift by producing Standard Hindi across nearly all strings instead of Bihari. In addition to language replacement, critical semantic and grammatical errors occurred, such as translating 'unread' as 'अनपढ़' (illiterate), producing ungrammatical hybrid syntax in positional reordering, and calquing English phrasing literally.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_plural_unread",
+    "fmt_positional_reorder",
+    "search_loading",
+    "fmt_greeting_single",
+    "hint_email",
+    "fmt_relative_time"
+  ],
+  "summary_notes": "The model fails to target Bihari, defaulting almost entirely to Standard Hindi except for sporadic tokens. Severe semantic errors occur, notably 'अनपढ़' (illiterate) for 'unread messages'. Grammatical cohesion breaks down in complex structures with missing case markers and gender mismatches."
+}

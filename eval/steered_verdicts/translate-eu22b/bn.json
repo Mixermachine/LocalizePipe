@@ -1,0 +1,85 @@
+{
+  "target_tag": "bn",
+  "gemma_code": "bn",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:48:48.532Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe translation breakdown across all dimensions: placeholder tokens were stripped and replaced with arbitrary values (fmt_currency_range, fmt_onboarding_step), one string was left entirely untranslated in English (fmt_multi_hetero), and dialog_sync_conflict_long was truncated mid-sentence. Lexically, the engine frequently hallucinated unrelated concepts ('Telegram', 'doctor', 'servant', 'hash') and generated nonsensical gibberish phrases ('আবস্থার বাপন', 'হট ডাঙ্ক হবে', 'বোস বিবার').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_onboarding_step",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$d,%2$d], found []"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Bengali output exhibits catastrophic model failure characterized by extreme semantic drift, random hallucinations, and ungrammatical gibberish. Placeholders and technical tokens are routinely destroyed or substituted with fabricated text. The engine is entirely unsuitable for production localization in Bengali."
+}

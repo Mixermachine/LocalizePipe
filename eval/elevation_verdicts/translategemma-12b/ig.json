@@ -1,0 +1,54 @@
+{
+  "target_tag": "ig",
+  "gemma_code": "ig",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:40:08.441Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model produced severe lexical mistranslations and nonsensical hallucinations across core UI strings. Notably, 'unread' and 'heart' were both translated as 'ụtụtụ' (morning), 'hr' became 'ara' (madness) with hallucinated HTML tags, 'remaining' was rendered as 'ọnwụ' (death), 'By continuing' was translated as 'Site n'ọdịnihu' (From the future), and 'Close' proximity was translated as 'Gụpụ' (read out). Combined with a corrupted float placeholder in fmt_filesize_float, the translations are unsafe for production.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_duration_split",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "Igbo translations suffer from pervasive semantic drift, hallucinated roots, and bizarre lexical choices such as rendering time and UI badges as 'death' and 'morning'. In addition to severe vocabulary breakdown, placeholder corruption in fmt_filesize_float and invented tags in fmt_duration_split compromise system integrity."
+}

@@ -1,0 +1,37 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:15:19.123Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Crucial markup integrity failures triggered a knockout, including the complete loss of <b> tags in legal_terms_html and a stray '%' inserted before the XLIFF tag in account_delete_xliff_fmt. Furthermore, the model failed spatial disambiguation ('סגור' instead of 'קרוב' for label_close_adj) and produced Hebrew morphological errors like broken construct states ('זהות הדיגיטלית', 'המסד הנתונים') and gender agreement mismatches ('נדרשת סנכרון', 'מוצגים... תוצאות').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "fmt_search_results",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Hebrew translation quality is fatally compromised by markup stripping and token syntax corruption. While standard UI actions are often recognizable, repeated construct state flaws, gender agreement errors, and spatial disambiguation failures render it unfit for production."
+}

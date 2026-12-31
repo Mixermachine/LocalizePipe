@@ -1,0 +1,35 @@
+{
+  "target_tag": "om",
+  "gemma_code": "om",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:43:01.824Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical polysemy errors and hallucinations render key UI actions misleading or nonsensical. In 'dialog_sync_conflict_long', 'Download' is translated as 'Gadi falmi' (literally 'argue/dispute downwards'), while in 'fmt_filesize_float' it is translated as 'Gadi fageessuun' ('deepening'). 'Keep editing' hallucinates the geographical noun 'Sulullee' ('ravine/gorge'), 'characters' is mistranslated as 'taphoota' ('games/plays'), 'messages' becomes 'meeshaalee' ('tools/utensils'), and 'From $X' uses the temporal preposition 'Dura' ('before'). Additionally, positional arguments in 'fmt_positional_reorder' collapse into passive gibberish ('jedhee affeerame'), and fraction indicators invert numerator and denominator.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "fmt_search_results",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While placeholder syntax and Latin Qubee orthography are preserved cleanly, the translations suffer from severe lexical hallucinations and false friends on basic technical terminology. Download, messages, characters, and step counters contain critical mistranslations that break user comprehension."
+}

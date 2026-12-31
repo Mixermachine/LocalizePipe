@@ -1,0 +1,150 @@
+{
+  "target_tag": "oc",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 5,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French leak: 'brouillon' untranslated"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French leak: 'Hors connexion' entirely untranslated"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French leak: 'mot de passe'"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French leak: 'Etape'"
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'assisténcia' is a spelling error; also French-flavored register"
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "French leak: 'se cierre' (Spanish/French hybrid) instead of Occitan 'se tamparà'/'se dobrirà pas mai'"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'es estachada' — wrong verb, French contamination ('estachada' ≠ 'est resetada'); should be 'es estada restablida a zèro' or 'es estada reïnicializada'"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'Se vos escolhís' wrong conjugation (3rd sg instead of 2nd pl 'se causissètz'); 'an divergissent fòrça' grammatical error (finite verb + gerund); 'Puèiçar' is not the correct Occitan for 'Upload' and mismatches the UI button; 'suprimiadas e remplaçadas' mistranslates 'overwrite'"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Vos auriatz' conditional is unnatural for a status notification; natural UI phrasing would be 'Avètz'"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Continuatz de modificar' for 'Keep editing' is slightly unidiomatic ('Seguir de modificar' / 'Contunhar de modificar' preferable; also 'Continuatz' imperative is acceptable but phrasing reads stiff)"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol altered $→€ (deterministic slot corruption); 'annullar quand volètz' acceptable but currency change is data corruption"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both $ currency symbols dropped; only float placeholders retained (deterministic slot corruption)"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote missing after %3$s (unbalanced quotation)"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French word 'brouillon' untranslated; should be 'borrolhon' or 'brolhon'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French 'Hors connexion' untranslated; should be 'Fòra de linha'."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French 'mot de passe' instead of Occitan 'senhal'."
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "French 'Etape' instead of Occitan 'Etap(e)'."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'servici d'assisténcia' contains French 'assistance'; Occitan is 'assisténcia' borderline but 'assisténcia' is French spelling."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'se cierre' is French/Spanish hybrid; Occitan 'se tamparà'."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'es estachade' typo/verb error; should be 'es estada restablida/reïnicializada' ('estachada' wrong lexeme)."
+    }
+  ],
+  "summary_notes": "Frequent French lexical contamination (brouillon, Hors connexion, mot de passe, Etape, se cierre, estachada) undermines naturalness and grammar. Placeholder corruption on the two currency slots ($→€, $ dropped) plus one unbalanced quote in fmt_search_results. Classical orthography is otherwise largely respected, but dialog_sync_conflict_long has multiple grammar and semantic errors (wrong conjugation, wrong verb 'divergissent', mistranslated 'overwrite', non-matching button label 'Puèiçar'). | Frequent French leakage (brouillon, hors connexion, mot de passe, etape, se cierre), invented word 'Puèiçar', verb agreement errors (divergissent, estachade), conditional misuse. Two confirmed deterministic slot corruptions ($ dropped/€ added, currency $ dropped) and one truncated quote in fmt_search_results. Orthography mostly classical but with spelling inconsistencies (Mensatge/Messatge) and mixed punctuation conventions. | Orthography mostly correct classical Occitan, but heavy French interference (brouillon, hors connexion, mot de passe, etape, assisténcia) and one Spanish verb (cierre). Two deterministic slot corruptions: currency symbol changed to € in paywall_subscription_pricing and stripped in fmt_currency_range. fmt_search_results drops closing quote. Several grammar errors in long dialogs (divergissent, escolhís, estachada, Puèiçar) and mistranslation of 'overwrite' as 'delete'.",
+  "overall_score": 4.9,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0 and script_fidelity 6 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 5,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:58:41.731Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

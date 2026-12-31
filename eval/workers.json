@@ -1,0 +1,66 @@
+{
+  "run": "regen-2026-12-01",
+  "temperature": 0,
+  "note": "Two workers walk ONE ordered queue from opposite ends and claim cells as they go. There is no fixed split and no family ownership, so the faster machine simply eats more; they meet in the middle. A claim is an atomically created file (O_EXCL), so two workers cannot take the same cell, and a stale claim (dead worker) is taken over after the TTL. Direction is the only assignment: local starts at the heavy end, remote at the light end.",
+  "claimTtlMinutes": 30,
+  "workers": {
+    "local": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 11434,
+      "direction": "end",
+      "note": "This machine (Radeon 780M iGPU, 30.7 GB unified). Works from the back: heaviest family first. -opt tags where they exist (index-translate:35b-opt, translategemma:12b-opt, index-translate:9b-opt); no translategemma:27b-opt exists, so 27B uses the base tag.",
+      "families": [
+        {
+          "id": "index-translate-9b",
+          "model": "index-translate:9b-opt",
+          "concurrency": 1
+        },
+        {
+          "id": "translategemma-12b",
+          "model": "translategemma:12b-opt",
+          "concurrency": 1
+        },
+        {
+          "id": "translategemma-27b",
+          "model": "translategemma:27b",
+          "concurrency": 1
+        },
+        {
+          "id": "index-translate-35b",
+          "model": "index-translate:35b-opt",
+          "concurrency": 1
+        }
+      ]
+    },
+    "remote": {
+      "enabled": true,
+      "host": "192.168.178.41",
+      "port": 11434,
+      "direction": "start",
+      "note": "GPU host (RX 9700 XT 16 GB). Works from the front: small models first, so complete families appear early. Concurrency is per family from measurement: 27B dense spills on 16 GB and is faster at 2 than at 4; 35B is a 256-expert MoE and parallelises.",
+      "families": [
+        {
+          "id": "index-translate-9b",
+          "model": "index-translate:9b",
+          "concurrency": 3
+        },
+        {
+          "id": "translategemma-12b",
+          "model": "translategemma:12b",
+          "concurrency": 3
+        },
+        {
+          "id": "translategemma-27b",
+          "model": "translategemma:27b",
+          "concurrency": 2
+        },
+        {
+          "id": "index-translate-35b",
+          "model": "index-translate:35b",
+          "concurrency": 3
+        }
+      ]
+    }
+  }
+}

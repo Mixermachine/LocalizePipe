@@ -1,0 +1,35 @@
+{
+  "target_tag": "cv",
+  "gemma_code": "cv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:11:54.644Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "While Cyrillic Chuvash orthography and basic agglutinative case morphology are largely preserved, the translation suffers from several critical lexical mistranslations and semantic hallucinations. Crucial UI labels are completely distorted, such as translating 'Optional' as 'Сайра' (rare/seldom), 'Privacy Policy' as 'Патшалӑх политикипе' (State/Government Policy), 'access your location' as 'вăл сирĕн вырăнăра пулмалла-и' (should it be in your place), and 'at least one number' as 'пӗртен пӗр цифра' (only one single number).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "lbl_optional",
+    "legal_terms_html",
+    "dialog_permission_location",
+    "err_password_rule",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "dialog_delete_account",
+    "dialog_discard_confirm",
+    "fmt_greeting_single",
+    "search_loading",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical"
+  ],
+  "summary_notes": "The model correctly utilizes specific Chuvash Cyrillic characters and handles synthetic case suffixes well in pricing and argument reordering. However, standard mobile UI terminology collapses in critical legal, permission, and status contexts with severe mistranslations and calques. Grammatical coherence is uneven, alternating between sound morphosyntax and mangled verb phrases."
+}

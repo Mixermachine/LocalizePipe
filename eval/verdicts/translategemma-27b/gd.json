@@ -1,0 +1,37 @@
+{
+  "target_tag": "gd",
+  "gemma_code": "gd",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:20:47.208Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.82,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model demonstrates widespread lexical breakdowns, hallucinating incorrect meanings for standard mobile microcopy ('save' translated as 'move', 'discard' as 'straighten', 'notifications' as 'things', 'offline' as 'unknown', 'active' as 'full', and 'password' as 'packet'). Furthermore, it routinely violates Scottish Gaelic counting grammar by using plural nouns after numerals, invents nonsensical compounds ('chuairt-airgid' for 'action', 'suathadh-àite' for 'location'), and leaves key legal terms in English.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model fails basic Scottish Gaelic UI vocabulary, confusing foundational technical and mobile terms with unrelated dictionary definitions. It systematically breaches Gaelic numerical syntax by using plural nouns instead of singular nouns after numerals. Severe hallucinations and nonsensical calques make complex dialogs incomprehensible for native speakers."
+}

@@ -1,0 +1,63 @@
+{
+  "target_tag": "kr",
+  "gemma_code": "kr",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:52:51.914Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.33,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The output exhibits severe multilingual contamination (heavy Hausa grammar and vocabulary, Turkish lexical borrowings like 'karakterden' and 'Şartlar'), raw UTF-8 byte leakage (<0xE2><0x80><0xA8>), placeholder hallucinations, and pathological repetition of the Kanuri greeting 'wushe' across unrelated UI actions.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "err_password_rule",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d,%d]"
+    },
+    {
+      "id": "lbl_optional",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model failed to produce coherent Kanuri, heavily drifting into Hausa and Turkish while reusing 'wushe' as a generic filler token. Placeholder integrity is corrupted with hallucinated format specifiers and raw byte artifact leaks. Unusable for production mobile interfaces."
+}

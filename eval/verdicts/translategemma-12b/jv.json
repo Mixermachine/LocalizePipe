@@ -1,0 +1,40 @@
+{
+  "target_tag": "jv",
+  "gemma_code": "jv",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:16:09.887Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.4,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Placeholder integrity was breached by introducing an unprompted variable token in label_close_adj. The model also produced severe semantic errors, including translating 'delete account' as 'ngapusi akun' (deceive the account), 'removed' as 'dikupas' (peeled), and 'field' as 'lapangan' (sports field), alongside truncated vocabulary ('kapung' for 'kepungkur').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "label_close_adj",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "toggle_notif",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The translations suffer from a critical placeholder hallucination and multiple severe semantic errors, such as translating 'delete' as 'deceive' and form 'field' as a sports pitch. Several strings also exhibit truncated morphology and verbose, non-idiomatic UI microcopy."
+}

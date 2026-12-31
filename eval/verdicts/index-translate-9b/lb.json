@@ -1,0 +1,38 @@
+{
+  "target_tag": "lb",
+  "gemma_code": "lb",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:04:32.425Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibits significant language drift into Standard German (including a completely untranslated German string in toggle_notif), leaks prompt context into status_offline, hallucinates non-words like 'kënégelen', and commits grammatical gender and verbal syntax errors.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Translations frequently drift into Standard German or French, and status_offline contains severe prompt metadata leakage. Morphological agreement and verbal syntax break down across multiple strings, culminating in non-existent lexical forms like 'kënégelen'."
+}

@@ -1,0 +1,34 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:07:57.995Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic multilingual hallucinations, injecting Telugu script ('అందుబాటులో ఉన్న'), Greek script ('ακόμα'), Vietnamese ('đổi'), and French ('recherch') into Sinhala strings. Additionally, it suffered severe degenerative token looping in fmt_plural_unread and produced critical lexical errors, such as using 'මුහුදුව' (sea) for 'password' and completely misinterpreting 'cancel anytime'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "fmt_duration_split",
+    "dialog_discard_confirm",
+    "desc_setting_technical_stream"
+  ],
+  "summary_notes": "The translations fail production criteria due to severe script contamination from Telugu and Greek, as well as lexical drift from Vietnamese and French. Furthermore, an infinite repetition breakdown occurred on count strings, and key UI terminology like 'password' was mistranslated into unrelated words. The model is unsuitable for Sinhala mobile localization without major retraining or post-editing."
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:02:35.724Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.23,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred in two strings (hint_email and dialog_delete_account) where prompt context descriptions were translated and prepended into UI copy. Additionally, fmt_multi_hetero contains a truncated misspelling ('Opgelaa') and an invented non-word ('kykkes'), err_required produces an incorrect plural noun ('velde'), and btn_save relies on a Dutch calque ('Opslaan').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard isolated UI phrases and disambiguations (such as 'Sluit' vs. 'Naby') are translated accurately, the model exhibits critical meta-prompt leakage by including translated context annotations in the output for hint_email and dialog_delete_account. It also suffers from morphological hallucinations like 'kykkes' and Dutch-influenced phrasing."
+}

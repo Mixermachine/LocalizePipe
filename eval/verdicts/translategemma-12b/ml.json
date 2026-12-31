@@ -1,0 +1,29 @@
+{
+  "target_tag": "ml",
+  "gemma_code": "ml",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:19:40.729Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.43,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Script contamination occurred in legal_terms_html where Tamil characters ('சேവന') were injected into Malayalam text. Additionally, critical lexical hallucinations ruin core UI actions, notably translating modal dismiss 'Close' as 'ക്രമശൂന്യമാക്കുക' (make disorderly) and 'draft' as 'പരിശോധന' (inspection).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_icu_items",
+    "err_required",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translation suffers from Tamil script contamination in the legal disclaimer and severe lexical failure in standard navigation controls like 'Close'. Complex sentence morphology and placeholder preservation are intact, but script corruption and lexical hallucinations render the set unacceptable for mobile production."
+}

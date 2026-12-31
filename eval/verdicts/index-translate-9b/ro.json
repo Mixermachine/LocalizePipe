@@ -1,0 +1,28 @@
+{
+  "target_tag": "ro",
+  "gemma_code": "ro",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:05:08.787Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 8.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.08,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context and prompt leakage degraded UI naturalness across 20% of strings. The model translated developer context prompts and prepended metadata prefixes like 'Text:' directly into user-facing copy.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_offline",
+    "fmt_filesize_float",
+    "hint_email",
+    "err_password_rule"
+  ],
+  "summary_notes": "Core Romanian grammar, diacritic usage, and grammatical agreement are sound. However, multiple strings suffer from catastrophic context contamination that renders mobile chips, inputs, and toggles unusable in production."
+}

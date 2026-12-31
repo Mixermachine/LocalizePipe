@@ -1,0 +1,429 @@
+{
+  "target_tag": "nl",
+  "gemma_code": "nl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T15:20:18.697Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic prompt bleeding and failed to suppress internal chain-of-thought reasoning across nearly all items. The resulting outputs consist of incomplete English conversational monologues that mangle placeholders and fail to provide clean Dutch UI microcopy.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "btn_discard",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "status_offline",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "status_active",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "label_close_adj",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [], found [%1$s]"
+    },
+    {
+      "id": "search_loading",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%d,%d,%d,%d,%d,%d,%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%3$s",
+        "%3$s",
+        "%3$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found [%1$s,%1$s,%1$s,%2$s,%2$s,%2$s,%3$s,%3$s,%3$s]"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$d",
+        "%1$d",
+        "%1$d",
+        "%1$d",
+        "%2$d",
+        "%2$d",
+        "%2$d",
+        "%2$d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%1$d,%2$d], found [%1$d,%1$d,%1$d,%1$d,%2$d,%2$d,%2$d,%2$d,%d]"
+    },
+    {
+      "id": "fmt_relative_time",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%1$s",
+        "%d",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%1$s,%d,%s,%s,%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d], found [%d,%d,%d,%d,%d]"
+    },
+    {
+      "id": "err_required",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "dialog_permission_location",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 3/2"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d"
+      ],
+      "actual": [
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%d], found [%d,%d,%d,%d,%d,%d,%d]"
+    },
+    {
+      "id": "markup_inline_link",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s]"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%.2f",
+        "%1$s",
+        "%1$s",
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%.2f,%1$s,%1$s,%d,%s]"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%1$s,%1$s,%2$s,%2$s,%2$s,%2$s,%2$s,%d]"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%1$s,%1$s,%2$s,%2$s,%2$s,%2$s,%2$s]"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%2$s,%2$s]"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%2$s,%2$s,%2$s]"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%2$d",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s,%1$s,%2$d,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The run is completely unusable due to unclosed thinking tags and raw English reasoning emitted instead of target translations. Only a handful of items generated final text, while the rest produced truncated English meta-commentary that corrupted placeholders. The model requires strict stop-sequence enforcement and thinking suppression before re-evaluation."
+}

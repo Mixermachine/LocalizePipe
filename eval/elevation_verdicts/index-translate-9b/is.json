@@ -1,0 +1,45 @@
+{
+  "target_tag": "is",
+  "gemma_code": "is",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:57:36.427Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from frequent grammatical gender and case agreement breakdowns (e.g., 'Þetta reit er nauðsynlegt', 'eina tölustaf', 'virk áskriftir', 'á þessari tækju'), lexical hallucinations and severe mistranslations ('Lyfteksturinn' for password, 'Forspila' for discard draft), unassimilated Scandinavian/English loanwords ('Digitala', 'Kontóið'), and missing prepositions ('fyrir %s' lacking 'síðan').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % l"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "nav_tab_profile",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While short navigational commands and ICU plural structures are handled adequately, Icelandic noun declension and grammatical gender agreements collapse across complex phrases. Critical terminology is occasionally hallucinated or borrowed directly from Scandinavian roots rather than using standard Icelandic terms. Placeholder integrity is further compromised by corrupted progress tokens and truncated quotes."
+}

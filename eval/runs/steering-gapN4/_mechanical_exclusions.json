@@ -1,0 +1,68 @@
+{
+  "round": "gapN4",
+  "at": "2026-12-17T09:46:00.000Z",
+  "note": "Mechanical/instrument failure recorded per plan: mechanical failures do not consume an attempt; valid paid verdicts kept; missing baseline translation recorded here; candidate arms still measured/judged.",
+  "cells": [
+    {
+      "arm": "A0",
+      "tag": "ik",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1.",
+      "attempts": "2 invocations x 3 generation attempts on row 15 (repeat limit reached); 15/44 rows; no verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN4/A0/index-translate-9b/ik.json",
+        "eval/reports/steering_gapN4.log"
+      ]
+    },
+    {
+      "arm": "C1",
+      "tag": "ik",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 15 (repeat limit reached); 15/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN4/C1/index-translate-9b/ik.json",
+        "eval/reports/steering_gapN4.log"
+      ]
+    },
+    {
+      "arm": "C2",
+      "tag": "ik",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 15 (repeat limit reached); 15/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN4/C2/index-translate-9b/ik.json",
+        "eval/reports/steering_gapN4.log"
+      ]
+    },
+    {
+      "arm": "C2",
+      "tag": "ak",
+      "family": "index-translate-9b",
+      "type": "translation-measure",
+      "reason": "Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 24 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 24/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "attempts": "2 invocations x 3 generation attempts on row 24 (repeat limit reached); 24/44 rows; no judge verdict attempted",
+      "evidence": [
+        "eval/runs/steering-gapN4/C2/index-translate-9b/ak.json",
+        "eval/reports/steering_gapN4.log"
+      ]
+    },
+    {
+      "arm": "C1",
+      "tag": "ty",
+      "family": "translategemma-12b",
+      "type": "judge-verdict",
+      "reason": "Mechanical invalid v3 judge verdict after retry on C1 candidate: judge returned malformed response (status undefined / row fragment) on all validator attempts; initial C1 judge + budgeted retry1 both failed for this cell (6 invalid provider responses); no valid candidate verdict; recorded mechanical/instrument exclusion, no attempt consumed.",
+      "attempts": "2 C1 judge invocations (initial 33 calls + retry1 1 call); all 3 validator attempts for cell failed; no valid verdict",
+      "evidence": [
+        "eval/runs/steering-gapN4-C1/verdicts_v3/_invalid/translategemma-12b/ty.json",
+        "eval/runs/steering-gapN4-C1/blocked.json",
+        "eval/reports/steering_gap_wave_gapN4.log"
+      ]
+    }
+  ]
+}

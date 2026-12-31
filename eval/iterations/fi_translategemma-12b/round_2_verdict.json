@@ -1,0 +1,73 @@
+{
+  "target_tag": "fi",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.77,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 9.5,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.7,
+    "script_orthography_compliance": 9.5
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "severity": "CRITICAL",
+      "category": "lexical_ui_naturalness",
+      "description": "Severe UI mistranslation and typo: 'Upload' is translated as 'Lataa' (Download) and 'Download' as 'Synkronoi', inverting critical data-loss actions. Contains the typo 'eroonne' instead of 'eronneet'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "severity": "HIGH",
+      "category": "grammar_morphology",
+      "description": "Invalid Finnish numeral morphology in ICU plural: 'other' uses nominative plural '{# kohteet}' instead of partitive singular '{# kohdetta}' required after cardinal numbers."
+    },
+    {
+      "string_id": "btn_retry",
+      "severity": "HIGH",
+      "category": "grammar_morphology",
+      "description": "Ungrammatical verb concatenation 'Napauta yritä uudelleen' with an extraneous trailing period on button microcopy."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "severity": "MEDIUM",
+      "category": "lexical_ui_naturalness",
+      "description": "Duplicated phrasing 'käyttöehdot <b>Käyttöehdot</b>' before the markup boundary."
+    },
+    {
+      "string_id": "fmt_positional_reorder",
+      "severity": "MEDIUM",
+      "category": "grammar_morphology",
+      "description": "Missing accusative/genitive inflection on %2$s, and hallucinated suffix noun '-toimintaan' separated by unidiomatic whitespace."
+    },
+    {
+      "string_id": "hint_email",
+      "severity": "LOW",
+      "category": "lexical_ui_naturalness",
+      "description": "Latin abbreviation 'e.g.' left untranslated instead of Finnish 'esim.'."
+    },
+    {
+      "string_id": "btn_save",
+      "severity": "LOW",
+      "category": "placeholder_markup_integrity",
+      "description": "Pervasive punctuation hallucination: added terminal periods across buttons, badges, and labels (e.g. btn_save, toggle_notif, label_close_adj, lbl_optional)."
+    }
+  ],
+  "review_notes": "The model produces legible Finnish in static descriptions but fails badly in destructive modal logic by swapping 'Upload' and 'Download'. It repeatedly introduces unwanted terminal periods on UI action microcopy, generates incorrect ICU plural case forms, and contains notable grammatical and spelling errors."
+}

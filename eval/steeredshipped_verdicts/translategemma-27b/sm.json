@@ -1,0 +1,150 @@
+{
+  "target_tag": "sm",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 7,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 6
+  },
+  "defects": [
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: '$ %s' adds a space breaking the $%s slot format."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s; unbalanced quotes."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'i le %s' renders 'Last updated ago' unnaturally; temporal expression awkward."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "'Faasaoina' missing glottal stop; should be Fa'asaoina."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Aveese le fa'asologa' literally 'remove the sequence', odd lexical choice for 'Discard draft'."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "grammar_morphology",
+      "issue": "'O loʻo iai' lacks required noun/article; terse but acceptable yet under-specified for 'In stock'."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'E le fa’asa’o' is semantically wrong for 'Optional' (means 'not incorrect'); correct term 'A le moomia'/'optionale'."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'le ata o le fatu' (image of the heart) is awkward; 'heart' metaphor mistranslated."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "grammar_morphology",
+      "issue": "'faʻalogo' used oddly for audio stream; 'saili otomata' word order unnatural."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Laua'/'Laua mai' for Upload/Download are non-standard UI verbs; 'Fa'atonuga/'Fa'asalalauga' mistranslated; local/remote items confused in second branch."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: '$ %s' splits currency from placeholder with a inserted space, breaking the $%s slot formatting."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing double quote dropped: target ends 'mo le \"%3$s' without the trailing quote present in source."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "'Faasaoina' missing glottal stop; correct form 'Fa'asaoinа'/'Fa'asaoina'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'fa'asologa' means sequence/draft flow; 'Discard draft' should use 'aveese le tusitusiga' or similar; lexical mismatch."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "grammar_morphology",
+      "issue": "'Uuina' is not a Samoan word for download; 'Lafoina'/'Fa'aauauina' expected; run-on clause 'Uuina ua mae'a' grammatically awkward."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ata o le fatu' (image of the heart) is unnatural; 'fatu' or 'le matala o le fatu' expected for UI microcopy."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "grammar_morphology",
+      "issue": "'Saili otomata' word order; 'su'esu'e otometi' standard; 'fa'alogo' for audio stream is a mistranslation."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Laua'/'Laua mai' for Upload/Download buttons are lexical guesses; 'Lafo atu'/'Lau mai' expected; inconsistent terminology."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tapai' (to bribe/press together) mistranslates 'Tap'; 'Tap' or 'Umi' adapted loanword expected."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'Aveese le fa'maumauga?' drops 'account'; translates as 'Remove the data?' — semantic truncation of source."
+    }
+  ],
+  "summary_notes": "Overall solid Samoan UI microcopy with consistent diacritics except btn_save. Deterministic slot corruption confirmed on paywall_subscription_pricing. fmt_search_results has unbalanced quotes. Lexical issues on lbl_optional and btn_discard reduce naturalness. Placeholder handling otherwise correct across ICU, XLIFF, HTML, and multi-line strings. | Solid imperative forms and mostly preserved placeholders, diacritics mostly consistent. Key losses: paywall slot corruption ($ %s spacing), fmt_search_results missing closing quote, several lexical errors (btn_discard, btn_retry, dialog_sync_conflict_long button labels), occasional wrong-word translations (Uuina, fa'alogo, fa'asologa). | Mostly fluent, natural Samoan UI microcopy with good diacritic usage and preserved placeholders/markup (xliff, HTML, ICU all intact). Main issues: deterministic slot corruption in paywall_subscription_pricing, dropped closing quote in fmt_search_results, dropped noun in fmt_bidi_remaining, and a few unnatural lexical choices (Tapai, Uuina, ata o le fatu). Imperative verb forms largely correct (Tapuni, Faasaoina, Fa'aopoopo).",
+  "overall_score": 6.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6 < 7.0 and script_fidelity 6 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 7,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 8
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 6,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:59:40.397Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-27b"
+}

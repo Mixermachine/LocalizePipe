@@ -1,0 +1,52 @@
+{
+  "target_tag": "fy",
+  "gemma_code": "fy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:39:48.137Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.27,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe lexical distortions and mistranslations across critical UI strings ('Fertoegen' for Save changes, 'Opbargje bêste' for Discard draft, 'keap' for views, 'Frijûn' for Showing, and failure to disambiguate the spatial adjective 'Close'), heavy Dutch lexical drift, and placeholder corruption in currency formatting.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_currency_range",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "fmt_search_results",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produces severe lexical errors that invert or corrupt intended UI actions, notably translating 'Discard draft' into saving something and 'views' into purchases. It also fails context disambiguation for spatial proximity adjectives and introduces Dutch orthographic leakage. Compounded by placeholder corruption in fmt_currency_range, the output is not suitable for production."
+}

@@ -1,0 +1,131 @@
+{
+  "target_tag": "he",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.15,
+  "scores": {
+    "placeholder_markup_integrity": 0,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 8.8,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.5,
+    "script_orthography_compliance": 8.8
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '<b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</b>' in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    {
+      "string_id": "legal_terms_html",
+      "category": "placeholder_markup_integrity",
+      "severity": "critical",
+      "description": "HTML formatting tags (<b> and </b>) were completely stripped from the translation."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "severity": "critical",
+      "description": "Malformed closing tag '</a' missing closing bracket '>' breaks UI DOM rendering."
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "category": "placeholder_markup_integrity",
+      "severity": "critical",
+      "description": "Format specifiers corrupted to literal '%%.2f', which will not be populated at runtime."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "placeholder_markup_integrity",
+      "severity": "major",
+      "description": "Illegal '%d' token introduced into the ICU plural pattern."
+    },
+    {
+      "string_id": "account_delete_xliff_fmt",
+      "category": "placeholder_markup_integrity",
+      "severity": "minor",
+      "description": "Extraneous '%' character inserted immediately before the opening xliff tag."
+    },
+    {
+      "string_id": "search_loading",
+      "category": "lexical_ui_naturalness",
+      "severity": "major",
+      "description": "Mistranslation: 'Searching…' translated as 'טעינה...' (Loading...) instead of 'מחפש...' or 'בחיפוש...'."
+    },
+    {
+      "string_id": "fmt_greeting_single",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Ungrammatical greeting: 'ברוך שוב' should be 'ברוך שובך'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Gender mismatch ('נדרשת סנכרון' instead of 'נדרש סנכרון') and double definiteness error ('המסד הנתונים' instead of 'מסד הנתונים')."
+    },
+    {
+      "string_id": "crypto_e2ee_identity_reset",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "Missing definite article in construct state: 'זהות הדיגיטלית' should be 'הזהות הדיגיטלית'."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "'זרוק טיוטה' is an overly colloquial translation for discarding a draft; 'מחק טיוטה' or 'בטל טיוטה' is standard."
+    }
+  ],
+  "review_notes": "Critical failures in markup and placeholder integrity trigger a knockout. Stripped <b> tags, truncated <a> tags, corrupted currency format specifiers, and ICU syntax corruption prevent deployment despite mostly legible Hebrew text."
+}

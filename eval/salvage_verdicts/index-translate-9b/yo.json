@@ -1,0 +1,33 @@
+{
+  "target_tag": "yo",
+  "gemma_code": "yo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:49:50.275Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from script contamination (an Ethiopic glyph 'ገ' hallucinated into Latin-script Yoruba) alongside multiple severe lexical mistranslations: 'app' is translated literally as 'àpò' (bag/pocket), 'In stock' became 'Wà ní ìsàlẹ̀' (at the bottom), 'Optional' was translated as 'Ẹ̀kọ́' (lesson/education), 'Need help?' became 'Ní níròyìn?' (have news?), and 'Last updated' became 'Àìparí ìmúdójúìwọ̀n' (incomplete update).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "label_close_adj",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "lbl_optional",
+    "nav_tab_profile",
+    "markup_inline_link",
+    "dialog_permission_location",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The model exhibited script contamination by inserting an Ethiopic syllable into Yoruba text. Crucial mobile UI concepts are mistranslated with false cognates and literalisms, including rendering 'app' as 'bag' and 'optional' as 'lesson'. The resulting localized output is unfit for production mobile software."
+}

@@ -1,0 +1,27 @@
+{
+  "target_tag": "sk",
+  "gemma_code": "sk",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:24:24.162Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.13,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is degraded by severe grammatical breakdowns and word-formation errors: 'dialog_permission_location' outputs nonsensical syntax ('Mali aplikácii pristupovať'), 'legal_terms_html' invents a non-existent word/preposition ('Pou pokračovaním'), 'status_active' truncates the adjective to 'Aktív', and 'fmt_onboarding_step' uses the indicative 'Zadáte' instead of an imperative.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_onboarding_step",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Basic UI terms, disambiguation pairs, and placeholders are handled accurately. However, severe morphological distortions, broken permission phrasing, and non-existent words prevent the model from reaching production quality."
+}

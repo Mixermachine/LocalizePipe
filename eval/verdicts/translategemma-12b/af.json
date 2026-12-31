@@ -1,0 +1,43 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:08:28.425Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Placeholder syntax was corrupted in fmt_filesize_float (%1.1f instead of %.1f), triggering a mandatory knockout. In addition, the translations exhibit critical lexical errors, notably mistranslating 'Delete' as 'Verwysing' (reference/referral) in dialog_delete_account, using 'Aflaaier' (downloader) for 'Download', and employing unnatural phrasing and syntax such as 'Maak konsep weg', 'Aktief nou', and 'items oorbly'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "err_required",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model failed deterministic placeholder integrity by corrupting %.1f to %1.1f. Lexical quality suffers from catastrophic errors like translating 'Delete account' to 'Verwysing van rekening' and several unnatural phrasing choices. While basic UI strings and script fidelity are intact, the translation set is unsuitable for production."
+}

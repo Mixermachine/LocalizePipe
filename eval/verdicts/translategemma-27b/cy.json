@@ -1,0 +1,34 @@
+{
+  "target_tag": "cy",
+  "gemma_code": "cy",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:18:46.714Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model frequently invents non-existent words ('ocsyn', 'engraifael'), suffers from context leakage ('Camgyrch aml-gam:'), and outputs severe lexical mistranslations such as using 'awdurdodau' (authorities) for subscriptions, 'diddwytho' (deduct) for undo, and dropping 'Active' entirely in 'Ar hyn o bryd'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While placeholder integrity and basic Welsh orthography are preserved, the output is plagued by hallucinated terminology, English phrasal verb calques, and prompt leakage from the context field. Severe lexical errors in critical modal dialogs and settings make this translation unfit for production mobile UI."
+}

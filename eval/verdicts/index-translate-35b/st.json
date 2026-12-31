@@ -1,0 +1,35 @@
+{
+  "target_tag": "st",
+  "gemma_code": "st",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:02:00.950Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from severe semantic inversions, non-standard lexical choices, and dialectal bleed from Northern Sotho (Sepedi). Critical action buttons and UI concepts are mistranslated into their opposites or nonsense (e.g., 'Discard' translated as 'Hlokomela' [take care of], 'Welcome back' as 'Oa tsoa hape' [you leave again], 'field' as 'Lebaka' [reason], 'Password' as 'Sepharafo', and 'Delete' as 'Hloekisa' [clean/wash]).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Southern Sotho localization fails due to critical lexical mistranslations and hallucinated vocabulary. Several strings introduce Sepedi orthography and vocabulary instead of standard Sesotho. The resulting UI microcopy is confusing and frequently conveys the opposite of intended system actions."
+}

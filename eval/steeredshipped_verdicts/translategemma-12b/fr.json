@@ -1,0 +1,120 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "defects": [
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped both <b> tags from source markup; bold styling lost entirely (deterministic slot corruption flagged)."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol displaced to post-number position ('De %.2f $ à %.2f $') instead of standard '$%.2f'; flagged deterministic slot corruption."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Source has two lines ('Version %1$s available' / 'Release: %2$s'); target collapses to one line and rewrites 'Release:' as 'Date de publication', altering release-notes semantics."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tap the heart on any song to keep it here' compressed to 'Appuyez sur le cœur pour enregistrer la chanson'; 'any song' nuance dropped and 'keep it here' rendered loosely."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "grammar_morphology",
+      "issue": "'%d%% complété' is awkward; 'complété' as a lone participle is unnatural French UI microcopy; 'terminé' or 'effectué' expected; also ellipsis rendered as '...' instead of '…'."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Keep editing' rendered as imperative clause 'Continuez à modifier'; button microcopy convention favors noun phrase ('Continuer la modification')."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped <b> markup around both document names"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Currency symbol placed after format specifier (%.2f $ instead of $%.2f), violating source slot order and French currency UI convention"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Omits 'on any song'; adds purpose clause not in source"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'complété' unidiomatic for progress UI; 'terminé' preferred; ellipsis rendered as ASCII '...'"
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Release:' rendered as 'Date de publication', a semantic shift from the source label"
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dropped <b> tags around 'conditions d'utilisation' and 'politique de confidentialité'; only 2 fragments/5 detected."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholder corruption: '$%.2f' restructured as '%.2f $' with inserted literals; only 2 fragments/3 detected."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Newline after first sentence removed and 'Release:' paraphrased to 'Date de publication :', altering segment structure."
+    }
+  ],
+  "summary_notes": "Core grammar and agreement are solid (plurals, ICU, positional reorder, gender accord in 'Êtes-vous sûr(e) ?'). Main damage is markup: legal_terms_html loses <b> tags and fmt_currency_range mangles currency placement, both confirmed by deterministic slot report. Minor naturalness slips in progress, release-notes, and keep-editing strings. | Overall strong, idiomatic French UI microcopy with correct imperatives, agreement, and plurals. Main losses are markup integrity: legal_terms_html lost <b> tags and fmt_currency_range reordered the currency slot. Minor naturalness issues in hint_empty_favorite, fmt_percent_progress, fmt_update_release_notes. | Natural, grammatically correct mobile UI French with proper imperative forms, agreement (elements remaining, unread messages), and clean typography. Placeholder layer is the weak spot: two deterministic slot corruptions (legal_terms_html, fmt_currency_range) plus structural alteration of fmt_update_release_notes. Named tokens, ICU plural, xliff tags, and %1$/%2$ reorders are all intact.",
+  "overall_score": 7.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 5 < 7.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:19.716Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

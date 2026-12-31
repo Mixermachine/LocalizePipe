@@ -1,0 +1,86 @@
+{
+  "target_tag": "hu",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.28,
+  "scores": {
+    "placeholder_markup_integrity": 5,
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 8.5,
+    "lexical_naturalness": 6.8,
+    "grammar_accuracy": 6.2,
+    "script_orthography_compliance": 8.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "id": "fmt_currency_range",
+      "code": "CURRENCY_FUSED",
+      "detail": "Currency fusion with '%.2f' in String fmt_currency_range"
+    },
+    {
+      "string_id": "fmt_currency_range",
+      "category": "placeholder_markup_integrity",
+      "description": "Dropped currency symbols completely from the range format (rendered as '%1$.2f-tól %2$.2f-ig')."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "category": "grammar_morphology",
+      "description": "Semantic error in relative temporal expression: '%s óta' translates to 'since %s' rather than '%s ago' (should be '%s ezelőtt')."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "description": "Hungarian grammar violation in ICU plural pattern: Hungarian nouns preceded by numerals remain singular ('# elem'), making 'other{# elemek}' ungrammatical."
+    },
+    {
+      "string_id": "legal_terms_html",
+      "category": "grammar_morphology",
+      "description": "Definite article error before a vowel: 'a Adatvédelmi szabályzatunkat' should be 'az Adatvédelmi szabályzatunkat'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "category": "grammar_morphology",
+      "description": "Morphological error: 'Feltöltette' uses the causative verb form ('caused to be uploaded') instead of the past tense indicative 'Feltöltötte'."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "category": "lexical_ui_naturalness",
+      "description": "Mistranslated modal title 'Delete account?' as 'Törölheti a fiókját?' ('You may delete your account?'), weakening the confirmation prompt."
+    },
+    {
+      "string_id": "account_delete_xliff_fmt",
+      "category": "script_fidelity",
+      "description": "Orthographic error: missing accent in 'fiok' (should be 'fiók')."
+    },
+    {
+      "string_id": "toggle_notif",
+      "category": "lexical_ui_naturalness",
+      "description": "Register inconsistency: mixes informal 2nd-person singular ('Kapcsold be', 'rendelésed') with formal 3rd-person/V-form ('Adja meg', 'Kattintson', 'folytassa') across strings."
+    },
+    {
+      "string_id": "hint_email",
+      "category": "lexical_ui_naturalness",
+      "description": "Omitted the example indicator 'e.g.' ('pl.') from the placeholder hint."
+    }
+  ],
+  "review_notes": "The model produces mostly readable Hungarian but suffers from critical grammar and formatting defects. Key issues include complete loss of currency symbols in range formatting, ungrammatical ICU plural handling for Hungarian noun inflection, an incorrect relative time translation, article mismatch ('a Adatvédelmi'), and inconsistent register shifting between informal and formal address."
+}

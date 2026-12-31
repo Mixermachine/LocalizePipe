@@ -1,0 +1,48 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:47:42.152Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model suffered catastrophic prompt leakage and meta-hallucination in dialog_sync_conflict_long, injecting explanatory notes, duplicate placeholders, and truncated text directly into the localized string. Additionally, fmt_currency_range was left completely untranslated in English, label_close_adj failed spatial disambiguation ('غلق' instead of 'قريب'), and err_password_rule contained grammatical gender agreement errors.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%.1f",
+        "%.2f",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$d",
+        "%2$d",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%.1f,%.2f,%1$s,%1$s,%1$s,%2$d,%2$d,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "err_password_rule",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard navigational and status strings are well translated into Modern Standard Arabic, the batch suffers from a severe catastrophic hallucination in dialog_sync_conflict_long that corrupts variable tokens with prompt meta-commentary. Furthermore, fmt_currency_range was left entirely in English, and spatial proximity disambiguation failed on label_close_adj."
+}

@@ -1,0 +1,43 @@
+{
+  "target_tag": "sm",
+  "gemma_code": "sm",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:24:43.146Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.6,
+    "grammar_morphology": 3.2,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation model exhibits catastrophic multilingual drift and lexical breakdowns. Multiple Polynesian (Hawaiian, Māori) and non-Austronesian (Spanish, Indonesian) words were hallucinated into the output ('Tulis', 'Ke', 'Paseo', 'roto'). Basic UI actions are either inverted or mistranslated into unrelated or offensive terms, including 'Save' rendered as 'quiet', 'Discard' as 'rescue/save', 'Offline' as 'dirt/soil', 'Close' as 'want', 'Cancel' as 'correct', and 'invited' translated as 'na toso' (dragged/assaulted).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Samoan output is completely unusable for production mobile interfaces due to pervasive language contamination and severe lexical errors. Critical action verbs are routinely inverted into antonyms or nonsensical roots. Severe semantic corruption like translating 'invited' as 'dragged' poses major safety and usability issues."
+}

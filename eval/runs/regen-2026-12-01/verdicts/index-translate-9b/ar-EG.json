@@ -1,0 +1,132 @@
+{
+  "target_tag": "ar-EG",
+  "scores": {
+    "lexical_ui_naturalness": 8.7,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 8.88,
+  "overall_score": 9.17,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "button becomes question",
+      "kind_class": "other",
+      "note": "The translation asks whether to discard the draft instead of labeling the action that discards it. Use a button label such as «تجاهل المسودة»."
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "lost ICU count markers",
+      "kind_class": "plural_agreement",
+      "note": "Both required # markers are missing despite the deterministic pass. The plural message no longer inserts the numeric count in either branch."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "The masculine verb «يتكون» does not agree with the feminine subject «كلمة المرور». Use «تتكوّن»."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward deletion copy",
+      "kind_class": "other",
+      "note": "«سيتم إزالة» is cumbersome, and «الاشتراكات النشطة» leaves the user's ownership implicit. «ستُحذف جميع بياناتك الشخصية واشتراكاتك النشطة نهائيًا» is clearer."
+    },
+    {
+      "row": 29,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "broken status phrasing",
+      "kind_class": "other",
+      "note": "«جارٍ المزامنة» is malformed. The idiomatic status is «جارٍ إجراء المزامنة» or «تجري المزامنة»."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unmatched quotation mark",
+      "kind_class": "other",
+      "note": "The query has an opening quotation mark but no closing one after %3$s."
+    },
+    {
+      "row": 36,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "changed onboarding instruction",
+      "kind_class": "commentary",
+      "note": "The translation says the song will be added to Favorites but omits the point of the empty-state prompt: tapping the heart makes the song appear here."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "ambiguous release label",
+      "kind_class": "other",
+      "note": "Using «الإصدار» on both lines makes the second field read like a repeated version label rather than a separate release detail."
+    }
+  ],
+  "summary_notes": "Most strings use clear Modern Standard Arabic suitable for Egyptian mobile users. No deductions were made for number agreement on the designated single-form rows. The ICU count markers are visibly absent in row 18 despite the deterministic pass.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 3
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 18 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:51:12.091Z",
+  "judge_usage": {
+    "input": 3918,
+    "output": 1211,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5129,
+    "cost": {
+      "input": 0.007836,
+      "output": 0.012110000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019946,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "a31212be5db0be8d329749983e72c7fadb6ddf95721881d9e5a7de15509b5579",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

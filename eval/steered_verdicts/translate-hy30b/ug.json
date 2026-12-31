@@ -1,0 +1,60 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:59:11.515Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed due to variable corruption (% s, % d, %%.1f) and severe lexical hallucinations. 'Tap' was repeatedly mistranslated as 'تېپىپ' (to find/kick) rather than 'چېكىپ' (to click/tap), 'voice message' was translated using 'پەيغەمبەر' (religious prophet), and the verb 'Close' was translated as spatial proximity 'يېقىن'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % s, % d"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d,%s], found []"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "btn_retry",
+    "hint_empty_favorite",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "fmt_named_tokens",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "The model produces grammatically unstable Uyghur with severe lexical misattributions in standard mobile contexts, including translating UI actions into nonsensical verbs and confusing spatial proximity with dismissal. Placeholders are corrupted with internal spacing and duplicated syntax, triggering an automatic hard knockout."
+}

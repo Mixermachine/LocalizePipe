@@ -1,0 +1,67 @@
+{
+  "target_tag": "sk",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 8.47,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "lexical_naturalness": 7.8,
+    "grammar_accuracy": 8.2,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "a11y_voice_message_scrub",
+      "category": "lexical_ui_naturalness",
+      "severity": "high",
+      "description": "Used non-existent term 'Hlasivá správa' (derived from vocal cords) instead of standard 'Hlasová správa'."
+    },
+    {
+      "string_id": "fmt_onboarding_step",
+      "category": "grammar_morphology",
+      "severity": "medium",
+      "description": "Grammatical case mismatch: 'Zadaním telefónneho čísla' uses instrumental case instead of imperative 'Zadajte...' or infinitive 'Zadať...'."
+    },
+    {
+      "string_id": "dialog_permission_location",
+      "category": "lexical_ui_naturalness",
+      "severity": "medium",
+      "description": "Unnatural register for OS permission prompt: 'Mali by sme mať povolený prístup...' translates English conversational hedging literally instead of standard 'Povoliť aplikácii prístup...'."
+    },
+    {
+      "string_id": "fmt_update_release_notes",
+      "category": "lexical_ui_naturalness",
+      "severity": "low",
+      "description": "'Release:' was translated as duplicate 'Verzia:', creating confusing identical label hierarchy."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "grammar_morphology",
+      "severity": "low",
+      "description": "Missing CLDR 'few' plural form required for Slovak count 2-4 (položky)."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "low",
+      "description": "Added intrusive trailing period to action button label; also present on 'toggle_notif', 'lbl_optional', and 'dialog_discard_confirm'."
+    }
+  ],
+  "review_notes": "Solid baseline with high placeholder and script fidelity, correctly disambiguating spatial 'Close' to 'Blízko vás'. Quality is degraded by systemic trailing periods on button labels, an unnatural OS permission dialog phrasing, and a severe lexical hallucination in 'Hlasivá správa'."
+}

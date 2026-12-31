@@ -1,0 +1,37 @@
+{
+  "target_tag": "ka",
+  "gemma_code": "ka",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:48:54.905Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 5.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical breakdown and semantic hallucinations across key UI terms: 'account' translated bizarrely as 'ნახევრობა' (halfness), 'unread' as 'გამოუკითხავი' (uninvestigated), 'invited' as 'დაიბარა' (officially summoned), and 'offline' hallucinated into a call-to-action 'შეუერთდით ოფლაინ რეჟიმს' (join offline mode). The model also generated non-existent words ('სიმბოლოდგამოქვეყნებული', 'ნაწერეთ', 'დაგრძელეთ') and corrupted technical domain terminology (translating upload/download as loading/returning and remote data as faraway data).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "badge_stock",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While script fidelity and placeholder handling are preserved in Mkhedruli, the model suffers from severe lexical hallucinations and fabricated morphological compounds. Critical UI strings such as account deletion, unread badges, and sync conflicts contain catastrophic semantic errors that render the app unusable. The output requires heavy human remediation before production use."
+}

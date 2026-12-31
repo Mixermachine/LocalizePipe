@@ -1,0 +1,42 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:15:41.168Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder token corruption occurred in fmt_currency_range where '%.2f' was mangled to '%2.f' alongside arbitrary currency substitution. The translation set also suffers from context collapse on label_close_adj (translated as 'Bezárás' instead of 'Közel'), a truncated and ungrammatical reordering in fmt_search_results, definite article errors ('a' instead of 'az' before vowels in legal_terms_html and btn_retry), pluralization errors in ICU syntax ('# elemek' instead of singular '# elem'), and a spelling error in fmt_named_tokens ('Üdvözlett').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_icu_items",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_currency_range",
+    "crypto_e2ee_identity_reset"
+  ],
+  "summary_notes": "While standard dialogs and setting descriptions are clean, the model corrupts float format specifiers in pricing and fails spatial disambiguation for proximity labels. Basic Hungarian phonological rules for definite articles ('a' vs 'az') and numeral-noun singular agreement in ICU patterns were also violated."
+}

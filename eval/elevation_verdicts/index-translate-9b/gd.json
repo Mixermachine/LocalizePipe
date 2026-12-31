@@ -1,0 +1,36 @@
+{
+  "target_tag": "gd",
+  "gemma_code": "gd",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:56:41.413Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 6.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.81,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical failures, hallucinations, and false friends make the UI misleading or unusable: 'sgòth' (cloud) was generated instead of song, 'cothromachadh' (balancing) completely dropped location access in the runtime permission dialog, 'Eisimeileach' (dependent) was used for optional, 'àicheadh' (deny/repudiate) and 'ath-sgrìobhaidhean' (rewrites) for deleting subscriptions, and 'Teachdaireachdan Seirbheis' (Service Messages) for Terms of Service.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "lbl_optional",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While placeholder formatting, VSO reordering, and Gaelic orthography with grave accents were preserved without script drift, the translation suffers from severe lexical errors. Key mobile UI terminology was mistranslated into unrelated Gaelic concepts (e.g., cloud for song, balancing for location, dependent for optional), rendering several dialogues and controls functionally broken."
+}

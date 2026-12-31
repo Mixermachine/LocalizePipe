@@ -1,0 +1,27 @@
+{
+  "target_tag": "ug",
+  "gemma_code": "ug",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:07:15.504Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.34,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality degraded due to severe lexical polysemy errors and lexical hallucinations: 'characters' was mistranslated as 'خەرىتە' (geographical maps) in err_password_rule, a nonsensical non-word 'ئۇلۇغۇرۇش' was hallucinated in dialog_permission_location, and unidiomatic accidental aspect verb inflection ('كېلىشىپ قالىسىز' instead of 'قوشۇلىسىز') was used in legal_terms_html.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "search_loading",
+    "err_password_rule",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Uyghur Arabic script fidelity and placeholder handling are flawless, correctly handling complex SOV token reordering and disambiguating spatial versus verb actions for 'Close'. However, lexical reliability breaks down on technical UI strings, including mistranslating 'characters' as 'maps' and inventing an unintelligible word in permission prompts."
+}

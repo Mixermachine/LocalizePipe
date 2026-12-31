@@ -1,0 +1,19 @@
+{
+  "target_tag": "sm",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 5,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 4
+  },
+  "pure_linguistic_score": 4.72,
+  "overall_score": 4.61,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Deterministic slot corruption on 5 strings: legal_terms_html dropped both <b> tags, markup_inline_link dropped the entire <a href=\"%s\"> anchor, account_delete_xliff_fmt stripped both <xliff:g> wrappers, dialog_sync_conflict_long lost the %2$d slot, paywall_subscription_pricing altered spacing around $%s. placeholder_markup_integrity < 7.0 and script_fidelity < 9.0.",
+  "summary_notes": "Steered output is unusable for Samoan UI shipping. Markup integrity is corrupted across the five deterministically flagged strings: HTML tags, an href anchor, and xliff wrappers are stripped, and one %2$d slot disappears entirely. Script fidelity is inconsistent: macron and glottal stop diacritics appear correctly in some strings (toggle_notif, err_required) and are omitted entirely in others (btn_save, btn_discard, fmt_filesize_float), violating the steering directive's core requirement. Lexical quality is weak: English-Samoan hybrids like 'Fa'asave suiga' and 'Fa'atinoina' leak English stems, hint_email 'ʻElei keke' is nonsense, and btn_discard/dialog_discard_confirm mistranslate the core verbs. Grammar shows tense/aspect errors ('O lē oā', 'E te mau') and garbled discourse in dialog_sync_conflict_long.",
+  "timestamp": "2026-11-18T15:14:00.986Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

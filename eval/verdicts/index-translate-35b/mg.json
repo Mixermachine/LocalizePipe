@@ -1,0 +1,31 @@
+{
+  "target_tag": "mg",
+  "gemma_code": "mg",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:54:41.643Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.07,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from lexical hallucinations and mangled tokens on critical interactive UI elements (such as 'Sarafidiana' for close and 'Tsyyho' for delete), prompt context bleeding in file size notifications, incorrect validation semantics ('tarehintsoratra' instead of 'tarehimarika' for number), and pronoun misdirection in legal agreements.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While basic status strings and variable insertions are accurate, major action buttons and dialogs contain non-existent words ('Sarafidiana', 'Tsyyho') and context leakage ('Famintinana'). Critical functional logic such as password requirements and cancellation actions are mistranslated."
+}

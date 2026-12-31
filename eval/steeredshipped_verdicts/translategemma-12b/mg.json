@@ -1,0 +1,150 @@
+{
+  "target_tag": "mg",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Vononao amin'ny fanovana?' is a question-like phrase, not the standard imperative 'Tehirizo ny fanovana' for a Save button."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Esory ny voafantina' uses non-word 'voafantina' instead of 'fanoratana tsy voatahiry'."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mampidiro ny fanamafisam-peo' means insert sound confirmation, not 'Turn on notifications'."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Afindra' means 'moved/transfer', not 'Offline'."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mba ampiasaina' is ungrammatical filler; should be 'Miasa izao' or similar."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tafadio' is not a Malagasy word for 'Close' adjective context."
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'maso' (eye) instead of 'fo' (heart) icon metaphor."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mamanao'/'Mamaky' are invented verbs for Upload/Download; overall meaning distorted."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "grammar_morphology",
+      "issue": "'Veloma!' means goodbye; 'Welcome back' should be 'Tongasoa indray'; placeholder appended awkwardly after exclamation."
+    },
+    {
+      "id": "err_required",
+      "dimension": "grammar_morphology",
+      "issue": "'Fandraisana an-tsoratra.' is a fragment meaning 'reception in writing', not the required-field error."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Novembre farany: %s' mixes French month and drops the 'ago' semantics entirely."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "grammar_morphology",
+      "issue": "'Aloha ny fampiharana miditra toeranao' is garbled; should be 'Raha hamela ny fampiharana hijery ny toerana misy anao ianao?' style."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "grammar_morphology",
+      "issue": "Incoherent; 'mihoatra na dia 8 ny isa' misreads characters as numbers; 'mot de passe' untranslated French; 'farafahatra' non-word."
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'abonnements' left in French; rest is acceptable but mixed-language."
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mampiditra' means insert, not 'By continuing'; 'Fahasalamana' means health, wrong for Terms of Service."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'isa volana' garbled pricing phrasing; 'afaka mamela raha te hanao izany' awkward."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU slot corrupted: 'other{# fitaovana {count}}' nests {count} inside the plural other branch; '#' placeholder replaced with literal {count} token."
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Entire <a href=\"%s\">Contact support</a> anchor and %s placeholder dropped; link text mangled into 'Tsipaho ny serivisy fanohana'."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'Tafavaly %d%%' — doubled %% rendered incorrectly; 'complete' mistranslated as 'Tafavaly'."
+    },
+    {
+      "id": "fmt_duration_split",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'miny mbola sisa' — 'min' placeholder joined to 'y' and 'remaining' word order broken."
+    }
+  ],
+  "summary_notes": "Severe quality issues across the board: French leakage (mot de passe, abonnements, Novembre, serveur), invented non-words (voafantina, Tafadio, Mamanao, Mantsahoana, farafahatra, ifotoana), and multiple semantic reversals (Veloma for welcome, Afindra for offline, Mahafehy for close). Deterministic slot corruption confirmed in fmt_icu_items ({count} nested in plural branch) and markup_inline_link (anchor tag and %s dropped). Placeholder integrity is mostly preserved elsewhere but percent escaping and duration phrasing are broken. | Malagasy output is broadly unnatural and frequently semantically wrong: core UI verbs ('Save', 'Close', 'Offline', 'Active') mistranslated, French loans retained (mot de passe, abonnements, playlist), and several strings are semantically garbled (err_password_rule, dialog_sync_conflict_long, dialog_permission_location). Deterministic slot corruption confirmed in fmt_icu_items (stray {count} literal) and markup_inline_link (dropped <a href=\"%s\"> and %s). Many %s/%d placeholders survive but fmt_positional_reorder adds spurious backticks. Script fidelity is high (Latin, Malagasy diacritics correct); lexical and grammatical quality are the main losses. | Severe naturalness and lexicon failures across action buttons and status labels: many invented words (Tafadio, Naramina, Mamanao, Mantsahoana), French borrowings left untranslated (mot de passe, abonnements, Novembre, serveur), and semantic errors (Veloma for welcome, Afindra for offline). Placeholder handling mostly preserved but markup_inline_link drops anchor markup and fmt_icu_items corrupts ICU structure, matching the deterministic slot report.",
+  "overall_score": 4.6,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 8 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 3,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:42.547Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

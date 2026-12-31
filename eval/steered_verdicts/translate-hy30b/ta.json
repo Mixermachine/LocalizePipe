@@ -1,0 +1,54 @@
+{
+  "target_tag": "ta",
+  "gemma_code": "ta",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:59:04.397Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed critical placeholder integrity checks: 'fmt_filesize_float' double-escaped the format specifier to '%%.1f', breaking parameter interpolation, and 'fmt_search_results' completely omitted '%2$d'. Several UI microcopy choices were also unnatural or literal, such as translating 'Tap' as 'மென்மையாகத் தொடவும்' and 'Optional' as 'விரும்பியதாகும்'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "fmt_search_results",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "actual": [
+        "%1$d",
+        "%3$s"
+      ],
+      "detail": "Expected placeholders [%1$d,%2$d,%3$s], found [%1$d,%3$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "btn_retry",
+    "lbl_optional",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "fmt_search_results"
+  ],
+  "summary_notes": "While Tamil script fidelity and complex morphosyntax (SOV order and case suffixes) are handled reasonably well, the run suffers fatal placeholder corruption in search results and float formatting. UI microcopy also displays occasional stiffness, including awkward gerund buttons and overly literal tap instructions."
+}

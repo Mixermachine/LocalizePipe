@@ -1,0 +1,140 @@
+{
+  "target_tag": "fr-CA",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 8.77,
+  "overall_score": 9.4,
+  "tier": "EXCELLENT",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "Ambiguous destructive action",
+      "note": "« Annuler la rédaction » says to stop composing without making clear that the draft will be discarded. « Supprimer le brouillon » makes that consequence explicit."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Lost return greeting",
+      "note": "« Bienvenue » is a general welcome and loses the acknowledgment that the user is returning."
+    },
+    {
+      "row": 11,
+      "severity": "major",
+      "kind": "Transfer direction",
+      "note": "In fr-CA, « téléversé » identifies the upload unambiguously; « téléchargé » can instead identify the person who downloaded the video."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "Example domain changed",
+      "note": "The local part can be localized, but the reserved example.com domain should be retained for sample addresses."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "kind": "Awkward coordination",
+      "note": "Repeat « vos » before « abonnements actifs » so that « toutes vos » does not appear to govern both feminine and masculine nouns."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "Wordy pricing copy",
+      "note": "« Possibilité d’annulation à tout moment » is cumbersome for a pricing button. The %s token and dollar sign are both intact, and placing the dollar sign after the price is correct in fr-CA."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward progress label",
+      "note": "« %d%% terminée » reads awkwardly after the ellipsis. A concise progress label can state the percentage directly, with French spacing before the rendered percent sign."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "Awkward results banner",
+      "note": "« Affiche » reads like a sentence missing its subject. A banner can start directly with the displayed count."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Support terminology",
+      "note": "« Contactez le support » sounds like a calque in fr-CA. « Communiquez avec le service d’assistance » is more idiomatic."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "Currency placement",
+      "note": "Both dollar signs precede their amounts, contrary to fr-CA convention. Both format tokens and both currency signs are nevertheless intact."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Broken syntax",
+      "note": "« Pendant la lecture radio ou mix » is missing the grammatical links needed to express what is playing."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Omitted search scope",
+      "note": "The fallback is preserved, but the translation no longer explicitly says that the app looks for the higher-bitrate stream online."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Awkward confirmation",
+      "note": "The parenthetical gender ending in « Êtes-vous sûr(e) ? » is clunky in a dialog. « Voulez-vous continuer? » avoids it."
+    }
+  ],
+  "summary_notes": "Most strings are clear and natural in fr-CA. No critical defect was verified. The deterministic warning on row 24 is not supported by the displayed string: %s and $ are both preserved, and the currency sign is correctly repositioned. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T11:19:17.912Z",
+  "judge_usage": {
+    "input": 3755,
+    "output": 1384,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 387,
+    "totalTokens": 5139,
+    "cost": {
+      "input": 0.007509999999999999,
+      "output": 0.013840000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.02135,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

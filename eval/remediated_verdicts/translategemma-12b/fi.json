@@ -1,0 +1,51 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T14:59:16.799Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout due to placeholder and markup corruption: fmt_currency_range hallucinated extra %s specifiers into floating-point format tokens ('$%s:%.2f'), and legal_terms_html stripped all required HTML formatting tags. Additionally, the model failed context disambiguation on label_close_adj (translating the spatial proximity adjective 'Close' as the dismissal imperative 'Sulje'), produced ungrammatical verb collisions in btn_retry ('Napauta yritä uudelleen') and dialog_sync_conflict_long ('ovat eroavat'), and inverted the logical mapping between upload and download actions.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%.2f",
+        "%.2f",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%.2f,%.2f,%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_search_results",
+    "fmt_currency_range",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Standard short mobile strings and settings labels are mostly fluent and idiomatic in Finnish. However, severe placeholder corruption in fmt_currency_range and stripped HTML markup in legal_terms_html trigger an automatic knockout. Complex sentences suffer from grammatical double-verb errors and context disambiguation failures."
+}

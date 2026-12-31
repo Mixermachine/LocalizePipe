@@ -1,0 +1,34 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:13:18.134Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 8.51,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "The tier is capped at ACCEPTABLE due to the deterministic placeholder corruption rule (placeholder integrity score below 10.0 on fmt_percent_progress). Additionally, the translations exhibit dialectal inconsistency for the sr-ME locale by mixing Ekavian forms (e.g., obaveštenja, podrazumevani, izmene) into an otherwise Ijekavian text.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % z"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "toggle_notif",
+    "status_active",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Contextual navigation and disambiguation tests like close verb vs. adjective were handled accurately in correct Latin script. However, placeholder syntax issues and inconsistent Ekavian leakage for an sr-ME target limit the overall quality."
+}

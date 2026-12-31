@@ -1,0 +1,145 @@
+{
+  "target_tag": "mo",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 7
+  },
+  "defects": [
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot report flags corruption; currency symbol placement 'De la %.2f $' puts symbol after value, nonstandard for UI"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Apasă pe inimă pentru a salva melodia' drops 'on any song' and 'to keep it here', undertranslated"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "'Afișați' imperative form unnatural for status text; 'Se afișează' or 'Afișare' reads better"
+    },
+    {
+      "id": "fmt_duration_split",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Colon after 'Mai rămân' is awkward: 'Mai rămân %1$d ore' is more natural"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Missing clitic dative 'vă': 'Aveți %d mesaje necitite' acceptable but 'V-au rămas' more idiomatic for notification phrasing"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing dollar signs before %.2f; symbol placement inconsistent with paywall_subscription_pricing which keeps $%s. Deterministic slot corruption flagged."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Markdown bullet formatting (* and **) injected into UI string; source is plain text. Placeholders %1$s/%2$d preserved but structure diverges."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Afișați' is imperative 'you display' instead of participle 'Se afișează' / 'Afișare'; unnatural UI register."
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Profilul' with definite article is unusual for a nav tab label; 'Profil' is the standard tab label."
+    },
+    {
+      "id": "fmt_duration_split",
+      "dimension": "grammar_morphology",
+      "issue": "Source placeholders %1$d/%2$d are unit-agnostic; target hardcodes plural units ('ore','minute'), incorrect for values of 1 ('1 oră, 1 minut')."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Hardcoded plural 'mesaje necitite' breaks for %d=1 ('1 mesaj necitit')."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "grammar_morphology",
+      "issue": "Uses 2nd singular 'Activează' while most of the UI mixes 2nd plural and singular (btn_retry 'Apasă', fmt_named_tokens 'ta'); register inconsistency across strings."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Bun venit înapoi' is a calque; idiomatic Romanian/Moldavian UI uses 'Bine ai revenit' / 'Bun venit'. Marginal."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption flagged: currency placeholders %.2f rendered as '%.2f $' with moved symbol; format string malformed ('; ' trailing) per slot report"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Source restructured with injected markdown '* **bold:**' bullets not present in source; %2$d preserved but structure deviates from plain text"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Dropped 'e.g.' prefix, leaving bare example address"
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Profilul' with definite article is unnatural as a nav tab label; UI convention prefers 'Profil'"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Uses '...' instead of ellipsis '…' matching source and other strings"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'vor fi șterse definitive' — should be 'definitiv'; adverb agreement error"
+    }
+  ],
+  "summary_notes": "Overall strong Moldavian/Romanian Latin-script UI localization. Placeholders, ICU plural, XLIFF, HTML tags all preserved correctly. Defects are minor naturalness issues and the flagged currency range string. | Latin script consistent throughout, no Cyrillic leakage. Core placeholder set mostly intact except fmt_currency_range (flagged deterministic slot corruption, $ symbols dropped/moved) and structural markdown injection in dialog_sync_conflict_long. Register inconsistent between dumneavoastră/plural ('Salvați', 'Aveți') and singular ('Activează', 'Apasă', 'ta'), plus a slight anglicism ('Bun venit înapoi', 'Afișați'). Number agreement in fmt_plural_unread and fmt_duration_split is not placeholder-safe for singular values. | Overall fluent Moldavian/Romanian Latin-script microcopy with idiomatic diacritics. Main integrity issues: fmt_currency_range slot corruption and injected markdown bullets in dialog_sync_conflict_long. Naturalness minor: tab label article, dropped 'e.g.', ellipsis inconsistency. One grammar slip: 'definitive' for 'definitiv'.",
+  "overall_score": 7.95,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 2,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 8,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 9
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 7,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 7
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:15.048Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "yo",
+  "gemma_code": "yo",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:05:54.474Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.58,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produced several critical lexical mistranslations and hallucinated terms, notably translating 'field' as 'agbára' (physical power/force) in err_required, inserting 'ṣíṣàwárí' (search) into toggle_notif, and adding 'ìkìlọ̀' (warning) into fmt_filesize_float. Additionally, multiple formatting strings exhibit syntactic breakdown, including misplaced numerals after relative clauses (fmt_plural_unread), incorrect relative markers (fmt_bidi_remaining), and ungrammatical calques (fmt_relative_time).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required"
+  ],
+  "summary_notes": "Diacritics and placeholder formats are well preserved, and long-form dialogs are largely coherent. However, the model struggles severely with core UI terminology, resulting in hallucinated tokens, literal polysemy errors, and ungrammatical quantifier placement in parameterized strings."
+}

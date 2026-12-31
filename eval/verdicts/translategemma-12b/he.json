@@ -1,0 +1,32 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:14:06.971Z",
+  "scores": {
+    "lexical_ui_naturalness": 8,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation failed deterministic markup checks by completely omitting all <b> tags in legal_terms_html. Additionally, fmt_greeting_single produced an ungrammatical non-word ('הבחזור' instead of standard 'ברוך שובך'), and btn_discard used a crude literal translation ('זרוק טיוטה').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "fmt_greeting_single",
+    "btn_discard"
+  ],
+  "summary_notes": "Hebrew script fidelity and context disambiguation (such as separating spatial 'קרוב' from dismissive 'סגור') are generally strong. However, markup integrity collapsed due to stripped HTML tags, and greeting copy hallucinated an ungrammatical phrase."
+}

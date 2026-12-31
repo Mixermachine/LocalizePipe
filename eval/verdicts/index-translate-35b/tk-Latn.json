@@ -1,0 +1,30 @@
+{
+  "target_tag": "tk-Latn",
+  "gemma_code": "tk-Latn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T06:18:55.728Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 9.3,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.14,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality suffered from a severe lexical error translating 'draft' as 'garaşlylyk' (dependency), person agreement mismatch in dialog_delete_account ('isleýärmi' instead of 2nd-person 'isleýärsiňizmi'), Turkish orthographic and lexical interference ('Yükleme' instead of 'Ýükleme', 'abuna'), and convoluted MT phrasing in permission requests.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Turkmen Latin script is maintained, but Turkish orthographic interference surfaces in characters (Y vs Ý). Context disambiguation for 'Close' succeeded, but critical terminology defects like translating draft as dependency and broken second-person agreement degrade UI reliability."
+}

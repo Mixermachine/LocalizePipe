@@ -1,0 +1,100 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 10,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "defects": [
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Ambiguous source; an adjectival 'Close' (e.g. proximity) would need different rendering, but 'Schließen' is a defensible neutral choice without context."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'jederzeit kündbar' is colloquial-diminutive; 'jederzeit kündbar' is common app-store phrasing but 'jederzeit kündbar' reads slightly informal versus 'jederzeit kündbar' standard; acceptable."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Inserted 'Anzahl:' prefix absent from source; natural phrasing would be '%1$d von %2$d Ergebnissen für \"%3$s\"'."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Weiter bearbeiten' is acceptable but slightly literal for 'Keep editing'; 'Bearbeitung fortsetzen' reads more polished, minor only."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tippen Sie zum Wiederholen' is grammatical but imperative infinitive 'Zum Wiederholen tippen' fits mobile UI microcopy convention better, minor."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Source is likely adjective 'close' (proximity), rendered as verb 'Schließen'; ambiguous but risks wrong sense in a label slot."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Anzahl:' for 'Showing' is stilted; more natural: '%1$d von %2$d Ergebnissen für \"%3$s\" werden angezeigt'."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'kündbar' is grammatical but slightly informal; 'jederzeit kündbar' reads acceptable in mobile pricing copy, borderline."
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Release:' rendered as 'Veröffentlicht:' is a mild semantic shift (release version vs. publication); acceptable but imprecise."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "script_fidelity",
+      "issue": "Source uses '…' (U+2026) in 'Syncing…'; target uses three ASCII dots '...' — inconsistent ellipsis style vs. search_loading which keeps '…'."
+    }
+  ],
+  "summary_notes": "All 44 strings are grammatically correct German with natural mobile-UI register (Sie-form consistent, infinitive buttons, correct case agreement e.g. 'zu %3$s eingeladen', 'aus <xliff:g id=\"app_name\">'). Placeholders, HTML tags, ICU plural syntax, and XLIFF inline tags are preserved exactly. Only marginal stylistic nitpicks: 'jederzeit kündbar' leans colloquial, and the ambiguous 'Close' pair is rendered identically, which is fine absent context. | Overall very strong German UI localization: consistent Sie-form, correct plural handling in ICU, intact tags/specifiers across all 44 strings, idiomatic dialogs. Only trivial stylistic nits, no grammar or markup defects. | Overall high-quality, natural German mobile microcopy with correct Sie-form and infinitive button conventions. Placeholders, ICU plural, xliff and inline markup all intact. Minor issues: ellipsis inconsistency in fmt_percent_progress, slightly stilted 'Anzahl:' rendering, and the ambiguous label_close_adj which defaults to the verb sense.",
+  "overall_score": 9.75,
+  "tier": "EXCELLENT",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 0
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 10,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 10
+      },
+      {
+        "lexical_ui_naturalness": 9,
+        "grammar_morphology": 10,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 10
+      },
+      {
+        "lexical_ui_naturalness": 8,
+        "grammar_morphology": 9,
+        "script_fidelity": 10,
+        "placeholder_markup_integrity": 10
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:21.202Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

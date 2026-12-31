@@ -1,0 +1,40 @@
+{
+  "target_tag": "he",
+  "gemma_code": "he",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:52:36.481Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.44,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder and markup corruption triggered an immediate knockout. The model stripped bold tags in legal_terms_html, truncated the closing anchor tag in markup_inline_link, doubled percentage formatting characters in fmt_currency_range, and inserted a stray percent symbol before an XLIFF tag in account_delete_xliff_fmt. Furthermore, multiple grammatical flaws were observed, including construct-state definiteness errors ('זהות הדיגיטלית', 'המסד הנתונים') and noun-verb gender mismatches.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "fmt_search_results",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While UI disambiguation (such as verb versus adjective for 'Close') was handled accurately, critical markup and placeholder corruption invalidates production readiness. Hebrew script fidelity is clean, but grammatical agreement in construct states and gender concord displays recurring errors."
+}

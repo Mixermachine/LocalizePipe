@@ -1,0 +1,91 @@
+{
+  "target_tag": "et",
+  "eval_model": "translategemma:12b",
+  "tier": "GOOD",
+  "overall_score": 7.52,
+  "scores": {
+    "placeholder_markup_integrity": 8.5,
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.2,
+    "grammar_accuracy": 6,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_percent_progress",
+      "code": "PERCENT_SPACED",
+      "detail": "Spaced format specifier corruption in String fmt_percent_progress"
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "category": "placeholder_markup_integrity",
+      "severity": "CRITICAL",
+      "description": "Corrupted ICU syntax: redundant '#' token in 'one{# üks element}' and invalid injection of printf '%d' inside ICU plural block."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "category": "placeholder_markup_integrity",
+      "severity": "CRITICAL",
+      "description": "Missing closing </a> tag, causing unclosed HTML anchor syntax."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "category": "lexical_ui_naturalness",
+      "severity": "HIGH",
+      "description": "Semantic collision: translated both 'Upload' and 'Download' as identical 'Laadimise', destroying contrast between opposite critical actions."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Morphological hallucination: 'unloetud' is not a valid Estonian word; should be 'lugemata'."
+    },
+    {
+      "string_id": "fmt_multi_hetero",
+      "category": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Grammatical aspect/person error: translated 'Uploaded by' as first-person active present 'Laadin üles' instead of passive past participle 'Üles laadinud'."
+    },
+    {
+      "string_id": "dialog_lifecycle_warning",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Incorrect nominative compound modifier in 'Keel muutmine'; requires genitive case 'Keele muutmine'."
+    },
+    {
+      "string_id": "fmt_onboarding_step",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Incorrect case 'Sammu' (partitive/genitive) instead of nominative 'Samm'."
+    },
+    {
+      "string_id": "err_password_rule",
+      "category": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Case agreement error in 'sisaldama vähemalt ühe numbri'; requires partitive 'vähemalt ühte numbrit'."
+    },
+    {
+      "string_id": "btn_discard",
+      "category": "lexical_ui_naturalness",
+      "severity": "MEDIUM",
+      "description": "Unnatural UI terminology: 'eelnõu' refers to legislative bills rather than software drafts ('mustand')."
+    },
+    {
+      "string_id": "toggle_notif",
+      "category": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Extraneous trailing full stops added to interactive buttons and short labels."
+    }
+  ],
+  "review_notes": "The model demonstrates significant morphological and syntactic degradation in Estonian, including non-existent word formations ('unloetud'), erroneous case governance, and ambiguous terminology collisions. Placeholder integrity failed on ICU syntax and unclosed HTML markup."
+}

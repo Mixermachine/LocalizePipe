@@ -1,0 +1,72 @@
+{
+  "target_tag": "sn",
+  "gemma_code": "sn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:47:25.651Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.6,
+    "grammar_morphology": 4.2,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder corruption occurred, including converting named variables to positional tokens ({username} -> %s), generating random format tags (%s for 'Optional'), and corrupting ICU syntax. Lexical naturalness and semantic accuracy are deeply degraded, characterized by severe false friends ('mweya' for heart, 'mutsvairo' for library/song, 'mhembero' for radio, 'kudzidza' for synchronization) and inverted UI commands ('Bvisa' for 'Turn on', 'Chengeta zvakare' for 'Discard draft').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "lbl_optional",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates poor Shona UI comprehension, suffering from severe semantic hallucinations and inverted action verbs. Placeholder and template tokens are corrupted across multiple test strings, altering format types and breaking ICU structures. Lexical choices frequently produce bizarre and incomprehensible localized strings."
+}

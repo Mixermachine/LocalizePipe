@@ -1,0 +1,39 @@
+{
+  "target_tag": "rw",
+  "gemma_code": "rw",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:31:07.316Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic lexical and semantic collapse across core mobile terminology. Translations hallucinated nonsensical meanings, rendering 'characters' as 'induru' (screams/alarms), 'numbers' as 'iminota' (minutes), 'Download complete' as 'Isi yashyizweho' (The world was established), 'Turn on notifications' as 'Kugabanya ibyemezo' (Reduce decisions), and 'Privacy Policy' as 'Ibirindiro by’Ibibazo by’Ubucuruzi' (Base of commercial problems). In addition, IPA character contamination ('ɔ') was introduced.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Kinyarwanda translations exhibit severe semantic breakdowns and hallucinated word choices that distort UI intent completely. Non-standard phonetic characters were injected into password validation strings. The model is currently unsuited for production mobile UI copy in Kinyarwanda."
+}

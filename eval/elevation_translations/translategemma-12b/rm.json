@@ -1,0 +1,699 @@
+{
+  "target_tag": "rm",
+  "target_name": "Romansh",
+  "model": "translategemma:12b",
+  "model_slug": "translategemma-12b",
+  "prompt_envelope": "translategemma_native",
+  "steering": "Translate into standard Romansh (Rumantsch Grischun) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for system notifications.",
+  "timestamp": "2026-11-12T18:31:07.808Z",
+  "string_count": 44,
+  "translations": [
+    {
+      "id": "btn_save",
+      "source_text": "Save changes",
+      "context": "Primary action button on user profile editing screen",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Salvar las modificaziuns.",
+      "normalized_translation": "Salvar las modificaziuns",
+      "latency_ms": 19765,
+      "eval_count": 8,
+      "eval_duration": 303083000,
+      "error": null
+    },
+    {
+      "id": "btn_discard",
+      "source_text": "Discard draft",
+      "context": "Button inside a message compose discard alert",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Scartar la boza.",
+      "normalized_translation": "Scartar la boza",
+      "latency_ms": 20454,
+      "eval_count": 8,
+      "eval_duration": 375824000,
+      "error": null
+    },
+    {
+      "id": "toggle_notif",
+      "source_text": "Turn on notifications",
+      "context": "Settings toggle switch description label",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Attiva las notificaziuns.",
+      "normalized_translation": "Attiva las notificaziuns",
+      "latency_ms": 19768,
+      "eval_count": 8,
+      "eval_duration": 303243000,
+      "error": null
+    },
+    {
+      "id": "badge_stock",
+      "source_text": "In stock",
+      "context": "Product availability status badge on e-commerce catalog",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "En magazin.",
+      "normalized_translation": "En magazin",
+      "latency_ms": 20100,
+      "eval_count": 5,
+      "eval_duration": 333833000,
+      "error": null
+    },
+    {
+      "id": "status_offline",
+      "source_text": "Offline",
+      "context": "Network status indicator chip in header bar",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Offline",
+      "normalized_translation": "Offline",
+      "latency_ms": 1084,
+      "eval_count": 2,
+      "eval_duration": 21687000,
+      "error": null
+    },
+    {
+      "id": "status_active",
+      "source_text": "Active now",
+      "context": "Chat avatar online status indicator",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Attiv %s",
+      "normalized_translation": "Attiv %s",
+      "latency_ms": 1265,
+      "eval_count": 5,
+      "eval_duration": 202785000,
+      "error": null
+    },
+    {
+      "id": "nav_close_verb",
+      "source_text": "Close",
+      "context": "Action button on modal dialog header to dismiss the window",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Fermer",
+      "normalized_translation": "Fermer",
+      "latency_ms": 1220,
+      "eval_count": 4,
+      "eval_duration": 289215000,
+      "error": null
+    },
+    {
+      "id": "label_close_adj",
+      "source_text": "Close",
+      "context": "Proximity label indicating nearby location (e.g. 'Close to you')",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Savetgar.",
+      "normalized_translation": "Savetgar",
+      "latency_ms": 1257,
+      "eval_count": 5,
+      "eval_duration": 206655000,
+      "error": null
+    },
+    {
+      "id": "search_loading",
+      "source_text": "Searching…",
+      "context": "Search screen loading state with ellipsis indicating ongoing background search",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cercando…",
+      "normalized_translation": "Cercando…",
+      "latency_ms": 1249,
+      "eval_count": 5,
+      "eval_duration": 73420000,
+      "error": null
+    },
+    {
+      "id": "fmt_greeting_single",
+      "source_text": "Welcome back, %s!",
+      "context": "Greeting banner on dashboard where %s is the user's first name",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Benvida, %s!",
+      "normalized_translation": "Benvida, %s!",
+      "latency_ms": 1449,
+      "eval_count": 8,
+      "eval_duration": 197175000,
+      "error": null
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "source_text": "Uploaded by %s • %d views",
+      "context": "Video metadata subtitle under video player",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s",
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Publicà da %s • %d visitas.",
+      "normalized_translation": "Publicà da %s • %d visitas",
+      "latency_ms": 1605,
+      "eval_count": 11,
+      "eval_duration": 514768000,
+      "error": null
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "source_text": "%1$s invited %2$s to %3$s",
+      "context": "Social activity feed item testing argument reordering in SOV/VSO languages",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s ha invità %2$s a %3$s.",
+      "normalized_translation": "%1$s ha invità %2$s a %3$s",
+      "latency_ms": 2005,
+      "eval_count": 18,
+      "eval_duration": 601337000,
+      "error": null
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "source_text": "Step %1$d of %2$d: Enter your phone number",
+      "context": "Onboarding multi-step wizard step indicator",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Pass %1$d da %2$d: Inserì il vostr numer da telefon.",
+      "normalized_translation": "Pass %1$d da %2$d: Inserì il vostr numer da telefon",
+      "latency_ms": 2210,
+      "eval_count": 22,
+      "eval_duration": 867639000,
+      "error": null
+    },
+    {
+      "id": "fmt_filesize_float",
+      "source_text": "Download complete (%.1f MB)",
+      "context": "Download notification completion summary",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.1f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Download complet (%.1f MB).",
+      "normalized_translation": "Download complet (%.1f MB)",
+      "latency_ms": 1605,
+      "eval_count": 9,
+      "eval_duration": 145406000,
+      "error": null
+    },
+    {
+      "id": "fmt_relative_time",
+      "source_text": "Last updated %s ago",
+      "context": "Feed refresh timestamp where %s is a time span like '5 minutes'",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Ultima actualisaziun %s.",
+      "normalized_translation": "Ultima actualisaziun %s",
+      "latency_ms": 1790,
+      "eval_count": 10,
+      "eval_duration": 323521000,
+      "error": null
+    },
+    {
+      "id": "fmt_plural_unread",
+      "source_text": "You have %d unread messages",
+      "context": "Notification pill where %d is an integer count (plural agreement)",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Voi %d messatges senza risponder.",
+      "normalized_translation": "Voi %d messatges senza risponder",
+      "latency_ms": 1711,
+      "eval_count": 12,
+      "eval_duration": 399607000,
+      "error": null
+    },
+    {
+      "id": "fmt_bidi_remaining",
+      "source_text": "%1$s: %2$d items remaining",
+      "context": "Inventory status line with mixed LTR/RTL token boundary",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$s: %2$d elements restants.",
+      "normalized_translation": "%1$s: %2$d elements restants",
+      "latency_ms": 2075,
+      "eval_count": 14,
+      "eval_duration": 458213000,
+      "error": null
+    },
+    {
+      "id": "fmt_icu_items",
+      "source_text": "{count, plural, one{# item} other{# items}}",
+      "context": "ICU message format string syntax preservation test. Syntax keywords 'count', 'plural', 'one', 'other' and '#' must be preserved.",
+      "dimension": "Pluralization & BiDi Boundaries",
+      "expected_placeholders": [
+        "{count",
+        "plural",
+        "one{",
+        "other{",
+        "#"
+      ],
+      "expected_tags": null,
+      "raw_translation": "{count, plural, one{# element} other{# elements}}",
+      "normalized_translation": "{count, plural, one{# element} other{# elements}}",
+      "latency_ms": 1853,
+      "eval_count": 14,
+      "eval_duration": 458085000,
+      "error": null
+    },
+    {
+      "id": "hint_email",
+      "source_text": "e.g. name@example.com",
+      "context": "Placeholder ghost text inside email text input field",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "e.g. name@example.com",
+      "normalized_translation": "e.g. name@example.com",
+      "latency_ms": 1283,
+      "eval_count": 10,
+      "eval_duration": 160947000,
+      "error": null
+    },
+    {
+      "id": "err_required",
+      "source_text": "This field is required.",
+      "context": "Form submission validation error below an empty required input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Quest champ è necessari.",
+      "normalized_translation": "Quest champ è necessari.",
+      "latency_ms": 1390,
+      "eval_count": 6,
+      "eval_duration": 90841000,
+      "error": null
+    },
+    {
+      "id": "err_password_rule",
+      "source_text": "Password must be at least 8 characters and contain at least one number.",
+      "context": "Validation error message displayed beneath password registration input",
+      "dimension": "Form Validation, Inputs & Errors",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "La contrasèna deve aver al mum prim 8 characters e conter al mum in numer.",
+      "normalized_translation": "La contrasèna deve aver al mum prim 8 characters e conter al mum in numer.",
+      "latency_ms": 1926,
+      "eval_count": 21,
+      "eval_duration": 623349000,
+      "error": null
+    },
+    {
+      "id": "dialog_delete_account",
+      "source_text": "Delete account? All your personal data and active subscriptions will be permanently removed. This action cannot be undone.",
+      "context": "Confirmation dialog title and body when user requests permanent account deletion",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Eliminar l'account? Tutas datas persunalas e abunaments activs vegniran eliminads definitivamain. Questa operaziun è irreversibla.",
+      "normalized_translation": "Eliminar l'account? Tutas datas persunalas e abunaments activs vegniran eliminads definitivamain. Questa operaziun è irreversibla.",
+      "latency_ms": 2850,
+      "eval_count": 37,
+      "eval_duration": 1028181000,
+      "error": null
+    },
+    {
+      "id": "dialog_permission_location",
+      "source_text": "Allow app to access your location while using the app?",
+      "context": "System runtime permission modal body for GPS access",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Vulezi permetter al'app da accedir a la tòva posiziun durant l'utilisaziun?",
+      "normalized_translation": "Vulezi permetter al'app da accedir a la tòva posiziun durant l'utilisaziun?",
+      "latency_ms": 2462,
+      "eval_count": 28,
+      "eval_duration": 875534000,
+      "error": null
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "source_text": "$%s / month, cancel anytime",
+      "context": "Subscription tier pricing button where %s is a localized price like 9.99 (currency symbol position may follow target locale convention)",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "$%s / mesa, possibilità da cancellar en qualsisi mument.",
+      "normalized_translation": "$%s / mesa, possibilità da cancellar en qualsisi mument",
+      "latency_ms": 2226,
+      "eval_count": 17,
+      "eval_duration": 440424000,
+      "error": null
+    },
+    {
+      "id": "legal_terms_html",
+      "source_text": "By continuing, you agree to our <b>Terms of Service</b> and <b>Privacy Policy</b>.",
+      "context": "Legal disclaimer footer with HTML bold tags preserved strictly",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": null,
+      "expected_tags": [
+        "<b>",
+        "</b>"
+      ],
+      "raw_translation": "En cuntinuand, acceptè %s **Condiziuns d'utilisaziun** e la **Politica da privacy**.",
+      "normalized_translation": "En cuntinuand, acceptè %s **Condiziuns d'utilisaziun** e la **Politica da privacy**.",
+      "latency_ms": 2924,
+      "eval_count": 29,
+      "eval_duration": 1280342000,
+      "error": null
+    },
+    {
+      "id": "nav_tab_profile",
+      "source_text": "Profile",
+      "context": "Bottom navigation tab bar label for the user account view",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Profil",
+      "normalized_translation": "Profil",
+      "latency_ms": 1611,
+      "eval_count": 2,
+      "eval_duration": 20430000,
+      "error": null
+    },
+    {
+      "id": "btn_retry",
+      "source_text": "Tap to retry",
+      "context": "Action prompt underneath an empty state or network error illustration",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Toc per provar danovam.",
+      "normalized_translation": "Toc per provar danovam",
+      "latency_ms": 1837,
+      "eval_count": 9,
+      "eval_duration": 397126000,
+      "error": null
+    },
+    {
+      "id": "lbl_optional",
+      "source_text": "Optional",
+      "context": "Input label badge indicating a field does not require completion",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Opzional.",
+      "normalized_translation": "Opzional",
+      "latency_ms": 1673,
+      "eval_count": 5,
+      "eval_duration": 72844000,
+      "error": null
+    },
+    {
+      "id": "fmt_percent_progress",
+      "source_text": "Syncing… %d%% complete",
+      "context": "Sync progress indicator with an escaped literal percentage sign %% following %d",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%d%%"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Sincronisaziun... %d%% complet.",
+      "normalized_translation": "Sincronisaziun... %d%% complet",
+      "latency_ms": 1850,
+      "eval_count": 13,
+      "eval_duration": 534442000,
+      "error": null
+    },
+    {
+      "id": "fmt_named_tokens",
+      "source_text": "Hello {username}, your order #{orderId} has shipped.",
+      "context": "Order fulfillment notification with modern named template variables in curly braces",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "{username}",
+        "{orderId}"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Salü {username}, l'ordin {orderId} è giunt.",
+      "normalized_translation": "Salü {username}, l'ordin {orderId} è giunt.",
+      "latency_ms": 1886,
+      "eval_count": 17,
+      "eval_duration": 554520000,
+      "error": null
+    },
+    {
+      "id": "fmt_search_results",
+      "source_text": "Showing %1$d of %2$d results for \"%3$s\"",
+      "context": "Search query results banner containing reorderable counts and a quoted search string",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d",
+        "%3$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Mostra %1$d da %2$d resultats per a \"%3$s\".",
+      "normalized_translation": "Mostra %1$d da %2$d resultats per a \"%3$s\"",
+      "latency_ms": 2501,
+      "eval_count": 21,
+      "eval_duration": 818796000,
+      "error": null
+    },
+    {
+      "id": "fmt_duration_split",
+      "source_text": "%1$d hr %2$d min remaining",
+      "context": "GPS turn-by-turn navigation or download time remaining with split time units",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$d",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "%1$d or %2$d min restants.",
+      "normalized_translation": "%1$d or %2$d min restants",
+      "latency_ms": 1938,
+      "eval_count": 14,
+      "eval_duration": 509618000,
+      "error": null
+    },
+    {
+      "id": "markup_inline_link",
+      "source_text": "Need help? <a href=\"%s\">Contact support</a>",
+      "context": "Help card containing an inline HTML hyperlink with a URL placeholder parameter",
+      "dimension": "E-Commerce & Rich Inline HTML Markup",
+      "expected_placeholders": [
+        "%s"
+      ],
+      "expected_tags": [
+        "<a href=\"%s\">",
+        "</a>"
+      ],
+      "raw_translation": "Avete besogn da cumenzar? <a href=\"%s\">Contactez l'assistenza</a>",
+      "normalized_translation": "Avete besogn da cumenzar? <a href=\"%s\">Contactez l'assistenza</a>",
+      "latency_ms": 2334,
+      "eval_count": 23,
+      "eval_duration": 862995000,
+      "error": null
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "source_text": "Keep editing",
+      "context": "Secondary action button in unsaved changes modal that cancels discard and returns to form",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Continua a modificar.",
+      "normalized_translation": "Continua a modificar",
+      "latency_ms": 1478,
+      "eval_count": 6,
+      "eval_duration": 91447000,
+      "error": null
+    },
+    {
+      "id": "fmt_currency_range",
+      "source_text": "From $%.2f to $%.2f",
+      "context": "Product pricing filter card showing min and max floating point prices with two decimals",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%.2f",
+        "%.2f"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Da $%.2f a $%.2f.",
+      "normalized_translation": "Da $%.2f a $%.2f",
+      "latency_ms": 1884,
+      "eval_count": 12,
+      "eval_duration": 357983000,
+      "error": null
+    },
+    {
+      "id": "hint_empty_favorite",
+      "source_text": "Tap the heart on any song to keep it here.",
+      "context": "Empty library view placeholder onboarding tooltip guiding user to favorite songs",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Toccaz il cuor cun quindira a qualsisi cansun per la salvar.",
+      "normalized_translation": "Toccaz il cuor cun quindira a qualsisi cansun per la salvar.",
+      "latency_ms": 2066,
+      "eval_count": 20,
+      "eval_duration": 504095000,
+      "error": null
+    },
+    {
+      "id": "fmt_update_release_notes",
+      "source_text": "Version %1$s available\nRelease: %2$s\n",
+      "context": "App update available popup containing newlines and positional version strings",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Versiun %1$s disponibla.\nPublicaziun: %2$s.",
+      "normalized_translation": "Versiun %1$s disponibla.\nPublicaziun: %2$s",
+      "latency_ms": 2000,
+      "eval_count": 22,
+      "eval_duration": 496272000,
+      "error": null
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "source_text": "Add to queue (disabled while a radio or mix is playing)",
+      "context": "Context menu item disabled state explanation in parentheses during active radio playback",
+      "dimension": "Status Badges & Adjectives",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Agiar a la fila (disattivà durant la reproducziun d'una radio o mix).",
+      "normalized_translation": "Agiar a la fila (disattivà durant la reproducziun d'una radio o mix)",
+      "latency_ms": 1894,
+      "eval_count": 23,
+      "eval_duration": 561705000,
+      "error": null
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "source_text": "Automatically search for 320kbps audio stream when available on the internet. Falls back to default quality if not found.",
+      "context": "Audio stream bitrate setting description with technical terms and conditional fallback logic",
+      "dimension": "Context Disambiguation & Semantic Contrasts",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cerca automaticamain un fluss audio da 320kbps si disponibel en internet.  En cas che n'èz omau, s'utilisa la qualità standard.",
+      "normalized_translation": "Cerca automaticamain un fluss audio da 320kbps si disponibel en internet.  En cas che n'èz omau, s'utilisa la qualità standard.",
+      "latency_ms": 3212,
+      "eval_count": 42,
+      "eval_duration": 1308011000,
+      "error": null
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "source_text": "Changing language will close your app. Are you sure?",
+      "context": "Modal confirmation dialog prompt before restarting the application process for language switch",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": null,
+      "expected_tags": null,
+      "raw_translation": "Cambiar la lingua serà da cerrar l'app. Sèz varts?",
+      "normalized_translation": "Cambiar la lingua serà da cerrar l'app. Sèz varts?",
+      "latency_ms": 2063,
+      "eval_count": 19,
+      "eval_duration": 333618000,
+      "error": null
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "source_text": "Voice message, duration: %1$s, current position: %2$s",
+      "context": "Screen reader accessibility announcement for a paused voice message with dynamic duration and playback scrub position",
+      "dimension": "Commands & Action Microcopy",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Messatge vocal, durada: %1$s, posiziun actuala: %2$s.",
+      "normalized_translation": "Messatge vocal, durada: %1$s, posiziun actuala: %2$s",
+      "latency_ms": 2398,
+      "eval_count": 24,
+      "eval_duration": 654199000,
+      "error": null
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "source_text": "%1$s's digital identity was reset. %2$s",
+      "context": "End-to-end encryption security alert when a contact's cryptographic identity keys change, where %2$s is an advisory warning",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": null,
+      "raw_translation": "L'identitad digitala da %1$s è stada resettada. %2$s",
+      "normalized_translation": "L'identitad digitala da %1$s è stada resettada. %2$s",
+      "latency_ms": 2607,
+      "eval_count": 23,
+      "eval_duration": 760877000,
+      "error": null
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "source_text": "The account \"<xliff:g id=\"account\">%1$s</xliff:g>\" will be removed from <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "context": "Account deletion confirmation dialog containing Android XLIFF parameter tags and quotation marks",
+      "dimension": "Variable Placeholders & Number Formats",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$s"
+      ],
+      "expected_tags": [
+        "<xliff:g id=\"account\">",
+        "</xliff:g>",
+        "<xliff:g id=\"app_name\">"
+      ],
+      "raw_translation": "L'account \"<xliff:g id=\"account\">%1$s</xliff:g>\" verrà eliminà da <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "normalized_translation": "L'account \"<xliff:g id=\"account\">%1$s</xliff:g>\" verrà eliminà da <xliff:g id=\"app_name\">%2$s</xliff:g>.",
+      "latency_ms": 2684,
+      "eval_count": 46,
+      "eval_duration": 992888000,
+      "error": null
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "source_text": "A full synchronization is required because your local database and the server at %1$s have diverged significantly. Choosing 'Upload' will overwrite your remote data with the %2$d items on this device. Choosing 'Download' will replace all local changes.",
+      "context": "Irreversible database synchronization conflict modal warning user about overwrite consequences across 3 sentences",
+      "dimension": "Destructive Modals & Critical Dialogs",
+      "expected_placeholders": [
+        "%1$s",
+        "%2$d"
+      ],
+      "expected_tags": null,
+      "raw_translation": "Una sincronisaziun completa è necessaria, perquindrament che la basa de dades locala e quella dal server a %1$s differiscan marcament. Cun \"Caricar\", vos remplazei la data remota cun %2$d elements da quest dispositiv. Cun \"Scaricar\", vos remplazei tutas las modificaziuns localas.",
+      "normalized_translation": "Una sincronisaziun completa è necessaria, perquindrament che la basa de dades locala e quella dal server a %1$s differiscan marcament. Cun \"Caricar\", vos remplazei la data remota cun %2$d elements da quest dispositiv. Cun \"Scaricar\", vos remplazei tutas las modificaziuns localas.",
+      "latency_ms": 5528,
+      "eval_count": 79,
+      "eval_duration": 3303798000,
+      "error": null
+    }
+  ]
+}

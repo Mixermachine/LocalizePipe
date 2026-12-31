@@ -1,0 +1,29 @@
+{
+  "target_tag": "si",
+  "gemma_code": "si",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:06:06.116Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.32,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model suffered severe context leakage in nav_close_verb (translating and echoing the prompt context into the UI string), hallucinated gibberish for label_close_adj ('දළිල්'), mistranslated 'account' as 'හිස්පාඨය' (empty phrase/header) in dialog_delete_account, and introduced spurious words ('ආචාරණ') into toggle_notif.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "label_close_adj",
+    "dialog_delete_account",
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "status_offline"
+  ],
+  "summary_notes": "Sinhala script and formatting tokens remained intact, but UI reliability is impaired by prompt context leakage and lexical hallucinations. Core technical terms like 'account' failed catastrophically, though common template patterns and error strings were handled reasonably well."
+}

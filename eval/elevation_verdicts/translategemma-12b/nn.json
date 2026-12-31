@@ -1,0 +1,44 @@
+{
+  "target_tag": "nn",
+  "gemma_code": "nn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:15:40.069Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.38,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder corruption in fmt_currency_range (replaced float tokens with <%s>) and fmt_named_tokens (translated variable names {username} and {orderId} to Norwegian). Additionally, label_close_adj failed spatial disambiguation (translated as imperative 'Lukk'), alongside minor Bokmål drift in inflections and orthography.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "search_loading",
+    "fmt_plural_unread",
+    "fmt_named_tokens",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "desc_setting_technical_stream"
+  ],
+  "summary_notes": "General Nynorsk morphology and syntax are decent with correct gender agreements and verbal markers. However, the run suffers critical variable token corruption by mutating named parameters and mangling float formatting. Spatial 'Close' was also misclassified as a dismissal verb."
+}

@@ -1,0 +1,203 @@
+{
+  "target_tag": "ar-EG",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.9,
+    "script_fidelity": 8.4,
+    "placeholder_markup_integrity": 9.1
+  },
+  "pure_linguistic_score": 7.68,
+  "overall_score": 8.3,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the button label."
+    },
+    {
+      "row": 7,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the modal dismissal label."
+    },
+    {
+      "row": 8,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the proximity label."
+    },
+    {
+      "row": 9,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the search loading message."
+    },
+    {
+      "row": 17,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward phrasing",
+      "kind_class": "other",
+      "note": "The standalone متبقي is awkward in polished MSA; a finite verb such as تبقّى would read more naturally."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ICU plural wording",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but عناصر in the other branch produces ungrammatical wording for common Arabic counts such as 0 and 11. Count-neutral wording could preserve the supplied branches."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "The verb يتكون does not agree with the feminine subject كلمة المرور; it should be تتكون."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "currency symbol loss",
+      "kind_class": "placeholder_or_markup",
+      "note": "The %s placeholder survives, but the dollar sign in $%s was replaced with the word دولار rather than preserved."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 26,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the profile tab label."
+    },
+    {
+      "row": 28,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning leakage",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the optional-field badge."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "MSA grammar",
+      "kind_class": "other",
+      "note": "جارٍ is the standard standalone form in this progress label, rather than جاري."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unmatched quotation mark",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. All three positional placeholders are intact."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "whitespace drift",
+      "kind_class": "other",
+      "note": "The internal line break is preserved, but the target omits the final line break and adds spaces before the internal break."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "wrong playback concept",
+      "kind_class": "other",
+      "note": "قائمة التشغيل reads as a playlist rather than the playback queue, so the label suggests a different action."
+    },
+    {
+      "row": 41,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "placeholder_or_markup",
+      "kind_class": "commentary",
+      "note": "Truncated English reasoning replaces the screen-reader announcement, and both %1$s and %2$s occur three times instead of once.; positional-index-mismatch"
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "ambiguous transfer direction",
+      "kind_class": "other",
+      "note": "تحميل can be read as Download, making the two choices hard to distinguish in an irreversible overwrite dialog. رفع clearly conveys Upload."
+    }
+  ],
+  "summary_notes": "Most clean rows use suitable MSA for Egyptian mobile users. Seven rows contain English reasoning instead of usable UI text, placing script fidelity below the minimum tier threshold. The two deterministic slot failures are confirmed. No count-agreement penalty was applied to the six designated single-form rows.",
+  "defect_counts": {
+    "critical": 8,
+    "major": 5,
+    "minor": 4
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "8 critical defect(s) on row(s) 2, 7, 8, 9, 24, 26, 28, 41 (threshold 1)",
+  "timestamp": "2026-12-02T13:51:53.942Z",
+  "judge_usage": {
+    "input": 5681,
+    "output": 1556,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 620,
+    "totalTokens": 7237,
+    "cost": {
+      "input": 0.011361999999999999,
+      "output": 0.015560000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.026922,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "11e1c4aa060f5dffa797c656c7f53529f278ce3e3a842634a4c95ead3c1883f0",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

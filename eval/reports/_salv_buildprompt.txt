@@ -1,0 +1,35 @@
+function buildElevatedPrompt(modelId, text, targetTag, instruction, context) {
+  const isIndex = modelId.toLowerCase().includes('index-translate');
+  const meta = SALVAGE_STEERING[targetTag] || { name: targetTag };
+  const targetName = meta.name;
+
+  const steeringClause = (instruction && instruction.trim())
+    ? `\nLanguage-specific guidance:\n${instruction.trim()}`
+    : '';
+  const contextClause = (context && context.trim())
+    ? `\nDisambiguation context: ${context.trim()}`
+    : '';
+
+  if (isIndex) {
+    let sys = `You are a professional mobile application UI localization engine.\n`;
+    sys += `Translate from English to ${targetName} (${targetTag}).\n`;
+    sys += `Translate as concise mobile application microcopy.\n`;
+    sys += `Return only the translated text with zero commentary or preamble.\n`;
+    sys += `Preserve every format specifier (%s, %d, %.1f, %.2f) and HTML/XML tags exactly as written in the source text without changing characters or adding spaces. Keep preceding currency symbols ($%s) intact.`;
+    if (contextClause) sys += `${contextClause}`;
+    if (steeringClause) sys += `${steeringClause}`;
+
+    return `<|im_start|>system\n${sys.trim()}<|im_end|>\n<|im_start|>user\n${text}<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n`;
+  }
+
+  // TranslateGemma Google pretraining format
+  let userTurn = `You are a professional English to ${targetName} (${targetTag}) mobile application translator.\n`;
+  userTurn += `Translate as concise mobile application microcopy.\n`;
+  userTurn += `Return only the translated text with zero commentary or preamble.\n`;
+  userTurn += `Preserve every format specifier (%s, %d, %.1f, %.2f) and HTML/XML tags exactly as written in the source text without changing characters or adding spaces. Keep preceding currency symbols ($%s) intact.`;
+  if (contextClause) userTurn += `${contextClause}`;
+  if (steeringClause) userTurn += `${steeringClause}`;
+  userTurn += `\nPlease translate the following English text into ${targetName}:\n\n\n${text}`;
+
+  return `<start_of_turn>user\n${userTurn}<end_of_turn>\n<start_of_turn>model\n`;
+}

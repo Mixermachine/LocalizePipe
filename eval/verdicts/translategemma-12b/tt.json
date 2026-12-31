@@ -1,0 +1,49 @@
+{
+  "target_tag": "tt",
+  "gemma_code": "tt",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:27:24.669Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.8,
+    "grammar_morphology": 3,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic language drift into Bashkir (employing non-Tatar Cyrillic letters ҙ, ҫ, ҡ) and Kyrgyz ('Өзгөртүүлөрдү', 'өчүрүлмөкбү') instead of standard Tatar. Multiple strings contain hallucinated or gibberish phrasing, and HTML markup is corrupted with mismatched closing tags.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 2/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model demonstrates severe language contamination, regularly outputting Bashkir and Kyrgyz instead of Tatar. Several UI prompts degenerate into ungrammatical calques or utter nonsense. Unbalanced HTML tags in legal copy further disqualify this output for production use."
+}

@@ -1,0 +1,26 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T01:20:07.918Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.27,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "A severe script contamination and context leakage defect occurred in status_offline, where the English developer context was translated into Cyrillic Uzbek ('Тор ҳолати индикатор чипи — ҳайтбарда') instead of translating the UI string in Latin script. Furthermore, btn_discard mistranslates 'draft' as 'tasavvur' (imagination/conception) rather than 'qoralama'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "btn_discard",
+    "nav_close_verb"
+  ],
+  "summary_notes": "While Uzbek SOV word order and agglutinative case suffixes were handled accurately for complex formatting strings, status_offline suffered context leakage rendered in Cyrillic script, violating uz-Latn script fidelity. Lexical precision is also undermined by translating 'draft' as 'tasavvur' and using an abrupt imperative 'Yop' for modal dismissal."
+}

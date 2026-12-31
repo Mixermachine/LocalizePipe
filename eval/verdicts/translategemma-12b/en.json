@@ -1,0 +1,30 @@
+{
+  "target_tag": "en",
+  "gemma_code": "en",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:11:38.821Z",
+  "scores": {
+    "lexical_ui_naturalness": 10,
+    "grammar_morphology": 10,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 10,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model converted required HTML bold tags (<b>...</b>) into Markdown formatting (**...**) in legal_terms_html, violating markup integrity and triggering a mandatory knockout.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html"
+  ],
+  "summary_notes": "English text and UI microcopy are fluent and natural across all strings. However, HTML formatting tags were replaced with Markdown asterisks in legal_terms_html, failing deterministic markup validation."
+}

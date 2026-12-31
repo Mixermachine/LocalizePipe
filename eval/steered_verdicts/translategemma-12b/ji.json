@@ -1,0 +1,63 @@
+{
+  "target_tag": "ji",
+  "gemma_code": "ji",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:05:20.944Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 3.8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.64,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic translation quality across multiple dimensions. Placeholder corruption occurred in fmt_currency_range (%.2f changed to %s), fmt_named_tokens suffered an infinite repetition hallucination dropping {orderId}, and markup_inline_link has a broken HTML tag. The model also experienced Hebrew language drift (fmt_update_release_notes, fmt_greeting_single) and hallucinated pseudo-Romance tokens ('מינוטאָס'). Critical UI terms are severely mistranslated, such as 'Download' turned into 'און דאָן' ('and then') and 'month' translated as 'יאָר' ('year').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_duration_split",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails basic mobile UI localization for Yiddish, producing incomprehensible phrasings, literal calques, and repetition loops. Variable formatting and HTML markup are corrupted, while unprompted Modern Hebrew vocabulary contaminates release strings. The translation output is unsafe for production deployment."
+}

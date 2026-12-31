@@ -1,0 +1,4284 @@
+{
+  "at": "2026-12-17T20:23:05.296Z",
+  "ledgerSha256": "3931310f131055cd82dae14d6d0f3c645e68ce522adc2cce32687180b4edcfa0",
+  "rule": {
+    "definition": "Pre-registered improvement signal on an eligible non-working cell with totalAttempts < 3: at least one valid proper canonical attempt is scored and either baseline is language_failure/not_measured or its harm is at least 1 point lower than baseline or its canonical derived tier is better than baseline.",
+    "eligiblePopulation": "frozen corrected ledger non-working eligible cells (Phase 3)",
+    "maxTotalAttempts": 3,
+    "thirdAttemptOnly": true
+  },
+  "totalCells": 107,
+  "totalTags": 82,
+  "waves": [
+    {
+      "round": "gapP1",
+      "tags": 20,
+      "cells": 27
+    },
+    {
+      "round": "gapP2",
+      "tags": 21,
+      "cells": 27
+    },
+    {
+      "round": "gapP3",
+      "tags": 21,
+      "cells": 27
+    },
+    {
+      "round": "gapP4",
+      "tags": 20,
+      "cells": 26
+    }
+  ],
+  "cells": [
+    {
+      "key": "aa|translategemma-12b",
+      "tag": "aa",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3113,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/aa.json"
+      },
+      "bestCandidate": {
+        "harm": 1459,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/aa.json",
+        "reason": "harm 3113 -> 1459 (drop 1654)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "d6e818d5dc954d586033fb665f0ffe303e40aba8595bbdaa8a97759238b01fe4",
+      "text": "Render natural standard Afar app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Afar interface terms."
+    },
+    {
+      "key": "ab|translategemma-12b",
+      "tag": "ab",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 1,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "mechanical-missing",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 1169,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/translategemma-12b/ab.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "44e64823eee66459ce30957430ae9aa7ecf609c35d9d13eef3e11b0ad3af7a90",
+      "text": "Translate into natural standard Abkhazian app text. Use concise action labels, familiar Abkhazian terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ae|translategemma-12b",
+      "tag": "ae",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3706,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/ae.json"
+      },
+      "bestCandidate": {
+        "harm": 2337,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/translategemma-12b/ae.json",
+        "reason": "harm 3706 -> 2337 (drop 1369)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "4cdd216499abe70a5ea614aac5529a154f4529f26d36714fd1e9968d1c20872c",
+      "text": "Translate into natural standard Avestan app text. Use concise action labels, familiar Avestan terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ak|translategemma-12b",
+      "tag": "ak",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2389,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/ak.json"
+      },
+      "bestCandidate": {
+        "harm": 1555,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/translategemma-12b/ak.json",
+        "reason": "harm 2389 -> 1555 (drop 834)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "66f0775fb253584026672ed6372f4ce1ae384afc47e3653588a26bf4171e6a9b",
+      "text": "Render clear standard Akan app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "am|index-translate-9b",
+      "tag": "am",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 904,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/am.json"
+      },
+      "bestCandidate": {
+        "harm": 897,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/index-translate-9b/am.json",
+        "reason": "harm 904 -> 897 (drop 7)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 34,
+        "lo": 34,
+        "hi": 70
+      },
+      "words": 36,
+      "directiveSha": "9225dfb8c662eed5ccb082722e9e50e939deec26660b21526c614391b7717287",
+      "text": "Translate into clear standard Amharic app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep the order and content of each markup tag unchanged. Keep each tag intact."
+    },
+    {
+      "key": "am|translategemma-12b",
+      "tag": "am",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1261,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/am.json"
+      },
+      "bestCandidate": {
+        "harm": 1005,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/translategemma-12b/am.json",
+        "reason": "harm 1261 -> 1005 (drop 256)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 34,
+        "lo": 34,
+        "hi": 70
+      },
+      "words": 36,
+      "directiveSha": "84a4122cf582272cc52b96459670edf3098e45973ebd383fb6ae36b73b085e28",
+      "text": "Translate into clear standard Amharic app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep the order and content of each markup tag unchanged. Translate every message fully."
+    },
+    {
+      "key": "an|index-translate-9b",
+      "tag": "an",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 2300,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/an.json"
+      },
+      "bestCandidate": {
+        "harm": 1218,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5a-A_LANG/verdicts_v3/index-translate-9b/an.json",
+        "reason": "harm 2300 -> 1218 (drop 1082)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "21ad2f8d5ccf5541d0e347caaeb9736251b25ed85812c8ddcc9c2678e1711695",
+      "text": "Render natural standard Aragonese app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Aragonese interface terms. Keep each term consistent. Use natural phrasing."
+    },
+    {
+      "key": "an|translategemma-12b",
+      "tag": "an",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 534,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/an.json"
+      },
+      "bestCandidate": {
+        "harm": 317,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-phase5a-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5a-A_MEAN/verdicts_v3/translategemma-12b/an.json",
+        "reason": "harm 534 -> 317 (drop 217)",
+        "candidateCount": 3
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "f9a4867c99e6ab6510f88b01c0e5da8cdb1225016d1043643e4e5a09d48d12a6",
+      "text": "Render natural standard Aragonese app text with concise action labels, familiar Aragonese terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact. Keep placeholders exact."
+    },
+    {
+      "key": "av|translategemma-12b",
+      "tag": "av",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1780,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/av.json"
+      },
+      "bestCandidate": {
+        "harm": 1774,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/av.json",
+        "reason": "harm 1780 -> 1774 (drop 6)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "ead87d9c88ce4412cf8964aafa58981a0ab86773fc35633d8660e3fdbf34539a",
+      "text": "Translate into natural standard Avaric app text. Use concise action labels, familiar Avaric terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ay|translategemma-12b",
+      "tag": "ay",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2138,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/ay.json"
+      },
+      "bestCandidate": {
+        "harm": 1890,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/ay.json",
+        "reason": "harm 2138 -> 1890 (drop 248)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "dd34bd913342f745d56bc573ade76b71513bf31936da91dac254fd9500eb5611",
+      "text": "Translate into natural standard Aymara app text. Use concise action labels, familiar Aymara terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ber-Tfng|index-translate-9b",
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 1,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "mechanical-missing",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 2234,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-ms13-T1b",
+        "arm": "T1b",
+        "verdictPath": "eval/runs/steering-ms13-T1b/verdicts_v3/index-translate-9b/ber-Tfng.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "d1dbac08db574c55d5689c4bec7f4830f6036a4108366c33b51f4d22e38bfd11",
+      "text": "Render natural standard Tamazight app text with concise action labels, familiar Tamazight terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ber-Tfng|translategemma-12b",
+      "tag": "ber-Tfng",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 2055,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-ms13-A0r2/verdicts_v3/translategemma-12b/ber-Tfng.json"
+      },
+      "bestCandidate": {
+        "harm": 1154,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-ms13-T1a",
+        "arm": "T1a",
+        "verdictPath": "eval/runs/steering-ms13-T1a/verdicts_v3/translategemma-12b/ber-Tfng.json",
+        "reason": "harm 2055 -> 1154 (drop 901)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "73f8c3de68ce6b512cfedbcee6d6dfe0c3cb8a38b973d885fe090adf667b6bf3",
+      "text": "Translate into natural standard Tamazight app text. Use concise action labels, familiar Tamazight terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "bi|index-translate-9b",
+      "tag": "bi",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3450,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/bi.json"
+      },
+      "bestCandidate": {
+        "harm": 2663,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/index-translate-9b/bi.json",
+        "reason": "harm 3450 -> 2663 (drop 787)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "5ed7d249274bb4f9dc5c56021aea9527401e8c53149490cc10b738cf25d2b190",
+      "text": "Translate into natural standard Bislama app text. Use concise action labels, familiar Bislama terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "bi|translategemma-12b",
+      "tag": "bi",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1919,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/bi.json"
+      },
+      "bestCandidate": {
+        "harm": 1432,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/translategemma-12b/bi.json",
+        "reason": "harm 1919 -> 1432 (drop 487)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "9a1ee87bd5c6ab54e7440a420babef4a586157c4635207b0cb9616fa52636815",
+      "text": "Render natural standard Bislama app text with concise action labels, familiar Bislama terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact."
+    },
+    {
+      "key": "bo|index-translate-9b",
+      "tag": "bo",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 1414,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/bo.json"
+      },
+      "bestCandidate": {
+        "harm": 1235,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5a-A_MEAN/verdicts_v3/index-translate-9b/bo.json",
+        "reason": "harm 1414 -> 1235 (drop 179)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 32,
+        "lo": 32,
+        "hi": 70
+      },
+      "words": 34,
+      "directiveSha": "ca45be82eb6ac8b67937035d8363eb712ce230f21abb42fafe9e900f0276e4c2",
+      "text": "Translate into natural standard Tibetan app text. Use concise action labels, familiar Tibetan terms for settings and alerts, and a consistent polite tone across dialogs. Keep each source message whole with its intended meaning."
+    },
+    {
+      "key": "br|index-translate-9b",
+      "tag": "br",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3354,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/index-translate-9b/br.json"
+      },
+      "bestCandidate": {
+        "harm": 2066,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/index-translate-9b/br.json",
+        "reason": "harm 3354 -> 2066 (drop 1288)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "a06c091c94b85fe032f78cec7ddd65811a8804fc900f3349d794fd9ace738c04",
+      "text": "Translate into natural standard Breton app text. Use concise action labels, familiar Breton terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "br|translategemma-12b",
+      "tag": "br",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2148,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/br.json"
+      },
+      "bestCandidate": {
+        "harm": 1807,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/translategemma-12b/br.json",
+        "reason": "harm 2148 -> 1807 (drop 341)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "35cebf4ca9adbac280a26a1365d4bcd1c5572df4701394c947e111619731f66c",
+      "text": "Render clear standard Breton app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "ccp-Cakm|translategemma-12b",
+      "tag": "ccp-Cakm",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2066,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/ccp-Cakm.json"
+      },
+      "bestCandidate": {
+        "harm": 1055,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/translategemma-12b/ccp-Cakm.json",
+        "reason": "harm 2066 -> 1055 (drop 1011)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "b29abee74a3e895573ce2ad1c8928074697abcaa292f0b3526c575f18c85ea96",
+      "text": "Translate into natural standard Chakma app text. Use concise action labels, familiar Chakma terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ccp-Latn|index-translate-9b",
+      "tag": "ccp-Latn",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2703,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/ccp-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 2511,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/index-translate-9b/ccp-Latn.json",
+        "reason": "harm 2703 -> 2511 (drop 192)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "b65460f901b7249a1fcd361cf3b587f8cf4ce41703ec4293de072d6732a21c1d",
+      "text": "Render natural standard Chakma app text with concise action labels, familiar Chakma terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact."
+    },
+    {
+      "key": "ccp-Latn|translategemma-12b",
+      "tag": "ccp-Latn",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2702,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ccp-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 1076,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/ccp-Latn.json",
+        "reason": "harm 2702 -> 1076 (drop 1626)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "e8941f14cbc61acd53d0f6e2b92da0e57e378d91fb71ef0f44d7d90631ca61d5",
+      "text": "Render natural standard Chakma app text with concise action labels, familiar Chakma terms for settings and alerts, and a consistent polite tone across dialogs. Keep placeholders exact."
+    },
+    {
+      "key": "ch|translategemma-12b",
+      "tag": "ch",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2271,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/ch.json"
+      },
+      "bestCandidate": {
+        "harm": 1333,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/ch.json",
+        "reason": "harm 2271 -> 1333 (drop 938)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "8fd391d4e81fccbd2e68ac9e58d04ac32268b6870a87f7671be3cf5d84eeea40",
+      "text": "Translate into natural standard Chamorro app text. Use concise action labels, familiar Chamorro terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "cr|translategemma-12b",
+      "tag": "cr",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1815,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/cr.json"
+      },
+      "bestCandidate": {
+        "harm": 1229,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/translategemma-12b/cr.json",
+        "reason": "harm 1815 -> 1229 (drop 586)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "d8436592f64c0afa65737413aeab22a3d11004f38a87c5ebbdb5c7a5da55bfec",
+      "text": "Translate into natural standard Cree app text. Use concise action labels, familiar Cree terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "crh-Cyrl|translategemma-12b",
+      "tag": "crh-Cyrl",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3736,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/crh-Cyrl.json"
+      },
+      "bestCandidate": {
+        "harm": 1372,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/translategemma-12b/crh-Cyrl.json",
+        "reason": "harm 3736 -> 1372 (drop 2364)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "0fb367bb91e2db40518e65c846a936c474489250f6dbfcbdea724ec95986f2d6",
+      "text": "Translate into natural standard Crimean Tatar app text. Use concise action labels, familiar Crimean Tatar terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "cu|translategemma-12b",
+      "tag": "cu",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3107,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/cu.json"
+      },
+      "bestCandidate": {
+        "harm": 2276,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/translategemma-12b/cu.json",
+        "reason": "harm 3107 -> 2276 (drop 831)",
+        "candidateCount": 1
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "1861c6f84c45d3d697b4df709a83fa15d3b9e7a3a803bb823c9dd6e9548f6465",
+      "text": "Render natural standard Church Slavic app text, writing every word in Cyrillic script. Keep placeholders and markup exact, and use concise Church Slavic interface terms."
+    },
+    {
+      "key": "dz|translategemma-12b",
+      "tag": "dz",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "needs-regen",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 1815,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5a-A_MEAN/verdicts_v3/translategemma-12b/dz.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 30,
+        "lo": 30,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "5c976cf9b44c883869b82d53d031d98c085702870849d2fdf4979d41885463b0",
+      "text": "Render natural standard Dzongkha app text with concise action labels, familiar Dzongkha terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact. Keep placeholders exact."
+    },
+    {
+      "key": "ee|translategemma-12b",
+      "tag": "ee",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2330,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ee.json"
+      },
+      "bestCandidate": {
+        "harm": 1454,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/ee.json",
+        "reason": "harm 2330 -> 1454 (drop 876)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "0103b8fd4c3f7cd31ee31268a206f5e5b091c8ff90742920cbc1218e32d40ebc",
+      "text": "Render natural standard Ewe app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Ewe interface terms."
+    },
+    {
+      "key": "ff-Adlm|translategemma-12b",
+      "tag": "ff-Adlm",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/ff-Adlm.json"
+      },
+      "bestCandidate": {
+        "harm": 4303,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-ms10-T1a",
+        "arm": "T1a",
+        "verdictPath": "eval/runs/steering-ms10-T1a/verdicts_v3/translategemma-12b/ff-Adlm.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "0688c983433893e4596e74d0cdc020aedcb23f55eae23a8596547f33b8183f4d",
+      "text": "Render natural standard Fula app text with concise action labels, familiar Fula terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "fj|translategemma-12b",
+      "tag": "fj",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "mechanical-missing",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 1822,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/translategemma-12b/fj.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "ae5b16049cb79328074e848150e25cb82e877e4b1995dc8118f87dfabfc9c749",
+      "text": "Render natural standard Fijian app text with concise action labels, familiar Fijian terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "fo|index-translate-9b",
+      "tag": "fo",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 633,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/fo.json"
+      },
+      "bestCandidate": {
+        "harm": 546,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/index-translate-9b/fo.json",
+        "reason": "harm 633 -> 546 (drop 87)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 38,
+        "lo": 38,
+        "hi": 70
+      },
+      "words": 40,
+      "directiveSha": "bb9064f75737fcd312b8425a28a816e8d6b6c25de17db2f7453f85f69de60eaf",
+      "text": "Translate into clear standard Faroese app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep the order and content of each markup tag unchanged. Use consistent Faroese spelling and punctuation across screens."
+    },
+    {
+      "key": "fo|translategemma-12b",
+      "tag": "fo",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1489,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/fo.json"
+      },
+      "bestCandidate": {
+        "harm": 1344,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/fo.json",
+        "reason": "harm 1489 -> 1344 (drop 145)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 38,
+        "lo": 38,
+        "hi": 70
+      },
+      "words": 40,
+      "directiveSha": "9e14369b7609e8fc532b448bbe2b5e2fdaf3bc98cd2efa95c4a4969399cf31c4",
+      "text": "Translate into clear standard Faroese app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Translate every source message fully into clear Faroese. Keep the order and content of each markup tag unchanged."
+    },
+    {
+      "key": "fy|translategemma-12b",
+      "tag": "fy",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1100,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/fy.json"
+      },
+      "bestCandidate": {
+        "harm": 1047,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/translategemma-12b/fy.json",
+        "reason": "harm 1100 -> 1047 (drop 53)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 27,
+        "lo": 27,
+        "hi": 30
+      },
+      "words": 29,
+      "directiveSha": "cfef0402ac60126d75762b582e18c1d806d33fc28544f38de54e7d16019b8013",
+      "text": "Translate into clear standard Western Frisian app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep numbers attached. Keep sentences meaningful."
+    },
+    {
+      "key": "grt-Latn|translategemma-12b",
+      "tag": "grt-Latn",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2152,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/grt-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 1388,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/translategemma-12b/grt-Latn.json",
+        "reason": "harm 2152 -> 1388 (drop 764)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "a0caa08ca8a0f5f6c1e7956acfcda6f6b616df419f90a78147e8eb88df4d8186",
+      "text": "Render natural standard Garo app text with concise action labels, familiar Garo terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ho|index-translate-9b",
+      "tag": "ho",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/ho.json"
+      },
+      "bestCandidate": {
+        "harm": 1901,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase2g-A3PL",
+        "arm": "A3PL",
+        "verdictPath": "eval/runs/steering-phase2g-A3PL/verdicts_v3/index-translate-9b/ho.json",
+        "reason": "harm 2400 -> 1901 (drop 499)",
+        "candidateCount": 1
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "125d27dfb0c260442c8831da7d6fb5c838fe2344f333173a3c71f402cb63c761",
+      "text": "Render natural standard Hiri Motu app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Hiri Motu interface terms."
+    },
+    {
+      "key": "hoc-Wara|index-translate-9b",
+      "tag": "hoc-Wara",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2502,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/index-translate-9b/hoc-Wara.json"
+      },
+      "bestCandidate": {
+        "harm": 2106,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/index-translate-9b/hoc-Wara.json",
+        "reason": "harm 2502 -> 2106 (drop 396)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 29,
+      "directiveSha": "d1fc72ea506a2df33daba35c2e0989e8a78dc0276224e0795b8e2259e5ce09ef",
+      "text": "Translate into natural standard Ho (Varang Kshiti) app text. Use concise action labels, familiar Ho (Varang Kshiti) terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "hz|translategemma-12b",
+      "tag": "hz",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1204,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/hz.json"
+      },
+      "bestCandidate": {
+        "harm": 1106,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/hz.json",
+        "reason": "harm 1204 -> 1106 (drop 98)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "4fcc585915ed70fecd3f3a2324679311d1b0f419788324021b8f3c55461c2cf0",
+      "text": "Translate into natural standard Herero app text. Use concise action labels, familiar Herero terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ia|index-translate-9b",
+      "tag": "ia",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 2161,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/ia.json"
+      },
+      "bestCandidate": {
+        "harm": 1823,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5e-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5e-A_LANG/verdicts_v3/index-translate-9b/ia.json",
+        "reason": "harm 2161 -> 1823 (drop 338)",
+        "candidateCount": 1
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 35,
+        "lo": 35,
+        "hi": 70
+      },
+      "words": 37,
+      "directiveSha": "624999d68c84fc37058baf4b65258b1719de1416cfb37e85ee2f94b5722c1fd2",
+      "text": "Translate into natural standard Interlingua for app screens, writing every word in Latin script. Keep placeholders and markup exact, and use concise Interlingua interface terms. Use natural Interlingua word order and standard Interlingua grammar in every sentence."
+    },
+    {
+      "key": "ia|translategemma-12b",
+      "tag": "ia",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 682,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/ia.json"
+      },
+      "bestCandidate": {
+        "harm": 513,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/ia.json",
+        "reason": "harm 682 -> 513 (drop 169)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 35,
+        "lo": 35,
+        "hi": 70
+      },
+      "words": 37,
+      "directiveSha": "cff705a0107bf16ae3d0fdd00fdbf75c309ab44a06a2a9b02e73255331a14b9c",
+      "text": "Translate into natural standard Interlingua app text. Use concise action labels, familiar Interlingua terms for settings and alerts, and a consistent polite tone across dialogs. Use concise wording for short labels and fuller phrasing for longer strings."
+    },
+    {
+      "key": "ie|index-translate-9b",
+      "tag": "ie",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/ie.json"
+      },
+      "bestCandidate": {
+        "harm": 3205,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/index-translate-9b/ie.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "8c46e9718a48c5ae9098aad0bad5d2cffa406868efa6cffe95a0edd03b758ac1",
+      "text": "Render natural standard Interlingue app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Interlingue interface terms."
+    },
+    {
+      "key": "ie|translategemma-12b",
+      "tag": "ie",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2731,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/ie.json"
+      },
+      "bestCandidate": {
+        "harm": 1286,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/ie.json",
+        "reason": "harm 2731 -> 1286 (drop 1445)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "198a0407b48252cb447289e47369c57fa3bb16928c60742c8c4bdc44d1247622",
+      "text": "Render natural standard Interlingue app text with concise action labels, familiar Interlingue terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ig|index-translate-9b",
+      "tag": "ig",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1021,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/index-translate-9b/ig.json"
+      },
+      "bestCandidate": {
+        "harm": 816,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/index-translate-9b/ig.json",
+        "reason": "harm 1021 -> 816 (drop 205)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 31,
+        "lo": 31,
+        "hi": 70
+      },
+      "words": 33,
+      "directiveSha": "3a40b4b7e8e5e1ac8652a171eeb2f5866df832cd441af10369fbfe97d604d337",
+      "text": "Translate into clear standard Igbo app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Use concise verb forms for actions and polite wording for dialogs."
+    },
+    {
+      "key": "ig|translategemma-12b",
+      "tag": "ig",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1569,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/ig.json"
+      },
+      "bestCandidate": {
+        "harm": 1467,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/translategemma-12b/ig.json",
+        "reason": "harm 1569 -> 1467 (drop 102)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 31,
+        "lo": 31,
+        "hi": 70
+      },
+      "words": 33,
+      "directiveSha": "34ef44a3049a34e29d6bd3ab59142715f8bb8fd9bd655bdbad69eb0b97d060fb",
+      "text": "Translate into clear standard Igbo app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Preserve every placeholder name character for character. Keep each tag intact."
+    },
+    {
+      "key": "ik|translategemma-12b",
+      "tag": "ik",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1968,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/ik.json"
+      },
+      "bestCandidate": {
+        "harm": 712,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/translategemma-12b/ik.json",
+        "reason": "harm 1968 -> 712 (drop 1256)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "e949dad5ced25c92270b520d925de4d52195919a77fca784f17a50fae12dbd1a",
+      "text": "Render clear standard Inupiaq app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "io|index-translate-9b",
+      "tag": "io",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 3206,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/io.json"
+      },
+      "bestCandidate": {
+        "harm": 3117,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5a-A_MEAN/verdicts_v3/index-translate-9b/io.json",
+        "reason": "harm 3206 -> 3117 (drop 89)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "2e7dca866bfea717350540abaae0ef4d570b18c45a4f597a01ebf9eecaf798b7",
+      "text": "Render natural standard Ido app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Ido interface terms. Keep each term consistent. Use natural phrasing."
+    },
+    {
+      "key": "io|translategemma-12b",
+      "tag": "io",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 909,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "grammar",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/io.json"
+      },
+      "bestCandidate": {
+        "harm": 729,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5a-A_MEAN/verdicts_v3/translategemma-12b/io.json",
+        "reason": "harm 909 -> 729 (drop 180)",
+        "candidateCount": 1
+      },
+      "chosenShape": "orthography-morphology",
+      "primaryShape": "orthography-morphology",
+      "targetDefect": "grammar",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "05de8b5fe396fe6f6651cdd678099fb77b53cdf0c82464537edb5a0e73f12821",
+      "text": "Write natural standard Ido app labels with ordinary spelling, articles, case endings and agreement. Keep each sentence fluent and preserve placeholders, format tokens and markup exact. Use ordinary Ido wording."
+    },
+    {
+      "key": "ji|index-translate-9b",
+      "tag": "ji",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1055,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/ji.json"
+      },
+      "bestCandidate": {
+        "harm": 346,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-phase5e-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5e-A_LANG/verdicts_v3/index-translate-9b/ji.json",
+        "reason": "harm 1055 -> 346 (drop 709)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 44,
+        "lo": 44,
+        "hi": 70
+      },
+      "words": 46,
+      "directiveSha": "c2ad8f8843d0e0b10cbb0809ce303a0207ea7e21290ed91aa2750ec80e6c8dcb",
+      "text": "Translate into natural standard Yiddish app text. Use concise action labels, familiar Yiddish terms for settings and alerts, and a consistent polite tone across dialogs. Keep each source message whole with its intended meaning. Use concise wording for short labels and fuller phrasing for longer strings."
+    },
+    {
+      "key": "ji|translategemma-12b",
+      "tag": "ji",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1544,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ji.json"
+      },
+      "bestCandidate": {
+        "harm": 1287,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/translategemma-12b/ji.json",
+        "reason": "harm 1544 -> 1287 (drop 257)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 44,
+        "lo": 44,
+        "hi": 70
+      },
+      "words": 46,
+      "directiveSha": "5e3a13954a3cb9d84e3850af2b1fb1ed77574c6c290e4d4fb99ee65ac2b746db",
+      "text": "Translate into clear standard Yiddish app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep percent signs and currency symbols beside their numbers. Use consistent Yiddish spelling and punctuation across screens. Preserve every placeholder name character for character."
+    },
+    {
+      "key": "ka|index-translate-9b",
+      "tag": "ka",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 562,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/index-translate-9b/ka.json"
+      },
+      "bestCandidate": {
+        "harm": 553,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/index-translate-9b/ka.json",
+        "reason": "harm 562 -> 553 (drop 9)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 39,
+        "lo": 39,
+        "hi": 70
+      },
+      "words": 41,
+      "directiveSha": "3328572d0d6005f0280d7205eb0533ce2611ceef8dc57202d1de2e4a62f7ccaf",
+      "text": "Translate into clear standard Georgian app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep the order and content of each markup tag unchanged. Keep percent signs and currency symbols beside their numbers."
+    },
+    {
+      "key": "ka|translategemma-12b",
+      "tag": "ka",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1215,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/ka.json"
+      },
+      "bestCandidate": {
+        "harm": 836,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/translategemma-12b/ka.json",
+        "reason": "harm 1215 -> 836 (drop 379)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 39,
+        "lo": 39,
+        "hi": 70
+      },
+      "words": 41,
+      "directiveSha": "fa31590cd8a0ad3f16337c2aa9d78c77714ad7426abdfba6b92473fcb5f7f60b",
+      "text": "Translate into clear standard Georgian app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Translate every source message fully into clear Georgian. Use concise verb forms for actions and polite wording for dialogs."
+    },
+    {
+      "key": "kj|translategemma-12b",
+      "tag": "kj",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2067,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/kj.json"
+      },
+      "bestCandidate": {
+        "harm": 1223,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/kj.json",
+        "reason": "harm 2067 -> 1223 (drop 844)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "f6f257321d78f7ec69e627cfb067a12860124e3327e8c189616ab00882091373",
+      "text": "Translate into natural standard Kuanyama app text. Use concise action labels, familiar Kuanyama terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "kl|index-translate-9b",
+      "tag": "kl",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1503,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/kl.json"
+      },
+      "bestCandidate": {
+        "harm": 1422,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/index-translate-9b/kl.json",
+        "reason": "harm 1503 -> 1422 (drop 81)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "507209ea2ef68b9b316daf5417930aee3d694dec2487a80fd3e839073733033e",
+      "text": "Render clear standard Kalaallisut app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "kl|translategemma-12b",
+      "tag": "kl",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2363,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/kl.json"
+      },
+      "bestCandidate": {
+        "harm": 2202,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/translategemma-12b/kl.json",
+        "reason": "harm 2363 -> 2202 (drop 161)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "dbdb41bf4776f9d9270fc35fea718d990a503a9add2017205f92b1cc9a1dea9f",
+      "text": "Translate into natural standard Kalaallisut app text. Use concise action labels, familiar Kalaallisut terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "kr|index-translate-9b",
+      "tag": "kr",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/kr.json"
+      },
+      "bestCandidate": {
+        "harm": 3300,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/index-translate-9b/kr.json",
+        "reason": "harm 3400 -> 3300 (drop 100)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 38,
+        "lo": 38,
+        "hi": 70
+      },
+      "words": 40,
+      "directiveSha": "580ac18264c39cf67518a38e39ddf7371070d661371f3caf11ab4439f366ea63",
+      "text": "Translate into natural standard Kanuri app text. Use concise action labels, familiar Kanuri terms for settings and alerts, and a consistent polite tone across dialogs. Use concise wording for short labels and fuller phrasing for longer strings. Keep markup exact."
+    },
+    {
+      "key": "kr|translategemma-12b",
+      "tag": "kr",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1255,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/kr.json"
+      },
+      "bestCandidate": {
+        "harm": 639,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/kr.json",
+        "reason": "harm 1255 -> 639 (drop 616)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 38,
+        "lo": 38,
+        "hi": 70
+      },
+      "words": 40,
+      "directiveSha": "536f8c87f5f21356f1bda5f1020351dfa664048be27cbf44b7bcfa142fffce32",
+      "text": "Translate into natural standard Kanuri app text. Use concise action labels, familiar Kanuri terms for settings and alerts, and a consistent polite tone across dialogs. Use concise wording for short labels and fuller phrasing for longer strings. Keep placeholders exact."
+    },
+    {
+      "key": "kw|translategemma-12b",
+      "tag": "kw",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2101,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/kw.json"
+      },
+      "bestCandidate": {
+        "harm": 1991,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/translategemma-12b/kw.json",
+        "reason": "harm 2101 -> 1991 (drop 110)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "4062dc7a37cd2d45ed4792b08a69252f65fcfab95bded2636cf4ba5e70b223f7",
+      "text": "Render clear standard Cornish app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "la|index-translate-9b",
+      "tag": "la",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1106,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/la.json"
+      },
+      "bestCandidate": {
+        "harm": 896,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/index-translate-9b/la.json",
+        "reason": "harm 1106 -> 896 (drop 210)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 35,
+        "lo": 35,
+        "hi": 70
+      },
+      "words": 37,
+      "directiveSha": "e1afe8103d1767d46791f5e93241ff4b373f76df20a5025c28d0852c5e04ef50",
+      "text": "Translate into natural standard Latin app text. Use concise action labels, familiar Latin terms for settings and alerts, and a consistent polite tone across dialogs. Use concise wording for short labels and fuller phrasing for longer strings."
+    },
+    {
+      "key": "lg|translategemma-12b",
+      "tag": "lg",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2410,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/lg.json"
+      },
+      "bestCandidate": {
+        "harm": 1953,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/translategemma-12b/lg.json",
+        "reason": "harm 2410 -> 1953 (drop 457)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "ca933245561c709edce6bae962af60ca7a86cec286a810d301cc46a380cc4468",
+      "text": "Render clear standard Ganda app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "lif-Deva|translategemma-12b",
+      "tag": "lif-Deva",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 3018,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/lif-Deva.json"
+      },
+      "bestCandidate": {
+        "harm": 323,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-ms15-T1b",
+        "arm": "T1b",
+        "verdictPath": "eval/runs/steering-ms15-T1b/verdicts_v3/translategemma-12b/lif-Deva.json",
+        "reason": "harm 3018 -> 323 (drop 2695)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "0834c1ada640f220b6a61668f1f784b586a26c3609d05c5fb3ba50d96cd37bb9",
+      "text": "Render natural standard Limbu app text, writing every word in Devanagari script. Keep placeholders and markup exact, and use concise Limbu interface terms."
+    },
+    {
+      "key": "ln|translategemma-12b",
+      "tag": "ln",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3012,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ln.json"
+      },
+      "bestCandidate": {
+        "harm": 2367,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/translategemma-12b/ln.json",
+        "reason": "harm 3012 -> 2367 (drop 645)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "39d4e221621bc2ce932f349426b5b0a7af3ee43218a04373b139e595bf80267d",
+      "text": "Translate into natural standard Lingala app text. Use concise action labels, familiar Lingala terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "lu|translategemma-12b",
+      "tag": "lu",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/lu.json"
+      },
+      "bestCandidate": {
+        "harm": 1745,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/translategemma-12b/lu.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "db5c545f9853cf8337e19e3b56da268fdb77da097554ef1069e7c85b078d1ed1",
+      "text": "Render natural standard Luba-Katanga app text with concise action labels, familiar Luba-Katanga terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "mg-Arab|translategemma-12b",
+      "tag": "mg-Arab",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/mg-Arab.json"
+      },
+      "bestCandidate": {
+        "harm": 2429,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-ms10-T1a",
+        "arm": "T1a",
+        "verdictPath": "eval/runs/steering-ms10-T1a/verdicts_v3/translategemma-12b/mg-Arab.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "939b31c4de96a7b118137a5b85aa67184e6bef7ee8dccc3b8b46b53fd072ade1",
+      "text": "Render natural standard Malagasy app text with concise action labels, familiar Malagasy terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "mh|index-translate-9b",
+      "tag": "mh",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/index-translate-9b/mh.json"
+      },
+      "bestCandidate": {
+        "harm": 3003,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/index-translate-9b/mh.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "9231dc1bcd4f0ec3ae47c55e58e2beb5ebabf7fc2ac90648ff7ebc8eb5c07b33",
+      "text": "Translate into natural standard Marshallese app text. Use concise action labels, familiar Marshallese terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "mni-Mtei|translategemma-12b",
+      "tag": "mni-Mtei",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 926,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "omission",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/mni-Mtei.json"
+      },
+      "bestCandidate": {
+        "harm": 590,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/mni-Mtei.json",
+        "reason": "harm 926 -> 590 (drop 336)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "completeness-structure",
+      "targetDefect": "omission",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "4b84aca81ec1847756b7a7547601c60590b1f4111f730dcaeca15b9652a82e09",
+      "text": "Render natural standard Manipuri app text with concise action labels, familiar Manipuri terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "na|index-translate-9b",
+      "tag": "na",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/na.json"
+      },
+      "bestCandidate": {
+        "harm": 1710,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/index-translate-9b/na.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "709940b8a98db28e45052fa5505e19a00538077a5ca2bec4e16a3070226d2abd",
+      "text": "Render natural standard Nauru app text with concise action labels, familiar Nauru terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "na|translategemma-12b",
+      "tag": "na",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 1,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1020,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/na.json"
+      },
+      "bestCandidate": {
+        "harm": 311,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/translategemma-12b/na.json",
+        "reason": "harm 1020 -> 311 (drop 709)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "009c70a98ed7d13424ff1e687934193dfa4faa4ec01b077e062f1c038bfebdb0",
+      "text": "Translate into natural standard Nauru app text. Use concise action labels, familiar Nauru terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "nd|translategemma-12b",
+      "tag": "nd",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1641,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/nd.json"
+      },
+      "bestCandidate": {
+        "harm": 1026,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/translategemma-12b/nd.json",
+        "reason": "harm 1641 -> 1026 (drop 615)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 30,
+        "lo": 30,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "b3f5d3b01d81698b9c589d0b8057187f48471cd6db7e5002cf236fe537721e6c",
+      "text": "Translate into clear standard North Ndebele app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep each tag intact. Keep numbers attached."
+    },
+    {
+      "key": "ndc-Latn|index-translate-9b",
+      "tag": "ndc-Latn",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1138,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/index-translate-9b/ndc-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 1044,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/index-translate-9b/ndc-Latn.json",
+        "reason": "harm 1138 -> 1044 (drop 94)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "6652b89c10d6e13dc2ffb3bfa01e483e753c629bd5bcd3eaba2878bc5cc4e028",
+      "text": "Render clear standard Ndau app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "ndc-Latn|translategemma-12b",
+      "tag": "ndc-Latn",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/ndc-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 1571,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/translategemma-12b/ndc-Latn.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "c30d8bcae7db81f502671238900cde46bff271467b828aa399a23674ab0a7a95",
+      "text": "Translate into natural standard Ndau app text. Use concise action labels, familiar Ndau terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ndc-ZW|translategemma-12b",
+      "tag": "ndc-ZW",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1402,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ndc-ZW.json"
+      },
+      "bestCandidate": {
+        "harm": 1281,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/ndc-ZW.json",
+        "reason": "harm 1402 -> 1281 (drop 121)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "81af707a1487234b04b47f4af824cbf005a020fa30bdb671c98e90bad40d6290",
+      "text": "Translate into clear standard Ndau (Zimbabwe) app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs."
+    },
+    {
+      "key": "nv|index-translate-9b",
+      "tag": "nv",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/nv.json"
+      },
+      "bestCandidate": {
+        "harm": 2226,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/index-translate-9b/nv.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "6a1f9cfd7a7df96c02fc5dd7773433df07e2028c0e4c7436405fc56b01b20c50",
+      "text": "Translate into natural standard Navajo app text. Use concise action labels, familiar Navajo terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "nv|translategemma-12b",
+      "tag": "nv",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 943,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "omission",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/nv.json"
+      },
+      "bestCandidate": {
+        "harm": 766,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/translategemma-12b/nv.json",
+        "reason": "harm 943 -> 766 (drop 177)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "completeness-structure",
+      "targetDefect": "omission",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "ab3dee859080d3f30eb51c2bc7929be292f254dab135936de51e409be8531157",
+      "text": "Render natural standard Navajo app text with concise action labels, familiar Navajo terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ny|index-translate-9b",
+      "tag": "ny",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 722,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/ny.json"
+      },
+      "bestCandidate": {
+        "harm": 633,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/index-translate-9b/ny.json",
+        "reason": "harm 722 -> 633 (drop 89)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 29,
+        "lo": 29,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "6971acd38ae3eb23b31b5439b6d1e38c7a0592703ca3640aaffe80f0b42eff13",
+      "text": "Translate into clear standard Nyanja app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Use consistent Nyanja spelling and punctuation across screens."
+    },
+    {
+      "key": "ny|translategemma-12b",
+      "tag": "ny",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1697,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/ny.json"
+      },
+      "bestCandidate": {
+        "harm": 1449,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/translategemma-12b/ny.json",
+        "reason": "harm 1697 -> 1449 (drop 248)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 29,
+        "lo": 29,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "448b69741ddce6704ecc717f2b219a77bfdbee8a1935a3743ecac2eefec88bbf",
+      "text": "Translate into clear standard Nyanja app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep each tag intact. Use Nyanja word order."
+    },
+    {
+      "key": "oj|index-translate-9b",
+      "tag": "oj",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1910,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/index-translate-9b/oj.json"
+      },
+      "bestCandidate": {
+        "harm": 1614,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/index-translate-9b/oj.json",
+        "reason": "harm 1910 -> 1614 (drop 296)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "86d51ec47da9bcbdb651d2f5efe2117d53a80e84c0ff80dc113b6db096ccbb53",
+      "text": "Translate into natural standard Ojibwe app text. Use concise action labels, familiar Ojibwe terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "oj|translategemma-12b",
+      "tag": "oj",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1785,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/oj.json"
+      },
+      "bestCandidate": {
+        "harm": 1588,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN3-C2/verdicts_v3/translategemma-12b/oj.json",
+        "reason": "harm 1785 -> 1588 (drop 197)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "cc9fd7ae014f493b2f09655b6a1fa3e5f2f44ab5ecb2b71e1669359ffe602200",
+      "text": "Render natural standard Ojibwe app text with concise action labels, familiar Ojibwe terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact."
+    },
+    {
+      "key": "om|index-translate-9b",
+      "tag": "om",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 917,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/index-translate-9b/om.json"
+      },
+      "bestCandidate": {
+        "harm": 745,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/index-translate-9b/om.json",
+        "reason": "harm 917 -> 745 (drop 172)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 30,
+        "lo": 30,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "25ac89314fb9586ed6a869bc41ab7a26330d92940c9f11d919634d197ab39b43",
+      "text": "Translate into clear standard Oromo app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Translate every source message fully into clear Oromo."
+    },
+    {
+      "key": "os|translategemma-12b",
+      "tag": "os",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 1431,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/os.json"
+      },
+      "bestCandidate": {
+        "harm": 918,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5a-A_LANG/verdicts_v3/translategemma-12b/os.json",
+        "reason": "harm 1431 -> 918 (drop 513)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 33,
+        "lo": 33,
+        "hi": 70
+      },
+      "words": 35,
+      "directiveSha": "97bb227bd8313a00df4b0f2031bebaf10600e0d276366f93b74e57e67c0b36d2",
+      "text": "Translate into natural standard Ossetian app text. Use concise action labels, familiar Ossetian terms for settings and alerts, and a consistent polite tone across dialogs. Preserve currency signs, numbers and punctuation in their original positions."
+    },
+    {
+      "key": "pi|translategemma-12b",
+      "tag": "pi",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "needs-regen",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 1487,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-ms12-T1b",
+        "arm": "T1b",
+        "verdictPath": "eval/runs/steering-ms12-T1b/verdicts_v3/translategemma-12b/pi.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "0d277fffd8752fade12a468f467b1542798e235befed919010257b3a12f6789a",
+      "text": "Render natural standard Pali app text with concise action labels, familiar Pali terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "qu|translategemma-12b",
+      "tag": "qu",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2538,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/qu.json"
+      },
+      "bestCandidate": {
+        "harm": 1796,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN4-C1/verdicts_v3/translategemma-12b/qu.json",
+        "reason": "harm 2538 -> 1796 (drop 742)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "6bc20b20b1ff966631ae062e35ba194bf22997f3f46001e3cea2ddfdd1b08482",
+      "text": "Render clear standard Quechua app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "rhg-Latn|translategemma-12b",
+      "tag": "rhg-Latn",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1828,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/rhg-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 560,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/translategemma-12b/rhg-Latn.json",
+        "reason": "harm 1828 -> 560 (drop 1268)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "54e3a29ba23876dd9252dc86e4cf17bd89033a4ef8011b8774b727665fb4333e",
+      "text": "Render natural standard Rohingya app text with concise action labels, familiar Rohingya terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "rhg-Rohg|translategemma-12b",
+      "tag": "rhg-Rohg",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "language_failure",
+        "harm": 4400,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/rhg-Rohg.json"
+      },
+      "bestCandidate": {
+        "harm": 1770,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/translategemma-12b/rhg-Rohg.json",
+        "reason": "baseline language_failure -> candidate scored",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "81c10b0fa354686000dd58aa1745ae7fa512ab954613e719c7f8858763e9d801",
+      "text": "Translate into natural standard Rohingya (Hanifi) app text. Use concise action labels, familiar Rohingya (Hanifi) terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "rn|index-translate-9b",
+      "tag": "rn",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 926,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/rn.json"
+      },
+      "bestCandidate": {
+        "harm": 802,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5a-A_LANG/verdicts_v3/index-translate-9b/rn.json",
+        "reason": "harm 926 -> 802 (drop 124)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 29,
+        "lo": 29,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "2fa7abec20b48e9710f6030d15d8ffb0bd9e4f4abe4fbfa74fd00b549598ddd2",
+      "text": "Render natural standard Rundi app text with concise action labels, familiar Rundi terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact. Keep placeholders exact."
+    },
+    {
+      "key": "rn|translategemma-12b",
+      "tag": "rn",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 2179,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/translategemma-12b/rn.json"
+      },
+      "bestCandidate": {
+        "harm": 2014,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5a-A_LANG",
+        "arm": "A_LANG",
+        "verdictPath": "eval/runs/steering-phase5a-A_LANG/verdicts_v3/translategemma-12b/rn.json",
+        "reason": "harm 2179 -> 2014 (drop 165)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 29,
+        "lo": 29,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "5b8119cfe85723a2868b526f0e0134be7ddc42e06cac22b34073f5a144947c3e",
+      "text": "Render natural standard Rundi app text with concise action labels, familiar Rundi terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact. Keep terms consistent."
+    },
+    {
+      "key": "rw|index-translate-9b",
+      "tag": "rw",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 935,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/rw.json"
+      },
+      "bestCandidate": {
+        "harm": 913,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN1-C2/verdicts_v3/index-translate-9b/rw.json",
+        "reason": "harm 935 -> 913 (drop 22)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "2d27f07197972f637620d07c74ff3984e8b6ab9892172c611b2e3e8271238314",
+      "text": "Translate into clear standard Kinyarwanda app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Use consistent Kinyarwanda spelling and punctuation across screens."
+    },
+    {
+      "key": "rw|translategemma-12b",
+      "tag": "rw",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1706,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/rw.json"
+      },
+      "bestCandidate": {
+        "harm": 1590,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/rw.json",
+        "reason": "harm 1706 -> 1590 (drop 116)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 28,
+        "lo": 28,
+        "hi": 30
+      },
+      "words": 30,
+      "directiveSha": "3df9c7f241e4857967dadf96f7ce89a8a690e8d5ceadebb602b95fbe98714ee0",
+      "text": "Translate into clear standard Kinyarwanda app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep each tag intact. Use Kinyarwanda word order."
+    },
+    {
+      "key": "sa|index-translate-9b",
+      "tag": "sa",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2947,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/sa.json"
+      },
+      "bestCandidate": {
+        "harm": 2854,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase2f-A3",
+        "arm": "A3",
+        "verdictPath": "eval/runs/steering-phase2f-A3/verdicts_v3/index-translate-9b/sa.json",
+        "reason": "harm 2947 -> 2854 (drop 93)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 36,
+        "lo": 36,
+        "hi": 70
+      },
+      "words": 38,
+      "directiveSha": "29b22f12ab074c06dacb40221db0b5f2946b334b70cb42e34650aef72940fcd6",
+      "text": "Translate into natural standard Sanskrit app text. Use concise action labels, familiar Sanskrit terms for settings and alerts, and a consistent polite tone across dialogs. Keep each source message whole with its intended meaning. Keep each message whole."
+    },
+    {
+      "key": "sat-Latn|translategemma-12b",
+      "tag": "sat-Latn",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3709,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/sat-Latn.json"
+      },
+      "bestCandidate": {
+        "harm": 2347,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN2-C2/verdicts_v3/translategemma-12b/sat-Latn.json",
+        "reason": "harm 3709 -> 2347 (drop 1362)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "e766e0bbaa364a39085befff6e7aba46c985713ec0fda76b828b9b3230f1c31f",
+      "text": "Translate into natural standard Santali app text. Use concise action labels, familiar Santali terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "sat-Olck|translategemma-12b",
+      "tag": "sat-Olck",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3474,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/translategemma-12b/sat-Olck.json"
+      },
+      "bestCandidate": {
+        "harm": 610,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/translategemma-12b/sat-Olck.json",
+        "reason": "harm 3474 -> 610 (drop 2864)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 27,
+      "directiveSha": "962b6ae28c4cd1f66aae0169d9a0644f3388428e95ef9ee20462159136ff4af4",
+      "text": "Render natural standard Santali app text with concise action labels, familiar Santali terms for settings and alerts, and a consistent polite tone across dialogs. Keep markup exact."
+    },
+    {
+      "key": "sc|translategemma-12b",
+      "tag": "sc",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3320,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/translategemma-12b/sc.json"
+      },
+      "bestCandidate": {
+        "harm": 510,
+        "tier": "ACCEPTABLE",
+        "runDir": "steering-gapN6-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN6-C2/verdicts_v3/translategemma-12b/sc.json",
+        "reason": "harm 3320 -> 510 (drop 2810)",
+        "candidateCount": 2
+      },
+      "chosenShape": "language-script-anchor",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 23,
+      "directiveSha": "3ec1ca9af175eac7013dff6deb5339d245325d5b85a896290214600106a306b3",
+      "text": "Render natural standard Sardinian app text, writing every word in Latin script. Keep placeholders and markup exact, and use concise Sardinian interface terms."
+    },
+    {
+      "key": "se|index-translate-9b",
+      "tag": "se",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1048,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/index-translate-9b/se.json"
+      },
+      "bestCandidate": {
+        "harm": 814,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/index-translate-9b/se.json",
+        "reason": "harm 1048 -> 814 (drop 234)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 33,
+        "lo": 33,
+        "hi": 70
+      },
+      "words": 35,
+      "directiveSha": "714e2d24027a9a6582b6ce5bff0e14e9cf50e36b3e66f801196fb2a84d443e6a",
+      "text": "Translate into clear standard Northern Sami app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep percent signs and currency symbols beside their numbers. Keep numbers attached."
+    },
+    {
+      "key": "sg|translategemma-12b",
+      "tag": "sg",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN4",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2293,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN4-A0/verdicts_v3/translategemma-12b/sg.json"
+      },
+      "bestCandidate": {
+        "harm": 2136,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN4-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN4-C2/verdicts_v3/translategemma-12b/sg.json",
+        "reason": "harm 2293 -> 2136 (drop 157)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "5d438d4554035f96a9fc29e37c4275d3438bc4e92716d7f0d0cf6a298b743850",
+      "text": "Translate into natural standard Sango app text. Use concise action labels, familiar Sango terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "sn|index-translate-9b",
+      "tag": "sn",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": null,
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "zero-carry",
+        "status": "scored",
+        "harm": 1314,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-sweep-1-V1/verdicts_v3/index-translate-9b/sn.json"
+      },
+      "bestCandidate": {
+        "harm": 1220,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-phase5e-A_MEAN",
+        "arm": "A_MEAN",
+        "verdictPath": "eval/runs/steering-phase5e-A_MEAN/verdicts_v3/index-translate-9b/sn.json",
+        "reason": "harm 1314 -> 1220 (drop 94)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [],
+      "wordWindow": {
+        "minAllowed": 37,
+        "lo": 37,
+        "hi": 70
+      },
+      "words": 39,
+      "directiveSha": "7c8d1f6ecec377cc513a6964427e8d8af894e1333580c02de84e33837c7981ca",
+      "text": "Translate into natural standard Shona app text. Use concise action labels, familiar Shona terms for settings and alerts, and a consistent polite tone across dialogs. Preserve currency signs, numbers and punctuation in their original positions. Keep each message whole."
+    },
+    {
+      "key": "ss|translategemma-12b",
+      "tag": "ss",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "mechanical-missing",
+        "status": "not_measured",
+        "harm": null,
+        "tier": null,
+        "dominant": "not_measured",
+        "verdictPath": null
+      },
+      "bestCandidate": {
+        "harm": 1255,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/ss.json",
+        "reason": "baseline not_measured -> candidate scored",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "completeness-structure"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "510b55d7b933c4c8beb3ffd1c68dbc50728064618b4e93472e5bb52c02a42202",
+      "text": "Render natural standard Swati app text with concise action labels, familiar Swati terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "st|index-translate-9b",
+      "tag": "st",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 905,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/index-translate-9b/st.json"
+      },
+      "bestCandidate": {
+        "harm": 822,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN5-C1/verdicts_v3/index-translate-9b/st.json",
+        "reason": "harm 905 -> 822 (drop 83)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 27,
+        "lo": 27,
+        "hi": 30
+      },
+      "words": 29,
+      "directiveSha": "f749223fcb1ff0565508dc7be2b935397031c0b850254f4ebf20e461cb0a2cd7",
+      "text": "Translate into clear standard Southern Sotho app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep numbers attached. Keep sentences meaningful."
+    },
+    {
+      "key": "sw|index-translate-9b",
+      "tag": "sw",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 712,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/index-translate-9b/sw.json"
+      },
+      "bestCandidate": {
+        "harm": 604,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/index-translate-9b/sw.json",
+        "reason": "harm 712 -> 604 (drop 108)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 38,
+        "lo": 38,
+        "hi": 70
+      },
+      "words": 40,
+      "directiveSha": "9bd27cc9a8debc15a110e13c215c4da866be16ea0ea80c69610702f83ae11093",
+      "text": "Translate into clear standard Swahili app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep the order and content of each markup tag unchanged. Use consistent Swahili spelling and punctuation across screens."
+    },
+    {
+      "key": "sw-KE|index-translate-9b",
+      "tag": "sw-KE",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 769,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/sw-KE.json"
+      },
+      "bestCandidate": {
+        "harm": 590,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/index-translate-9b/sw-KE.json",
+        "reason": "harm 769 -> 590 (drop 179)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 37,
+        "lo": 37,
+        "hi": 70
+      },
+      "words": 39,
+      "directiveSha": "9b631adee5446748a044846a4c33fa2fd26ebbfc58bd23ff5dee35e2ba4c92ee",
+      "text": "Translate into clear standard Swahili (Kenya) app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep percent signs and currency symbols beside their numbers. Preserve every placeholder name character for character."
+    },
+    {
+      "key": "sw-KE|translategemma-12b",
+      "tag": "sw-KE",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 810,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/sw-KE.json"
+      },
+      "bestCandidate": {
+        "harm": 795,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/sw-KE.json",
+        "reason": "harm 810 -> 795 (drop 15)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 37,
+        "lo": 37,
+        "hi": 70
+      },
+      "words": 39,
+      "directiveSha": "1bf49059639547150ba5ff6ccad55ce8ae62c1c013505e532ede73ab9955a591",
+      "text": "Translate into clear standard Swahili (Kenya) app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Translate every source message fully into clear Swahili (Kenya). Preserve every placeholder name character for character."
+    },
+    {
+      "key": "sw-TZ|index-translate-9b",
+      "tag": "sw-TZ",
+      "family": "index-translate-9b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 759,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/index-translate-9b/sw-TZ.json"
+      },
+      "bestCandidate": {
+        "harm": 664,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/index-translate-9b/sw-TZ.json",
+        "reason": "harm 759 -> 664 (drop 95)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 37,
+        "lo": 37,
+        "hi": 70
+      },
+      "words": 39,
+      "directiveSha": "5f74db4e59985f0c8082c74d0993b9cbfaa34cfd9598604ebb0ba3b189b6c7f2",
+      "text": "Translate into clear standard Swahili (Tanzania) app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Keep percent signs and currency symbols beside their numbers. Preserve every placeholder name character for character."
+    },
+    {
+      "key": "sw-TZ|translategemma-12b",
+      "tag": "sw-TZ",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 700,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/sw-TZ.json"
+      },
+      "bestCandidate": {
+        "harm": 617,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/sw-TZ.json",
+        "reason": "harm 700 -> 617 (drop 83)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 37,
+        "lo": 37,
+        "hi": 70
+      },
+      "words": 39,
+      "directiveSha": "3dbfa486d98f6ae7ddf33f65954f624996cb3fef936bd7cfcf77fbe0de846c8d",
+      "text": "Translate into clear standard Swahili (Tanzania) app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Translate every source message fully into clear Swahili (Tanzania). Preserve every placeholder name character for character."
+    },
+    {
+      "key": "tn|translategemma-12b",
+      "tag": "tn",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2131,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/tn.json"
+      },
+      "bestCandidate": {
+        "harm": 1640,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/tn.json",
+        "reason": "harm 2131 -> 1640 (drop 491)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "3c16dce72099af3442c91086dde3a32780b3638fa8530cdbeb7a03ac8410d9b7",
+      "text": "Render clear standard Tswana app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "to|translategemma-12b",
+      "tag": "to",
+      "family": "translategemma-12b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN2",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2085,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN2-A0/verdicts_v3/translategemma-12b/to.json"
+      },
+      "bestCandidate": {
+        "harm": 1905,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN2-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN2-C1/verdicts_v3/translategemma-12b/to.json",
+        "reason": "harm 2085 -> 1905 (drop 180)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "90650a9a94d5c0936c542c8e3bf4f24c79694697eeba563cd48dd3f516d5df1a",
+      "text": "Translate into natural standard Tongan app text. Use concise action labels, familiar Tongan terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "tw|translategemma-12b",
+      "tag": "tw",
+      "family": "translategemma-12b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2299,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/tw.json"
+      },
+      "bestCandidate": {
+        "harm": 2013,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/tw.json",
+        "reason": "harm 2299 -> 2013 (drop 286)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "2239600a4631f4c859bd0180c3ac38c63a229bfa978f835b9f44e2266a14d75f",
+      "text": "Translate into natural standard Twi app text. Use concise action labels, familiar Twi terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "ve|translategemma-12b",
+      "tag": "ve",
+      "family": "translategemma-12b",
+      "wave": "gapP4",
+      "priorFloorWave": "gapN5",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2391,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN5-A0/verdicts_v3/translategemma-12b/ve.json"
+      },
+      "bestCandidate": {
+        "harm": 2382,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN5-C2",
+        "arm": "C2",
+        "verdictPath": "eval/runs/steering-gapN5-C2/verdicts_v3/translategemma-12b/ve.json",
+        "reason": "harm 2391 -> 2382 (drop 9)",
+        "candidateCount": 2
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 21,
+      "directiveSha": "dbb4608b1f4421eb2a1dbcb2c4f7667f793bd03dc453ba7e20d993b49dea327c",
+      "text": "Render clear standard Venda app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, with numbers beside their signs."
+    },
+    {
+      "key": "wa|translategemma-12b",
+      "tag": "wa",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2153,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/wa.json"
+      },
+      "bestCandidate": {
+        "harm": 826,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/wa.json",
+        "reason": "harm 2153 -> 826 (drop 1327)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "5360050d6319277b6b926e057515e71a45d150c7a1948f2b7e83e09db8cbf291",
+      "text": "Translate into natural standard Walloon app text. Use concise action labels, familiar Walloon terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "xh|index-translate-9b",
+      "tag": "xh",
+      "family": "index-translate-9b",
+      "wave": "gapP2",
+      "priorFloorWave": "gapN3",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 1,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 879,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "meaning",
+        "verdictPath": "eval/runs/steering-gapN3-A0/verdicts_v3/index-translate-9b/xh.json"
+      },
+      "bestCandidate": {
+        "harm": 808,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN3-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN3-C1/verdicts_v3/index-translate-9b/xh.json",
+        "reason": "harm 879 -> 808 (drop 71)",
+        "candidateCount": 1
+      },
+      "chosenShape": "abstract-format",
+      "primaryShape": "terminology-register",
+      "targetDefect": "meaning",
+      "priorFloorShapes": [
+        "terminology-register"
+      ],
+      "wordWindow": {
+        "minAllowed": 27,
+        "lo": 27,
+        "hi": 30
+      },
+      "words": 29,
+      "directiveSha": "49b854da5414e5a0a7e9ddf22d5c8bf0f8d702f3bc4151032fe6046c5c2774d4",
+      "text": "Translate into clear standard Xhosa app text. Copy placeholders, format specifiers, tags, currency signs and punctuation exactly, keeping numbers beside their signs. Preserve every placeholder name character for character."
+    },
+    {
+      "key": "yi|index-translate-9b",
+      "tag": "yi",
+      "family": "index-translate-9b",
+      "wave": "gapP3",
+      "priorFloorWave": "gapN6",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 1031,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN6-A0/verdicts_v3/index-translate-9b/yi.json"
+      },
+      "bestCandidate": {
+        "harm": 173,
+        "tier": "GOOD",
+        "runDir": "steering-gapN6-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN6-C1/verdicts_v3/index-translate-9b/yi.json",
+        "reason": "harm 1031 -> 173 (drop 858)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 44,
+        "lo": 44,
+        "hi": 70
+      },
+      "words": 46,
+      "directiveSha": "fd16fd0264b94211fe2635e46774f240c78c9855312bfd686cc9645d3ba40f13",
+      "text": "Translate into natural standard Yiddish app text. Use concise action labels, familiar Yiddish terms for settings and alerts, and a consistent polite tone across dialogs. Keep terminology consistent across buttons, menus, alerts and settings. Use concise wording for short labels and fuller phrasing for longer strings."
+    },
+    {
+      "key": "za|index-translate-9b",
+      "tag": "za",
+      "family": "index-translate-9b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 3500,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/index-translate-9b/za.json"
+      },
+      "bestCandidate": {
+        "harm": 3400,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/index-translate-9b/za.json",
+        "reason": "harm 3500 -> 3400 (drop 100)",
+        "candidateCount": 1
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 24,
+      "directiveSha": "fff3b8caf70d5e85f6dc9bf794c37cc180c2aa5c226fc34519472d1eb0640a44",
+      "text": "Render natural standard Zhuang app text with concise action labels, familiar Zhuang terms for settings and alerts, and a consistent polite tone across dialogs."
+    },
+    {
+      "key": "za|translategemma-12b",
+      "tag": "za",
+      "family": "translategemma-12b",
+      "wave": "gapP1",
+      "priorFloorWave": "gapN1",
+      "totalAttemptsBefore": 2,
+      "properCanonicalBefore": 2,
+      "baseline": {
+        "kind": "carry",
+        "status": "scored",
+        "harm": 2311,
+        "tier": "NOT_RECOMMENDED",
+        "dominant": "script",
+        "verdictPath": "eval/runs/steering-gapN1-A0/verdicts_v3/translategemma-12b/za.json"
+      },
+      "bestCandidate": {
+        "harm": 1247,
+        "tier": "NOT_RECOMMENDED",
+        "runDir": "steering-gapN1-C1",
+        "arm": "C1",
+        "verdictPath": "eval/runs/steering-gapN1-C1/verdicts_v3/translategemma-12b/za.json",
+        "reason": "harm 2311 -> 1247 (drop 1064)",
+        "candidateCount": 2
+      },
+      "chosenShape": "terminology-register",
+      "primaryShape": "language-script-anchor",
+      "targetDefect": "script",
+      "priorFloorShapes": [
+        "language-script-anchor"
+      ],
+      "wordWindow": {
+        "minAllowed": 3,
+        "lo": 20,
+        "hi": 30
+      },
+      "words": 25,
+      "directiveSha": "5bdc4723ce4794d538bf706d75133b65bd2a9580011773d19cd722da91134532",
+      "text": "Translate into natural standard Zhuang app text. Use concise action labels, familiar Zhuang terms for settings and alerts, and a consistent polite tone across dialogs."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "ps",
+  "gemma_code": "ps",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:58:39.496Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.8,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several lexical fabrications and grammatical flaws: notifications is rendered as the nonexistent word 'سویلېشنونه', password is misspelled as 'پټنډ' rather than 'پټنوم', and the positional invite string distorts semantic roles by using 'د ... څخه' (invited from). Additionally, there are noun-adjective gender agreement mismatches ('فعالې اشتراکونه') and singular ICU form errors.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Pashto script usage and placeholder mechanics are well-preserved, and basic UI labels disambiguate correctly. However, severe lexical hallucinations in key UI terms and adpositional errors in argument reordering lower the overall quality. Addressing terminology consistency and grammatical gender agreements will bring the locale to an acceptable production level."
+}

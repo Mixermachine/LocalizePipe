@@ -1,0 +1,56 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:55:18.044Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model systematically hallucinated, malformed, and truncated HTML tags across multiple strings (e.g., '<b في المخزون</b>', '<bضغط...</b>', '<b\">...</i>', and unclosed '</a'). It also illegally converted named bracket tokens ({username}, {orderId}) into '%s' and mutated '%.1f' into '%1$.1f'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1$.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1$.1f]"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "hint_email",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link"
+  ],
+  "summary_notes": "Linguistic fluency, grammar, and context disambiguation (such as close verb vs. adjective) are strong in Modern Standard Arabic. However, pervasive tag corruption, unprompted HTML injection, and variable token mutations make the output unsuitable for production mobile UI."
+}

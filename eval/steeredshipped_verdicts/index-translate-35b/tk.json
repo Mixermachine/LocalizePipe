@@ -1,0 +1,150 @@
+{
+  "target_tag": "tk",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 3,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked English chain-of-thought reasoning, not a translation."
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "status_active",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "fmt_greeting_single",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; %s placeholder lost from output."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; ICU plural structure destroyed."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning, no translation."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning, no translation."
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning text, no translation."
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning; %.2f placeholders lost."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning, no translation."
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked reasoning, no translation."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'Üýtgetmeleri sakla' acceptable but 'Üýtgeşmeleri sakla' is standard; minor."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Adjective sense of 'Close' translated with verb 'Ýap', same as nav_close_verb; context distinction lost."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Severe mistranslation: 'Download complete' rendered as 'Düýşürilýär' (nonsensical verb form)."
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "'okalmadyň habaryň bar' ungrammatical; should be e.g. '%d okalmaryk habaryňyz bar'."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'tamamlandı' is Turkish, not Turkmen; should be 'tamamlandy'."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Leading quote before %3$s dropped, stray closing ” only."
+    }
+  ],
+  "summary_notes": "14 of 44 strings contain leaked English model reasoning instead of translations — wholesale output corruption. Among actual translations, several contain Turkish contamination (tamamlandı), ungrammatical morphology (fmt_plural_unread), semantic errors (fmt_filesize_float), and truncated/mangled placeholder quoting (fmt_search_results). Script fidelity is undermined by the leaked English text and Turkish forms despite otherwise correct diacritic use in valid Turkmen strings. | Catastrophic leakage: 14 of 44 targets emit raw English chain-of-thought instead of Turkmen translations, so naturalness and markup scores are dominated by incomplete/non-translations. The subset that was actually translated is largely fluent, correctly diacritized Turkmen with sound imperative forms (btn_save, nav_close_verb, dialog_delete_account, dialog_sync_conflict_long), but contains Turkish contamination (tamamlandı, Bildirimleri), one semantic mistranslation (fmt_filesize_float), garbled agreement (fmt_plural_unread), untranslated 'min', and a punctuation defect around %3$s in fmt_search_results. | Roughly 14 of 44 strings emit leaked English chain-of-thought instead of translations — a catastrophic production failure that dominates all dimensions. Among actual translations, several contain Turkish-language contamination (Bildirimleri, tamamlandı, Hoş geldiňiz) violating script fidelity, plus grammar and naturalness slips. Placeholder integrity is mostly intact on completed strings but fmt_greeting_single drops %s and fmt_icu_items is truncated/malformed, contradicting the deterministic slot report.",
+  "overall_score": 3.1,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 3 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 0,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 5
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:04:50.190Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

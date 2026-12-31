@@ -1,0 +1,39 @@
+{
+  "target_tag": "bh",
+  "gemma_code": "bh",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:09:28.339Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model experienced catastrophic language drift and script contamination, emitting strings in Perso-Arabic (Urdu), Gujarati, and Bengali/Assamese scripts instead of Devanagari. It also defaulted to standard Hindi rather than Bihari languages and translated ICU syntax keywords.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model exhibits extreme multilingual hallucinations, mixing Perso-Arabic, Gujarati, Assamese, and Devanagari scripts within single strings. Bihari features are largely absent in favor of standard Hindi and cross-lingual noise. ICU tokens and sample email domains are improperly translated, triggering multiple knockouts."
+}

@@ -1,0 +1,33 @@
+{
+  "target_tag": "cnr-Latn",
+  "gemma_code": "cnr-Latn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:48:12.094Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.91,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed script fidelity requirements due to Cyrillic contamination in 'nav_close_verb' ('Затвори') within a Latin-script target (cnr-Latn). Furthermore, the translations suffer from pervasive Ekavian Serbian language drift (e.g., 'obaveštenja', 'pesme', 'ovde', 'Preneto', 'podrazumevana'), lexical errors ('Glasna poruka' instead of 'Glasovna poruka'), grammatical mistakes ('Da li dozvolite'), and orthographic errors ('nadpisaćete', missing diacritic in 'otkazite').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "fmt_search_results",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The batch failed due to Cyrillic script contamination in 'nav_close_verb' under cnr-Latn. The output also demonstrates strong Serbian Ekavian drift instead of Montenegrin Ijekavian norms, alongside lexical mistranslations like 'Glasna poruka' for voice message."
+}

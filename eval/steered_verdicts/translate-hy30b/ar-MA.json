@@ -1,0 +1,43 @@
+{
+  "target_tag": "ar-MA",
+  "gemma_code": "ar-MA",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:54:36.439Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 8.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation failed deterministic checks due to critical placeholder corruption: fmt_filesize_float escaped the percent sign into '%%.1f', breaking variable injection, and fmt_icu_items stripped the ICU plural structure entirely. While the underlying Modern Standard Arabic phrasing is fluent, these technical syntax failures trigger an automatic hard knockout to NOT_RECOMMENDED.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "err_password_rule",
+    "nav_close_verb",
+    "btn_retry"
+  ],
+  "summary_notes": "Linguistic quality is solid with accurate context disambiguation and natural Arabic phrasing, marred only by minor gender agreement issues and occasional verbosity. However, critical variable integrity defects in float and ICU formatting trigger a mandatory knockout."
+}

@@ -1,0 +1,59 @@
+{
+  "target_tag": "ho",
+  "gemma_code": "ho",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:49:24.712Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 3.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model experienced catastrophic language drift into Tok Pisin instead of Hiri Motu, left numerous strings in untranslated English, leaked context metadata into string fmt_filesize_float, and corrupted placeholder ordering.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%d,%s], found [%1$s,%2$d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations fail to produce valid Hiri Motu, generating an ungrammatical mixture of Tok Pisin and raw English. Multiple strings contain prompt leaking or corrupted variable tokens. The translation output is completely unsuitable for production UI."
+}

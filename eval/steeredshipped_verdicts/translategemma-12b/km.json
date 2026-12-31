@@ -1,0 +1,150 @@
+{
+  "target_tag": "km",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "script_fidelity",
+      "issue": "Telugu script 'సార్లు' embedded in Khmer text"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "script_fidelity",
+      "issue": "Arabic word 'دعوت' embedded mid-Khmer"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "script_fidelity",
+      "issue": "Lao script 'ໃນ' embedded in Khmer output"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "dimension": "script_fidelity",
+      "issue": "German word 'Bestellung' embedded mid-sentence; awkward phrasing"
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "<b> tags corrupted to <b стиле=\"font-weight: bold;\"> with Russian attribute; markup broken"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "script_fidelity",
+      "issue": "Russian word 'сердца' embedded in Khmer text"
+    },
+    {
+      "id": "desc_setting_technical_stream",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "320kbps mistranslated as ១៦០ (160 kbps); 'គុណភាពរាល់' is garbled phrasing for default quality"
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Discard draft' rendered as 'លុបចោលគម្រោង' (delete project), wrong lexeme"
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tap to retry' rendered as 'ប៉ុងម្តងទៀត' (misspelled 'press again'), unnatural"
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Profile' rendered as 'គម្រោងផ្ទាល់ខ្លួន' (personal project), wrong UI term"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%s placeholder dropped; 'តើកាលពីណា?' is a question, not a relative-time rendering"
+    },
+    {
+      "id": "fmt_duration_split",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%1$d and %2$d placeholders dropped; invented hardcoded ១ ម៉ោង ៥៩ នាទី"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "%s dropped; '$ ច្រើន/ខែ' garbles the price expression"
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Degenerate repetition of colons; %1$s and %2$s dropped; string destroyed"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Degenerate token repetition 'តំណើរការតំណើរ...'; %1$s and %2$d dropped; string destroyed"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "xliff:g tags stripped from output, violating markup contract"
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "<a href=\"%s\"> anchor and %s placeholder dropped entirely"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Trailing % of source (%%) rendered as single %; 'ធ្វើតំណើរភ្ជាប់' awkward for Syncing"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "grammar_morphology",
+      "issue": "Spurious space before closing punctuation '។' after %d"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "script_fidelity",
+      "issue": "Stray zero-width/invisible char (U+200B) before 'ទាញយក'"
+    }
+  ],
+  "summary_notes": "Severe cross-script contamination (Telugu, Lao, Arabic, Russian, German), multiple destroyed strings with degenerate repetition, and systematic placeholder/markup loss (a11y_voice_message_scrub, dialog_sync_conflict_long, markup_inline_link, account_delete_xliff_fmt, fmt_duration_split, fmt_relative_time, paywall_subscription_pricing). Core simple strings (btn_save, toggle_notif, dialog_delete_account) are largely fine. Placeholder integrity and script fidelity are the weakest dimensions, consistent with the deterministic slot corruption warning. | Severe cross-script contamination (Telugu, Lao, Arabic, Cyrillic, German) and catastrophic placeholder corruption: dropped %s/$ pricing, stripped <a> and <xliff> tags, collapsed %%, and two degenerate repetition loops (a11y_voice_message_scrub, dialog_sync_conflict_long). Core UI verbs show wrong lexical choices (btn_save, btn_discard, nav_tab_profile) and hallucinated values (320→160kbps, duration ១ ម៉ោង ៥៩ នាទី). Literal '។' period on action buttons is non-idiomatic for Khmer microcopy. Placeholder integrity is the dominant failure dimension. | Severe multilingual contamination (Telugu, Lao, Cyrillic, German, Arabic) and nine corrupted slot strings. Repetition degeneration on two dialog/a11y strings. Placeholder and markup loss widespread. Usable only for a handful of simple buttons; overall quality is low.",
+  "overall_score": 2.75,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0 and script_fidelity 2 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 0,
+      "grammar_morphology": 1,
+      "script_fidelity": 0,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 3,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 1
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:49:44.431Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

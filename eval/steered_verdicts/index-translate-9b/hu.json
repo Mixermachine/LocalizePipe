@@ -1,0 +1,32 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:48:41.821Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.11,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Several primary UI controls and formatted strings suffer from notable lexical and grammatical breakdowns. Primary button labels contain hallucinated or mistranslated terms ('Elvetítés' instead of 'Elvetés', 'Mentés a módosításokhoz' instead of 'Módosítások mentése'), numeric placeholders introduce erroneous case endings ('%dban olvasatlan üzeneted van'), and mixed formality registers appear within single sentences.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "markup_inline_link",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model successfully disambiguates navigation verbs and handles definite article assimilation (a/az), but fails on critical mobile microcopy. Severe defects include fabricated button nouns ('Elvetítés'), an erroneous inessive suffix attached to a count placeholder ('%dban'), and jarring formality register clashes between informal and formal imperative forms."
+}

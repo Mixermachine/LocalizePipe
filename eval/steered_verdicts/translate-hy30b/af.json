@@ -1,0 +1,41 @@
+{
+  "target_tag": "af",
+  "gemma_code": "af",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:55:25.909Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.49,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model exhibits persistent Dutch lexical and orthographical leakage (e.g., 'radio-uitzending' with Dutch 'z', 'Dit veld' determiner error, 'automaties', 'abonnemente', 'Toevoeg'), untranslated English loanwords ('Offline', 'Download'), and critical translation breakdowns including 'Wordende' for 'Showing' and 'Kan nie help kry nie?' for 'Need help?'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While placeholder integrity and basic conversational strings are handled properly, the translations suffer from severe Dutch linguistic interference and awkward literalisms. Several critical UI components feature ungrammatical constructions or nonsense words such as 'Wordende' and 'disabeleer'. Substantial post-editing is necessary before mobile deployment."
+}

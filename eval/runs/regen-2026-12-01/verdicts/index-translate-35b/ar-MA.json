@@ -1,0 +1,164 @@
+{
+  "target_tag": "ar-MA",
+  "scores": {
+    "lexical_ui_naturalness": 8.6,
+    "grammar_morphology": 8.7,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 9.5
+  },
+  "pure_linguistic_score": 8.645,
+  "overall_score": 9.03,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 5,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning instead of translation",
+      "kind_class": "commentary",
+      "note": "The status chip contains English translation commentary instead of the standalone Arabic label «غير متصل»."
+    },
+    {
+      "row": 8,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning instead of translation",
+      "kind_class": "commentary",
+      "note": "The proximity label contains unfinished English commentary instead of the standalone Arabic label «قريب»."
+    },
+    {
+      "row": 9,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "reasoning instead of translation",
+      "kind_class": "commentary",
+      "note": "The loading state contains unfinished English commentary instead of a standalone Arabic status such as «جارٍ البحث…»."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "plural rendering",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but «# عناصر» is not valid for all counts routed to that branch in Arabic. For example, 11 takes «عنصرًا», not «عناصر»."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "gender agreement",
+      "kind_class": "plural_agreement",
+      "note": "The masculine verb «يتكون» does not agree with the feminine subject «كلمة المرور»; use «تتكون»."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "lost currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The %s token survives, but the literal $ in $%s is replaced with «دولار». The directive requires preserving the symbol even if the locale allows repositioning it."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "nonstandard morphology",
+      "kind_class": "other",
+      "note": "In this standalone status, «جاري المزامنة» is nonstandard. «تجري المزامنة…» is natural and grammatical."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "unbalanced quotation marks",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. All three format tokens are intact."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "misleading button label",
+      "kind_class": "commentary",
+      "note": "«حافظ على التحرير» reads as an instruction to preserve the editing rather than continue it. «متابعة التحرير» clearly labels the action."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "whitespace mismatch",
+      "kind_class": "other",
+      "note": "The internal line break is preserved, but the target adds trailing spaces to the first line and drops the source's final line break."
+    },
+    {
+      "row": 44,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "awkward technical wording",
+      "kind_class": "other",
+      "note": "«بياناتك البعيدة» is a literal rendering of 'remote data'; «بياناتك على الخادم» is clearer in a warning about overwriting data."
+    }
+  ],
+  "summary_notes": "Most strings use clear Modern Standard Arabic suitable for Moroccan mobile users, and nearly all tokens and tags are preserved. Three rows contain English reasoning instead of UI copy, and one loses a required currency symbol. The six single-form count rows were not penalized for count agreement.",
+  "defect_counts": {
+    "critical": 4,
+    "major": 4,
+    "minor": 4
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "4 critical defect(s) on row(s) 5, 8, 9, 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:53:13.174Z",
+  "judge_usage": {
+    "input": 4676,
+    "output": 1393,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 6069,
+    "cost": {
+      "input": 0.009352,
+      "output": 0.013930000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.023282,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "fe7fa11b0c766752e046accf767ce7f472a2a5f96f1effc896a5735c29870900",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

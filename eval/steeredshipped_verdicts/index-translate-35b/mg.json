@@ -1,0 +1,150 @@
+{
+  "target_tag": "mg",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked LLM chain-of-thought English reasoning, not a Malagasy translation; corrupted output."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked chain-of-thought English reasoning instead of the 'Keep editing' translation; text truncated mid-word."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption: ICU plural syntax {count, plural, ...} dropped; target is bare '# entana' losing plural categories."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Deterministic slot corruption flag; xliff:g wrappers retained but %1$s/%2$s references reordered/shifted in sentence, risking argument misalignment."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quote after %3$s placeholder; source has closing \" that target drops."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Sakana' means 'blocked/hindered', not imperative 'Close'; should be 'Hidiana' or 'Katono'."
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Hira amin'ny feo' literally 'song of the voice'; 'Hafatra am-bava' or 'fiteny voasary' expected for 'voice message'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mankahina tanteraka' misuses 'mankahina' (disgust) for 'Download'; 'Vita ny famoahana' or 'Tapaka' expected."
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'mix' left as untranslated English loanword mid-sentence."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Nohavaozina farany %s lasa izay' awkward doubled temporal marking ('farany' + 'lasa izay'); 'Nohavaozina %s lasa izay' cleaner."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "'mpampiantrano' (host person) for 'server'; 'mpizara' is standard."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target contains leaked model reasoning in Malagasy-English mixed text; actual translation truncated mid-string ('anarana@domaine.com' with no closing quote). Complete generation failure."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Target is leaked model reasoning chain-of-thought, truncated mid-word ('Mih'); no usable translation shipped. Complete generation failure."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural structure collapsed to '# entana'; plural categories one/other dropped, corrupting count agreement."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Closing quote after %3$s dropped ('...ny fikarohana \"%3$s'), breaking source parity."
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Nohavaozina farany %s lasa izay' is unnatural; standard Malagasy %s-ago construction would rephrase, current word order reads stilted."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Mankahina tanteraka' is semantically wrong ('exhausted'); natural microcopy would be 'Vita ny fanafodiana' or 'Tapitra ny fanafodiana'."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'hamoha ny rindranasao' means 'will open your app'; intended meaning is 'will close your app' ('hanidy ny rindranasao'). Verb choice error reverses meaning."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "grammar_morphology",
+      "issue": "'mombamomba' compound written without hyphen/sandhi marker; standard orthography is 'momba momba' or restructured 'ny mombamomba' with proper linking."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Tsy mifandray amin'ny aterineto' is verbose for a status badge; concise UI form would be 'Tsy ao an-tserasera' or 'Misy olana' style short label."
+    }
+  ],
+  "summary_notes": "Two catastrophic leaks (hint_email, dialog_discard_confirm) dump LLM reasoning into shipped strings, and both flagged deterministic slot corruptions (fmt_icu_items, account_delete_xliff_fmt) break format integrity. Placeholder handling otherwise mostly correct (positional reorder, HTML tags, named tokens, %% escapes intact). Grammar and script are broadly sound; main lexical gaps are wrong verb choices (nav_close_verb), wrong lexemes (mankahina, hira amin'ny feo), and leaked English/mixed register. | Two strings (hint_email, dialog_discard_confirm) shipped raw model reasoning leakage, a critical integrity failure. ICU plural corrupted and one quote dropped. Lexical quality of clean strings is mostly solid with good imperative forms (Araho, Safaho, Ampidiro), but several semantic errors: 'hamoha' reverses meaning in lifecycle warning, 'Mankahina' wrong for download completion. Apostrophe normalization inconsistent. | Two catastrophic corruption cases (hint_email, dialog_discard_confirm) contain leaked English LLM reasoning instead of Malagasy text, plus two deterministic slot failures (fmt_icu_items, account_delete_xliff_fmt) and a dropped quote in fmt_search_results. Core action-button lexicon is systematically weak (save, close, offline) with non-standard coinages. Longer dialog translations are mostly grammatical Malagasy but with imprecise action verbs. Placeholder handling in the clean format strings is otherwise correct.",
+  "overall_score": 4.85,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 7,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 5,
+        "grammar_morphology": 6,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 6,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:02:15.989Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

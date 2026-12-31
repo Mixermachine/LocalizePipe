@@ -1,0 +1,38 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:58:52.050Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 5.9,
+    "script_fidelity": 9.9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.12,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from widespread grammatical agreement breakdowns (incorrect gender, number, and case concord), phonological s/z preposition violations, and several jarring typos and lexical calques. Critical strings also suffer from hallucinated time units and severe syntactic distortion in longer dialogs.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "label_close_adj",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "err_password_rule",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While short navigational commands and basic UI elements are correct, the model repeatedly stumbles on Slovenian inflectional morphology, dual/plural concord, and phonological s/z sandhi rules. Lexical selection fails on standard UI conventions such as offline status and queue terminology, with complex strings breaking down into near-gibberish."
+}

@@ -1,0 +1,57 @@
+{
+  "target_tag": "tt",
+  "gemma_code": "tt",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:41:18.073Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.8,
+    "grammar_morphology": 4.6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic lexical and semantic breakdowns, language drift from Russian, and placeholder duplication. Critical mobile UI terms are translated into gibberish ('status_offline' -> 'Черезнык', 'search_loading' -> 'Пойсыны башлый…'), comical false friends ('dialog_lifecycle_warning' translates 'Are you sure?' as 'Тыгызсыз?' meaning 'Are you dense/tight?'), severe context failures ('label_close_adj' translated as 'Ябык' meaning 'closed' instead of nearby; 'lbl_optional' translated as 'Йөкләнмәгән' meaning 'unloaded'), and untranslated Russian prepositions and vocabulary ('из', 'качествога', 'поддержкага'). Furthermore, placeholder tokens were duplicated in 'account_delete_xliff_fmt'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "account_delete_xliff_fmt",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%2$s,%2$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "err_password_rule",
+    "legal_terms_html",
+    "lbl_optional",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "The Tatar translations exhibit severe quality degradation, featuring invented vocabulary, unadapted Russian loans, and morphological distortions. Context disambiguation failed completely for spatial proximity, UI states, and common prompts. Combined with placeholder corruption, the output is unfit for production mobile UI."
+}

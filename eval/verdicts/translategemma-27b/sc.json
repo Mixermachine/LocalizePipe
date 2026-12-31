@@ -1,0 +1,54 @@
+{
+  "target_tag": "sc",
+  "gemma_code": "sc",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:31:21.846Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.5,
+    "grammar_morphology": 1.5,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model systematically confused the Sardinian ISO code 'sc' with Scottish Gaelic ('gd'), translating nearly the entire test suite into Scottish Gaelic with occasional garbled loanwords. In addition, fmt_filesize_float stripped the required float token completely.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.1f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Catastrophic language drift makes this output unusable for Sardinian speakers. The model generated Scottish Gaelic rather than Sardinian across nearly all prompts. Placeholder integrity also failed due to dropped tokens."
+}

@@ -1,0 +1,150 @@
+{
+  "target_tag": "sd-Arab",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 4
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target contains leaked English chain-of-thought instead of a translation; string is entirely unusable garbage."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target contains leaked English chain-of-thought instead of a translation; string is entirely unusable garbage."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target contains leaked English chain-of-thought instead of a translation; string is entirely unusable garbage."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target contains truncated leaked chain-of-thought instead of a translation; string is unusable garbage."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "English reasoning text and left-to-right Latin script dominate the string; no valid Sindhi Arabic-script translation present."
+    },
+    {
+      "id": "status_active",
+      "dimension": "script_fidelity",
+      "issue": "English reasoning text with no Sindhi Arabic-script output."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "English reasoning text with no Sindhi Arabic-script output."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "English reasoning text, truncated mid-word, no Sindhi output."
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed: converted to two literal lines with a stray bare '#' and newline, losing the {count, plural, ...} structure entirely."
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Slot corruption flagged: %s and %d order and semantics garbled; 'Uploaded by %s • %d views' rendered as '%d ڀيرا ڏٺو ويو • %s پاران اپلوڊ ڪيو ويو' with segment order breaking the intended reading flow and matching the deterministic corruption report."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Download complete' (a status statement) rendered as an imperative 'مڪمل ڊائونلوڊ ڪريو' ('do a complete download'), changing UI meaning."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "grammar_morphology",
+      "issue": "'Close' verb rendered as 'بند ڪر' — informal second-person imperative; UI register should use the polite form 'بند ڪريو' as used elsewhere (btn_save, toggle_notif)."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "script_fidelity",
+      "issue": "Ellipsis rendered as three ASCII dots '...' instead of the typographic ellipsis '…' used in source and elsewhere (fmt_percent_progress)."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English reasoning text, not a translation"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English reasoning text, not a translation"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English reasoning text, not a translation"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English reasoning text, not a translation"
+    },
+    {
+      "id": "fmt_icu_items",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "ICU plural syntax destroyed; literal '# آئتم / # آئٽمز' lines with broken plural structure"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholders reordered (%d before %s) and segments inverted, corrupting semantics"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing opening quote around %3$s; source uses paired quotes"
+    }
+  ],
+  "summary_notes": "Four strings (btn_discard, status_active, hint_email, dialog_discard_confirm) are catastrophic failures: leaked English chain-of-thought instead of Sindhi text, which alone caps script fidelity and lexical naturalness. Deterministic slot corruption confirmed in fmt_multi_hetero (segment reordering) and fmt_icu_items (ICU plural syntax destroyed). The remaining well-formed strings are largely accurate, natural Sindhi in the Arabic script with correct placeholders, polite imperatives, and preserved <b>/<a>/<xliff:g> markup; minor issues include imperative misuse in fmt_filesize_float, informal verb register in nav_close_verb, and ASCII ellipsis in search_loading. | Four strings contain leaked chain-of-thought in English instead of translations (btn_discard, status_active, hint_email, dialog_discard_confirm), a critical production failure. ICU plural structure destroyed and multivariable placeholder order corrupted. Good strings show correct Sindhi Arabic script, proper diacritics, and preserved HTML/xliff tags. Imperative misuse in state-descriptions and truncated verb forms reduce naturalness. | Four strings shipped leaked English reasoning instead of Sindhi (btn_discard, status_active, hint_email, dialog_discard_confirm) — total quality failures. ICU plural syntax in fmt_icu_items destroyed. Otherwise the clean Sindhi strings are largely well-formed Arabic-script Sindhi with correct placeholders, but truncated imperatives ('بند ڪر') and inconsistent loanword spellings persist.",
+  "overall_score": 4.2,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 4 < 7.0 and script_fidelity 7 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 0,
+      "script_fidelity": 3,
+      "placeholder_markup_integrity": 3
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 4
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 7,
+        "placeholder_markup_integrity": 5
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:03:59.047Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

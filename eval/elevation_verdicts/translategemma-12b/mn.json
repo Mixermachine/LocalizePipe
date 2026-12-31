@@ -1,0 +1,49 @@
+{
+  "target_tag": "mn",
+  "gemma_code": "mn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:40:23.950Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe lexical hallucinations and catastrophic mistranslations across common UI strings, combined with token corruption in fmt_filesize_float. Critical mistranslations include rendering 'Turn on notifications' as 'Enable errors' (Алдаануудыг идэвлүүлэх), 'In stock' as 'Unrelated/Out of touch' (Харилцаагүй), 'Step' as 'Nonsense number' (Утгагүй дугаар), 'Optional' as 'Windy' (Салхин), 'Syncing' as 'Building website' (Цахим хуудас байгуулах), and 'duration' as 'always' (үргэлж).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "label_close_adj",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "legal_terms_html",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model displays catastrophic lexical instability in Mongolian, producing absurd translations for basic UI concepts like notifications, stock status, steps, and sync states. Several strings suffer from spelling errors, inverted word order, and hallucinated phrases. Placeholder corruption in fmt_filesize_float triggers an automatic knockout."
+}

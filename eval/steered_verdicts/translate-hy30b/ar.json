@@ -1,0 +1,33 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:55:00.920Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.46,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation run failed critical placeholder integrity requirements due to ICU token corruption in fmt_icu_items, where mandatory syntax keywords ('count', 'plural', 'one', 'other') were completely discarded. While general phrasing is fluent, minor grammatical issues like gender mismatch in err_password_rule ('يتكون كلمة') and non-standard imperative modal labeling in nav_close_verb ('أغلق' instead of 'إغلاق') also detract from production quality.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_icu_items",
+    "err_password_rule",
+    "nav_close_verb",
+    "search_loading"
+  ],
+  "summary_notes": "Arabic translations exhibit solid lexical fluency and correct Bidi text direction. However, the model stripped ICU syntax constructs in fmt_icu_items, triggering a hard knockout. Minor grammatical agreement defects such as masculine verb inflection for feminine subjects were also observed."
+}

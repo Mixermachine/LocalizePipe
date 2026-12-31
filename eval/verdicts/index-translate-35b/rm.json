@@ -1,0 +1,30 @@
+{
+  "target_tag": "rm",
+  "gemma_code": "rm",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:59:22.503Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.36,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffers from cross-Romance language drift (injecting Spanish 'notificaciones' instead of Romansh 'notificaziuns'), severe lexical hallucinations ('Caut…' for searching, 'Titar' for delete), and critical semantic errors such as translating 'our' as 'Voss' (your) in legal terms.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "nav_close_verb",
+    "search_loading",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While standard syntactic templates and ICU formats were handled adequately, the model exhibits Romance drift and lexical breakdown. Key UI actions use incorrect or invented terms such as 'Fermar' for dismiss, 'Caut' for search, and 'Titar' for delete. Inversion of possessive pronoun person in legal text further compromises production safety."
+}

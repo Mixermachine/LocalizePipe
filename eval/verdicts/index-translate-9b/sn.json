@@ -1,0 +1,57 @@
+{
+  "target_tag": "sn",
+  "gemma_code": "sn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:06:47.023Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.5,
+    "grammar_morphology": 4.5,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Extensive context leakage across multiple strings where translator instructions were translated into UI copy, frequent critical lexical errors (e.g., 'Chenjera' for save, 'zivisa' for cancel, 'inzwisise' for access), and corrupted variable tokens in greeting and ICU plural strings.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_greeting_single",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model systematically leaks context descriptions directly into the translated strings, causing massive UI bloat and duplicate variables. Several standard UI action terms are completely mistranslated into unrelated concepts, rendering core navigation and settings non-functional. Placeholders fail deterministic checks with an extra variable injected in greeting and dropped ICU tokens."
+}

@@ -1,0 +1,26 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:31.652Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.79,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe prompt reflection and context leakage occurred across multiple strings (fmt_multi_hetero, fmt_onboarding_step, dialog_delete_account), where the model prepended internal evaluation instructions and context metadata to the translation. Additionally, fmt_multi_hetero contaminated the Latin-script sr-ME output with Serbian Cyrillic.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard short UI strings are well-translated into Ijekavian Latin, the engine suffered catastrophic prompt leakage in multiple complex strings. It echoed translator instructions directly into user-facing copy and introduced Cyrillic script contamination. These defects disqualify the output for production UI use."
+}

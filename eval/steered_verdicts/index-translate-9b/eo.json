@@ -1,0 +1,38 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:58:04.478Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.98,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Tier capped at ACCEPTABLE due to placeholder integrity issues in fmt_percent_progress. Furthermore, translations exhibit severe lexical false friends ('komando' for order, 'neligitajn' for unread, 'Ferme' for close action), non-existent coinages ('Karigi', 'Lastatemore'), and inappropriate adverbial parts of speech for UI elements.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % p"
+    }
+  ],
+  "failed_string_ids": [
+    "toggle_notif",
+    "nav_close_verb",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Esperanto orthography and diacritics are well maintained, but multiple UI strings suffer from critical lexical mistranslations and false friends. Part-of-speech mismatches frequently turn verbs and adjectives into adverbs ('Ferme', 'Opcie'). Combined with corrupted placeholder formatting in progress indicators, the overall output requires substantial post-editing."
+}

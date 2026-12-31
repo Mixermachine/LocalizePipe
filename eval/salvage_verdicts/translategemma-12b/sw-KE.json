@@ -1,0 +1,38 @@
+{
+  "target_tag": "sw-KE",
+  "gemma_code": "sw-KE",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:29:44.511Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.65,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffers from severe lexical hallucinations and context failures across standard UI patterns: spatial 'Close' translated as the verb 'Funga', 'Searching…' translated as 'Inasafirishwa…' (being shipped/transported), 'Optional' translated as 'Tafadhali' (please), generic 'items' hallucinated as 'vitabu' (books), and 'Upload' conflated with 'Download' as 'Pakua'. Additionally, Romance language drift occurred ('Campo' in err_required) alongside unidiomatic neologisms ('Ofuoni' for offline) and grammatical agreement breakdowns.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_update_release_notes",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The Swahili output shows critical disambiguation breakdowns in core UI microcopy and hallucinates unrelated nouns and verbs. Both Romance language drift ('Campo') and severe functional confusions ('Upload' vs 'Download' rendered identically) make this translation unsafe for production mobile interfaces."
+}

@@ -1,0 +1,48 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:16:07.956Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe markup corruption in legal_terms_html (<b%s>) triggers a hard knockout. Additionally, the translation suffers from lexical hallucinations ('Odbri osnutek'), disambiguation failures ('Zapri' for spatial 'Close'), untranslated English ('Offline'), hallucinated angle brackets in fmt_currency_range, and multiple grammatical agreement errors ('Vaša naročila ... je bilo odposlano', 'na tem napravi').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 1/2"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "dialog_delete_account",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The run fails hard knock-out rules due to corrupted HTML tags and extraneous token insertion in legal disclaimers. Linguistically, it exhibits disambiguation failures on UI primitives, hallucinated non-words like 'Odbri', and repeated grammatical agreement breakdowns across noun cases and genders."
+}

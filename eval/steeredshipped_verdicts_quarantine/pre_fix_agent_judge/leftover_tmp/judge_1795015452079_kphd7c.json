@@ -1,0 +1,15 @@
+{
+  "target_tag": "oc",
+  "scores": {
+    "lexical_ui_naturalness": 5.0,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 9.0,
+    "placeholder_markup_integrity": 3.0
+  },
+  "pure_linguistic_score": 5.2,
+  "overall_score": 4.9,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity < 7.0: reasoning leakage in 5 targets (btn_retry, dialog_permission_location, dialog_lifecycle_warning, markup_inline_link, dialog_sync_conflict_long) and 2 deterministic slot corruptions (markup_inline_link, dialog_sync_conflict_long); fmt_search_results loses closing double quote",
+  "summary_notes": "Clean strings show solid classical-orthography Occitan, but generation leaked chain-of-thought into btn_retry, dialog_permission_location, dialog_lifecycle_warning, markup_inline_link, and dialog_sync_conflict_long, leaving truncated or untranslated output. fmt_search_results is missing the closing quote. Fails knockout on placeholder integrity; not shippable."
+}

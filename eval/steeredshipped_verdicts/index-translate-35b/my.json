@@ -1,0 +1,150 @@
+{
+  "target_tag": "my",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 6,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 6
+  },
+  "defects": [
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Target is raw English model reasoning leakage, not a translation. Complete failure of the string."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Target is raw English model reasoning leakage, not a translation. Complete failure of the string."
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Semantic error: mentions 'ဖုန်းနံပါတ်' (phone number) which does not appear in the source; password rule mistranslated."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening double quote lost; stray closing quote placed after placeholder (%3$s\"), producing malformed quoting around the search term."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Dangling closing quote after first xliff tag; opening quote lost, malformed sentence structure."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Final sentence truncated mid-word ('ပြောင်းလဲမှုအ'), string is cut off."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Word order '%2$d ခုထဲမှာ %1$d ခုကို' is awkward; more natural phrasing exists."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'မည်းသည့်အချိန်တွင်မဆို' contains typo (မည်း for ညား/မည့်); unnatural rendering of 'cancel anytime'."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "script_fidelity",
+      "issue": "Target is leaked English chain-of-thought reasoning, not Burmese; placeholder text untranslatable garbage; no usable output"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Expected hint like 'ဥပမာ name@example.com'; string is unusable in UI"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Target is leaked English reasoning text; Burmese button label completely missing"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "String truncated mid-sentence, no complete target delivered"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "grammar_morphology",
+      "issue": "Wrong lexical content: 'ဖုန်းနံပါတ်' (phone number) instead of password; 'at least one number' requirement omitted"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Semantic mismatch with source; misleading error text"
+    },
+    {
+      "id": "fmt_plural_unread",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'စာရွက်' means paper/documents, not messages; should be 'မက်ဆေ့ချ်' or 'စာ'"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote before %3$s dropped; stray closing quote present after %3$s"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Opening quote mispositioned outside <xliff:g> tag, breaking markup/quote pairing"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'လောလောဆယ် တက်လျက်ရှိသည်' is stilted literary register, not mobile UI microcopy; 'အွန်လိုင်း' or 'လက်ရှိအသုံးပြုနေသည်' expected"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'သိမ်းဆည်းထားပါ' is verbose/awkward; standard is 'သိမ်းဆည်းပါ' or 'ပြောင်းလဲမှုများ သိမ်းပါ'"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'...မှာ %s ကြာမြင့်ခဲ့ပြီ' is over-marked and unnatural for relative time; simpler '%s ကြာ ပြီးပြီ' pattern expected"
+    }
+  ],
+  "summary_notes": "Two strings (hint_email, dialog_discard_confirm) are total failures from English reasoning leakage, the most severe defect class. One mistranslation (err_password_rule introduces phone number), one truncated string (dialog_sync_conflict_long), and two quote-mark corruption cases (fmt_search_results, account_delete_xliff_fmt). Remaining strings are largely natural, polite, correct Myanmar script with intact placeholders; btn/dialog microcopy is idiomatic. | Two strings (hint_email, dialog_discard_confirm) are catastrophic: leaked English chain-of-thought instead of translations — content knockout regardless of deterministic token checks. err_password_rule is a semantic mistranslation (phone number, missing number requirement). Several register mismatches between written literary and colloquial styles; quotes/markup pairing broken in fmt_search_results and account_delete_xliff_fmt. Placeholder tokens themselves are mostly preserved. | Two catastrophic failures: hint_email and dialog_discard_discard_confirm (dialog_discard_confirm) ship raw English model chain-of-thought instead of translations — these are hard knockouts for script fidelity and usability. err_password_rule mistranslates 'password' as 'phone number' and drops a semantic requirement, a user-facing correctness failure. fmt_search_results and account_delete_xliff_fmt break quote balance around placeholders despite passing token checks. Remaining UI strings (btn_save, dialog_delete_account, markup_inline_link, fmt_named_tokens) are natural, polite, idiomatic Burmese with correct particles.",
+  "overall_score": 5.35,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 6 < 7.0 and script_fidelity 5 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 4,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 2,
+      "script_fidelity": 4,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 6,
+        "grammar_morphology": 7,
+        "script_fidelity": 6,
+        "placeholder_markup_integrity": 7
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 6
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 6,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 6
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:03:02.263Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

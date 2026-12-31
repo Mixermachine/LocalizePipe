@@ -1,0 +1,46 @@
+{
+  "target_tag": "hy",
+  "gemma_code": "hy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:38:33.494Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.16,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed critical placeholder integrity by altering floating-point specifier %.1f into integer %d. In addition, the output exhibits severe lexical degradation, context failures, and non-existent hallucinated words (e.g., 'Համբավերձ' for version, 'Հաշվեկրիթը' for account, 'սիրտիչը' for heart icon, and 'Միջնորդել' meaning mediate for retry).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    }
+  ],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "label_close_adj",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "btn_retry",
+    "markup_inline_link",
+    "hint_empty_favorite",
+    "fmt_update_release_notes"
+  ],
+  "summary_notes": "The model produces numerous fabricated words and severe semantic hallucinations, rendering key UI components unintelligible. Context disambiguation failed on spatial proximity, and standard Armenian numeral-noun agreement rules were violated. The placeholder corruption in fmt_filesize_float triggers an automatic knockout to NOT_RECOMMENDED."
+}

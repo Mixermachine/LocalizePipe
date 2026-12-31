@@ -1,0 +1,162 @@
+{
+  "target_tag": "bs",
+  "scores": {
+    "lexical_ui_naturalness": 7.9,
+    "grammar_morphology": 8.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.8
+  },
+  "pure_linguistic_score": 8.035,
+  "overall_score": 8.955,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward greeting",
+      "kind_class": "other",
+      "note": "The wording is understandable, but the placement of 'ponovo' makes this personalized welcome sound literal."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Gender slash",
+      "kind_class": "other",
+      "note": "The slash form 'pozvao/la' reads like a template in a user-facing activity feed."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Plural agreement",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the translation needs a Bosnian 'few' branch. As written, ordinary counts such as 2, 3 and 4 produce forms like '2 stavki' instead of '2 stavke'."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Example address typo",
+      "kind_class": "other",
+      "note": "The stray 'j' in 'imej' makes the example address look mistyped."
+    },
+    {
+      "row": 22,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Inconsistent future spelling",
+      "kind_class": "other",
+      "note": "The fused 'biće' is inconsistent with the Bosnian spelling 'bit će' used in row 43."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Literal legal phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "'Nastavljajući, slažete se' is understandable but stilted in a Bosnian consent footer. The bold markup is intact."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "'%d%% završeno' sounds like a literal English progress label; 'dovršeno' better expresses the degree of completion here."
+    },
+    {
+      "row": 30,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Register inconsistency",
+      "kind_class": "other",
+      "note": "The informal 'tvoja' is grammatical but switches away from the formal address used in other customer-facing messages."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Unclosed quotation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. The placeholder itself is intact."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Technical UI wording",
+      "kind_class": "other",
+      "note": "The fallback is understandable, but 'podrazumijevanu kvalitetu' is clunky here, and '320kbps' lacks a space between the value and unit."
+    },
+    {
+      "row": 41,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Wrong message type",
+      "kind_class": "other",
+      "note": "'Glasna poruka' means a loud message, not a voice message. The accessibility announcement should say 'glasovna poruka'."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Wrong action in overwrite warning",
+      "kind_class": "other",
+      "note": "Both choices are labeled 'Preuzmi' (Download), so the irreversible remote overwrite is attributed to the wrong action. 'Elementima od %2$d' also obscures that %2$d counts the items on this device."
+    }
+  ],
+  "summary_notes": "Most strings are usable Bosnian, and the format tokens and tags are intact. The main risks are the mislabeled upload action in the irreversible sync warning, the wrong wording for a voice message, and the missing Bosnian plural branch in the ICU string. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 3,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-02T14:31:03.910Z",
+  "judge_usage": {
+    "input": 3903,
+    "output": 1571,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 627,
+    "totalTokens": 5474,
+    "cost": {
+      "input": 0.007806,
+      "output": 0.015710000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.023516000000000002,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-9b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "3e0cf780c52fdd4c5398ebf5193b93392910a7b231a5b8732a97af54af553e27",
+  "translation_provenance": {
+    "model": "index-translate:9b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

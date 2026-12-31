@@ -1,0 +1,68 @@
+{
+  "target_tag": "so",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 8.15,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 6.8,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "id": "markup_inline_link",
+      "issue_type": "mistranslation",
+      "severity": "critical",
+      "description": "'Need help?' was translated as 'Maalgelin ma u baahan tahay?' ('Do you need investment?')."
+    },
+    {
+      "id": "err_password_rule",
+      "issue_type": "terminology",
+      "severity": "critical",
+      "description": "'Password' is translated as 'Kala-sarrayntu' ('Hierarchy/ordering') instead of 'Ereyga sirta ah'."
+    },
+    {
+      "id": "search_loading",
+      "issue_type": "lexical_choice",
+      "severity": "major",
+      "description": "'Searching…' is translated as 'Laaqiddo…' instead of standard 'Raadinayaa…' or 'Baadhayaa…'."
+    },
+    {
+      "id": "fmt_filesize_float",
+      "issue_type": "terminology",
+      "severity": "major",
+      "description": "'Download complete' uses 'Dhigista' ('depositing/placement') instead of 'Soo dejinta'."
+    },
+    {
+      "id": "legal_terms_html",
+      "issue_type": "grammar",
+      "severity": "major",
+      "description": "Ends with an incomplete dangling clause fragment ('...ee aan.')."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "issue_type": "grammar",
+      "severity": "minor",
+      "description": "'markaas kasta jooji karta' is ungrammatical; should be 'wakhti kasta waad joojin kartaa'."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "issue_type": "morphosyntax",
+      "severity": "minor",
+      "description": "Subject-verb agreement mismatch: 'waxay xidhayaa' should be feminine 'waxay xidhaysaa'."
+    },
+    {
+      "id": "lbl_optional",
+      "issue_type": "ui_naturalness",
+      "severity": "minor",
+      "description": "'Iyadoo aan loo baahnayn' is clumsy for a badge; standard UI convention is 'Ikhtiyaari'."
+    }
+  ],
+  "review_notes": "Tag and variable integrity is completely maintained, but the model suffers from severe lexical errors on core UI terms ('help' -> investment, 'password' -> hierarchy, 'download' -> depositing), along with several grammatical errors and dangling fragments."
+}

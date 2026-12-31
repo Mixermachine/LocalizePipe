@@ -1,0 +1,72 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:16:26.957Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 6.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Critical placeholder corruptions occurred across multiple strings, including hallucinating '%s', replacing float format specifiers with integer specifiers, and dropping named curly-brace tokens. Furthermore, the model exhibited catastrophic script contamination by outputting Devanagari text ('भाषा') inside dialog_lifecycle_warning alongside Arabic orthographic intrusions.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "search_loading",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%s]"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%d]"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%.2f,%.2f], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_named_tokens",
+    "fmt_currency_range",
+    "dialog_lifecycle_warning",
+    "markup_inline_link",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Urdu translations are disqualified by critical placeholder corruptions and severe script leakage of Devanagari ('भाषा'). Arabic spelling intrusions with ta marbuta ('مساعدة', 'قائمة') and unprompted religious greeting insertions further degrade reliability for mobile UI."
+}

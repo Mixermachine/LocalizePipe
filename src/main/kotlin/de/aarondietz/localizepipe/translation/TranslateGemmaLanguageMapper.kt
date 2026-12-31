@@ -1,5 +1,6 @@
 package de.aarondietz.localizepipe.translation
 
+import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
 import java.util.*
 
 object TranslateGemmaLanguageMapper {
@@ -10,15 +11,22 @@ object TranslateGemmaLanguageMapper {
         "ar-MA",
         "ber-Latn",
         "bjn-Arab",
+        "bjn-Latn",
+        "bm-Latn",
         "bm-Nkoo",
         "ccp-Latn",
+        "ckb",
+        "cnr-Cyrl",
+        "cnr-Latn",
         "crh-Latn",
         "fa-AF",
         "fr-CA",
         "grt-Latn",
         "hoc-Wara",
+        "iu-Cans",
         "iu-Latn",
         "ks-Deva",
+        "ku-Latn",
         "lif-Limb",
         "mni-Mtei",
         "ms-Arab",
@@ -28,12 +36,15 @@ object TranslateGemmaLanguageMapper {
         "pt-PT",
         "rhg-Latn",
         "sat-Latn",
+        "sd-Arab",
         "sd-Deva",
         "sr-Cyrl",
         "sr-Latn",
         "sw-KE",
         "sw-TZ",
+        "tk-Latn",
         "unr-Deva",
+        "uz-Latn",
         "xsr-Tibt",
         "zh-CN",
         "zh-TW",
@@ -46,10 +57,11 @@ object TranslateGemmaLanguageMapper {
         "zh-HK" to "zh-TW",
         "zh-MO" to "zh-TW",
         "zh-Hant" to "zh-TW",
+        "cnr-ME" to "cnr-Latn",
     )
 
     fun supportedLocaleTagsForUi(): List<String> {
-        return (Locale.getISOLanguages().toSet() + supportedExactTags)
+        return (Locale.getISOLanguages().toSet() + supportedExactTags + LanguageRecommendationRegistry.knownTags())
             .sorted()
     }
 
@@ -66,15 +78,15 @@ object TranslateGemmaLanguageMapper {
 
     fun toGemmaCode(localeTag: String): String? {
         val trimmed = localeTag.trim()
-        if (trimmed.matches(Regex("[a-z]{3}_[A-Za-z]{4}"))) {
-            // Keep existing NLLB-style codes usable for backward compatibility.
-            return trimmed
-        }
-
         val normalizedTag = normalizeTag(trimmed)
         byExactTag[normalizedTag]?.let { return it }
         if (supportedExactTags.contains(normalizedTag)) {
             return normalizedTag
+        }
+
+        if (trimmed.matches(Regex("[a-z]{3}_[A-Za-z]{4}"))) {
+            // Keep existing NLLB-style codes usable for backward compatibility.
+            return trimmed
         }
 
         val locale = Locale.forLanguageTag(normalizedTag)

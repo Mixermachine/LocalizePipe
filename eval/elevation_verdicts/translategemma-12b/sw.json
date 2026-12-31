@@ -1,0 +1,37 @@
+{
+  "target_tag": "sw",
+  "gemma_code": "sw",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:55:56.629Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered language drift by injecting Spanish ('Campo') into validation errors. Furthermore, it demonstrated critical lexical and contextual failures: translating 'Close' (proximity) as 'Funga' (verb to shut), 'Searching…' as 'Inasafirishwa…' (being transported/shipped), 'Optional' as 'Tafadhali' (please), 'views' as 'matarajio' (expectations), 'items' as 'Vitabu' (books), and translating both 'Upload' and 'Download' as 'Pakua' in the sync conflict dialog.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_update_release_notes",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations suffer from foreign language contamination (Spanish 'Campo') and critical semantic hallucinations across core UI actions and telemetry. Noun class agreements frequently mismatch (e.g., class 5/6 nenosiri paired with class 9 concord iwe, active imetuma instead of passive imetumwa). Severe UI context disambiguation failures render the localized interface misleading and unsafe for production."
+}

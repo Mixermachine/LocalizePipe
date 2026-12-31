@@ -1,0 +1,31 @@
+{
+  "target_tag": "sw",
+  "gemma_code": "sw",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:33:58.156Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from notable semantic calques (translating input 'field' as 'uwanja' [sports pitch]), broken status microcopy ('Haija kwenye mtandao'), stem stuttering ('Ilisasasishwa'), and noun class agreement errors ('nenosiri ... iwe'). Additionally, numeric word order follows English syntax rather than Swahili noun-numeral ordering.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model correctly disambiguated button and proximity meanings of 'Close' and maintained ICU markup. However, quality degrades on standard mobile microcopy with literal translations like 'uwanja', noun class concord mismatches, and grammatical inaccuracies in relative clauses and negation."
+}

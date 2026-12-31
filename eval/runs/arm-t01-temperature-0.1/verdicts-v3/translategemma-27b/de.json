@@ -1,0 +1,98 @@
+{
+  "target_tag": "de",
+  "scores": {
+    "lexical_ui_naturalness": 8.9,
+    "grammar_morphology": 9.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.4
+  },
+  "pure_linguistic_score": 9.17,
+  "overall_score": 9.39,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "The timestamp is understandable, but „Vor %s aktualisiert“ is more natural and concise."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "Currency symbol replaced",
+      "note": "The source $ was replaced with €, changing the currency rather than merely moving the symbol. The %s token is intact."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward status wording",
+      "note": "The subjectless „Synchronisiere…“ reads like a command or an unfinished first-person sentence rather than a neutral progress status."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Playback condition mistranslated",
+      "note": "„Mischung“ is not the music UI term for a mix, and „während eines Radiosenders“ fails to say that the restriction applies while radio or a mix is playing."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "Incorrect gender and case",
+      "note": "„Nach einer 320-kbps-Audiostream“ is ungrammatical: „Audiostream“ is masculine, and „nach“ requires the dative „einem“."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "kind": "Destructive-action ambiguity",
+      "note": "„Gelöscht“ can imply that the account itself will be deleted, whereas the source says only that it will be removed from the named app. Both XLIFF tags are intact."
+    }
+  ],
+  "summary_notes": "Most strings are concise and idiomatic, with consistent formal address where needed. Format specifiers, markup, and script are preserved; row 24 changes the currency. No deductions were made for number agreement on the six single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 4,
+    "minor": 2
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T07:42:41.556Z",
+  "judge_usage": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokens": 0,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-27b",
+  "prompt_version": "v2-rows-and-context"
+}

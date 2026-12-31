@@ -1,0 +1,41 @@
+{
+  "target_tag": "sw-TZ",
+  "gemma_code": "sw-TZ",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:17:55.264Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation dropped the required '#' placeholder in 'fmt_icu_items', triggering an automatic knockout. Linguistically, the model exhibits severe lexical hallucinations and non-existent words (e.g., 'kujarua' for retry, 'kujiaribia' in permission requests, 'ukitoshukaa' in settings), mistranslates crucial domain terms ('hesabu' for user account, 'mwepesi sasa' for active now), and confuses critical directional actions ('Pakua' for upload alongside 'Pakua Chini' for download).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "btn_retry",
+    "lbl_optional",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model failed ICU placeholder validation by dropping the numeric token '#' in plural expansions. It also produced severe semantic errors, including translating 'account' as 'calculation' ('hesabu'), 'active' as 'nimble' ('mwepesi'), and creating broken neologisms like 'kujarua' and 'kujiaribia'. These critical UX flaws render the output unsuitable for production."
+}

@@ -1,0 +1,278 @@
+{
+  "ruleVersion": "blocklist-v1",
+  "at": "2026-12-06T11:57:50.797Z",
+  "rule": {
+    "unit": "(model family, language tag)",
+    "qualifyingGeneration": "complete verdict, N=44, ok=0, m=0, abstention U/N <= 0.25, not dry or simulated",
+    "threshold": "block when at least 4 distinct qualifying generations exist AND no generation ever produced ok>0. Generations are counted by translation_sha256 across all runs, never by verdict-directory count: staged and carried verdicts reuse one translation.",
+    "scope": "translation scheduling only. A completed cell is always reused. Probing a blocked pair requires --allow-blocked=family:tag.",
+    "operationalExclusion": "host startup, VRAM, network and token-repeat aborts are recorded separately and never count toward a capability block"
+  },
+  "blocked": [
+    {
+      "family": "translategemma-12b",
+      "tag": "bm-Nkoo",
+      "decision": "blocked",
+      "reason": "no generation ever produced a usable row; every qualifying generation scored ok=0",
+      "qualifyingGenerations": 7,
+      "generationsEver": 7,
+      "maxOkEver": 0,
+      "evidence": [
+        {
+          "run": "regen-2026-12-04",
+          "translationSha256": "3f40d262e567e0bc2919dac0ef3167d17ba054959dbc9b1eece4d95f33918f83",
+          "instrumentSha256": "4916a343ddcf732e",
+          "promptSha256": "661be6ad7ea14985dd4e961360742f0a09f89a35562fde23e9bc30cdb7a86ed4",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 1
+        },
+        {
+          "run": "steering-phase2b-A2",
+          "translationSha256": "769d6c3979ab046274c788c41ac6a126429d55bc6a995d49ac2180e42510babd",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "755db47ff1b745283cf97cb431eb8e602a449584f0bba9ac5f623dad4159fda6",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 1
+        },
+        {
+          "run": "steering-phase2c-A45",
+          "translationSha256": "1c84a90ad71bcbf506b9f239085a1d3bb627924c600c73eb83ddebf4208d5387",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "468f965570f31e7a360dd3e8a39454494efadfbf8cb2260cb147c22b7d397bf4",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2c-A60",
+          "translationSha256": "e8b7e0771acab96737e5f3ab3d36ce754ae74eb0d0c71ee744e97cf9bdb59fe9",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "0399ba920a2c11577d735b43c124a775d6a7932e9a5c9255d3d627e1f52b0e2e",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 3
+        },
+        {
+          "run": "steering-phase2d-A0r2",
+          "translationSha256": "44f084382d96ed7d6291582764b906775a3bb333b6de3539f241038da4943ca7",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "fc7a4e2ae35dcdc8322aee2d832e5c53b7bb93e689f2274418ff03ab6cd8d13a",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2d-A1",
+          "translationSha256": "bdaaa43dc323e04a14c378c10a5309d8319cb3a919c02c647d317095f0030906",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "25e1f4e9e3e4c15c80bd37826c14d90334812be9e1d1c168d8bb43965586a3d6",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2d-A3",
+          "translationSha256": "1aba577e9b62f3aaaadbcb52eb3eedb46d9ab068fbe3183266802ed712fbd78f",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "15214c0008fc795f41d1f4c19137caef825023b5c2a64bee216b03d848018972",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 1
+        }
+      ]
+    },
+    {
+      "family": "translategemma-12b",
+      "tag": "hoc-Wara",
+      "decision": "blocked",
+      "reason": "no generation ever produced a usable row; every qualifying generation scored ok=0",
+      "qualifyingGenerations": 7,
+      "generationsEver": 7,
+      "maxOkEver": 0,
+      "evidence": [
+        {
+          "run": "regen-2026-12-04",
+          "translationSha256": "ec766ec772f6d1aa1e897ca9e50449a7a33b715231c1bf7d40a87a0585913d20",
+          "instrumentSha256": "4916a343ddcf732e",
+          "promptSha256": "c5b8c55ee25c3bce72b20190fbea973e637871809abf242fca102316eefe98b1",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2b-A2",
+          "translationSha256": "bc26c23d92b7c7f3cb1203202d1fb798e43a118497781054cf619fd3905c892a",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "a981ec13d2c9707139c769faa2c2e662279dc68b2916b80ff3d3b86857d8045f",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 3
+        },
+        {
+          "run": "steering-phase2c-A45",
+          "translationSha256": "5b5336c3cbe29cb3b8217609fae5bfac4ff312add2bf68effdda098903858ae6",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "8e18789b18ac5514d18dd9daf9a59137158b2158f82db010ec97a52395ac10ff",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 3
+        },
+        {
+          "run": "steering-phase2c-A60",
+          "translationSha256": "47626036ec370b2d615bddd64b633b8671fbd7239058ee6f9c393055ff1da775",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "027045e0a34ca268772776e0bcc7bd7259236daceb11a016793e0e68185642a4",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 2
+        },
+        {
+          "run": "steering-phase2d-A0r2",
+          "translationSha256": "4ac452002e92726b9df795c49c087452ede223444002adb1c65f78dcfab9e90a",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "f8695be66227c230c67fc5fe1fba75f6d25ca359084f50755fe9ce622941fbe2",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 2
+        },
+        {
+          "run": "steering-phase2d-A1",
+          "translationSha256": "1a1c3cc8531c95dd03ebf531fbc5669216999497197e8a2cdd3be4f98db0026c",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "d675e9709776d38a939c343f5ff3cc1845fd1a1847f92030173619c17bc5c748",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 5
+        },
+        {
+          "run": "steering-phase2d-A3",
+          "translationSha256": "65f7fc74782a086ee284dae80907b00b7b8fd3c0ed8c8ffcd23dc8b7726792c4",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "0ea295e9ae162045e50df46f14418204624dd5395290920759ad02a75f2c9dc9",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 4
+        }
+      ]
+    },
+    {
+      "family": "translategemma-27b",
+      "tag": "bm-Nkoo",
+      "decision": "blocked",
+      "reason": "no generation ever produced a usable row; every qualifying generation scored ok=0",
+      "qualifyingGenerations": 4,
+      "generationsEver": 4,
+      "maxOkEver": 0,
+      "evidence": [
+        {
+          "run": "regen-2026-12-04",
+          "translationSha256": "96b3366fd3af11afb8c5179db89b7f4762f10e5bc875056badb50b42d6ac83df",
+          "instrumentSha256": "4916a343ddcf732e",
+          "promptSha256": "0c677d12d5baba22bdbe2e3bb1d2faa4bfb8dfc6613db9363ccb2474416d55db",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2b-A2",
+          "translationSha256": "ad00e43a3b8cdc43a40aecb4628c498c6c09837b168df7abf6244a64c011ed5d",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "908a0153ee0b7baf45c8c8ddd27dd4dbdc74becc3d5bf37cc452634b114c09e6",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2d-A0r2",
+          "translationSha256": "6ba749f3e1b4d174783d03e82cfabdb82714e058fdf1b8d217d5808e12a8a427",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "2d1cf19bec3ec7c08a27bc4d51985bfdd133c763f68719189a8385277c19e624",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        },
+        {
+          "run": "steering-phase2d-A1",
+          "translationSha256": "b3e19ebfd6825c481d1a67879f9e0b32decd6af5bcb54b1118c4a52d6faaf5b9",
+          "instrumentSha256": "ec907e04beca07b5",
+          "promptSha256": "316dcc507ec12cdf999bae0f1d26867459126581378701639e7c1b0577aa2663",
+          "promptVersion": "v3-rows-status",
+          "N": 44,
+          "ok": 0,
+          "m": 0,
+          "U": 0
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "family": "translategemma-12b",
+      "tag": "ks-Deva",
+      "reason": "meets the generation threshold but produced usable rows somewhere, so the failure is profile-specific",
+      "qualifyingGenerations": 4,
+      "generationsEver": 7,
+      "maxOkEver": 3
+    },
+    {
+      "family": "translategemma-27b",
+      "tag": "ho",
+      "reason": "meets the generation threshold but produced usable rows somewhere, so the failure is profile-specific",
+      "qualifyingGenerations": 4,
+      "generationsEver": 6,
+      "maxOkEver": 40
+    },
+    {
+      "family": "translategemma-27b",
+      "tag": "hoc-Wara",
+      "reason": "only 2 qualifying generations; the other two had 16 and 22 uncertain rows of 44, so the judge declined rather than the model failing",
+      "qualifyingGenerations": 2,
+      "generationsEver": 4,
+      "maxOkEver": 0
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "bm-Latn",
+      "reason": "operational: two attempts aborted on a token-repeat loop and none succeeded; two attempts is below the threshold and an abort is not a capability finding",
+      "qualifyingGenerations": 0,
+      "generationsEver": 0,
+      "maxOkEver": 0
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "grammar_morphology",
+      "issue": "Elision error 'la ébauche' should be 'l'ébauche'; also 'Supprimer' is wrong verb for 'Discard'."
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Corrupted placeholder '%$s' (transposed $%s); currency symbol dropped."
+    },
+    {
+      "id": "fmt_percent_progress",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Literal '%' rendered as '%d %' — escaped '%%' convention corrupted; shows '100 %' style breakage."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "script_fidelity",
+      "issue": "Raw English chain-of-thought leaked as target text; no French translation produced."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "<xliff:g> markup stripped from output, losing inline tags."
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "script_fidelity",
+      "issue": "Raw English reasoning leaked; translation truncated mid-sentence, no French output."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Raw English chain-of-thought leaked; no usable translation."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "script_fidelity",
+      "issue": "Raw English reasoning leaked; truncated before any French output."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Raw English reasoning leaked; truncated before French output."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "script_fidelity",
+      "issue": "Raw English reasoning leaked; truncated before French output."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Missing closing quotation mark after %3$s — unbalanced quotes."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Lost 'e.g.' semantics; rendered as a bare example address instead of a hint (should be 'ex. nom@exemple.com')."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "grammar_morphology",
+      "issue": "'la ébauche' — wrong elision; should be 'l'ébauche'"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "script_fidelity",
+      "issue": "Target contains full English reasoning-chain spill; no valid French translation produced"
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning spill; translation truncated before final output"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning spill; no French output"
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning spill; no French output"
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning spill; no French output"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "script_fidelity",
+      "issue": "Reasoning spill; no French output"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "'%$s' malformed — placeholder corrupted (transposed % and $)"
+    }
+  ],
+  "summary_notes": "Five strings (paywall_subscription_pricing, fmt_percent_progress, crypto_e2ee_identity_reset, account_delete_xliff_fmt, dialog_sync_conflict_long) suffered confirmed slot corruption, including placeholder transposition, lost %% escaping, stripped xliff:g tags, and two full chain-of-thought leaks replacing the translation. Four additional strings (dialog_permission_location, btn_retry, dialog_discard_confirm, dialog_lifecycle_warning) leaked raw English reasoning with truncated output. Remaining clean strings show natural, idiomatic French with correct placeholder handling and proper typographic conventions (French spacing before punctuation, guillemets). | Core UI strings (btn_save, toggle_notif, nav_close_verb, legal_terms_html, fmt_icu_items, fmt_duration_split) are solid, idiomatic French with correct agreement. However, five strings (dialog_permission_location, btn_retry, dialog_discard_confirm, dialog_lifecycle_warning, crypto_e2ee_identity_reset, dialog_sync_conflict_long) suffered catastrophic reasoning-chain spill instead of translation output, and three placeholder/markup corruptions exist (paywall %$s, fmt_percent_progress %% loss, xliff tags stripped). 'la ébauche' is a clear morphology error. Placeholder integrity is the weakest dimension. | Six strings delivered reasoning-chain English instead of translations (dialog_permission_location, btn_retry, dialog_discard_confirm, dialog_lifecycle_warning, crypto_e2ee_identity_reset, dialog_sync_conflict_long), a catastrophic fluency failure. Slot report confirmed: paywall_subscription_pricing, fmt_percent_progress, crypto_e2ee_identity_reset, account_delete_xliff_fmt, dialog_sync_conflict_long all corrupt placeholders/markup. One grammar elision error (btn_discard 'la ébauche'). Otherwise clean translations are natural and idiomatic.",
+  "overall_score": 4.4,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0 and script_fidelity 8 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 5,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 3,
+      "grammar_morphology": 0,
+      "script_fidelity": 5,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 6,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 7,
+        "grammar_morphology": 6,
+        "script_fidelity": 8,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 6,
+        "script_fidelity": 9,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:51:14.875Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

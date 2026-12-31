@@ -1,0 +1,122 @@
+{
+  "target_tag": "av",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 43,
+        "major": 0,
+        "minor": 1,
+        "uncertain": 0
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 43,
+    "M": 0,
+    "m": 1,
+    "U": 0,
+    "score": 0.11,
+    "veto": true,
+    "veto_source": "judge",
+    "uncertain_share": 0
+  },
+  "defect_counts": {
+    "critical": 43,
+    "major": 0,
+    "minor": 1,
+    "uncertain": 0
+  },
+  "code_totals": {},
+  "wrong_language_rows": 43,
+  "veto_sources": {
+    "judge_rows": 43,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "language_confidence": 10,
+  "deterministic_findings": [
+    {
+      "row": 25,
+      "id": "legal_terms_html",
+      "issues": [
+        {
+          "type": "tag-count-mismatch",
+          "expected": 4,
+          "actual": 2
+        },
+        {
+          "type": "tag-mismatch",
+          "index": 1,
+          "expected": "<b>",
+          "actual": "</b>"
+        }
+      ]
+    },
+    {
+      "row": 44,
+      "id": "dialog_sync_conflict_long",
+      "issues": [
+        {
+          "type": "positional-index-mismatch",
+          "expected": [
+            "1",
+            "2"
+          ],
+          "actual": [
+            "2"
+          ]
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true,
+    "note": "pi exposes no temperature flag; the provider default was used"
+  },
+  "dry": false,
+  "timestamp": "2026-12-02T21:19:28.547Z",
+  "judge_usage": {
+    "input": 3534,
+    "output": 421,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 241,
+    "totalTokens": 3955,
+    "cost": {
+      "input": 0.007068,
+      "output": 0.00421,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.011278,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "verdict_schema_version": 3,
+  "policy_sha256": "20bc82464eb886ea366e5f2b38988cd11a8dc651b3179eb1e7e1b5dc2c32d81f",
+  "instrument_sha256": "402d34449254e88b",
+  "translation_sha256": "abc0ab5bd8ab1bfcc24d0f7df915f652d0003e3198cd2cab7ca12e1f581abb4c",
+  "translation_provenance": null
+}

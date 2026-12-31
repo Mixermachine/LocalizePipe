@@ -1,0 +1,21 @@
+{
+  "run": "regen-2026-12-04",
+  "temperature": 0,
+  "note": "Parallel 35b: the GPU host joins the same run queue at concurrency 4 while the local machine keeps its CPU-only -opt profile at concurrency 1. Cells are claimed atomically, so the two machines split the family instead of duplicating it. Each cell's meta records host, model and concurrency, so the report can separate the two profiles.",
+  "claimTtlMinutes": 30,
+  "workers": {
+    "gpu": {
+      "enabled": true,
+      "host": "192.168.178.41",
+      "port": 11434,
+      "direction": "start",
+      "families": [
+        {
+          "id": "index-translate-35b",
+          "model": "index-translate:35b",
+          "concurrency": 4
+        }
+      ]
+    }
+  }
+}

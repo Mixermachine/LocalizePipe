@@ -1,0 +1,196 @@
+{
+  "target_tag": "af",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.3
+  },
+  "pure_linguistic_score": 7.84,
+  "overall_score": 8.71,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 1,
+      "severity": "major",
+      "kind": "Wrong action",
+      "note": "The button says to send the changes rather than save them."
+    },
+    {
+      "row": 2,
+      "severity": "major",
+      "kind": "Wrong action",
+      "note": "“Maak konsep uit” does not idiomatically tell the user to discard the draft."
+    },
+    {
+      "row": 4,
+      "severity": "minor",
+      "kind": "Imprecise stock status",
+      "note": "“Beskikbaar” is usable on a catalog badge but does not specifically say the product is in stock."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "“Nou aktief” reads more naturally as a presence label."
+    },
+    {
+      "row": 8,
+      "severity": "major",
+      "kind": "Wrong sense",
+      "note": "“Sluit” is the action of closing something, not a label for proximity."
+    },
+    {
+      "row": 11,
+      "severity": "major",
+      "kind": "Wrong attribution",
+      "note": "“Gepubliseer deur” identifies who published the video, not who uploaded it."
+    },
+    {
+      "row": 12,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "The invitation is understandable, but the phrase beginning with “na” reads more naturally before “genooi” in this notification."
+    },
+    {
+      "row": 14,
+      "severity": "major",
+      "kind": "Wrong technical term",
+      "note": "“Afskrif” means a copy, not a download."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "Awkward timestamp phrasing",
+      "note": "The elapsed-time phrase reads more naturally before “opgedateer”."
+    },
+    {
+      "row": 17,
+      "severity": "major",
+      "kind": "Broken syntax",
+      "note": "“Oorbly” cannot stand as the final uninflected verb in this standalone status line; a compact label can end in “oor”."
+    },
+    {
+      "row": 18,
+      "severity": "critical",
+      "kind": "Untranslated display text",
+      "note": "The ICU syntax is intact, but both branches display English rather than Afrikaans."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "kind": "Missing example cue",
+      "note": "The email address is intact, but the explicit “e.g.” cue was omitted."
+    },
+    {
+      "row": 24,
+      "severity": "minor",
+      "kind": "Awkward pricing copy",
+      "note": "“Kan enige tyd kanselleer” is a clipped clause without a subject and reads awkwardly next to the price."
+    },
+    {
+      "row": 25,
+      "severity": "critical",
+      "kind": "placeholder_or_markup",
+      "note": "Both opening bold tags are malformed as `<b\">`; the matching closing tags are intact.; tag-mismatch"
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "Stilted action label",
+      "note": "“Herprobeer” is understandable, but “weer te probeer” is more natural in this prompt."
+    },
+    {
+      "row": 32,
+      "severity": "major",
+      "kind": "Broken syntax",
+      "note": "The final “oorbly” does not work grammatically in this standalone duration label."
+    },
+    {
+      "row": 33,
+      "severity": "major",
+      "kind": "Missing support destination",
+      "note": "The link asks the user to get in touch but omits that it leads to support."
+    },
+    {
+      "row": 34,
+      "severity": "major",
+      "kind": "Wrong action",
+      "note": "“Verwysings” means references and does not tell the user they can continue editing."
+    },
+    {
+      "row": 37,
+      "severity": "major",
+      "kind": "Wrong release terminology",
+      "note": "“Vrylating” is the wrong sense of release for a software update."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Misleading disabled state",
+      "note": "“Deaktiveer” reads as an instruction to disable something rather than a description of an unavailable action. “Mengspeler” also misidentifies a mix as a player."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Omitted scope",
+      "note": "The fallback remains clear, but the description no longer explicitly says the app searches online."
+    },
+    {
+      "row": 42,
+      "severity": "minor",
+      "kind": "Awkward reset terminology",
+      "note": "“Teruggeset” is understandable, but “teruggestel” is more standard in this technical alert."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Database mistranslation",
+      "note": "“Basisdata” does not mean database, obscuring what has diverged from the server. The opening “n” also lacks its apostrophe."
+    }
+  ],
+  "summary_notes": "Many routine labels and prompts are clear, and format tokens, currency symbols, and named variables are preserved. The main weaknesses are incorrect action labels, technical word choices, English display text in the ICU branches, and malformed bold tags. No count-agreement penalties were applied to the single-form rows.",
+  "defect_counts": {
+    "critical": 2,
+    "major": 12,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "2 critical defect(s) on row(s) 18, 25 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T10:31:29.568Z",
+  "judge_usage": {
+    "input": 3837,
+    "output": 1794,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5631,
+    "cost": {
+      "input": 0.007673999999999999,
+      "output": 0.01794,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.025614,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

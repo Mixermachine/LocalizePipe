@@ -1,0 +1,31 @@
+{
+  "target_tag": "sk",
+  "gemma_code": "sk",
+  "eval_model": "translate-hy30b:latest",
+  "eval_model_slug": "translate-hy30b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:58:27.052Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality drops due to an ungrammatical verb form ('skúsali' instead of 'skúsili'), a critical pronoun typo ('vajej' instead of 'vašej' in permission prompt), an unprompted hallucinated phrase ('na stiahnutie' appended to a generic duration counter), inconsistent register mixing informal 'Ahoj' with formal 'Vaša', and missing diacritics ('Povolte').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_relative_time",
+    "hint_email",
+    "dialog_permission_location",
+    "btn_retry",
+    "fmt_named_tokens",
+    "fmt_duration_split",
+    "hint_empty_favorite"
+  ],
+  "summary_notes": "Disambiguation of polysemous words like 'Close' is handled accurately, and technical markup is preserved. However, the set is compromised by noticeable morphological errors, clunky microcopy phrasing, context hallucination, and typos in system dialogs."
+}

@@ -1,0 +1,31 @@
+{
+  "target_tag": "sn",
+  "gemma_code": "sn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:01:05.156Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.36,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from critical semantic mistranslations of core mobile UI terminology: 'cancel' was translated as 'rambidza' (to forbid/prohibit), 'allow' as 'ongorora' (to inspect/examine), and 'characters' as 'mazita' (names). In addition, 'Welcome back' produced a fabricated verb form ('Unotokuzororwa'), and polysemy failures produced nonsense like 'Nokuramba uchiramba' (By continuing to refuse) for 'By continuing'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "status_active",
+    "err_password_rule",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Basic noun class agreement and standard dialog syntax are maintained in simpler strings. However, severe semantic misfires on functional UI verbs ('cancel', 'allow') and garbled idiomatic phrases make the output unreliable without human post-editing."
+}

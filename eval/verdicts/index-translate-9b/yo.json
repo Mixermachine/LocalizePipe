@@ -1,0 +1,30 @@
+{
+  "target_tag": "yo",
+  "gemma_code": "yo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:11:13.306Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.45,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to script contamination (Ethiopic 'ግ' injected into Latin text), context prompt leakage in err_password_rule, and critical lexical errors such as translating 'unread' as 'unwashed' (wẹ̀) and 'app' as 'bag/pocket' (àpò).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "The model suffered an Ge'ez script contamination defect in dialog_permission_location and leaked context instructions into err_password_rule. Furthermore, multiple critical semantic errors occur across UI strings, including mistranslating 'unread' as 'unwashed' and 'app' as 'àpò' (bag)."
+}

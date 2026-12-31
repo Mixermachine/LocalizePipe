@@ -1,0 +1,41 @@
+{
+  "target_tag": "uz-Latn",
+  "gemma_code": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:55:04.900Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.21,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from multiple critical lexical mistranslations and UI terminological breakdowns. Key software terms are severely corrupted: 'Offline' was rendered as 'Chiqarilgan' (released/ejected), 'Download' as 'Yutilish' (swallowing/ingestion), 'Release' as 'Nishonga olish' (targeting/aiming), 'Draft' as non-existent 'Rasmani', and 'Are you sure?' as 'Siz ishonchlisiz?' (Are you trustworthy?). In conflict dialogs, both 'Upload' and 'Download' were translated identically as 'Yuklab olish', making the interface unusable, accompanied by an unclosed HTML tag in markup.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % b"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "search_loading",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_required",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Latin script adherence is generally solid, but domain vocabulary exhibits severe mistranslations of basic UI concepts. In particular, network states, downloads, release metadata, and confirmation questions convey incorrect or nonsensical meanings. Placeholder integrity issues and a broken HTML tag further degrade production readiness."
+}

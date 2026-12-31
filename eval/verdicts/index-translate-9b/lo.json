@@ -1,0 +1,52 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:04:38.496Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.25,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model suffered critical prompt context leaks in multiple strings (err_password_rule and dialog_delete_account prepending metadata descriptions into the output), dropped positional placeholder %1$s in fmt_bidi_remaining, truncated ICU syntax in fmt_icu_items, produced severe lexical mistranslations (translating form input 'field' as sports stadium 'ສະໜາມ', and 'draft' as drawing 'ບົດແຕ້ມ'), and hallucinated garbled phrasing in onboarding and paywall strings.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_bidi_remaining",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%2$d"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%2$d]"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The translation set is severely degraded by prompt context leaking directly into dialog and error messages. Variable tokens and ICU constructs were corrupted or dropped. Multiple UI strings contain ungrammatical or garbled phrasing alongside comical literal mistranslations like rendering form field as an athletic arena."
+}

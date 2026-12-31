@@ -1,0 +1,33 @@
+{
+  "target_tag": "xh",
+  "gemma_code": "xh",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:05:22.339Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.8,
+    "grammar_morphology": 5.9,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.29,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Critical lexical mistranslations and hallucinations throughout key UI components: 'subscriptions' was translated as 'iintshaba' (enemies), 'cancel anytime' became 'khawuleza nanini na' (hurry anytime), 'messages' was corrupted to 'amamali', and 'Delete' became the non-word 'Ubusiya'. Additionally, relative time hallucinated years ('kwiminyaka'), and 'enter' was calqued with the intransitive verb 'ngena'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "status_offline",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While simple system labels and placeholder structures remain intact, several critical UI strings suffer severe lexical failures. High-stakes dialogs contain catastrophic hallucinations, such as rendering subscriptions as 'enemies' and cancel as 'hurry'. The model cannot be trusted for production UI microcopy without comprehensive human post-editing."
+}

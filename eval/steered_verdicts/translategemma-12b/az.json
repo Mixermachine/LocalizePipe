@@ -1,0 +1,37 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:50:01.843Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 7,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 6.67,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translations exhibit severe lexical misinterpretations (translating 'draft' as 'tərz' and inventing 'sərrəyə' for queue), markup corruption (unclosed tag '</a', doubled percent signs '%%.2f'), and critical UI collision where both 'Upload' and 'Download' are translated as 'Yüklə'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "dialog_permission_location",
+    "legal_terms_html",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard system messages and noun declensions with placeholders are handled competently, several critical UI strings suffer from severe mistranslation. Crucially, conflating 'Upload' and 'Download' into the same term ('Yüklə') poses serious UX risk in data conflict dialogs. Markup and placeholder defects further reduce reliability."
+}

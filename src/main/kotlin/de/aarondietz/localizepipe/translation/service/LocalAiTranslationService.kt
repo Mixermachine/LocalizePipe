@@ -2,12 +2,24 @@ package de.aarondietz.localizepipe.translation.service
 
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.progress.ProcessCanceledException
+import de.aarondietz.localizepipe.generated.SteeringGenerated
+import de.aarondietz.localizepipe.model.LanguageRecommendationRegistry
+import de.aarondietz.localizepipe.model.LocaleDisplayUtil
+import de.aarondietz.localizepipe.model.SeverityEvaluator
 import de.aarondietz.localizepipe.model.RowStatus
 import de.aarondietz.localizepipe.model.StringEntryRow
+import de.aarondietz.localizepipe.scan.InstructionMode
 import de.aarondietz.localizepipe.scan.LanguageSettings
+import de.aarondietz.localizepipe.scan.LocalizePipeSettings
+import de.aarondietz.localizepipe.settings.OllamaModelAvailabilityChecker
 import de.aarondietz.localizepipe.settings.OllamaRuntimeMode
-import de.aarondietz.localizepipe.settings.TranslationProviderType
+import de.aarondietz.localizepipe.settings.RoutingMode
+import de.aarondietz.localizepipe.settings.TranslateGemmaSizingGuide
 import de.aarondietz.localizepipe.settings.TranslationSettingsService
+import de.aarondietz.localizepipe.translation.InstalledModels
+import de.aarondietz.localizepipe.translation.BatchPhase
+import de.aarondietz.localizepipe.translation.BatchState
+import de.aarondietz.localizepipe.translation.ModelRouting
 import de.aarondietz.localizepipe.translation.TranslateGemmaLanguageMapper
 import de.aarondietz.localizepipe.translation.TranslationOutputValidator
 import de.aarondietz.localizepipe.translation.ValidationError
@@ -27,6 +39,23 @@ import java.util.concurrent.TimeoutException
 
 class LocalAiTranslationService(
     private val settings: TranslationSettingsService,
+    /**
+     * E-2: installed models. Unknown by default so an unreachable Ollama never blocks a mode.
+     */
+    private val installedModelsProvider: () -> InstalledModels = { InstalledModels.Unknown },
+    /**
+     * E-5: unload a model the batch no longer needs. Injected so tests can record the calls, and
+     * so nothing here silently depends on Ollama evicting a model on its own.
+     */
+    private val modelUnloader: ((String) -> Unit)? = null,
+    /**
+     * The language a run translates FROM.
+     *
+     * Declared last so `LocalAiTranslationService(settings) { tag }` binds here, and passed by name
+     * at every call site anyway: while this sat in the middle, that trailing lambda bound to
+     * [modelUnloader] instead and the provider silently fell back to the settings' own tag - a bug
+     * the compiler reported only as "Expression is unused".
+     */
     private val sourceLocaleTagProvider: () -> String = { settings.sourceLocaleTag() },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -37,20 +66,93 @@ class LocalAiTranslationService(
         onRowTranslated: (translatedRow: StringEntryRow) -> Unit = {},
         shouldCancel: () -> Boolean = { false },
         languageSettings: Map<String, LanguageSettings> = emptyMap(),
+        /** Per-root settings keyed by resourceRootPath; never merge one root's values into another. */
+        languageSettingsByRoot: Map<String, LocalizePipeSettings> = emptyMap(),
+        /** Model-by-model lifecycle for the UI: queued, loading, generating, done. */
+        onBatchState: (List<BatchState>) -> Unit = {},
     ): List<StringEntryRow> {
         checkCanceled(shouldCancel)
         val sourceLangCode = TranslateGemmaLanguageMapper.toGemmaCode(sourceLocaleTagProvider()) ?: "eng_Latn"
         val mutableRows = rows.toMutableList()
+        fun settingsForRow(row: StringEntryRow): LanguageSettings? =
+            languageSettingsByRoot[row.resourceRootPath]?.languages?.get(row.localeTag) ?: languageSettings[row.localeTag]
+
+        // D10: infeasible/absent model blocks translation instead of silently substituting one.
+        // Progress is still reported per row: returning without a single callback made the tool
+        // window report "0 written, N errors" with the actionable text visible nowhere but the
+        // per-row message (gate review 6, recorded gap closed here).
+        //
+        // A hybrid resolves per language and never uses the configured model, so requiring one
+        // here refused translation on exactly the sub-16 GB machines the hybrids exist for
+        // (gate review 7, finding 1).
+        val routingMode = settings.routingMode
+        val needsConfiguredModel = routingMode == RoutingMode.SPECIFIC
+        val activeModel = settings.activeModel()
+        if (needsConfiguredModel && activeModel.isNullOrBlank()) {
+            val message = "No model selected. Open Settings › LocalizePipe and pick a model; " +
+                "${TranslateGemmaSizingGuide.MINIMUM_RECOMMENDED_RAM_GB} GB+ RAM gets an automatic recommendation."
+            LOG.warn("Translate request blocked: no active model configured")
+            for ((index, row) in rows.withIndex()) {
+                mutableRows[index] = row.copy(status = RowStatus.ERROR, message = message)
+                onProgress(mutableRows.toList(), index + 1, null)
+            }
+            return mutableRows.toList()
+        }
+
         LOG.info(
-            "Translate request started (rows=${rows.size}, provider=${settings.providerType}, model=${settings.activeModel()}, source=$sourceLangCode)",
+            "Translate request started (rows=${rows.size}, model=$activeModel, source=$sourceLangCode)",
         )
 
-        for ((index, row) in rows.withIndex()) {
+        // E-5 residency policy: route every row first, then run them grouped by the concrete model
+        // they call, unloading at each boundary. The installed set is resolved ONCE: doing it inside
+        // a comparator meant a /api/tags request per comparison.
+        val installedForPlan = installedModelsProvider()
+        // Capture the keep-alive policy once per run so a settings edit racing with an in-flight
+        // run cannot mix payload values or unload decisions across rows/retries.
+        val keepAliveSeconds = settings.ollamaKeepAliveSeconds()
+        val plan = ModelRouting.planExecution(
+            localeTags = rows.map { row -> settingsForRow(row)?.translationLocaleTag ?: row.localeTag },
+            mode = routingMode,
+            selectedFamilyId = settings.selectedFamilyId(),
+            installed = installedForPlan,
+        )
+        var processedCount = 0
+        val completedUnloads = HashSet<Int>()
+        val unload: (String) -> Unit = modelUnloader ?: { tag -> unloadModel(tag) }
+
+        // One entry per batch up front, all queued: the UI shows the whole plan immediately rather
+        // than growing a list as models happen to start.
+        val displayTags = rows.map { row -> settingsForRow(row)?.translationLocaleTag ?: row.localeTag }
+        val batchStates = plan.batches.mapIndexed { position, batch ->
+            BatchState(
+                callTag = batch.callTag,
+                position = position + 1,
+                count = plan.batches.size,
+                phase = BatchPhase.WAITING,
+                totalRows = batch.rowIndices.size,
+                localeTags = batch.rowIndices.map { displayTags[it] },
+            )
+        }.toMutableList()
+        fun publishBatchStates() {
+            if (batchStates.isNotEmpty()) onBatchState(batchStates.toList())
+        }
+        publishBatchStates()
+
+        try {
+        for (index in plan.order) {
+            val row = rows[index]
             checkCanceled(shouldCancel)
 
-            val langSettings = languageSettings[row.localeTag]
+            val batchPosition = plan.batchPositionByRow[index] ?: -1
+            if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.WAITING) {
+                // Reaching the first row of a batch is the moment its load begins.
+                batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.LOADING)
+                publishBatchStates()
+            }
+
+            val langSettings = settingsForRow(row)
             if (langSettings?.disabled == true) {
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
                 continue
             }
 
@@ -62,21 +164,102 @@ class LocalAiTranslationService(
                     status = RowStatus.ERROR,
                     message = "Unsupported locale mapping for ${row.localeTag}",
                 )
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
                 continue
             }
 
+            // E-3/E-4: the decision was made when planning; a refusal stays visible rather than
+            // falling back to some other model.
+            val decision = plan.decisions.getValue(index)
+            // Below-bar and unmeasured languages are both refused by default; the Settings override
+            // is the explicit opt-in for either (red-57-unmeasurable).
+            val severity = if (routingMode == settings.routingMode) {
+                SeverityEvaluator.evaluateForMode(
+                    mode = routingMode,
+                    localeTag = effectiveLocaleTag,
+                    selectedFamilyId = settings.selectedFamilyId(),
+                    installed = installedForPlan,
+                    sourceLocaleTag = sourceLocaleTagProvider(),
+                )
+            } else {
+                null
+            }
+            if (severity?.isRed == true && !settings.allowBelowBarTranslations()) {
+                val reason = severity.reason ?: "measured below the accepted quality bar"
+                LOG.info("Refusing '$effectiveLocaleTag': $reason")
+                mutableRows[index] = row.copy(
+                    status = RowStatus.ERROR,
+                    message = "$reason. Enable 'Allow translating below-bar or unmeasured languages' in Settings ▸ Advanced ▸ Quality to override.",
+                )
+                onProgress(mutableRows.toList(), ++processedCount, null)
+                continue
+            }
+
+            var unmeasuredNote: String? = null
+            val modelForRow = when (decision) {
+                is ModelRouting.Decision.Resolved -> decision.callTag
+                is ModelRouting.Decision.NotMeasured -> {
+                    // Operator decision red-57-unmeasurable: "cannot measure" is not evidence of adequacy.
+                    // Refuse by default; the below-bar override lets the user opt into best-effort explicitly.
+                    if (!settings.allowBelowBarTranslations()) {
+                        LOG.info("Refusing '$effectiveLocaleTag': ${decision.reason}")
+                        mutableRows[index] = row.copy(
+                            status = RowStatus.ERROR,
+                            message = "${decision.reason}. Enable 'Allow translating below-bar or unmeasured languages' in Settings ▸ Advanced ▸ Quality to override.",
+                        )
+                        onProgress(mutableRows.toList(), ++processedCount, null)
+                        continue
+                    }
+                    val fallback = ModelRouting.fallbackTag(routingMode, settings.selectedFamilyId(), installedForPlan)
+                    if (fallback == null) {
+                        mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
+                        onProgress(mutableRows.toList(), ++processedCount, null)
+                        continue
+                    }
+                    LOG.info("No measurement for '$effectiveLocaleTag'; best-effort with '$fallback' (below-bar override)")
+                    unmeasuredNote = "${decision.reason}; translated best-effort with $fallback"
+                    fallback
+                }
+                is ModelRouting.Decision.Blocked -> {
+                    LOG.warn("Routing blocked for '$effectiveLocaleTag': ${decision.reason}")
+                    mutableRows[index] = row.copy(status = RowStatus.ERROR, message = decision.reason)
+                    onProgress(mutableRows.toList(), ++processedCount, null)
+                    continue
+                }
+            }
+
+            // The measured scores were produced with a display name and a suppressed think block
+            // for the chatml families, and with Gemma codes for the start_of_turn families. Sending
+            // the same label the measurement used is what keeps the routing decision meaningful.
+            val rowTemplateId = ModelRouting.familyForTag(modelForRow)?.promptTemplateId
             val translatedRow = translateAndValidateRow(
                 row = row,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
-                languageInstructions = langSettings?.instructions,
+                promptTarget = targetLabelFor(rowTemplateId, targetLangCode, effectiveLocaleTag),
+                suppressThinking = rowTemplateId?.contains("think") == true,
+                languageInstructions = resolveInstructions(
+                    langSettings, effectiveLocaleTag, row.localeTag,
+                    // The measured text is a property of this model, not of the language alone.
+                    ModelRouting.familyForTag(modelForRow)?.familyId,
+                ),
+                modelOverride = modelForRow,
+                keepAliveSeconds = keepAliveSeconds,
                 onChunk = { partialText, speed ->
+                    if (batchPosition >= 0 && batchStates[batchPosition].phase == BatchPhase.LOADING) {
+                        // The load is over: the first token is the first evidence of generation.
+                        batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.GENERATING)
+                        publishBatchStates()
+                    }
                     mutableRows[index] = row.copy(proposedText = partialText)
-                    onProgress(mutableRows.toList(), index, speed)
+                    onProgress(mutableRows.toList(), processedCount, speed)
                 },
             )
-            mutableRows[index] = translatedRow
+            mutableRows[index] = if (unmeasuredNote != null && translatedRow.status == RowStatus.READY) {
+                translatedRow.copy(message = unmeasuredNote)
+            } else {
+                translatedRow
+            }
 
             if (translatedRow.status == RowStatus.READY && !translatedRow.proposedText.isNullOrBlank()) {
                 try {
@@ -99,11 +282,81 @@ class LocalAiTranslationService(
                 onProgress(mutableRows.toList(), rows.size, null)
                 break
             } else {
-                onProgress(mutableRows.toList(), index + 1, null)
+                onProgress(mutableRows.toList(), ++processedCount, null)
+            }
+
+            // Nothing more in this batch needs this model, so evict it now instead of hoping the
+            // server does it when the next one loads. When Ollama keep-alive is opted in, Ollama
+            // owns the unload timer and only the explicit unload is suppressed; lifecycle still
+            // reaches DONE here.
+            plan.unloadAfter[index]?.let { tag ->
+                if (keepAliveSeconds == null) {
+                    runCatching { unload(tag) }
+                        .onFailure { LOG.warn("Could not unload '$tag': ${it.message}") }
+                }
+                completedUnloads.add(index)
+                if (batchPosition >= 0) {
+                    batchStates[batchPosition] = batchStates[batchPosition].copy(phase = BatchPhase.DONE)
+                    publishBatchStates()
+                }
+            }
+        }
+        } finally {
+            // Cancellation must not leave a model resident when LocalizePipe owns unload. With
+            // keep-alive opted in, Ollama owns expiry and no explicit unload is sent.
+            if (keepAliveSeconds == null) {
+                val unfinished = plan.unloadAfter.entries.firstOrNull { it.key !in completedUnloads }
+                if (unfinished != null) {
+                    runCatching { unload(unfinished.value) }
+                        .onFailure { LOG.warn("Could not unload '${unfinished.value}' on exit: ${it.message}") }
+                }
             }
         }
 
         return mutableRows
+    }
+
+    /**
+     * E-5: evict a model that is no longer needed. Ollama keeps a model resident for its default
+     * keep-alive, which is VRAM the next family cannot use, so this is explicit rather than left
+     * to the server's eviction behaviour.
+     */
+    private fun unloadModel(tag: String) {
+        val baseUrl = settings.ollamaBaseUrl()
+        val ok = OllamaModelAvailabilityChecker.unload(baseUrl, tag, timeoutSeconds = 10)
+        if (ok) {
+            LOG.info("Unloaded '$tag' after its batch")
+        } else {
+            LOG.warn("Ollama did not confirm unloading '$tag'")
+        }
+    }
+
+    /**
+     * D18: the instruction sent to the model.
+     *
+     * The measured directive is the baseline (shared resolver, per-model first). A project's own
+     * instruction either appends to it (`APPEND`) or replaces it (`OVERWRITE`, the legacy default).
+     * A blank custom instruction is treated as absent, so the measured steering is untouched.
+     *
+     * The measured fallback is deliberately transient: it is not written into the project settings,
+     * so a dataset refresh silently improves prompts without editing the user's file.
+     */
+    internal fun resolveInstructions(
+        langSettings: LanguageSettings?,
+        effectiveLocaleTag: String,
+        rowLocaleTag: String,
+        familyId: String? = null,
+    ): String? {
+        val custom = langSettings?.instructions?.trim()?.takeIf { it.isNotEmpty() }
+        val generated = LanguageRecommendationRegistry.measuredDirective(effectiveLocaleTag, rowLocaleTag, familyId)?.text
+        if (generated != null) {
+            LOG.debug("Using measured steering directive for '$effectiveLocaleTag' from ${SteeringGenerated.DATASET_VERSION}")
+        }
+        if (custom == null) return generated
+        return when (langSettings.instructionMode) {
+            InstructionMode.OVERWRITE -> custom
+            InstructionMode.APPEND -> if (generated.isNullOrBlank()) custom else "$generated\n$custom"
+        }
     }
 
     private fun checkCanceled(shouldCancel: () -> Boolean) {
@@ -116,7 +369,11 @@ class LocalAiTranslationService(
         row: StringEntryRow,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): StringEntryRow {
         var latestText: String? = null
@@ -129,7 +386,11 @@ class LocalAiTranslationService(
                 translationContext = row.translationContext,
                 sourceLangCode = sourceLangCode,
                 targetLangCode = targetLangCode,
+                promptTarget = promptTarget,
+                suppressThinking = suppressThinking,
                 languageInstructions = languageInstructions,
+                modelOverride = modelOverride,
+                keepAliveSeconds = keepAliveSeconds,
                 onChunk = onChunk,
             )
 
@@ -187,30 +448,29 @@ class LocalAiTranslationService(
         translationContext: String?,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): TranslationOutcome {
         val attempts = (settings.retryCount() + 1).coerceAtLeast(1)
         var lastError: String? = null
 
         repeat(attempts) {
-            val providerResult = when (settings.providerType) {
-                TranslationProviderType.OLLAMA -> requestOllama(
-                    baseText,
-                    translationContext,
-                    sourceLangCode,
-                    targetLangCode,
-                    languageInstructions = languageInstructions,
-                    onChunk = onChunk,
-                )
-                TranslationProviderType.HUGGING_FACE -> requestHuggingFace(
-                    baseText,
-                    translationContext,
-                    sourceLangCode,
-                    targetLangCode,
-                    languageInstructions = languageInstructions,
-                )
-            }
+            val providerResult = requestOllama(
+                baseText,
+                translationContext,
+                sourceLangCode,
+                targetLangCode,
+                promptTarget = promptTarget,
+                suppressThinking = suppressThinking,
+                languageInstructions = languageInstructions,
+                modelOverride = modelOverride,
+                keepAliveSeconds = keepAliveSeconds,
+                onChunk = onChunk,
+            )
 
             when (providerResult) {
                 is ProviderResult.Success -> return TranslationOutcome(text = providerResult.text, errorMessage = null)
@@ -226,36 +486,72 @@ class LocalAiTranslationService(
         translationContext: String?,
         sourceLangCode: String,
         targetLangCode: String,
+        promptTarget: String = targetLangCode,
+        suppressThinking: Boolean = false,
         languageInstructions: String? = null,
+        modelOverride: String? = null,
+        keepAliveSeconds: Long? = null,
         onChunk: (String, Float?) -> Unit = { _, _ -> },
     ): ProviderResult {
-        val model = settings.ollamaModel()
+        // The entry point already blocks a null model; this is the second guard so a future
+        // caller cannot get here and send a request to an unnamed model (no !!/fallback string).
+        // A per-row routed model wins over the global selection: that is what makes the hybrids
+        // per-language. Falls back to the configured model for SPECIFIC mode.
+        val model = modelOverride ?: settings.ollamaModel()
+            ?: return ProviderResult.Failure("No local model selected. Pick one in Settings › LocalizePipe.")
         val baseUrl = settings.ollamaBaseUrl().trimEnd('/')
         val baseTimeout = settings.requestTimeoutSeconds()
         val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())
 
-        val payload = buildJsonObject {
-            put("model", model)
-            put("stream", JsonPrimitive(true))
-            put("prompt", buildPrompt(baseText, sourceLangCode, targetLangCode, translationContext, languageInstructions))
-            put(
-                "options",
-                buildOllamaOptions(
-                    temperature = settings.temperature(),
-                    runtimeMode = settings.ollamaRuntimeMode(),
-                ),
-            )
+        val promptForRequest = buildPrompt(baseText, sourceLangCode, promptTarget, translationContext, languageInstructions)
+        val payload = buildOllamaPayload(
+            model = model,
+            prompt = promptForRequest,
+            temperature = settings.temperature(),
+            runtimeMode = settings.ollamaRuntimeMode(),
+            suppressThinking = suppressThinking,
+            keepAliveSeconds = keepAliveSeconds,
+        )
+
+        // A model larger than the device's usable memory can still run from unified RAM, but
+        // Ollama's auto-fit puts too many layers on the device and dies allocating its last buffer.
+        // Retrying once with every layer on the CPU turns that hard failure into the spill-over the
+        // hardware is capable of. Only startup allocation failures are retried, and only before any
+        // text has streamed, so a retry can never duplicate output.
+        var streamed = false
+        val trackingChunk: (String, Float?) -> Unit = { text, speed ->
+            if (text.isNotEmpty()) streamed = true
+            onChunk(text, speed)
         }
 
-        return executeOllamaStreamPost(
+        fun send(requestPayload: JsonObject): ProviderResult = executeOllamaStreamPost(
             url = "$baseUrl/api/generate",
-            body = payload.toString(),
+            body = requestPayload.toString(),
             timeoutSeconds = effectiveTimeoutSeconds,
             baseTextLength = baseText.length,
             model = model,
             baseUrl = baseUrl,
-            onChunk = onChunk,
+            onChunk = trackingChunk,
         )
+
+        val first = send(payload)
+        if (first is ProviderResult.Failure &&
+            !streamed &&
+            settings.ollamaRuntimeMode() != OllamaRuntimeMode.CPU_ONLY &&
+            isGpuAllocationFailure(first.message)
+        ) {
+            LOG.info("'$model' could not be placed on the GPU (${first.message.take(180)}); retrying on the CPU")
+            val cpuPayload = buildOllamaPayload(
+                model = model,
+                prompt = promptForRequest,
+                temperature = settings.temperature(),
+                runtimeMode = OllamaRuntimeMode.CPU_ONLY,
+                suppressThinking = suppressThinking,
+                keepAliveSeconds = keepAliveSeconds,
+            )
+            return send(cpuPayload)
+        }
+        return first
     }
 
     private fun executeOllamaStreamPost(
@@ -379,129 +675,6 @@ class LocalAiTranslationService(
         }
     }
 
-    private fun requestHuggingFace(
-        baseText: String,
-        translationContext: String?,
-        sourceLangCode: String,
-        targetLangCode: String,
-        languageInstructions: String? = null,
-        onChunk: (String) -> Unit = {},
-    ): ProviderResult {
-        val baseTimeout = settings.requestTimeoutSeconds()
-        val effectiveTimeoutSeconds = maxOf(baseTimeout, baseTimeout + (baseText.length / 10).toLong())
-        val startTime = System.currentTimeMillis()
-        val timerExecutor = Executors.newSingleThreadScheduledExecutor()
-        val timerTask = timerExecutor.scheduleAtFixedRate({
-            val elapsedSec = (System.currentTimeMillis() - startTime) / 1000
-            onChunk("Processing ${elapsedSec}s/${effectiveTimeoutSeconds}s")
-        }, 0, 1, TimeUnit.SECONDS)
-
-        val payload = buildJsonObject {
-            put("inputs", buildPrompt(baseText, sourceLangCode, targetLangCode, translationContext, languageInstructions))
-            put("parameters", buildJsonObject {
-                put("return_full_text", JsonPrimitive(false))
-            })
-        }
-
-        try {
-            val response = executePostJson(
-                url = "${settings.huggingFaceBaseUrl().trimEnd('/')}/models/${settings.huggingFaceModel()}",
-                body = payload.toString(),
-                bearerToken = settings.huggingFaceToken().ifBlank { null },
-                timeoutSeconds = effectiveTimeoutSeconds,
-            )
-
-            if (response.statusCode == null) {
-                val detail = response.errorMessage?.takeIf { it.isNotBlank() }?.let { ": $it" } ?: ""
-                LOG.warn("Hugging Face is unreachable$detail")
-                return ProviderResult.Failure("Could not reach Hugging Face: $detail".removeSuffix(": "))
-            }
-            val responseBody =
-                response.body ?: return ProviderResult.Failure("Hugging Face returned an empty response body")
-            if (response.statusCode !in 200..299) {
-                LOG.warn("Hugging Face request failed with status ${response.statusCode}")
-                return parseHuggingFaceResponse(responseBody)
-            }
-
-            return parseHuggingFaceResponse(responseBody)
-        } finally {
-            timerTask.cancel(true)
-            timerExecutor.shutdownNow()
-        }
-    }
-
-    private fun parseHuggingFaceResponse(rawResponse: String): ProviderResult {
-        return try {
-            val element = json.parseToJsonElement(rawResponse)
-            when {
-                element is JsonArray && element.isNotEmpty() -> {
-                    val first = element.firstOrNull()?.jsonObject
-                    val text = first?.get("generated_text")?.jsonPrimitive?.content
-                    if (text.isNullOrBlank()) {
-                        ProviderResult.Failure("Unexpected Hugging Face array response")
-                    } else {
-                        ProviderResult.Success(text)
-                    }
-                }
-
-                element is JsonObject -> {
-                    val error = element["error"]?.jsonPrimitive?.content
-                    if (!error.isNullOrBlank()) {
-                        ProviderResult.Failure(error)
-                    } else {
-                        val generated = element["generated_text"]?.jsonPrimitive?.content
-                            ?: element["translation_text"]?.jsonPrimitive?.content
-                        if (generated.isNullOrBlank()) {
-                            ProviderResult.Failure("Unexpected Hugging Face response format")
-                        } else {
-                            ProviderResult.Success(generated)
-                        }
-                    }
-                }
-
-                else -> ProviderResult.Failure("Unexpected Hugging Face response type")
-            }
-        } catch (error: Throwable) {
-            LOG.warn("Failed to parse Hugging Face response", error)
-            ProviderResult.Failure("Failed to parse Hugging Face response: ${error.message}")
-        }
-    }
-
-    private fun executePostJson(
-        url: String,
-        body: String,
-        bearerToken: String?,
-        timeoutSeconds: Long = settings.requestTimeoutSeconds(),
-    ): HttpCallResult {
-        return try {
-            val client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(timeoutSeconds))
-                .build()
-
-            val requestBuilder = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .header("Content-Type", "application/json")
-                .timeout(Duration.ofSeconds(timeoutSeconds))
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-
-            if (!bearerToken.isNullOrBlank()) {
-                requestBuilder.header("Authorization", "Bearer $bearerToken")
-            }
-
-            val response = client.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString())
-            HttpCallResult(
-                statusCode = response.statusCode(),
-                body = response.body(),
-                errorMessage = null,
-            )
-        } catch (error: Throwable) {
-            HttpCallResult(
-                statusCode = null,
-                body = null,
-                errorMessage = error.message,
-            )
-        }
-    }
 
     private fun shouldAbortRemainingRows(message: String?): Boolean {
         if (message.isNullOrBlank()) {
@@ -514,12 +687,6 @@ class LocalAiTranslationService(
         data class Success(val text: String) : ProviderResult
         data class Failure(val message: String) : ProviderResult
     }
-
-    private data class HttpCallResult(
-        val statusCode: Int?,
-        val body: String?,
-        val errorMessage: String?,
-    )
 
     private data class TranslationOutcome(
         val text: String?,
@@ -550,6 +717,75 @@ class LocalAiTranslationService(
                 }
                 append("Text: $baseText")
             }
+        }
+
+        /**
+         * The label the prompt names the target language with. ChatML families were measured with an
+         * English display name; the start_of_turn families were measured with a Gemma code. Passing
+         * the wrong one is not cosmetic: `cnr_Latn` makes index-translate answer in Chinese, while
+         * "Montenegrin (Latin)" produces Montenegrin.
+         */
+        internal fun targetLabelFor(promptTemplateId: String?, gemmaCode: String, localeTag: String): String {
+            return if (promptTemplateId != null && promptTemplateId.contains("think")) {
+                LocaleDisplayUtil.localeDisplayName(localeTag)
+            } else {
+                gemmaCode
+            }
+        }
+
+        /**
+         * `think: false` is the only switch that suppresses the reasoning channel through
+         * `/api/generate`; `chat_template_kwargs.enable_thinking=false` is silently ignored there
+         * and the monologue streams into `response` verbatim.
+         */
+        /**
+         * Explicit five-argument overload keeps binary compatibility for pre-existing compiled
+         * test/caller classes whose default-argument bridge predates the keep-alive parameter.
+         */
+        internal fun buildOllamaPayload(
+            model: String,
+            prompt: String,
+            temperature: Float,
+            runtimeMode: OllamaRuntimeMode,
+            suppressThinking: Boolean,
+        ): JsonObject = buildOllamaPayload(
+            model = model,
+            prompt = prompt,
+            temperature = temperature,
+            runtimeMode = runtimeMode,
+            suppressThinking = suppressThinking,
+            keepAliveSeconds = null,
+        )
+
+        internal fun buildOllamaPayload(
+            model: String,
+            prompt: String,
+            temperature: Float,
+            runtimeMode: OllamaRuntimeMode,
+            suppressThinking: Boolean,
+            keepAliveSeconds: Long?,
+        ): JsonObject {
+            return buildJsonObject {
+                put("model", model)
+                put("stream", JsonPrimitive(true))
+                put("prompt", prompt)
+                if (suppressThinking) put("think", false)
+                if (keepAliveSeconds != null) put("keep_alive", JsonPrimitive(keepAliveSeconds))
+                put("options", buildOllamaOptions(temperature = temperature, runtimeMode = runtimeMode))
+            }
+        }
+
+        /**
+         * True for the startup allocation failures a device too small for the model produces. Kept
+         * narrow on purpose: a generic provider error must not trigger a silent second attempt.
+         */
+        internal fun isGpuAllocationFailure(message: String?): Boolean {
+            if (message.isNullOrBlank()) return false
+            val lower = message.lowercase()
+            return lower.contains("out-of-memory during startup") ||
+                lower.contains("failed to allocate pinned memory") ||
+                lower.contains("unable to allocate vulkan0 buffer") ||
+                lower.contains("failed to allocate vulkan0 buffer")
         }
 
         internal fun buildOllamaOptions(temperature: Float, runtimeMode: OllamaRuntimeMode): JsonObject {

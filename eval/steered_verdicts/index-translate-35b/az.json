@@ -1,0 +1,35 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:08:35.854Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.63,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": "Tier capped at ACCEPTABLE due to minor placeholder anomaly",
+  "low_rating_explanation": "The tier is capped at ACCEPTABLE due to the deterministic placeholder defect in fmt_percent_progress. In addition, quality is lowered by untranslated English in fmt_currency_range, Turkish lexical drift in lbl_optional ('İsteğe bağlı'), English orthography in badge_stock ('Stockda'), and morphological inaccuracies in btn_discard and fmt_multi_hetero.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % t"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_percent_progress",
+    "fmt_currency_range",
+    "lbl_optional",
+    "badge_stock",
+    "btn_discard",
+    "fmt_multi_hetero"
+  ],
+  "summary_notes": "Azerbaijani translations are generally grammatically sound with accurate context handling for UI verbs and adjectives. However, placeholder corruption, untranslated English strings, and Turkish lexical contamination prevent a higher tier rating."
+}

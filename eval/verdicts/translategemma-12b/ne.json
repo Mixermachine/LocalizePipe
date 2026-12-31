@@ -1,0 +1,32 @@
+{
+  "target_tag": "ne",
+  "gemma_code": "ne",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:21:16.933Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.37,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited script contamination by leaving the English token 'anytime' untranslated in paywall microcopy alongside an incomplete Devanagari fragment ('जु anytime'). Additionally, multiple strings suffered from ungrammatical verb formations (such as 'हटा गरिनेछ' and 'दिनु चाहनुहुन्छ'), lexical hallucinations/corruptions like 'पटकन', and semantic drift such as translating 'Active now' to 'हालै सक्रिय' (recently active).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "status_active",
+    "search_loading",
+    "fmt_relative_time",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "While placeholder integrity and high-level syntactic word ordering were preserved, the translation suffers from unvetted script contamination with raw Latin tokens. Multiple critical UI strings contain ungrammatical verb inflections, typos, and unnatural microcopy choices. Consequently, the output fails production readiness standards for Nepali mobile localization."
+}

@@ -1,0 +1,34 @@
+{
+  "target_tag": "dv",
+  "gemma_code": "dv",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:55:17.993Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.29,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translations suffer from multiple critical defects: script contamination inserting Arabic script letters ('وقت' in paywall_subscription_pricing and 'ع' in fmt_positional_reorder) instead of standard Thaana orthography, severe semantic inversion where 'Turn on notifications' is translated as 'Stop notifications' (toggle_notif), incomplete output truncation in dialog_sync_conflict_long, and distorted or unnatural lexical choices across UI microcopy.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "badge_stock",
+    "btn_discard",
+    "fmt_positional_reorder",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "dialog_delete_account",
+    "state_disabled_parenthetical",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Dhivehi translations exhibit critical failures including raw Arabic script contamination within Thaana words and an inverted toggle action translating 'Turn on' to 'Stop'. Key phrases also suffer from broken calques, truncated text in dialogs, and unnatural grammatical structures."
+}

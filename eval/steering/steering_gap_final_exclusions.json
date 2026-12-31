@@ -1,0 +1,218 @@
+{
+  "generatedAt": "2026-12-18T03:44:56.725Z",
+  "ledgerSha256": "2f4a11a50b85583387c6a2cef355ea6540ab054273b5fe55c4ecd1e54f002b3c",
+  "note": "Final eligible-cell exclusion ledger for steering judgement-gap Phase 3/4. Every pre-plan eligible non-working cell (pre-plan totalAttempts<3; 209 cells) was either phase-attempted (196) or is recorded here (13 = 4 mechanical exclusions + 9 no-floor/no-signal closures). Mechanical failures consume no judged attempt; no eligible cell is silently untried.",
+  "eligibleCells": 209,
+  "phaseAttemptedCells": 196,
+  "excludedEligibleCells": 13,
+  "cells": [
+    {
+      "tag": "ber-Tfng",
+      "family": "index-translate-9b",
+      "key": "ber-Tfng|index-translate-9b",
+      "preAttempts": 1,
+      "totalAttempts": 1,
+      "phaseAttempts": 0,
+      "cause": "mechanical-exclusion",
+      "reason": "gapN6/A0: Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 1 with timeout/token repeat limit reached (3 attempts per invocation on two invocations including resume; 1/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1. | gapN6/C1: Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 1 with timeout/token repeat limit reached (3 attempts per invocation on two invocations including resume; 1/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed. | gapP3/A0: Mechanical/instrument baseline exclusion carried forward from steering-gapN6: Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 1 with timeout/token repeat limit reached (3 attempts per invocation on two invocations including resume; 1/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1. | gapP3/C1: Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 1 with token repeat limit/timeout (3 attempts per invocation; initial candidate measure and resume retry both stopped at 1/44 rows; retry took 84s). Mechanical failure recorded; C1 candidate cell absent from staging/judging, no attempt consumed; paired candidate comparison enters decide invalid/p=1 (baseline A0 ber-Tfng also mechanically excluded).",
+      "evidence": [
+        "eval/runs/steering-gapN6/_mechanical_exclusions.json",
+        "eval/runs/steering-gapN6/A0/index-translate-9b/ber-Tfng.json",
+        "eval/reports/steering_gapN6.log",
+        "eval/runs/steering-gapN6/C1/index-translate-9b/ber-Tfng.json",
+        "eval/runs/steering-gapP3/_mechanical_exclusions.json",
+        "eval/runs/steering-gapP3/C1/index-translate-9b/ber-Tfng.json",
+        "eval/reports/steering_gap_wave_gapP3.log"
+      ]
+    },
+    {
+      "tag": "bh",
+      "family": "translategemma-12b",
+      "key": "bh|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "bo",
+      "family": "translategemma-12b",
+      "key": "bo|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "dz",
+      "family": "translategemma-12b",
+      "key": "dz|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "mechanical-exclusion",
+      "reason": "gapP3/A0: Mechanical invalid v3 judge response on regenerated baseline cell after one budgeted retry: judge_pool returned malformed/invalid v3 answer for dz baseline (2 judge calls total across initial + retry, each rejected by validator; no valid baseline verdict). Mechanical/instrument failure recorded; cell absent from A0 verdict comparisons; no attempt consumed. | gapP3/C1: Mechanical invalid v3 judge response on candidate cell after one budgeted retry: judge_pool returned malformed/invalid v3 answers for C1 dz (evidence strings not present in target rows 32/36; initial + retry, 2 invalid provider responses, 1 call each; no valid candidate verdict). Mechanical/instrument failure recorded; no attempt consumed; candidate absent from C1 verdict tree; paired comparison enters decide invalid/p=1.",
+      "evidence": [
+        "eval/runs/steering-gapP3/_mechanical_exclusions.json",
+        "eval/runs/steering-gapP3-A0/verdicts_v3/_invalid/translategemma-12b/dz.json",
+        "eval/runs/steering-gapP3-A0/blocked.json",
+        "eval/reports/judge_pool_steering-gapP3-A0.log",
+        "eval/reports/steering_gap_wave_gapP3.log",
+        "eval/runs/steering-gapP3-C1/verdicts_v3/_invalid/translategemma-12b/dz.json",
+        "eval/reports/judge_pool_steering-gapP3-C1.log"
+      ]
+    },
+    {
+      "tag": "ga",
+      "family": "translategemma-12b",
+      "key": "ga|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "ik",
+      "family": "index-translate-9b",
+      "key": "ik|index-translate-9b",
+      "preAttempts": 0,
+      "totalAttempts": 0,
+      "phaseAttempts": 0,
+      "cause": "mechanical-exclusion",
+      "reason": "gapN4/A0: Mechanical baseline translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; baseline cell absent from A0 staging/judging, no attempt consumed; paired baseline comparison absent and enters decide invalid/p=1. | gapN4/C1: Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed. | gapN4/C2: Mechanical candidate translation failure: index-translate:9b-opt repeatedly aborted row 15 with token repeat limit reached (3 attempts per invocation on two invocations including resume; 15/44 rows kept each time). Mechanical failure recorded; candidate cell excluded from this wave, no attempt consumed.",
+      "evidence": [
+        "eval/runs/steering-gapN4/_mechanical_exclusions.json",
+        "eval/runs/steering-gapN4/A0/index-translate-9b/ik.json",
+        "eval/reports/steering_gapN4.log",
+        "eval/runs/steering-gapN4/C1/index-translate-9b/ik.json",
+        "eval/runs/steering-gapN4/C2/index-translate-9b/ik.json"
+      ]
+    },
+    {
+      "tag": "kk-Arab",
+      "family": "index-translate-9b",
+      "key": "kk-Arab|index-translate-9b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "mg-Arab",
+      "family": "index-translate-9b",
+      "key": "mg-Arab|index-translate-9b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "nr",
+      "family": "index-translate-9b",
+      "key": "nr|index-translate-9b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "nr",
+      "family": "translategemma-12b",
+      "key": "nr|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "ts",
+      "family": "translategemma-12b",
+      "key": "ts|translategemma-12b",
+      "preAttempts": 0,
+      "totalAttempts": 0,
+      "phaseAttempts": 0,
+      "cause": "mechanical-exclusion",
+      "reason": "gapN3/C1: Mechanical invalid v3 judge verdict after retry on C1 candidate: judge returned evidence strings absent from target rows; initial C1 judge + budgeted retry1 each gave repeated validator failures (attempts recorded 3/3 on cell; 6 invalid provider responses); no valid candidate verdict; recorded mechanical/instrument exclusion, no attempt consumed. | gapN3/C2: Mechanical invalid v3 judge verdict after retry on C2 candidate: judge returned evidence strings absent from target rows (25,37,43,44); initial C2 judge + budgeted retry1 gave repeated validator failures (attempts recorded 3/3 on cell; 6 invalid provider responses); no valid candidate verdict; recorded mechanical/instrument exclusion, no attempt consumed.",
+      "evidence": [
+        "eval/runs/steering-gapN3/_mechanical_exclusions.json",
+        "eval/runs/steering-gapN3-C1/verdicts_v3/_invalid/translategemma-12b/ts.json",
+        "eval/runs/steering-gapN3-C1/blocked.json",
+        "eval/reports/steering_gap_wave_gapN3.log",
+        "eval/runs/steering-gapN3-C2/verdicts_v3/_invalid/translategemma-12b/ts.json",
+        "eval/runs/steering-gapN3-C2/blocked.json"
+      ]
+    },
+    {
+      "tag": "ug-Cyrl",
+      "family": "translategemma-12b",
+      "key": "ug-Cyrl|translategemma-12b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    },
+    {
+      "tag": "wo-Arab",
+      "family": "index-translate-9b",
+      "key": "wo-Arab|index-translate-9b",
+      "preAttempts": 2,
+      "totalAttempts": 2,
+      "phaseAttempts": 0,
+      "cause": "no-floor-no-signal",
+      "reason": "No floor attempt assigned: prior total 2 includes >=1 proper canonical attempt and no pre-registered improvement signal was observed; third attempt only on improvement signal; closed under the pre-registered attempt schedule.",
+      "evidence": [
+        "eval/steering/steering_gap_round_manifest.json",
+        "eval/steering/steering_gap_phase4_signals_2026-12-16.json",
+        "eval/steering/steering_attempt_ledger.json"
+      ]
+    }
+  ]
+}

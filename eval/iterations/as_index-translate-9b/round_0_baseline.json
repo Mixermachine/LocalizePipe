@@ -1,0 +1,30 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:11:17.172Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 7,
+    "script_fidelity": 7.8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.72,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered from script contamination, injecting Devanagari Unicode codepoints ('स' and 'ह') into Assamese text in 'legal_terms_html' ('सहমত'). It also exhibited Bengali morphological intrusion (such as 'চালিয়ে যাওক' in 'dialog_discard_confirm') and severe lexical inaccuracies, including translating 'notifications' as 'চিঠিপত্ৰ' (letters/mail), 'draft' as 'মসৌদ', and 'Release' as 'মুক্তি' (liberation/freedom).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "fmt_onboarding_step",
+    "legal_terms_html",
+    "dialog_discard_confirm",
+    "fmt_update_release_notes",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While placeholder retention and noun-case marking (e.g., in SOV reordering) were well-handled, the model suffered Devanagari character contamination in 'legal_terms_html'. In addition, several UI terms drifted into Bengali grammar or inappropriate semantic substitutions like 'মুক্তি' for software release and 'চিঠিপত্ৰ' for notifications."
+}

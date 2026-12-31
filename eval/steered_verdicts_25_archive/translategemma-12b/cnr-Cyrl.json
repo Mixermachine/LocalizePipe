@@ -1,0 +1,48 @@
+{
+  "target_tag": "cnr-Cyrl",
+  "gemma_code": "cnr-Cyrl",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T19:12:27.237Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model corrupted format strings by translating functional ICU message syntax keywords and swapping Latin 's' in positional specifiers with Cyrillic homoglyph 'с'. It also generated severe lexical and morphological defects, including non-words ('Преузмим'), unnatural loan calques ('Упловано од стране'), truncated forms ('Актив сада'), and mistranslations ('Обацити' for discard, 'Надграђено' for updated).",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_positional_reorder",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$s,%2$s,%3$s], found []"
+    },
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: {count, plural, one{, other{"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "hint_email"
+  ],
+  "summary_notes": "Montenegrin Ijekavian Cyrillic is mostly maintained, but variable tokens are critically corrupted. Several strings exhibit broken inflection, fabricated stems, and awkward English calques that disrupt mobile UI presentation."
+}

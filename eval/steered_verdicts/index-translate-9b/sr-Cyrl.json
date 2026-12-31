@@ -1,0 +1,31 @@
+{
+  "target_tag": "sr-Cyrl",
+  "gemma_code": "sr-Cyrl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T11:00:03.229Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.76,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed quality thresholds due to script contamination (Latin characters mixed into Cyrillic 'уклонjen'), regional drift into Croatian future-tense orthography ('преписат ће се'), morphological gender agreement errors ('подразумевану квалитет'), a truncated button string ('Преузи' instead of 'Преузми'), and critical semantic hallucinations ('непроведених' for unread, 'порука' for order, and 'Гласна порука' for voice message).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "account_delete_xliff_fmt",
+    "fmt_plural_unread",
+    "fmt_named_tokens",
+    "a11y_voice_message_scrub",
+    "desc_setting_technical_stream",
+    "dialog_sync_conflict_long",
+    "dialog_delete_account",
+    "fmt_multi_hetero"
+  ],
+  "summary_notes": "The model exhibited script contamination by inserting Latin letters inside Cyrillic words ('уклонjen') and Croatian syntactic structures ('преписат ће се'). Multiple critical lexical errors were introduced, such as translating 'unread' as 'непроведених', 'order' as 'порука', and 'voice message' as 'loud message'. Combined with gender agreement failures and a truncated action string, the output is unfit for production without substantial manual remediation."
+}

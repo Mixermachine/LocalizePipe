@@ -1,0 +1,164 @@
+{
+  "target_tag": "fa-AF",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 8,
+    "script_fidelity": 9.8,
+    "placeholder_markup_integrity": 10
+  },
+  "pure_linguistic_score": 7.62,
+  "overall_score": 8.8,
+  "tier": "GOOD",
+  "language_confidence": 7,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 4,
+      "severity": "major",
+      "kind": "Stock status",
+      "note": "The badge says the product is available in a general sense, without saying it is in stock."
+    },
+    {
+      "row": 5,
+      "severity": "major",
+      "kind": "Wrong status",
+      "note": "The target means establishing a connection, not being offline. It reads like an action or a connection in progress."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "Awkward word order",
+      "note": "The status is understandable, but putting «فعال» first makes this short presence label sound translated."
+    },
+    {
+      "row": 9,
+      "severity": "minor",
+      "kind": "Verbose loading label",
+      "note": "The full sentence is grammatical but unnecessarily long for a loading indicator."
+    },
+    {
+      "row": 10,
+      "severity": "major",
+      "kind": "Broken greeting",
+      "note": "«به بازگشت» is not a Persian greeting and does not welcome the user back."
+    },
+    {
+      "row": 11,
+      "severity": "minor",
+      "kind": "Clunky attribution",
+      "note": "The passive «آپلود شده توسط» is understandable but stiff for a short video byline."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "kind": "Count morphology",
+      "note": "The ICU syntax is intact, but the explicit other branch renders counts such as «۲ موردها». The noun normally stays unmarked after a cardinal number."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "Invalid email example",
+      "note": "The example cue is omitted, and the space in the local part makes the displayed example invalid as written."
+    },
+    {
+      "row": 23,
+      "severity": "major",
+      "kind": "Broken permission question",
+      "note": "«آیا ... اجازه دهید» does not form a grammatical yes/no question. The text also says the app would receive the location rather than asking whether it may access it."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Stilted legal phrasing",
+      "note": "«با ادامه» is understandable but reads like an unfinished introductory phrase in this disclaimer."
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "kind": "Awkward tap prompt",
+      "note": "«روی اینجا بزنید» is an unnatural way to direct the user to tap the retry prompt."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward progress phrasing",
+      "note": "The percentage is preserved, but the trailing «کامل شده» makes the progress label read like an unfinished sentence."
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "Missing destination cue",
+      "note": "The instruction explains how to save songs but drops the point that saved songs will appear here, in this view."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "Queue mistranslated",
+      "note": "The action says to add the track to a playlist, not the playback queue. The parenthetical is also awkwardly phrased."
+    },
+    {
+      "row": 39,
+      "severity": "major",
+      "kind": "Incorrect bitrate unit",
+      "note": "The target gives 320 kilobits rather than 320 kilobits per second, changing a bitrate into an amount of data."
+    },
+    {
+      "row": 41,
+      "severity": "minor",
+      "kind": "Ambiguous playback position",
+      "note": "«موقعیت فعلی» is generic and can sound spatial. The screen-reader label should make clear that this is a position within the recording."
+    },
+    {
+      "row": 42,
+      "severity": "minor",
+      "kind": "Security alert register",
+      "note": "«ریست شد» is understandable, but the colloquial borrowing sounds out of place in a formal security alert."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Ambiguous overwrite warning",
+      "note": "The upload warning refers broadly to server data rather than the user's remote data. The download warning does not clearly say that all local changes will be overwritten."
+    }
+  ],
+  "summary_notes": "Placeholders and markup are intact, and most strings are readable. The wording often leans toward Iranian Persian UI conventions rather than idiomatic Afghan Dari. The most consequential defects are the incorrect offline status, the malformed greeting and permission prompt, and the misleading queue, bitrate, and synchronization text. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 9,
+    "minor": 9
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T11:14:35.286Z",
+  "judge_usage": {
+    "input": 3879,
+    "output": 1641,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 516,
+    "totalTokens": 5520,
+    "cost": {
+      "input": 0.007757999999999999,
+      "output": 0.01641,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024168000000000002,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

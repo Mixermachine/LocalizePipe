@@ -1,0 +1,44 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T21:57:12.182Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.55,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Placeholder integrity failure in paywall_subscription_pricing (dropped '%' token resulting in '$s') and fmt_percent_progress forces an automatic knockout. Several strings also exhibit morphological issues, such as ungrammatical infinitive selection in btn_retry ('Napauta yrittää uudelleen') and redundant case marking in fmt_search_results.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "fmt_percent_progress",
+    "btn_retry",
+    "fmt_search_results",
+    "fmt_multi_hetero",
+    "status_offline"
+  ],
+  "summary_notes": "General Finnish translations are mostly clear, but placeholder corruptions in pricing and progress strings trigger a hard knockout. Minor grammatical issues like an incorrect verbal complement in btn_retry further impair UI quality."
+}

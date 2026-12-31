@@ -1,0 +1,30 @@
+{
+  "note": "Zero certifications. tt-Latn is held pending a scope decision: its arithmetic clears the r5 gate on four candidate draws, but the baselines are byte-identical at temperature 0, so the pairing is not what the rule assumes.",
+  "ruleVersion": "sev-v2",
+  "ruleSha256": "4de5d9e87a214d9d3ea876cb7f8fc685dd29cfcc889fa90c54454b407137297e",
+  "ladderVersion": "severity-ladder-v1",
+  "certifications": [],
+  "retractions": [],
+  "pendingScope": {
+    "cell": "tt-Latn/translategemma-12b/T1b",
+    "fourPairs": [
+      1606,
+      2003,
+      1617,
+      1635
+    ],
+    "mean": 1715,
+    "sdAcrossPairs": 192,
+    "se": 96,
+    "df": 3,
+    "lcb99": 1154,
+    "mdes": 655,
+    "arithmetic": "would certify",
+    "blocker": "Temperature is 0, so the empty-directive baseline generates THE SAME BYTES every time: ms8c-A0, ms8c2-A0, ms8d-A0 and ms8e-A0 all hash 5a2e2ba7a85d. Only ms8c2-A0b (fc33) and msconf-A0 (fa8b) differ, and they were produced under different conditions. There are therefore 2 distinct baseline states, not 4 independent generations, and the across-pair sd of 192 is CANDIDATE-side variance against a fixed baseline. check_certifications.js refuses this (3 distinct baselines for 4 pairs), correctly.",
+    "options": [
+      "certify under a declared deterministic-baseline scope, stating that baseline variance is unmeasured",
+      "obtain an independent unit that actually varies: a different 44-row corpus sample, or replication at temperature > 0 (a different condition from the shipped configuration)",
+      "refuse certification"
+    ]
+  }
+}

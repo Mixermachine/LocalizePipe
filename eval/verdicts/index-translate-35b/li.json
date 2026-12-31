@@ -1,0 +1,36 @@
+{
+  "target_tag": "li",
+  "gemma_code": "li",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:53:51.281Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 4.8,
+    "script_fidelity": 4.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.2 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift. Instead of authentic Limburgish, it generated entire sentences in Afrikaans (notably dialog_delete_account featuring Afrikaans 'sal ... verwyder word' and double negation 'kan nie ... gemaak word nie'), West Frisian (fmt_positional_reorder 'útnoeg ta', fmt_filesize_float 'klear'), Low German (dialog_permission_location 'gebruukt warrt'), and untranslated Standard Dutch across numerous strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "badge_stock",
+    "search_loading",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Limburgish generation collapsed under severe cross-lingual interference from neighboring West Germanic varieties and Afrikaans. Critical system dialogs hallucinated pure Afrikaans morphology and syntax, while several UI strings remained unaltered Standard Dutch. The translation set is unsuitable for production UI."
+}

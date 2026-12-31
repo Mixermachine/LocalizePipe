@@ -1,0 +1,87 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:53:11.295Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.2,
+    "grammar_morphology": 2.8,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited catastrophic failure across placeholder preservation (dropping placeholders in fmt_relative_time, fmt_duration_split, and fmt_currency_range) and produced severe lexical gibberish, bizarre hallucinations, and incomprehensible word salad across critical UI labels (e.g. translating 'Tap to retry' as 'چھوڑیں کیا کہیں کیا کریں', 'Save changes' as 'تبدیلیاں ذمہ دار کاپی', and 'Add to queue' as 'کو کائو').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_relative_time",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_duration_split",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$d"
+      ],
+      "detail": "Expected placeholders [%1$d,%2$d], found [%1$d]"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "btn_retry",
+    "fmt_duration_split",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Urdu localization suffers from catastrophic quality breakdown with widespread hallucinations, incomprehensible microcopy, and dropped placeholders. Critical UI actions such as retry, save, close, and queue are translated into nonsensical phrases. The output is entirely unusable in production software."
+}

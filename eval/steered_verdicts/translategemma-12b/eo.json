@@ -1,0 +1,41 @@
+{
+  "target_tag": "eo",
+  "gemma_code": "eo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:51:42.345Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.2,
+    "script_fidelity": 6,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 5.09,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Severe script contamination occurred with Korean characters ('언제든지') injected into the paywall string. The output also exhibits critical lexical errors and fabricated roots, including 'korpon' (body) for heart, 'alŝirita' (torn off) for uploaded, 'neligitajn' (unbound) for unread, and non-words like 'Malretpo' and 'Nepobliga'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % p"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "toggle_notif",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "err_required",
+    "paywall_subscription_pricing",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "fmt_currency_range",
+    "hint_empty_favorite"
+  ],
+  "summary_notes": "The model suffered catastrophic script contamination by generating Korean characters in Esperanto microcopy. Key UI terminology is riddled with false cognates and invented words, such as 'korpon' for heart and 'alŝirita' for uploaded. Placeholder syntax in currency formatting was also corrupted."
+}

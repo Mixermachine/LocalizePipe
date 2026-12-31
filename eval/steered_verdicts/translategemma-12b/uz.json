@@ -1,0 +1,47 @@
+{
+  "target_tag": "uz",
+  "gemma_code": "uz",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:09:41.084Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 6.4,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Severe placeholder conversion defects occurred where named tokens were rewritten to printf variables, currency symbols were omitted, and an HTML closing tag was truncated. Lexical quality is severely degraded by gross mistranslations, including 'Release' rendered as 'Nishonga' (target), 'draft' as 'Rasmani', and 'Are you sure?' literally translated as 'Siz ishonchlisiz?' (Are you trustworthy?). Both 'Upload' and 'Download' were ambiguously translated as 'Yuklab olish' in conflict dialogs.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%d,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "search_loading",
+    "fmt_filesize_float",
+    "hint_email",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "fmt_currency_range",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model demonstrates unacceptable reliability in variable token syntax, truncating markup and converting ICU-style named tokens into printf specifiers. UI copy suffers from unnatural calques, nonsensical vocabulary choices like 'Yukiq' and 'Rasmani', and catastrophic disambiguation failures between uploading and downloading. Script fidelity is acceptable, but technical and semantic flaws make this output unfit for production."
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "iw",
+  "gemma_code": "he",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:58:52.974Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 6.7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.76,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation exhibits severe semantic errors, such as translating 'close your app' into 'ישלח את האפליקציה שלך' (will send your app) and 'reset' into 'שובצה מחדש'. Furthermore, there are multiple grammatical and morphological defects: gender disagreement ('נדרשת סנכרון מלא'), illegal construct state definiteness ('המאגר הנתונים'), incorrect past-tense verb inflection in a modal action button ('המשיך לערוך' instead of imperative 'המשך'), and hallucinated idioms ('ברוך השוב' for 'ברוך שובך').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_greeting_single",
+    "dialog_discard_confirm",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard short UI items and placeholder parameters were handled well, the model struggled significantly with complex strings. It produced catastrophic lexical mistranslations on lifecycle warnings and cryptographic actions, along with basic construct-state and agreement errors in Hebrew syntax."
+}

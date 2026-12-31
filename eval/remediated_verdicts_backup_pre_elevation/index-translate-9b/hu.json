@@ -1,0 +1,29 @@
+{
+  "target_tag": "hu",
+  "gemma_code": "hu",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T13:49:36.210Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.17,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Hungarian translation quality suffers from notable lexical hallucinations (e.g. 'Syncing…' translated as 'Szoftvereszköz…' meaning 'Software tool'), inverted numerical semantics in search results ('%1$d eredményből %2$d mutatva' which inverts the shown/total ratio), incorrect temporal postpositions ('%s óta' for 'ago'), and case government/coordination errors ('A jelszó ... kell állnia' missing dative, and 'adatbázisod és a szervertől eltértek').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_relative_time",
+    "err_password_rule",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Handled disambiguation ('Bezárás' vs 'Közel') and dynamic definite articles 'a(z)' exceptionally well. However, it suffers from a hallucinated lexical mistranslation in progress syncing, inverted search result ratios, and grammatical case mismatches."
+}

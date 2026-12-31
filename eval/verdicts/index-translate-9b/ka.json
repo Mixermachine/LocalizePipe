@@ -1,0 +1,32 @@
+{
+  "target_tag": "ka",
+  "gemma_code": "ka",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:57:26.312Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.2,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe lexical failures and context leakage: 'draft' translated as 'sawdust' (ნახერხი), prompt instructions leaked into UI output in status_offline, inverted syntax in primary action button (შენახვა ცვლილებები), and invented words (სიმბოლოდგამოყენებული).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "fmt_filesize_float",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model exhibited prompt context leakage in status_offline and a catastrophic mistranslation in btn_discard ('draft' rendered as 'sawdust'). Common UI conventions are heavily calqued, and grammatical agreement fails in permission prompts. Not production-ready without heavy post-editing."
+}

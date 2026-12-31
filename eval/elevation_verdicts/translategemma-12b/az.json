@@ -1,0 +1,45 @@
+{
+  "target_tag": "az",
+  "gemma_code": "az",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:27:39.407Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 6.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.34,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (6.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed critical deterministic checks by corrupting floating-point placeholders (%.2f replaced by %s). Additionally, dialog_delete_account contains severe Perso-Arabic script contamination ('دائمی') within a Latin-script Azerbaijani context, label_close_adj conflates proximity with window closure ('Bağla'), status_active is mistranslated as 'Hazır' (ready), and dialog_sync_conflict_long maps both 'Upload' and 'Download' to the identical verb 'Yüklə'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "label_close_adj",
+    "fmt_onboarding_step",
+    "hint_email",
+    "dialog_delete_account",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model suffered catastrophic script contamination by outputting Arabic-script text in dialog_delete_account. It corrupted precision floating-point format specifiers in fmt_currency_range and failed basic UI disambiguation for spatial proximity and opposing sync actions."
+}

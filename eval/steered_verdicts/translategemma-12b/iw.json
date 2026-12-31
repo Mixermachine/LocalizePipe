@@ -1,0 +1,38 @@
+{
+  "target_tag": "iw",
+  "gemma_code": "he",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:53:08.135Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.5,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.37,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical markup failures occurred across multiple strings: <b> tags were stripped entirely from legal_terms_html, a closing link tag was malformed as '</a' in markup_inline_link, and an extraneous '%' was prepended to an XLIFF tag in account_delete_xliff_fmt. In addition, several grammatical errors compromise fluency, including broken construct state definiteness, subject-verb gender disagreement, and missing pronominal suffixes.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_greeting_single",
+    "legal_terms_html",
+    "fmt_search_results",
+    "markup_inline_link",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard vocabulary and script fidelity are sound, the translations suffer from severe markup corruption and tag malformation. Hebrew construct state and gender agreements break down in technical and composite sentences. The missing and truncated formatting tags make the output unsafe for production."
+}

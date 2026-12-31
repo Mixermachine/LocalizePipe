@@ -1,0 +1,29 @@
+{
+  "target_tag": "mn",
+  "gemma_code": "mn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:55:20.690Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 8.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation triggered a knockout failure on script fidelity due to language drift, where the Russian preposition 'из' was injected into fmt_onboarding_step alongside mistranslating 'Step' as 'Шагнал' (award/prize). Additionally, fmt_filesize_float suffered from severe prompt leakage by prepending the translated context description into the target string, and err_required exhibits broken case government.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "err_required",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Basic UI actions and disambiguated terms like 'Close' are translated accurately, but the model exhibits critical defects including Russian language drift in fmt_onboarding_step and prompt context leakage in fmt_filesize_float. Minor lexical inaccuracies and missing accusative case suffixes further degrade mobile UI quality."
+}

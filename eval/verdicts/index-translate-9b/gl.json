@@ -1,0 +1,27 @@
+{
+  "target_tag": "gl",
+  "gemma_code": "gl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:54:15.755Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.25,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is compromised by metadata leakage in two strings where translated context descriptions were prepended directly into the UI text, along with Castilian morphological interference such as incorrect feminine gender for 'contrasinal' and non-standard subjunctive 'estés'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "hint_email",
+    "err_password_rule",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Most UI strings show accurate Galician terminology and proper placeholder preservation. However, the model leaked context prompts directly into production text for two items and exhibited Castilian morphological interference in gender agreement and verb conjugations."
+}

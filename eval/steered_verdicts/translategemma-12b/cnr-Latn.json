@@ -1,0 +1,29 @@
+{
+  "target_tag": "cnr-Latn",
+  "gemma_code": "cnr-Latn",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:46:56.390Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 7,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.33,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The evaluation failed the mandatory script fidelity threshold due to mixed-script contamination in fmt_plural_unread ('непрочитаних'). Additionally, several strings suffer from noun-adjective gender mismatches ('Digitalna identitet', 'podrazumevana kvalitet'), Ekavian drift ('zamenite', 'podrazumevana'), lexical corruption ('preisaćete'), and an omitted prefix in hint_email.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "hint_email",
+    "desc_setting_technical_stream",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Standard UI buttons and basic dialogs are translated well into Montenegrin, but the model injected Cyrillic script into a Latin dataset string. Further issues include gender agreement errors, Ekavian forms conflicting with Montenegrin Ijekavian norms, and a misspelled verb form."
+}

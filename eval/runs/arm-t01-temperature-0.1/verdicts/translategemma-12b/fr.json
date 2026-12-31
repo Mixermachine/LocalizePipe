@@ -1,0 +1,130 @@
+{
+  "target_tag": "fr",
+  "scores": {
+    "lexical_ui_naturalness": 8.7,
+    "grammar_morphology": 9.3,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9
+  },
+  "pure_linguistic_score": 8.97,
+  "overall_score": 9.15,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "kind": "Awkward action label",
+      "note": "« Supprimer la version brouillon » is unnecessarily wordy for a compose dialog. « Supprimer le brouillon » is idiomatic."
+    },
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "Awkward status label",
+      "note": "« Connecté(e) maintenant » is clunky for an avatar badge. « En ligne » is the conventional status label in this context."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "kind": "Lost return nuance",
+      "note": "The greeting is natural but no longer acknowledges that the user is returning."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "kind": "Currency substitution",
+      "note": "The dollar sign was replaced with a euro sign. Moving the symbol is valid French localization; changing the currency changes the offer."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "Awkward progress wording",
+      "note": "« %d%% terminée » reads awkwardly and can momentarily suggest that synchronization has finished. The format token and escaped percent sign are intact."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "kind": "Awkward results label",
+      "note": "The subjectless « Affiche » reads like a command or an incomplete sentence rather than a results summary."
+    },
+    {
+      "row": 33,
+      "severity": "minor",
+      "kind": "Support terminology",
+      "note": "« Contactez le support » is understandable but sounds like technical jargon in a general-user help card. « Contactez l’assistance » is more idiomatic."
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "Inconsistent sentence structure",
+      "note": "The copy switches from the noun phrase « Recherche automatique » to the subjectless « Sinon, utilise… », which can read like an instruction to the user rather than a description of automatic fallback."
+    },
+    {
+      "row": 40,
+      "severity": "minor",
+      "kind": "Clunky confirmation wording",
+      "note": "The parenthetical ending in « Êtes-vous sûr(e) ? » is awkward in polished UI copy. « Voulez-vous continuer ? » avoids gender marking."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "Required action omitted",
+      "note": "The warning explains the conflict and retains the overwrite consequences, but never states that a full synchronization is mandatory. That requirement matters before the user chooses an irreversible ac"
+    }
+  ],
+  "summary_notes": "Most strings are clear and idiomatic, and the visible format tokens and markup are preserved. Row 24 changes the currency. The deterministic warning for row 35 is not substantiated by the supplied text: both %.2f tokens and both dollar signs are present, with the dollar signs moved to the standard French position. Single-form count agreement was excluded from scoring.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 3,
+    "minor": 8
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-01T11:19:47.084Z",
+  "judge_usage": {
+    "input": 3793,
+    "output": 1178,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 343,
+    "totalTokens": 4971,
+    "cost": {
+      "input": 0.007586,
+      "output": 0.01178,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019366,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

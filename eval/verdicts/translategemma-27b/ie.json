@@ -1,0 +1,37 @@
+{
+  "target_tag": "ie",
+  "gemma_code": "ie",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:22:20.833Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe multilingual hallucination rather than producing Interlingue (Occidental). It output full strings in French ('Entrez votre numéro de téléphone'), Esperanto ('Tu havas %d mesaĝojn...'), Latin ('Quaerens', 'invitavit... ad'), Italian ('Cancella la bozza', 'Benvenuto', 'elementi restanti'), and Irish ('Clúda'), along with Norwegian loan drift ('Passord') and broken formatting ('%%s').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model failed to generate consistent Interlingue, confusing the ISO 639-1 code 'ie' with various Romance languages, Esperanto, Latin, and Ireland. Multiple target strings are unedited French, Italian, or Esperanto sentences. The output is entirely unusable for mobile UI localization."
+}

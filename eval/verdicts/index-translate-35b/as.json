@@ -1,0 +1,30 @@
+{
+  "target_tag": "as",
+  "gemma_code": "as",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:43:09.621Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 7.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered a catastrophic prompt instruction leakage in toggle_notif, outputting meta-generation instructions and untranslated English context ('Settings toggle switch description label') directly into the UI string. Additionally, the model generated hallucinated lexical tokens such as 'সলনিধিসমূহ' (btn_save), translated the local part of the email address hint ('নাম@example.com'), used literal calques like 'চালু থাকিলে' (legal_terms_html) and 'আপোনাৰ ওচৰত' (fmt_plural_unread), and mistranslated permission access as data entry ('তথ্য প্ৰৱেশ কৰাবলৈ' in dialog_permission_location).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_plural_unread",
+    "hint_email",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "While Assamese case clitics and argument reordering were handled well in several templates, toggle_notif contains catastrophic meta-prompt leakage containing English Latin text. Furthermore, multiple strings exhibit lexical hallucinations and unnatural literal calques unsuited for production UI."
+}

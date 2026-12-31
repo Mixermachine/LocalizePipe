@@ -1,0 +1,39 @@
+{
+  "target_tag": "ny",
+  "gemma_code": "ny",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:56:11.992Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 6.3,
+    "script_fidelity": 9.6,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.81,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation suite failed deterministic placeholder checks by dropping the required ICU number sign '#' in plural forms. In addition, the translations exhibit severe lexical hallucinations and mobile microcopy errors, such as translating 'Offline' as 'Osakanikirana' (unmixed), 'In stock' as 'Pali pamaso', 'Terms of Service' as 'Maumalondwe a Ife', and 'Optional' as 'Sakhalidwe'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_icu_items",
+    "err_password_rule",
+    "legal_terms_html",
+    "lbl_optional",
+    "fmt_percent_progress",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Corrupted ICU variable syntax triggered a critical placeholder knockout. Core UI terminology suffers from severe semantic hallucinations and non-standard coinages across status chips and navigation elements. Basic sentence structure is sometimes recognizable, but the output is unfit for production UI."
+}

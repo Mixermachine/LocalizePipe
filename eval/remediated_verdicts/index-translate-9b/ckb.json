@@ -1,0 +1,42 @@
+{
+  "target_tag": "ckb",
+  "gemma_code": "ckb",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:17:12.781Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.3,
+    "script_fidelity": 9.4,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.14,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from multiple critical lexical errors and false friends (e.g., translating 'Release' as 'وەرگێڕان' [translation] and 'removed' as 'دەردەبرێت' [expressed/uttered]), alongside unnatural calques for UI gestures ('تەپ بکە' / 'دەست بکێشە' for tap), awkward temporal calques ('دواجارە %s پێش'), and minor grammatical person mismatches in permission and paywall strings.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "fmt_relative_time",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "btn_retry",
+    "hint_empty_favorite",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "account_delete_xliff_fmt"
+  ],
+  "summary_notes": "Central Kurdish (Sorani) script and placeholder syntax are well-preserved, and context disambiguation for Close (verb vs adj) succeeded. However, several critical mistranslations and awkward loan-calques for common UI interactions degrade fluency. Grammatical person and clitic agreements occasionally slip in modal dialogs.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": "ACCEPTABLE",
+    "previous_score": 7.03,
+    "elevated_score": 7.14,
+    "elevated_tier": "ACCEPTABLE",
+    "baseline_reference": 7.03
+  }
+}

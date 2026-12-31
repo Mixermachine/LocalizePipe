@@ -1,0 +1,57 @@
+{
+  "target_tag": "se",
+  "gemma_code": "se",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:31:27.060Z",
+  "scores": {
+    "lexical_ui_naturalness": 1.5,
+    "grammar_morphology": 1.5,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 1.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Complete language collapse caused by the model mistaking the Northern Sami ISO 639-1 language code 'se' for the Swedish country code SE. The generated output is almost entirely Swedish with occasional broken hybrid tokens rather than Northern Sami, alongside a missing variable token (%s replaced with '9,99 kr') in paywall_subscription_pricing.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "hint_email",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model failed completely on Northern Sami, hallucinating Swedish across nearly the entire test set. In addition to severe language drift, it hardcoded placeholder pricing data into the paywall string. The output is unusable for Northern Sami speakers."
+}

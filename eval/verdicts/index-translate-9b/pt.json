@@ -1,0 +1,26 @@
+{
+  "target_tag": "pt",
+  "gemma_code": "pt",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:04:27.893Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 9.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 8.28,
+  "tier": "GOOD",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": null,
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_filesize_float",
+    "hint_email"
+  ],
+  "summary_notes": "Most strings are idiomatic, grammatically flawless Portuguese with correct lexical disambiguation (Fechar vs. Perto) and ICU syntax. The model suffered context prompt leakage in status_offline and fmt_filesize_float, prepending contextual explanations to the output. Additionally, hint_email inserted explanatory meta-text ('Texto de exemplo:') instead of translating the ghost hint cleanly."
+}

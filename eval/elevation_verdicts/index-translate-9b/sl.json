@@ -1,0 +1,35 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:18:14.307Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 8.5
+  },
+  "overall_score": 7.42,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Capped at ACCEPTABLE due to placeholder corruption in fmt_percent_progress ('%d % končano' with separated percent sign), context disambiguation failure on proximity label 'Close' translated as a verb ('Zapri'), and recurring grammatical agreement/governance errors ('te dejanja', 'ponovno poskus', 'dotaknite srce', 's tega naprave').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % k"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "btn_retry",
+    "dialog_delete_account",
+    "hint_empty_favorite",
+    "fmt_percent_progress",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Translations demonstrate solid vocabulary and accurate script usage, but suffer from disambiguation failure on spatial proximity ('Close' -> 'Zapri'). Multiple morphological agreement flaws and reflexive verb omission occur alongside corrupted percentage formatting in progress indicators."
+}

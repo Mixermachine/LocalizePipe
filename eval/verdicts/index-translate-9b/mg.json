@@ -1,0 +1,36 @@
+{
+  "target_tag": "mg",
+  "gemma_code": "mg",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:04:51.182Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.4,
+    "grammar_morphology": 6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.67,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Over 50% of strings have critical flaws. The model leaked prompt context metadata directly into user-facing copy on two strings (fmt_filesize_float, dialog_delete_account), suffered egregious lexical hallucinations (translating 'Privacy Policy' as 'Polisy Momba ny Fiafenana' meaning police of hiding, and 'cancel' as 'manapaka' meaning physically chopping/cutting), systematically substituted nominalizations for UI button action verbs ('Tahiry', 'Fanakatona', 'Fandavana'), and generated invalid grammatical forms ('tsy voavakina', 'raha ampiasao').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Although Malagasy VOS word order handling was demonstrated in positional argument reordering, the model frequently output nominalizations rather than standard imperative microcopy. Severe prompt context bleed-through corrupted dialog and notification texts, accompanied by unacceptable lexical errors in standard legal and billing terms."
+}

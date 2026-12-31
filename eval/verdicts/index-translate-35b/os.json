@@ -1,0 +1,53 @@
+{
+  "target_tag": "os",
+  "gemma_code": "os",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:58:09.349Z",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 3.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered placeholder corruption in fmt_multi_hetero, full language drift into Russian in fmt_onboarding_step, and a catastrophic repetitive loop collapse in dialog_permission_location. Multiple common UI terms were severely mistranslated, such as rendering 'Close' as 'Фехъуын' ('to hear') and 'Welcome back' as 'Фæстæмæ хъæлæс' ('back voice').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_multi_hetero",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % s, % d"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%d",
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%d,%s], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "The model demonstrates poor Ossetic generation, breaking down into degenerative repetition loops and unprompted Russian sentences. Placeholder formatting is corrupted with illegal whitespace, and critical mobile action verbs are mistranslated into unrelated concepts."
+}

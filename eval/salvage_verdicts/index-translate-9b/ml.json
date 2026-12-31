@@ -1,0 +1,28 @@
+{
+  "target_tag": "ml",
+  "gemma_code": "ml",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:30:05.273Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.3,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 4.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.53,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (4.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to catastrophic script contamination and language drift (Thai text output for 'Searching…' and Devanagari diacritic mixing in Malayalam text). Furthermore, key UI strings suffer from severe mistranslations, notably btn_retry translated as 'proceed' ('മുന്നോട്ട് ചെയ്യാൻ') and lbl_optional rendered as nonsensical 'വാക്കുപിടിത്തമല്ല'.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "search_loading",
+    "legal_terms_html",
+    "btn_retry",
+    "lbl_optional",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "The model suffered critical multi-script contamination, generating pure Thai script for search_loading and injecting Devanagari codepoints into Malayalam words. UI microcopy also breaks down with inaccurate glosses for core controls like retry and optional."
+}

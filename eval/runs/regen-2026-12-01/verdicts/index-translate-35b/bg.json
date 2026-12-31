@@ -1,0 +1,180 @@
+{
+  "target_tag": "bg",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.4
+  },
+  "pure_linguistic_score": 8.65,
+  "overall_score": 9.14,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 2,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Register",
+      "kind_class": "other",
+      "note": "„Захвърли“ sounds forceful and colloquial for a neutral draft-discard action."
+    },
+    {
+      "row": 10,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Gendered greeting",
+      "kind_class": "other",
+      "note": "„Дошъл“ addresses a male user; the greeting is personalized with a name, but no gender variant is supplied."
+    },
+    {
+      "row": 13,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Unidiomatic wording",
+      "kind_class": "other",
+      "note": "„Номера си на телефон“ is understandable but unnatural; „телефонния си номер“ is idiomatic."
+    },
+    {
+      "row": 19,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Email example",
+      "kind_class": "other",
+      "note": "Changing the example address to a Cyrillic local part makes it a less reliable guide for a generic email field, since not all validators accept internationalized addresses."
+    },
+    {
+      "row": 21,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Imprecise terminology",
+      "kind_class": "other",
+      "note": "„Число“ means a number; „цифра“ is the precise term for the required password character."
+    },
+    {
+      "row": 23,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Wordiness",
+      "kind_class": "other",
+      "note": "„Да получава достъп“ and the repeated „приложението“ make the permission prompt unnecessarily cumbersome."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Missing currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The dollar sign is missing. The %s slot is intact, but it contains only the amount, so the displayed price loses its currency."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 27,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Stilted action prompt",
+      "kind_class": "commentary",
+      "note": "„За повторно опитване“ is a heavy nominal phrase for a short retry instruction."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Awkward progress wording",
+      "kind_class": "placeholder_or_markup",
+      "note": "„%d%% завършено“ reads like an English calque rather than a natural Bulgarian progress label."
+    },
+    {
+      "row": 31,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Missing closing quotation mark",
+      "kind_class": "placeholder_or_markup",
+      "note": "The opening Bulgarian quotation mark before %3$s has no matching closing mark. The format token itself is intact."
+    },
+    {
+      "row": 32,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Time-label word order",
+      "kind_class": "other",
+      "note": "Putting „остават“ after the duration sounds awkward in a standalone status label."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Release label",
+      "kind_class": "other",
+      "note": "Using „Версия“ for “Release” repeats the first line's label and obscures the distinction between the two fields."
+    },
+    {
+      "row": 43,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Overstated action",
+      "kind_class": "other",
+      "note": "„Ще бъде изтрит“ suggests deletion of the account itself, whereas the source only says it will be removed from the named app."
+    }
+  ],
+  "summary_notes": "Bulgarian script is consistent, and most labels are clear and grammatically sound. Format tokens, markup, and line breaks are retained, but row 24 loses the currency symbol and row 31 has unmatched quotation punctuation. Single-form count agreement was not penalized.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 2,
+    "minor": 11
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T14:15:25.316Z",
+  "judge_usage": {
+    "input": 4045,
+    "output": 1516,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 576,
+    "totalTokens": 5561,
+    "cost": {
+      "input": 0.00809,
+      "output": 0.015160000000000002,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.02325,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "49e6e2604fd4685c9a2b08a33217c87f556ea69f8eb441002d602ce967da3848",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

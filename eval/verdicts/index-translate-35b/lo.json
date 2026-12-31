@@ -1,0 +1,27 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:54:11.877Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.71,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to script contamination and cross-lingual drift into Thai script ('ของเรา') in legal_terms_html, triggering the mandatory script fidelity knockout (< 9.0). Minor lexical flaws include overly aggressive phrasing for draft discard ('ທຳລາຍ') and a missing classifier in password validation.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "btn_discard",
+    "err_password_rule",
+    "err_required"
+  ],
+  "summary_notes": "The model disambiguated navigation actions and handles placeholders well, but failed critically due to Thai script contamination in legal_terms_html. Minor flaws include an unnatural discard verb and a missing classifier in password validation rules."
+}

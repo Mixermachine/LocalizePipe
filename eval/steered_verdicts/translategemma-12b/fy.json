@@ -1,0 +1,52 @@
+{
+  "target_tag": "fy",
+  "gemma_code": "fy",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:03:37.115Z",
+  "scores": {
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 5,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 4.72,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translations suffer from corrupted placeholders, severe lexical hallucinations producing non-existent words (e.g., 'Stimsintrûke', 'fersjes', 'Úpld'), unidiomatic Dutch interference, and broken sentence structures.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$.2f",
+        "%2$.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$.2f,%2$.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "status_active",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "lbl_optional",
+    "fmt_search_results",
+    "fmt_currency_range",
+    "hint_empty_favorite",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub"
+  ],
+  "summary_notes": "Western Frisian output demonstrates heavy Dutch lexical contamination and multiple instances of severe linguistic hallucination. Placeholders are corrupted in range formatting, and UI strings frequently feature non-words or broken grammar. The model is not production-ready for this locale."
+}

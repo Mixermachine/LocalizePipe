@@ -1,0 +1,32 @@
+{
+  "target_tag": "oc",
+  "gemma_code": "oc",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:29:34.687Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.69,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation exhibits recurrent cross-lingual interference from French ('mot de passe', 'Etape', 'Près') and Catalan/Spanish ('borrador'), alongside grammatical errors including wrong verb tense ('aviètz' imperfect instead of present) and gender disagreement ('nòstres Condicions').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "nav_close_verb",
+    "label_close_adj",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "err_password_rule",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Occitan output is largely intelligible and preserves placeholders correctly, but suffers from lexical leakage from French and Spanish. Critical UI strings contain grammatical flaws such as imperfect tense in notification counts and gender mismatch in legal copy. Standard mobile UI conventions like 'barrar' or 'tampar' for closing dialogs are missed."
+}

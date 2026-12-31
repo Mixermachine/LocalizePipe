@@ -1,0 +1,35 @@
+{
+  "target_tag": "sl",
+  "gemma_code": "sl",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:52:15.476Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.6,
+    "grammar_morphology": 6.2,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.87,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The model produced fatal semantic inversions (translating 'Optional' as 'Nujno' [Mandatory/Urgent]), severe machine translation gibberish ('Brz obris zavrzi' for 'Discard draft'), incorrect context disambiguation ('Close' proximity translated as verb 'Zapri'), direction reversal ('Download complete' translated as 'Naloži dokončano' [Upload]), and frequent grammatical agreement breakdowns ('vaš naročilo', 'katerem koli pesmi', 'Ta dejanja ni mogoče').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "status_active",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "hint_empty_favorite"
+  ],
+  "summary_notes": "The translations suffer from critical semantic defects, most notably inverting 'Optional' into 'Mandatory' and confusing upload with download. Multiple grammatical agreement and case errors affect core mobile flows alongside nonsensical phrasing in dialogs. While placeholder integrity is preserved, the linguistic output is unreliable for production mobile UI."
+}

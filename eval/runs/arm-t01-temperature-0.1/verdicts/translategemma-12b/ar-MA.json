@@ -1,0 +1,140 @@
+{
+  "target_tag": "ar-MA",
+  "scores": {
+    "lexical_ui_naturalness": 8.5,
+    "grammar_morphology": 9.2,
+    "script_fidelity": 9.9,
+    "placeholder_markup_integrity": 9.4
+  },
+  "pure_linguistic_score": 8.815,
+  "overall_score": 9.2,
+  "tier": "GOOD",
+  "language_confidence": 8,
+  "evaluation_confidence": 8,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 6,
+      "severity": "minor",
+      "kind": "presence status",
+      "note": "«متاح الآن» signals availability rather than current activity or online presence."
+    },
+    {
+      "row": 14,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "«التنزيل اكتمل» is understandable, but «اكتمل التنزيل» reads more naturally as a completion notification."
+    },
+    {
+      "row": 15,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "«تم التحديث الأخير منذ %s» sounds stiff for a timestamp; «آخر تحديث منذ %s» is more idiomatic."
+    },
+    {
+      "row": 18,
+      "severity": "minor",
+      "kind": "ICU branch wording",
+      "note": "The ICU syntax is intact, but the fallback «# عناصر» also covers counts such as 11, for which that noun form is not grammatical in Arabic."
+    },
+    {
+      "row": 19,
+      "severity": "major",
+      "kind": "misleading input example",
+      "note": "The translation replaces the reserved ASCII example address with an internationalized address, which may suggest a format the email field does not accept."
+    },
+    {
+      "row": 25,
+      "severity": "minor",
+      "kind": "Arabic spacing",
+      "note": "The conjunction «و» is detached by a visible space before the second policy name."
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "kind": "grammar and phrasing",
+      "note": "«جاري المزامنة» is nonstandard here; «المزامنة جارية» is idiomatic. The bare «مكتمل» after the percentage also reads awkwardly."
+    },
+    {
+      "row": 35,
+      "severity": "minor",
+      "kind": "flagged currency layout",
+      "note": "The deterministic report flags this row. Both dollar signs and both %.2f specifiers are present, but the dollar signs move from prefix to suffix. The reported semicolon discrepancy is not visible in t"
+    },
+    {
+      "row": 35,
+      "severity": "major",
+      "kind": "placeholder_or_markup",
+      "note": "currency-detached; currency-detached"
+    },
+    {
+      "row": 36,
+      "severity": "minor",
+      "kind": "awkward phrasing",
+      "note": "«لإضافتها إلى هنا» is awkward; «لإضافتها هنا» is more natural."
+    },
+    {
+      "row": 37,
+      "severity": "minor",
+      "kind": "repeated label",
+      "note": "Using «الإصدار» on both lines makes the release metadata read like a second version label."
+    },
+    {
+      "row": 38,
+      "severity": "major",
+      "kind": "feature mistranslation",
+      "note": "«المجموعات الموسيقية» means musical groups or collections, not a mix that is currently playing."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "kind": "omitted detail",
+      "note": "The translation omits that the stream is sought online, though it preserves the bitrate and fallback behavior."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "kind": "ambiguous destructive action",
+      "note": "«تحميل» can mean downloading as well as uploading, so it does not clearly distinguish the two actions in an irreversible overwrite dialog. The upload action should explicitly indicate transfer to the "
+    }
+  ],
+  "summary_notes": "Generally clear Modern Standard Arabic with strong script fidelity. The supplied text shows no lost format specifiers or broken markup. The most important fixes are the ambiguous upload action, the mistranslated mix feature, and the email example. Count agreement was not penalized on the six designated single-form rows.",
+  "defect_counts": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": false,
+  "timestamp": "2026-12-01T10:34:59.516Z",
+  "judge_usage": {
+    "input": 3899,
+    "output": 1709,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 722,
+    "totalTokens": 5608,
+    "cost": {
+      "input": 0.007797999999999999,
+      "output": 0.01709,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.024888,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v2-rows-and-context"
+}

@@ -1,0 +1,68 @@
+{
+  "target_tag": "uz-Latn",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 4.55,
+  "scores": {
+    "placeholder_markup_integrity": 2,
+    "lexical_ui_naturalness": 4.5,
+    "grammar_morphology": 5.8,
+    "script_fidelity": 8.5,
+    "lexical_naturalness": 4.5,
+    "grammar_accuracy": 5.8,
+    "script_orthography_compliance": 8.5
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    }
+  ],
+  "issues": [
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{username}' in String fmt_named_tokens"
+    },
+    {
+      "id": "fmt_named_tokens",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Missing or corrupted placeholder '{orderId}' in String fmt_named_tokens"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "MARKUP_STRIPPED",
+      "detail": "Missing expected tag '</a>' in String markup_inline_link"
+    },
+    {
+      "id": "markup_inline_link",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced or truncated <a>...</a> tag in String markup_inline_link"
+    },
+    "fmt_named_tokens: Corrupted named tokens '{username}' and '{orderId}' into printf specifiers '%s' and '%d', causing runtime formatter crashes.",
+    "markup_inline_link: Truncated HTML closing tag '</a' breaks layout rendering.",
+    "dialog_sync_conflict_long: Critical operational ambiguity caused by translating both 'Upload' and 'Download' as 'Yuklab olish'.",
+    "dialog_lifecycle_warning: Mistranslated 'Are you sure?' as 'Siz ishonchlisiz?' ('Are you reliable/trustworthy?') instead of 'Ishonchingiz komilmi?'.",
+    "fmt_update_release_notes: Mistranslated 'Release' as 'Nishonga' ('Target/Aim').",
+    "fmt_filesize_float: Used non-existent word 'Yukiq' instead of 'Yuklab olish'.",
+    "err_required: Used 'soha' (domain/sector) instead of UI term 'maydon' (input field)."
+  ],
+  "review_notes": "The translation fails due to fatal placeholder corruption and unclosed HTML markup that break application runtime. Severe semantic mistranslations in critical dialogs further compromise usability, including translating opposing actions ('Upload' and 'Download') as the identical Uzbek term."
+}

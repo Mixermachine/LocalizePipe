@@ -1,0 +1,41 @@
+{
+  "target_tag": "mo",
+  "gemma_code": "mo",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:28:21.808Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.6,
+    "grammar_morphology": 8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.78,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical placeholder omission in dialog_sync_conflict_long dropped the mandatory %2$d token. In addition, the model failed spatial disambiguation on label_close_adj (rendered as verb 'Închide'), used an uninflected infinitive with wrong lexical scope on btn_discard ('Anula modificările' for 'Discard draft'), and omitted the required prepositional accusative marker 'pe' in fmt_positional_reorder.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "dialog_sync_conflict_long",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$d"
+      ],
+      "actual": [
+        "%1$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$d], found [%1$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The translations are otherwise fluent Romanian/Moldavian Latin, but the dropped placeholder %2$d triggers a mandatory knockout. Contextual disambiguation failed on proximity 'Close', and 'Discard draft' was mistranslated as canceling changes."
+}

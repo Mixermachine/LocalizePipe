@@ -1,0 +1,28 @@
+{
+  "target_tag": "ji",
+  "gemma_code": "yi",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:51:24.041Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 7,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.12,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (7.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to script contamination in fmt_relative_time where the German word 'zuletzt' was emitted with mixed Hebrew and Latin letters ('צuletzt'). Additionally, several UI strings exhibit German lexical drift (e.g. 'קינדען' for cancel) and semantic false friends ('ראַטעוועט' for save, 'באַווײַזונגען' for notifications).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "fmt_relative_time",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "A severe script contamination defect occurs in fmt_relative_time where Latin characters were mixed into a Hebrew-script token ('צuletzt'). The model also struggles with software terminology, mistaking saving settings for rescuing someone and notifications for evidential proofs. German lexical contamination further degrades UI usability."
+}

@@ -1,0 +1,89 @@
+{
+  "target_tag": "sl",
+  "eval_model": "translategemma:12b",
+  "tier": "NOT_RECOMMENDED",
+  "overall_score": 6.35,
+  "scores": {
+    "placeholder_markup_integrity": 6,
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 5.7,
+    "script_fidelity": 9.2,
+    "lexical_naturalness": 5.8,
+    "grammar_accuracy": 5.7,
+    "script_orthography_compliance": 9.2
+  },
+  "knockout_triggered": true,
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    }
+  ],
+  "issues": [
+    {
+      "id": "legal_terms_html",
+      "code": "TAG_UNCLOSED",
+      "detail": "Unbalanced <b>...</b> tags in String legal_terms_html"
+    },
+    {
+      "id": "legal_terms_html",
+      "code": "SPECIFIER_CORRUPTED",
+      "detail": "Hallucinated placeholder %s in String legal_terms_html"
+    },
+    {
+      "string_id": "legal_terms_html",
+      "category": "placeholder_markup_integrity",
+      "severity": "critical",
+      "description": "Corrupted opening HTML tag with hallucinated variable specifier: '<b%s>' breaks rendering and parser validation."
+    },
+    {
+      "string_id": "fmt_plural_unread",
+      "category": "lexical_ui_naturalness",
+      "severity": "major",
+      "description": "Mistranslation: 'neprenesenih' means 'undownloaded/untransferred' rather than 'unread' ('neprebranih')."
+    },
+    {
+      "string_id": "err_password_rule",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Gender agreement failure: neuter noun 'Geslo' takes masculine predicate adjective 'dolg' instead of neuter 'dolgo'."
+    },
+    {
+      "string_id": "fmt_named_tokens",
+      "category": "grammar_morphology",
+      "severity": "major",
+      "description": "Grammatical number and gender mismatch: plural subject phrase 'vaša naročila' conflicts with singular neuter auxiliary 'je bilo odposlano' (should be 'vaše naročilo ... je bilo odposlano')."
+    },
+    {
+      "string_id": "dialog_delete_account",
+      "category": "grammar_morphology",
+      "severity": "minor",
+      "description": "Diacritic omission typo ('Izbrisite' instead of 'Izbrišite') and incorrect nominative case under modal negation ('To dejanje' instead of genitive 'Tega dejanja')."
+    },
+    {
+      "string_id": "status_offline",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Untranslated UI status term left in English ('Offline' instead of standard 'Brez povezave')."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Unnatural English calque syntax '%s nazaj' instead of standard temporal preposition 'pred %s'."
+    },
+    {
+      "string_id": "btn_save",
+      "category": "lexical_ui_naturalness",
+      "severity": "minor",
+      "description": "Systemic UI microcopy issues: intrusive trailing full stops on standalone buttons/badges and register inconsistency between singular imperative ('Shrani') and polite plural ('Zavrnite', 'Vklopite')."
+    }
+  ],
+  "review_notes": "The model produces broken markup in legal_terms_html through a hallucinated %s specifier inside an unclosed tag. Core linguistic quality suffers from multiple agreement errors (neuter subject with masculine adjective, plural noun with singular verb), semantic mistranslation of 'unread', and persistent trailing periods on standalone UI controls."
+}

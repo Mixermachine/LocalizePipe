@@ -1,0 +1,34 @@
+{
+  "target_tag": "tw",
+  "gemma_code": "tw",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:27:27.727Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 1,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.5,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered severe code confusion and language drift. For target code 'tw' (ISO 639-1 for Twi), the model hallucinated a fragmented mixture of Traditional Chinese (Hanzi) and Indonesian (Latin). Several strings are entirely in Indonesian (e.g., fmt_onboarding_step, fmt_relative_time, err_password_rule, paywall_subscription_pricing, legal_terms_html), while the rest are in Traditional Chinese, with zero output in actual Twi.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "toggle_notif",
+    "label_close_adj",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_password_rule",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Catastrophic evaluation failure caused by severe locale collision. The output alternates between Traditional Chinese and Indonesian, with no Twi generated anywhere. The translation set is completely unusable."
+}

@@ -1,0 +1,32 @@
+{
+  "target_tag": "ar-MA",
+  "gemma_code": "ar-MA",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:49:28.334Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.2,
+    "grammar_morphology": 7.4,
+    "script_fidelity": 9.2,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.29,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The evaluation is penalized by untranslated English source passthrough in fmt_currency_range, grammatical agreement errors including feminine noun mismatch in err_password_rule ('يكون كلمة') and crypto_e2ee_identity_reset ('تم إعادة'), defective morphology in fmt_bidi_remaining ('متبقي'), and rigid or literal UI copy such as dialog_discard_confirm ('ابقَ في التعديل').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "fmt_currency_range",
+    "err_password_rule",
+    "dialog_discard_confirm",
+    "fmt_bidi_remaining",
+    "crypto_e2ee_identity_reset",
+    "fmt_relative_time",
+    "fmt_search_results",
+    "desc_setting_technical_stream",
+    "fmt_update_release_notes"
+  ],
+  "summary_notes": "The translations successfully follow Standard Arabic mobile UI conventions with perfect placeholder preservation and correct disambiguation of Close. However, quality is compromised by a completely untranslated currency range string, multiple noun-gender agreement flaws, and literal phrasing in dialog prompts."
+}

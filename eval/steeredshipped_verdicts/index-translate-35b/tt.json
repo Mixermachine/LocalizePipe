@@ -1,0 +1,150 @@
+{
+  "target_tag": "tt",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 3,
+    "script_fidelity": 2,
+    "placeholder_markup_integrity": 3
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target contains leaked English chain-of-thought reasoning instead of a Tatar translation; no usable output."
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; translation is truncated mid-word; no usable output."
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; no Tatar translation delivered."
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Leaked English reasoning text; translation truncated; no usable output."
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "<xliff:g> tags with ids account and app_name were stripped, leaving bare %1$s/%2$s; matches the deterministic slot corruption warning."
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Placeholders %1$d and %2$d are swapped relative to source, inverting shown/total counts."
+    },
+    {
+      "id": "btn_save",
+      "dimension": "grammar_morphology",
+      "issue": "'Саклап кал' is an unnatural truncated form; standard UI form is 'Сакла' or 'Үзгәрешләрне сакла'."
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "grammar_morphology",
+      "issue": "'Басып кабатла' reads as 'repeat by pressing'; more natural retry microcopy is 'Кабатлап кара' / 'Тагын бер тапкыр'."
+    },
+    {
+      "id": "crypto_e2ee_identity_reset",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'санлы шәхеслеге' is a calque; more idiomatic is 'цифрлы шәхеслеге'."
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "'ябычак' should be future 3rd person 'ячак' after the converb; 'кушымтаны ябылачак' is the expected form."
+    },
+    {
+      "id": "err_required",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Бу кыр мәҗбүри' is a literal calque of 'field'; natural UI phrasing would be 'Бу кырны тутырыгыз' or 'Мәҗбүри кыр'."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is leaked English meta-reasoning, not a translation; string truncated mid-sentence."
+    },
+    {
+      "id": "btn_discard",
+      "dimension": "script_fidelity",
+      "issue": "English reasoning text instead of Tatar Cyrillic output."
+    }
+  ],
+  "summary_notes": "Catastrophic quality failure: 11 of 40 strings shipped leaked English chain-of-thought instead of translations (btn_discard, toggle_notif, status_offline, status_active, nav_close_verb, label_close_adj, search_loading, hint_email, dialog_permission_location, nav_tab_profile, dialog_discard_confirm). Of the strings that do contain Tatar, several are unnatural calques or truncated imperatives. Placeholder integrity has two hard defects: the XLIFF inline tags in account_delete_xliff_fmt were stripped (confirmed by deterministic slot report), and fmt_search_results swapped %1$d/%2$d. Only a minority of strings (fmt_greeting_single, fmt_plural_unread, fmt_named_tokens, dialog_delete_account, etc.) are usable. | Severe degradation: 11 of 40 strings are leaked English chain-of-thought with truncated, non-translation output (btn_discard, toggle_notif, status_offline, status_active, nav_close_verb, label_close_adj, search_loading, hint_email, dialog_permission_location, nav_tab_profile, dialog_discard_confirm), collapsing naturalness and script fidelity. account_delete_xliff_fmt confirmed to strip both XLIFF tags, matching the deterministic slot warning. Remaining clean strings (fmt_* family, legal_terms_html, dialog_delete_account) show solid grammar, correct Cyrillic including ә/ө/ү/җ/ң, and intact placeholders. btn_save ('Саклап кал') and nav_close_verb ('Ябы') show imperfect imperative morphology. | Catastrophic quality failure: 11 of 40 strings contain leaked English chain-of-thought instead of translations, indicating severe generation-side contamination. The clean translations are largely grammatical Tatar Cyrillic with correct ICU/format placeholder preservation, except account_delete_xliff_fmt which lost its xliff:g wrapper tags, and a few morphology issues (ябычак, Саклап кал). Placeholder handling in fmt_* and fmt_named_tokens strings is otherwise correct.",
+  "overall_score": 2.6,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 3 < 7.0 and script_fidelity 2 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 3,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 3,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 2
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 1,
+        "grammar_morphology": 2,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 2,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 5,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 4
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T17:05:35.630Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-35b"
+}

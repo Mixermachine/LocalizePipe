@@ -1,0 +1,117 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T15:20:11.546Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.4,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Catastrophic generation failure caused by raw chain-of-thought (CoT) leakage: multiple strings outputted unparsed English reasoning paragraphs instead of Finnish translations, corrupting placeholders and resulting in complete untranslated English output. Translated items also suffered from spurious '</think>' tags, mistranslations (e.g., 'miksi' for musical mix), and clunky grammar.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "markup_inline_link",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [%s], found [%s,%s,%s,%s,%s,%s,%s]"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%1$s",
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%1$s,%d]"
+    },
+    {
+      "id": "a11y_voice_message_scrub",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%1$s,%1$s,%2$s,%2$s,%2$s,%2$s,%2$s]"
+    },
+    {
+      "id": "account_delete_xliff_fmt",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$s",
+        "%2$s"
+      ],
+      "actual": [
+        "%1$s",
+        "%1$s",
+        "%1$s",
+        "%2$s",
+        "%2$s",
+        "%2$s"
+      ],
+      "detail": "Expected placeholders [%1$s,%2$s], found [%1$s,%1$s,%1$s,%2$s,%2$s,%2$s]"
+    }
+  ],
+  "failed_string_ids": [
+    "nav_close_verb",
+    "btn_retry",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "fmt_search_results",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "state_disabled_parenthetical",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently failed to close its reasoning block, leaking extensive English conversational CoT into production strings and omitting the actual translations. Where translations were produced, spurious '</think>' artifacts appeared alongside severe mistranslations like translating 'mix' as 'miksi' ('why') and improper infinitive structures."
+}

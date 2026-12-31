@@ -1,0 +1,50 @@
+{
+  "target_tag": "fi",
+  "gemma_code": "fi",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T12:35:59.397Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.04,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation failed due to placeholder and markup destruction: <b> HTML tags were entirely removed from legal_terms_html, and floating-point tokens were modified in fmt_currency_range. Additionally, the translation exhibits critical UI mistranslations, including confusing the spatial adjective 'Close' with the imperative verb 'Sulje', translating chat presence 'Active now' as machine status 'Nyt käytössä' (in use), ungrammatical button phrasing in btn_retry ('Napauta yritä uudelleen'), and severe semantic inversion in dialog_sync_conflict_long where 'Upload' was rendered as 'Lataa' and 'Download' as 'Synkronoi'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    },
+    {
+      "id": "fmt_currency_range",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.2f",
+        "%.2f"
+      ],
+      "actual": [
+        "%1$.2f",
+        "%2$.2f"
+      ],
+      "detail": "Expected placeholders [%.2f,%.2f], found [%1$.2f,%2$.2f]"
+    }
+  ],
+  "failed_string_ids": [
+    "label_close_adj",
+    "status_active",
+    "fmt_multi_hetero",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_currency_range",
+    "fmt_icu_items",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard system messages and settings strings are grammatically sound, the model suffers from severe context disambiguation failures, such as rendering the proximity label 'Close' as the verb 'Sulje'. It also introduced grammatical errors like 'Napauta yritä uudelleen' and corrupted critical UI action logic in conflict dialogs. Knockout was triggered by missing HTML tags and modified formatting placeholders."
+}

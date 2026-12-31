@@ -1,0 +1,35 @@
+{
+  "target_tag": "uz",
+  "gemma_code": "uz",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:34:31.678Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suite suffers from script contamination, randomly outputting Cyrillic text for multiple strings (e.g., 'Мавжуд', 'Таносибсиз', 'Ҳозир фаол', and pricing formats) instead of the standard Latin script. Furthermore, lexical mistranslations are frequent: 'draft' was mistranslated as 'tasvir' (image), 'offline' was rendered as nonsensical 'Таносибсиз' (disproportionate), and the non-word 'Retsizga' was hallucinated for queue.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "fmt_relative_time",
+    "fmt_icu_items",
+    "paywall_subscription_pricing",
+    "fmt_currency_range",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model fails to maintain a single script, switching haphazardly between Uzbek Latin and Cyrillic. Crucial UI terms are mistranslated or rendered nonsensically ('tasvir' for draft, 'tanosibsiz' for offline). While variable placeholders remain intact, the script contamination and vocabulary hallucinations make the output unsuitable for production."
+}

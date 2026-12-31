@@ -1,0 +1,57 @@
+{
+  "target_tag": "lg",
+  "gemma_code": "lg",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:25:30.382Z",
+  "scores": {
+    "lexical_ui_naturalness": 2,
+    "grammar_morphology": 2.5,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 2.23,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Luganda output exhibits catastrophic linguistic breakdown across almost all strings. Key UI terms are hallucinated or mistranslated into unrelated words (e.g., 'messages' translated as 'emikwano' [friends], 'number' as 'ekizigo' [ointment/fat], 'Privacy' as 'Ebyokwebaka' [sleeping matters], and 'Close' as 'Okukola' [to do/work]). Additionally, the model suffered an infinite repetition crash on fmt_onboarding_step, dropping all format tokens.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_onboarding_step",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%1$d",
+        "%2$d"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%1$d,%2$d], found []"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "nav_close_verb",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_bidi_remaining",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model demonstrates virtually no usable mobile UI competency in Luganda. Most strings are gibberish, severely mistranslated, or syntactically broken. A severe generation loop on the onboarding string completely eliminated the required positional placeholders."
+}

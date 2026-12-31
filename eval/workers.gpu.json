@@ -1,0 +1,36 @@
+{
+  "run": "regen-2026-12-04",
+  "temperature": 0,
+  "note": "Single runner on the GPU host. One configuration per family: base tags only (no -opt variants exist there), historic concurrency, num_ctx pinned to 2048 in the runner. The local iGPU is not used.",
+  "claimTtlMinutes": 30,
+  "workers": {
+    "gpu": {
+      "enabled": true,
+      "host": "192.168.178.41",
+      "port": 11434,
+      "direction": "start",
+      "families": [
+        {
+          "id": "index-translate-9b",
+          "model": "index-translate:9b",
+          "concurrency": 3
+        },
+        {
+          "id": "index-translate-35b",
+          "model": "index-translate:35b",
+          "concurrency": 3
+        },
+        {
+          "id": "translategemma-12b",
+          "model": "translategemma:12b",
+          "concurrency": 3
+        },
+        {
+          "id": "translategemma-27b",
+          "model": "translategemma:27b",
+          "concurrency": 2
+        }
+      ]
+    }
+  }
+}

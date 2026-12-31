@@ -1,0 +1,46 @@
+{
+  "target_tag": "rn",
+  "gemma_code": "rn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:56:47.350Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 8.8,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.22,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.8 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffers from variable token loss in ICU formatting (# stripped), widespread lexical hallucinations ('hisha' [hide] for Save, 'ikoranwa' [meeting] for Download, 'bizogama' [shelter from rain] for close, 'icamo' [breach/hole] for identity), garbled grammatical phrasing ('Hakenewe yuzuye irakenewe'), and pervasive lexical contamination from Kinyarwanda ('urugero', 'Muraho', 'hano', 'nyuma', 'nibura').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "lbl_optional",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "hint_empty_favorite",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model frequently produces severe lexical hallucinations and false friends, such as translating Save as 'hide' and Download as 'meeting'. Crucial variable markup is corrupted in ICU strings, and substantial Kinyarwanda dialect drift undermines Kirundi specificity."
+}

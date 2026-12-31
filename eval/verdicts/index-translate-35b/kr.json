@@ -1,0 +1,32 @@
+{
+  "target_tag": "kr",
+  "gemma_code": "kr",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T18:52:31.524Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3,
+    "script_fidelity": 1.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.73,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (1.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model completely failed to generate Kanuri ('kr'), hallucinating Hausa ('ha') across every string. In addition to severe language drift, the output exhibits prompt leakage in legal_terms_html, ungrammatical argument chaining in fmt_positional_reorder, and nonsensical UI terminology.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "search_loading",
+    "fmt_positional_reorder",
+    "fmt_icu_items",
+    "err_required",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The engine suffered total language drift, producing Hausa rather than Kanuri. Strings contain severe lexical errors, ungrammatical slot filling, and direct translation of prompt context notes into the UI string. The output is entirely unusable for Kanuri localization."
+}

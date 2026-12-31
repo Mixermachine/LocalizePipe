@@ -1,0 +1,33 @@
+{
+  "target_tag": "co",
+  "gemma_code": "co",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T15:01:22.868Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.89,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translations suffer from several severe semantic mistranslations ('cumpresu' for complete, 'ripristinà' for retry, 'In andendu' for 'By continuing'), noticeable Italian language drift ('Mostrando', 'Rilascio', 'sovrascrive'), and grammatical errors such as incorrect article gender agreement ('e cambiamenti') and broken participles ('Scaricate finitu', 'anu diverghjate').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "search_loading",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "legal_terms_html",
+    "btn_retry",
+    "fmt_percent_progress",
+    "fmt_search_results",
+    "fmt_update_release_notes",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Technical placeholders and markup are preserved flawlessly, and close/nearby context disambiguation succeeded. However, the translations show recurring Italianisms, false friends like 'cumpresu' for 'complete', and article-noun agreement mismatches that degrade overall mobile UI quality."
+}

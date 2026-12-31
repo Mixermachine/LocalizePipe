@@ -1,0 +1,127 @@
+{
+  "target_tag": "bjn-Arab",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 40,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 4
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 40,
+    "M": 0,
+    "m": 0,
+    "U": 4,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9091,
+    "veto_source": "judge",
+    "uncertain_share": 0.091
+  },
+  "defect_counts": {
+    "critical": 40,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 4
+  },
+  "code_totals": {},
+  "wrong_language_rows": 40,
+  "language_rows": {
+    "wrong": 40,
+    "untranslated": 0,
+    "uncertain": 4
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 40,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Arabic"
+    ],
+    "row_count": 44,
+    "rows_failing": 3,
+    "failing_rows": [
+      15,
+      16,
+      43
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-05T22:01:05.680Z",
+  "judge_usage": {
+    "input": 5411,
+    "output": 484,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 356,
+    "totalTokens": 5895,
+    "cost": {
+      "input": 0.010822,
+      "output": 0.0048400000000000006,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.015662000000000002,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "28bc09d905ec90a41019b6cc76f34c6d01d36b3dbd4ebe84db344fce831719d6",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "b997d299eb7ad3ccbcc22ecdc4a0287b9976b32cf3c547477e213119bb1f95d5",
+  "carried_from": "phase2a"
+}

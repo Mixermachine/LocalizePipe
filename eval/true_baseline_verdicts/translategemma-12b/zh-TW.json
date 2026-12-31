@@ -1,0 +1,47 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T15:19:51.852Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.8,
+    "grammar_morphology": 8.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.07,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The evaluation triggered a hard knockout because of critical placeholder and markup corruption: fmt_filesize_float mutated '%.1f' into '%1.1f', and legal_terms_html rendered broken self-closing '<b/>' tags instead of proper enclosing pairs. Furthermore, several UI labels inappropriately appended full stops ('有貨。', '可選。'), hint_email over-translated the email address into Chinese text, and btn_discard used '丟棄' instead of canonical Traditional Chinese '捨棄'.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_filesize_float",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%.1f"
+      ],
+      "actual": [
+        "%1.1f"
+      ],
+      "detail": "Expected placeholders [%.1f], found [%1.1f]"
+    },
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "fmt_filesize_float",
+    "legal_terms_html",
+    "hint_email",
+    "lbl_optional",
+    "fmt_duration_split",
+    "badge_stock",
+    "btn_discard"
+  ],
+  "summary_notes": "Linguistic fluency and Traditional Chinese script adherence are generally solid with accurate context disambiguation. However, severe tag degradation in legal_terms_html and placeholder mutation in fmt_filesize_float breach markup integrity rules. Punctuation conventions also suffer from repeated trailing periods on short UI badges and toggle labels."
+}

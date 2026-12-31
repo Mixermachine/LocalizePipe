@@ -1,0 +1,32 @@
+{
+  "target_tag": "ga",
+  "gemma_code": "ga",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:48:38.244Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translation suffers from several critical lexical mistranslations and unidiomatic calques: spatial 'Close' is mistranslated as 'Garbh' (rough), 'cancel anytime' is rendered as 'cuir deireadh ann amháin', 'queue' is translated as 'ceann' (head/one) instead of 'scuaine', and 'Tap' is rendered as the non-standard forms 'Bainigh'/'Bainicigh'. Furthermore, syntactic order broke down in fmt_positional_reorder, and basic initial mutations were missed after the 1st person plural possessive determiner in legal_terms_html.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "label_close_adj",
+    "toggle_notif",
+    "fmt_positional_reorder",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "btn_retry",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "While standard system short strings and placeholders are handled cleanly, the model struggles with UI terminology disambiguation, resulting in mistranslations for buttons and prompts. Syntax in multi-argument clauses and initial mutation rules (eclipsis after lenár/ar an) show noticeable degradation."
+}

@@ -1,0 +1,139 @@
+{
+  "target_tag": "ha-Arab",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "critical": 44,
+        "major": 0,
+        "minor": 0,
+        "uncertain": 0
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 0,
+    "C": 44,
+    "M": 0,
+    "m": 0,
+    "U": 0,
+    "score": 0,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 1,
+    "veto_source": "judge",
+    "uncertain_share": 0
+  },
+  "defect_counts": {
+    "critical": 44,
+    "major": 0,
+    "minor": 0,
+    "uncertain": 0
+  },
+  "code_totals": {},
+  "wrong_language_rows": 44,
+  "language_rows": {
+    "wrong": 44,
+    "untranslated": 0,
+    "uncertain": 0
+  },
+  "judge_warnings": [],
+  "veto_sources": {
+    "judge_rows": 44,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 18,
+      "id": "fmt_icu_items",
+      "issues": [
+        {
+          "type": "icu-structure-mismatch",
+          "argName": "count",
+          "expectedKeys": "one,other"
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Arabic"
+    ],
+    "row_count": 44,
+    "rows_failing": 5,
+    "failing_rows": [
+      12,
+      36,
+      38,
+      43,
+      44
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-09T23:24:58.854Z",
+  "judge_usage": {
+    "input": 5640,
+    "output": 451,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 352,
+    "totalTokens": 6091,
+    "cost": {
+      "input": 0.01128,
+      "output": 0.00451,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.01579,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 10,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "7e37d5f83ad735a0784155c349a0fe85a5cf974ae8c4515ef183bfe82b9d1224",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "5a480644da18ccd4004ada5b612d82bd441acd914e14d3a7a5cde85b6feb90c5"
+}

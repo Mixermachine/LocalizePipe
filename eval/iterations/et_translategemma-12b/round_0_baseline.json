@@ -1,0 +1,50 @@
+{
+  "target_tag": "et",
+  "gemma_code": "et",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:52:02.549Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.63,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation quality is compromised by placeholder syntax corruptions (injecting an extra %d token into an ICU plural branch and truncating an HTML anchor tag) as well as critical UI lexical failures, such as rendering both 'Upload' and 'Download' as 'Laadimise' in a conflict dialog and translating 'Discard draft' into 'Hävitada eelnõu' (destroy legislative bill). Grammatical case errors like 'Keel muutmine' instead of 'Keele muutmine' further degrade output quality.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%d"
+      ],
+      "detail": "Expected placeholders [], found [%d]"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % v"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_multi_hetero",
+    "fmt_positional_reorder",
+    "fmt_plural_unread",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "markup_inline_link",
+    "fmt_update_release_notes",
+    "dialog_lifecycle_warning",
+    "a11y_voice_message_scrub",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While standard short mobile labels are mostly handled well, the model suffers fatal markup and syntax corruption. It also introduces critical semantic confusion by collapsing opposing actions like upload and download into the same Estonian term, alongside multiple grammatical case errors."
+}

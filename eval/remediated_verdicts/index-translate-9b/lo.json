@@ -1,0 +1,39 @@
+{
+  "target_tag": "lo",
+  "gemma_code": "lo",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T18:42:24.081Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.5,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.77,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "While core dialogs and short action labels are intelligible, the translations suffer from severe lexical hallucinations and garbled vocabulary in technical and UI contexts (e.g. 'ອັນທະຄານ' for 'order', 'ອິນປະຈຳ' for 'enter', 'ສະໜອງສະໜາມ' for 'field', and 'ຢຸດສະມັດຮາ' for 'cancel'). Furthermore, the long synchronization conflict modal suffers from an incomplete final sentence and severe text truncation.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_onboarding_step",
+    "err_required",
+    "paywall_subscription_pricing",
+    "fmt_percent_progress",
+    "fmt_named_tokens",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Lao script rendering and standard mobile button prompts are mostly correct, and spatial disambiguation for 'Close' was handled accurately. However, several critical microcopy strings contain nonsensical lexical calques, mistranslated terms, and truncated modal text.",
+  "elevation": {
+    "protocol": "native_envelope_plus_compact_steering",
+    "previous_tier": null,
+    "previous_score": null,
+    "elevated_score": 6.77,
+    "elevated_tier": "NOT_RECOMMENDED",
+    "baseline_reference": 6.38
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "target_tag": "oc",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 3
+  },
+  "pure_linguistic_score": 5.2,
+  "overall_score": 4.9,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity < 7.0: reasoning leakage in btn_retry, dialog_permission_location, dialog_lifecycle_warning, markup_inline_link, dialog_sync_conflict_long; 2 deterministic slot corruptions; fmt_search_results missing closing quote",
+  "summary_notes": "Clean strings are solid classical-orthography Occitan, but five targets contain leaked chain-of-thought instead of translations and two slots are corrupt, failing the placeholder knockout; not shippable.",
+  "timestamp": "2026-11-18T15:27:36.145Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "index-translate-9b"
+}

@@ -1,0 +1,30 @@
+{
+  "target_tag": "pa",
+  "gemma_code": "pa",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:22:42.531Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.58,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is downgraded by a critical semantic inversion in dialog_delete_account (where 'permanently removed' was translated as 'ਕਾਇਮ ਰਹਿਣਗੇ' meaning 'will be retained'), reversed step ordering syntax in fmt_onboarding_step, ungrammatical noun-adjective agreement in fmt_plural_unread, and unidiomatic trailing full stops on UI buttons.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "label_close_adj",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "dialog_delete_account"
+  ],
+  "summary_notes": "Gurmukhi script usage and variable preservation are flawless. However, the model produced a severe semantic contradiction in the account deletion dialog and syntactic errors in step and plural count strings. Trailing dandas were also erroneously appended to short action buttons."
+}

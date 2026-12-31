@@ -1,0 +1,35 @@
+{
+  "target_tag": "bjn-Latn",
+  "gemma_code": "bjn-Latn",
+  "eval_model": "index-translate:35b",
+  "eval_model_slug": "index-translate-35b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T06:16:09.789Z",
+  "scores": {
+    "lexical_ui_naturalness": 2.5,
+    "grammar_morphology": 3.5,
+    "script_fidelity": 3,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 2.95,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (3.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered catastrophic language drift, generating whole segments in Javanese ('Sugeng rawuh maneh', 'Pungkasan dianyari %s kepungkur', 'dideleng'), Sundanese ('satuju kana', 'jeung Kawijakan Privasi', 'ku %s'), and Betawi/slang Indonesian ('kagak bisa', 'deket', 'nggali') rather than Banjarese.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "label_close_adj",
+    "search_loading",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_onboarding_step",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations exhibit extensive cross-linguistic contamination, mixing Banjarese with Javanese, Sundanese, Betawi, and standard Indonesian. Critical strings like greetings and legal terms are entirely hallucinated in other Indonesian regional languages. Semantic absurdities also appear, such as translating 'Searching…' to Javanese 'Nggali…' (digging)."
+}

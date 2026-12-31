@@ -1,0 +1,39 @@
+{
+  "target_tag": "ar",
+  "gemma_code": "ar",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T05:33:46.300Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 6.5,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 5.13,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The model suffered from severe prompt leakage across numerous UI elements, repeatedly outputting translated metadata and context prompts directly into the final text (e.g., toggle_notif, status_offline, nav_close_verb, fmt_filesize_float, hint_email, dialog_delete_account, paywall_subscription_pricing). In addition, it stripped the mandatory ICU number token '#' in fmt_icu_items, converted a button imperative into a question in btn_discard, and showed gender agreement errors in err_password_rule.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "hint_email",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Quality is critically compromised by widespread context leakage, where explanatory prompt context was prepended to UI output strings. Variable syntax broke in ICU plural formats due to dropped '#' symbols. Grammatical agreement issues and unidiomatic phrasing on action buttons further preclude production use."
+}

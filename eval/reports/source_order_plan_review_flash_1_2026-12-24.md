@@ -1,0 +1,43 @@
+## Verdict: REVISE
+
+Read-only review of `eval/plans/2026-12-24-source-order-translated-xml.md` at `bbf5c7ff`. No files modified.
+
+### P0 blockers
+None.
+
+### P1 blockers
+
+1. **One-shot folder eligibility gate is ambiguous and does not match the actual applier/scanner rules**
+   - **Evidence:** Plan Behavior Contract ┬º7 says skip folders with ÔÇ£blocking locale resolution issuesÔÇØ and use ÔÇ£the same registry/scanner safety gates as marker maintenanceÔÇØ; Design ┬º4 says skip ÔÇ£blocking-issue folders.ÔÇØ In code, `StringsXmlScanner` (`src/main/kotlin/de/aarondietz/localizepipe/scan/StringsXmlScanner.kt:95-106`) and `SourceChangeMarkerManager` (`apply/SourceChangeMarkerManager.kt:114-122`) only block `identityBlockingIssueCodes` via `PlatformLocaleRegistry.establishedInternalIdentity` (`model/PlatformLocaleModels.kt:404-419`). `ResolvedLocaleFolder.issues` also contains `BLOCKING` `UNKNOWN_PROFILE`, `RUNTIME_MISMATCH`, `PLAY_REJECTED`, `PLAY_UNVERIFIED`, and `RUNTIME_UNVERIFIED` (`PlatformLocaleModels.kt:580-582, 897-921`). `TranslationApplier.ensureLocaleFile` explicitly allows existing syntax-valid folders with runtime/Play warnings and unknown-profile folders (`apply/TranslationApplier.kt:390-466`).
+   - **Why blocking:** A literal ÔÇ£skip blocking issuesÔÇØ manager would skip valid folders that automatic opt-in ordering edits on every write; conversely reusing `establishedInternalIdentity` alone is slightly looser than `ensureLocaleFile` for approved-legacy and sibling-conflict cases. The button and auto-apply would disagree.
+   - **Required fix:** Define one shared editability predicate matching `ensureLocaleFile` exactly (unsupported policy, null candidate, syntax invalid unless approved legacy with matching qualifier, identity-blocking issue codes, duplicate/sibling conflicts), use it in both places, and test `UNKNOWN_PROFILE`, `PLAY_UNVERIFIED`/`RUNTIME_UNVERIFIED`, and approved-legacy folders.
+
+2. **Source-order cache lifetime is stale-prone and ineffective for the actual per-row apply path**
+   - **Evidence:** `LocalizePipeToolWindowController` holds one long-lived `TranslationApplier` (`ui/toolwindow/LocalizePipeToolWindowController.kt:119`) and streaming translation calls `applier.apply(rows = listOf(translatedRow))` once per row (`:608-616`). Plan Design ┬º3 says ÔÇ£cache per `TranslationApplier`/apply batch keyed by root + kind; do not scan source on every row.ÔÇØ
+   - **Why blocking:** A cache local to `apply()` is discarded every row, so source XML is still rescanned per row. A field on the long-lived applier becomes stale after the base `values/strings.xml` changes between apply/translation runs. Neither satisfies both the planÔÇÖs performance claim and correctness.
+   - **Required fix:** Specify cache lifetime/invalidation explicitly ÔÇö keyed by source content/modification stamp and refreshed on change, or run-scoped and explicitly refreshed ÔÇö and cache failure/duplicate/missing results too. Add a test using the same `TranslationApplier` instance across two `apply()` calls with a base-source edit between them, plus a multi-row streaming test that does not reread source per row.
+
+3. **`TranslationApplier` integration omits the resource root, and the setting/test seam is undefined**
+   - **Evidence:** Design ┬º3 says inside `upsertString` look up source order for `(row.resourceRootPath, row.originKind)`, but `upsertString` currently accepts only `localeFile, key, translatedText, kind, initialLocalizedText` (`apply/TranslationApplier.kt:592-598`); the root exists only at the call site via `row` (`:62-68`). The plan also says check `settings.sourceOrderSyncEnabled()` without defining how `TranslationApplier` obtains the app-level `TranslationSettingsService`. Existing tests construct `TranslationApplier(project)` directly, and the existing settings test seam is explicit because service discovery is unreliable in platform tests (`settings/LocalizePipeSettingsConfigurable.kt:44-55`, `settings/SettingsPanelRenderTest.kt:16-34`).
+   - **Why blocking:** The design is not implementable as written for root scoping, and tests cannot deterministically enable the setting without a seam; an unconditional service lookup may also break existing applier tests.
+   - **Required fix:** Pass `resourceRootPath` into `upsertString` (or derive it from `localeFile.path` via `ResourcePathClassifier` and assert it matches the row), and add an injectable setting/predicate seam with a production default. Test both new-file and existing-file rows with the setting on the same path.
+
+4. **Malformed localized-file contract contradicts the fallback write behavior**
+   - **Evidence:** Behavior Contract ┬º4 says: ÔÇ£If ÔÇª a localized file is malformed/unsupported, no ordering rewrite is written for that file. Ordering must never block or fail a translation write, and malformed files stay byte-for-byte untouched.ÔÇØ Design ┬º3 says on source/order failure: ÔÇ£log a warning and write the original un-reordered updated text.ÔÇØ In current code, `upsertString` still computes `upsertStringText` and writes the result (`apply/TranslationApplier.kt:629-635`); for a missing `</resources>` root, `upsertStringText` replaces the whole file with a new `<resources>ÔÇª</resources>` document (`:752-765`). Test #2 repeats the ambiguity: ÔÇ£preserves existing fallback/bytes.ÔÇØ
+   - **Why blocking:** For a malformed localized file during apply, the contract cannot simultaneously require byte-for-byte preservation, a normal translation write, and fallback to existing upsert output. Different implementations would satisfy one clause and fail another.
+   - **Required fix:** State that byte-for-byte untouched applies only to the one-shot ordering pass and files skipped by the manager; for auto-apply, require writing the normal `upsertStringText` fallback un-reordered. Alternatively, if malformed localized files must never change, say the translation write is refused and update the ÔÇ£never blockÔÇØ rule/tests. Add separate tests for malformed XML with a valid root versus a missing closing root.
+
+### Non-blocking notes
+
+- **`RewriteResult.changed` semantics:** In the applier the reorder input is post-upsert text, so `changed = false` still means the new value must be written. Specify that the applier always writes the returned/reordered text; only the manager may skip on `changed = false`. Add a test for a value-only update to an already source-ordered file.
+- **XML edge cases:** Define support or explicit ÔÇ£unsupported/no-writeÔÇØ for self-closing `<string name="x"/>`, strings containing inline markup (`<b>`, `<i>`, `<a>`), BOM, processing instructions, blank-name strings, and multiple comments before a string. Also define trimming/entity decoding of `name` consistently between source and localized files.
+- **Manager result/progress semantics:** Define whether unchanged, disabled-language, missing-base, and conflict-skipped files count as `processedFiles` vs `skippedFiles`; specify behavior when `LocalizePipeSettingsStore.loadForRoot` fails (marker maintenance skips those at `SourceChangeMarkerManager.kt:96-101`). Add a test with project scan include toggles disabled to verify independence from those toggles.
+- **Manager write-phase resilience:** Specify per-file error handling inside the single `WriteCommandAction` so one failure does not abort the whole pass; state the read-action wrapping for the discovery/read phase.
+- **Headless UI test seam:** Clicking the button eventually calls `Messages.showInfoMessage`; the runner seam alone does not prevent a modal dialog blocking a headless test. Add a summary/dialog seam or use `TestDialogManager`, and make the background-task lifecycle deterministic for the ÔÇ£disabled while runningÔÇØ assertion.
+- **Verification/artifacts:** Name the implementation report path explicitly and record operator authorization for editing frozen `src/` files, as AGENTS requires.
+
+### Checks that passed
+- Setting placement, `BaseState.property(false)` default, and no onboarding changes match existing code patterns.
+- A fifth `Translation files` panel in the existing Advanced body (`LocalizePipeSettingsConfigurable.kt:225-241` area) is placement-compatible.
+- The proposed manager discovery/grouping structure follows `SourceChangeMarkerManager`, and `eval/scripts/run_gradle_visible.bat` exists for the visible-console verification workflow.
+- The planÔÇÖs handling of extras, duplicate localized keys, duplicate source keys, `translatable="false"`, comments, non-string resources, and raw XML preservation is internally consistent apart from the malformed-target contradiction above.

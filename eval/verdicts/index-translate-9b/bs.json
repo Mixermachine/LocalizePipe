@@ -1,0 +1,27 @@
+{
+  "target_tag": "bs",
+  "gemma_code": "bs",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:50:04.685Z",
+  "scores": {
+    "lexical_ui_naturalness": 7,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translation quality is degraded by prompt context leaking into the localized text in status_offline ('Indikator mrežnog statusa...'), an ungrammatical perfective present in dialog_permission_location ('Da li dozvolite'), mistranslation of 'item' as 'stav' instead of 'stavka' in fmt_icu_items, and an unaccented imperative ('otkazite') in paywall_subscription_pricing.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "status_offline",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Most standard UI strings and variable interpolations are grammatically correct and idiomatic. However, prompt context leaked into the output for status_offline, and minor grammatical and lexical defects affect a few other strings."
+}

@@ -1,0 +1,28 @@
+{
+  "target_tag": "my",
+  "gemma_code": "my",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T19:05:15.589Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.7,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage occurred where English context descriptions were translated and prefixed into the UI strings ('label_close_adj' and 'fmt_filesize_float'). Additionally, critical lexical mistranslations appear in standard UI concepts: 'In stock' was translated as 'data exists' (အချက်အလက်ရှိသည်) instead of inventory availability, and GPS 'location' was translated as street/postal address (လိပ်စာ).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "badge_stock",
+    "label_close_adj",
+    "fmt_filesize_float",
+    "dialog_delete_account",
+    "dialog_permission_location"
+  ],
+  "summary_notes": "Burmese syntax and SOV particle ordering are generally correct, and script purity is maintained without encoding issues. However, the model suffers from prompt context contamination in two strings and critical terminology errors in e-commerce and system permissions. These UI defects keep the translation at an acceptable tier."
+}

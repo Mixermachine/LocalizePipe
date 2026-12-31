@@ -1,0 +1,150 @@
+{
+  "target_tag": "sm",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faalatalata fa'ata'ita'iga' means 'copy an example', not 'Discard draft'"
+    },
+    {
+      "id": "toggle_notif",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faʻatino faʻamatalaga' means 'carry out an explanation', not 'Turn on notifications'"
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'I ai' ('there is') is not a natural 'In stock' UI label"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Target is a garbled sentence about 'using the program while learning', not 'Offline'"
+    },
+    {
+      "id": "nav_close_verb",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ʻIa' is not the verb 'Close' ('Tapuni')"
+    },
+    {
+      "id": "label_close_adj",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ʻIa' wrong for 'Close' adjective label"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'ʻElei keke' means 'cake', not an email example hint; placeholder text lost"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Semantic drift: 'Faʻamalo le tala?' (scold the story?), data 'faʻatele' (multiply) instead of 'permanently removed'"
+    },
+    {
+      "id": "btn_retry",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faʻaopopo e toe faʻaogaina' means 'add to reuse', not 'Tap to retry'"
+    },
+    {
+      "id": "lbl_optional",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faaopoopo' means 'add', not 'Optional' ('Aotelega'/'Le manaʻomia')"
+    },
+    {
+      "id": "dialog_discard_confirm",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Faʻateleina faʻalapotopotoga' means 'multiply the groups', not 'Keep editing'"
+    },
+    {
+      "id": "nav_tab_profile",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ata Faʻailoga' means 'picture/sign', not 'Profile' ('Profaili'/'Mataupu silifa')"
+    },
+    {
+      "id": "hint_empty_favorite",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Pāʻū le faʻailoga o le fatu' garbled; not natural heart-tap microcopy"
+    },
+    {
+      "id": "state_disabled_parenthetical",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'polokalame poʻo se vaega' (program or part) instead of 'radio or mix'"
+    },
+    {
+      "id": "dialog_permission_location",
+      "dimension": "grammar_morphology",
+      "issue": "Ungrammatical run-on; ends mid-sentence with broken clause 'i le taimi e e faʻaoga ai'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'faʻatele' wrong verb form; semantic and morphological breakage"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "grammar_morphology",
+      "issue": "'tūmau' misused for 'must'; awkward phrasing throughout"
+    },
+    {
+      "id": "fmt_positional_reorder",
+      "dimension": "grammar_morphology",
+      "issue": "'na alu ... i le' = 'went to the', not 'invited ... to'"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'mulimuli i le %s' garbled; 'ago' not rendered ('... ua tuai %s')"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "grammar_morphology",
+      "issue": "Severely garbled: 'faʻateleina le eseesega', 'faʻafilemu lau masini i le masini', upload/download options conflated"
+    }
+  ],
+  "summary_notes": "Severe quality failures across all dimensions. Many strings are semantically unrelated to their sources (btn_discard, toggle_notif, hint_email, nav_close_verb, dialog_discard_confirm), indicating hallucinated rather than translated content. Deterministic slot corruption confirmed in all 5 warned strings. Placeholder and markup integrity is the weakest dimension: inline links, bold tags, xliff wrappers, and a %2$d placeholder are lost. Diacritic usage is inconsistent (mixed ʻ and ' and missing glottal stops). Steering directive only partially followed: macrons/glottal stops present but erratic; imperative conciseness achieved in some buttons but at cost of accuracy. | Deterministic slot corruption confirmed on all 5 flagged strings (legal_terms_html, markup_inline_link, account_delete_xliff_fmt, dialog_sync_conflict_long lost markup/placeholders entirely). Beyond slot defects, the output shows pervasive semantic mistranslation of core UI verbs and labels (Close, Optional, Retry, In stock, Delete account, Keep editing, searching status), heavy unassimilated loanwords, and inconsistent diacritic conventions, indicating very low overall usability for shipped Samoan microcopy. | Frequent semantic mistranslations (btn_discard, status_offline, dialog_delete_account, dialog_discard_confirm), heavy deterministic slot corruption in all 5 flagged strings plus fmt_onboarding_step/payout spacing, and inconsistent diacritics across long strings. Imperative button style and ICU/format placeholders that survive are handled acceptably, keeping integrity above total failure.",
+  "overall_score": 3.2,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0 and script_fidelity 5 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 1,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 1,
+      "grammar_morphology": 1,
+      "script_fidelity": 1,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 3
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 5,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 2
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:51:16.251Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

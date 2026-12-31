@@ -1,0 +1,33 @@
+{
+  "target_tag": "sr-ME",
+  "gemma_code": "sr",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T17:33:01.561Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7,
+    "script_fidelity": 5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.89,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model exhibited severe script contamination, arbitrarily switching between Cyrillic (19 strings) and Latin (6 strings) throughout the dataset. Additionally, it systematically output standard Serbian Ekavian forms (e.g., 'promene', 'obaveštenja', 'primer', 'mesečno') rather than the Ijekavian standard required for the Montenegrin locale (sr-ME).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "fmt_positional_reorder",
+    "fmt_relative_time",
+    "hint_email",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The translations fluctuate unpredictably between Serbian Cyrillic and Serbian Latin scripts, triggering a script fidelity knockout. Furthermore, the model fails the sr-ME regional standard by generating Ekavian instead of Ijekavian forms across the entire set. Syntactic issues like 'да %3$s' in positional invitations and raw transliterations like 'Офлајн' further degrade mobile UI quality."
+}

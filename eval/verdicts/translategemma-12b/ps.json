@@ -1,0 +1,35 @@
+{
+  "target_tag": "ps",
+  "gemma_code": "ps",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:22:47.154Z",
+  "scores": {
+    "lexical_ui_naturalness": 4,
+    "grammar_morphology": 4.4,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 4.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered critical language drift and script contamination, inserting Latin characters ('povezė'), Persian verbal morphology ('اجازه دهیم'), and unprompted Arabic legal terminology ('شرایط الخدمة', 'سياسة الخصوصية'). Multiple core strings contain severe mistranslations, non-words ('دري', 'دريفت'), and broken syntax.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "toggle_notif",
+    "badge_stock",
+    "status_offline",
+    "status_active",
+    "fmt_filesize_float",
+    "fmt_plural_unread",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "dialog_permission_location",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Pashto output displays severe degradation with Latin script contamination ('povezė' in status_offline) and language drift into Persian and Arabic. Critical UI strings like 'In stock' are hallucinated as 'ترتیب لیدل' (view order), and basic grammatical concord fails across multiple prompts. The translations are unsuitable for production."
+}

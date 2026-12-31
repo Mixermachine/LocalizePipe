@@ -1,0 +1,32 @@
+{
+  "target_tag": "mi",
+  "gemma_code": "mi",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:00:51.511Z",
+  "scores": {
+    "lexical_ui_naturalness": 5,
+    "grammar_morphology": 6.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 5.72,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Severe context leakage and semantic inversions ruin production usability. Prompt context descriptions were translated and prepended to output strings in 'fmt_filesize_float', 'fmt_relative_time', and 'dialog_delete_account'. Crucial UI actions suffered catastrophic lexical errors, including 'btn_discard' translating to 'Tukua te tauira' (send/submit the draft), 'status_active' translating to 'Kei te hokohoko ināianei' (trading/shopping now), and 'label_close_adj' translating to 'Kātahi' instead of spatial proximity.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_active",
+    "label_close_adj",
+    "fmt_filesize_float",
+    "fmt_relative_time",
+    "fmt_plural_unread",
+    "dialog_delete_account",
+    "paywall_subscription_pricing",
+    "legal_terms_html"
+  ],
+  "summary_notes": "Orthography and macrons are well preserved, but the model repeatedly leaks prompt context into the final UI strings. It also produces dangerous semantic errors, such as translating 'Discard' as 'Send' and 'Active' as 'Shopping'."
+}

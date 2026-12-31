@@ -1,0 +1,54 @@
+{
+  "target_tag": "sk",
+  "gemma_code": "sk",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T01:48:40.686Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.3,
+    "grammar_morphology": 7.6,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 7.44,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed due to a critical prompt leak in status_offline where internal translation instructions were dumped into the output, triggering a deterministic placeholder failure. Additionally, the set suffers from register inconsistencies (mixing formal and informal address), missing quotation marks, and a fabricated non-word ('zakaždáné').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "status_offline",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % a"
+    },
+    {
+      "id": "status_offline",
+      "type": "placeholder_mismatch",
+      "expected": [],
+      "actual": [
+        "%.1f",
+        "%.2f",
+        "%.2f",
+        "%1$d",
+        "%1$s",
+        "%d",
+        "%d",
+        "%d",
+        "%s",
+        "%s"
+      ],
+      "detail": "Expected placeholders [], found [%.1f,%.2f,%.2f,%1$d,%1$s,%d,%d,%d,%s,%s]"
+    }
+  ],
+  "failed_string_ids": [
+    "status_offline",
+    "btn_retry",
+    "paywall_subscription_pricing",
+    "fmt_named_tokens",
+    "fmt_search_results",
+    "fmt_update_release_notes",
+    "state_disabled_parenthetical"
+  ],
+  "summary_notes": "Slovak morphology and diacritics are generally solid across standard phrases, but status_offline suffered a catastrophic prompt injection dump. The set also exhibits notable microcopy flaws including unidiomatic phrasing, mixed address formality, and the misspelled token 'zakaždáné'."
+}

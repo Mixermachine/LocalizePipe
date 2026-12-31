@@ -1,0 +1,39 @@
+{
+  "target_tag": "ht",
+  "gemma_code": "ht",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:04:53.543Z",
+  "scores": {
+    "lexical_ui_naturalness": 6,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 9,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.36,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "The translations suffer from persistent French orthographic intrusions (such as 'Enregistrer', 'Champs', 'Terme', 'Profil'), untranslated English tokens ('Offline', 'default'), and severe lexical hallucinations. Most critically, 'Are you sure?' is mistranslated as 'Èske w gen anpil chans?' ('Are you very lucky?'), 'Delete' is mistranslated as 'sispann' ('suspend'), and draft/support are translated into invented or incorrect words ('bavidò', 'swivans').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "btn_discard",
+    "status_offline",
+    "fmt_relative_time",
+    "err_required",
+    "err_password_rule",
+    "dialog_delete_account",
+    "legal_terms_html",
+    "nav_tab_profile",
+    "lbl_optional",
+    "markup_inline_link",
+    "dialog_discard_confirm",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "crypto_e2ee_identity_reset",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "While basic conversational sentences and parameter reordering succeed, the translation quality degrades on UI microcopy due to heavy French calquing and unadapted French spellings. Critical semantic errors like translating 'Are you sure?' to 'Are you very lucky?' and 'delete' to 'suspend' create serious user experience and safety issues. Significant post-editing is required to bring strings up to standard Haitian Creole orthography and terminology."
+}

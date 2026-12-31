@@ -1,0 +1,42 @@
+{
+  "target_tag": "sw-TZ",
+  "gemma_code": "sw-TZ",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T16:30:43.803Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.2,
+    "grammar_morphology": 6.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.47,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Critical ICU plural syntax failure in fmt_icu_items where the '#' replacement variable was omitted. The translations also suffer from severe semantic blunders (e.g., 'Active now' rendered as 'Mwepesi sasa', 'account' mistranslated as 'hesabu', 'Upload' confused with 'Pakua'), fabricated non-words ('kujarua', 'kujiaribia'), and noun class concord agreement errors.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "status_active",
+    "fmt_greeting_single",
+    "fmt_multi_hetero",
+    "fmt_filesize_float",
+    "fmt_bidi_remaining",
+    "fmt_icu_items",
+    "dialog_permission_location",
+    "btn_retry",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "dialog_lifecycle_warning",
+    "account_delete_xliff_fmt",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produced severe UI terminology errors, including nonsensical neologisms and mistranslations of fundamental terms like account, queue, and upload/download. Noun class agreements frequently fail across verb prefixes. A hard knockout was triggered by corrupting ICU plural markup."
+}

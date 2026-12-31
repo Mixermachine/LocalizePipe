@@ -1,0 +1,32 @@
+{
+  "target_tag": "tn",
+  "gemma_code": "tn",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T13:09:23.337Z",
+  "scores": {
+    "lexical_ui_naturalness": 3.2,
+    "grammar_morphology": 3.4,
+    "script_fidelity": 2.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 3.29,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (2.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The model suffered pervasive language drift, rendering nearly every string in Southern Sotho (Sesotho, 'st') rather than Setswana ('tn'). This is evident across all phonological and morphological markers, such as using 'ho' instead of Setswana 'go', prefix 'li-' instead of 'di-', possessives 'ea hao' instead of 'ya gago', and lexical items like 'khoeli' (Setswana 'kgwedi') and 'lebitso' (Setswana 'leina'). Additionally, several entries contain context prompt leakage, ungrammatical phrasing, and crude loanword calques.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_save",
+    "toggle_notif",
+    "status_offline",
+    "nav_close_verb",
+    "fmt_greeting_single",
+    "fmt_filesize_float",
+    "fmt_icu_items",
+    "dialog_delete_account",
+    "legal_terms_html"
+  ],
+  "summary_notes": "The model consistently produced Southern Sotho orthography and morphology instead of Setswana across virtually all strings. Severe UI translation defects include context prompt leakage into production text, invalid calques like 'Savetsa' and 'Li-Term', and ungrammatical phrases."
+}

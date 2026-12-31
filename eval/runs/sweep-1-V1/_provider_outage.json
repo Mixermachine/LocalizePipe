@@ -1,0 +1,209 @@
+{
+  "endpoint": "https://router.9d3.de/v1/models",
+  "checks": [
+    {
+      "at": "2026-12-15T02:14:13.701Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T02:25:32.059Z",
+      "http": 503,
+      "body": "no available server",
+      "note": "router.9d3.de still down"
+    },
+    {
+      "at": "2026-12-15T02:35:53.154Z",
+      "http": 503,
+      "body": "no available server",
+      "endpoints": [
+        "/v1/models",
+        "/v1/chat/completions"
+      ]
+    },
+    {
+      "at": "2026-12-15T02:46:06.751Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T02:56:18.758Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:06:30.799Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:16:44.611Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:27:02.876Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:37:14.196Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:47:24.513Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T03:57:35.031Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:07:45.469Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:17:54.769Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:28:11.832Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:38:20.448Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:48:35.081Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T04:58:43.258Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:08:53.906Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:25:14.876Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:35:26.221Z",
+      "http": 503,
+      "body": "no available server"
+    },
+    {
+      "at": "2026-12-15T05:45:40.089Z",
+      "http": 503,
+      "body": "no available server"
+    }
+  ],
+  "note": "Judge provider (cliproxyapi router) unavailable. The sweep was paused gracefully (requested=0) after 329 judged / 65 invalid / 121 queued; spend 417 calls of the 1011 ceiling.",
+  "directRoute": {
+    "checked": "node pi-launcher.js -ne -p --no-tools --mode json --model openai/gpt-6.2-sol --thinking medium",
+    "result": "HTTP error surfaced by the CLI: The ChatGPT user has reached their Subscription Sharing usage limit. Ask the user to try again after their usage limit resets or use an API key instead.",
+    "conclusion": "the native OpenAI OAuth route is also exhausted right now, so the judge cannot be routed around the router outage"
+  },
+  "directRouteProbes": [
+    {
+      "at": "2026-12-15T04:28:11.832Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    },
+    {
+      "at": "2026-12-15T04:48:35.082Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    },
+    {
+      "at": "2026-12-15T05:25:14.876Z",
+      "result": "ChatGPT Subscription Sharing usage limit still reached"
+    }
+  ],
+  "resumed": {
+    "at": "2026-12-15T05:56:54.635Z",
+    "note": "judge route restored (direct pi -p probe ok both with and without extensions; router.9d3.de still 503); sweep relaunched via run_sweep_judge.bat PID 28560; spend before resume 417 calls; watcher b5c9b75a3"
+  },
+  "exhaustions": [
+    {
+      "at": "2026-12-15T07:25:47+01:00",
+      "phase": "sweep-1-V2",
+      "detail": "provider returned usage-limit envelope with exit 0; 124 cells got invalid=1 before run drained (calls burned: 187 in V2 = 61 ok + 124 invalid + 1 failed + 1); spend now 804 calls (417+193+7+187)",
+      "harnessFix": "lib/judge.js ask() now captures message.errorMessage and rejects kind=window when no text; judge_pool treats window as TERMINAL (stopRun exit 4, cell requeued, no attempt consumed)"
+    }
+  ],
+  "routeChecks": [
+    {
+      "at": "2026-12-15T08:05:36.015Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T08:15:58.515Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T08:26:18.174Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T08:41:35.489Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T08:56:54.473Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T09:00:17.004Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T09:12:11.488Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T09:27:30.368Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T09:42:48.544Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T09:58:05.993Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T10:00:17.702Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T10:18:22.835Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T10:38:39.439Z",
+      "result": "usage-limit"
+    },
+    {
+      "at": "2026-12-15T10:59:00.170Z",
+      "result": "ok"
+    }
+  ],
+  "resumed2": {
+    "at": "2026-12-15T10:59:00.170Z",
+    "note": "usage window reopened 11:58; spend before resume 804; V2 61/188 done; relaunch run_sweep_judge.bat"
+  }
+}

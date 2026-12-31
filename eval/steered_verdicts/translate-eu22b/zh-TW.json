@@ -1,0 +1,34 @@
+{
+  "target_tag": "zh-TW",
+  "gemma_code": "zh-TW",
+  "eval_model": "translate-eu22b:latest",
+  "eval_model_slug": "translate-eu22b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T00:54:09.943Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 8,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (8.0 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "Translation failed due to script contamination and untranslated source English in several strings ('profile', 'Syncing…', 'remaining'), severe syntactic distortion in step indicator syntax ('步驟 %1$d 中的 %2$d'), and pervasive cross-strait vocabulary leakage using Mainland Chinese terms ('圖標', '播放列表', '本地', '回退', '可選') rather than standard Traditional Chinese (Taiwan) conventions ('圖示', '播放清單', '本機', '選填').",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "nav_tab_profile",
+    "fmt_percent_progress",
+    "fmt_duration_split",
+    "fmt_onboarding_step",
+    "btn_discard",
+    "lbl_optional",
+    "hint_empty_favorite",
+    "state_disabled_parenthetical",
+    "desc_setting_technical_stream",
+    "fmt_search_results",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "The model produced Traditional Chinese characters but frequently slipped into Mainland China tech terminology rather than Taiwan localized conventions. Crucially, multiple strings contain completely untranslated English text, causing Latin script contamination. Several formatted strings also exhibit inverted or unnatural syntactic structures."
+}

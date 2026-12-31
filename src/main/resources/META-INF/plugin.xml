@@ -15,7 +15,7 @@
     <description><![CDATA[
         LocalizePipe helps you localize <code>strings.xml</code> faster inside IntelliJ.
         It scans Android and Compose Multiplatform resource folders, finds missing translations,
-        generates suggestions with Ollama or Hugging Face, and writes updates back
+        generates suggestions with local Ollama models, and writes updates back
         to locale files safely.
         Use local models with Ollama for a privacy-friendly workflow without leaving your machine.
 
@@ -27,6 +27,7 @@
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.xml</depends>
+    <depends>com.intellij.modules.vcs</depends>
     <resource-bundle>messages.LocalizePipeBundle</resource-bundle>
     <!-- Extensions defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
@@ -37,9 +38,20 @@
             <className>de.aarondietz.localizepipe.intentions.OpenLocalizePipeIntentionAction</className>
             <category>LocalizePipe</category>
         </intentionAction>
+        <!-- The wizard is reachable without it being open: `Finish setup` reopens at the first
+             page whose output is not committed, and the empty tool window points at it (D4/D6). -->
+        <postStartupActivity implementation="de.aarondietz.localizepipe.ui.onboarding.OnboardingStartupActivity"/>
+        <checkinHandlerFactory implementation="de.aarondietz.localizepipe.vcs.TranslationPreflightCheckinHandlerFactory"/>
+        <notificationGroup id="LocalizePipe.Setup" displayType="BALLOON" key="onboarding.title"/>
         <projectConfigurable id="de.aarondietz.localizepipe.settings.project"
                              key="settings.display.name"
                              bundle="messages.LocalizePipeBundle"
                              instance="de.aarondietz.localizepipe.settings.LocalizePipeSettingsConfigurable"/>
     </extensions>
+    <actions>
+        <action id="LocalizePipe.FinishSetup"
+                class="de.aarondietz.localizepipe.ui.onboarding.FinishSetupAction"
+                text="Finish setup"
+                description="Open the LocalizePipe setup pages"/>
+    </actions>
 </idea-plugin>

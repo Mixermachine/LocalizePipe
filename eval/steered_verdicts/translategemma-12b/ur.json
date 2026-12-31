@@ -1,0 +1,34 @@
+{
+  "target_tag": "ur",
+  "gemma_code": "ur",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:54:47.765Z",
+  "scores": {
+    "lexical_ui_naturalness": 7.4,
+    "grammar_morphology": 7.1,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 7.27,
+  "tier": "ACCEPTABLE",
+  "knockout_triggered": false,
+  "knockout_reason": null,
+  "low_rating_explanation": "Translations exhibit recurring Urdu grammatical agreement defects (feminine genitive mismatches like 'ہمارے' and 'آپ کے' with feminine nouns, lack of oblique inflection in 'مسودہ کو'), inverted postpositional order for 'X of Y' constructs in search results and onboarding, currency hallucination ($ replaced by روپے), and non-standard transliterations such as 'قوے' for queue.",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "btn_discard",
+    "fmt_onboarding_step",
+    "fmt_plural_unread",
+    "hint_email",
+    "paywall_subscription_pricing",
+    "legal_terms_html",
+    "fmt_search_results",
+    "markup_inline_link",
+    "fmt_currency_range",
+    "state_disabled_parenthetical",
+    "dialog_sync_conflict_long"
+  ],
+  "summary_notes": "Urdu script fidelity and basic UI action disambiguation (such as verb vs adjective 'Close') are handled correctly. However, the model frequently breaks Urdu gender/number agreement, inverts 'X of Y' count relations, and produces non-standard lexical choices."
+}

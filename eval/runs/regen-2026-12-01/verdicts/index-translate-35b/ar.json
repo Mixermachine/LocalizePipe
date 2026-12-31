@@ -1,0 +1,156 @@
+{
+  "target_tag": "ar",
+  "scores": {
+    "lexical_ui_naturalness": 8.8,
+    "grammar_morphology": 8.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 9.2
+  },
+  "pure_linguistic_score": 8.8,
+  "overall_score": 9.12,
+  "tier": "NOT_RECOMMENDED",
+  "language_confidence": 9,
+  "evaluation_confidence": 9,
+  "single_form_rows": [
+    11,
+    16,
+    17,
+    31,
+    32,
+    44
+  ],
+  "defects": [
+    {
+      "row": 9,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Nonstandard status phrasing",
+      "kind_class": "other",
+      "note": "جاري البحث is common in interfaces, but جارٍ البحث is the standard MSA form here."
+    },
+    {
+      "row": 18,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Arabic plural forms",
+      "kind_class": "plural_agreement",
+      "note": "The ICU syntax is intact, but the fallback uses عناصر for counts that require other forms in Arabic, producing output such as 2 عناصر and 11 عناصر."
+    },
+    {
+      "row": 21,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Misleading password requirement",
+      "kind_class": "other",
+      "note": "رموز can be read as requiring eight symbols rather than eight characters of any kind. تتكوّن also reads more naturally with كلمة المرور."
+    },
+    {
+      "row": 24,
+      "severity": "critical",
+      "severity_raw": "critical",
+      "kind": "Lost currency symbol",
+      "kind_class": "placeholder_or_markup",
+      "note": "The %s token is intact, but the required $ symbol in $%s was replaced with the word دولار rather than repositioned."
+    },
+    {
+      "row": 24,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "placeholder_or_markup",
+      "kind_class": "placeholder_or_markup",
+      "note": "currency-detached"
+    },
+    {
+      "row": 29,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Nonstandard status phrasing",
+      "kind_class": "placeholder_or_markup",
+      "note": "جاري المزامنة is awkward in standard Arabic; تجري المزامنة is idiomatic. The %d%% format is intact."
+    },
+    {
+      "row": 30,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Redundant order label",
+      "kind_class": "other",
+      "note": "رقم duplicates the number marker #, making the order reference slightly clunky."
+    },
+    {
+      "row": 31,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Unclosed quotation",
+      "kind_class": "placeholder_or_markup",
+      "note": "The closing quotation mark after %3$s is missing. All three positional placeholders are intact."
+    },
+    {
+      "row": 38,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Literal music terminology",
+      "kind_class": "other",
+      "note": "المزيج is understandable but sounds like a generic mixture rather than a music playback feature."
+    },
+    {
+      "row": 39,
+      "severity": "minor",
+      "severity_raw": "minor",
+      "kind": "Unclear automatic fallback",
+      "kind_class": "other",
+      "note": "The fragment العودة إلى الجودة الافتراضية reads like a separate action rather than something the app does automatically."
+    },
+    {
+      "row": 44,
+      "severity": "major",
+      "severity_raw": "major",
+      "kind": "Ambiguous transfer direction",
+      "kind_class": "other",
+      "note": "تحميل can be read as downloading. An irreversible overwrite warning should name the upload action unambiguously, for example رفع, and match the actual button label."
+    }
+  ],
+  "summary_notes": "Most strings are natural, concise MSA, and the format tokens and markup are largely preserved. The missing dollar symbol keeps placeholder integrity below the EXCELLENT threshold. No count-agreement penalties were applied to the designated single-form rows.",
+  "defect_counts": {
+    "critical": 1,
+    "major": 5,
+    "minor": 5
+  },
+  "knockout_policy": {
+    "critical_defect_threshold": 1,
+    "updated": "2026-11-30"
+  },
+  "knockout_triggered": true,
+  "knockout_reason": "1 critical defect(s) on row(s) 24 (threshold 1)",
+  "tier_suggestion": "GOOD",
+  "timestamp": "2026-12-02T13:50:44.167Z",
+  "judge_usage": {
+    "input": 3959,
+    "output": 1200,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 431,
+    "totalTokens": 5159,
+    "cost": {
+      "input": 0.007918,
+      "output": 0.012,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.019917999999999998,
+      "totalFromProvider": false
+    }
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "index-translate-35b",
+  "prompt_version": "v2-rows-and-context",
+  "verdict_schema_version": 2,
+  "policy_sha256": "cddaad2ae6251eff4b42010b6511479c5585dc044e923610a9cb1be3d6086d7c",
+  "translation_sha256": "6cb529aa24d0b12b3146b0aa3ec2cf3b7b27dda80f5be551c139e6353af66033",
+  "translation_provenance": {
+    "model": "index-translate:35b",
+    "promptVersion": "v4-placement-in-system",
+    "temperature": 0,
+    "runId": "regen-2026-12-01",
+    "promptBuilderSha256": "b6d5d00327baf0ea9ab96c8c3ad32b37be3519a9d508db94923a864ba9c3cc56"
+  }
+}

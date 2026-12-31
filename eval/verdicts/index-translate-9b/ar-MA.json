@@ -1,0 +1,35 @@
+{
+  "target_tag": "ar-MA",
+  "gemma_code": "ar-MA",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T12:48:16.330Z",
+  "scores": {
+    "lexical_ui_naturalness": 5.8,
+    "grammar_morphology": 7.5,
+    "script_fidelity": 9.5,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 6.56,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "The translation failed critical validation due to ICU placeholder omission (# token dropped in fmt_icu_items). Additionally, the model suffered from prompt leakage where context descriptions were included directly in dialog_delete_account and paywall_subscription_pricing, along with an interrogative phrasing defect for btn_discard.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "fmt_icu_items",
+      "type": "icu_syntax_broken",
+      "detail": "Missing required ICU tokens: #"
+    }
+  ],
+  "failed_string_ids": [
+    "btn_discard",
+    "status_offline",
+    "fmt_icu_items",
+    "err_password_rule",
+    "dialog_delete_account",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Standard Arabic morphology is generally accurate, but the output suffers from severe prompt metadata contamination in delete dialog and paywall strings. Button microcopy turns into interrogative prose, and grammatical gender mismatch occurs in the password rule. ICU placeholder omission triggers a mandatory hard knockout."
+}

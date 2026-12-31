@@ -1,0 +1,32 @@
+{
+  "target_tag": "zh-CN",
+  "gemma_code": "zh-CN",
+  "eval_model": "translategemma:27b",
+  "eval_model_slug": "translategemma-27b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-10T04:23:50.498Z",
+  "scores": {
+    "lexical_ui_naturalness": 9,
+    "grammar_morphology": 9.4,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 9.18,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Placeholder and markup integrity failed deterministic checks (score 5.0) because the model stripped the mandatory HTML <b> tags in legal_terms_html, replacing them with Chinese book title marks. This triggers a mandatory knockout to NOT_RECOMMENDED.",
+  "deterministic_precheck_issues": [
+    {
+      "id": "legal_terms_html",
+      "type": "tag_mismatch",
+      "detail": "<b> tags unbalanced: expected 2/2, got 0/0"
+    }
+  ],
+  "failed_string_ids": [
+    "legal_terms_html",
+    "fmt_relative_time",
+    "paywall_subscription_pricing"
+  ],
+  "summary_notes": "Linguistic quality, mobile microcopy conventions, and Chinese grammatical structure are exceptionally strong. However, HTML tags were stripped in legal_terms_html, triggering a markup integrity knockout. Minor issues include omitting the relative time suffix in fmt_relative_time and stripping the currency symbol in paywall_subscription_pricing."
+}

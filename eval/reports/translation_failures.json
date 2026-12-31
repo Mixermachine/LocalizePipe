@@ -1,0 +1,259 @@
+{
+  "at": "2026-12-06T11:43:19.602Z",
+  "rule": "blacklist a (model, language) pair when it produced no output in at least 4 distinct runs",
+  "runsConsidered": 32,
+  "workerFiles": 4,
+  "rawFailures": 15,
+  "duplicatesCollapsed": 3,
+  "pairsWithAnyFailure": 10,
+  "pairsAtOrAboveThreshold": 0,
+  "pairsThatNeverProducedOutput": 1,
+  "noUsableOutput": {
+    "rule": "zero usable rows in at least 4 judged runs",
+    "tierA_neverWorked": [
+      {
+        "family": "translategemma-12b",
+        "tag": "bm-Nkoo",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 17,
+        "usableRuns": 0,
+        "bestOk": 0
+      },
+      {
+        "family": "translategemma-12b",
+        "tag": "hoc-Wara",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 17,
+        "usableRuns": 0,
+        "bestOk": 0
+      },
+      {
+        "family": "translategemma-27b",
+        "tag": "bm-Nkoo",
+        "judgedRuns": 14,
+        "zeroUsableRuns": 14,
+        "usableRuns": 0,
+        "bestOk": 0
+      },
+      {
+        "family": "translategemma-27b",
+        "tag": "hoc-Wara",
+        "judgedRuns": 14,
+        "zeroUsableRuns": 14,
+        "usableRuns": 0,
+        "bestOk": 0
+      }
+    ],
+    "tierB_workedSometimes": [
+      {
+        "family": "translategemma-27b",
+        "tag": "ho",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 14,
+        "usableRuns": 3,
+        "bestOk": 40
+      },
+      {
+        "family": "translategemma-27b",
+        "tag": "sd-Deva",
+        "judgedRuns": 13,
+        "zeroUsableRuns": 12,
+        "usableRuns": 1,
+        "bestOk": 1
+      },
+      {
+        "family": "translategemma-12b",
+        "tag": "ks-Deva",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 11,
+        "usableRuns": 6,
+        "bestOk": 3
+      },
+      {
+        "family": "translategemma-12b",
+        "tag": "bjn-Arab",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 10,
+        "usableRuns": 7,
+        "bestOk": 3
+      },
+      {
+        "family": "translategemma-27b",
+        "tag": "bjn-Arab",
+        "judgedRuns": 14,
+        "zeroUsableRuns": 10,
+        "usableRuns": 4,
+        "bestOk": 2
+      },
+      {
+        "family": "translategemma-12b",
+        "tag": "ho",
+        "judgedRuns": 20,
+        "zeroUsableRuns": 9,
+        "usableRuns": 11,
+        "bestOk": 40
+      },
+      {
+        "family": "translategemma-12b",
+        "tag": "kg",
+        "judgedRuns": 20,
+        "zeroUsableRuns": 8,
+        "usableRuns": 12,
+        "bestOk": 28
+      },
+      {
+        "family": "translategemma-27b",
+        "tag": "kg",
+        "judgedRuns": 17,
+        "zeroUsableRuns": 8,
+        "usableRuns": 9,
+        "bestOk": 28
+      }
+    ]
+  },
+  "rows": [
+    {
+      "family": "index-translate-35b",
+      "tag": "bm-Latn",
+      "failedRuns": 2,
+      "failedAttempts": 2,
+      "successRuns": 0,
+      "neverProducedOutput": true,
+      "errors": [
+        "prediction aborted, token repeat limit reached"
+      ],
+      "detail": [
+        "regen-2026-12-01: prediction aborted, token repeat limit reached",
+        "regen-2026-12-04: prediction aborted, token repeat limit reached"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "is",
+      "failedRuns": 1,
+      "failedAttempts": 2,
+      "successRuns": 2,
+      "neverProducedOutput": false,
+      "errors": [
+        "empty translation for string \"status_offline\" (source \"Offline\") from index-translate:35b",
+        "empty translation for string \"status_offline\" (source \"Offline\") from index-translate:35b-opt"
+      ],
+      "detail": [
+        "regen-2026-12-04: empty translation for string \"status_offline\" (source \"Offline\") from index-translate:35b",
+        "regen-2026-12-04: empty translation for string \"status_offline\" (source \"Offline\") from index-translate:35b-opt"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "bjn-Latn",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 1,
+      "neverProducedOutput": false,
+      "errors": [
+        "prediction aborted, token repeat limit reached"
+      ],
+      "detail": [
+        "regen-2026-12-01: prediction aborted, token repeat limit reached"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "bm",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 2,
+      "neverProducedOutput": false,
+      "errors": [
+        "prediction aborted, token repeat limit reached"
+      ],
+      "detail": [
+        "regen-2026-12-04: prediction aborted, token repeat limit reached"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "ee",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 1,
+      "neverProducedOutput": false,
+      "errors": [
+        "prediction aborted, token repeat limit reached"
+      ],
+      "detail": [
+        "regen-2026-12-01: prediction aborted, token repeat limit reached"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "iu-Latn",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 1,
+      "neverProducedOutput": false,
+      "errors": [
+        "prediction aborted, token repeat limit reached"
+      ],
+      "detail": [
+        "regen-2026-12-01: prediction aborted, token repeat limit reached"
+      ]
+    },
+    {
+      "family": "translategemma-27b",
+      "tag": "lu",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 3,
+      "neverProducedOutput": false,
+      "errors": [
+        "llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_"
+      ],
+      "detail": [
+        "regen-2026-12-01: llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_"
+      ]
+    },
+    {
+      "family": "translategemma-27b",
+      "tag": "ms-Arab",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 1,
+      "neverProducedOutput": false,
+      "errors": [
+        "llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_"
+      ],
+      "detail": [
+        "regen-2026-12-01: llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "mt",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 2,
+      "neverProducedOutput": false,
+      "errors": [
+        "empty translation for string \"lbl_optional\" (source \"Optional\") from index-translate:35b"
+      ],
+      "detail": [
+        "regen-2026-12-04: empty translation for string \"lbl_optional\" (source \"Optional\") from index-translate:35b"
+      ]
+    },
+    {
+      "family": "index-translate-35b",
+      "tag": "tw",
+      "failedRuns": 1,
+      "failedAttempts": 1,
+      "successRuns": 3,
+      "neverProducedOutput": false,
+      "errors": [
+        "empty translation for string \"badge_stock\" (source \"In stock\") from index-translate:35b"
+      ],
+      "detail": [
+        "regen-2026-12-01: empty translation for string \"badge_stock\" (source \"In stock\") from index-translate:35b"
+      ]
+    }
+  ]
+}

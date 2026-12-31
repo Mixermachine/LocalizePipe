@@ -1,0 +1,68 @@
+{
+  "target_tag": "hu",
+  "eval_model": "index-translate:9b",
+  "tier": "GOOD",
+  "overall_score": 7.97,
+  "scores": {
+    "placeholder_markup_integrity": 10,
+    "lexical_ui_naturalness": 6.4,
+    "grammar_morphology": 5.5,
+    "script_fidelity": 10,
+    "lexical_naturalness": 6.4,
+    "grammar_accuracy": 5.5,
+    "script_orthography_compliance": 10
+  },
+  "knockout_triggered": false,
+  "deterministic_precheck_issues": [],
+  "issues": [
+    {
+      "string_id": "fmt_plural_unread",
+      "issue_type": "grammar_morphology",
+      "severity": "CRITICAL",
+      "description": "Erroneous inessive case suffix appended to number placeholder ('%dban olvasatlan üzeneted van'). Should be '%d olvasatlan üzeneted van'."
+    },
+    {
+      "string_id": "fmt_greeting_single",
+      "issue_type": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Incorrect accusative suffix appended to the name placeholder in a greeting ('Üdv újra, %s-t!'). Should be 'Üdv újra, %s!'."
+    },
+    {
+      "string_id": "fmt_icu_items",
+      "issue_type": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Pluralized noun used after a count placeholder ('# tételek'). Hungarian grammar strictly requires singular nouns after cardinal numbers ('# tétel')."
+    },
+    {
+      "string_id": "fmt_relative_time",
+      "issue_type": "grammar_morphology",
+      "severity": "HIGH",
+      "description": "Unnatural instrumental case suffix attached to time placeholder ('%s-tal frissítve'). Expected 'Legutóbb frissítve: %s ezelőtt' or '%s frissítve'."
+    },
+    {
+      "string_id": "dialog_sync_conflict_long",
+      "issue_type": "grammar_morphology",
+      "severity": "MEDIUM",
+      "description": "Ungrammatical possessive form ('adatokod' instead of 'adataid') and broken transitivity/voice structure in the second sentence."
+    },
+    {
+      "string_id": "markup_inline_link",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "MEDIUM",
+      "description": "Severe register clash within a single string, mixing informal ('szükséged') and formal ('Lépjen kapcsolatba') address."
+    },
+    {
+      "string_id": "btn_save",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "MEDIUM",
+      "description": "Unidiomatic microcopy ('Mentés a módosításokhoz'). Standard Hungarian UI convention is 'Módosítások mentése'."
+    },
+    {
+      "string_id": "btn_discard",
+      "issue_type": "lexical_ui_naturalness",
+      "severity": "LOW",
+      "description": "Unconventional first-person indicative verb ('Elvetem a tervezetet') instead of infinitive ('Piszkozat elvetése') or imperative."
+    }
+  ],
+  "review_notes": "Placeholder and tag preservation is flawless. However, the model exhibits severe Hungarian morphological issues, including invalid case suffix attachments directly onto placeholders (%dban, %s-t), ungrammatical plural nouns after numbers in ICU formats, and persistent register flipping between tegezés and magázódás."
+}

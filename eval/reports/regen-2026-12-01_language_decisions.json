@@ -1,0 +1,700 @@
+{
+  "run": "regen-2026-12-01",
+  "generated_at": "2026-12-02T22:36:32.085Z",
+  "verdicts_tree": "eval\\runs\\regen-2026-12-01\\verdicts_v3",
+  "digests": {
+    "instrument_sha256": "b44bf86c0a409c2c",
+    "policy_sha256": "20bc82464eb886ea366e5f2b38988cd11a8dc651b3179eb1e7e1b5dc2c32d81f",
+    "prompt_version": "v3-rows-status",
+    "thresholds_sha256": "3524e973195166191da3c5fb8228ea31e817fcc10cef438c5e07d5092774e660",
+    "thresholds_version": 4,
+    "minor_credit": 0.5,
+    "cells_digest": "1f8179ef1ea59b6e0f87ff1d04c3c5bad81ac64e90678a1f08ddfa8cc9e7fb47",
+    "strata": {
+      "version": 1,
+      "name": "markup",
+      "definition": "rows whose source text contains an HTML/XML-ish tag",
+      "regex": "/<\\/?[a-zA-Z][^<>]*>/",
+      "declared": "before the bulk run, after the pilot",
+      "rows": [
+        25,
+        33,
+        43
+      ]
+    },
+    "profile": "shipping"
+  },
+  "families": [
+    "index-translate-35b",
+    "index-translate-9b",
+    "translategemma-12b",
+    "translategemma-27b"
+  ],
+  "languages": 5,
+  "common_cell_set": [
+    "hi",
+    "ja",
+    "ko",
+    "uk"
+  ],
+  "decisions": [
+    {
+      "tag": "hi",
+      "colour": "AMBER",
+      "claim": "ANY_FAMILY_GREEN",
+      "families_passing": 0,
+      "reason": "index-translate-9b: score 8.41, 0/44 critical rows",
+      "colour_without_markup": "AMBER",
+      "colour_exploratory": "AMBER",
+      "exclusion_is_primary": false,
+      "markup_rows": [
+        25,
+        33,
+        43
+      ],
+      "index_source": "recomputed from stored row labels",
+      "veto_share_threshold": 0,
+      "best_family": "index-translate-9b",
+      "families": [
+        {
+          "family": "index-translate-35b",
+          "cells": 1,
+          "score": 8.3,
+          "criticalShare": 0.0227,
+          "criticalRows": 1,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 8.41,
+          "criticalShare": 0,
+          "criticalRows": 0,
+          "rows": 44,
+          "vetoFree": 1,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-12b",
+          "cells": 1,
+          "score": 7.05,
+          "criticalShare": 0.0682,
+          "criticalRows": 3,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 8.18,
+          "criticalShare": 0.0227,
+          "criticalRows": 1,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        }
+      ],
+      "common_cells": 4,
+      "families_proposed": 4,
+      "excluded": [],
+      "veto_split": {
+        "judge": 2,
+        "deterministic": 1,
+        "both": 0
+      },
+      "certification": {
+        "tier": "none",
+        "scope": "no operator labels for this language",
+        "agreement": null,
+        "rows": 0
+      },
+      "repeats": [],
+      "trace": {
+        "rule": "chosen family passed RED but not GREEN",
+        "thresholds": {
+          "version": 4,
+          "status": "provisional",
+          "note": "Cleanliness is measured over rows (C/N), not over a count of cells: with one cell per family-language a cell-count rate could only be 0 or 1. shipping is the default; exploratory is a sensitivity view.",
+          "green_score": 9,
+          "green_veto_free": 1,
+          "red_score": 7,
+          "red_wrong_language": 0.2,
+          "grey_uncertain": 0.1,
+          "min_cells": 3,
+          "minor_credit": 0.5,
+          "critical_veto_share": 0,
+          "profile": "shipping",
+          "profiles": {
+            "shipping": {
+              "critical_veto_share": 0,
+              "green_max_critical_share": 0,
+              "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+            },
+            "exploratory": {
+              "critical_veto_share": 0.05,
+              "green_max_critical_share": 0.05,
+              "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+            }
+          },
+          "green_max_critical_share": 0
+        },
+        "minor_credit": 0.5,
+        "common_cell_set": [
+          "index-translate-35b",
+          "index-translate-9b",
+          "translategemma-12b",
+          "translategemma-27b"
+        ],
+        "chosen": {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 8.41,
+          "criticalShare": 0,
+          "criticalRows": 0,
+          "rows": 44,
+          "vetoFree": 1,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false,
+          "rank": 2
+        }
+      }
+    },
+    {
+      "tag": "ja",
+      "colour": "AMBER",
+      "claim": "ANY_FAMILY_GREEN",
+      "families_passing": 0,
+      "reason": "translategemma-27b: score 9.09, 2/44 critical rows",
+      "colour_without_markup": "AMBER",
+      "colour_exploratory": "GREEN",
+      "exclusion_is_primary": false,
+      "markup_rows": [
+        25,
+        33,
+        43
+      ],
+      "index_source": "recomputed from stored row labels",
+      "veto_share_threshold": 0,
+      "best_family": "translategemma-27b",
+      "families": [
+        {
+          "family": "index-translate-35b",
+          "cells": 1,
+          "score": 8.98,
+          "criticalShare": 0.0455,
+          "criticalRows": 2,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 8.64,
+          "criticalShare": 0.0455,
+          "criticalRows": 2,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-12b",
+          "cells": 1,
+          "score": 8.3,
+          "criticalShare": 0.1136,
+          "criticalRows": 5,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0.022727272727272728,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 9.09,
+          "criticalShare": 0.0455,
+          "criticalRows": 2,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        }
+      ],
+      "common_cells": 4,
+      "families_proposed": 4,
+      "excluded": [],
+      "veto_split": {
+        "judge": 1,
+        "deterministic": 1,
+        "both": 2
+      },
+      "certification": {
+        "tier": "none",
+        "scope": "no operator labels for this language",
+        "agreement": null,
+        "rows": 0
+      },
+      "repeats": [],
+      "trace": {
+        "rule": "chosen family passed RED but not GREEN",
+        "thresholds": {
+          "version": 4,
+          "status": "provisional",
+          "note": "Cleanliness is measured over rows (C/N), not over a count of cells: with one cell per family-language a cell-count rate could only be 0 or 1. shipping is the default; exploratory is a sensitivity view.",
+          "green_score": 9,
+          "green_veto_free": 1,
+          "red_score": 7,
+          "red_wrong_language": 0.2,
+          "grey_uncertain": 0.1,
+          "min_cells": 3,
+          "minor_credit": 0.5,
+          "critical_veto_share": 0,
+          "profile": "shipping",
+          "profiles": {
+            "shipping": {
+              "critical_veto_share": 0,
+              "green_max_critical_share": 0,
+              "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+            },
+            "exploratory": {
+              "critical_veto_share": 0.05,
+              "green_max_critical_share": 0.05,
+              "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+            }
+          },
+          "green_max_critical_share": 0
+        },
+        "minor_credit": 0.5,
+        "common_cell_set": [
+          "index-translate-35b",
+          "index-translate-9b",
+          "translategemma-12b",
+          "translategemma-27b"
+        ],
+        "chosen": {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 9.09,
+          "criticalShare": 0.0455,
+          "criticalRows": 2,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false,
+          "rank": 2
+        }
+      }
+    },
+    {
+      "tag": "ko",
+      "colour": "AMBER",
+      "claim": "ANY_FAMILY_GREEN",
+      "families_passing": 0,
+      "reason": "index-translate-9b: score 9.2, 1/44 critical rows",
+      "colour_without_markup": "AMBER",
+      "colour_exploratory": "GREEN",
+      "exclusion_is_primary": false,
+      "markup_rows": [
+        25,
+        33,
+        43
+      ],
+      "index_source": "recomputed from stored row labels",
+      "veto_share_threshold": 0,
+      "best_family": "index-translate-9b",
+      "families": [
+        {
+          "family": "index-translate-35b",
+          "cells": 1,
+          "score": 8.86,
+          "criticalShare": 0.0682,
+          "criticalRows": 3,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 9.2,
+          "criticalShare": 0.0227,
+          "criticalRows": 1,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-12b",
+          "cells": 1,
+          "score": 8.07,
+          "criticalShare": 0.0682,
+          "criticalRows": 3,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 8.18,
+          "criticalShare": 0.0227,
+          "criticalRows": 1,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        }
+      ],
+      "common_cells": 4,
+      "families_proposed": 4,
+      "excluded": [],
+      "veto_split": {
+        "judge": 1,
+        "deterministic": 1,
+        "both": 2
+      },
+      "certification": {
+        "tier": "none",
+        "scope": "no operator labels for this language",
+        "agreement": null,
+        "rows": 0
+      },
+      "repeats": [],
+      "trace": {
+        "rule": "chosen family passed RED but not GREEN",
+        "thresholds": {
+          "version": 4,
+          "status": "provisional",
+          "note": "Cleanliness is measured over rows (C/N), not over a count of cells: with one cell per family-language a cell-count rate could only be 0 or 1. shipping is the default; exploratory is a sensitivity view.",
+          "green_score": 9,
+          "green_veto_free": 1,
+          "red_score": 7,
+          "red_wrong_language": 0.2,
+          "grey_uncertain": 0.1,
+          "min_cells": 3,
+          "minor_credit": 0.5,
+          "critical_veto_share": 0,
+          "profile": "shipping",
+          "profiles": {
+            "shipping": {
+              "critical_veto_share": 0,
+              "green_max_critical_share": 0,
+              "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+            },
+            "exploratory": {
+              "critical_veto_share": 0.05,
+              "green_max_critical_share": 0.05,
+              "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+            }
+          },
+          "green_max_critical_share": 0
+        },
+        "minor_credit": 0.5,
+        "common_cell_set": [
+          "index-translate-35b",
+          "index-translate-9b",
+          "translategemma-12b",
+          "translategemma-27b"
+        ],
+        "chosen": {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 9.2,
+          "criticalShare": 0.0227,
+          "criticalRows": 1,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false,
+          "rank": 2
+        }
+      }
+    },
+    {
+      "tag": "th",
+      "colour": "GREEN",
+      "claim": "ANY_FAMILY_GREEN",
+      "families_passing": 1,
+      "reason": "index-translate-9b: score 9.09, 0/44 critical rows",
+      "colour_without_markup": "GREEN",
+      "colour_exploratory": "GREEN",
+      "exclusion_is_primary": false,
+      "markup_rows": [
+        25,
+        33,
+        43
+      ],
+      "index_source": "recomputed from stored row labels",
+      "veto_share_threshold": 0,
+      "best_family": "index-translate-9b",
+      "families": [
+        {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 9.09,
+          "criticalShare": 0,
+          "criticalRows": 0,
+          "rows": 44,
+          "vetoFree": 1,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-12b",
+          "cells": 1,
+          "score": 7.5,
+          "criticalShare": 0.1136,
+          "criticalRows": 5,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 6.7,
+          "criticalShare": 0.1136,
+          "criticalRows": 5,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        }
+      ],
+      "common_cells": 3,
+      "families_proposed": 4,
+      "excluded": [
+        {
+          "family": "index-translate-35b",
+          "state": "not judged"
+        }
+      ],
+      "veto_split": {
+        "judge": 0,
+        "deterministic": 0,
+        "both": 2
+      },
+      "certification": {
+        "tier": "none",
+        "scope": "no operator labels for this language",
+        "agreement": null,
+        "rows": 0
+      },
+      "repeats": [],
+      "trace": {
+        "rule": "chosen family >= green_score and veto-free >= green_veto_free",
+        "thresholds": {
+          "version": 4,
+          "status": "provisional",
+          "note": "Cleanliness is measured over rows (C/N), not over a count of cells: with one cell per family-language a cell-count rate could only be 0 or 1. shipping is the default; exploratory is a sensitivity view.",
+          "green_score": 9,
+          "green_veto_free": 1,
+          "red_score": 7,
+          "red_wrong_language": 0.2,
+          "grey_uncertain": 0.1,
+          "min_cells": 3,
+          "minor_credit": 0.5,
+          "critical_veto_share": 0,
+          "profile": "shipping",
+          "profiles": {
+            "shipping": {
+              "critical_veto_share": 0,
+              "green_max_critical_share": 0,
+              "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+            },
+            "exploratory": {
+              "critical_veto_share": 0.05,
+              "green_max_critical_share": 0.05,
+              "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+            }
+          },
+          "green_max_critical_share": 0
+        },
+        "minor_credit": 0.5,
+        "common_cell_set": [
+          "index-translate-9b",
+          "translategemma-12b",
+          "translategemma-27b"
+        ],
+        "chosen": {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 9.09,
+          "criticalShare": 0,
+          "criticalRows": 0,
+          "rows": 44,
+          "vetoFree": 1,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false,
+          "rank": 3
+        }
+      }
+    },
+    {
+      "tag": "uk",
+      "colour": "AMBER",
+      "claim": "ANY_FAMILY_GREEN",
+      "families_passing": 0,
+      "reason": "index-translate-9b: score 8.07, 4/44 critical rows",
+      "colour_without_markup": null,
+      "colour_exploratory": "AMBER",
+      "exclusion_is_primary": false,
+      "markup_rows": [
+        25,
+        33,
+        43
+      ],
+      "index_source": "recomputed from stored row labels",
+      "veto_share_threshold": 0,
+      "best_family": "index-translate-9b",
+      "families": [
+        {
+          "family": "index-translate-35b",
+          "cells": 1,
+          "score": 7.16,
+          "criticalShare": 0.1591,
+          "criticalRows": 7,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 8.07,
+          "criticalShare": 0.0909,
+          "criticalRows": 4,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-12b",
+          "cells": 1,
+          "score": 0,
+          "criticalShare": 1,
+          "criticalRows": 44,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 1,
+          "abstain": false
+        },
+        {
+          "family": "translategemma-27b",
+          "cells": 1,
+          "score": 0,
+          "criticalShare": 1,
+          "criticalRows": 44,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 1,
+          "abstain": false
+        }
+      ],
+      "common_cells": 4,
+      "families_proposed": 4,
+      "excluded": [],
+      "veto_split": {
+        "judge": 2,
+        "deterministic": 0,
+        "both": 2
+      },
+      "certification": {
+        "tier": "none",
+        "scope": "no operator labels for this language",
+        "agreement": null,
+        "rows": 0
+      },
+      "repeats": [],
+      "trace": {
+        "rule": "chosen family passed RED but not GREEN",
+        "thresholds": {
+          "version": 4,
+          "status": "provisional",
+          "note": "Cleanliness is measured over rows (C/N), not over a count of cells: with one cell per family-language a cell-count rate could only be 0 or 1. shipping is the default; exploratory is a sensitivity view.",
+          "green_score": 9,
+          "green_veto_free": 1,
+          "red_score": 7,
+          "red_wrong_language": 0.2,
+          "grey_uncertain": 0.1,
+          "min_cells": 3,
+          "minor_credit": 0.5,
+          "critical_veto_share": 0,
+          "profile": "shipping",
+          "profiles": {
+            "shipping": {
+              "critical_veto_share": 0,
+              "green_max_critical_share": 0,
+              "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+            },
+            "exploratory": {
+              "critical_veto_share": 0.05,
+              "green_max_critical_share": 0.05,
+              "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+            }
+          },
+          "green_max_critical_share": 0
+        },
+        "minor_credit": 0.5,
+        "common_cell_set": [
+          "index-translate-35b",
+          "index-translate-9b",
+          "translategemma-12b",
+          "translategemma-27b"
+        ],
+        "chosen": {
+          "family": "index-translate-9b",
+          "cells": 1,
+          "score": 8.07,
+          "criticalShare": 0.0909,
+          "criticalRows": 4,
+          "rows": 44,
+          "vetoFree": 0,
+          "uncertainShare": 0,
+          "wrongLanguage": 0,
+          "abstain": false,
+          "rank": 2
+        }
+      }
+    }
+  ],
+  "note": "The index is a judge-derived usability index, not a measurement. A colour describes the evaluated families on the judged cells of this run; RED means none of them passed, not that the language is unsupported. A certification of none means no operator has validated these rows."
+}

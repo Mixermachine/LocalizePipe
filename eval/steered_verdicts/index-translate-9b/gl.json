@@ -1,0 +1,43 @@
+{
+  "target_tag": "gl",
+  "gemma_code": "gl",
+  "eval_model": "index-translate:9b",
+  "eval_model_slug": "index-translate-9b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-11T10:58:09.259Z",
+  "scores": {
+    "lexical_ui_naturalness": 8.2,
+    "grammar_morphology": 7.8,
+    "script_fidelity": 10,
+    "placeholder_markup_integrity": 5
+  },
+  "overall_score": 8.02,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Placeholder/tag integrity failed (5.0 < 7.0): corrupted format tokens",
+  "low_rating_explanation": "Translation failed critical placeholder integrity checks due to a stripped placeholder symbol ('$s' instead of '$%s' in paywall_subscription_pricing). Additionally, gender agreement errors occurred with masculine nouns ('a contrasinal' instead of 'o contrasinal', and 'a túa pedido' instead of 'o teu pedido').",
+  "deterministic_precheck_issues": [
+    {
+      "id": "paywall_subscription_pricing",
+      "type": "placeholder_mismatch",
+      "expected": [
+        "%s"
+      ],
+      "actual": [],
+      "detail": "Expected placeholders [%s], found []"
+    },
+    {
+      "id": "fmt_percent_progress",
+      "type": "corrupted_placeholder_spacing",
+      "detail": "Placeholder has invalid internal whitespace: % c"
+    }
+  ],
+  "failed_string_ids": [
+    "paywall_subscription_pricing",
+    "err_password_rule",
+    "fmt_named_tokens",
+    "markup_inline_link",
+    "dialog_lifecycle_warning"
+  ],
+  "summary_notes": "Galician translations are grammatically sound in complex sentences and respect UI constraints well. However, critical variable corruption in pricing placeholders and gender mismatches on key nouns trigger an automatic disqualification."
+}

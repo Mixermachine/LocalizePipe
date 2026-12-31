@@ -1,0 +1,695 @@
+{
+  "zh-TW": {
+    "target_tag": "zh-TW",
+    "name": "Traditional Chinese (Taiwan)",
+    "instruction": "Translate strictly into standard Traditional Chinese for Taiwan (繁體中文/正體字). Write all characters in Traditional Chinese glyphs using standard Taiwanese mobile UI terminology (選填、本機、執行、線上、儲存、長度)."
+  },
+  "ar": {
+    "target_tag": "ar",
+    "gemma_code": "ar",
+    "name": "Arabic",
+    "instruction": "Translate into Modern Standard Arabic suited for mobile app interfaces. Maintain natural right-to-left UI phrasing. For action buttons, use concise imperative or verbal noun forms. Keep all technical format specifiers (such as %s, %1$s, %.1f) and ICU syntax keywords (#, count, plural, one, other) strictly in their original Latin ASCII form. Never append placeholders to strings that do not contain them in the source text."
+  },
+  "ar-EG": {
+    "target_tag": "ar-EG",
+    "gemma_code": "ar-EG",
+    "name": "Arabic (Egypt)",
+    "instruction": "Translate into Modern Standard Arabic appropriate for Egyptian and regional mobile users. Maintain standard right-to-left phrasing and professional mobile microcopy. Copy every placeholder token, format specifier, XML tag, and ICU syntax keyword character for character in Latin ASCII.",
+    "previous_instruction": "Translate into Modern Standard Arabic appropriate for Egyptian and regional mobile users. Maintain standard right-to-left phrasing and professional mobile microcopy. Keep all format specifiers (such as %s, %1$s, %.1f) and ICU syntax keywords strictly in Latin ASCII."
+  },
+  "ar-MA": {
+    "target_tag": "ar-MA",
+    "gemma_code": "ar-MA",
+    "name": "Arabic (Morocco)",
+    "instruction": "Translate into Modern Standard Arabic appropriate for North African mobile users. Use standard Arabic UI terms rather than French loanwords. Copy every placeholder token, format specifier, XML tag, currency symbol, and ICU syntax keyword character for character in Latin ASCII.",
+    "previous_instruction": "Translate into Modern Standard Arabic appropriate for North African mobile users. Use standard Arabic UI terms rather than French loanwords. Keep all format specifiers (such as %s, %1$s, %.1f) and ICU syntax keywords (#, count, plural, one, other) strictly in their original Latin ASCII form."
+  },
+  "he": {
+    "target_tag": "he",
+    "name": "Hebrew",
+    "instruction": "Translate into standard modern Hebrew mobile UI microcopy written in Hebrew script. Use concise masculine imperative forms for buttons and accurate context disambiguation for dialogs."
+  },
+  "iw": {
+    "target_tag": "iw",
+    "name": "Hebrew (Legacy Tag)",
+    "instruction": "Translate into standard modern Hebrew mobile UI microcopy written in Hebrew script. Use concise masculine imperative forms for buttons and accurate context disambiguation for dialogs."
+  },
+  "hu": {
+    "target_tag": "hu",
+    "name": "Hungarian",
+    "instruction": "Translate into standard Hungarian (Magyar) mobile UI microcopy. Use concise infinitive or imperative verb forms for buttons and accurate agglutinative case suffixes for dialogs."
+  },
+  "fi": {
+    "target_tag": "fi",
+    "name": "Finnish",
+    "instruction": "Translate into natural standard Finnish mobile UI microcopy. Use concise 2nd-person imperative forms for action buttons and standard infinitive for dialogs. Translate search or audio mix as miksaus. Preserve all format specifiers and tags exactly."
+  },
+  "uz-Latn": {
+    "target_tag": "uz-Latn",
+    "gemma_code": "uz-Latn",
+    "name": "Uzbek (Latin)",
+    "instruction": "Translate into natural standard Uzbek (Latin) mobile UI microcopy. Use concise 2nd-person imperative forms for action buttons and standard infinitive for dialogs.",
+    "diminishing_returns_reason": "Action verb confusion and Cyrillic script intrusion. Small models consistently conflate Upload (\"Yuklash\") with Download (\"Yuklab olish\") and leak Cyrillic characters (Index 9B: 6.47, Gemma 12B: 6.12). Index 35B scores 8.34 ACCEPTABLE."
+  },
+  "cnr-Latn": {
+    "target_tag": "cnr-Latn",
+    "name": "Montenegrin (Latin)",
+    "instruction": "Translate strictly into standard Montenegrin written exclusively in the Latin alphabet (crnogorska latinica: č, ć, đ, š, ž). Use authentic Ijekavian forms and concise action imperatives for buttons."
+  },
+  "cnr-Cyrl": {
+    "target_tag": "cnr-Cyrl",
+    "gemma_code": "cnr-Cyrl",
+    "name": "Montenegrin (Cyrillic)",
+    "instruction": "Translate into standard Montenegrin written exclusively in the Cyrillic alphabet (азбука). Write all natural words strictly in Cyrillic; never mix Latin characters into natural words. Strictly adhere to authentic Montenegrin Ijekavian dialect forms (обавјештења, промјена, замијените). Keep all format specifiers and markup tags intact in Latin ASCII.",
+    "diminishing_returns_reason": "Script obsolescence and sibling coverage. Scored 6.13 ACCEPTABLE on Gemma 12B without syntax knockouts. Further prompt tuning is redundant because modern Montenegro mobile UI overwhelmingly favors Latin script, which is already fully viable on small models via cnr-Latn (Index 9B: 7.81 GOOD) and sr-ME (Gemma 12B: 7.51 GOOD). TranslateGemma 27B remains available for Cyrillic at 7.71 GOOD."
+  },
+  "sr-Cyrl": {
+    "target_tag": "sr-Cyrl",
+    "name": "Serbian (Cyrillic)",
+    "instruction": "Translate into standard Serbian written exclusively in Serbian Cyrillic script (азбука). All natural words, including text immediately before or after XML tags, must be strictly Cyrillic. Use concise imperative verb forms."
+  },
+  "tk-Latn": {
+    "target_tag": "tk-Latn",
+    "gemma_code": "tk-Latn",
+    "name": "Turkmen (Latin)",
+    "instruction": "Translate into standard Turkmen written exclusively in the official Latin alphabet using Turkmen letters (ý, ž, ä, ö, ü, ş, ç, ň). Write all natural words in Latin script; never introduce Cyrillic or Arabic letters. Use clear, modern Turkmen mobile application terminology for UI buttons, alerts, and settings. Keep all ASCII format tokens intact.",
+    "diminishing_returns_reason": "High-resource Turkic interference. Index 9B achieves an acceptable baseline (6.43–6.63, outperforming 35B's 6.39), but plateaus below 7.00 due to Turkish false cognates (\"ulag\" for location) and orthographic bleed. 35B maintains baseline at 6.39."
+  },
+  "ku-Latn": {
+    "target_tag": "ku-Latn",
+    "gemma_code": "ku-Latn",
+    "name": "Kurdish (Latin)",
+    "instruction": "Translate into Northern Kurdish (Kurmanji) written in the Latin alphabet (Hawar script: ç, ê, î, ş, û). Use standard Kurmanji terminology for mobile app buttons, dialogs, and status badges. Write all natural text in Latin script.",
+    "diminishing_returns_reason": "Turkish cross-lingual interference. The dominant Turkish corpus in Qwen/Gemma weights causes frequent Turkish letter leakage (dotless \"ı\", \"İ\") and lexical false friends (Index 9B: 6.47, Gemma 12B: 2.73). Index 35B handles Kurmanji Hawar orthography at 6.39 ACCEPTABLE."
+  },
+  "crh-Latn": {
+    "target_tag": "crh-Latn",
+    "gemma_code": "crh-Latn",
+    "name": "Crimean Tatar (Latin)",
+    "instruction": "Translate into Crimean Tatar written strictly in the official Latin alphabet (using standard letters ç, ğ, ı, ö, ş, ü). Write all natural words exclusively in Latin characters; never use Cyrillic or Arabic script. Maintain natural Crimean Tatar vocabulary for mobile app buttons, dialogs, and labels. Keep all technical format specifiers intact."
+  },
+  "co": {
+    "target_tag": "co",
+    "name": "Corsican",
+    "instruction": "Translate into standard Corsican (Corsu) mobile UI microcopy. Use concise imperative verb forms for action buttons and natural phrasing for system alerts and settings."
+  },
+  "et": {
+    "target_tag": "et",
+    "gemma_code": "et",
+    "name": "Estonian",
+    "instruction": "Translate into natural Estonian for mobile applications using standard orthography (ä, ö, ü, õ). In database and synchronization dialogs, clearly distinguish uploading (üleslaadimine) from downloading (allalaadimine). Maintain concise UI action labels. Strictly preserve ICU syntax keywords and all format specifiers intact without adding or removing tokens."
+  },
+  "af": {
+    "target_tag": "af",
+    "name": "Afrikaans",
+    "instruction": "Translate into standard Afrikaans mobile UI microcopy. Use concise active imperative verb forms for action buttons and clear standard phrasing for system dialogs and alerts."
+  },
+  "az": {
+    "target_tag": "az",
+    "name": "Azerbaijani (Latin)",
+    "instruction": "Translate into standard Azerbaijani mobile UI microcopy written exclusively in the official Latin alphabet with schwa, dotless i, and cedilla letters. Use concise imperative verb forms for buttons."
+  },
+  "ba": {
+    "target_tag": "ba",
+    "name": "Bashkir",
+    "instruction": "Translate into standard Bashkir mobile UI microcopy written in the full Bashkir Cyrillic alphabet including the letters for front vowels and uvular consonants. Use concise imperative verb forms for buttons."
+  },
+  "ckb": {
+    "target_tag": "ckb",
+    "name": "Central Kurdish (Sorani)",
+    "instruction": "Translate into standard Central Kurdish (Sorani) written exclusively in the Sorani Arabic-Persian script. Use concise active imperative verb forms for buttons and clear phrasing for system dialogs."
+  },
+  "gl": {
+    "target_tag": "gl",
+    "gemma_code": "gl",
+    "name": "Galician",
+    "instruction": "Translate into natural Galician (galego) for mobile applications. Use standard Galician terminology for buttons and alerts. Maintain correct gender agreement."
+  },
+  "sk": {
+    "target_tag": "sk",
+    "gemma_code": "sk",
+    "name": "Slovak",
+    "instruction": "Translate into natural standard Slovak mobile UI microcopy. Copy placeholders, format specifiers, XML tags and currency symbols character for character; keep preceding currency and percent without spaces. Use concise polite imperative verb forms (vykanie with -te) for action buttons and standard infinitive for dialogs.",
+    "previous_instruction": "Translate into natural standard Slovak mobile UI microcopy. Preserve all HTML/XML tags (<b>, </b>, <a href=\"...\">, </a>) and attributes exactly; every opened tag must be completely closed. Preserve format specifiers (%s, %1$s, %.2f, %d%%) as exact ASCII sequences; keep preceding currency ($%s) and percent (%%) without spaces. Use concise polite imperative verb forms (vykanie with -te) for action buttons and standard infinitive for dialogs."
+  },
+  "sl": {
+    "target_tag": "sl",
+    "gemma_code": "sl",
+    "name": "Slovenian",
+    "instruction": "Translate into natural Slovenian for mobile user interfaces. Use standard concise actions. Keep format tokens (such as %s, %1$s, %.1f) exactly as formatted."
+  },
+  "lv": {
+    "target_tag": "lv",
+    "gemma_code": "lv",
+    "name": "Latvian",
+    "instruction": "Translate into standard Latvian for mobile applications using standard orthography (ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ū, ž). Maintain correct gender and case agreement across UI strings. Copy every placeholder token, format specifier, XML tag and currency symbol exactly character for character. Use standard Latvian mobile terminology for network states and action buttons.",
+    "previous_instruction": "Translate into standard Latvian for mobile applications using standard orthography (ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ū, ž). Maintain correct gender and case agreement across UI strings. When translating pricing strings (such as $%s), preserve the exact format token intact. Use standard Latvian mobile terminology for network states and action buttons."
+  },
+  "nn": {
+    "target_tag": "nn",
+    "name": "Norwegian Nynorsk",
+    "instruction": "Translate into standard Norwegian Nynorsk mobile UI microcopy. Use concise active imperative verb forms for action buttons and accurate grammatical agreement for dialog alerts."
+  },
+  "sr-ME": {
+    "target_tag": "sr-ME",
+    "name": "Montenegrin / Serbian (Montenegro)",
+    "instruction": "Translate into standard Montenegrin / Serbian for Montenegro written exclusively in the Latin alphabet. Use authentic Ijekavian forms and concise action imperatives for mobile buttons."
+  },
+  "be": {
+    "target_tag": "be",
+    "gemma_code": "be",
+    "name": "Belarusian",
+    "instruction": "Translate into standard Belarusian written in the Cyrillic alphabet (using specific letters ў, і). Use standard Belarusian UI microcopy for actions and dialogs. Keep format specifiers in Latin ASCII.",
+    "diminishing_returns_reason": "East Slavic cross-lingual interference. Small models reach 6.98–7.47, but repeatedly suffer from Russian orthographic intrusion (e.g. Russian letter \"и\" in \"Цифровая\" instead of Belarusian \"Лічбавая\") and Ukrainian false cognates. TranslateGemma 27B cleanly isolates Belarusian morphology at 8.44 (GOOD). Further steering cannot suppress high-frequency Russian token activations without ungrammatical over-correction."
+  },
+  "bg": {
+    "target_tag": "bg",
+    "gemma_code": "bg",
+    "name": "Bulgarian",
+    "instruction": "Translate into contemporary Bulgarian written in the Cyrillic alphabet. Use standard Bulgarian terminology for mobile buttons, dialogs, and alerts. Write all natural language in Cyrillic letters."
+  },
+  "bn": {
+    "target_tag": "bn",
+    "gemma_code": "bn",
+    "name": "Bengali",
+    "instruction": "Translate into standard Bengali written in the Bengali script. Use natural phrasing for mobile buttons and alerts. Keep format tokens (such as %s, %1$s, %.1f) and ICU keywords (#, count) in Latin ASCII."
+  },
+  "eo": {
+    "target_tag": "eo",
+    "gemma_code": "eo",
+    "name": "Esperanto",
+    "instruction": "Translate into standard Esperanto using circumflex letters (ĉ, ĝ, ĥ, ĵ, ŝ, ŭ). Use concise infinitive verb forms for action buttons. Maintain natural, unambiguous microcopy."
+  },
+  "ug": {
+    "target_tag": "ug",
+    "name": "Uyghur",
+    "instruction": "Translate into standard Uyghur mobile UI microcopy written exclusively in Uyghur Arabic script. Use concise imperative forms for buttons and accurate grammatical suffixes."
+  },
+  "ur": {
+    "target_tag": "ur",
+    "gemma_code": "ur",
+    "name": "Urdu",
+    "instruction": "Translate into natural contemporary Urdu written in the Nastaliq / Arabic script right-to-left. Use standard mobile UI terminology for actions and dialogs. Keep format specifiers in Latin ASCII."
+  },
+  "ta": {
+    "target_tag": "ta",
+    "gemma_code": "ta",
+    "name": "Tamil",
+    "instruction": "Translate into natural standard Tamil written in the Tamil script. Use clear, concise terminology for mobile action buttons and dialogs. Copy placeholders, format specifiers, XML tags and currency symbols character for character in Latin ASCII.",
+    "previous_instruction": "Translate into natural standard Tamil written in the Tamil script. Use clear, concise terminology for mobile action buttons and dialogs. Keep all technical format tokens (such as %s, %1$s, %.1f) in Latin ASCII."
+  },
+  "nl": {
+    "target_tag": "nl",
+    "name": "Dutch",
+    "instruction": "Translate into natural standard Dutch mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear standard phrasing for dialogs. Preserve all format specifiers (%s, %.1f) and HTML tags in exact ASCII."
+  },
+  "pl": {
+    "target_tag": "pl",
+    "gemma_code": "pl",
+    "name": "Polish",
+    "instruction": "Translate into natural standard Polish mobile UI microcopy. Use concise polite imperative forms (-cie) or standard infinitive for buttons and alerts. Preserve grammatical case endings after numbers and keep all format specifiers and HTML tags intact."
+  },
+  "cs": {
+    "target_tag": "cs",
+    "name": "Czech",
+    "instruction": "Translate into natural standard Czech mobile UI microcopy. Use concise polite imperative verb forms (vykání with -te) for action buttons and standard infinitive for dialogs. In %d%%, write the double percent %% continuously without space (%d%%)."
+  },
+  "ca": {
+    "target_tag": "ca",
+    "gemma_code": "ca",
+    "name": "Catalan",
+    "instruction": "Translate into natural standard Catalan mobile UI microcopy. Use concise imperative verb forms for action buttons and standard infinitive for dialogs. Apply standard apostrophe elision before vowels and specifiers, and preserve all format specifiers and HTML tags intact."
+  },
+  "th": {
+    "target_tag": "th",
+    "gemma_code": "th",
+    "name": "Thai",
+    "instruction": "Translate into natural standard Thai mobile UI microcopy. Use polite concise phrasing appropriate for mobile user interfaces. Preserve all English format specifiers (%s, %1$s, %d, %.2f) and HTML tags intact without extra surrounding spaces."
+  },
+  "tl": {
+    "target_tag": "tl",
+    "gemma_code": "tl",
+    "name": "Tagalog",
+    "instruction": "Translate into natural standard Tagalog (Filipino) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Preserve all format specifiers and HTML tags in their exact ASCII form."
+  },
+  "zh": {
+    "target_tag": "zh",
+    "gemma_code": "zh",
+    "name": "Chinese",
+    "instruction": "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and alerts. Preserve all English format specifiers (%s, %1$s, %d) and HTML markup intact without spaces."
+  },
+  "zh-CN": {
+    "target_tag": "zh-CN",
+    "gemma_code": "zh-CN",
+    "name": "Simplified Chinese",
+    "instruction": "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and dialogs. Copy every placeholder token, format specifier, XML tag and currency symbol exactly character for character without spaces.",
+    "previous_instruction": "Translate into natural standard Simplified Chinese mobile UI microcopy. Use concise and professional mobile phrasing for action buttons and dialogs. Preserve all English format specifiers (%s, %1$s, %d) and HTML markup intact without spaces."
+  },
+  "hi": {
+    "target_tag": "hi",
+    "gemma_code": "hi",
+    "name": "Hindi",
+    "instruction": "Translate into natural standard Hindi mobile UI microcopy in Devanagari script. Use concise respectful polite imperative forms for action buttons and clear phrasing for alerts. Copy every placeholder token, format specifier, XML tag and currency symbol character for character in Latin ASCII.",
+    "previous_instruction": "Translate into natural standard Hindi mobile UI microcopy in Devanagari script. Use concise respectful polite imperative forms for action buttons and clear phrasing for alerts. Keep all format specifiers (%s, %1$s, %d) and HTML tags intact in Latin ASCII."
+  },
+  "mr": {
+    "target_tag": "mr",
+    "gemma_code": "mr",
+    "name": "Marathi",
+    "instruction": "Translate into natural standard Marathi mobile UI microcopy in Devanagari script. Use concise polite imperative verb forms for action buttons and standard phrasing for dialogs. Keep all format specifiers (%s, %1$s, %d) and HTML markup intact in Latin ASCII."
+  },
+  "gu": {
+    "target_tag": "gu",
+    "gemma_code": "gu",
+    "name": "Gujarati",
+    "instruction": "Translate into natural standard Gujarati mobile UI microcopy in Gujarati script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs. Keep all format specifiers (%s, %1$s, %d) and HTML markup intact in Latin ASCII."
+  },
+  "ml": {
+    "target_tag": "ml",
+    "gemma_code": "ml",
+    "name": "Malayalam",
+    "instruction": "Translate into natural standard Malayalam mobile UI microcopy in Malayalam script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs. Copy placeholders, format specifiers, XML tags and currency symbols character for character in Latin ASCII.",
+    "diminishing_returns_reason": "Cross-Dravidian script bleeding. Gemma 12B reaches high fluency (6.98), but repeatedly leaks Tamil loan-phonemes and glyphs into technical and HTML strings, triggering automatic script knockouts. TranslateGemma 27B avoids Dravidian cross-contamination at 8.78 (GOOD).",
+    "previous_instruction": "Translate into natural standard Malayalam mobile UI microcopy in Malayalam script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs. Keep all format specifiers (%s, %1$s, %d) and HTML tags intact in Latin ASCII."
+  },
+  "cy": {
+    "target_tag": "cy",
+    "name": "Welsh",
+    "instruction": "Translate into standard Welsh (Cymraeg) mobile UI microcopy. Use concise imperative verb forms for action buttons, clear phrasing for alerts, and accurate initial mutations."
+  },
+  "ga": {
+    "target_tag": "ga",
+    "gemma_code": "ga",
+    "name": "Irish",
+    "instruction": "Translate into natural standard Irish (Gaeilge) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for alerts. Apply standard initial mutations (lenition and eclipsis) accurately and keep all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Initial consonant mutation and synthetic grammar collapse. Small models fail standard Irish initial mutations (lenition and eclipsis) across dynamic sentence boundaries and revert to literal English calques (Index 9B: 6.27, Gemma 12B: 2.89). Index 35B handles Celtic syntax at 6.62 ACCEPTABLE."
+  },
+  "gd": {
+    "target_tag": "gd",
+    "name": "Scottish Gaelic",
+    "instruction": "Translate into standard Scottish Gaelic (Gaidhlig) mobile UI microcopy. Use concise imperative verb forms for buttons, clear phrasing for alerts, and accurate grammatical lenition."
+  },
+  "fo": {
+    "target_tag": "fo",
+    "gemma_code": "fo",
+    "name": "Faroese",
+    "instruction": "Translate into natural standard Faroese mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for dialogs. Preserve standard Faroese orthography, case agreement, and all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Morphological inflection breakdown in short controls. Small models fail case government and dative inflections on concise mobile action buttons, producing garbled suffix forms (Index 9B: 6.11, Gemma 12B: 4.09). Heavy server models (Index 35B: 6.62) are required to preserve North Germanic case inflection."
+  },
+  "fy": {
+    "target_tag": "fy",
+    "name": "Western Frisian",
+    "instruction": "Translate into standard Western Frisian (Frysk) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear natural phrasing for system dialogs."
+  },
+  "lb": {
+    "target_tag": "lb",
+    "name": "Luxembourgish",
+    "instruction": "Translate into standard Luxembourgish (Letzebuergesch) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear natural phrasing for system dialogs."
+  },
+  "eu": {
+    "target_tag": "eu",
+    "name": "Basque",
+    "instruction": "Use concise imperative or standard infinitive forms for action buttons. Maintain accurate Basque ergative case alignment and authentic mobile UI vocabulary."
+  },
+  "sq": {
+    "target_tag": "sq",
+    "name": "Albanian",
+    "instruction": "Translate into standard Albanian (Shqip) mobile UI microcopy. Use concise active imperative verb forms for buttons and clear phrasing for modal alerts and status badges."
+  },
+  "la": {
+    "target_tag": "la",
+    "gemma_code": "la",
+    "name": "Latin",
+    "instruction": "Translate into natural classical Latin mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for dialogs. Preserve all format specifiers (%s, %1$s, %d) and HTML markup intact.",
+    "diminishing_returns_reason": "Classical case morphology degradation. Small models score 4.94–5.11, collapsing classical case declensions into Italian and Spanish romance vocabulary. TranslateGemma 27B retains classical grammar and gerundive inflections at 6.34 ACCEPTABLE."
+  },
+  "ia": {
+    "target_tag": "ia",
+    "gemma_code": "ia",
+    "name": "Interlingua",
+    "instruction": "Translate into natural standard Interlingua mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Preserve all format specifiers (%s, %1$s, %d) and HTML markup intact.",
+    "diminishing_returns_reason": "Weight distillation collapse into modern Romance languages. Small distilled models lack isolated IALA vocabulary embeddings and invariably drift into Spanish or Classical Latin (Gemma 12B: 4.47, Index 9B: 2.73). TranslateGemma 27B preserves IALA grammar rules at 7.89 (GOOD)."
+  },
+  "ht": {
+    "target_tag": "ht",
+    "name": "Haitian Creole",
+    "instruction": "Translate into standard Haitian Creole (Kreyòl Ayisyen) mobile UI microcopy. Use concise active imperative verb forms for buttons and clear standard phrasing for system dialogs.",
+    "diminishing_returns_reason": "Semantic verb conflation and French token fallback. Small models conflate contrasting transfer verbs (translating both Upload and Download as \"Telechaje\") and fall back to raw English stems for primary action buttons (Index 9B: 6.87, Gemma 12B: 5.47). TranslateGemma 27B cleanly differentiates action semantics at 7.84 (GOOD)."
+  },
+  "sw": {
+    "target_tag": "sw",
+    "gemma_code": "sw",
+    "name": "Swahili",
+    "instruction": "Translate into natural standard Swahili mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Maintain accurate noun class concord and preserve all format specifiers and HTML markup intact."
+  },
+  "sw-KE": {
+    "target_tag": "sw-KE",
+    "gemma_code": "sw-KE",
+    "name": "Swahili (Kenya)",
+    "instruction": "Translate into natural standard Swahili mobile UI microcopy appropriate for Kenyan users. Use concise imperative verb forms for action buttons. Maintain accurate noun class concord and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Bantu noun-class concord breakdown. Small models fail complex 18-class noun concord agreements across multi-token sentences (Gemma 12B: 5.65, Index 9B: 5.63). TranslateGemma 27B achieves 7.71 (GOOD)."
+  },
+  "sw-TZ": {
+    "target_tag": "sw-TZ",
+    "gemma_code": "sw-TZ",
+    "name": "Swahili (Tanzania)",
+    "instruction": "Translate into natural standard Swahili mobile UI microcopy appropriate for Tanzanian users. Use concise imperative verb forms for action buttons. Maintain accurate noun class concord and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "ICU plural syntax corruption. Index 9B achieves 6.47, but triggers a fatal knockout by dropping \"#\" replacement tokens in ICU plural blocks and confusing technical UI actions. TranslateGemma 27B resolves complex ICU structures cleanly at 7.91 (GOOD)."
+  },
+  "ha": {
+    "target_tag": "ha",
+    "name": "Hausa",
+    "instruction": "Translate into standard Hausa mobile UI microcopy written in Latin Boko script using the hooked glottal and implosive letters. Use concise imperative verb forms for action buttons."
+  },
+  "so": {
+    "target_tag": "so",
+    "name": "Somali",
+    "instruction": "Translate into standard Somali mobile UI microcopy. Use concise imperative verb forms for action buttons and clear natural phrasing for system alerts and status indicators."
+  },
+  "sn": {
+    "target_tag": "sn",
+    "gemma_code": "sn",
+    "name": "Shona",
+    "instruction": "Translate into natural standard Shona mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Preserve noun class concord and keep all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Format specifier regression and cross-Bantu bleeding. Small models drop variable tokens (%s, %d) and mix Ndebele/Zulu vocabulary into Shona sentences (Index 9B: 5.25, Gemma 12B: 3.87). Index 35B achieves 6.36 ACCEPTABLE."
+  },
+  "yo": {
+    "target_tag": "yo",
+    "gemma_code": "yo",
+    "name": "Yoruba",
+    "instruction": "Translate into natural standard Yoruba mobile UI microcopy with standard diacritics and tone marks (ẹ, ọ, ṣ). Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Diacritic tone-mark degradation and English calquing. Small models strip tone marks (underdots, grave/acute accents), distorting lexical meaning (Index 9B: 5.56, Gemma 12B: 2.56). Index 35B preserves tone morphology at 6.58 ACCEPTABLE."
+  },
+  "zu": {
+    "target_tag": "zu",
+    "gemma_code": "zu",
+    "name": "Zulu",
+    "instruction": "Translate into natural standard Zulu mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Maintain accurate noun class prefix concord and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Severe semantic hallucination and ICU syntax failure. Small models invent non-existent words for action buttons and strip ICU syntax (Index 9B: 5.56, Gemma 12B: 4.98). Index 35B provides grounded microcopy at 6.07 ACCEPTABLE."
+  },
+  "kr": {
+    "target_tag": "kr",
+    "gemma_code": "kr",
+    "name": "Kanuri",
+    "instruction": "Translate into natural standard Kanuri mobile UI microcopy in Latin script. Use concise action-oriented imperative verb forms for buttons and clear phrasing for dialogs. Preserve all format specifiers (%s, %1$s, %d) and HTML markup intact.",
+    "diminishing_returns_reason": "Total token embedding deficit (hard parameter limit). Small models score 2.29–2.33, exhibiting total language breakdown and fallback to English. The 9B/12B distilled weights contain zero token embeddings for Kanuri. In contrast, TranslateGemma 27B retains full Saharan vocabulary, scoring 9.49 (EXCELLENT). Prompt steering cannot restore missing weights."
+  },
+  "hy": {
+    "target_tag": "hy",
+    "gemma_code": "hy",
+    "name": "Armenian",
+    "instruction": "Translate into natural standard Armenian mobile UI microcopy in Armenian script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Keep all format specifiers and HTML markup intact in Latin ASCII.",
+    "diminishing_returns_reason": "Complex dialog noun-case agreement ceiling. While script fidelity is 10.0/10, small models struggle with case inflection and modal auxiliary agreement in multi-clause settings dialogs (Index 9B: 6.71, Gemma 12B: 5.16). TranslateGemma 27B achieves 8.42 (GOOD) with complete syntactic consistency."
+  },
+  "ka": {
+    "target_tag": "ka",
+    "gemma_code": "ka",
+    "name": "Georgian",
+    "instruction": "Translate into natural standard Georgian mobile UI microcopy in Mkhedruli script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Keep all format specifiers and HTML markup intact in Latin ASCII.",
+    "diminishing_returns_reason": "Lexical mistranslation and pseudo-root generation. Small models frequently fabricate non-existent Mkhedruli word forms for technical UI controls (Index 9B: 5.63, Gemma 12B: 4.98). Index 35B provides stable vocabulary coverage at 6.25 ACCEPTABLE."
+  },
+  "tg": {
+    "target_tag": "tg",
+    "gemma_code": "tg",
+    "name": "Tajik",
+    "instruction": "Translate into natural standard Tajik mobile UI microcopy in Tajik Cyrillic script. Use concise polite imperative verb forms for action buttons and clear phrasing for alerts. Keep all format specifiers and HTML markup intact in Latin ASCII.",
+    "diminishing_returns_reason": "Russian Cyrillic and Persian lexical collision. Small models suffer from Russian Cyrillic vocabulary contamination and substitute standard Farsi terms for authentic Tajik Cyrillic forms (Index 9B: 5.47, Gemma 12B: 4.25). Index 35B provides stable phrasing at 7.08 ACCEPTABLE."
+  },
+  "ps": {
+    "target_tag": "ps",
+    "name": "Pashto",
+    "instruction": "Translate into standard Pashto mobile UI microcopy written in Pashto Arabic script. Use concise imperative verb forms for action buttons and clear dialog phrasing."
+  },
+  "mt": {
+    "target_tag": "mt",
+    "gemma_code": "mt",
+    "name": "Maltese",
+    "instruction": "Translate into natural standard Maltese mobile UI microcopy with standard orthography (ċ, ġ, ħ, ż). Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Semitic pseudo-root hallucination. Small models invent non-existent Arabic/Italian hybrid roots for interactive UI verbs (Index 9B: 5.98, Gemma 12B: 4.87). Index 35B stabilizes Maltese IT microcopy at 6.25 ACCEPTABLE."
+  },
+  "jv": {
+    "target_tag": "jv",
+    "gemma_code": "jv",
+    "name": "Javanese",
+    "instruction": "Translate into natural standard Javanese mobile UI microcopy in Latin script. Use concise polite register for action buttons and clear phrasing for dialogs. Copy every placeholder token, format specifier, XML tag and currency symbol character for character.",
+    "previous_instruction": "Translate into natural standard Javanese mobile UI microcopy in Latin script. Use concise polite register for action buttons and clear phrasing for dialogs. Preserve all format specifiers (%s, %1$s, %d) and HTML markup intact."
+  },
+  "mi": {
+    "target_tag": "mi",
+    "name": "Maori",
+    "instruction": "Use concise 2nd-person imperative forms for action buttons and clear verbal particles (me/kia) for dialogs. Preserve standard Māori tohutō macrons (ā, ē, ī, ō, ū) and natural Polynesian mobile microcopy."
+  },
+  "uz": {
+    "target_tag": "uz",
+    "gemma_code": "uz",
+    "name": "Uzbek",
+    "instruction": "Translate into natural standard Uzbek mobile UI microcopy in Latin script with standard modifier letters (oʻ, gʻ). Use concise imperative verb forms for action buttons and preserve all format specifiers and HTML markup intact.",
+    "diminishing_returns_reason": "Dual-script orthographic collision and format corruption. Gemma 12B scores 6.48 with format token regression; Index 9B mixes Cyrillic and Latin alphabets mid-sentence. TranslateGemma 27B maintains clean Latin orthography at 7.93 (GOOD)."
+  },
+  "ms-Arab": {
+    "target_tag": "ms-Arab",
+    "name": "Malay (Arabic / Jawi)",
+    "instruction": "Translate strictly into standard Malay written exclusively in Jawi Arabic-based script (جاوي) right-to-left. Every word must be written in authentic Jawi Arabic letters. Use concise action imperatives for buttons."
+  },
+  "pa-Arab": {
+    "target_tag": "pa-Arab",
+    "name": "Punjabi (Arabic / Shahmukhi)",
+    "instruction": "Translate strictly into Western Punjabi written exclusively in Shahmukhi Perso-Arabic script (اردو/شاہ مکھی) right-to-left. Every word must be written in Arabic/Nastaliq letters. Use concise polite imperatives for buttons."
+  },
+  "sd-Deva": {
+    "target_tag": "sd-Deva",
+    "gemma_code": "sd-Deva",
+    "name": "Sindhi (Devanagari)",
+    "instruction": "Translate strictly into standard Sindhi mobile UI microcopy written exclusively in Devanagari script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs. Preserve all format specifiers and HTML tags intact in Latin ASCII."
+  },
+  "yi": {
+    "target_tag": "yi",
+    "gemma_code": "yi",
+    "name": "Yiddish",
+    "instruction": "Translate strictly into standard Yiddish mobile UI microcopy written exclusively in the Hebrew alphabet with standard YIVO orthography. Use concise imperative verb forms for action buttons and clear right-to-left phrasing. Preserve all format specifiers and HTML tags intact in Latin ASCII."
+  },
+  "ji": {
+    "target_tag": "ji",
+    "gemma_code": "ji",
+    "name": "Yiddish (Legacy)",
+    "instruction": "Translate strictly into standard Yiddish mobile UI microcopy written exclusively in the Hebrew alphabet with standard YIVO orthography. Use concise imperative verb forms for action buttons and clear right-to-left phrasing. Preserve all format specifiers and HTML tags intact in Latin ASCII."
+  },
+  "lo": {
+    "target_tag": "lo",
+    "name": "Lao",
+    "instruction": "Translate into standard Lao mobile UI microcopy written in Lao script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs."
+  },
+  "as": {
+    "target_tag": "as",
+    "name": "Assamese",
+    "instruction": "Write exclusively in Assamese script using authentic Assamese characters (ৰ, ৱ). Maintain standard Assamese mobile UI terminology and standard noun case markings."
+  },
+  "cv": {
+    "target_tag": "cv",
+    "gemma_code": "cv",
+    "name": "Chuvash",
+    "instruction": "Translate into natural standard Chuvash mobile UI microcopy in Chuvash Cyrillic script (ӑ, ӗ, ç, ӳ). Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact in Latin ASCII."
+  },
+  "si": {
+    "target_tag": "si",
+    "name": "Sinhala",
+    "instruction": "Translate into standard Sinhala mobile UI microcopy written in Sinhala script. Use concise polite imperative verb forms for action buttons and clear phrasing for dialogs."
+  },
+  "om": {
+    "target_tag": "om",
+    "name": "Oromo",
+    "instruction": "Translate into standard Oromo (Afaan Oromoo) mobile UI microcopy in the Qubee Latin script. Use concise imperative verb forms for action buttons and clear phrasing for alerts."
+  },
+  "am": {
+    "target_tag": "am",
+    "gemma_code": "am",
+    "name": "Amharic",
+    "instruction": "Translate into natural standard Amharic mobile UI microcopy in Ge'ez script. Use concise polite imperative forms for action buttons and keep all format specifiers (%s, %1$s, %d) intact in Latin ASCII."
+  },
+  "an": {
+    "target_tag": "an",
+    "gemma_code": "an",
+    "name": "Aragonese",
+    "instruction": "Translate into natural standard Aragonese mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact."
+  },
+  "bh": {
+    "target_tag": "bh",
+    "gemma_code": "bh",
+    "name": "Bihari",
+    "instruction": "Translate into natural standard Bhojpuri/Bihari mobile UI microcopy in Devanagari script. Use concise polite imperative forms for action buttons and keep all format specifiers in Latin ASCII."
+  },
+  "bo": {
+    "target_tag": "bo",
+    "gemma_code": "bo",
+    "name": "Tibetan",
+    "instruction": "Translate into natural standard Tibetan mobile UI microcopy in Tibetan script with standard tsheg punctuation. Use concise polite phrasing for buttons and keep all format specifiers in Latin ASCII."
+  },
+  "dv": {
+    "target_tag": "dv",
+    "gemma_code": "dv",
+    "name": "Divehi",
+    "instruction": "Translate into natural standard Divehi mobile UI microcopy in Thaana script. Use concise right-to-left phrasing for action buttons and keep all format specifiers in Latin ASCII."
+  },
+  "dz": {
+    "target_tag": "dz",
+    "gemma_code": "dz",
+    "name": "Dzongkha",
+    "instruction": "Translate into natural standard Dzongkha mobile UI microcopy in Tibetan script. Use concise polite phrasing for action buttons and keep all format specifiers intact in Latin ASCII."
+  },
+  "ig": {
+    "target_tag": "ig",
+    "name": "Igbo",
+    "instruction": "Translate into standard Igbo mobile UI microcopy using authentic Onwu orthography with dotted vowels and nasal consonants. Use concise active imperative verb forms for action buttons and notifications."
+  },
+  "io": {
+    "target_tag": "io",
+    "gemma_code": "io",
+    "name": "Ido",
+    "instruction": "Translate into natural standard Ido mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact."
+  },
+  "li": {
+    "target_tag": "li",
+    "gemma_code": "li",
+    "name": "Limburgish",
+    "instruction": "Translate into natural standard Limburgish mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact."
+  },
+  "nd": {
+    "target_tag": "nd",
+    "gemma_code": "nd",
+    "name": "North Ndebele",
+    "instruction": "Translate into natural standard North Ndebele mobile UI microcopy. Use concise imperative verb forms for action buttons, preserve noun class concord, and keep all format specifiers intact."
+  },
+  "nr": {
+    "target_tag": "nr",
+    "gemma_code": "nr",
+    "name": "South Ndebele",
+    "instruction": "Translate into natural standard South Ndebele mobile UI microcopy. Use concise imperative verb forms for action buttons, preserve noun class concord, and keep all format specifiers intact."
+  },
+  "ny": {
+    "target_tag": "ny",
+    "gemma_code": "ny",
+    "name": "Nyanja",
+    "instruction": "Translate into natural standard Nyanja (Chewa) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons, preserve noun class concord, and keep format specifiers intact."
+  },
+  "os": {
+    "target_tag": "os",
+    "gemma_code": "os",
+    "name": "Ossetian",
+    "instruction": "Translate into natural standard Ossetian mobile UI microcopy in Cyrillic script with letter æ. Use concise imperative verb forms for action buttons and keep format specifiers intact in Latin ASCII."
+  },
+  "rn": {
+    "target_tag": "rn",
+    "gemma_code": "rn",
+    "name": "Rundi",
+    "instruction": "Translate into natural standard Rundi (Kirundi) mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact."
+  },
+  "rw": {
+    "target_tag": "rw",
+    "gemma_code": "rw",
+    "name": "Kinyarwanda",
+    "instruction": "Translate into natural standard Kinyarwanda mobile UI microcopy. Use concise action-oriented imperative verb forms for buttons and preserve all format specifiers and HTML markup intact."
+  },
+  "se": {
+    "target_tag": "se",
+    "gemma_code": "se",
+    "name": "Northern Sami",
+    "instruction": "Translate into natural standard Northern Sami mobile UI microcopy with standard orthography (č, đ, ŋ, š, ŧ, ž). Use concise imperative verb forms for buttons and preserve format specifiers intact."
+  },
+  "st": {
+    "target_tag": "st",
+    "name": "Southern Sotho",
+    "instruction": "Translate into standard Southern Sotho (Sesotho) mobile UI microcopy. Use concise imperative verb forms for action buttons and accurate noun-class concords for system notifications."
+  },
+  "ti": {
+    "target_tag": "ti",
+    "gemma_code": "ti",
+    "name": "Tigrinya",
+    "instruction": "Translate into natural standard Tigrinya mobile UI microcopy in Ge'ez script. Use concise polite imperative forms for action buttons and keep all format specifiers intact in Latin ASCII."
+  },
+  "xh": {
+    "target_tag": "xh",
+    "name": "Xhosa",
+    "instruction": "Translate into standard isiXhosa mobile UI microcopy. Use concise active imperative verb forms for buttons and accurate noun-class concords for system alerts and notifications."
+  },
+  "xsr-Tibt": {
+    "target_tag": "xsr-Tibt",
+    "gemma_code": "xsr-Tibt",
+    "name": "Sherpa (Tibetan)",
+    "instruction": "Translate into natural standard Sherpa mobile UI microcopy in Tibetan script. Use concise polite phrasing for action buttons and keep all format specifiers intact in Latin ASCII."
+  },
+  "de": {
+    "target_tag": "de",
+    "name": "German",
+    "instruction": "Translate as concise, polished German mobile UI microcopy. Use standard infinitive for buttons and clear phrasing for system alerts. Preserve all format specifiers and tags exactly."
+  },
+  "fr": {
+    "target_tag": "fr",
+    "name": "French",
+    "instruction": "Translate as concise, idiomatic French mobile UI microcopy. Maintain standard imperative forms for action buttons and accurate grammatical agreement in duration and plural patterns."
+  },
+  "oc": {
+    "target_tag": "oc",
+    "name": "Occitan",
+    "instruction": "Translate into standard Occitan in classical normalized orthography mobile UI microcopy. Use concise imperative verb forms for buttons and clear phrasing for system dialogs."
+  },
+  "sd-Arab": {
+    "target_tag": "sd-Arab",
+    "name": "Sindhi (Arabic)",
+    "instruction": "Translate into standard Sindhi written exclusively in the Sindhi Arabic-Persian alphabet. Use concise active imperative verb forms for buttons and clear phrasing for system dialogs."
+  },
+  "mo": {
+    "target_tag": "mo",
+    "name": "Moldavian",
+    "instruction": "Translate into standard Moldavian or Romanian mobile UI microcopy in the Latin alphabet. Use concise infinitive or imperative verb forms for buttons and clear phrasing for alerts."
+  },
+  "ky": {
+    "target_tag": "ky",
+    "name": "Kirghiz",
+    "instruction": "Translate into standard Kyrgyz mobile UI microcopy written in the full Kyrgyz Cyrillic alphabet. Use concise imperative verb forms for action buttons and dialogs."
+  },
+  "km": {
+    "target_tag": "km",
+    "name": "Khmer",
+    "instruction": "Translate into standard Khmer mobile UI microcopy written in Khmer script. Use concise polite imperative forms for action buttons and clear phrasing for dialogs."
+  },
+  "sm": {
+    "target_tag": "sm",
+    "name": "Samoan",
+    "instruction": "Translate into standard Samoan mobile UI microcopy with the correct macron and glottal stop diacritics. Use concise imperative verb forms for action buttons and alerts."
+  },
+  "rm": {
+    "target_tag": "rm",
+    "name": "Romansh",
+    "instruction": "Translate into standard Romansh (Rumantsch Grischun) mobile UI microcopy. Use concise imperative verb forms for action buttons and clear phrasing for system notifications."
+  },
+  "tt": {
+    "target_tag": "tt",
+    "name": "Tatar",
+    "instruction": "Translate into standard Tatar mobile UI microcopy written in the full Tatar Cyrillic alphabet. Use concise imperative verb forms for buttons and dialogs."
+  },
+  "mn": {
+    "target_tag": "mn",
+    "name": "Mongolian",
+    "instruction": "Translate into standard Mongolian mobile UI microcopy written in Mongolian Cyrillic script. Use concise imperative verb forms for buttons and clear phrasing for dialogs."
+  },
+  "su": {
+    "target_tag": "su",
+    "name": "Sundanese",
+    "instruction": "Translate into standard Sundanese (Basa Sunda) mobile UI microcopy in the Latin alphabet. Use concise polite imperative verb forms for action buttons and clear dialog phrasing."
+  },
+  "my": {
+    "target_tag": "my",
+    "name": "Burmese",
+    "instruction": "Translate into standard Burmese mobile UI microcopy written in Myanmar script. Use concise polite imperative verb forms for action buttons and dialogs."
+  },
+  "tk": {
+    "target_tag": "tk",
+    "name": "Turkmen",
+    "instruction": "Translate into standard Turkmen mobile UI microcopy written in the official Latin alphabet with the full set of national diacritics. Use concise imperative verb forms for action buttons."
+  },
+  "mg": {
+    "target_tag": "mg",
+    "name": "Malagasy",
+    "instruction": "Translate into standard Malagasy mobile UI microcopy. Use concise imperative verb forms for action buttons and clear natural phrasing for system alerts and dialogs."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "target_tag": "tt",
+  "scores": {
+    "lexical_ui_naturalness": 3,
+    "grammar_morphology": 4,
+    "script_fidelity": 4,
+    "placeholder_markup_integrity": 2
+  },
+  "defects": [
+    {
+      "id": "btn_discard",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian word 'Черновик' untranslated"
+    },
+    {
+      "id": "status_offline",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian 'Через интернет' means 'via internet', not 'Offline'"
+    },
+    {
+      "id": "status_active",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Ватыкта' meaningless for 'Active now'"
+    },
+    {
+      "id": "search_loading",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Пойсынып тора' is not standard Tatar for 'Searching…'"
+    },
+    {
+      "id": "hint_email",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Fake domain 'мисал.ком', not standard UI example format"
+    },
+    {
+      "id": "err_password_rule",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loan 'Пароль' plus awkward 'Password is needed' phrasing"
+    },
+    {
+      "id": "paywall_subscription_pricing",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'cancel anytime' rendered as nonsensical 'when checking eight'"
+    },
+    {
+      "id": "dialog_delete_account",
+      "dimension": "grammar_morphology",
+      "issue": "'подпискалар' Russian loan; 'бейек булачак' ungrammatical nonsense"
+    },
+    {
+      "id": "dialog_lifecycle_warning",
+      "dimension": "grammar_morphology",
+      "issue": "Word order and final 'Ышаныпсыз?' ungrammatical for 'Are you sure?'"
+    },
+    {
+      "id": "dialog_sync_conflict_long",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian loans 'сервер', 'прибор', ungrammatical 'Тотрагыгыз' opener"
+    },
+    {
+      "id": "fmt_onboarding_step",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "Russian 'Этап' and 'из'; 'Төбәгезнең номеры' wrong for phone number"
+    },
+    {
+      "id": "btn_save",
+      "dimension": "script_fidelity",
+      "issue": "'Өзгертелрне' misspelled; correct 'үзгәртүләрне'"
+    },
+    {
+      "id": "fmt_multi_hetero",
+      "dimension": "grammar_morphology",
+      "issue": "'Юкладыл' malformed verb"
+    },
+    {
+      "id": "fmt_relative_time",
+      "dimension": "grammar_morphology",
+      "issue": "'Тигезләнгән вакытка %s' garbles 'updated X ago'"
+    },
+    {
+      "id": "badge_stock",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Берәмдә' is not the idiom for 'In stock' (should be 'складта')"
+    },
+    {
+      "id": "fmt_filesize_float",
+      "dimension": "lexical_ui_naturalness",
+      "issue": "'Түширелгән' malformed for 'downloaded'"
+    },
+    {
+      "id": "legal_terms_html",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Corrupted tags: '<b\">…</b>\"' breaks both <b> elements"
+    },
+    {
+      "id": "markup_inline_link",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Entire <a href=\"%s\">Contact support</a> link dropped, '%s' placeholder lost"
+    },
+    {
+      "id": "fmt_currency_range",
+      "dimension": "placeholder_markup_integrity",
+      "issue": "Both '%.2f' placeholders destroyed; source meaning lost"
+    },
+    {
+      "id": "fmt_search_results",
+      "dimension": "grammar_morphology",
+      "issue": "Sentence split awkwardly; trailing 'өчен' stranded after quotes"
+    }
+  ],
+  "summary_notes": "Output is heavily corrupted Tatar with pervasive Russian lexical intrusion, malformed morphology, and four deterministic slot failures (legal_terms_html broken tags, markup_inline_link dropped anchor/placeholder, fmt_currency_range lost both %.2f slots, paywall_subscription_pricing semantic collapse). Imperative forms are mostly present but many are misspelled or semantically wrong. | Heavy Russian lexical interference, multiple garbled verb/noun forms, and severe placeholder/markup corruption on the four flagged strings (dropped %s, %.2f, broken <b> tags, lost <a> link). UI register frequently wrong (imperatives in status lines, descriptive strings). Usable fragment exists (fmt_named_tokens, a11y_voice_message_scrub, nav_tab_profile) but overall below shipping threshold. | Severe quality degradation across all dimensions: pervasive Russian lexical interference (Черновик, Через, Пароль, подпискалар, Этап, из, прибор), broken diacritics (ъ/ь/ё omitted producing misspellings like Өзгертелрне, Тотрагыгыз), nonsense lexemes (Ватыкта, Пойсынып, Түширелгән, Берәмдә), and four deterministic slot/markups corruptions confirmed. Imperative forms used consistently, but many are grammatically malformed. Only fmt_named_tokens, fmt_greeting_single, btn_retry, nav_tab_profile near-acceptable.",
+  "overall_score": 3.05,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "placeholder_markup_integrity 2 < 7.0 and script_fidelity 4 < 9.0",
+  "sampling": {
+    "samples": 3,
+    "max_dimension_spread": 2,
+    "per_dimension_spread": {
+      "lexical_ui_naturalness": 2,
+      "grammar_morphology": 1,
+      "script_fidelity": 2,
+      "placeholder_markup_integrity": 1
+    },
+    "sample_scores": [
+      {
+        "lexical_ui_naturalness": 2,
+        "grammar_morphology": 3,
+        "script_fidelity": 4,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 3,
+        "grammar_morphology": 4,
+        "script_fidelity": 5,
+        "placeholder_markup_integrity": 2
+      },
+      {
+        "lexical_ui_naturalness": 4,
+        "grammar_morphology": 4,
+        "script_fidelity": 3,
+        "placeholder_markup_integrity": 3
+      }
+    ]
+  },
+  "timestamp": "2026-11-18T16:53:33.994Z",
+  "reviewer_model": "opencode-go/glm-5.3",
+  "reviewer_thinking": "off",
+  "eval_model_slug": "translategemma-12b"
+}

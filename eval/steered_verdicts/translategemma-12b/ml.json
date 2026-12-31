@@ -1,0 +1,29 @@
+{
+  "target_tag": "ml",
+  "gemma_code": "ml",
+  "eval_model": "translategemma:12b",
+  "eval_model_slug": "translategemma-12b",
+  "reviewer_model": "router-group/gemini-3.8-flash-high",
+  "timestamp": "2026-11-12T10:06:45.542Z",
+  "scores": {
+    "lexical_ui_naturalness": 6.8,
+    "grammar_morphology": 7.2,
+    "script_fidelity": 5.5,
+    "placeholder_markup_integrity": 10
+  },
+  "overall_score": 6.98,
+  "tier": "NOT_RECOMMENDED",
+  "knockout_triggered": true,
+  "knockout_reason": "Script fidelity failed (5.5 < 9.0): script contamination or language drift",
+  "low_rating_explanation": "The translation suffered severe script contamination and cross-lingual drift. In 'state_disabled_parenthetical', the model hallucinated Tamil text in Tamil script ('வரிசையில்') instead of Malayalam, while in 'legal_terms_html', it inserted the Ukrainian Cyrillic word 'і' for 'and'. Additionally, severe lexical errors occur in core UI microcopy, such as translating modal dismissal 'Close' as 'ക്രമീകരിക്കുക' (configure/adjust) and 'draft' as 'പരിശോധന' (inspection).",
+  "deterministic_precheck_issues": [],
+  "failed_string_ids": [
+    "state_disabled_parenthetical",
+    "legal_terms_html",
+    "nav_close_verb",
+    "btn_discard",
+    "err_required",
+    "hint_email"
+  ],
+  "summary_notes": "Catastrophic script contamination occurred with Tamil characters in the queue string and a Ukrainian Cyrillic conjunction in the legal terms. Critical action buttons like modal 'Close' were mistranslated as 'Configure', making the output unusable in production."
+}

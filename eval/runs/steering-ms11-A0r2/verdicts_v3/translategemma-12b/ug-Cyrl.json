@@ -1,0 +1,179 @@
+{
+  "target_tag": "ug-Cyrl",
+  "status": "language_failure",
+  "rows": [
+    {
+      "r": 0,
+      "v": "language_failure",
+      "counts": {
+        "ok": 1,
+        "critical": 42,
+        "major": 0,
+        "minor": 1,
+        "uncertain": 0
+      }
+    }
+  ],
+  "index": {
+    "N": 44,
+    "ok": 1,
+    "C": 42,
+    "M": 0,
+    "m": 1,
+    "U": 0,
+    "score": 0.34,
+    "veto": true,
+    "veto_share_threshold": 0,
+    "critical_share": 0.9545,
+    "veto_source": "judge",
+    "uncertain_share": 0
+  },
+  "defect_counts": {
+    "critical": 42,
+    "major": 0,
+    "minor": 1,
+    "uncertain": 0
+  },
+  "code_totals": {},
+  "wrong_language_rows": 41,
+  "language_rows": {
+    "wrong": 41,
+    "untranslated": 0,
+    "uncertain": 0
+  },
+  "judge_warnings": [
+    "judge's counts sum to 43, harness counts 44"
+  ],
+  "veto_sources": {
+    "judge_rows": 42,
+    "deterministic_rows": 0
+  },
+  "veto_source": "judge",
+  "deterministic_findings": [
+    {
+      "row": 19,
+      "id": "hint_email",
+      "issues": [
+        {
+          "type": "added-tag",
+          "expected": 0,
+          "actual": 2
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "id": "paywall_subscription_pricing",
+      "issues": [
+        {
+          "type": "currency-detached",
+          "name": "ph1",
+          "value": "$%s"
+        }
+      ]
+    },
+    {
+      "row": 28,
+      "id": "lbl_optional",
+      "issues": [
+        {
+          "type": "added-tag",
+          "expected": 0,
+          "actual": 1
+        }
+      ]
+    },
+    {
+      "row": 35,
+      "id": "fmt_currency_range",
+      "issues": [
+        {
+          "type": "missing",
+          "name": "ph1",
+          "value": "%.2f"
+        },
+        {
+          "type": "missing",
+          "name": "ph2",
+          "value": "%.2f"
+        }
+      ]
+    }
+  ],
+  "script_gate": {
+    "applicable": true,
+    "expected": [
+      "Cyrillic"
+    ],
+    "row_count": 44,
+    "rows_failing": 28,
+    "failing_rows": [
+      1,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      15,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23,
+      25,
+      28,
+      30,
+      31,
+      32,
+      33
+    ],
+    "failed": false
+  },
+  "abstain": false,
+  "minor_credit": 0.5,
+  "single_form_rows": [],
+  "sampling": {
+    "temperature": null,
+    "uncontrolled": true
+  },
+  "simulated": false,
+  "timestamp": "2026-12-10T02:01:50.684Z",
+  "judge_usage": {
+    "input": 5882,
+    "output": 997,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 865,
+    "totalTokens": 6879,
+    "cost": {
+      "input": 0.011764,
+      "output": 0.009970000000000001,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.021734000000000003,
+      "totalFromProvider": false
+    }
+  },
+  "language_confidence": 9,
+  "translation_provenance": {
+    "model": "translategemma:12b-opt",
+    "promptVersion": "v5-raw-delivery-and-named-language",
+    "promptBuilderSha256": null,
+    "delivery": "raw",
+    "host": null,
+    "concurrency": null,
+    "language": null,
+    "modelDigest": null
+  },
+  "reviewer_model": "openai/gpt-6.2-sol",
+  "reviewer_thinking": "medium",
+  "eval_model_slug": "translategemma-12b",
+  "prompt_version": "v3-rows-status",
+  "prompt_sha256": "8d33f86d2dc01dbff53a202fb25ee87a967513288c23ba9a7e04ebe957536b16",
+  "verdict_schema_version": 3,
+  "policy_sha256": "d2f420cfc33202786a3e05088c457c1c86161b19d2ec4c55a51fe651ab3a130a",
+  "instrument_sha256": "ec907e04beca07b5",
+  "translation_sha256": "00cde90ad6ea2f86ff9ca62c86c70e1bfa20266f6b5bd105844d5f385677837a"
+}

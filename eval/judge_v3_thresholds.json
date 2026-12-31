@@ -1,0 +1,27 @@
+{
+  "version": 4,
+  "status": "provisional",
+  "note": "min_cells counts cells that can speak (non-abstaining). 1: a single good translation is enough to call the language translatable \u2014 at temperature 0 a passing cell is reproducible, not a lucky draw. Abstention is the judge declining to grade, so it must be reported (assessable n/4), not used to withhold a colour.",
+  "green_score": 9.0,
+  "green_veto_free": 1.0,
+  "red_score": 7.0,
+  "red_wrong_language": 0.2,
+  "grey_uncertain": 0.1,
+  "min_cells": 1,
+  "minor_credit": 0.5,
+  "critical_veto_share": 0,
+  "profile": "shipping",
+  "profiles": {
+    "shipping": {
+      "critical_veto_share": 0,
+      "green_max_critical_share": 0.0,
+      "note": "A shipping gate: every critical row blocks the cell, and a family is GREEN only with zero critical rows."
+    },
+    "exploratory": {
+      "critical_veto_share": 0.05,
+      "green_max_critical_share": 0.05,
+      "note": "Model comparison: up to 5% critical rows tolerated, in cells and in the family record. Never ship-readiness."
+    }
+  },
+  "green_max_critical_share": 0.0
+}
