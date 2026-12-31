@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "de.aarondietz"
-version = "0.0.20"
+version = "1.0.0"
 
 // E2E Ollama backend selection: only the explicit Gradle property selects real mode. Absent or
 // blank means the deterministic mock; unknown values fail configuration instead of auto-detecting.
@@ -57,8 +57,12 @@ intellijPlatform {
         }
 
         changeNotes = """
-            - Adds support for new language Montenegrin (cnr).
-            - Adds recommendations for language overrides. TranslateGemma handles some language tags better than others.
+            - Local-only Ollama workflow: Hugging Face provider removed; TranslateGemma 4B deprecated and removed from defaults/selectors; optional local Ollama process management with opt-in auto-start, stop-owned Ollama on IDE exit and explicit Start/Stop.
+            - Measured per-language model routing with Small hybrid as the default, quality evidence, and safe below-bar/unmeasured defaults.
+            - Nine-page guided setup wizard, redesigned Settings, model download/removal and real translation verification.
+            - Language recommendations and explicit Append/Overwrite language steering modes.
+            - Platform-aware Android/Compose locale identity with explicit journaled folder migration and conflict diagnostics.
+            - Opt-in source-order XML sync, commit translation pre-flight, and Ollama model keep-alive.
         """.trimIndent().markdownToHtml()
     }
 
